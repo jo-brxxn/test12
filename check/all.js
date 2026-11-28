@@ -96,6 +96,7 @@ const PRUEFUNGEN = [
   { n: 'altgeraet', s: 46,  d: 'Noch offene alte App loescht keine neuen Felder, bewusste Aenderungen kommen an, veraltete App laedt nicht hoch, Basis ueberlebt Neuladen', f: 'check/altgeraet.js', args: [], browser: true },
   { n: 'snaprunde', s: 12,  d: 'Eigener Stand laesst sich wieder einspielen (applySnap, adoptExternalState, loadState) - kein toter Aufruf auf Sync-/Undo-Wegen', f: 'check/snaprunde.js', args: [], browser: true },
   { n: 'sektoren',  s: 40,  d: 'Sectors der MACRO-Zeile: drei Karten, je Reihe eine Zeile = sektor_data.json, Haupt-Indikatoren = ind_data.json, Verlauf per Tipp, Score unveraendert', f: 'check/sektoren.js', args: [], browser: true },
+  { n: 'minutentakt', s: 30, d: 'Minutentakt baut Calendar/Dashboard/Matrix nur bei geaendertem Zeitstand neu (vorher 345-920 ms je Minute bei CPU 4x), Jetzt-Linie zieht die Uhrzeit nach', f: 'check/minutentakt.js', args: [], browser: true },
   { n: 'leerlauf',  s: 25,  d: 'Dashboard im Leerlauf: keine Schleife je Bild im Hauptthread (Kugel im ruhigen Takt), hoechstens 40 Stilberechnungen je 4 s', f: 'check/leerlauf.js', args: [], browser: true },
   { n: 'titelzeile', s: 30, d: 'Kartentitel jeder Reihe auf einer Linie (Asset-Seiten + Dashboard, 1366/1180/1024 px)', f: 'check/titelzeile.js', args: [], browser: true },
   { n: 'setupfilter', s: 30, d: 'Set-ups-Filter: Chip je Asset-Klasse, All zeigt jedes Asset, immer nur ein Gruppen-Chip an, Stocks = 13', f: 'check/setupfilter.js', args: [], browser: true },

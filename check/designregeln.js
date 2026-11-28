@@ -449,7 +449,7 @@ const ruhe = (p, z) => p.waitForTimeout(String(z).startsWith('A:') ? 1000 : 350)
     const k4 = await p.evaluate(vw => { const out = []; const t = document.querySelector('#detail .ab-ptile'); if (!t) return ['Price-Karte fehlt'];
       const ch = t.querySelector('.ab-pk-chart').getBoundingClientRect();
       const kn = [...t.querySelectorAll('.chart-leiste button')].filter(e => e.getBoundingClientRect().bottom <= ch.top + 1);
-      // Zeilen mit Toleranz (831): Knoepfe in der Zeit-Pille liegen durch Rand + Innenabstand 3 px tiefer als
+      // Zeilen mit Toleranz (832): Knoepfe in der Zeit-Pille liegen durch Rand + Innenabstand 3 px tiefer als
       // ein freistehender Knopf derselben Zeile - nach exakter Oberkante zaehlte das als zweite Zeile.
       const reihen = []; kn.map(e => Math.round(e.getBoundingClientRect().top)).sort((a, b) => a - b).forEach(y => { if (!reihen.some(r => Math.abs(r - y) <= 8)) reihen.push(y); });
       if (reihen.length > 2 || (vw >= 1180 && reihen.length > 1)) out.push(`Price-Karte ${vw}: ${reihen.length} Bedienzeilen ueber dem Chart`);

@@ -974,7 +974,7 @@ import {
   m28NurAnzeige,M28_GEWICHT,M28_DECKEL,DECKEL_ALLE,
 } from './score.js';
 import {
-  evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
+  evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,nowHM,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
   fmtDayShort,fmtMonShort,fmtStamp,
   LOWER_IS_BETTER_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
   calTableHtml,calWindowDatesFor,updCalHighBtn,normCompactLevel,COMPACT_TITLES,applyCompactView,
@@ -7138,7 +7138,11 @@ function save(){
       // unten (Push-vor-Pull bei pendenter Änderung) unbrauchbar machen, weil er
       // dann so gut wie immer anschlägt, auch ganz ohne echten Edit.
       changed=s!==localStorage.getItem(SK);
-      schreibeSnapshot(s);
+      // Pruefdurchgang 2026-11-28: gleicher Inhalt = kein erneutes Schreiben (~1 MB setItem,
+      // ~8 ms je 15-s-Sicherheitsnetz, 4x CPU ~30 ms). Die Platte HAT dann schon genau s;
+      // nur die Merker, die schreibeSnapshot nachzieht, werden gesetzt.
+      if(changed)schreibeSnapshot(s);
+      else{try{_v1Platte=s;if(_syncBasis)basisAufPlatte();}catch(e){}}
       // pushU() setzt die Markierung VOR dem Speichern - bei vollem Speicher
       // scheiterte genau dieser kleine Schreibvorgang still; erst die Leiter
       // in schreibeSnapshot schafft Platz. Ohne Markierung haelt die App eine
@@ -15886,7 +15890,7 @@ function delPair(id){pushU();const pp=pairs.find(x=>x.id===id);if(pp)trashAblege
 // scrollHalten; Fehlerklasse gefunden 2026-09-23 nach dem iPad-Bugreport).
 function renderCalendar(){
   const zurueck=scrollHalten(document.getElementById('pgCal'));
-  try{return renderCalendarRoh.apply(this,arguments);}finally{zurueck();}
+  try{return renderCalendarRoh.apply(this,arguments);}finally{zurueck();minTaktMerken('cal');}
 }
 function renderCalendarRoh(){
   const el=document.getElementById('calEvents');if(!el)return;
@@ -15895,7 +15899,7 @@ function renderCalendarRoh(){
   if(calHighOnly)list=list.filter(ev=>evtImpact(ev)==='high');
   if(calCcyFilter!=='ALL')list=list.filter(ev=>evtMatchesSym(ev,calCcyFilter));
   const sorted=list.sort((a,b)=>a.date===b.date?(a.time||'').localeCompare(b.time||''):a.date.localeCompare(b.date));
-  const empty=calCcyFilter!=='ALL'?`No events for ${calCcyFilter} in this range.`:(calHighOnly?'Keine High-Impact-Events im Zeitraum.':'No events yet.');
+  const empty=calCcyFilter!=='ALL'?`No events for ${calCcyFilter} in this range.`:(calHighOnly?'No high-impact events in this range.':'No events yet.');
   if(sorted.length===0){el.innerHTML=`<div style="color:var(--t3);font-size:var(--fs-sm);padding:14px 0;font-family:var(--ff-num)">${empty}</div>`;return;}
   // Lückenloses Tagesfenster: von erstem bis letztem Event-Tag (mind. inkl.
   // heute), damit auch Tage ohne News als leere Tage sichtbar bleiben.
@@ -18503,8 +18507,7 @@ function renderDash(){sprungLog('renderDash');
       erkl:['High and medium impact releases today, your local time.','Released: actual in beat / miss colour. Next one is marked.']}),
     sent:dashSek('dbSent','sentiment','Sentiment & COT',dashSentCotHtml(),{link:['COT',"showTab('cot')"],
       erkl:['Left: retail crowd positioning for the first pair of your market overview (Myfxbook).','Right: the currency whose COT net position moved most in 4 weeks — net long/short as % of open interest.']}),
-    ins:dashSek('dbInsight','insights','Your insights',dashInsightsHtml(),{link:['Journal',"showTab('journal')"],
-      erkl:['Only facts from your data: latest score changes, widest score gap, retail extremes, next high-impact release.','Tap a line to open it.']}),
+    ins:dashInsSlot(),
     bias:dashSek('dbBias','bias_scores','Bias scores',dashBiasHtml(),{link:['All assets',"showTab('cur')"],
       erkl:['Top: the 3 strongest long and short scores.','Below: every other asset by bias — bullish | neutral | bearish, strongest first.','Filter by category above · each column shows 3 — Show all for the rest.','Tap an asset to open it, the number for the score breakdown.']}),
     mover:dashSek('dbMover','movers_fx','Biggest movers',dashMoverHtml(),{link:['Trends',"showTab('trends')"],
@@ -18522,6 +18525,20 @@ function renderDash(){sprungLog('renderDash');
   if(curPage==='dash')dashZoomSetzen();
   if(neu&&curPage==='dash')requestAnimationFrame(()=>{if(curPage==='dash'&&!document.querySelector('#dashGlobeHost svg'))startGlobes();});
   dashUhrStarten();
+  minTaktMerken('dash');
+}
+// "Your insights" einzeln baubar: der Minutentakt tauscht nur diese Karte, wenn sich
+// ihre Altersangaben ("5m") geaendert haben (Pruefdurchgang 2026-11-28, siehe minTaktStand).
+var _dashInsZuletzt='';   // var: siehe _minStand (Aufruf beim Start vor dieser Zeile)
+function dashInsSlot(){
+  _dashInsZuletzt=dashInsightsHtml();
+  return dashSek('dbInsight','insights','Your insights',_dashInsZuletzt,{link:['Journal',"showTab('journal')"],
+      erkl:['Only facts from your data: latest score changes, widest score gap, retail extremes, next high-impact release.','Tap a line to open it.']});
+}
+function dashInsNachziehen(){
+  const b=document.querySelector('#dashWidgets [data-slot="ins"] .dw-body');if(!b)return;
+  const h=dashInsightsHtml();
+  if(h!==_dashInsZuletzt){_dashInsZuletzt=h;b.innerHTML=h;}
 }
 let _dashUhrT=null;
 function dashUhrStarten(){
@@ -19417,7 +19434,7 @@ function renderCorrCard(){
 // scrollHalten; Fehlerklasse gefunden 2026-09-23 nach dem iPad-Bugreport).
 function renderMatrix(){
   const zurueck=scrollHalten(document.getElementById('pgMx'));
-  try{return renderMatrixRoh.apply(this,arguments);}finally{zurueck();}
+  try{return renderMatrixRoh.apply(this,arguments);}finally{zurueck();minTaktMerken('mx');}
 }
 function renderMatrixRoh(){
   const el=document.getElementById('mxBody');if(!el)return;
@@ -19592,7 +19609,7 @@ function timeRangeBarHtml(current,setFnName,ranges,ab){
   // alten Liste): der Chart zeigt dann alles - also ist Max die ehrliche Marke.
   const da=liste.some(([v])=>String(v)===String(current));
   const an=da?String(current):'MAX';
-  // Zeit-Pille (Nutzer 2026-11-28, 831): alle Stufen in EINEM Behaelter (.zp), die Schere steht davor
+  // Zeit-Pille (Nutzer 2026-11-28, 832): alle Stufen in EINEM Behaelter (.zp), die Schere steht davor
   return `<div class="ind-hist-range-bar">${brushSchereHtml(setFnName)}<span class="zp" role="group" aria-label="Time range">${liste.map(([v,lbl])=>`<button class="ind-hist-range-btn${String(v)===an?' on':''}" onclick="${setFnName}('${v}')">${lbl}</button>`).join('')}</span></div>`;
 }
 // Ab wann liegen fuer diese Reihe wirklich Daten vor? Wird neben der Leiste
@@ -28094,7 +28111,13 @@ function flushAndSave(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAndSave();});
 window.addEventListener('pagehide',flushAndSave);
 window.addEventListener('beforeunload',flushAndSave);
-setInterval(flushAndSave,15000);
+// Pruefdurchgang 2026-11-28: das Sicherheitsnetz laeuft in einer Leerlauf-Luecke des
+// Browsers (spaetestens nach 3 s), nicht mitten in eine Animation oder Eingabe -
+// es kostet bei 4x CPU 125-163 ms. Ohne requestIdleCallback (Safari) wie bisher direkt.
+setInterval(()=>{
+  if(typeof requestIdleCallback==='function'){try{requestIdleCallback(()=>flushAndSave(),{timeout:3000});return;}catch(e){}}
+  flushAndSave();
+},15000);
 
 // ══ MULTI-TAB- & AUFWACH-SYNC ═══════════════════════════════════════
 // Mehrere offene Tabs derselben App teilen sich localStorage, hatten aber
@@ -28968,6 +28991,28 @@ setInterval(()=>{
 // Movers-Karte "live" anfuehlen - auch wenn der stuendliche GitHub-Workflow
 // dazwischen oft noch denselben Stand liefert).
 setInterval(()=>{autoFetchPriceData();},10*60*1000);
+// ── Zeitstand des Minutentakts (Pruefdurchgang 2026-11-28) ─────────────
+// Was sich auf Calendar/Dashboard/Matrix mit der Uhr aendert:
+//  - Datum (Tageswechsel, Countdowns "3d", eingeklappte Vortage)
+//  - wie viele heutige Termine vorbei sind (Jetzt-Linie wandert, Ausgrauen,
+//    "next"-Markierung, Alarm-Glocke verschwindet)
+//  - langsames Altern der Scores (Decay in Tagen) -> hoechstens stuendlich
+// Jede Render-Funktion merkt sich den Stand, den sie gezeigt hat; der Takt baut
+// nur neu, wenn der aktuelle Stand davon abweicht. Dazwischen nur Text: die
+// Uhrzeit an der Jetzt-Linie und die Altersangaben in "Your insights".
+// var statt const: renderDash/renderCalendar laufen beim Start schon VOR dieser Zeile
+// (Modul-Reihenfolge) - const/let werfen dort "before initialization" (gemessen).
+var _minStand;
+function minTaktStand(){
+  const heute=todayStr();let n=0;
+  (calEvts||[]).forEach(ev=>{if(ev.date===heute&&isEvtPast(ev))n++;});
+  return heute+'|'+n+'|'+Math.floor(Date.now()/36e5);
+}
+function minTaktMerken(seite){if(!_minStand)_minStand={};try{_minStand[seite]=minTaktStand();}catch(e){_minStand[seite]=null;}}
+function calJetztZeitNachziehen(){
+  const t=nowHM();
+  document.querySelectorAll('#calEvents .cal-now-time').forEach(e=>{if(e.textContent!==t)e.textContent=t;});
+}
 // Rote Jetzt-Linie + Dimmen vergangener Events aktuell halten: minütlich die
 // sichtbare Kalenderansicht neu rendern (Scroll-Position der Seite bleibt erhalten).
 setInterval(()=>{
@@ -28983,6 +29028,15 @@ setInterval(()=>{
   // Listen nach oben. Jetzt: bei Aktivitaet diesen Takt auslassen, sonst Scroll-Stand retten.
   if(nutzerAktiv())return;
   if(curPage!=='cal'&&curPage!=='dash'&&curPage!=='mx')return;
+  // Pruefdurchgang 2026-11-28: voller Neuaufbau NUR, wenn sich der Zeitstand geaendert hat
+  // (minTaktStand). Vorher jede Minute - gemessen bei 4x CPU: Calendar 345-920 ms, Dashboard
+  // 370-438 ms, Matrix 333-417 ms Stillstand, waehrend der Nutzer still liest.
+  // window.__gpMinutentaktVoll: Gegenprobe check/minutentakt.js (alter Weg, jede Minute voll)
+  if(!window.__gpMinutentaktVoll&&_minStand&&_minStand[curPage]===minTaktStand()){
+    if(curPage==='cal')calJetztZeitNachziehen();
+    else if(curPage==='dash')dashInsNachziehen();
+    return;
+  }
   const m=scrollMerken();
   if(curPage==='cal')renderCalendar();
   else if(curPage==='dash')renderDash();

@@ -2143,7 +2143,7 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
 - **Handy (≤ 700 px):** Start mit 3M; Legende nur die Kurszeile, EMA/Releases nur mit Kreuz.
 - **Keine Release-Striche** an der Unterkante (entfernt 830, Nutzer: *„Diese Punkte unten im Preischart entfernen“*). Releases eines Tages nur in der Legende.
 
-## Zeitfilter = Zeit-Pille (Dauerregel seit 2026-11-28, 831)
+## Zeitfilter = Zeit-Pille (Dauerregel seit 2026-11-28, 832)
 
 Nutzer: *„Das neue Design, wo der Zeitfilter so zusammengefasst ist … setz dieses Zeitfilter-Design überall anders auf der Webseite um, wo es auch einen Zeitfilter gibt.“*
 

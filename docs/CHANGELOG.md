@@ -23580,7 +23580,38 @@ Nutzer (Screenshot, Punkte über der Zeitachse eingekreist): *„Diese Punkte un
 - Gilt für das Fenster und die Seite Charts (eine Engine).
 - Wächter `check/grosschart.js` G prüft auf farbige Pixel im Streifen über der Zeitachse, die Gegenprobe `--gegenprobe-g` meldet rot.
 
-## 2026-11-28 — Zeit-Pille überall (VERSION-CHECK-831)
+## 2026-11-28 — Performance-Prüfdurchgang: Minutentakt, 15-s-Sicherheitsnetz (VERSION-CHECK-831)
+
+Nutzer: *„Bitte schau die ganze Webseite an und beheb Performance-Probleme. Und sag, ob du Bugs findest“*, danach *„du sollst alle Performance Probleme beheben, aber stell sicher, dass das nicht extra so programmiert wurde“*.
+
+**Gemessen vorher** (Chromium, 1180 px, CPU 4x, frisches Profil):
+- Seitenwechsel: Asset **694**, Dashboard 534–594, Trends 522, Calendar 517 ms, übrige 45–173 ms.
+- Leerlauf je Seite 1–14 % Hauptthread, Heap nach 21 Seiten 45 MB.
+- Start: ~4,8 s Long Tasks in den ersten 6 s (`main.js` 2 MB übersetzen, Score-Kette: `indScore` 81.691×).
+- **Minutentakt** (`js/main.js`, „Rote Jetzt-Linie + Dimmen“): Calendar **345–920 ms**, Dashboard **370–438**, Matrix **333–417** Stillstand, jede Minute.
+- **15-s-Sicherheitsnetz** `flushAndSave`: **125–163 ms** (ungedrosselt 28–52), auch ohne Änderung.
+
+**Geprüft, ob Absicht:**
+- Minutentakt: Kommentar und Einträge (Perf-Fix 2026-07-19, Tor `anim-enter`) nennen als Zweck nur die Jetzt-Linie und das Ausgrauen. Der Vollaufbau war bloß das Mittel → ersetzt.
+- `flushAndSave`: `recordScoreHist` + Score-Journal laufen **absichtlich** bei jedem Speichern (die Score-Alterung landet so in der History) → unverändert. Nicht absichtlich: das erneute Schreiben eines identischen 1-MB-Snapshots.
+- Snapshot-Größe (`fxpro_v1` 956 KB, davon `ind.research` 298 KB, `_summarySig` 81 KB): **bleibt**. `research` braucht die Feed-Übernahme als Vergleichsbasis (neue Releases, Revisionen, Journal-Ursachen). Die Daten kommen von `raw.githubusercontent.com`, und das cached der Service Worker nicht (nur eigene Herkunft) → ohne Snapshot wäre der Offline-Start leer. `_summarySig` hält manuell überschriebene Zusammenfassungen.
+
+**Jetzt:**
+- `minTaktStand()` = Datum | Zahl vergangener heutiger Termine | Stunde. Jede Render-Funktion merkt sich den gezeigten Stand (`minTaktMerken`). Der Takt baut nur neu, wenn er abweicht.
+- Dazwischen nur Text: Uhrzeit an der Jetzt-Linie (`calJetztZeitNachziehen`), Altersangaben in „Your insights“ (`dashInsNachziehen`, Karte als `dashInsSlot()`).
+- Score-Alterung auf diesen Seiten jetzt höchstens stündlich statt minütlich (Sidebar/Asset-Seite taten das nie minütlich).
+- ⚠ `var` statt `const` für `_minStand`/`_dashInsZuletzt`: `renderDash` läuft beim Start vor der Zeile → `const` warf „before initialization“, die App blieb beim Laden hängen (gemessen, sofort behoben).
+- ⚠ `nowHM` war in `main.js` nicht importiert → `ReferenceError` im Takt (vom Test gefunden, Import + Export ergänzt).
+- `flushAndSave` alle 15 s über `requestIdleCallback` (Frist 3 s, ohne Unterstützung direkt). Gleicher Inhalt → kein `setItem`, nur `_v1Platte`/Basis nachgezogen.
+- **Nachher:** Minutentakt Calendar 8–17, Dashboard 30–36, Matrix 12–18 ms (CPU 4x, bis zum nächsten Bild).
+
+**Bug:** `renderCalendarRoh` zeigte `'Keine High-Impact-Events im Zeitraum.'` → `No high-impact events in this range.`
+
+**Klick-Durchlauf:** 21 Seiten, je bis zu 60 sichtbare Bedienelemente (ohne Löschen/Import/Export/Sync), ~1.260 Klicks → 0 Exceptions, 0 unbehandelte Promise-Fehler.
+
+Wächter: `check/minutentakt.js` A–C, Gegenprobe `__gpMinutentaktVoll` meldet A rot.
+
+## 2026-11-28 — Zeit-Pille überall (VERSION-CHECK-832, 831 von der parallelen Sitzung belegt)
 
 Nutzer (iPad-Foto großer Chart): *„Das neue Design, wo der Zeitfilter so zusammengefasst ist. Schau, wo man das noch drauf anwenden kann und setz dieses Zeitfilter-Design überall … um“*; dazu *„immer noch nicht die ganzen Erklärungen unten entfernt … Log-Button … immer noch“*.
 

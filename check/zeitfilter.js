@@ -11,7 +11,7 @@
 //   - Custom = zwei Monatsfelder, vorbelegt
 //   - Leiste rechtsbuendig (rechter Rand an der Werkzeugleiste)
 //   - History-Karte reagiert auf den Klick (15D markiert, weniger Tage)
-//   - (831) Zeit-Pille: jede Stufe steht in EINEM Behaelter .zp (Nutzer: "dieses Zeitfilter-Design ueberall")
+//   - (832) Zeit-Pille: jede Stufe steht in EINEM Behaelter .zp (Nutzer: "dieses Zeitfilter-Design ueberall")
 //   node check/zeitfilter.js [--gegenprobe] [--gegenprobe-pille: Data/Trends/Mini ohne .zp -> rot]  (schiebt eine "2Y"-Stufe ein und
 //   stellt das alte setHistRange nach -> beides rot)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -44,7 +44,7 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
   const lies = sel => p.evaluate(([sel, gp]) => {
     const bs = [...document.querySelectorAll(sel)].filter(b => !b.classList.contains('br-sch'));   // Schere = Werkzeug, keine Stufe
     const l = bs.map(b => b.textContent.trim());
-    // 831: jede Stufe in der Zeit-Pille, alle Stufen einer Leiste in DERSELBEN
+    // 832: jede Stufe in der Zeit-Pille, alle Stufen einer Leiste in DERSELBEN
     const ohne = bs.filter(b => !b.closest('.zp')).length, pillen = new Set(bs.map(b => b.closest('.zp')).filter(Boolean)).size;
     if (ohne || pillen > 1) (window.__zpFehl = window.__zpFehl || []).push(`${sel}: ${ohne} Stufe(n) ohne Pille, ${pillen} Pillen`);
     if (gp && l.length) l.splice(1, 0, '2Y');
@@ -99,7 +99,7 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
   await p.evaluate(() => setDataRange('12')); await p.waitForTimeout(400);
   const rb = await p.evaluate(() => { const bar = document.querySelector('#pgData .ind-hist-toolbar .ind-hist-range-bar'); if (!bar) return null; const t = bar.parentElement.getBoundingClientRect(), r = bar.getBoundingClientRect(); return Math.round(t.right - r.right); });
   if (rb == null || rb > 2) fail('RECHTSBUENDIG', `Leiste endet ${rb}px vor dem rechten Rand`);
-  // 831: Performance/Market overview (Dashboard) + News - Zeitfenster ebenfalls als Pille
+  // 832: Performance/Market overview (Dashboard) + News - Zeitfenster ebenfalls als Pille
   await p.evaluate(() => showTab('dash')); await p.waitForTimeout(900);
   { const o = await p.evaluate(() => [...document.querySelectorAll('#pgDash .perf-win:not(.db-kat-b)')].filter(b => !b.closest('.zp')).length); if (o) fail('ZEIT-PILLE', `Dashboard: ${o} Zeitfenster-Knopf/Knoepfe ohne Pille`); }
   await p.evaluate(() => showTab('news')); await p.waitForTimeout(900);
