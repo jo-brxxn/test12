@@ -47,28 +47,31 @@ const INST = new Map();    // Behaelter-Element -> Instanz
 let AKTIV = null;          // zuletzt bediente Instanz (Tastatur, Knoepfe ohne Element)
 let MK = null;             // Instanz, deren Marke gerade im Fenster mGcMark steht
 const mkOffen = () => { const m = document.getElementById('mGcMark'); return !!m && m.style.display !== 'none'; };
+const handy = () => { try { return matchMedia('(max-width:700px)').matches; } catch (e) { return false; } };
 const paarTeile = q => String(q || '').includes('/') ? String(q).split('/') : null;
 
-/** Markup eines Charts (Kopf mit Bereichen/Log/Auto/+ Mark/Bild, Flaeche, Tipps) - fuer jede Seite gleich. */
+// Kopf (Nutzer 828): EINE Zeile - Titel, die Zeit als EINE Pille (gemeinsamer Grund, aktive Zeit als Kapsel),
+// Auto / + Mark / Save image als schlichte Textknoepfe, im Fenster Close ganz rechts (keine eigene Zeile darunter).
+// Keine Bedienhinweise mehr unter dem Chart.
+export function gcKopfHtml(schliessen) {
+  return `<div class="gc-leiste"><span class="gc-seg" role="group" aria-label="Time range">${RANGES.map(r => `<button type="button" data-r="${r[0]}" onclick="gcBereich('${r[0]}',this)">${r[0]}</button>`).join('')}</span>
+      <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
+      <button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
+      <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
+      ${schliessen ? `<button type="button" class="btn gc-zu" onclick="closeM('${schliessen}')">Close</button>` : ''}</div>`;
+}
+/** Markup eines Charts (Kopf + Flaeche) - fuer jede Seite gleich. */
 export function gcBoxHtml(wer, extraKopf) {
-  const k = (r) => `<button type="button" data-r="${r}" onclick="gcBereich('${r}',this)">${r}</button>`;
   return `<div class="gc-box" data-gc="${wer}">
-    <div class="gc-hd"><h3 class="gc-titel">Price</h3>${extraKopf || ''}
-      <div class="gc-leiste"><span class="gc-seg">${RANGES.map(r => k(r[0])).join('')}</span>
-        <button type="button" class="gc-k gc-k-log" onclick="gcLog(this)" aria-pressed="false" title="Logarithmic price scale">Log</button>
-        <button type="button" class="gc-k" onclick="gcAuto(this)" title="Fit the price scale again after dragging it">Auto</button>
-        <button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
-        <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button>
-      </div></div>
+    <div class="gc-hd"><h3 class="gc-titel">Price</h3>${extraKopf || ''}${gcKopfHtml(null)}</div>
     <div class="gc-flaeche"><canvas></canvas><div class="gc-marker"></div><div class="gc-leg"></div></div>
-    <div class="gc-tipps"><span><b>Drag</b> pan</span><span><b>Wheel / pinch</b> zoom</span><span><b>Drag the price scale</b> stretch</span><span><b>Double-tap</b> reset</span><span><b>← →</b> candle · <b>+ −</b> zoom · <b>Home</b> latest</span></div>
   </div>`;
 }
 
 function erstellen(root) {
   const E = { root, f: root.querySelector('.gc-flaeche'), cv: root.querySelector('.gc-flaeche canvas'), M: root.querySelector('.gc-marker'),
     L: root.querySelector('.gc-leg'), leiste: root.querySelector('.gc-leiste'), titel: root.querySelector('.gc-titel'),
-    log: root.querySelector('.gc-k-log'), mark: root.querySelector('.gc-k-mark') };
+    auto: root.querySelector('.gc-k-auto'), mark: root.querySelector('.gc-k-mark') };
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
 
@@ -111,12 +114,14 @@ function erstellen(root) {
   }
   /** Quelle setzen und neu aufbauen. tage = Startzeitraum in Kalendertagen (null = alles). */
   function setzen(q, tage) {
-    S.q = q; S.paar = paarTeile(q); S.manY = false; S.log = false; S.hov = -1; S.mark = null;
+    S.q = q; S.paar = paarTeile(q); S.manY = false; S.hov = -1; S.mark = null;
     try { if (!S.paar && !H.FX.includes(q)) H.kerzenArchivBei(q, null); } catch (e) { }
     laden();
     const wochenende = !S.paar && S.kz.length > 2 && H.kerzenWochenende(q);
+    // Handy (Nutzer 828, per Rueckfrage): Start mit 3M - bei 1Y auf 390 px nur noch Striche statt Kerzen
+    if (handy()) tage = 90;
     bereich(tage == null ? Infinity : Math.round(tage * (wochenende ? 1 : 5 / 7)));
-    S.aktiv = null;
+    S.aktiv = tage == null ? 'MAX' : ({ 90: '3M', 182: '6M', 365: '1Y', 1095: '3Y' })[tage] || null;   // Pille zeigt den Startbereich
     if (E.titel) E.titel.textContent = titelText() + ' · Price';
     knoepfe();
     requestAnimationFrame(() => { groesse(); zeichnen(); });
@@ -132,7 +137,8 @@ function erstellen(root) {
   }
   function knoepfe() {
     if (E.leiste) E.leiste.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === S.aktiv));
-    if (E.log) { E.log.classList.toggle('on', S.log); E.log.setAttribute('aria-pressed', String(S.log)); }
+    // Auto zeigt seinen Zustand (Nutzer 828: "faerbt sich die Taste irgendwie nicht"): an = Preisachse folgt den Kerzen
+    if (E.auto) { E.auto.classList.toggle('on', !S.manY); E.auto.setAttribute('aria-pressed', String(!S.manY)); }
     if (E.mark) { E.mark.classList.toggle('on', !!S.mark); E.mark.textContent = S.mark ? '✕ Cancel' : '＋ Mark'; }
   }
 
@@ -147,8 +153,8 @@ function erstellen(root) {
   const slot = () => pw() / Math.max(1e-6, S.i1 - S.i0);
   const xOf = i => (i - S.i0 + 0.5) * slot();
   const iOf = x => x / slot() + S.i0 - 0.5;
-  const tv = v => S.log ? Math.log(Math.max(v, 1e-9)) : v;
-  const vt = t => S.log ? Math.exp(t) : t;
+  // Log-Skala entfernt (Nutzer 828: "diese logarithmische Option sollst du entfernen")
+  const tv = v => v, vt = t => t;
   const yOf = v => 8 + (1 - (tv(v) - tv(S.yLo)) / ((tv(S.yHi) - tv(S.yLo)) || 1)) * (ph() - 16);
   const vOf = y => vt(tv(S.yLo) + (1 - (y - 8) / (ph() - 16)) * ((tv(S.yHi) - tv(S.yLo)) || 1));
   function autoY() {
@@ -158,8 +164,7 @@ function erstellen(root) {
     for (let i = a; i <= b; i++) { const c = S.kz[i]; if (!c) continue; lo = Math.min(lo, c.l); hi = Math.max(hi, c.h);
       S.ovIdx.forEach(o => { const p = o.m.get(c.d); if (p) { lo = Math.min(lo, p.ema - p.band); hi = Math.max(hi, p.ema + p.band); } }); }
     if (!isFinite(lo)) { lo = 0; hi = 1; }
-    if (S.log) { lo = Math.max(lo, 1e-6); const r = Math.log(hi / lo) || 0.02; S.yLo = lo / Math.exp(r * 0.06); S.yHi = hi * Math.exp(r * 0.06); }
-    else { const r = (hi - lo) || Math.abs(hi) * 0.02 || 1; S.yLo = lo - r * 0.06; S.yHi = hi + r * 0.06; }
+    const r = (hi - lo) || Math.abs(hi) * 0.02 || 1; S.yLo = lo - r * 0.06; S.yHi = hi + r * 0.06;
   }
 
   // ── Zeichnen ───────────────────────────────────────────────────────────────
@@ -266,7 +271,9 @@ function erstellen(root) {
     const col = d >= 0 ? H.BC.bull : H.BC.bear;
     const ema = S.ovIdx.map(o => { const p = o.m.get(c.d); return p ? `<span class="gc-l-ema gc-l-${o.k}">EMA ${o.k === 'd' ? '1D' : '4H'} <b>${f(p.ema)}</b></span>` : ''; }).join('');
     const rel = (S.rel[c.d] || []).slice(0, 4).map(r => `<span class="gc-l-rel"><i style="background:${r.col}"></i>${e(r.n)} <b>${e(r.a)}</b>${r.f ? ` <em>fc ${e(r.f)}</em>` : ''}</span>`).join('');
-    L.innerHTML = `<div class="gc-l-z"><b class="gc-l-d">${e(c.d)}</b>${c.ohlc !== false ? `<span>O <b style="color:${col}">${f(c.o)}</b></span><span>H <b style="color:${col}">${f(c.h)}</b></span><span>L <b style="color:${col}">${f(c.l)}</b></span>` : `<span>Prev <b>${f(c.o)}</b></span>`}<span>C <b style="color:${col}">${f(c.c)}</b></span><span style="color:${col}"><b>${d >= 0 ? '+' : ''}${e(zahl(d))}</b> (${pc >= 0 ? '+' : ''}${pc.toFixed(2)}%)</span></div>${ema ? `<div class="gc-l-z">${ema}</div>` : ''}${rel ? `<div class="gc-l-z gc-l-rels">${rel}</div>` : ''}`;
+    // Handy: nur die Kurszeile; EMA und Releases nur, solange das Kreuz steht (Nutzer 828)
+    const voll = !handy() || S.hov >= 0;
+    L.innerHTML = `<div class="gc-l-z"><b class="gc-l-d">${e(c.d)}</b>${c.ohlc !== false ? `<span>O <b style="color:${col}">${f(c.o)}</b></span><span>H <b style="color:${col}">${f(c.h)}</b></span><span>L <b style="color:${col}">${f(c.l)}</b></span>` : `<span>Prev <b>${f(c.o)}</b></span>`}<span>C <b style="color:${col}">${f(c.c)}</b></span><span style="color:${col}"><b>${d >= 0 ? '+' : ''}${e(zahl(d))}</b> (${pc >= 0 ? '+' : ''}${pc.toFixed(2)}%)</span></div>${voll && ema ? `<div class="gc-l-z">${ema}</div>` : ''}${voll && rel ? `<div class="gc-l-z gc-l-rels">${rel}</div>` : ''}`;
   }
 
   // ── Marker (eigene Notizen mit pm), nur im grossen Chart ──────────────────
@@ -345,7 +352,16 @@ function erstellen(root) {
   }
   function begrenzen() { const n = S.kz.length, span = S.i1 - S.i0; if (S.i1 > n - 1 + span * 0.5) { S.i1 = n - 1 + span * 0.5; S.i0 = S.i1 - span; } if (S.i0 < -span * 0.5) { S.i0 = -span * 0.5; S.i1 = S.i0 + span; } }
   function lokal(e) { const r = E.f.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  function hoverSetzen(p) { if (!S.kz.length || p.x < 0 || p.x > pw() || p.y < 0 || p.y > ph()) { S.hov = -1; S.hy = null; } else { S.hov = kl(Math.round(iOf(p.x)), 0, S.kz.length - 1); S.hy = p.y; } }
+  // ── Fadenkreuz (Nutzer 2026-11-28, 828): "nur erscheint, wenn man ein bisschen laenger tippt ... dann ist es in
+  // der Mitte. Und von da bewegt es sich immer. Also springt nicht direkt unter den Finger oder unter die Maus ...
+  // nochmal einfach kurz ins Nichts klicke ... dann verschwindet das Kreuz". Zustand: S.hov (Kerze) + S.hy (Hoehe px).
+  // Lange druecken = Kreuz in der Mitte; solange es steht, bewegt Ziehen NUR das Kreuz (relativ zum Start), nicht
+  // den Chart; kurzes Tippen ins Leere = weg. Kein Hover-Kreuz mehr (auch nicht mit der Maus).
+  const LANG_MS = 450;
+  const kreuzAn = () => S.hov >= 0 && S.hy != null;
+  function kreuzWeg() { S.hov = -1; S.hy = null; zeichnen(); }
+  function kreuzMitte() { S.hov = kl(Math.round(iOf(pw() / 2)), 0, S.kz.length - 1); S.hy = ph() / 2; try { navigator.vibrate && navigator.vibrate(8); } catch (x) { } zeichnen(); }
+  function kreuzZiehen(kx, ky) { S.hov = kl(Math.round(iOf(kl(kx, 0, pw()))), 0, S.kz.length - 1); S.hy = kl(ky, 0, ph()); zeichnen(); }
   function anbinden() {
     const f = E.f; if (!f) return;
     f.addEventListener('pointerdown', e => {
@@ -353,37 +369,43 @@ function erstellen(root) {
       const nt = e.target.closest && e.target.closest('.gc-nt');
       const p = lokal(e); zeiger.set(e.pointerId, p);
       try { f.setPointerCapture(e.pointerId); } catch (x) { }
+      if (G && G.lang) clearTimeout(G.lang);
       if (zeiger.size === 2) { const [a, b] = [...zeiger.values()]; G = { art: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2 }; return; }
-      G = { art: nt ? 'nt' : p.x > pw() ? 'achse' : 'pan', x: p.x, y: p.y, i0: S.i0, i1: S.i1, lo: S.yLo, hi: S.yHi, nid: nt && nt.dataset.nt, fr: !!(nt && nt.classList.contains('gc-nt-fr')), weit: false };
+      const art = nt ? 'nt' : p.x > pw() ? 'achse' : (kreuzAn() && !S.mark) ? 'kreuz' : 'pan';
+      G = { art, x: p.x, y: p.y, i0: S.i0, i1: S.i1, lo: S.yLo, hi: S.yHi, nid: nt && nt.dataset.nt, fr: !!(nt && nt.classList.contains('gc-nt-fr')), weit: false,
+        kx0: kreuzAn() ? xOf(S.hov) : 0, ky0: S.hy || 0, lang: 0, neu: false };
+      // Langes Druecken auf die Chartflaeche: Kreuz in der Mitte, danach bewegt dieselbe Geste das Kreuz
+      if (art === 'pan' && !S.mark && S.kz.length) { const g = G; g.lang = setTimeout(() => { if (G !== g || g.weit) return; kreuzMitte(); g.art = 'kreuz'; g.neu = true; g.x = g.lx || g.x; g.y = g.ly || g.y; g.kx0 = xOf(S.hov); g.ky0 = S.hy; }, LANG_MS); }
     });
     f.addEventListener('pointermove', e => {
       const p = lokal(e);
       if (zeiger.has(e.pointerId)) zeiger.set(e.pointerId, p);
       if (G && G.art === 'pinch' && zeiger.size === 2) { const [a, b] = [...zeiger.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { zoomUm(G.mx, G.d / d); G.d = d; zeichnen(); } return; }
-      if (G) {
-        const dx = p.x - G.x, dy = p.y - G.y; if (Math.abs(dx) + Math.abs(dy) > 5) G.weit = true;
-        if (G.art === 'pan' && G.weit && !S.mark) { const sh = dx / (pw() / (G.i1 - G.i0)); S.i0 = G.i0 - sh; S.i1 = G.i1 - sh; begrenzen(); S.aktiv = null; knoepfe(); hoverSetzen(p); zeichnen(); return; }
-        if (G.art === 'achse' && G.weit) { const f2 = Math.exp(dy * 0.006), m = (G.lo + G.hi) / 2, r = (G.hi - G.lo) / 2 * f2; S.manY = true; S.yLo = m - r; S.yHi = m + r; zeichnen(); return; }
-        if (G.art === 'nt' && G.weit && !G.fr) { const b = f.querySelector(`.gc-nt[data-nt="${CSS.escape(G.nid)}"]`); if (b) { b.style.left = kl(p.x, 4, pw() - 4) + 'px'; b.style.top = kl(p.y, 4, ph() - 4) + 'px'; } return; }
-        if (G.art === 'nt') return;
-      }
-      hoverSetzen(p); zeichnen();
+      if (!G) return;   // kein Hover-Kreuz
+      G.lx = p.x; G.ly = p.y;
+      const dx = p.x - G.x, dy = p.y - G.y; if (Math.abs(dx) + Math.abs(dy) > 6) { G.weit = true; if (G.lang && G.art === 'pan') { clearTimeout(G.lang); G.lang = 0; } }
+      if (G.art === 'kreuz') { if (G.weit || G.neu) kreuzZiehen(G.kx0 + dx, G.ky0 + dy); return; }
+      if (G.art === 'pan' && G.weit && !S.mark) { const sh = dx / (pw() / (G.i1 - G.i0)); S.i0 = G.i0 - sh; S.i1 = G.i1 - sh; begrenzen(); S.aktiv = null; knoepfe(); zeichnen(); return; }
+      if (G.art === 'achse' && G.weit) { const f2 = Math.exp(dy * 0.006), m = (G.lo + G.hi) / 2, r = (G.hi - G.lo) / 2 * f2; if (!S.manY) { S.manY = true; knoepfe(); } S.yLo = m - r; S.yHi = m + r; zeichnen(); return; }
+      if (G.art === 'nt' && G.weit && !G.fr) { const b = f.querySelector(`.gc-nt[data-nt="${CSS.escape(G.nid)}"]`); if (b) { b.style.left = kl(p.x, 4, pw() - 4) + 'px'; b.style.top = kl(p.y, 4, ph() - 4) + 'px'; } }
     });
     const ende = e => {
       const p = lokal(e); zeiger.delete(e.pointerId);
+      if (G && G.lang) { clearTimeout(G.lang); G.lang = 0; }
       if (G && G.art === 'nt') { if (G.weit && !G.fr) markerVerschieben(G.nid, kl(p.x, 4, pw() - 4), kl(p.y, 4, ph() - 4)); else if (!G.weit) { try { H.openResNote(G.nid); } catch (x) { alert('The note could not be opened.'); } } }
+      else if (G && G.art === 'kreuz' && !G.weit && !G.neu) kreuzWeg();   // kurz ins Leere = Kreuz weg
       else if (G && G.art === 'pan' && !G.weit) markKlick(p.x, p.y);
       if (!zeiger.size) G = null;
     };
-    f.addEventListener('pointerup', ende); f.addEventListener('pointercancel', e => { zeiger.delete(e.pointerId); G = null; });
-    f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !G) { S.hov = -1; S.hy = null; zeichnen(); } });
+    f.addEventListener('pointerup', ende); f.addEventListener('pointercancel', e => { zeiger.delete(e.pointerId); if (G && G.lang) clearTimeout(G.lang); G = null; });
+    f.addEventListener('contextmenu', e => e.preventDefault());   // langes Druecken oeffnet kein Systemmenue
     f.addEventListener('wheel', e => {
       e.preventDefault(); AKTIV = api; const p = lokal(e);
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const d = (e.deltaX || e.deltaY) / slot(); S.i0 += d; S.i1 += d; begrenzen(); }
       else zoomUm(p.x, Math.exp(e.deltaY * 0.0015));
-      hoverSetzen(p); zeichnen();
+      zeichnen();
     }, { passive: false });
-    f.addEventListener('dblclick', () => { if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; zeichnen(); });
+    f.addEventListener('dblclick', () => { if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
     new ResizeObserver(() => { if (offen()) { groesse(); zeichnen(); } }).observe(f);
   }
   // V5: Tastatur (der globale Hoerer ruft die aktive, sichtbare Instanz)
@@ -394,6 +416,7 @@ function erstellen(root) {
     else if (e.key === '-') { zoomUm(pw() / 2, 1.25); zeichnen(); }
     else if (e.key === 'Home') { const sp = S.i1 - S.i0; S.i1 = n - 1 + sp * 0.04; S.i0 = S.i1 - sp; zeichnen(); }
     else if (e.key === 'Escape' && S.mark) { e.stopPropagation(); S.mark = null; knoepfe(); marker(); }
+    else if (e.key === 'Escape' && kreuzAn()) { e.stopPropagation(); kreuzWeg(); }
   }
   // V5: Bild speichern (mit Markern als Kaesten)
   function bild() {
@@ -411,12 +434,11 @@ function erstellen(root) {
   const api = {
     root, S, setzen, offen, taste, bild, markSpeichern, markFensterZeigen,
     bereich(r) { const x = RANGES.find(z => z[0] === r); if (!x) return; bereich(x[1]); S.aktiv = r; knoepfe(); zeichnen(); },
-    log() { S.log = !S.log; S.manY = false; knoepfe(); zeichnen(); },
-    auto() { S.manY = false; zeichnen(); },
+    auto() { S.manY = false; knoepfe(); zeichnen(); },
     mark: markUmschalten,
     neu() { if (S.q) { laden(); zeichnen(); } },
     pruef() { if (!S.kz.length) return; const c = S.kz[S.kz.length - 1]; S.mark = { d: c.d }; markKlick(xOf(S.kz.length - 1), yOf(c.c)); },
-    zustand() { return { id: S.q, i0: S.i0, i1: S.i1, n: S.kz.length, lo: S.yLo, hi: S.yHi, log: S.log, hov: S.hov, mark: S.mark, notes: S.notes.length }; },
+    zustand() { return { id: S.q, i0: S.i0, i1: S.i1, n: S.kz.length, lo: S.yLo, hi: S.yHi, hov: S.hov, mark: S.mark, notes: S.notes.length }; },
   };
   anbinden();
   return api;
@@ -449,7 +471,6 @@ export function gcEinbetten(root, q, tage) {
   return i;
 }
 export function gcBereich(r, btn) { const i = von(btn); if (i) { AKTIV = i; i.bereich(r); } }
-export function gcLog(btn) { const i = von(btn); if (i) { AKTIV = i; i.log(); } }
 export function gcAuto(btn) { const i = von(btn); if (i) { AKTIV = i; i.auto(); } }
 export function gcMark(btn) { const i = von(btn); if (i) { AKTIV = i; i.mark(); } }
 export function gcBild(btn) { const i = von(btn); if (i) i.bild(); }
@@ -474,4 +495,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcLog, gcAuto, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

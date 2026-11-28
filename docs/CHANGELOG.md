@@ -23544,3 +23544,11 @@ Nutzer: *„Ich will in den Insights eine Kategorie namens Charts … Vollbild T
   - Jetzt `width:max-content`, `max-width:min(240px,48%)`, rechts nach links aufgeklappt. Gilt auch fürs Fenster.
 - Wächter: `check/charts.js` A–F, Gegenprobe (Paar liest nur Basis-Notizen) meldet C rot.
 
+## 2026-11-28 — Preischart: Kreuz per langem Druck, Kopf in einer Zeile (VERSION-CHECK-828)
+
+Nutzer (iPad-Foto, Fenster Gold): *„das Close weiter hoch … nicht so eine einzelne Zeile … nicht im Chart“*; *„Entfernen diese Hinweise“*; Fadenkreuz *„nur erscheint, wenn man ein bisschen länger tippt … dann ist es in der Mitte. Und von da bewegt es sich immer. Also springt nicht direkt unter den Finger oder unter die Maus … nochmal einfach kurz ins Nichts klicke … dann verschwindet das Kreuz“*; *„logarithmische Option … entfernen“*; Auto *„färbt sich die Taste irgendwie nicht“*; *„die ganzen Zeitknöpfe irgendwie zusammen“*. Per Rückfrage: alles in der Kopfzeile, Handy Start 3M + einzeilige Legende.
+
+- Umgesetzt wie in `docs/design-system.md` „Charts“. Gilt für Fenster und Seite Charts (eine Engine).
+- Gemessen (1194 px, Gold): Hover → kein Kreuz; Druck 650 ms bei 30 % Breite → Kreuz bei der Mitten-Kerze; 100 px ziehen → +7 Kerzen, `i0` unverändert; Tipp → weg; Auto an → nach Strecken aus → Klick an.
+- Wächter: `check/grosschart.js` F, Gegenprobe `--gegenprobe-f` (Tipp lässt Kreuz stehen) rot.
+

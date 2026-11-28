@@ -2191,16 +2191,21 @@ body.compact-view .rub-summary{display:block}
 .no-seg button:disabled{opacity:.45;cursor:default}
 @media (max-width:700px){.no-share{flex:1 1 100%}.no-kopf-r{flex:1 1 100%;justify-content:flex-end}.no-body{flex-direction:column}.no-rail{width:100%;max-width:none;max-height:38%;border-right:0;border-bottom:1px solid var(--bd)}}
 /* ══ Grosser Preischart (825) ══ */
-.modal.gc-win{max-width:100%;width:100%;height:calc(100dvh - var(--ov-t,0px) - 24px);max-height:none;display:flex;flex-direction:column;padding-bottom:0}
+.modal.gc-win{max-width:100%;width:100%;height:calc(100dvh - var(--ov-t,0px) - 24px);max-height:none;display:flex;flex-direction:column}
 .gc-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
 .gc-hd h3{margin:0;flex:1;min-width:0}
-.gc-leiste{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.gc-seg{display:inline-flex;border:1px solid var(--ctl-bd);border-radius:var(--rss);overflow:hidden}
-.gc-seg button{min-width:40px;height:34px;border:none;border-right:1px solid var(--ctl-bd);background:var(--ctl-bg);color:var(--t1);font:700 var(--fs-xs) var(--ff-num);cursor:pointer}
-.gc-seg button:last-child{border-right:0}
-.gc-seg button.on,.gc-k.on{background:var(--ui-act);color:var(--ui-act-fg);border-color:var(--ui-act)}
-.gc-k{height:34px;padding:0 12px;border:1px solid var(--ctl-bd);border-radius:var(--rss);background:var(--ctl-bg);color:var(--t1);font-weight:700;font-size:var(--fs-xs);font-family:inherit;cursor:pointer}
-.gc-flaeche{position:relative;flex:1;min-height:0;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:var(--bg2)}
+.gc-leiste{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;justify-content:flex-end}
+/* Zeit = EINE Pille (828): gemeinsamer Grund, aktive Zeit als Navy-Kapsel - liest sich als ein Bedienelement */
+.gc-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;height:34px;box-sizing:border-box;border:1px solid var(--ctl-bd);border-radius:999px;background:var(--ctl-bg)}
+.gc-seg button{min-width:42px;height:28px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--t2);font:700 var(--fs-xs) var(--ff-num);cursor:pointer}
+.gc-seg button.on{background:var(--ui-act);color:var(--ui-act-fg)}
+/* Werkzeuge: schlichte Textknoepfe ohne Rahmen, aktiv = Navy-Kapsel */
+.gc-tools{display:inline-flex;align-items:center;gap:2px}
+.gc-k{height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--t1);font-weight:700;font-size:var(--fs-xs);font-family:inherit;cursor:pointer}
+@media (hover:hover){.gc-seg button:not(.on):hover,.gc-k:not(.on):hover{background:color-mix(in srgb,var(--t2) 12%,transparent)}}
+.gc-k.on{background:var(--ui-act);color:var(--ui-act-fg)}
+.gc-zu{height:34px}
+.gc-flaeche{position:relative;flex:1;min-height:0;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair;background:var(--bg2)}
 .gc-flaeche canvas{position:absolute;left:0;top:0;display:block}
 .gc-marker{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .gc-mk-svg{position:absolute;left:0;top:0;overflow:visible}
@@ -2217,12 +2222,9 @@ body.compact-view .rub-summary{display:block}
 .gc-l-rel{display:inline-flex;align-items:center;gap:5px}
 .gc-l-rel i{width:8px;height:8px;border-radius:2px;flex:none}
 .gc-l-rel em{font-style:normal;color:var(--t3)}
-.gc-tipps{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:var(--fs-xs);color:var(--t3)}
-.gc-tipps b{color:var(--t2);font-weight:600}
 .gc-open-z{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;margin-left:auto;min-width:0}
 .ab-scoreline-go:has(.gc-open-z){min-width:0;flex-shrink:1}
 .gc-open-z .ab-goto{margin:0}
-@media (max-width:700px){.gc-tipps{display:none}}
 .gc-nt-a{font-style:normal;font-weight:800;font-size:var(--fs-xs);margin-right:6px;color:var(--c)}
 .gc-nt-fr{cursor:pointer}
 .gc-nt-l{transform:translate(-100%,-50%)}
@@ -8477,11 +8479,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-827 - Insights Charts: Vollbild-Chart fuer jedes Asset und jedes FX-Paar, Paare mit den Markern beider Waehrungen; Chart-Engine als Instanzen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-828 - Preischart: Fadenkreuz nur per langem Druck in der Mitte, relativ bewegt, Tipp entfernt; Log und Bedienhinweise weg; Zeit als eine Pille, Auto mit Zustand, Close im Kopf; Handy Start 3M, Legende einzeilig"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-827</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-828</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9167,18 +9169,17 @@ window.fxLogoSvg=function(art){
 <!-- GROSSER PREISCHART (Nutzer 2026-11-27, 825, js/grosschart.js) -->
 <div class="ov" id="mPreisGross" style="display:none">
   <div class="modal gc-win" data-gc="modal">
+    <!-- Kopf in EINER Zeile, Close rechts (Nutzer 828: "Close weiter hoch ... nicht so eine einzelne Zeile ... nicht im Chart") -->
     <div class="gc-hd"><h3 class="gc-titel" id="gcTitel">Price</h3>
       <div class="gc-leiste" id="gcLeiste">
-        <span class="gc-seg"><button type="button" data-r="3M" onclick="gcBereich('3M',this)">3M</button><button type="button" data-r="6M" onclick="gcBereich('6M',this)">6M</button><button type="button" data-r="1Y" onclick="gcBereich('1Y',this)">1Y</button><button type="button" data-r="3Y" onclick="gcBereich('3Y',this)">3Y</button><button type="button" data-r="MAX" onclick="gcBereich('MAX',this)">MAX</button></span>
-        <button type="button" class="gc-k gc-k-log" id="gcLogBtn" onclick="gcLog(this)" aria-pressed="false" title="Logarithmic price scale">Log</button>
-        <button type="button" class="gc-k" onclick="gcAuto(this)" title="Fit the price scale again after dragging it">Auto</button>
+        <span class="gc-seg" role="group" aria-label="Time range"><button type="button" data-r="3M" onclick="gcBereich('3M',this)">3M</button><button type="button" data-r="6M" onclick="gcBereich('6M',this)">6M</button><button type="button" data-r="1Y" onclick="gcBereich('1Y',this)">1Y</button><button type="button" data-r="3Y" onclick="gcBereich('3Y',this)">3Y</button><button type="button" data-r="MAX" onclick="gcBereich('MAX',this)">MAX</button></span>
+        <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
         <button type="button" class="gc-k gc-k-mark" id="gcMarkBtn" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
-        <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button>
+        <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
+        <button type="button" class="btn gc-zu" onclick="closeM('mPreisGross')">Close</button>
       </div>
     </div>
     <div class="gc-flaeche" id="gcFlaeche"><canvas id="gcCanvas"></canvas><div class="gc-marker" id="gcMarker"></div><div class="gc-leg" id="gcLeg"></div></div>
-    <div class="gc-tipps"><span><b>Drag</b> pan</span><span><b>Wheel / pinch</b> zoom</span><span><b>Drag the price scale</b> stretch</span><span><b>Double-tap</b> reset</span><span><b>← →</b> candle · <b>+ −</b> zoom · <b>Home</b> latest</span></div>
-    <div class="m-btns"><button class="btn" onclick="closeM('mPreisGross')">Close</button></div>
   </div>
 </div>
 <div class="ov" id="mGcMark" style="display:none">

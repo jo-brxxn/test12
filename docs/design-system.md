@@ -1564,6 +1564,7 @@ Frage ob man es speichern will … bearish nein und in bullish Farbe ja speicher
   randlos, mit Trennlinie — kein Scrollen bis „Save“. Eine Fußzeile mit eigenem
   `style="display:flex…"` statt `.m-btns` klebt nicht (so war es bei Price alerts).
   Wer den seitlichen Innenabstand eines Fensters ändert, setzt `--m-px` mit.
+  **Ausnahme (Nutzer 2026-11-28, 828):** das Chart-Fenster `mPreisGross` hat **keine** Knopfleiste — Close steht rechts in der Kopfzeile (*„Close weiter hoch … nicht so eine einzelne Zeile … nicht im Chart“*).
 - **Ungespeicherte Eingaben:** jedes Fenster mit Eingabefeld steht in `MODAL_GUARD_TABELLE`
   (`js/main.js`: Felder, optional Zustand ohne Feld, Save-Funktion, Subjekt für den Satz)
   und hat einen Öffner in `check/eingaben.js`. Cancel/Close rufen `closeMGuarded()`, nie
@@ -2132,4 +2133,12 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
   - Bis 816 hatten `.tr-card`, `.mx-card`, `.cot-card`, `.tj-card`, `.dw`, `.ab-cards`, `.ab-orow` und `.gp2` je eigene 14 px.
 - Kacheln **innerhalb** einer Karte (Market overview, Kennzahlen) behalten ihren eigenen Abstand.
 - **Seitenrand = Kartenabstand** (Nutzer 2026-11-23, 817: *„mach da den gleichen Abstand wie zwischen den Karten“*): `.pc`/`.dp` rundum `var(--gap-block)` (8 px), Dashboard `#pgDash` 10 px wie `--dx-gap`. Vorher 14 px, ab 760 px 16/22 px, am Handy 10 px.
+
+## Charts (Canvas-Engine `js/grosschart.js`) — Bedienung und Kopf (seit 2026-11-28, 828)
+
+- **Fadenkreuz nur per langem Druck** (450 ms), erscheint in der **Mitte**. Solange es steht, bewegt Ziehen **nur das Kreuz, relativ** (springt nie unter Finger/Maus). Kurz tippen = weg, Escape = weg. Kein Hover-Kreuz.
+- **Kein Log**, **keine Bedienhinweise** unter dem Chart.
+- **Kopf in einer Zeile:** Titel · Zeit als **eine Pille** (gemeinsamer Grund, aktive Zeit = Navy-Kapsel) · Auto · ＋ Mark · Save image als randlose Textknöpfe · (Fenster) Close.
+- **Auto zeigt seinen Zustand:** Navy = Preisachse folgt den Kerzen; nach dem Strecken aus; Klick = wieder an.
+- **Handy (≤ 700 px):** Start mit 3M; Legende nur die Kurszeile, EMA/Releases nur mit Kreuz.
 
