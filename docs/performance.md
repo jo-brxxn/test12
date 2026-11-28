@@ -264,7 +264,7 @@ Kalender-Abgleich 131 → ~0, FF-Abgleich 93 → ~0, `indOverdueCycles` 63 → 2
 
 - **Keine Animation an Elementen IM Kugel-SVG** (781, gemessen `check/webkitkugel.js`): auch eine reine opacity-Animation an einem SVG-Kind zeichnet in WebKit das ganze SVG jedes Bild neu (Kondensstreifen: p95 33,5 statt 22,8 ms). Bewegung nur über das transform der Fahrzeug-Gruppe (vorhanden) oder Canvas.
 
-## 16. Ein Takt baut nur neu, wenn sich sein Zeitstand geändert hat (2026-11-28, VERSION-CHECK-828)
+## 16. Ein Takt baut nur neu, wenn sich sein Zeitstand geändert hat (2026-11-28, VERSION-CHECK-831)
 
 - **Gemessen:** Der Minutentakt baute Calendar/Dashboard/Matrix jede Minute komplett neu (CPU 4x 345–920 ms), nur für Jetzt-Linie und Ausgrauen.
 - **Regel:** Ein Zeit-Takt berechnet zuerst einen billigen Stand dessen, was sich mit der Uhr ändert (`minTaktStand`), und vergleicht ihn mit dem Stand, den die Render-Funktion zuletzt gezeigt hat (`minTaktMerken`). Gleich → nur Text nachziehen. Anders → einmal neu bauen.

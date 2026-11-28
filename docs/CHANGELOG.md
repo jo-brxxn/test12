@@ -23544,8 +23544,43 @@ Nutzer: *„Ich will in den Insights eine Kategorie namens Charts … Vollbild T
   - Jetzt `width:max-content`, `max-width:min(240px,48%)`, rechts nach links aufgeklappt. Gilt auch fürs Fenster.
 - Wächter: `check/charts.js` A–F, Gegenprobe (Paar liest nur Basis-Notizen) meldet C rot.
 
+## 2026-11-28 — Preischart: Kreuz per langem Druck, Kopf in einer Zeile (VERSION-CHECK-828)
 
-## 2026-11-28 — Performance-Prüfdurchgang: Minutentakt, 15-s-Sicherheitsnetz (VERSION-CHECK-828)
+Nutzer (iPad-Foto, Fenster Gold): *„das Close weiter hoch … nicht so eine einzelne Zeile … nicht im Chart“*; *„Entfernen diese Hinweise“*; Fadenkreuz *„nur erscheint, wenn man ein bisschen länger tippt … dann ist es in der Mitte. Und von da bewegt es sich immer. Also springt nicht direkt unter den Finger oder unter die Maus … nochmal einfach kurz ins Nichts klicke … dann verschwindet das Kreuz“*; *„logarithmische Option … entfernen“*; Auto *„färbt sich die Taste irgendwie nicht“*; *„die ganzen Zeitknöpfe irgendwie zusammen“*. Per Rückfrage: alles in der Kopfzeile, Handy Start 3M + einzeilige Legende.
+
+- Umgesetzt wie in `docs/design-system.md` „Charts“. Gilt für Fenster und Seite Charts (eine Engine).
+- Gemessen (1194 px, Gold): Hover → kein Kreuz; Druck 650 ms bei 30 % Breite → Kreuz bei der Mitten-Kerze; 100 px ziehen → +7 Kerzen, `i0` unverändert; Tipp → weg; Auto an → nach Strecken aus → Klick an.
+- Wächter: `check/grosschart.js` F, Gegenprobe `--gegenprobe-f` (Tipp lässt Kreuz stehen) rot.
+
+## 2026-11-28 — Price-Karte: Spalte geht mit der Info-Box weg (VERSION-CHECK-829)
+
+Nutzer (iPad-Foto Gold, Spalte „Week of Mon, Jun 1“ ohne Info-Box): *„im Chart selber habe ich ja gerade gar nicht auf einen Tag geklickt … sobald dieses Info-Ding weg ist … soll das da links dann auch weggehen. Und dann wird er die zukünftigen Events anzeigen.“*
+
+- **Reproduziert** (1194 px, Touch über CDP, Gold):
+  - Druck bei 15 %: Spalte „Fri, Sep 11, 26“, Info-Box sichtbar.
+  - Ziehen auf 40 %: „Tue, Oct 6, 26“.
+  - Loslassen: Info-Box weg, Spalte **bleibt** „Tue, Oct 6, 26“.
+- **Ursache:**
+  - `touchend` blendet die Info-Box aus (`chartHoverWrap` leave), die Spalte hielt den Tag absichtlich fest (bis 828: „Loslassen lässt ihn stehen“).
+  - Zusätzlich hielt der Klick nach einem Tipp den Tag fest.
+- **Jetzt:**
+  - Spalte und Info-Box hängen an denselben Ereignissen (`touchend`/`touchcancel` → `pkWaehle(null)`).
+  - Der Nach-Klick eines Fingers wird im Chart ignoriert.
+- **Fehlerklasse:** Sonst gibt es keine Spalte, die an einer Berührung hängt.
+  - Verwandt, nicht geändert: Der COT-Verlauf (`cotWireChartHover`) lässt seinen Tooltip nach dem Loslassen stehen. Die übrigen Charts blenden ihn aus.
+- **Wächter:**
+  - `check/preiskarte.js` D: Loslassen und Tipp führen zu Next up, Info-Box weg.
+  - Gegenprobe `--gegenprobe-loslassen` (Stand 828) ist rot.
+
+## 2026-11-28 — Preischart: Release-Striche an der Unterkante entfernt (VERSION-CHECK-830)
+
+Nutzer (Screenshot, Punkte über der Zeitachse eingekreist): *„Diese Punkte unten im Preischart entfernen die.“*
+
+- Vorschlag V3 halbiert: Die Striche je Release-Tag an der Unterkante sind weg. Die Releases des Tages stehen weiter in der Legende.
+- Gilt für das Fenster und die Seite Charts (eine Engine).
+- Wächter `check/grosschart.js` G prüft auf farbige Pixel im Streifen über der Zeitachse, die Gegenprobe `--gegenprobe-g` meldet rot.
+
+## 2026-11-28 — Performance-Prüfdurchgang: Minutentakt, 15-s-Sicherheitsnetz (VERSION-CHECK-831)
 
 Nutzer: *„Bitte schau die ganze Webseite an und beheb Performance-Probleme. Und sag, ob du Bugs findest“*, danach *„du sollst alle Performance Probleme beheben, aber stell sicher, dass das nicht extra so programmiert wurde“*.
 

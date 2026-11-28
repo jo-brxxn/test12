@@ -1564,6 +1564,7 @@ Frage ob man es speichern will … bearish nein und in bullish Farbe ja speicher
   randlos, mit Trennlinie — kein Scrollen bis „Save“. Eine Fußzeile mit eigenem
   `style="display:flex…"` statt `.m-btns` klebt nicht (so war es bei Price alerts).
   Wer den seitlichen Innenabstand eines Fensters ändert, setzt `--m-px` mit.
+  **Ausnahme (Nutzer 2026-11-28, 828):** das Chart-Fenster `mPreisGross` hat **keine** Knopfleiste — Close steht rechts in der Kopfzeile (*„Close weiter hoch … nicht so eine einzelne Zeile … nicht im Chart“*).
 - **Ungespeicherte Eingaben:** jedes Fenster mit Eingabefeld steht in `MODAL_GUARD_TABELLE`
   (`js/main.js`: Felder, optional Zustand ohne Feld, Save-Funktion, Subjekt für den Satz)
   und hat einen Öffner in `check/eingaben.js`. Cancel/Close rufen `closeMGuarded()`, nie
@@ -2009,7 +2010,7 @@ Nutzer: *„Option b nur eine Änderung mit Pfeilen statt Punkten und mach einen
 - **In der Karte:** links Spalte **268 px** (Handy/Karte < 720 px: unter dem Chart), rechts der Chart. Spalte = **Next up** (dieselben Termine wie die Kalender-Karte, Countdown über `countdownHtml`) oder nach Tipp auf einen Pfeil **der Tag**: Day · Next 5D · ▲▼◆, je Release eine Karte (Actual groß in Bias-Farbe, Forecast, Previous, Farbkante), eigene Pfeile mit *Mine*, unten *＋ Mark this day*. **Tipp ins Leere / ✕ / Esc → Next up.** Wechsel gleitet seitlich (rein von rechts, zurück von links).
 - **Pfeile:** zeigen von oben auf die Kerze (bzw. Linie), **ein Pfeil je Tag** (je **Woche**, sobald eine Kerze < 9 px ist), Farbe = Mehrheit der Releases (Actual gegen Forecast, wie der Kalender), Zahl = Anzahl. Nur **getrackte Indikatoren** des Assets (Zeilen mit Kalender-Muster). Gewählt: Pfeil 1,3×, Rest blass, Band über dem Tag. HTML-Ebene über dem Chart (das SVG ist gestreckt).
 - **Unter dem Chart:** nur die Trend-Score-Zeile und *Go to Trends* — kein PRICE-Streifen 1D/1W/1M/YTD mehr (seit 668, Nutzer: *„Entfern die Preis Daten ganz unten“*).
-- **Werkzeugzeile:** Display · **＋ Compare** · **＋ Mark** · Zeitraum. *Release-Pfeile und Knopf Markers seit 738 entfernt* (Nutzer 2026-11-16): Maus/Finger über einer Kerze zeigt links die Releases des Tages, Klick/Loslassen hält ihn fest.
+- **Werkzeugzeile:** Display · **＋ Compare** · **＋ Mark** · Zeitraum. *Release-Pfeile und Knopf Markers seit 738 entfernt* (Nutzer 2026-11-16): Maus/Finger über einer Kerze zeigt links die Releases des Tages. **Seit 829:** Die Spalte folgt der Info-Box. Maus weg oder Finger los heißt: Info-Box weg und Spalte zurück zu *Next up*. Nichts bleibt festgehalten (Nutzer 2026-11-28: *„sobald dieses Info-Ding weg ist … soll das da links dann auch weggehen“*).
 - **Notiz im Chart (seit 739):** ＋ Mark → Punkt (ziehen, rastet auf die Kerzenmitte, Tipp bestätigt) → Linie → zweiter Ort → Kasten (Bullish|Bearish, Text, Done). Stil wie TradingView-Callout: schwarzer Punkt mit weißem Ring, dünne Linie, abgerundeter Kasten, **Rahmen in Bias-Farbe**. Tipp auf den Kasten = Notiz-Fenster (bearbeiten, löschen).
 - **Eigener Pfeil:** ＋ Mark → Tag antippen (Geist-Pfeil folgt) → **Popover an der Kerze**: Text + drei Pfeile Bullish/Neutral/Bearish → Save. Hohl gezeichnet, fällt einmal ins Bild.
 - **Vergleich:** Gruppen-Fenster wie Data · Compare all, nur Kurse (Preis, 2Y/10Y, FX-Paare, VIX), **höchstens 2**; dann alle als **Linien** in einem Chart (Display: Scale Low → high | Common, Chart und EMA gesperrt), Pfeile auf der Linie des Assets; ohne Vergleich wieder Kerzen.
@@ -2132,4 +2133,13 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
   - Bis 816 hatten `.tr-card`, `.mx-card`, `.cot-card`, `.tj-card`, `.dw`, `.ab-cards`, `.ab-orow` und `.gp2` je eigene 14 px.
 - Kacheln **innerhalb** einer Karte (Market overview, Kennzahlen) behalten ihren eigenen Abstand.
 - **Seitenrand = Kartenabstand** (Nutzer 2026-11-23, 817: *„mach da den gleichen Abstand wie zwischen den Karten“*): `.pc`/`.dp` rundum `var(--gap-block)` (8 px), Dashboard `#pgDash` 10 px wie `--dx-gap`. Vorher 14 px, ab 760 px 16/22 px, am Handy 10 px.
+
+## Charts (Canvas-Engine `js/grosschart.js`) — Bedienung und Kopf (seit 2026-11-28, 828)
+
+- **Fadenkreuz nur per langem Druck** (450 ms), erscheint in der **Mitte**. Solange es steht, bewegt Ziehen **nur das Kreuz, relativ** (springt nie unter Finger/Maus). Kurz tippen = weg, Escape = weg. Kein Hover-Kreuz.
+- **Kein Log**, **keine Bedienhinweise** unter dem Chart.
+- **Kopf in einer Zeile:** Titel · Zeit als **eine Pille** (gemeinsamer Grund, aktive Zeit = Navy-Kapsel) · Auto · ＋ Mark · Save image als randlose Textknöpfe · (Fenster) Close.
+- **Auto zeigt seinen Zustand:** Navy = Preisachse folgt den Kerzen; nach dem Strecken aus; Klick = wieder an.
+- **Handy (≤ 700 px):** Start mit 3M; Legende nur die Kurszeile, EMA/Releases nur mit Kreuz.
+- **Keine Release-Striche** an der Unterkante (entfernt 830, Nutzer: *„Diese Punkte unten im Preischart entfernen“*). Releases eines Tages nur in der Legende.
 
