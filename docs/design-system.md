@@ -2143,3 +2143,21 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
 - **Handy (≤ 700 px):** Start mit 3M; Legende nur die Kurszeile, EMA/Releases nur mit Kreuz.
 - **Keine Release-Striche** an der Unterkante (entfernt 830, Nutzer: *„Diese Punkte unten im Preischart entfernen“*). Releases eines Tages nur in der Legende.
 
+## Zeitfilter = Zeit-Pille (Dauerregel seit 2026-11-28, 831)
+
+Nutzer: *„Das neue Design, wo der Zeitfilter so zusammengefasst ist … setz dieses Zeitfilter-Design überall anders auf der Webseite um, wo es auch einen Zeitfilter gibt.“*
+
+- **Jeder Zeitfilter steht in EINER Pille** `<span class="zp" role="group" aria-label="Time range">`: gemeinsamer Grund, Rand, Radius 17 px. Die Knöpfe darin sind randlos, die aktive Stufe ist eine Navy-Kapsel.
+- Höhe: Pille 34 px, Knöpfe 28 px.
+- **Die Schere (Zeitspanne ziehen) steht vor der Pille**, nicht darin. Sie ist ein Werkzeug, keine Stufe.
+- Wird es zu eng (News bei 390 px), **bricht die Pille um**, statt zu scrollen. Scrollen würde die vergrößerten Trefferflächen abschneiden.
+- Umgesetzt in:
+  - `timeRangeBarHtml` (Data, Trends, COT, News, Indikator-Charts)
+  - Price-Karte (`.ab-rg`)
+  - History-Fenster (`.histp-rbtn`)
+  - Performance / Market overview (`.perf-winbar`)
+  - Kalender Past
+  - großer Chart (`.gc-seg`)
+- **Keine Zeitfilter** und deshalb ohne Pille: Ansichtsschalter wie Candles | Line oder Month | Past (`.ctyp`) und Kategorie-Filter (`.db-kat`).
+- Geprüft von `check/zeitfilter.js` (ZEIT-PILLE), Gegenprobe `--gegenprobe-pille`.
+

@@ -2473,7 +2473,7 @@ function renderSymHistoryPanelRoh(id){
   const bar=`<div class="histp-bar chart-leiste">
     <div class="chart-leiste-l"></div>
     <div class="chart-leiste-r"><div class="histp-range">${brushSchereHtml('hist')}${histZoom?brushChipHtml('hist',histZoom.von,histZoom.bis):(()=>{const mx=histMaxTage(id),l=HIST_RANGES.filter(([,dd])=>dd==='MAX'||dd<mx),an=l.some(([,dd])=>dd===histRange)?histRange:'MAX';
-      return l.map(([lbl,dd])=>`<button class="histp-rbtn${an===dd?' on':''}" onclick="setHistRange('${dd}')">${lbl}</button>`).join('');})()}</div></div>
+      return`<span class="zp" role="group" aria-label="Time range">${l.map(([lbl,dd])=>`<button class="histp-rbtn${an===dd?' on':''}" onclick="setHistRange('${dd}')">${lbl}</button>`).join('')}</span>`;})()}</div></div>
   </div>`;
   // ── Eine Zeile je Tag, flach, mit EINER Kopfzeile ───────────────────
   // Nutzer-Wunsch 2026-09-17: "jeden tag einzeln". Was sich gegenueber der
@@ -9343,8 +9343,8 @@ function calpDaten(assetId){
 function calSichtLeisteHtml(){
   const sw=`<span class="ctyp calp-sw" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
     `<button class="ind-hist-range-btn ctyp-b${abCalSicht===v?' on':''}" onclick="event.stopPropagation();setAbCalSicht('${v}')" title="${v==='month'?'Month grid with upcoming and past days':'List of past releases for this asset with their actual values'}">${l}</button>`).join('')}</span>`;
-  const rg=abCalSicht==='past'?calpRangesVerfuegbar().map(([l])=>
-    `<button class="ind-hist-range-btn${calpRange===l?' on':''}" onclick="event.stopPropagation();setCalpRange('${l}')" title="Past releases of the last ${escH(l)}">${l}</button>`).join(''):'';
+  const rg=abCalSicht==='past'?`<span class="zp" role="group" aria-label="Time range">${calpRangesVerfuegbar().map(([l])=>
+    `<button class="ind-hist-range-btn${calpRange===l?' on':''}" onclick="event.stopPropagation();setCalpRange('${l}')" title="Past releases of the last ${escH(l)}">${l}</button>`).join('')}</span>`:'';
   return chartLeisteHtml(sw,rg);
 }
 function calpListeHtml(c,gross){
@@ -9963,7 +9963,7 @@ function abRegler(id,titel){
   const liste=AB_RANGES.filter(([l,t])=>t==null||!ab||(MON[l]?rangeCutoffStr(MON[l]):dateAddStr(heute,-t))>ab);
   const an=liste.some(([l])=>l===abChartRange)?abChartRange:'MAX';
   if(abZoom)return brushSchereHtml('ab')+brushChipHtml('ab',abZoom.von,abZoom.bis);
-  return brushSchereHtml('ab')+liste.map(([lbl])=>`<button class="ab-rg${an===lbl?' on':''}" onclick="setAbChartRange('${lbl}')" title="${escH(titel.replace('%',lbl))}">${lbl}</button>`).join('');
+  return brushSchereHtml('ab')+`<span class="zp" role="group" aria-label="Time range">${liste.map(([lbl])=>`<button class="ab-rg${an===lbl?' on':''}" onclick="setAbChartRange('${lbl}')" title="${escH(titel.replace('%',lbl))}">${lbl}</button>`).join('')}</span>`;
 }
 let abChartRange=(()=>{try{const v=localStorage.getItem('fxpro_ab_range');
   return AB_RANGES.some(r=>r[0]===v)?v:'3M';}catch(e){return '3M';}})();
@@ -17893,7 +17893,7 @@ function perfRankingHtml(){
   const win=PERF_WINDOWS.find(w=>w[0]===perfWindow)||PERF_WINDOWS[1];
   const rows=syms.map(s=>{const r=perfReturn(s.id,win[1]);return r?{id:s.id,name:s.name,pct:r.pct,from:r.from}:null;})
     .filter(Boolean).sort((a,b)=>b.pct-a.pct);
-  const bar=`<div class="perf-winbar">${PERF_WINDOWS.map(w=>
+  const bar=`<div class="perf-winbar zp" role="group" aria-label="Time window">${PERF_WINDOWS.map(w=>
     `<button class="perf-win${w[0]===perfWindow?' on':''}" onclick="setPerfWindow('${w[0]}')">${w[0]}</button>`).join('')}</div>`;
   if(!rows.length)return bar+`<div class="dw-empty">Not enough price history yet.</div>`;
   const max=Math.max(...rows.map(r=>Math.abs(r.pct)))||1;
@@ -18489,8 +18489,8 @@ function renderDash(){sprungLog('renderDash');
   if(!el.querySelector('#dbSkel')){el.className='db-wrap';el.innerHTML=dashGeruest();neu=true;}
   const heute=dashHeuteListe(),notifs=dashNotifListe(),nPos=tjOffenAnzahl();
   const win=PERF_WINDOWS.find(w=>w[0]===perfWindow)||PERF_WINDOWS[1];
-  const perfBar=`<div class="perf-winbar db-perf-win">${PERF_WINDOWS.map(w=>`<button class="perf-win${w[0]===perfWindow?' on':''}" onclick="setPerfWindow('${w[0]}')">${w[0]}</button>`).join('')}</div>`;
-  const mktBar=`<div class="perf-winbar db-perf-win">${DASH_MKT_WIN.map(w=>`<button class="perf-win${w[0]===dashMktWin?' on':''}" onclick="dashMktWinSetzen('${w[0]}')">${w[0]}</button>`).join('')}</div>`;
+  const perfBar=`<div class="perf-winbar db-perf-win zp" role="group" aria-label="Time window">${PERF_WINDOWS.map(w=>`<button class="perf-win${w[0]===perfWindow?' on':''}" onclick="setPerfWindow('${w[0]}')">${w[0]}</button>`).join('')}</div>`;
+  const mktBar=`<div class="perf-winbar db-perf-win zp" role="group" aria-label="Time window">${DASH_MKT_WIN.map(w=>`<button class="perf-win${w[0]===dashMktWin?' on':''}" onclick="dashMktWinSetzen('${w[0]}')">${w[0]}</button>`).join('')}</div>`;
   const slot={
     hero:dashHeroHtml(),
     stats:dashStatsHtml({pos:nPos,ev:heute.length,nf:notifs.length}),
@@ -19592,7 +19592,8 @@ function timeRangeBarHtml(current,setFnName,ranges,ab){
   // alten Liste): der Chart zeigt dann alles - also ist Max die ehrliche Marke.
   const da=liste.some(([v])=>String(v)===String(current));
   const an=da?String(current):'MAX';
-  return `<div class="ind-hist-range-bar">${brushSchereHtml(setFnName)}${liste.map(([v,lbl])=>`<button class="ind-hist-range-btn${String(v)===an?' on':''}" onclick="${setFnName}('${v}')">${lbl}</button>`).join('')}</div>`;
+  // Zeit-Pille (Nutzer 2026-11-28, 831): alle Stufen in EINEM Behaelter (.zp), die Schere steht davor
+  return `<div class="ind-hist-range-bar">${brushSchereHtml(setFnName)}<span class="zp" role="group" aria-label="Time range">${liste.map(([v,lbl])=>`<button class="ind-hist-range-btn${String(v)===an?' on':''}" onclick="${setFnName}('${v}')">${lbl}</button>`).join('')}</span></div>`;
 }
 // Ab wann liegen fuer diese Reihe wirklich Daten vor? Wird neben der Leiste
 // gezeigt, sobald der gewaehlte Zeitraum weiter zurueckreicht als die Quelle

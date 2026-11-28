@@ -11,13 +11,14 @@
 //   - Custom = zwei Monatsfelder, vorbelegt
 //   - Leiste rechtsbuendig (rechter Rand an der Werkzeugleiste)
 //   - History-Karte reagiert auf den Klick (15D markiert, weniger Tage)
-//   node check/zeitfilter.js [--gegenprobe]  (schiebt eine "2Y"-Stufe ein und
+//   - (831) Zeit-Pille: jede Stufe steht in EINEM Behaelter .zp (Nutzer: "dieses Zeitfilter-Design ueberall")
+//   node check/zeitfilter.js [--gegenprobe] [--gegenprobe-pille: Data/Trends/Mini ohne .zp -> rot]  (schiebt eine "2Y"-Stufe ein und
 //   stellt das alte setHistRange nach -> beides rot)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
-const GEGENPROBE = process.argv.includes('--gegenprobe');
+const GEGENPROBE = process.argv.includes('--gegenprobe'), GP_PILLE = process.argv.includes('--gegenprobe-pille');
 const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
 const GROSS = ['3M', '6M', '1Y', '3Y', '6Y', '10Y', 'Max', 'MAX', 'Custom'];
 // History-Karte zusaetzlich 15D/1M/2M (Nutzer 2026-09-26)
@@ -33,6 +34,8 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1180, height: 900 } });
+  if (GP_PILLE) await p.route(/\/js\/main\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
+    body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'main.js'), 'utf8').replace('<span class="zp" role="group" aria-label="Time range">${liste.map(([v,lbl])', '<span class="zp-aus">${liste.map(([v,lbl])') }));
   await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) {} });
   const perr = []; p.on('pageerror', e => perr.push(String(e)));
   await p.goto(URL); await wartenBisDatenDa(p);
@@ -41,6 +44,9 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
   const lies = sel => p.evaluate(([sel, gp]) => {
     const bs = [...document.querySelectorAll(sel)].filter(b => !b.classList.contains('br-sch'));   // Schere = Werkzeug, keine Stufe
     const l = bs.map(b => b.textContent.trim());
+    // 831: jede Stufe in der Zeit-Pille, alle Stufen einer Leiste in DERSELBEN
+    const ohne = bs.filter(b => !b.closest('.zp')).length, pillen = new Set(bs.map(b => b.closest('.zp')).filter(Boolean)).size;
+    if (ohne || pillen > 1) (window.__zpFehl = window.__zpFehl || []).push(`${sel}: ${ohne} Stufe(n) ohne Pille, ${pillen} Pillen`);
     if (gp && l.length) l.splice(1, 0, '2Y');
     return l;
   }, [sel, GEGENPROBE]);
@@ -93,9 +99,16 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
   await p.evaluate(() => setDataRange('12')); await p.waitForTimeout(400);
   const rb = await p.evaluate(() => { const bar = document.querySelector('#pgData .ind-hist-toolbar .ind-hist-range-bar'); if (!bar) return null; const t = bar.parentElement.getBoundingClientRect(), r = bar.getBoundingClientRect(); return Math.round(t.right - r.right); });
   if (rb == null || rb > 2) fail('RECHTSBUENDIG', `Leiste endet ${rb}px vor dem rechten Rand`);
+  // 831: Performance/Market overview (Dashboard) + News - Zeitfenster ebenfalls als Pille
+  await p.evaluate(() => showTab('dash')); await p.waitForTimeout(900);
+  { const o = await p.evaluate(() => [...document.querySelectorAll('#pgDash .perf-win:not(.db-kat-b)')].filter(b => !b.closest('.zp')).length); if (o) fail('ZEIT-PILLE', `Dashboard: ${o} Zeitfenster-Knopf/Knoepfe ohne Pille`); }
+  await p.evaluate(() => showTab('news')); await p.waitForTimeout(900);
+  await lies('#pgNews .ind-hist-range-bar .ind-hist-range-btn');
+  (await p.evaluate(() => window.__zpFehl || [])).forEach(x => fail('ZEIT-PILLE', x));
   perr.forEach(x => fail('JS-FEHLER', x));
   await b.close();
-  if (GEGENPROBE) { if (F.some(f => f.startsWith('HISTORY-KARTE')) && F.length > 1) { console.log(`zeitfilter --gegenprobe: ok (rot wie erwartet, ${F.length} Befund(e))`); process.exit(0); } console.log('zeitfilter --gegenprobe: FEHLER - Waechter bleibt gruen'); process.exit(1); }
+  if (GP_PILLE) { const ok = F.some(f => f.startsWith('ZEIT-PILLE')); console.log(ok ? 'zeitfilter --gegenprobe-pille: ok (ohne Pille rot)' : 'zeitfilter --gegenprobe-pille: FEHLER ' + F.join(' | ')); process.exit(ok ? 0 : 1); }
+  if (GEGENPROBE) { if (F.some(f => f.startsWith('HISTORY-FENSTER')) && F.length > 1) { console.log(`zeitfilter --gegenprobe: ok (rot wie erwartet, ${F.length} Befund(e))`); process.exit(0); } console.log('zeitfilter --gegenprobe: FEHLER - Waechter bleibt gruen'); process.exit(1); }
   if (F.length) { console.log(`zeitfilter: ${F.length} Befund(e)`); F.slice(0, 30).forEach(f => console.log('  ' + f)); process.exit(1); }
   console.log('zeitfilter: ok (Price-Karte, History, Mini-Chart, Trends, Data: erlaubte Stufen, nur mit Daten, Custom per Monat, rechtsbuendig)');
 })().catch(e => { console.log('zeitfilter: ABBRUCH ' + e.message); process.exit(1); });

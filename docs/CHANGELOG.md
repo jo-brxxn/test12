@@ -23580,3 +23580,20 @@ Nutzer (Screenshot, Punkte über der Zeitachse eingekreist): *„Diese Punkte un
 - Gilt für das Fenster und die Seite Charts (eine Engine).
 - Wächter `check/grosschart.js` G prüft auf farbige Pixel im Streifen über der Zeitachse, die Gegenprobe `--gegenprobe-g` meldet rot.
 
+## 2026-11-28 — Zeit-Pille überall (VERSION-CHECK-831)
+
+Nutzer (iPad-Foto großer Chart): *„Das neue Design, wo der Zeitfilter so zusammengefasst ist. Schau, wo man das noch drauf anwenden kann und setz dieses Zeitfilter-Design überall … um“*; dazu *„immer noch nicht die ganzen Erklärungen unten entfernt … Log-Button … immer noch“*.
+
+- **Log und Hinweise:** Das Foto zeigt VERSION-CHECK-827. Beides ist seit 828 entfernt, `main` steht auf 830. Das Gerät hatte einen alten Stand geladen, im Code war nichts zu tun.
+- **Zeit-Pille** `.zp` in fünf Familien (Liste in `docs/design-system.md` „Zeitfilter = Zeit-Pille“).
+- **Gemessen** (1194 px und 390 px, EUR / Data / Trends / News / Dashboard):
+  - Pille überall 34 px hoch, Knöpfe 28 px.
+  - Kein Seitenüberlauf.
+  - News bei 390 px: 387 px Inhalt in 358 px Platz, deshalb Umbruch statt Scrollen (64 px hoch).
+- **Wächter:**
+  - `check/zeitfilter.js` hat die Regel ZEIT-PILLE und die Gegenprobe `--gegenprobe-pille`.
+  - Nebenbei repariert: Die alte `--gegenprobe` blieb seit 775 grün, weil sie `HISTORY-KARTE` suchte; der Befund heißt seitdem `HISTORY-FENSTER`.
+- **Gefunden von `check/designregeln.js`** (alter Stand grün, neuer rot):
+  - Data bei 1180/1440 px: Die Trefferfläche der Schere (`::after -5px`) ragte oben in die Zeile darüber, seit die Leiste durch die Pille 34 px hoch ist. Jetzt `-3px` vor einer Pille, also genau die Zeile.
+  - Price-Karte „2 Bedienzeilen“: Messfehler des Wächters. Knöpfe in der Pille liegen 3 px tiefer (314 statt 311 px), sichtbar ist es eine Zeile. Der Wächter fasst Zeilen jetzt mit ±8 px zusammen.
+

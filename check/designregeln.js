@@ -449,9 +449,11 @@ const ruhe = (p, z) => p.waitForTimeout(String(z).startsWith('A:') ? 1000 : 350)
     const k4 = await p.evaluate(vw => { const out = []; const t = document.querySelector('#detail .ab-ptile'); if (!t) return ['Price-Karte fehlt'];
       const ch = t.querySelector('.ab-pk-chart').getBoundingClientRect();
       const kn = [...t.querySelectorAll('.chart-leiste button')].filter(e => e.getBoundingClientRect().bottom <= ch.top + 1);
-      const reihen = [...new Set(kn.map(e => Math.round(e.getBoundingClientRect().top)))];
+      // Zeilen mit Toleranz (831): Knoepfe in der Zeit-Pille liegen durch Rand + Innenabstand 3 px tiefer als
+      // ein freistehender Knopf derselben Zeile - nach exakter Oberkante zaehlte das als zweite Zeile.
+      const reihen = []; kn.map(e => Math.round(e.getBoundingClientRect().top)).sort((a, b) => a - b).forEach(y => { if (!reihen.some(r => Math.abs(r - y) <= 8)) reihen.push(y); });
       if (reihen.length > 2 || (vw >= 1180 && reihen.length > 1)) out.push(`Price-Karte ${vw}: ${reihen.length} Bedienzeilen ueber dem Chart`);
-      reihen.forEach(y => { const z = kn.filter(e => Math.round(e.getBoundingClientRect().top) === y); if (z.length === 1 && z[0].matches('.ab-rgs .ab-rg')) out.push(`Price-Karte ${vw}: Zeitfilter "${z[0].textContent.trim()}" allein in einer Zeile`); });
+      reihen.forEach(y => { const z = kn.filter(e => Math.abs(Math.round(e.getBoundingClientRect().top) - y) <= 8); if (z.length === 1 && z[0].matches('.ab-rgs .ab-rg')) out.push(`Price-Karte ${vw}: Zeitfilter "${z[0].textContent.trim()}" allein in einer Zeile`); });
       if (!t.querySelector('.ab-tile-hd + .ab-tile-sub.ab-korb')) out.push('Price-Karte: Korb nicht als Untertitel unter der Kopfzeile');
       return out; }, vw);
     if (vw === 1180) {
