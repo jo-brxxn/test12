@@ -1765,6 +1765,17 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Punkte der Währung sind beim verknüpften Asset **nur zu lesen**. Dort angelegte Punkte stehen **nur bei diesem Asset** (`p.nur`, gestrichelt) – nicht bei der Währung, nicht bei anderen Assets.
 - Kein Teilen/Umbenennen/Löschen für Währungsordner.
 
+## Insights → Charts (seit 2026-11-28, 827) — Seite `pgCharts`, Tab `charts`
+
+- Nutzer: *„in den Insights eine Kategorie namens Charts … Vollbild Trading View Chart … alle Assets auswählen … Euro, USD … die Marker von Euro, aber auch von USD“*; Auswahl per Rückfrage: *„komplett Forex, aber auch die einzelnen Währung alle NOFX“*.
+- **Auswahl** `#chWahl` = Gruppe *FX pairs* (`FX_PAIRS_AZ`) + `sbCatsOptgroups` aller Assets (Währung = Korb). Öffnet das 2-Spalten-Fenster.
+- **Wahl** `chartsQuelle` (`fxpro_charts_q`) synct wie `regimeCcy`.
+- **Paar:** Kurs aus `preisPaarReihe` (nur Schlusskurse). Marker **beider** Währungen mit Kürzel im Kasten. Releases beider Währungen. Kein EMA, keine Gameplan-Linien.
+- **Fremde Marker** im Paar (Lage gilt im Korb-Raum) stehen fest über der Kerze und lassen sich **nicht ziehen**, nur antippen.
+- **Neue Marke im Paar:** Währung im Fenster wählen. Gespeichert **ohne `bp`**, im Korb-Chart steht sie fest über der Kerze.
+- Bedienung direkt (Vollbild-Seite). Die Regel *„erst antippen, dann zoomen“* gilt für eingebettete Charts auf der Asset-Seite (Etappe 2).
+- Bestandsnutzer: `tabStacksOhneEntfernte` reiht `charts` hinter `regime` ein (läuft beim Laden, Cloud-Pull, Import).
+
 ## Großer Preischart (seit 2026-11-27, 825) — `js/grosschart.js`
 
 - Price-Karte unten rechts **Open chart ⤢** (neben *Go to Trends*) → Fenster `#mPreisGross` (fast voll), Canvas statt des gestreckten Karten-SVGs.
@@ -1773,4 +1784,6 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Marker (eigene Notizen mit `pm`) nur noch hier** (Nutzer: *„nur noch in dem großen Chart … damit man die dort besser anordnen kann“*): ＋ Mark → Kerze → Ort → Fenster (Text, Bias); Kasten ziehen = neue Lage (`pm.bd`, `pm.bp`), Tipp = Notiz-Fenster. In der Karte weder Marker noch ＋ Mark.
 - **Vorschläge 1–5 (eingebaut, Nutzer entscheidet, was bleibt):** V1 Legende O/H/L/C + EMA unter dem Fadenkreuz · V2 letzter Kurs als Linie + Preisschild · V3 Release-Tage als Striche an der Zeitachse, Releases des Tages in der Legende · V4 Log-Skala + Auto · V5 Tastatur (← → + − Pos1) + Bild speichern.
 - Keine Analyse-Werkzeuge (Nutzer: *„die ganzen Analyse-Sachen“* nicht).
+- **Instanzen seit 827:** ein Chart je Behälter `[data-gc]` (`gcBoxHtml`, `gcEinbetten`), Elemente über Klassen, nie feste IDs. Fenster = `data-gc="modal"`, Seite Charts = `data-gc="charts"`. Tastatur: offenes Fenster vor der zuletzt bedienten Instanz.
+- Kästen: Breite = Inhalt (max. 240 px / 48 %), am rechten Rand nach links aufgeklappt; feste Kästen weichen einander nach oben aus.
 

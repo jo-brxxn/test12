@@ -29,7 +29,7 @@ import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreRe
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand} from './notizordner.js';
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
-import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand} from './grosschart.js';
+import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu} from './grosschart.js';
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
 import {AI_MARKEN,aiMarkeMono} from './marken-icons.js';
 import {sprungLog,sprungtestStart} from './sprungtest.js';
@@ -7235,14 +7235,14 @@ function saveSoon(){
 function exportData(){
   const data=JSON.parse(snap());
   data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();data.scoreMode=scoreMode;
-  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
+  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
   const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(data,null,2));
   a.download='fx-analyst-'+todayStr()+'.json';a.click();
 }
 function importData(input){
   const f=input.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
+  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
   r.readAsText(f);input.value='';
 }
 
@@ -7753,7 +7753,7 @@ async function cloudPushRoh(manual){
     // zuruecksetzen - siehe cloudPull-Kommentar).
     const z0=_userEditZaehler;
     const gesendet=snap();
-    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
+    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
     if(APP_VER)data.appVer=APP_VER;
     // Kompakter Score-Schnappschuss fuer serverseitige Reports (weekly-report.yml)
     // UND fuer die serverseitige Score-Historie (update-ff-calendar.yml,
@@ -7992,6 +7992,7 @@ async function cloudPullRoh(manual,forceOverwrite){
         if(cd.cotVsPrice!==undefined&&!!cd.cotVsPrice!==cotVsPrice){setCotVsPriceVal(cd.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}if(curPage==='cot')renderCot();}
         if(cd.pxChartTyp!==undefined&&cd.pxChartTyp!==pxChartTyp){setPxChartTypVal(cd.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}pxTypNeuZeichnen();}
         if(cd.regimeCcy!==undefined){setRegimeCcyVal(cd.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}if(curPage==='regime')renderRegime();}
+        if(cd.chartsQuelle!==undefined&&cd.chartsQuelle!==chartsQuelle){setChartsQuelleVal(cd.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}if(curPage==='charts')renderCharts();}
         if(cd.calHighOnly!==undefined){calHighOnly=cd.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}updCalHighBtn();}
         if(cd.calCcyFilter!==undefined){calCcyFilter=cd.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}updCalCcySel();}
       }
@@ -26233,6 +26234,40 @@ function regimeKarteHtml(s){
 }
 // Scrollstand halten - WebKit kuerzt ihn beim innerHTML-Austausch (siehe
 // scrollHalten; Fehlerklasse gefunden 2026-09-23 nach dem iPad-Bugreport).
+// ══ CHARTS (Insights, Nutzer 2026-11-28, VERSION-CHECK-827) ═══════════════
+// Nutzer: "in den Insights eine Kategorie namens Charts ... Vollbild Trading View Chart und man kann da
+// alle Assets auswaehlen. Und wenn man dann zum Beispiel Euro, USD auswaehlt, sieht man in dem Chart die
+// Marker von Euro, aber auch von USD" - per Rueckfrage: "alle ASSETS, also komplett Forex, aber auch die
+// einzelnen Waehrung alle NOFX". Auswahl = alle FX-Paare (A-Z) + jedes Asset (Waehrung = Korb).
+// Die Wahl synct wie regimeCcy (Regel 1). Chart-Engine: js/grosschart.js (gcEinbetten).
+function chartsQuelleOk(v){return typeof v==='string'&&(FX_PAIRS.includes(v)||syms.some(s=>s.id===v));}
+let chartsQuelle=(()=>{try{const v=localStorage.getItem('fxpro_charts_q');return v||'EUR/USD';}catch(e){return'EUR/USD';}})();
+function setChartsQuelleVal(v){chartsQuelle=typeof v==='string'&&v?v:'EUR/USD';}
+function chartsWahl(v){
+  if(!chartsQuelleOk(v))return;
+  setChartsQuelleVal(v);
+  try{localStorage.setItem('fxpro_charts_q',chartsQuelle);localStorage.setItem('fxpro_updated',new Date().toISOString());markLsUpdatedSeen();}
+  catch(e){alert('The chart choice could not be saved: '+(e&&e.message||e));}
+  markPrefEdit();
+  cloudAutoSync();
+  renderCharts();
+}
+function chartsOptionen(cur){
+  const opt=(v,t)=>`<option value="${escH(v)}"${v===cur?' selected':''}>${escH(t)}</option>`;
+  const paare=`<optgroup label="FX pairs">${FX_PAIRS_AZ.map(p=>opt(p,p)).join('')}</optgroup>`;
+  return paare+sbCatsOptgroups(syms.map(s=>s.id),id=>{const s=syms.find(x=>x.id===id);return opt(id,FX.includes(id)?(KORB_NAME[id]||id):(s?s.name:id));});
+}
+function renderCharts(){
+  const pg=document.getElementById('pgCharts'),body=document.getElementById('chartsBody'),sel=document.getElementById('chWahl');
+  if(!pg||!body)return;
+  if(!chartsQuelleOk(chartsQuelle))setChartsQuelleVal(FX_PAIRS.includes('EUR/USD')?'EUR/USD':(FX_PAIRS_AZ[0]||'EUR'));
+  if(sel){const html=chartsOptionen(chartsQuelle);if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html;}sel.value=chartsQuelle;}
+  let box=body.querySelector('[data-gc="charts"]');
+  if(!box){body.innerHTML=gcBoxHtml('charts');box=body.querySelector('[data-gc="charts"]');}
+  // Hoehe = sichtbarer Rest unter dem Kopf (gemessen, nicht geschaetzt)
+  try{const t=box.getBoundingClientRect().top+window.scrollY;pg.style.setProperty('--ch-top',Math.max(120,Math.round(t)+16)+'px');}catch(e){}
+  try{gcEinbetten(box,chartsQuelle,365);}catch(e){body.insertAdjacentHTML('beforeend',`<div class="empty">The chart could not be drawn: ${escH(e&&e.message||String(e))}</div>`);}
+}
 function renderRegime(){
   const zurueck=scrollHalten(document.getElementById('pgRegime'));
   try{return renderRegimeRoh.apply(this,arguments);}finally{zurueck();}
@@ -26936,9 +26971,17 @@ const ENTFERNTE_TABS=new Set(['cmp','edge','notes']);   // 'notes' = Trash: nur 
 function tabStacksOhneEntfernte(ts){
   let weg=false;
   (ts||[]).forEach(st=>{if(st&&Array.isArray(st.members)&&st.members.some(m=>ENTFERNTE_TABS.has(m))){st.members=st.members.filter(m=>!ENTFERNTE_TABS.has(m));weg=true;}});
+  // Charts (2026-11-28) bei Bestandsnutzern hinter Regime (sonst News, sonst irgendein Analyse-Stapel)
+  // einreihen - hier, weil diese Funktion beim Laden, beim Cloud-Pull UND beim Import laeuft: ein Stand
+  // von einem Geraet ohne Charts nimmt den Tab sonst wieder weg.
+  if(Array.isArray(ts)&&ts.length&&!ts.some(st=>st&&Array.isArray(st.members)&&st.members.includes('charts'))){
+    const ziel=ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('regime'))||ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('news'))
+      ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
+    if(ziel){const i=ziel.members.indexOf('regime');i>=0?ziel.members.splice(i+1,0,'charts'):ziel.members.push('charts');weg=true;}
+  }
   return weg;
 }
-const PAGE_IDS={regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',notes:'pgNotes'};
+const PAGE_IDS={charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',notes:'pgNotes'};
 // ── Tab-Leiste mit Stapeln (Gruppen) ───────────────────────────────
 // Reihenfolge + Definition aller Kategorien. FX und Non-FX sind seit
 // 2026-08-03 EIN gemeinsamer Tab (Nutzer-Wunsch "die beiden Kategorien
@@ -26970,6 +27013,7 @@ const TABS={
   // Regime Radar (Nutzer-Wunsch 2026-09-15): Szenarien aus vorhandenen
   // Daten. Liegt im Insights-Stapel, weil es eine Analyse-Ansicht ist.
   regime:{label:'Regime',tab:'regime'},
+  charts:{label:'Charts',tab:'charts'},
   carry:{label:'Carry',tab:'carry'},
   pairs:{label:'Set-ups',tab:'pairs'},
   // Eigener Tab statt eines Eintrags im Insights-Stapel (Nutzer-Wunsch
@@ -27055,7 +27099,7 @@ function loadTabStacks(){
     }
     return;}}catch(e){}
   // Standard: die Analyse-Kategorien im Stapel "Insights" buendeln.
-  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime']}];
+  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts']}];
   try{localStorage.setItem(TABSTACKS_KEY,JSON.stringify(tabStacks));}catch(e){} // Default nur lokal, kein Sync-Anstoss
 }
 function saveTabStacks(){
@@ -27090,6 +27134,8 @@ const TAB_ICONS={
   rate:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
   news:'<path d="M4 4h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4z"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/>',
+  // Charts (827): Kerzen
+  charts:'<line x1="6" y1="3" x2="6" y2="21"/><rect x="4" y="7" width="4" height="8" rx="1"/><line x1="12" y1="2" x2="12" y2="20"/><rect x="10" y="5" width="4" height="10" rx="1"/><line x1="18" y1="5" x2="18" y2="22"/><rect x="16" y="9" width="4" height="9" rx="1"/>',
   regime:'<path d="M20.5 14.5A9 9 0 1 1 12 3"/><path d="M16.5 13.5A5 5 0 1 1 12 7"/><line x1="12" y1="12" x2="20" y2="6"/><circle cx="12" cy="12" r="1"/>',
   carry:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
   pairs:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
@@ -27407,6 +27453,7 @@ function showTab(tab,btn,fxMode){
   // sonst eine Seite voller "Not measured", die nach dem naechsten
   // Auto-Refresh von selbst umspringt - das sieht aus wie ein Fehler.
   else if(tab==='regime'){renderRegime();autoFetchPriceData();autoFetchRiskIndex();}
+  else if(tab==='charts'){renderCharts();autoFetchPriceData();}
   else if(tab==='data')renderDataTab();
   else if(tab==='rate'){renderRateProb();autoFetchRateProb();}
   else if(tab==='carry')renderCarry();
@@ -27428,6 +27475,7 @@ function rerender(){sprungLog('rerender');
   else if(curPage==='sent')renderSentiment();
   else if(curPage==='seas')renderSeasonality();
   else if(curPage==='regime')renderRegime();
+  else if(curPage==='charts')renderCharts();
   else if(curPage==='data')renderDataTab();
   else if(curPage==='rate')renderRateProb();
   else if(curPage==='carry')renderCarry();
@@ -28122,7 +28170,7 @@ try{sprungtestStart();}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
-  preisReiheAnzeige,tagesKerzen,abTrendLinien:()=>abTrendLinien,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
+  preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
   pxChartTyp:()=>pxChartTyp,korbName:id=>KORB_NAME[id],kerzenWochenende:kerzenWochenendeErlaubt,
   abChartTage:()=>{const r=AB_RANGES.find(x=>x[0]===abChartRange);return r?r[1]:90;}});gcStart();}catch(e){}
 try{ordnerHelfer({FX,isNonFx,effLinkCcy,effDeriveRules,pushU,save,BC,escH,escJH,syms:()=>syms,curPage:()=>curPage,renderDetail,openM,closeM,guardArm,
@@ -28989,6 +29037,7 @@ Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsL
   // Die Rechen-Bausteine stehen bewusst mit in der Bruecke: check/regime.js
   // ruft sie direkt auf, damit die Schwellen geprueft werden und nicht nur
   // dastehen.
+  chartsWahl,renderCharts,setChartsQuelleVal,
   setRegimeCcy,setRegimeCcyVal,renderRegime,regimeKarteHtml,regimeFarbe,
   RG_CCYS,REGIME_MIN_BED,regimeStand,rgKurve,rgRealzins,rgVix,rgVol,rgSpreizung,
   rgRisk,rgPutCall,rgHafen,rgDollarBreite,rgDrawdown,rgRendite,rgCpiTrend,

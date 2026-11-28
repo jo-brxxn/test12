@@ -23530,3 +23530,17 @@ Nutzer (iPad-Foto, Pfeil vom COT-Verlauf nach oben): *„Mach die Grafik nach ob
 - **Gemessen** (Karte auf 820 px gestreckt): Text endet bei y 183, Verlauf beginnt bei 201, Logo unten.
 - ⚠ **Ausnahme zur Regel „keine Füllfläche statt Inhalt“** (2026-11-15), hier ausdrücklich vom Nutzer gewünscht.
 
+## 2026-11-28 — Insights „Charts“ + Chart-Engine als Instanzen (VERSION-CHECK-827)
+
+Nutzer: *„Ich will in den Insights eine Kategorie namens Charts … Vollbild Trading View Chart … alle Assets auswählen … Euro, USD … die Marker von Euro, aber auch von USD“*; *„diese Charts sollen auch benutzt werden, wenn man im Journal ist“* / *„überall, wo man ein Chart sieht“*; Reihenfolge *„Erst Charts, dann Notes“*.
+
+- **Etappe 1 von 4** (Charts-Seite). Offen: Price-Karte (eingebettet, erst Tap, dann Zoom/Pan), Journal, danach Notes-Map.
+- `js/grosschart.js` von einem festen Zustand auf **Instanzen** umgebaut (je Behälter `[data-gc]`). Fenster `mPreisGross` läuft unverändert weiter.
+- Neue Seite `pgCharts` (Tab `charts`, Insights), Auswahl: 28 Paare + jedes Asset (71 Einträge).
+- Paar: Marker von Basis **und** Quote, Kürzel im Kasten, Releases beider Währungen.
+- **Gefunden beim Testen (390 px):**
+  - Ein Marker-Kasten am rechten Rand wurde auf eine Buchstabenbreite gequetscht („Go ld no te“, 4 Zeilen).
+  - Ursache: absolutes Element nimmt nur den Rest bis zum Rand.
+  - Jetzt `width:max-content`, `max-width:min(240px,48%)`, rechts nach links aufgeklappt. Gilt auch fürs Fenster.
+- Wächter: `check/charts.js` A–F, Gegenprobe (Paar liest nur Basis-Notizen) meldet C rot.
+

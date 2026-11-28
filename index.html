@@ -2206,7 +2206,7 @@ body.compact-view .rub-summary{display:block}
 .gc-mk-svg{position:absolute;left:0;top:0;overflow:visible}
 .gc-dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg2);border:2px solid var(--c)}
 .gc-dot-neu{--c:var(--ui-act);background:var(--ui-act)}
-.gc-nt{position:absolute;transform:translate(0,-50%);pointer-events:auto;max-width:240px;padding:5px 10px;border:1.5px solid var(--c);border-radius:8px;background:var(--bg2);color:var(--t0);font:600 var(--fs-xs)/1.3 var(--ff-text);text-align:left;cursor:grab;box-shadow:0 2px 8px rgba(20,30,50,.12);white-space:normal;overflow-wrap:anywhere}
+.gc-nt{position:absolute;transform:translate(0,-50%);pointer-events:auto;width:max-content;max-width:min(240px,48%);padding:5px 10px;border:1.5px solid var(--c);border-radius:8px;background:var(--bg2);color:var(--t0);font:600 var(--fs-xs)/1.3 var(--ff-text);text-align:left;cursor:grab;box-shadow:0 2px 8px rgba(20,30,50,.12);white-space:normal;overflow-wrap:anywhere}
 .gc-nt:active{cursor:grabbing}
 .gc-hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:var(--ui-act);color:var(--ui-act-fg);font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
 .gc-leg{position:absolute;left:10px;top:8px;pointer-events:none;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 100px)}
@@ -2223,6 +2223,15 @@ body.compact-view .rub-summary{display:block}
 .ab-scoreline-go:has(.gc-open-z){min-width:0;flex-shrink:1}
 .gc-open-z .ab-goto{margin:0}
 @media (max-width:700px){.gc-tipps{display:none}}
+.gc-nt-a{font-style:normal;font-weight:800;font-size:var(--fs-xs);margin-right:6px;color:var(--c)}
+.gc-nt-fr{cursor:pointer}
+.gc-nt-l{transform:translate(-100%,-50%)}
+/* Seite Charts (827): ein Vollbild-Chart, Auswahl rechts im Kopf */
+.ch-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:11px}
+.ch-wahl{min-width:200px;max-width:100%;height:34px}
+.gc-box{display:flex;flex-direction:column;min-width:0}
+#pgCharts .gc-box{height:calc(100dvh - var(--ch-top,190px));min-height:420px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:14px 14px 12px}
+#pgCharts .gc-hd h3{font-size:var(--fs-kt);font-weight:700}
 /* How the score works (2026-11-22) */
 .sr-modal{max-width:620px}
 .sr-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -8468,11 +8477,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-826 - Dashboard Sentiment und COT: COT-Verlauf direkt unter dem Text, Logo im freien Platz darunter, Trennlinie nur so hoch wie der Inhalt"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-827 - Insights Charts: Vollbild-Chart fuer jedes Asset und jedes FX-Paar, Paare mit den Markern beider Waehrungen; Chart-Engine als Instanzen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-826</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-827</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -8557,6 +8566,15 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: REGIME RADAR (Nutzer-Wunsch 2026-09-15: "Stell mir mal zusammen
      so Szenarien generell z.B. Crash ... und wie könnte man das auf der
      Webseite hinzufügen"). Abgestimmt: Stufe 1 als eigener Tab. -->
+<!-- SEITE: Charts (Insights, 2026-11-28) - Vollbild-Chart fuer jedes Asset und jedes FX-Paar -->
+<div class="pc" id="pgCharts" style="display:none">
+  <div class="ch-kopf">
+    <div><div class="pg-titel">Charts</div>
+    <div class="pg-sub">Every asset and FX pair &middot; pairs show the marks of <b>both</b> currencies</div></div>
+    <select class="btn ch-wahl" id="chWahl" title="Choose a chart" aria-label="Choose a chart" onchange="chartsWahl(this.value)"></select>
+  </div>
+  <div id="chartsBody"></div>
+</div>
 <div class="pc" id="pgRegime" style="display:none">
   <div style="margin-bottom:11px">
     <div class="pg-titel">Regime Radar</div>
@@ -9148,14 +9166,14 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- GROSSER PREISCHART (Nutzer 2026-11-27, 825, js/grosschart.js) -->
 <div class="ov" id="mPreisGross" style="display:none">
-  <div class="modal gc-win">
-    <div class="gc-hd"><h3 id="gcTitel">Price</h3>
+  <div class="modal gc-win" data-gc="modal">
+    <div class="gc-hd"><h3 class="gc-titel" id="gcTitel">Price</h3>
       <div class="gc-leiste" id="gcLeiste">
-        <span class="gc-seg"><button type="button" data-r="3M" onclick="gcBereich('3M')">3M</button><button type="button" data-r="6M" onclick="gcBereich('6M')">6M</button><button type="button" data-r="1Y" onclick="gcBereich('1Y')">1Y</button><button type="button" data-r="3Y" onclick="gcBereich('3Y')">3Y</button><button type="button" data-r="MAX" onclick="gcBereich('MAX')">MAX</button></span>
-        <button type="button" class="gc-k" id="gcLogBtn" onclick="gcLog()" aria-pressed="false" title="Logarithmic price scale">Log</button>
-        <button type="button" class="gc-k" onclick="gcAuto()" title="Fit the price scale again after dragging it">Auto</button>
-        <button type="button" class="gc-k" id="gcMarkBtn" onclick="gcMark()" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
-        <button type="button" class="gc-k" onclick="gcBild()" title="Save the chart as an image (PNG)">Save image</button>
+        <span class="gc-seg"><button type="button" data-r="3M" onclick="gcBereich('3M',this)">3M</button><button type="button" data-r="6M" onclick="gcBereich('6M',this)">6M</button><button type="button" data-r="1Y" onclick="gcBereich('1Y',this)">1Y</button><button type="button" data-r="3Y" onclick="gcBereich('3Y',this)">3Y</button><button type="button" data-r="MAX" onclick="gcBereich('MAX',this)">MAX</button></span>
+        <button type="button" class="gc-k gc-k-log" id="gcLogBtn" onclick="gcLog(this)" aria-pressed="false" title="Logarithmic price scale">Log</button>
+        <button type="button" class="gc-k" onclick="gcAuto(this)" title="Fit the price scale again after dragging it">Auto</button>
+        <button type="button" class="gc-k gc-k-mark" id="gcMarkBtn" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
+        <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button>
       </div>
     </div>
     <div class="gc-flaeche" id="gcFlaeche"><canvas id="gcCanvas"></canvas><div class="gc-marker" id="gcMarker"></div><div class="gc-leg" id="gcLeg"></div></div>
@@ -9168,6 +9186,7 @@ window.fxLogoSvg=function(art){
     <h3>New mark</h3>
     <label class="dm-lbl" for="gcMarkTi">Text</label>
     <input class="m-inp" id="gcMarkTi" maxlength="120" placeholder="e.g. CEO resigns" onkeydown="if(event.key==='Enter')gcMarkSpeichern()">
+    <div id="gcMarkAsset" hidden><span class="dm-lbl">Currency</span><div class="no-seg"></div></div>
     <span class="dm-lbl">Bias</span>
     <div class="no-seg"><button type="button" data-b="bull" class="b-bull" onclick="gcMarkBias('bull')">Bullish</button><button type="button" data-b="neu" onclick="gcMarkBias('neu')">Neutral</button><button type="button" data-b="bear" class="b-bear" onclick="gcMarkBias('bear')">Bearish</button></div>
     <div class="m-btns"><button class="btn" onclick="closeMGuarded('mGcMark')">Cancel</button><button class="btn g" onclick="gcMarkSpeichern()">Save</button></div>
