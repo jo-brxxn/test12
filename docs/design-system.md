@@ -2141,4 +2141,5 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
 - **Kopf in einer Zeile:** Titel · Zeit als **eine Pille** (gemeinsamer Grund, aktive Zeit = Navy-Kapsel) · Auto · ＋ Mark · Save image als randlose Textknöpfe · (Fenster) Close.
 - **Auto zeigt seinen Zustand:** Navy = Preisachse folgt den Kerzen; nach dem Strecken aus; Klick = wieder an.
 - **Handy (≤ 700 px):** Start mit 3M; Legende nur die Kurszeile, EMA/Releases nur mit Kreuz.
+- **Keine Release-Striche** an der Unterkante (entfernt 830, Nutzer: *„Diese Punkte unten im Preischart entfernen“*). Releases eines Tages nur in der Legende.
 

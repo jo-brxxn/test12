@@ -23572,3 +23572,11 @@ Nutzer (iPad-Foto Gold, Spalte „Week of Mon, Jun 1“ ohne Info-Box): *„im C
   - `check/preiskarte.js` D: Loslassen und Tipp führen zu Next up, Info-Box weg.
   - Gegenprobe `--gegenprobe-loslassen` (Stand 828) ist rot.
 
+## 2026-11-28 — Preischart: Release-Striche an der Unterkante entfernt (VERSION-CHECK-830)
+
+Nutzer (Screenshot, Punkte über der Zeitachse eingekreist): *„Diese Punkte unten im Preischart entfernen die.“*
+
+- Vorschlag V3 halbiert: Die Striche je Release-Tag an der Unterkante sind weg. Die Releases des Tages stehen weiter in der Legende.
+- Gilt für das Fenster und die Seite Charts (eine Engine).
+- Wächter `check/grosschart.js` G prüft auf farbige Pixel im Streifen über der Zeitachse, die Gegenprobe `--gegenprobe-g` meldet rot.
+

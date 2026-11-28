@@ -8,16 +8,20 @@
 //  F) (828) Kein Hover-Kreuz; langes Druecken -> Kreuz in der MITTE (nicht unter dem Zeiger); Ziehen bewegt nur das
 //     Kreuz, relativ (Chart bleibt stehen); kurzes Tippen -> weg. Kein Log, keine Bedienhinweise, Close im Kopf
 //     (keine eigene Zeile), Auto zeigt seinen Zustand (an / nach Strecken aus / Klick wieder an)
+//  G) (830) keine Release-Striche an der Unterkante: Streifen direkt ueber der Zeitachse ohne farbige Pixel
 // --gegenprobe: Verschieben des Kastens speichert nicht -> D rot.
 // --gegenprobe-f: kurzes Tippen laesst das Kreuz stehen -> F rot.
+// --gegenprobe-g: Release-Striche wieder gezeichnet -> G rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
-const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('--gegenprobe-f');
+const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('--gegenprobe-f'), GPG = process.argv.includes('--gegenprobe-g');
 (async () => {
   const F = [], b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1194, height: 834 }, serviceWorkers: 'block' });
+  if (GPG) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
+    body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace('    // Fadenkreuz\n', "    for (let i = a; i <= b; i++) { if (!(S.rel[S.kz[i].d] || []).length) continue; ctx.fillStyle = '#1F5FD6'; ctx.fillRect(xOf(i) - 2, PH - 6, 4, 6); }\n    // Fadenkreuz\n") }));
   if (GPF) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
     body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace("!G.neu) kreuzWeg();", "!G.neu) {}") }));
   if (GP) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
@@ -93,10 +97,16 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
   await p.mouse.move(fb2.x + fb2.width - 30, fb2.y + fb2.height * 0.5); await p.mouse.down(); await p.mouse.move(fb2.x + fb2.width - 30, fb2.y + fb2.height * 0.5 + 60, { steps: 4 }); await p.mouse.up();
   const a1 = await auto(); await p.click('#mPreisGross .gc-k-auto'); const a2 = await auto();
   if (!(a0 && !a1 && a2)) F.push(`F: Auto zeigt den Zustand nicht (${a0}/${a1}/${a2})`);
+  // G: Streifen 1-5 px ueber der Zeitachse - nur Hintergrund/graue Rasterlinien, nichts Farbiges
+  const Gs = await p.evaluate(() => { const c = document.getElementById('gcCanvas'), ctx = c.getContext('2d'), d = window.devicePixelRatio || 1;
+    const PH = c.height / d - 30, PW = c.width / d - 72, img = ctx.getImageData(0, Math.round((PH - 5) * d), Math.round(PW * d), Math.round(4 * d)).data; let n = 0;
+    for (let i = 0; i < img.length; i += 4) { const r = img[i], g = img[i + 1], b = img[i + 2]; if (Math.max(r, g, b) - Math.min(r, g, b) > 60) n++; } return n; });
+  if (Gs > 20) F.push(`G: ${Gs} farbige Pixel an der Unterkante (Release-Striche?)`);
   err.forEach(x => F.push('JS-Fehler: ' + x));
   await b.close();
+  if (GPG) { const ok = F.some(f => /^G: /.test(f)); console.log(ok ? 'grosschart --gegenprobe-g: ok (Striche -> rot)' : 'grosschart --gegenprobe-g: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GPF) { const ok = F.some(f => /^F: kurzes Tippen/.test(f)); console.log(ok ? 'grosschart --gegenprobe-f: ok (Kreuz bleibt nach Tipp -> rot)' : 'grosschart --gegenprobe-f: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => /^D: Kasten ziehen/.test(f)); console.log(ok ? 'grosschart --gegenprobe: ok (Verschieben ohne Speichern rot)' : 'grosschart --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log(`grosschart: ${F.length} Befund(e)\n  ` + F.join('\n  ')); process.exit(1); }
-  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker anzeigen/setzen/verschieben; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand)');
+  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker anzeigen/setzen/verschieben; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand; keine Release-Striche)');
 })().catch(e => { console.log('grosschart: ABBRUCH ' + e.message); process.exit(1); });

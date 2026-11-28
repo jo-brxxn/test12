@@ -14,7 +14,7 @@
 // Vorschlaege (Nutzer entscheidet spaeter, was bleibt):
 //   V1 Legende wie TradingView (O/H/L/C, Veraenderung, EMA-Werte) unter dem Fadenkreuz
 //   V2 letzter Kurs: gestrichelte Linie + Preisschild an der Achse
-//   V3 Release-Tage als Striche an der Zeitachse (Beat/Miss-Farbe), Releases des Tages in der Legende
+//   V3 Releases des Tages in der Legende (Striche an der Zeitachse entfernt 830)
 //   V4 Log-Skala + "Auto" (Preisachse zurueck)
 //   V5 Tastatur (<- -> Kerze, + - Zoom, Pos1 letzter Kurs) + Bild speichern (PNG)
 //
@@ -35,7 +35,7 @@
 let H = null;
 export function gcHelfer(h) { H = h; }
 
-const AX_R = 72, AX_B = 30, REL_H = 6;
+const AX_R = 72, AX_B = 30;
 const RANGES = [['3M', 63], ['6M', 126], ['1Y', 252], ['3Y', 756], ['MAX', Infinity]];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
 const kl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -225,10 +225,8 @@ function erstellen(root) {
     // V2: letzter Kurs
     const last = S.kz[S.kz.length - 1], lastCol = last.c >= last.o ? H.BC.bull : H.BC.bear;
     { const y = Math.round(yOf(last.c)) + 0.5; ctx.strokeStyle = lastCol; ctx.setLineDash([2, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(PW, y); ctx.stroke(); ctx.setLineDash([]); }
-    // V3: Release-Tage an der Unterkante
-    for (let i = a; i <= b; i++) { const r = S.rel[S.kz[i].d]; if (!r || !r.length) continue; const x = xOf(i);
-      const farbe = (r.find(e => /blue|green|bull/i.test(e.col)) || r.find(e => /red|bear/i.test(e.col)) || r[0]).col;
-      ctx.fillStyle = farbe && farbe.startsWith('var(') ? css(farbe.slice(4, -1)) : farbe || C.t3; ctx.fillRect(x - Math.max(1, Math.min(3, sl * 0.3)), PH - REL_H, Math.max(2, Math.min(6, sl * 0.6)), REL_H); }
+    // V3 (Release-Striche an der Unterkante) entfernt 2026-11-28, 830 (Nutzer: "Diese Punkte unten im Preischart entfernen").
+    // Die Releases des Tages stehen weiter in der Legende, sobald das Kreuz auf dem Tag steht.
     // Fadenkreuz
     if (S.hov >= 0 && S.hy != null && !ctxFremd) {
       ctx.strokeStyle = C.t3; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; const x = Math.round(xOf(S.hov)) + 0.5, y = Math.round(S.hy) + 0.5;
