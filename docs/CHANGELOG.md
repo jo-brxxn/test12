@@ -23552,3 +23552,23 @@ Nutzer (iPad-Foto, Fenster Gold): *„das Close weiter hoch … nicht so eine ei
 - Gemessen (1194 px, Gold): Hover → kein Kreuz; Druck 650 ms bei 30 % Breite → Kreuz bei der Mitten-Kerze; 100 px ziehen → +7 Kerzen, `i0` unverändert; Tipp → weg; Auto an → nach Strecken aus → Klick an.
 - Wächter: `check/grosschart.js` F, Gegenprobe `--gegenprobe-f` (Tipp lässt Kreuz stehen) rot.
 
+## 2026-11-28 — Price-Karte: Spalte geht mit der Info-Box weg (VERSION-CHECK-829)
+
+Nutzer (iPad-Foto Gold, Spalte „Week of Mon, Jun 1“ ohne Info-Box): *„im Chart selber habe ich ja gerade gar nicht auf einen Tag geklickt … sobald dieses Info-Ding weg ist … soll das da links dann auch weggehen. Und dann wird er die zukünftigen Events anzeigen.“*
+
+- **Reproduziert** (1194 px, Touch über CDP, Gold):
+  - Druck bei 15 %: Spalte „Fri, Sep 11, 26“, Info-Box sichtbar.
+  - Ziehen auf 40 %: „Tue, Oct 6, 26“.
+  - Loslassen: Info-Box weg, Spalte **bleibt** „Tue, Oct 6, 26“.
+- **Ursache:**
+  - `touchend` blendet die Info-Box aus (`chartHoverWrap` leave), die Spalte hielt den Tag absichtlich fest (bis 828: „Loslassen lässt ihn stehen“).
+  - Zusätzlich hielt der Klick nach einem Tipp den Tag fest.
+- **Jetzt:**
+  - Spalte und Info-Box hängen an denselben Ereignissen (`touchend`/`touchcancel` → `pkWaehle(null)`).
+  - Der Nach-Klick eines Fingers wird im Chart ignoriert.
+- **Fehlerklasse:** Sonst gibt es keine Spalte, die an einer Berührung hängt.
+  - Verwandt, nicht geändert: Der COT-Verlauf (`cotWireChartHover`) lässt seinen Tooltip nach dem Loslassen stehen. Die übrigen Charts blenden ihn aus.
+- **Wächter:**
+  - `check/preiskarte.js` D: Loslassen und Tipp führen zu Next up, Info-Box weg.
+  - Gegenprobe `--gegenprobe-loslassen` (Stand 828) ist rot.
+

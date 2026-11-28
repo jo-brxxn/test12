@@ -395,7 +395,14 @@ function pkTagAn(e){
   return pkEimerFuer(L,k)?{L,k}:null;
 }
 // Maus: Fahren zeigt den Tag. Finger: Ziehen ueber den Chart zeigt den Tag (touch-action
-// pan-y: waagrecht = Tag, senkrecht = Seite scrollen), Loslassen laesst ihn stehen.
+// pan-y: waagrecht = Tag, senkrecht = Seite scrollen).
+// ⚠ Loslassen = zurueck zu Next up (Nutzer 2026-11-28, VERSION-CHECK-829, iPad-Foto: "sobald dieses
+// Info-Ding weg ist ... soll das da links dann auch weggehen. Und dann wird er die zukuenftigen Events
+// anzeigen"). Gemessen vorher: touchend blendet die Info-Box aus (chartHoverWrap leave), die Spalte
+// blieb aber auf "Tue, Oct 6, 26" stehen (bis 828 Absicht: "Loslassen laesst ihn stehen") - und der
+// Klick, den der Browser nach dem Tipp schickt, hielt den Tag zusaetzlich fest. Jetzt haengen Info-Box
+// und Spalte an denselben Ereignissen (touchend/touchcancel), der Nach-Klick wird ignoriert.
+let _pkFingerEnde=0;
 function pkHoverAnbinden(){
   const el=pkLage();if(!el||el.__hov)return;el.__hov=1;
   const box=el.closest('.ab-pk-chart')||el.parentElement;
@@ -417,6 +424,8 @@ function pkHoverAnbinden(){
   box.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});
   box.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});
   box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pkHoverSetzen(null);});
+  const los=()=>{_pkFingerEnde=Date.now();if(pkAdd)return;pkHover=null;if(pkSel)pkWaehle(null);};
+  box.addEventListener('touchend',los,{passive:true});box.addEventListener('touchcancel',los,{passive:true});
 }
 function pkMoveWaehle(k){
   const c=getSym();if(!c)return;
@@ -663,6 +672,8 @@ document.addEventListener('click',e=>{
   // nicht da ist ... dann werden die zukuenftigen Events angezeigt") - Fahren zeigt den Tag,
   // Verlassen zeigt Next up. Finger: Tipp haelt den Tag (es gibt kein Fahren).
   if(e.pointerType==='mouse'&&tg)return;
+  // Finger: der Klick nach dem Loslassen haelt nichts fest (829) - die Spalte folgt nur der Beruehrung
+  if(tg&&(e.pointerType==='touch'||Date.now()-_pkFingerEnde<800))return;
   if(tg&&!(pkSel&&pkSel.a===tg.L.a&&pkSel.k===tg.k&&e.pointerType!=='touch'&&!e.__pkFinger)){pkWaehle(tg.k);return;}
   if(pkSel)pkWaehle(null);
 },true);

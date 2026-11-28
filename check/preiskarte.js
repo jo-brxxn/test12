@@ -32,6 +32,7 @@
 // Gegenproben: --gegenprobe-leer (Tipp ins Leere wirkt nicht) -> C rot,
 //   --gegenprobe-linien (Vergleich als Kerzen) -> F rot,
 //   --gegenprobe-finger (Spalte ohne touchmove) -> D2 rot,
+//   --gegenprobe-loslassen (Spalte bleibt nach touchend stehen, Stand bis 828) -> D rot,
 //   --gegenprobe-verschieben (1. Tipp oeffnet sofort das Fenster) -> E rot
 //   D2 (789): Wischen mit senkrechtem Anteil -> pointercancel; Spalte laeuft trotzdem mit
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -44,6 +45,8 @@ const GP_L = process.argv.includes('--gegenprobe-leer');
 const GP_K = process.argv.includes('--gegenprobe-linien');
 const GP_F = process.argv.includes('--gegenprobe-finger');
 const GP_V = process.argv.includes('--gegenprobe-verschieben');
+const GP_O = process.argv.includes('--gegenprobe-loslassen');
+const M_O = "const los=()=>{_pkFingerEnde=Date.now();if(pkAdd)return;pkHover=null;if(pkSel)pkWaehle(null);};";
 const M_V = '  if(pkNtGew===nid){pkNtGew=null;pkNtMarkieren();pkNotizAuf(nid);return;}';
 const M_F = "  box.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});";
 const PK = fs.readFileSync(path.join(__dirname, '..', 'js', 'preiskarte.js'), 'utf8');
@@ -56,19 +59,20 @@ const rot = m => { console.log('  ✗ ' + m); fehler++; };
 const gruen = m => console.log('  ✓ ' + m);
 
 (async () => {
-  if ((GP_L && !PK.includes(M_L)) || (GP_K && !PK.includes(M_K)) || (GP_F && !PK.includes(M_F)) || (GP_V && !PK.includes(M_V))) { rot('Gegenprobe: Marke im Code nicht gefunden'); process.exit(1); }
+  if ((GP_L && !PK.includes(M_L)) || (GP_K && !PK.includes(M_K)) || (GP_F && !PK.includes(M_F)) || (GP_V && !PK.includes(M_V)) || (GP_O && !PK.includes(M_O))) { rot('Gegenprobe: Marke im Code nicht gefunden'); process.exit(1); }
   let pk = PK;
   if (GP_L) pk = pk.replace(M_L, '\n},true);');
   if (GP_K) pk = pk.replace(M_K, "preisChartHtml(keys,W,H,{typ:'kerze',");
   if (GP_F) pk = pk.replace(M_F, '');
   if (GP_V) pk = pk.replace(M_V, '  pkNotizAuf(nid);return;');
+  if (GP_O) pk = pk.replace(M_O, 'const los=()=>{_pkFingerEnde=Date.now();};');
   const b = await chromium.launch();
   const HIER = new globalThis.URL(URL).origin;
   const perr = [];
   async function seite(w, h, asset) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
     await ctx.route(u => u.origin !== HIER, r => ['fetch', 'xhr'].includes(r.request().resourceType()) ? r.abort() : r.fallback());
-    if (GP_L || GP_K || GP_F || GP_V) await ctx.route(u => u.origin === HIER && /\/js\/preiskarte\.js$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: pk }));
+    if (GP_L || GP_K || GP_F || GP_V || GP_O) await ctx.route(u => u.origin === HIER && /\/js\/preiskarte\.js$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: pk }));
     const p = await ctx.newPage(); p.on('pageerror', e => perr.push(String(e)));
     await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); localStorage.removeItem('fxpro_pk_marken'); } catch (e) {} });
     await p.goto(URL); await wartenBisDatenDa(p);
@@ -127,17 +131,26 @@ const gruen = m => console.log('  ✓ ' + m);
     await p.evaluate(() => pkModusSetzen('next')); await p.waitForTimeout(300);
     const t2 = await titel(p);
     if (t2 !== 'Next up') rot(`C: Reiter Next up -> "${t2}"`);
-    // D: Finger (Touch) ueber den Chart -> Tag in der Spalte, bleibt nach dem Loslassen
+    // D: Finger (Touch) ueber den Chart -> Tag in der Spalte; Loslassen -> Info-Box weg UND Spalte zurueck zu Next up (829)
     const cdp = await ctx.newCDPSession(p);
     const yy = box.y + box.height * 0.5, x0 = box.x + box.width * 0.5, x1 = box.x + box.width * 0.8;
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: yy }] });
     for (let i = 1; i <= 6; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / 6, y: yy }] }); await p.waitForTimeout(40); }
     const d1 = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(400);
-    const d2 = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
+    const d2 = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: [...document.querySelectorAll('body>.chv-float')].some(x => x.style.display !== 'none') }));
+    // Tipp (touchStart+End ohne Bewegung, Browser schickt danach einen Klick): ebenfalls zurueck zu Next up
+    { const tx = box.x + box.width * 0.3;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: tx, y: yy }] }); await p.waitForTimeout(60);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      // der Klick, den Safari/Chrome nach einem Tipp schicken
+      await p.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); el && el.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerType: 'touch' })); }, [tx, yy]);
+      await p.waitForTimeout(400); }
+    const d2b = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
     if (!d1.sel || !/\d/.test(d1.t)) rot(`D: Finger ueber dem Chart zeigt keinen Tag (${JSON.stringify(d1)})`);
-    else if (!d2.sel || d2.t !== d1.t) rot(`D: nach dem Loslassen weg (${JSON.stringify(d2)})`);
-    else gruen(`D: Finger zieht ueber den Chart -> Spalte "${d1.t}", bleibt nach dem Loslassen`);
+    else if (d2.box || d2.sel || d2.t !== 'Next up') rot(`D: nach dem Loslassen nicht zurueck zu Next up (${JSON.stringify(d2)})`);
+    else if (d2b.sel || d2b.t !== 'Next up') rot(`D: Tipp haelt den Tag fest (${JSON.stringify(d2b)})`);
+    else gruen(`D: Finger zieht ueber den Chart -> Spalte "${d1.t}"; Loslassen und Tipp -> Info-Box weg, Next up`);
     await p.evaluate(() => pkModusSetzen('next')); await p.waitForTimeout(300);
     // D2 (789): Wischen mit kurzem senkrechten Anteil -> Browser schickt pointercancel, danach
     //   keine pointermove mehr; die Spalte muss trotzdem bis zum Endpunkt mitlaufen (wie der Tooltip)
@@ -271,7 +284,7 @@ const gruen = m => console.log('  ✓ ' + m);
   }
   await b.close();
   if (perr.length) rot('JS-Fehler: ' + perr.slice(0, 3).join(' | '));
-  if (GP_L || GP_K || GP_F || GP_V) { console.log(fehler ? `\nGegenprobe ok: ${fehler} Befund(e), wie erwartet rot.` : '\nGegenprobe FEHLGESCHLAGEN: Waechter bleibt gruen.'); process.exit(fehler ? 0 : 1); }
+  if (GP_L || GP_K || GP_F || GP_V || GP_O) { console.log(fehler ? `\nGegenprobe ok: ${fehler} Befund(e), wie erwartet rot.` : '\nGegenprobe FEHLGESCHLAGEN: Waechter bleibt gruen.'); process.exit(fehler ? 0 : 1); }
   console.log(fehler ? `\n✗ preiskarte: ${fehler} Befund(e)` : '\n✓ preiskarte: Aufbau, Pfeile, Spalte, Ausblenden, eigene Pfeile, Vergleich, Handy');
   process.exit(fehler ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
