@@ -487,7 +487,7 @@ function updCalCcySel(){
 }
 
 export {
-  evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
+  evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,nowHM,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
   fmtDayShort,fmtMonShort,fmtStamp,
   LOWER_IS_BETTER_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
   calTableHtml,calWindowDatesFor,updCalHighBtn,normCompactLevel,COMPACT_TITLES,applyCompactView,
