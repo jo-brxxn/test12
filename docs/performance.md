@@ -271,3 +271,12 @@ Kalender-Abgleich 131 → ~0, FF-Abgleich 93 → ~0, `indOverdueCycles` 63 → 2
 - **Sicherheitsnetze speichern nichts doppelt:** gleicher Inhalt = kein `setItem`; Sicherheitsnetz-Takte laufen über `requestIdleCallback`.
 - ⚠ Zustand, den eine Render-Funktion beim Start braucht, die VOR der Deklaration im Modul läuft: `var`, nicht `const`/`let` (TDZ).
 - Wächter: `check/minutentakt.js`.
+
+## 17. Gleiche Daten = ein Objekt, reine Rechnung einmal je Objekt (2026-11-29, VERSION-CHECK-834)
+
+- **Gemessen:** 774 `chartHist`-Reihen mit 125 Inhalten (Spiegel-Zeilen) liefen je Kopie kalt durch alle Score-Merker. Start bei 4x CPU 5.785 → 4.816 ms.
+- **Regel:** Eine Feed-Ableitung, die mehrere Zeilen gleich bekommen, wird EINMAL gebaut und als dasselbe (nie veränderte) Objekt zugewiesen. Reine Rechnungen darauf werden je Objekt gemerkt (`WeakMap`), die Merker je Zeile bleiben davor.
+- **Merker über Score-Werte nur begrenzt:** `mitScoreMerker(fn)` nur um reine Lese-Schleifen, in denen sich kein Score-Eingang ändert. Danach verworfen. Nie global, nie über Aufrufe hinweg.
+- **Kein Neurechnen im Sortier-Vergleich:** Werte vorher einmal je Element.
+- **Exaktheit mit fester Uhr prüfen** (`p.clock.setFixedTime`): Die Score-Rohwerte altern mit `Date.now`.
+- Wächter: `check/startrechnung.js`, dazu `check/scorediff.js` gegen `origin/main`.

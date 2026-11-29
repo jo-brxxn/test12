@@ -23638,3 +23638,41 @@ Nutzer (iPad-Foto Dashboard, EUR/AUD-Karte): *„Damit sich diese Karten dann ni
   - Gemessen: Karte 185 → 173 px (+ 2 Gameplan-Zeilen weniger).
 - **Wächter:** `check/tradegameplan.js` K, Gegenprobe `--gegenprobe-kurz` meldet rot.
 
+
+## 2026-11-29 — Startlast ohne doppelte Score-Arbeit, Scores bitgenau (VERSION-CHECK-834)
+
+Nutzer: *„beseitige auch diesen Performance Fehler, aber mach deine Arbeit maximal gut, sodass es nicht zu Kosten des Scores passiert. Zu keinem Zeitpunkt“*.
+
+**Gemessen vorher** (CPU 4x, 1180 px, Long Tasks der ersten ~11 s, abwechselnd alt/neu je 5 Läufe):
+- Median **5.785 ms**, Feeds fertig nach **4,46 s**.
+- Warmer Score-Durchlauf über alle 1.189 Indikatoren: **1,8 ms** (ungedrosselt). Teuer ist der KALTE erste Durchlauf nach den Feeds (`recomputeRubricAutoBias` 782 ms bei 4x).
+- `indScore` beim Start **81.691×**, `symScore` 2.652×.
+
+**Ursachen (gemessen, nicht vermutet):**
+- 774 `chartHist`-Reihen, aber nur **125 verschiedene Inhalte**. Die gespiegelten Makro-Zeilen der Nicht-FX-Assets tragen Kopien derselben USD-Reihen, und jede Kopie lief kalt durch Zyklus-, Lücken-, Überraschungs- und Marktrelevanz-Rechnung.
+- `indCycleIsGuess` sortierte dieselben Datumslisten wie `indCycleDaysCalc` ein zweites Mal.
+- `mktMovesFor` baute die Kurstabelle derselben Währung je Asset neu.
+- `recordScoreHist` + `jrSchnappschuss` rechneten jeden Indikator 3–4× (`indScoreParts`, `indScore`, `symScore`, `symScoreCmp`, `rubScoreByName`). Paar-Biases rechneten beide Assets je Paar.
+- `dashBiasDaten`: `symScoreCmp` im Sortier-Vergleich (~250 statt 43 Aufrufe).
+- `awaitingIndicators`: für jeden Indikator alle ~570 Termine geprüft, mit Datums-Parsen.
+- `korbReihe`: dieselben 7 Kurstabellen für jede der 8 Währungen.
+
+**Jetzt:**
+- `adoptChartHist`: gleicher Inhalt = **ein Array** (`_chartHistGleich`), fertige Reihe je Feed-Reihe einmal (`_adoptMerker`), JSON-Text je Array einmal (`chartHistJson`). Geprüft: `chartHist` und `historyFull` werden nach der Zuweisung nirgends verändert.
+- `js/score.js`: reine Rechnungen je Reihe (`reiheLuecken`, `_sigMerker`, `_mktHitMerker`), Kursbewegungen je Quell-Reihe. Die **Merker je Indikator bleiben unverändert davor**.
+- `mitScoreMerker(fn)`: Merker NUR für die Dauer reiner Lese-Schleifen (Score-History + Journal, Paar-Biases, Auto-Paare), danach verworfen. Dort ändert sich kein Score-Eingang.
+- `awaitingIndicators`: Termine einmal je Aufruf vorgefiltert, ein gemeinsamer Zeitpunkt. Bewusst **kein** Merker über Aufrufe (Kommentar dort: veraltete Kalender-Stände).
+- `dashBiasDaten` und `korbReihe`: Werte bzw. Tabellen einmal.
+- **Nicht angefasst, weil gewollt:** Boot-Bündelung, Journal-Sperre, Zahl der Neuberechnungen, `nachPreisFeed` (eigene Journal-Ursache „trend“), `SCORE_MODEL_VERSION` (kein Modellwechsel, ein Bump hätte die History als „anderes Modell“ markiert).
+
+**Nachher:** Median **4.816 ms (−17 %)**, Feeds fertig nach **3,71 s**. `indScore` 37.347× (−54 %). `renderDash` 72 → 40 ms, Sicherheits-Speichern 55 → 21 ms (ungedrosselt).
+
+**Score-Nachweis (zu keinem Zeitpunkt anders):**
+- Eigener Prüfstand mit eingefrorener Uhr und festem `Math.random`, drei Zeitpunkte (So 14:37, Do 09:05, Di 16:20), alt gegen neu. Byte-gleich: alle 1.189 Indikator-Teile, 215 Karten-, 43 Asset-, 28 Paar-Scores, Awaiting- und Stale-Listen, Dashboard- und Sidebar-Text, `fxpro_scorehist`, `fxpro_scorejournal`, Snapshot.
+- **Jeder während des Starts angezeigte Score** (~2.060 Wechsel): je Asset dieselbe Übergangsfolge, 0 Werte, die der alte Stand nie zeigte. Nur die Zahl identischer Neuzeichnungen vor den Feeds kann sich um eine verschieben.
+- `check/scorediff.js`: 0 von 43/215/42 verändert. `check/summarydiff.js`: 0 von 215 Kartentexten.
+- ⚠ **Messfalle:** Mit echter Uhr liefert schon der ALTE Code 50 ms später 568 andere Rohwerte (Alterung in Tagesbruchteilen), bei gleichen gerundeten Scores. Exaktheit deshalb immer mit fester Uhr prüfen.
+
+**Offen:** Nach dem Laden kosten die Filmstreifen der Asset-Symbole im Leerlauf Blöcke von 150–365 ms (4x). Das ist fast nur Dekodieren und Rastern der SVG-Streifen (Browser), lösbar nur über die Optik. `check/historie.js` meldet 3 Funde, beim alten Stand identisch (nicht von dieser Änderung).
+
+Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D rot.

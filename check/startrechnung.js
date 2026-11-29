@@ -1,0 +1,66 @@
+const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
+// ══ WAECHTER: STARTRECHNUNG OHNE DOPPELTE SCORE-ARBEIT, WERTE BITGENAU ═════
+// Pruefdurchgang 2026-11-28 (Nutzer: "beseitige auch diesen Performance Fehler,
+// aber so, dass es nicht zu Kosten des Scores passiert. Zu keinem Zeitpunkt").
+// GEMESSEN vorher (CPU 4x): Start 5.785 ms Long Tasks (Median), indScore 81.691x.
+// Ursachen: 774 chartHist-Reihen mit nur 125 Inhalten (gespiegelte Makro-Zeilen)
+// liefen je Kopie kalt durch alle Merker; recordScoreHist/Journal/Paare rechneten
+// jeden Indikator 3-4x; dashBiasDaten rechnete im Sortier-Vergleich.
+// Nachher: 4.816 ms, Score-Kette 37.347x.
+// Geprueft:
+//   A) Teilen ist unsichtbar: alle Indikator-Teile, Karten-, Asset-, Paar-Scores
+//      und Awaiting-Termine sind gleich, wenn jede Zeile ihre EIGENE Reihe bekommt
+//      (Kopien, alle Merker kalt) - und gleich innerhalb von mitScoreMerker.
+//   B) awaitingIndicators (vorgefilterte Termine) = indAwaitingEvent je Zeile ohne Vorfilter
+//   C) gleiche Reihen-Inhalte = ein Array (Zahl der Arrays = Zahl der Inhalte)
+//   D) Score-Kette beim Start hoechstens 50.000x (vorher 81.691)
+// Gegenprobe --gegenprobe: window.__gpOhneTeilen (alter Weg) -> C und D rot.
+const {chromium}=require(PW);
+const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
+const MAX_RECHNUNG=50000;
+(async()=>{
+  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});
+  const p=await ctx.newPage();const F=[],E=[];p.on('pageerror',e=>E.push(e.message));
+  // Feste Uhr: die Score-Teile altern mit Date.now (Decay in Tagesbruchteilen) - zwei
+  // Messungen mit echter Uhr unterscheiden sich schon durch die verstrichene Zeit.
+  if(!process.argv.includes('--echte-uhr'))await p.clock.setFixedTime(Date.now());
+  await p.addInitScript(gp=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}if(gp)window.__gpOhneTeilen=true;},GP);
+  const c=await ctx.newCDPSession(p);await c.send('Profiler.enable');await c.send('Profiler.startPreciseCoverage',{callCount:true,detailed:true});
+  await p.goto('http://127.0.0.1:'+PORT+'/index.html');
+  const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);await p.waitForTimeout(3000);
+  const {result}=await c.send('Profiler.takePreciseCoverage');await c.send('Profiler.stopPreciseCoverage');
+  let rechn=0;for(const s of result)if(/\/js\/score\.js/.test(s.url))for(const f of s.functions)if(f.functionName==='indScorePartsRechnen')rechn+=f.ranges[0].count;
+  const r=await p.evaluate(async()=>{
+    const SC=await import('/js/score.js');
+    const FXL=['USD','EUR','GBP','JPY','CHF','AUD','CAD','NZD'];
+    const fp=()=>JSON.stringify({
+      i:syms.map(s=>(s.rubrics||[]).map(r=>(r.indicators||[]).map(i=>{const q=SC.indScoreParts(i,r);const q2=SC.indScoreParts(i,r,s.id);return[SC.indScore(i,r),q.total,q.w,q.base,q.norm,!!q.stale,q2.total];}))),
+      s:syms.map(s=>[SC.symScore(s),SC.symScoreCmp(s)]),
+      p:(pairs||[]).map(x=>SC.pairScore(x.name)),
+      a:SC.awaitingIndicators()});
+    const arrs=new Set(),inh=new Set();
+    syms.forEach(s=>(s.rubrics||[]).forEach(r=>(r.indicators||[]).forEach(i=>{if(Array.isArray(i.chartHist)&&i.chartHist.length){arrs.add(i.chartHist);inh.add(JSON.stringify(i.chartHist));}})));
+    const geteilt=fp();
+    const imMerker=SC.mitScoreMerker(fp);
+    // B: Vorfilter gegen den Weg ohne Vorfilter
+    const ohneVor=[];syms.forEach(s=>{if(!FXL.includes(s.id))return;(s.rubrics||[]).forEach(r=>(r.indicators||[]).forEach(i=>{const e=SC.indAwaitingEvent(s.id,i);if(e)ohneVor.push(s.id+'|'+i.name+'|'+e.name+'|'+e.date);}));});
+    const mitVor=SC.awaitingIndicators().map(x=>x.sym+'|'+x.event+'|'+x.date).sort();
+    const ohneVorKurz=ohneVor.map(x=>{const t=x.split('|');return t[0]+'|'+t[2]+'|'+t[3];}).sort();
+    // A: jede Zeile eigene Kopie, alle Merker kalt
+    syms.forEach(s=>(s.rubrics||[]).forEach(r=>(r.indicators||[]).forEach(i=>{if(Array.isArray(i.chartHist))i.chartHist=i.chartHist.map(x=>x.slice());})));
+    SC.invalidateNormCache();
+    const kalt=fp();
+    return{gleichKalt:geteilt===kalt,gleichMerker:geteilt===imMerker,awGleich:JSON.stringify(mitVor)===JSON.stringify(ohneVorKurz),nAw:mitVor.length,arrs:arrs.size,inh:inh.size,len:geteilt.length};
+  });
+  await b.close();
+  if(!r.gleichKalt)F.push('A: Scores mit geteilten Reihen weichen von eigenen Kopien (kalte Merker) ab');
+  if(!r.gleichMerker)F.push('A: Scores innerhalb von mitScoreMerker weichen ab');
+  if(!r.awGleich)F.push('B: awaitingIndicators (Vorfilter) weicht von indAwaitingEvent ohne Vorfilter ab');
+  if(r.arrs!==r.inh)F.push(`C: ${r.arrs} chartHist-Arrays fuer ${r.inh} Inhalte - gleiche Reihen werden nicht geteilt`);
+  if(rechn>MAX_RECHNUNG)F.push(`D: Score-Kette beim Start ${rechn}x (Grenze ${MAX_RECHNUNG}, vorher 81.691)`);
+  if(E.length)F.push('Seitenfehler: '+E.slice(0,3).join(' | '));
+  if(process.argv.includes('--zeigen'))console.log(JSON.stringify(r),F);
+  if(GP){const ok=F.some(x=>/^C:/.test(x))&&F.some(x=>/^D:/.test(x));console.log(ok?`startrechnung --gegenprobe: ok (C+D gemeldet: ${r.arrs} Arrays, ${rechn}x)`:'startrechnung --gegenprobe: FEHLER - nicht gemeldet ('+F.join(' / ')+')');process.exit(ok?0:1);}
+  if(F.length){console.log('startrechnung: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
+  console.log(`startrechnung: ok (Score-Kette beim Start ${rechn}x, ${r.arrs} Reihen = ${r.inh} Inhalte, Werte geteilt = kalt = im Merker, ${r.nAw} Awaiting-Termine gleich)`);
+})().catch(e=>{console.log('startrechnung: FEHLER '+e.message);process.exit(1);});

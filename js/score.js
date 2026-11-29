@@ -288,6 +288,31 @@ function indCycleDays(ind){
       Object.defineProperty(ind,'_cycCacheSrc',{value:h,writable:true,enumerable:false,configurable:true});}catch(e){}
   return out;
 }
+// ── Reihen-Auswertung je chartHist-ARRAY (Pruefdurchgang 2026-11-28) ───────
+// Gemessen beim Start: 774 Reihen, aber nur 125 verschiedene Inhalte - die
+// gespiegelten Makro-Zeilen der Nicht-FX-Assets tragen dieselbe USD-Reihe.
+// adoptChartHist() fuehrt gleiche Inhalte seither als EIN Array; alles, was
+// nur von der Reihe abhaengt, wird hier einmal je Array gerechnet statt einmal
+// je Indikator. Die Merker je Indikator (_cycCache, _guessCache, _sigCache,
+// _mktWeightCache) bleiben unveraendert davor - nur die Rechnung darunter ist
+// geteilt. Reine Funktionen der (nie veraenderten) Reihe: gleiche Werte.
+const _reiheMerker=new WeakMap();
+function reiheLuecken(h){
+  let r=_reiheMerker.get(h);
+  if(r)return r;
+  const ds=h.map(e=>e&&e[0]).filter(Boolean).sort();
+  const gaps=[];
+  if(ds.length>=4){
+    for(let i=1;i<ds.length;i++){
+      const g=(tagMs(ds[i])-tagMs(ds[i-1]))/86400000;
+      if(isFinite(g)&&g>0&&g<400)gaps.push(g);
+    }
+  }
+  r={n:ds.length,gaps,med:null};
+  if(gaps.length>=3){const s2=gaps.slice().sort((a,b)=>a-b);r.med=s2[Math.floor(s2.length/2)];}
+  _reiheMerker.set(h,r);
+  return r;
+}
 function indCycleTextDays(ind){
   const t=String(ind.interval||'').toLowerCase();
   if(/week/.test(t))return 7;
@@ -337,29 +362,16 @@ function indCycleIsGuess(ind){
 function indCycleIsGuessRoh(ind){
   if(indCycleTextDays(ind))return false;            // Turnus steht am Indikator
   const h=Array.isArray(ind.chartHist)?ind.chartHist:[];
-  const ds=h.map(e=>e&&e[0]).filter(Boolean).sort();
-  if(ds.length>=4){
-    const gaps=[];
-    for(let i=1;i<ds.length;i++){
-      const g=(tagMs(ds[i])-tagMs(ds[i-1]))/86400000;
-      if(isFinite(g)&&g>0&&g<400)gaps.push(g);
-    }
-    if(gaps.length>=3)return false;                 // aus der eigenen Reihe gemessen
-  }
+  // (Luecken einmal je Reihe, reiheLuecken)
+  if(reiheLuecken(h).gaps.length>=3)return false;   // aus der eigenen Reihe gemessen
   return true;                                      // nur der Notnagel
 }
 function indCycleDaysCalc(ind,h){
-  const ds=h.map(e=>e&&e[0]).filter(Boolean).sort();
   const txt=indCycleTextDays(ind);
-  if(ds.length>=4){
-    const gaps=[];
-    for(let i=1;i<ds.length;i++){
-      const g=(tagMs(ds[i])-tagMs(ds[i-1]))/86400000;
-      if(isFinite(g)&&g>0&&g<400)gaps.push(g);
-    }
-    if(gaps.length>=3){
-      gaps.sort((a,b)=>a-b);
-      const med=gaps[Math.floor(gaps.length/2)];
+  const rl=reiheLuecken(h);
+  {
+    if(rl.gaps.length>=3){
+      const med=rl.med;
       // ⚠ Bugfix 2026-08-09: Reihen mit ZWEI Terminen je Periode (Vorab-
       // schaetzung und Endstand) haben abwechselnd kurze und lange
       // Abstaende - der Median landet dann auf dem KURZEN. Gemessen an EUR
@@ -418,6 +430,15 @@ function indSurpriseScale(ind){
   // indCycleDays weiter oben.
   const src=Array.isArray(ind.chartHist)?ind.chartHist:null;
   if(ind._sigCache!==undefined&&ind._sigCacheSrc===src)return ind._sigCache;
+  const out=src&&_sigMerker.has(src)?_sigMerker.get(src):indSurpriseScaleRoh(src);
+  if(src)_sigMerker.set(src,out);
+  try{Object.defineProperty(ind,'_sigCache',{value:out,writable:true,enumerable:false,configurable:true});
+      Object.defineProperty(ind,'_sigCacheSrc',{value:src,writable:true,enumerable:false,configurable:true});}catch(e){}
+  return out;
+}
+// Reine Rechnung des Massstabs aus der Reihe (einmal je Array, siehe reiheLuecken).
+const _sigMerker=new WeakMap();
+function indSurpriseScaleRoh(src){
   const h=src||[];
   const s=[];
   h.forEach(e=>{
@@ -432,8 +453,6 @@ function indSurpriseScale(ind){
     const mad=s.reduce((x,y)=>x+Math.abs(y-m),0)/s.length;
     if(isFinite(mad)&&mad>0)out=mad;
   }
-  try{Object.defineProperty(ind,'_sigCache',{value:out,writable:true,enumerable:false,configurable:true});
-      Object.defineProperty(ind,'_sigCacheSrc',{value:src,writable:true,enumerable:false,configurable:true});}catch(e){}
   return out;
 }
 // Wie gross war die AKTUELLE Ueberraschung, gemessen an der typischen
@@ -556,6 +575,12 @@ function mktMovesFor(symId){
   if(_mktMovesCache.feed!==PRICE_DATA_FEED)_mktMovesCache={feed:PRICE_DATA_FEED,m:{}};
   const sid=macroCcyFor(symId),key=sid+'|'+symId;
   if(key in _mktMovesCache.m)return _mktMovesCache.m[key];
+  // Das Ergebnis haengt nur an der Reihe, die priceSeriesFor waehlt (erst die
+  // Makro-Waehrung, sonst das Asset): einmal je Quelle statt je Asset
+  // (Pruefdurchgang 2026-11-28). Dieselbe Bedingung wie priceSeriesFor.
+  const _ok=id=>{const p=PRICE_DATA_FEED&&PRICE_DATA_FEED[id];return!!(p&&Array.isArray(p.series)&&p.series.length);};
+  const qk='Q|'+(_ok(sid)?sid:_ok(symId)?symId:'');
+  if(qk!=='Q|'&&(qk in _mktMovesCache.m))return(_mktMovesCache.m[key]=_mktMovesCache.m[qk]);
   let r=null;
   const ser=priceSeriesFor(sid)||priceSeriesFor(symId);
   if(ser&&ser.length>=60){
@@ -570,6 +595,7 @@ function mktMovesFor(symId){
     if(all.length>=40)r={moves,baseline:all.reduce((a,b)=>a+b,0)/all.length};
   }
   _mktMovesCache.m[key]=r;
+  if(qk!=='Q|')_mktMovesCache.m[qk]=r;
   return r;
 }
 function indMarketWeight(ind,symId){
@@ -580,7 +606,11 @@ function indMarketWeight(ind,symId){
   let out=1;
   if(h&&h.length>=NORM_MIN_OBS){
     const mm=mktMovesFor(symId);
-    if(mm){
+    // Gleiche Reihe + gleiche Kursbewegungen = gleiches Ergebnis (geteilt ueber
+    // die gespiegelten Zeilen, siehe reiheLuecken).
+    let mh=mm&&_mktHitMerker.get(h);
+    if(mh&&mh.has(mm)){out=mh.get(mm);}
+    else if(mm){
       const{moves,baseline}=mm;
       const hits=[];
       h.forEach(e=>{const d=e&&e[0];if(d&&moves[d]!=null)hits.push(moves[d]);});
@@ -590,12 +620,15 @@ function indMarketWeight(ind,symId){
         // doppelt so schwer wiegen, nicht zehnfach.
         out=Math.sqrt(Math.max(0.1,avg/baseline));
       }
+      if(!mh){mh=new Map();_mktHitMerker.set(h,mh);}
+      mh.set(mm,out);
     }
   }
   _mktWeightCache[key]={h,feed:PRICE_DATA_FEED,val:out};
   return out;
 }
 let _mktWeightCache={};
+const _mktHitMerker=new WeakMap();
 function invalidateNormCache(){_mktWeightCache={};_mktMovesCache={feed:undefined,m:{}};}
 // Gesamtfaktor, um 1,0 zentriert und geklemmt (siehe Kommentar oben).
 function indNormFactor(ind,symId,rub){
@@ -732,7 +765,7 @@ function staleIndicators(){
 // nur, dass etwas fehlt.
 const AWAIT_GRACE_H=6;      // Karenz nach dem Termin, bevor gemeldet wird
 const AWAIT_MAX_DAYS=45;    // aelter faellt ohnehin in die Altersgrenze
-function indAwaitingEvent(symId,ind){
+function indAwaitingEvent(symId,ind,_kand){
   if(!ind||SCORE_ZERO.has(stripPeriodSuffix(ind.name).base))return null;
   const{base,period}=stripPeriodSuffix(ind.name);
   const matcher=IND_EVENT_MATCHERS[base];
@@ -740,16 +773,24 @@ function indAwaitingEvent(symId,ind){
   const ccy=macroCcyFor(symId);
   if(!ccy)return null;
   const have=(ind.research&&ind.research.date)||'';
-  const now=Date.now();
+  // _kand (nur aus awaitingIndicators): die schon nach Zeitfenster vorgefilterten
+  // Termine EINES Zeitpunkts fuer alle Indikatoren des Durchlaufs - dieselben
+  // Bedingungen wie unten, nur einmal statt je Indikator (Pruefdurchgang 2026-11-28).
+  const now=_kand?_kand.now:Date.now();
   let best=null;
-  (calEvts||[]).forEach(ev=>{
+  (_kand?_kand.l:(calEvts||[])).forEach(ev=>{
     if(ev.actual)return;                         // Wert ist da - kein Fall
-    if(!evtMatchesSym(ev,ccy)||!matcher(ev.name,ccy))return;
-    if(period){const evp=periodLabel(ev.name);if(evp&&evp!==period)return;}
-    const t=new Date(ev.date+'T'+(ev.time&&/^\d/.test(ev.time)?ev.time:'12:00')).getTime();
+    // Pruefdurchgang 2026-11-28: das Zeitfenster ZUERST (alle Bedingungen sind reine
+    // UND-Filter, die Reihenfolge aendert das Ergebnis nicht) - es sortiert fast alle
+    // ~570 Termine aus, bevor Waehrung/Muster je Indikator getestet werden. Die
+    // Umrechnung Datum+Uhrzeit -> ms einmal je Text (gleiche Rechnung, tagMs-Muster);
+    // KEIN Merker ueber Aufrufe hinweg fuer das Ergebnis (siehe awaitingIndicators).
+    const t=tagMs(ev.date+'T'+(ev.time&&/^\d/.test(ev.time)?ev.time:'12:00'));
     if(isNaN(t))return;
     if(now-t<AWAIT_GRACE_H*3600e3)return;        // noch nicht faellig/zu frisch
     if(now-t>AWAIT_MAX_DAYS*864e5)return;
+    if(!evtMatchesSym(ev,ccy)||!matcher(ev.name,ccy))return;
+    if(period){const evp=periodLabel(ev.name);if(evp&&evp!==period)return;}
     // ⚠ Zeitzonen (782, Nutzer-Foto 2026-11-20: JPY GDP "AWAITING" obwohl der Wert da war): Forex Factory
     // fuehrt "Prelim GDP q/q" am 15.11. 18:50 New York = 16.11. 00:50 Berlin, unser Feed-Wert traegt das
     // UTC-Datum 15.11. Der reine Datumsvergleich ("2026-11-16" > "2026-11-15") hielt denselben Release fuer
@@ -767,14 +808,25 @@ function indAwaitingEvent(symId,ind){
 // Veraltungs-Fehler, der heute erst beim Fairness-Faktor gefixt wurde:
 // nach einer Aenderung an calEvts lieferte sie den alten Stand. Kein
 // Gewinn gegen ein echtes Risiko - deshalb rausgelassen.
+function awaitingKandidaten(){
+  const now=Date.now(),l=[];
+  (calEvts||[]).forEach(ev=>{
+    if(ev.actual)return;
+    const t=tagMs(ev.date+'T'+(ev.time&&/^\d/.test(ev.time)?ev.time:'12:00'));
+    if(isNaN(t)||now-t<AWAIT_GRACE_H*3600e3||now-t>AWAIT_MAX_DAYS*864e5)return;
+    l.push(ev);
+  });
+  return{now,l};
+}
 function awaitingIndicators(){
   const out=[];
+  const _kand=awaitingKandidaten();   // je Aufruf neu - kein Merker ueber Aufrufe (s.o.)
   (syms||[]).forEach(s=>{
     if(!FX.includes(s.id))return;               // Non-FX spiegelt nur
     (s.rubrics||[]).forEach(r=>{
       if(!IND_AUTO_RUBS.includes(r.name))return;
       (r.indicators||[]).forEach(i=>{
-        const ev=indAwaitingEvent(s.id,i);
+        const ev=indAwaitingEvent(s.id,i,_kand);
         if(!ev)return;
         out.push({sym:s.id,name:indName(i),event:ev.name,date:ev.date,
           days:Math.max(0,Math.round((Date.now()-new Date(ev.date+'T12:00').getTime())/864e5)),
@@ -844,7 +896,30 @@ function m28Roh(ind,rub,symId,ohne,sid){
 // dem 2-Year, 10-Year Yield auf insgesamt 1"). Liegt eine Zeile in mehreren Deckeln (FX: 2Y auch im
 // Block "Rate expectations" mit dem Yield Gap), gilt der STAERKSTE Schnitt.
 const DECKEL_ALLE=[{id:'yields',name:'Yields (2Y + 10Y)',namen:['2Y Bond Yield','10Y Bond Yield'],max:1}];
+// ── Begrenzter Score-Merker (Pruefdurchgang 2026-11-28) ─────────────────────
+// NUR fuer die Dauer einer reinen Lese-Schleife (Score-History + Journal-Schnappschuss
+// in recordScoreHist), danach sofort verworfen. Dort wurde jeder Indikator 3-4x
+// gerechnet (indScoreParts, indScore, symScore, symScoreCmp, rubScoreByName).
+// Innerhalb des Blocks aendert sich kein Score-Eingang -> derselbe Wert, kein
+// veralteter Stand ueber den Block hinaus. Ausserhalb: unveraendert jedes Mal neu.
+let _spMerker=null;
+function mitScoreMerker(fn){
+  // window.__gpOhneTeilen: Gegenprobe check/startrechnung.js (alter Weg ohne Merker)
+  if(_spMerker||(typeof window!=='undefined'&&window.__gpOhneTeilen))return fn();
+  _spMerker=new Map();
+  try{return fn();}finally{_spMerker=null;}
+}
 function indScoreParts(ind,rub,symId,ohneAltersgrenze){
+  if(!_spMerker)return indScorePartsRechnen(ind,rub,symId,ohneAltersgrenze);
+  let m=_spMerker.get(ind);if(!m){m=new Map();_spMerker.set(ind,m);}
+  let mr=m.get(rub);if(!mr){mr=new Map();m.set(rub,mr);}
+  const k=(symId===undefined?'u':symId===null?'n':'s'+String(symId))+'|'+String(ohneAltersgrenze);
+  if(mr.has(k))return mr.get(k);
+  const v=indScorePartsRechnen(ind,rub,symId,ohneAltersgrenze);
+  mr.set(k,v);
+  return v;
+}
+function indScorePartsRechnen(ind,rub,symId,ohneAltersgrenze){
   const sid=m28Fx(rub,symId);
   const roh=i=>sid?m28Roh(i,rub,symId,ohneAltersgrenze,sid):indScorePartsRoh(i,rub,symId,ohneAltersgrenze);
   const p=roh(ind);
@@ -2045,7 +2120,7 @@ export {
   SCORE_NORM_MIN,SCORE_NORM_MAX,NORM_MIN_OBS,DECAY_HALFLIFE_CYCLES,
   indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indDecayWeight,indMarketWeight,_mktWeightCache,
   invalidateNormCache,indNormFactor,indNormBreakdown,IND_STALE_CYCLES,indOverdueCycles,indIsStale,staleIndicators,AWAIT_GRACE_H,
-  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,roundSc,indScore,fmtScNum,scoreInfoIndRow,
+  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
   scoreInfoTotalRow,indSurpriseStats,indHalfLifeDays,dqNum,openDataQuality,openScoreInfoRub,openScoreInfoSym,symStrengthSectionHtml,
   countActiveInds,openScoreInfoPair,indTrendAdjMag,rubScore,symScore,scoreColor,scoreBias,scoreBadge,
   _animPrev,animChanges,flipNotes,flipRankRows,carryStufe,pairCarryAdj,carryDetails,carryRegelText,_rateStufenCache,rateSteps,

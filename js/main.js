@@ -964,7 +964,7 @@ import {
   SCORE_NORM_MIN,SCORE_NORM_MAX,NORM_MIN_OBS,DECAY_HALFLIFE_CYCLES,
   indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indDecayWeight,indMarketWeight,_mktWeightCache,
   invalidateNormCache,indNormFactor,indNormBreakdown,IND_STALE_CYCLES,indOverdueCycles,indIsStale,staleIndicators,AWAIT_GRACE_H,
-  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,roundSc,indScore,fmtScNum,scoreInfoIndRow,
+  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
   scoreInfoTotalRow,indSurpriseStats,indHalfLifeDays,dqNum,openDataQuality,openScoreInfoRub,openScoreInfoSym,symStrengthSectionHtml,
   countActiveInds,openScoreInfoPair,indTrendAdjMag,rubScore,symScore,scoreColor,scoreBias,scoreBadge,
   _animPrev,animChanges,flipNotes,flipRankRows,carryStufe,pairCarryAdj,carryDetails,carryRegelText,_rateStufenCache,rateSteps,
@@ -3108,24 +3108,53 @@ function adoptFeedHistory(ind,f){
 // Forecast kann pro Punkt null sein (nicht jedes Release hat einen).
 function adoptChartHist(ind,f,curatedForecast){
   if(!f||!Array.isArray(f.historyFull)||!f.historyFull.length)return false;
-  const pts=f.historyFull.map(h=>[String((h&&h[0])||'').slice(0,10),parseNumLike(h&&h[1]),h&&h[2]!=null?parseNumLike(h[2]):null]).filter(p=>p[1]!=null);
-  if(!pts.length)return false;
-  // Bugreport 2026-07-20 (Audit-Agent, CAD "GDP Growth QoQ q/q"): liefert
-  // der rohe Feed fuer GENAU das aktuelle Release keinen Forecast, aber
-  // applyIndDataFeed() hat via indResearchEntry() einen kuratierten
-  // Fallback-Forecast gefunden (der auf der Karte selbst in
-  // ind.research.forecast landet) - dann denselben Fallback auch auf den
-  // letzten Chart-Punkt anwenden, sonst zeigt die Karte einen Forecast, den
-  // der Chart nicht hat (raw historyFull kennt den kuratierten Fallback
-  // nicht, der wird erst weiter unten in applyIndDataFeed() berechnet).
-  const last=pts[pts.length-1];
-  // ⚠ 782 (Nutzer-Foto 2026-11-20, GBP M4: Chart leer, Hover zeigt Werte): der kuratierte Forecast kommt als
-  // TEXT ("0.3%") - unumgewandelt machte er Min/Max des Charts zu NaN, alle Balken bekamen y/height NaN.
-  // Wie jeder andere Punkt durch parseNumLike.
-  if(last&&last[0]===f.date&&last[2]==null&&curatedForecast!=null){const cf=parseNumLike(curatedForecast);if(cf!=null&&isFinite(cf))last[2]=cf;}
-  if(JSON.stringify(ind.chartHist||[])===JSON.stringify(pts))return false;
-  ind.chartHist=pts;
+  // Pruefdurchgang 2026-11-28: die fertige Reihe haengt nur an (historyFull, date,
+  // kuratierter Forecast) - einmal je Feed-Reihe bauen statt je gespiegelter Zeile
+  // (774 Aufrufe, 125 Reihen). historyFull wird nirgends veraendert (nur gelesen).
+  if(!_chartHistGleich){_chartHistGleich=new Map();_chartHistJsonMerker=new WeakMap();_adoptMerker=new WeakMap();}
+  const mm=_adoptMerker.get(f.historyFull);
+  let geteilt,js;
+  if(mm&&mm.date===f.date&&mm.cf===curatedForecast&&!window.__gpOhneTeilen){geteilt=mm.pts;js=mm.js;}
+  else{
+    const pts=f.historyFull.map(h=>[String((h&&h[0])||'').slice(0,10),parseNumLike(h&&h[1]),h&&h[2]!=null?parseNumLike(h[2]):null]).filter(p=>p[1]!=null);
+    if(!pts.length)return false;
+    // Bugreport 2026-07-20 (Audit-Agent, CAD "GDP Growth QoQ q/q"): liefert
+    // der rohe Feed fuer GENAU das aktuelle Release keinen Forecast, aber
+    // applyIndDataFeed() hat via indResearchEntry() einen kuratierten
+    // Fallback-Forecast gefunden (der auf der Karte selbst in
+    // ind.research.forecast landet) - dann denselben Fallback auch auf den
+    // letzten Chart-Punkt anwenden, sonst zeigt die Karte einen Forecast, den
+    // der Chart nicht hat (raw historyFull kennt den kuratierten Fallback
+    // nicht, der wird erst weiter unten in applyIndDataFeed() berechnet).
+    const last=pts[pts.length-1];
+    // ⚠ 782 (Nutzer-Foto 2026-11-20, GBP M4: Chart leer, Hover zeigt Werte): der kuratierte Forecast kommt als
+    // TEXT ("0.3%") - unumgewandelt machte er Min/Max des Charts zu NaN, alle Balken bekamen y/height NaN.
+    // Wie jeder andere Punkt durch parseNumLike.
+    if(last&&last[0]===f.date&&last[2]==null&&curatedForecast!=null){const cf=parseNumLike(curatedForecast);if(cf!=null&&isFinite(cf))last[2]=cf;}
+    js=JSON.stringify(pts);
+    // Gleicher Inhalt = dasselbe Array (Pruefdurchgang 2026-11-28): 774 Reihen, 125 Inhalte -
+    // die Score-Merker je Reihe (js/score.js reiheLuecken) rechnen dann einmal statt je Kopie.
+    // Sicher, weil chartHist nach der Zuweisung nirgends veraendert wird (nur gelesen/kopiert).
+    geteilt=window.__gpOhneTeilen?null:_chartHistGleich.get(js);   // Gegenprobe: jede Zeile eigene Reihe
+    if(!geteilt){
+      if(_chartHistGleich.size>4000)_chartHistGleich.clear();
+      _chartHistGleich.set(js,pts);_chartHistJsonMerker.set(pts,js);geteilt=pts;
+    }
+    _adoptMerker.set(f.historyFull,{date:f.date,cf:curatedForecast,pts:geteilt,js});
+  }
+  if(chartHistJson(ind.chartHist||[])===js)return false;
+  ind.chartHist=geteilt;
   return true;
+}
+
+// JSON-Text einer chartHist-Reihe, einmal je Array (die Reihe aendert sich nie an Ort und Stelle).
+// var: adoptChartHist laeuft beim Start vor dieser Zeile (Modul-Reihenfolge, TDZ).
+var _chartHistGleich,_chartHistJsonMerker,_adoptMerker;
+function chartHistJson(h){
+  if(!_chartHistJsonMerker)return JSON.stringify(h);
+  let j=_chartHistJsonMerker.get(h);
+  if(j===undefined){j=JSON.stringify(h);if(h.length)_chartHistJsonMerker.set(h,j);}
+  return j;
 }
 // Fortschritt Richtung 2-Schritt-Trend: zaehlt die zusammenhaengenden,
 // gleichgerichteten Schritte am ENDE der Historie (max. 2 = Trend aktiv).
@@ -9862,6 +9891,7 @@ function preisReiheLang(id){
 // Schluss-zu-Schluss (|C - C_vorher|).
 const KORB_NAME={USD:'USD Basket',EUR:'EUR Basket',GBP:'GBP Basket',CHF:'CHF Basket',JPY:'JPY Basket',CAD:'CAD Basket',AUD:'AUD Basket',NZD:'NZD Basket'};
 const _korbMemo=new Map();
+var _korbKarten=[null,null];   // var: Aufruf beim Start vor dieser Zeile moeglich (TDZ)
 function korbReihe(id,lang){
   if(!FX.includes(id))return null;
   const quelle=lang?preisReiheLang:priceSeriesFor;
@@ -9872,7 +9902,14 @@ function korbReihe(id,lang){
   // Yen pro 100 JPY (Marktkonvention, wie JXY) - sonst laege der JPY-Korb
   // bei ~0,7 und die Rundung fraesse Genauigkeit. Ein fester Faktor aendert
   // keine Richtung und keine Rendite.
-  const karten=andere.map(c=>{const s=quelle(c);const f=c==='JPY'?Math.log(100):0;const mp=new Map();(Array.isArray(s)?s:[]).forEach(e=>{const v=+e[1];if(e&&v>0&&isFinite(v))mp.set(String(e[0]).slice(0,10),Math.log(v)+f);});return[c,mp];});
+  // Pruefdurchgang 2026-11-28: die 7 Kurstabellen sind fuer alle 8 Koerbe dieselben
+  // (haengen nur an Feed + lang) - einmal je Feed-Stand statt je Waehrung bauen.
+  const kk=lang?1:0;let karten=_korbKarten[kk];
+  if(!karten||karten.pd!==PRICE_DATA_FEED||karten.ph!==(lang?PRICE_HIST:null)){
+    karten={pd:PRICE_DATA_FEED,ph:lang?PRICE_HIST:null,k:andere.map(c=>{const s=quelle(c);const f=c==='JPY'?Math.log(100):0;const mp=new Map();(Array.isArray(s)?s:[]).forEach(e=>{const v=+e[1];if(e&&v>0&&isFinite(v))mp.set(String(e[0]).slice(0,10),Math.log(v)+f);});return[c,mp];})};
+    _korbKarten[kk]=karten;
+  }
+  karten=karten.k;
   let r=null;
   if(karten.every(([,mp])=>mp.size)){
     const tage=[...karten[0][1].keys()].filter(d=>karten.every(([,mp])=>mp.has(d))&&!istWochenende(d)).sort();
@@ -13894,13 +13931,15 @@ function recomputeAllSymBiases(){
 
 // Keep every pair's bias in sync with the underlying currency/asset biases
 function recomputeAllPairBiases(){
-  pairs.forEach(p=>{
+  // Begrenzter Score-Merker (js/score.js mitScoreMerker): hier wird nur p.bias gesetzt,
+  // kein Score-Eingang - jedes Asset einmal statt je Paar neu gerechnet (2026-11-28).
+  mitScoreMerker(()=>pairs.forEach(p=>{
     const parts=p.name.split('/');if(parts.length!==2)return;
     const codeToId={'XAU':'GOLD','XAG':'SILVER','XPT':'PLATINUM','XCU':'COPPER','IRON':'IRONORE','JP225':'NIKKEI','US2000':'RUSSELL','WTI':'OIL','XNG':'NATGAS','BTC':'BTC','SOL':'SOL','ETH':'ETH'};
     const bSym=syms.find(s=>s.id===(codeToId[parts[0]]||parts[0]));
     const qSym=syms.find(s=>s.id===(codeToId[parts[1]]||parts[1]));
     if(bSym&&qSym)p.bias=autoPairBias(p.name);
-  });
+  }));
 }
 
 // A manual click on a rubric's bias buttons (setRubBias) should only stick
@@ -14929,7 +14968,8 @@ function syncAutoPairCats(){
     pairs.forEach(p=>{if(p.catId===nodirCat.id)p.catId=setupCat.id;});
     pairCats=pairCats.filter(c=>c.id!==nodirCat.id);
   }
-  FX_PAIRS.forEach(name=>{
+  // Begrenzter Score-Merker: nur Paare/Kategorien werden geschrieben, kein Score-Eingang.
+  mitScoreMerker(()=>FX_PAIRS.forEach(name=>{
     const bias=autoPairBias(name);
     const p=pairs.find(x=>x.name===name);
     if(p){
@@ -14937,7 +14977,7 @@ function syncAutoPairCats(){
     }else{
       pairs.push({id:uid(),name,bias,catId:setupCat.id,entry:'',entryTrigger:'',sl:'',tp:'',rr:'',size:'',notes:'',_open:false});
     }
-  });
+  }));
 }
 
 function openAddPair(prefCatName){
@@ -18601,7 +18641,11 @@ function dashKatSetzen(karte,k){
 }
 function dashKatLeiste(karte,akt){return`<div class="db-kat" role="group" aria-label="Filter by category">${DASH_KATS.map(([k,l])=>`<button class="perf-win db-kat-b${k===akt?' on':''}" aria-pressed="${k===akt}" onclick="dashKatSetzen('${karte}','${k}')">${l}</button>`).join('')}</div>`;}
 function dashBiasDaten(){
-  const sc=s=>symScoreCmp(s);
+  // Je Asset EINMAL rechnen (Pruefdurchgang 2026-11-28): sc lief im Sortier-Vergleich
+  // ~250-mal statt 43-mal. Gleicher Zustand = gleicher Wert; Sortierung und Anzeige
+  // nutzen damit garantiert dieselbe Zahl.
+  const _m=new Map();
+  const sc=s=>{let v=_m.get(s);if(v===undefined){v=symScoreCmp(s);_m.set(s,v);}return v;};
   const alle=syms.filter(s=>DASH_KLASSEN.some(([k])=>assetCls(s.id)===k)&&dashKatPasst(s.id,dashBiasKat)).sort((a,b)=>sc(b)-sc(a));
   return{sc,alle,mx:Math.max(1,...alle.map(s=>Math.abs(sc(s))))};
 }
@@ -19017,6 +19061,11 @@ function scoreHistAufzeichenbar(){
 function recordScoreHist(){
   if(!scoreHistAufzeichenbar())return;
   const t=todayStr();let changed=false;
+  // Begrenzter Score-Merker nur fuer diese Lese-Schleife + den Journal-Schnappschuss
+  // (js/score.js mitScoreMerker, Pruefdurchgang 2026-11-28): gleiche Werte, je
+  // Indikator einmal statt 3-4x gerechnet. Schreiben/Cloud danach ausserhalb.
+  let jrNeu=false;
+  mitScoreMerker(()=>{
   scoreAssets().forEach(id=>{
     const sym=syms.find(s=>s.id===id);if(!sym)return;
     const tot=symScoreCmp(sym);
@@ -19064,8 +19113,8 @@ function recordScoreHist(){
   // der letzte Eintrag eines Tages per Konstruktion auf dem aufgezeichneten
   // Wert endet. Es entscheidet selbst, ob es aktiv ist (erst nach dem ersten
   // vollstaendigen Feed-Durchlauf, nie mitten in einem) - siehe journal.js.
-  let jrNeu=false;
   try{jrNeu=jrErfassen();}catch(e){jrNeu=false;}
+  });
   if(changed||jrNeu){
     if(changed){try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}
     // scoreHist liegt ausserhalb von snap() (siehe Kommentar oben), daher
