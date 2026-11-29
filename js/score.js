@@ -1852,6 +1852,9 @@ function fxRefCount(){
 // 23 Assets) lagen GBYIELD 5,0 statt 5,1, CAYIELD -2,2 statt -2,3 und
 // AUYIELD -5,8 statt -5,9 daneben. 4 Stellen sind fuer ein Ergebnis auf
 // 1 Stelle exakt (Fehler < 0,001) und bleiben im Score-Fenster lesbar.
+// ⚠ Korrektur 2026-11-29: "exakt" gilt NICHT an einer x,x5-Kante - AAPL/META/TSLA
+// 9,11 x 0,7958 = 7,2497 -> 7,2, mit dem ungerundeten Faktor ~7,2501 -> 7,3. Nutzer-
+// Entscheidung: die 4-Stellen-Rundung bleibt Modell (check/scorenachrechnung.js rechnet sie mit).
 function symCmpFactor(sym){
   const n=symTrackedCount(sym);
   if(!n)return 1;

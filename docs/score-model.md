@@ -926,3 +926,9 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 - Wochen 1–2 einer Serie zählen wie bisher; Netto-Positionierung bleibt 0 (Anzeige)
 - Score-Fenster: Zeile *3rd+ week in a row same direction → 0*; `cotRegelText`; `JR_MODELL_NOTIZ` 44
 - Wächter `check/regeln.js` (Tabelle mit Serie + Serie unabhängig aus dem Verlauf nachgerechnet)
+
+
+## Fairness-Faktor: 4-Stellen-Rundung ist Modell (Nutzer-Entscheidung 2026-11-29)
+
+- `symCmpFactor` rundet auf 4 Stellen. An einer x,x5-Kante kann das den Vergleichs-Score um 0,1 kippen (AAPL/META/TSLA: 9,11 × 0,7958 = 7,2497 → 7,2, ungerundet 7,3). Das bleibt so.
+- `check/scorenachrechnung.js` rechnet dieselbe Rundung nach.

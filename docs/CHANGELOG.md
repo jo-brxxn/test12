@@ -23685,3 +23685,4 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - `check/historie.js`: 3 Funde, bei `origin/main` identisch.
   - (I) kam vom lokalen Test-Umweg (`route.continue()` ging ins Netz). Mit Umweg-Korrektur grün.
   - (G2) und (H1) sind Test-Drift seit „Net Bullish/Bearish Positioning“ in `SCORE_ZERO`: Die Gegenprobe benutzt diese 0-Zeile als Hebel. `histIndBeitragAm` gibt für sie 0 statt „–“ zurück (SCORE_ZERO-Zweig vor dem Laufender-Zustand-Zweig, `js/main.js` ~1836). Offen, nicht Teil der Performance-Arbeit.
+- **Entscheidung 2026-11-29 (Nutzer):** „App bleibt, Wächter angleichen“. `check/scorenachrechnung.js` rechnet den Faktor auf 4 Stellen wie die App. CMP-RUNDUNG meldet nur noch Abweichungen jenseits dieser Rundung (eine 2-Stellen-Doppelrundung läge bei bis zu 0,45). Der Kommentar bei `symCmpFactor` ist korrigiert. Kein Score geändert (scorediff 0/43/215/42).
