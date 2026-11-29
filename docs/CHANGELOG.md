@@ -23775,3 +23775,30 @@ Nutzer: *„Ok entfern die wehenden Flaggen also das Wehen und diesen Schimmer d
 - Wächter: `check/symbole.js` A/B neu (flach, kein Wehen/Glanz/Film, keine Animation an Symbolen, steht still per Pixel, Union Jack rot in allen vier Vierteln; Gegenprobe = alter Zuschnitt). `check/performance.js` E = „Symbole stehen still“. `check/filmgroesse.js` gelöscht.
 - **Gemessen nachher** (CPU 4x, je 3 Läufe alt/neu): Long Tasks nach den Feeds 1.053–1.346 → **111–137 ms**. Start gesamt 5.060–5.700 → **2.726–3.047 ms** (das Bauen der Filme beim Laden entfällt). WebKit zeichnet Flaggen, Union Jack und Ahornblatt gleich.
 - Grün: symbole (+4 Gegenproben), performance (+ Gegenprobe SMIL), leerlauf, dashboard, uebergang, html, kopfleiste, markenicons, logo, cards, kartentitel, hierarchie.
+
+## 2026-11-29 — Nebeneinander = symmetrisch (VERSION-CHECK-839)
+
+Nutzer (Screenshot: Schere neben der Zeitraum-Leiste 3M|6M|1Y…): *„Ich will das Elemente nebeneinander immer symmetrisch sind und nicht so verschoben wie auf dem Screenshot beheben das überall wo es so ist“*.
+
+**Reproduziert und gemessen:**
+- Schere `.br-sch` fest **28 px**, Zeitraum-Leiste `.zp` **34 px** (28 + 2×2 Innen + 2×1 Rand). Die Zeilen `.ab-rgs`/`.ind-hist-range-bar` richteten oben aus → Mitte **3 px** versetzt. Betrifft Asset-Seite (2×), Data, Trends.
+- Handy 390 px, Asset-Seite: Leiste zweizeilig (**64 px**, 252 px gebraucht, 238 da) → **18 px** versetzt.
+
+**Fehlerklasse gesucht** (Scanner über alle 21 Seiten + Asset-Seiten, 1180 und 390 px, jedes Paar von Bedienelementen in einer Flex-Zeile):
+- Carry „Rate differential vs price“: Paar-Auswahl 34 px neben 2Y|10Y 28 px.
+- Kalender-Zeile: Glocke 13 px neben × 15 px.
+- (i) 21 px neben größeren Knöpfen, überall mittig. Das ist laut Design-Regel „Info-i kleiner“ gewollt und bleibt.
+
+**Jetzt:**
+- Die Schere steht in einer eigenen `.zp`-Hülle (`brushSchereHtml`, `.br-huelle`): 34 px, gleicher Rand und Grund wie die Leiste. Der Knopf darin bleibt 28 px.
+  - ⚠ Erster Entwurf: Knopf selbst 34 px. Den meldete `check/designregeln.js` E (Höhenstufe S = 28 für Zeitraum-Knöpfe/Reiter), deshalb die Hülle.
+- Zeilen `align-items:center`.
+- Carry: 2Y|10Y ebenso in einer `.zp`-Hülle (34 px) neben der 34-px-Auswahl.
+- Kalender: Glocke 15 px wie das ×, ihre Trefferfläche bleibt 36 px (15 + 2×10,5).
+  - ⚠ Erster Entwurf mit 16-px-Box: Trefferflächen ragten in die Nachbarzeile (`designregeln` F).
+- Handy: Leiste einzeilig. ≤ 480 px Innenabstand 5 px. ≤ 380 px Mindestbreite 26 statt 28 und 1 px Abstand; gemessen bei 360 px 220 px gebraucht, 208 da.
+- Gemessen nachher: 360/375/390 px Leiste 34 px hoch, Schere bündig.
+
+**Regel** (`docs/design-system.md`): Bedienelemente nebeneinander = gleiche Mitte und gleiche Höhe. Ausnahme ist nur das (i), das kleiner ist, aber mittig sitzt.
+
+**Wächter:** `check/symmetrie.js`, 2.583 Paare auf 24 Ansichten × 3 Breiten. Die Gegenprobe (alte Schere) wird rot.

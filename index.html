@@ -7700,6 +7700,27 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 .ctyp-ic svg{display:block}
 .ab-rgs .zp>.ab-rg,.ab-rgs>.ab-rg,.tr-sws>.ab-rg{padding-left:7px;padding-right:7px}
 .ab-rgs{gap:4px;flex-wrap:nowrap}
+/* ═══ NEBENEINANDER = SYMMETRISCH (Nutzer 2026-11-29, Screenshot Schere neben 3M|6M|1Y) ═══
+   "Ich will das Elemente nebeneinander immer symmetrisch sind und nicht so verschoben".
+   GEMESSEN: Schere 28 px neben der Zeitraum-Leiste .zp 34 px (28 + 2x2 Innen + 2x1 Rand), beide
+   oben ausgerichtet -> 3 px versetzt; Handy, Leiste zweizeilig (64 px) -> 18 px. Asset-Seite,
+   Data, Trends. Wurzel: feste 28 px + Zeile ohne Mitte. Jetzt: Schere so hoch wie die Leiste
+   (34 = Standardhoehe der Bedienelemente), rund mit Rand/Grund der Leiste, Zeilen mittig.
+   Waechter: check/symmetrie.js. */
+.ab-rgs,.ind-hist-range-bar,.histp-range{align-items:center}
+/* Die Schere steht in einer eigenen .zp-Huelle (brushSchereHtml) - gleiche 34 px, gleicher Rand
+   und Grund wie die Zeitraum-Leiste; der Knopf darin bleibt 28 px (Hoehenstufe S). Carry: 2Y|10Y
+   ebenso in einer .zp-Huelle neben der 34-px-Auswahl. */
+.br-huelle{flex:none}
+/* Kalender-Zeile: Glocke (13 px) neben x (15 px) -> beide 15 px hoch, mittig; die Trefferflaeche
+   der Glocke bleibt 36 px (15 + 2x10,5 statt 13 + 2x11,5). */
+.cal-alert-btn{height:15px;display:inline-flex;align-items:center;justify-content:center}
+.cal-alert-btn::after{top:-10.5px!important;bottom:-10.5px!important}
+/* Handy: Zeitraum-Leiste der Asset-Seite brach auf 2 Zeilen (gemessen 390 px: 252 px gebraucht,
+   238 da) -> 64 px hoch neben der 34-px-Schere. Knopf-Innenabstand schmal 5 statt 7 px. */
+@media (max-width:480px){.ab-rgs .zp>.ab-rg{padding-left:5px;padding-right:5px}}
+/* <= 380 px (gemessen 360: 220 px gebraucht, 208 da - Mindestbreite 28 je Knopf): 26 px + 1 px Abstand. */
+@media (max-width:380px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{min-width:26px;padding-left:3px;padding-right:3px}}
 .chart-leiste-l .tr-sws{margin:0;gap:4px;flex-wrap:nowrap}
 .ab-tile-sub{font:600 var(--fs-2xs)/1.2 var(--ff-text);color:var(--t3);margin:-8px 0 10px 28px}  /* 28 px = Symbol + Abstand: unter dem Titeltext */
 /* R11 Trends: Fokus statt Knaeuel (Paket C, Nutzerwahl "Staerkste 3 +
@@ -8443,11 +8464,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-838 - Flaggen flach und scharf (Vektor, Rand, runde Ecken), kein Wehen/Glanz/Film, Union Jack mit roten Diagonalen, offizielles Ahornblatt, Metall-Glanz/Oel-Tropfen/Index-Linie still"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-839 - Nebeneinander symmetrisch: Schere in eigener 34-px-Huelle wie die Zeitraum-Leiste, mittig; Carry 2Y|10Y in Leiste neben der Auswahl; Kalender-Glocke = x; Handy-Leiste einzeilig"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-838</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-839</span>
     </span>
   </div>
   <div class="hdr-r">

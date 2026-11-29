@@ -21145,7 +21145,9 @@ let brScharf=null;
 function brushSchereHtml(key){
   if(!BRUSH[key])return'';
   const an=brScharf===key;
-  return`<button class="ind-hist-range-btn br-sch${an?' on':''}" data-brk="${escH(key)}" onclick="brushSchere('${escJH(key)}')" aria-pressed="${an}" aria-label="Select a span in the chart" title="${an?'Drag in the chart to select the span (tap again to cancel)':'Select a span: tap, then drag in the chart'}">${icn('scissors',15)}</button>`;
+  // In derselben Huelle wie die Zeitraum-Leiste (.zp, 34 px): beide gleich hoch, gleiche Mitte,
+  // der Knopf selbst bleibt S-Stufe 28 px (Nutzer 2026-11-29 "nebeneinander symmetrisch").
+  return`<span class="zp br-huelle"><button class="ind-hist-range-btn br-sch${an?' on':''}" data-brk="${escH(key)}" onclick="brushSchere('${escJH(key)}')" aria-pressed="${an}" aria-label="Select a span in the chart" title="${an?'Drag in the chart to select the span (tap again to cancel)':'Select a span: tap, then drag in the chart'}">${icn('scissors',15)}</button></span>`;
 }
 function brushScharfSetzen(key){
   brScharf=key||null;
@@ -27557,7 +27559,7 @@ function spreadCardHtml(){
   const basen=[...new Set(paare.map(p=>p.split('/')[0]))];
   const sel=`<select class="btn" onchange="setSpreadPair(this.value)" title="Pick a pair" style="cursor:pointer">${
     basen.map(bz=>`<optgroup label="${escH(bz)}">${paare.filter(p=>p.startsWith(bz+'/')).map(p=>`<option value="${escH(p)}"${p===spreadPair?' selected':''}>${escH(p)}</option>`).join('')}</optgroup>`).join('')}</select>`;
-  const ten=['2Y','10Y'].map(t=>`<button class="hl-tab${spreadTenor===t?' on':''}" onclick="setSpreadTenor('${t}')">${t}</button>`).join('');
+  const ten='<span class="zp" role="group" aria-label="Tenor">'+['2Y','10Y'].map(t=>`<button class="hl-tab${spreadTenor===t?' on':''}" onclick="setSpreadTenor('${t}')">${t}</button>`).join('')+'</span>';   // in der 34-px-Leiste wie die Auswahl daneben (2026-11-29)
   const kopf=`<div class="cot-card-title">Rate differential vs price${iBtn('spread')}
       <span style="margin-left:auto;display:flex;gap:5px;align-items:center">${sel}${ten}</span></div>`;
   if(serie.length<10)return`<div class="cot-card" style="margin-top:12px">${kopf}

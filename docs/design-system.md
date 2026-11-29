@@ -2156,3 +2156,13 @@ Nutzer: *„Das neue Design, wo der Zeitfilter so zusammengefasst ist … setz d
 - **Keine Zeitfilter** und deshalb ohne Pille: Ansichtsschalter wie Candles | Line oder Month | Past (`.ctyp`) und Kategorie-Filter (`.db-kat`).
 - Geprüft von `check/zeitfilter.js` (ZEIT-PILLE), Gegenprobe `--gegenprobe-pille`.
 
+
+
+## Nebeneinander = symmetrisch (Nutzer-Regel 2026-11-29)
+
+*„Ich will das Elemente nebeneinander immer symmetrisch sind und nicht so verschoben“*.
+- Bedienelemente in EINER Zeile (Knöpfe, Leisten, Auswahl, Felder): **gleiche Mitte** und **gleiche Höhe** (Standard 34 px).
+- Zeilen mit Bedienelementen: `align-items:center`.
+- Ausnahme: das (i) (`.info-b`/`.rinfo`) ist bewusst kleiner, sitzt aber mittig.
+- Eine Leiste darf neben einem Einzelknopf nicht umbrechen (Handy: Innenabstand/Mindestbreite verkleinern, nicht zweizeilig).
+- Geprüft von `check/symmetrie.js` (1180/390/360 px).
