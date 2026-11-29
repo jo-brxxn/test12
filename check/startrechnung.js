@@ -14,6 +14,8 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 //   B) awaitingIndicators (vorgefilterte Termine) = indAwaitingEvent je Zeile ohne Vorfilter
 //   C) gleiche Reihen-Inhalte = ein Array (Zahl der Arrays = Zahl der Inhalte)
 //   D) Score-Kette beim Start hoechstens 50.000x (vorher 81.691)
+//   E) ECHTE Uhr, zweite Seite: 100 Runden ueber ~15 s - gerundete Scores (Indikator,
+//      Karte, Asset, Vergleich, Paar) + Awaiting mit Merker = ohne Merker = kalte Kopien.
 // Gegenprobe --gegenprobe: window.__gpOhneTeilen (alter Weg) -> C und D rot.
 const {chromium}=require(PW);
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
@@ -52,7 +54,20 @@ const MAX_RECHNUNG=50000;
     const kalt=fp();
     return{gleichKalt:geteilt===kalt,gleichMerker:geteilt===imMerker,awGleich:JSON.stringify(mitVor)===JSON.stringify(ohneVorKurz),nAw:mitVor.length,arrs:arrs.size,inh:inh.size,len:geteilt.length};
   });
+  // E) echte Uhr
+  const p2=await ctx.newPage();
+  await p2.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
+  await p2.goto('http://127.0.0.1:'+PORT+'/index.html');await wartenBisDatenDa(p2);
+  const e2=await p2.evaluate(async N=>{const SC=await import('/js/score.js');
+    const fp=()=>JSON.stringify([syms.map(s=>(s.rubrics||[]).map(r=>[SC.rubScore(r),(r.indicators||[]).map(i=>SC.indScore(i,r))])),syms.map(s=>[SC.symScore(s),SC.symScoreCmp(s)]),(pairs||[]).map(x=>SC.pairScore(x.name)),SC.awaitingIndicators().map(a=>a.sym+a.event+a.date)]);
+    let diff=0;for(let k=0;k<N;k++){
+      const a=SC.mitScoreMerker(fp);window.__gpOhneTeilen=true;const b2=SC.mitScoreMerker(fp);window.__gpOhneTeilen=false;if(a!==b2)diff++;
+      if(k%25===0){const alt=new Map();syms.forEach(s=>(s.rubrics||[]).forEach(r=>(r.indicators||[]).forEach(i=>{if(Array.isArray(i.chartHist)){alt.set(i,i.chartHist);i.chartHist=i.chartHist.map(x=>x.slice());}})));SC.invalidateNormCache();
+        if(fp()!==a)diff++;alt.forEach((v,i)=>{i.chartHist=v;});SC.invalidateNormCache();}
+      await new Promise(r=>setTimeout(r,150));}
+    return diff;},100);
   await b.close();
+  if(e2)F.push(`E: mit echter Uhr ${e2} Runde(n), in denen gerundete Scores/Awaiting je nach Weg abweichen`);
   if(!r.gleichKalt)F.push('A: Scores mit geteilten Reihen weichen von eigenen Kopien (kalte Merker) ab');
   if(!r.gleichMerker)F.push('A: Scores innerhalb von mitScoreMerker weichen ab');
   if(!r.awGleich)F.push('B: awaitingIndicators (Vorfilter) weicht von indAwaitingEvent ohne Vorfilter ab');
@@ -62,5 +77,5 @@ const MAX_RECHNUNG=50000;
   if(process.argv.includes('--zeigen'))console.log(JSON.stringify(r),F);
   if(GP){const ok=F.some(x=>/^C:/.test(x))&&F.some(x=>/^D:/.test(x));console.log(ok?`startrechnung --gegenprobe: ok (C+D gemeldet: ${r.arrs} Arrays, ${rechn}x)`:'startrechnung --gegenprobe: FEHLER - nicht gemeldet ('+F.join(' / ')+')');process.exit(ok?0:1);}
   if(F.length){console.log('startrechnung: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
-  console.log(`startrechnung: ok (Score-Kette beim Start ${rechn}x, ${r.arrs} Reihen = ${r.inh} Inhalte, Werte geteilt = kalt = im Merker, ${r.nAw} Awaiting-Termine gleich)`);
+  console.log(`startrechnung: ok (Score-Kette beim Start ${rechn}x, ${r.arrs} Reihen = ${r.inh} Inhalte, Werte geteilt = kalt = im Merker, ${r.nAw} Awaiting-Termine gleich, echte Uhr 100 Runden gleich)`);
 })().catch(e=>{console.log('startrechnung: FEHLER '+e.message);process.exit(1);});

@@ -23676,3 +23676,12 @@ Nutzer: *„beseitige auch diesen Performance Fehler, aber mach deine Arbeit max
 **Offen:** Nach dem Laden kosten die Filmstreifen der Asset-Symbole im Leerlauf Blöcke von 150–365 ms (4x). Das ist fast nur Dekodieren und Rastern der SVG-Streifen (Browser), lösbar nur über die Optik. `check/historie.js` meldet 3 Funde, beim alten Stand identisch (nicht von dieser Änderung).
 
 Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D rot.
+
+### Nachtrag 834 — Nachweis erweitert, Rest-Funde geklärt (2026-11-29)
+
+- **15 eingefrorene Zeitpunkte** alt gegen neu (darunter 23:59:30/00:00:30 Berlin, Monatswechsel 01.12. 00:02, Montag 07:55, Release-Minuten 14:30/14:31, bis zu 29 Awaiting-Einträge): überall 0 Abweichungen in allen Score-Teilen, Listen, Texten, History, Journal, Snapshot. Angezeigte Übergänge je Asset gleich, 0 nie gezeigte Werte.
+- **Echte Uhr:** 200 Runden über 35 s, gerundete Scores (Indikator, Karte, Asset, Vergleich, Paar) + Awaiting mit Merker = ohne Merker = kalte Kopien. Fest im Wächter als `check/startrechnung.js` E (100 Runden).
+- `check/scorenachrechnung.js` rot mit `CMP AAPL/META/TSLA: mine 7.3 app 7.2`. Bei `origin/main` **zeilengleich**, also nicht von 834. Ursache ist eine Doppelrundungs-Kante seit Modell 21: `symCmpFactor` rundet auf 4 Stellen (0,7958), 9,11 × 0,7958 = 7,2497 → 7,2. Der Wächter rechnet mit dem genauen Faktor (~7,2501 → 7,3). Der Kommentar „4 Stellen sind … exakt“ gilt an einer x,x5-Grenze nicht. **Offen, Nutzer-Entscheidung**: App-Rundung beibehalten (Wächter angleichen) oder genauer Faktor (Score-Änderung, Modell-Bump).
+- `check/historie.js`: 3 Funde, bei `origin/main` identisch.
+  - (I) kam vom lokalen Test-Umweg (`route.continue()` ging ins Netz). Mit Umweg-Korrektur grün.
+  - (G2) und (H1) sind Test-Drift seit „Net Bullish/Bearish Positioning“ in `SCORE_ZERO`: Die Gegenprobe benutzt diese 0-Zeile als Hebel. `histIndBeitragAm` gibt für sie 0 statt „–“ zurück (SCORE_ZERO-Zweig vor dem Laufender-Zustand-Zweig, `js/main.js` ~1836). Offen, nicht Teil der Performance-Arbeit.
