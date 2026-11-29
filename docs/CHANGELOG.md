@@ -23754,3 +23754,24 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - **B1 transitiv:** `check/zeitfrei.js` verfolgt jede Funktion, die eine gemerkte Rechnung aufruft oder als Wert weitergibt, über `score.js`, `main.js`, `calendar.js`, `data-feeds.js`, `event-matchers.js`, `constants.js`, `journal.js`. Ohne Parser (CI hat keinen), bewusst übervorsichtig. Lokal deklarierte Namen verdecken gleichnamige Funktionen wie in JS; erster Entwurf ohne das: 15 Fehlalarme über `c`/`avg`/`sc`. Gegenprobe `--gegenprobe-tief` (Uhr in `tagMs`, nur indirekt erreicht) wird rot.
 - **B2 statisch:** kein Schreibzugriff auf `chartHist`/`historyFull` in `js/*.js`, direkt oder über Alias-Variable. Gegenprobe `--gegenprobe-schreib` wird rot. Zusätzlich zur Laufzeit eingefroren (`check/unveraendert.js`).
 - **Erster Dashboard-Aufbau** (CPU 4x, 412 ms): 257 ms HTML-Aufbau des ganzen Dashboards (Browser, erstes Bild), Scores 42 ms (kalt, je Asset einmal), Benachrichtigungen 48 ms (davon 35 ms einmaliger Aufbau des New-York-Formats in `cotNyParts`). **Keine Doppelarbeit mehr.** Weniger ginge nur über weniger Inhalt im ersten Bild, also eine sichtbare Änderung.
+
+## 2026-11-29 — Flaggen flach und scharf, keine Bewegung an Asset-Symbolen (VERSION-CHECK-838)
+
+Nutzer: *„Ok entfern die wehenden Flaggen also das Wehen und diesen Schimmer der da drüber geht aber mach die Flaggen in besserer Auflösung also das die schöner aussehen. Und such wo es noch so Animationen gibt“*.
+
+**Wahl des Nutzers** (Rückfrage): Flaggen flach + feiner Rand. Vektor + bessere Details. Zusätzlich weg: Glanz auf Gold/Silber/BTC/SOL, Öl-Tropfen, Index-Linie. Flugzeug-Licht der Weltkugel und LIVE-Punkt bleiben.
+
+**Gefunden** (Dauer-Animationen auf allen 21 Seiten): `aiFilm` (Symbol-Filme: 8 Flaggen, Gold/Silber/BTC/SOL, Öl, 5 Indizes), `globeJetBlink` (Weltkugel), `hlbBlink` (LIVE-Punkt). Sonst nichts Dauerhaftes.
+
+**Gemessen vorher** (dpr 2): Flaggen 24×16 px wirken weich. Der Filmstreifen ist ein gerastertes Bild, dazu Falten-Schattierung, Glanz und Wellen-Zuschnitt.
+
+**Jetzt:**
+- Flagge = Motiv im abgerundeten Zuschnitt `#aiFlagR` + Rand `.ai-rim`, direkt als Vektor.
+- Film-System komplett entfernt (`aiFilm*`, `aiWellenPfad`, `AI_WELLE_*`, Vorlagen `#aiWave`/`#aiFoldG`/`#aiShadeG`/`#aiSheenG`/`#aiRim`, CSS, Diagnose `#diag=film/flagge`).
+- Metall-Glanz-Element aus GOLD/SILVER/BTC/SOL entfernt. Seiten-Wisch-Flagge mit gleichen Ecken.
+- **Union Jack:** Die roten Diagonalen fehlten fast ganz (Zuschnitt auf den falschen Vierteln, im weichen Film nicht erkennbar). Jetzt offizielle Konstruktion: versetzt, Breite 4/30 der Höhe, Zuschnitt `#aiUjT`. Gilt auch für AUD/NZD.
+- **Ahornblatt:** offizielle Form statt 26-Punkte-Näherung.
+- Einstellungs-Zeile „Asset symbols“ entfernt. Sammelschalter ohne Asset-Teil. `assetAnimEnabled` bleibt ohne Wirkung für den Abgleich mit alten Geräten.
+- Wächter: `check/symbole.js` A/B neu (flach, kein Wehen/Glanz/Film, keine Animation an Symbolen, steht still per Pixel, Union Jack rot in allen vier Vierteln; Gegenprobe = alter Zuschnitt). `check/performance.js` E = „Symbole stehen still“. `check/filmgroesse.js` gelöscht.
+- **Gemessen nachher** (CPU 4x, je 3 Läufe alt/neu): Long Tasks nach den Feeds 1.053–1.346 → **111–137 ms**. Start gesamt 5.060–5.700 → **2.726–3.047 ms** (das Bauen der Filme beim Laden entfällt). WebKit zeichnet Flaggen, Union Jack und Ahornblatt gleich.
+- Grün: symbole (+4 Gegenproben), performance (+ Gegenprobe SMIL), leerlauf, dashboard, uebergang, html, kopfleiste, markenicons, logo, cards, kartentitel, hierarchie.

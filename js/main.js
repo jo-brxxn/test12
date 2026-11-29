@@ -230,7 +230,7 @@ function aiDefsSvg() {
   const syms = [];
   // ⚠ Weiss in Flaggen leicht getoent (Nutzer 2026-09-23: bei JPY war "die
   // flaggenfarbe gleich dem Hintergrund also sieht man den Grossteil nicht").
-  // Zusammen mit dem feinen Rand (.ai-rim) - Nutzerwahl "Kombi aus beidem".
+  // Zusammen mit dem feinen Rand (.ai-rim, seit 2026-11-29 ein gerades Rechteck).
   const aiTint = t => t.replace(/fill="#fff(fff)?"/gi, `fill="${AI_FLAG_WHITE}"`);
   for (const id in AI_FLAGS) syms.push(`<symbol id="ai-${id}" viewBox="0 0 36 24">${aiTint(AI_FLAGS[id])}</symbol>`);
   // Gezeichnete Fassung je Flagge (#ai-USD-g ...) fuer Wisch und Kopf-Band.
@@ -240,28 +240,10 @@ function aiDefsSvg() {
   for (const id in AI_INDEX_ACCENT) syms.push(`<symbol id="ai-${id}" viewBox="0 0 36 24">${AI_MARKEN[id] || aiIndex(AI_INDEX_ACCENT[id])}</symbol>`);
   return `<svg id="aiDefs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>
-      <clipPath id="aiUjA"><path d="M18,0 H36 V12 H18Z M0,12 H18 V24 H0Z"/></clipPath>
-      <clipPath id="aiUjB"><path d="M0,0 H18 V12 H0Z M18,12 H36 V24 H18Z"/></clipPath>
+      <clipPath id="aiUjT" clipPathUnits="userSpaceOnUse"><path d="M18,12 h18 v12 z v12 h-18 z h-18 v-12 z v-12 h18 z"/></clipPath>
       <clipPath id="aiBarClip"><path d="M8.2,9.6 h19.6 l2.6,9.4 h-24.8Z M10.6,5.4 h14.8 l2.4,4.2 h-19.6Z"/></clipPath>
       <clipPath id="aiCoinClip"><circle cx="18" cy="12" r="9.4"/></clipPath>
-      <clipPath id="aiWave" clipPathUnits="userSpaceOnUse"><path d="${aiWellenPfad(0)}"/></clipPath>
-      <linearGradient id="aiFoldG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${AI_WELLE_L}" y2="0" spreadMethod="repeat">
-        <stop offset="0" stop-color="#000" stop-opacity=".09"/>
-        <stop offset=".5" stop-color="#fff" stop-opacity=".14"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".09"/>
-      </linearGradient>
-      <path id="aiRim" d="${aiWellenPfad(0)}" fill="none" vector-effect="non-scaling-stroke"/>
-      <linearGradient id="aiSheenG" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-        <stop offset=".45" stop-color="#fff" stop-opacity=".42"/>
-        <stop offset=".55" stop-color="#fff" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="aiShadeG" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#000" stop-opacity=".30"/>
-        <stop offset=".18" stop-color="#000" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity="0"/>
-      </linearGradient>
+      <clipPath id="aiFlagR" clipPathUnits="userSpaceOnUse"><rect width="36" height="24" rx="2.4"/></clipPath>
     </defs>
     <symbol id="aiUJ" viewBox="0 0 36 24">${aiTint(AI_UNION_JACK)}</symbol>
     <symbol id="aiUJg" viewBox="0 0 36 24">${aiGezeichnet(aiTint(AI_UNION_JACK))}</symbol>
@@ -269,37 +251,13 @@ function aiDefsSvg() {
   </svg>`;
 }
 
-// ══ WEHENDE FLAGGE (Neubau 2026-09-23) ══════════════════════════════════
-// Nutzer: "wenn die sich bewegt entstehen weisse Luecken im Bild und die
-// animation muss cleaner sein und nicht so abgehakt".
-// URSACHE (gemessen, Standbilder bei t=0/400/900 ms): die Flagge war in 4
-// bzw. 10 senkrechte Streifen zerschnitten, jeder Streifen wurde EINZELN
-// verschoben, gedreht und gestaucht. An jeder Streifengrenze brachen dadurch
-// Muster und Kanten ab - die US-Streifen stufig, das Schweizer Kreuz in
-// versetzte Stuecke gerissen, die Unterkante ein Saegezahn mit Luecken. Mit
-// 4 Streifen bei kleinen Icons war die Welle zudem sichtbar in Stufen.
-// JETZT: die Flagge bleibt EIN Stueck. Es bewegt sich nur ihr Umriss
-// (Clip-Welle) und ein Faltenschatten, der im selben Takt ueber den Stoff
-// laeuft. ⚠ Seit 2026-10-03 laeuft das NICHT mehr live (SMIL in den Defs),
-// sondern als vorberechneter FILMSTREIFEN - siehe "FILMSTREIFEN" unten.
-// Die Welle schneidet nur NACH INNEN (Ober- und Unterkante wandern gemeinsam
-// um hoechstens AI_WELLE_A): nach aussen gaebe es keinen Stoff, der Umriss
-// liefe ins Leere.
-const AI_WELLE_L = 24, AI_WELLE_T = 1.8, AI_WELLE_A = 1.5, AI_WELLE_PUNKTE = 37;
+// ══ FLAGGEN: flach, scharf, still (Nutzer 2026-11-29) ══════════════════════
+// Nutzer: "entfern die wehenden Flaggen also das Wehen und diesen Schimmer der da
+// drueber geht aber mach die Flaggen in besserer Aufloesung". Gewaehlt: flach +
+// feiner Rand, direkt als Vektor (vorher Filmstreifen-Bild, auf Retina weich).
+// Welle, Falten, Glanz, Schlagschatten und das ganze Film-System sind entfernt
+// (Geschichte: docs/CHANGELOG.md 2026-09-23 / 2026-10-03 / 2026-11-29).
 const AI_FLAG_WHITE = '#EEF2F8';
-function aiWellenPfad(phase) {
-  const top = [], bot = [];
-  for (let i = 0; i < AI_WELLE_PUNKTE; i++) {
-    const x = 36 * i / (AI_WELLE_PUNKTE - 1);
-    // Amplitude waechst von der Stange (links, 0) zur freien Kante.
-    const a = AI_WELLE_A * Math.pow(x / 36, 1.2);
-    const sn = Math.sin(2 * Math.PI * (x / AI_WELLE_L - phase));
-    top.push(`${x.toFixed(2)},${(a * (1 + sn) / 2).toFixed(3)}`);
-    bot.push(`${x.toFixed(2)},${(24 - a * (1 - sn) / 2).toFixed(3)}`);
-  }
-  return 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + ' Z';
-}
-
 const AI_FLAG_IDS = Object.keys(AI_FLAGS);
 
 // Die <symbol>-Sammlung darf erst in den Body, wenn es einen gibt. Ein Icon
@@ -313,213 +271,6 @@ function aiEnsureDefs() {
   document.body.insertAdjacentHTML('afterbegin', aiDefsSvg());
 }
 
-// ══ FILMSTREIFEN: Dauerbewegung ohne Arbeit pro Bild (2026-10-03) ═════════
-// Nutzer: "die Animationen werden nur ganz am Anfang einmal geladen dann nur
-// wiederholt das ist nicht anspruchsvoll. Bau das besser".
-// GEMESSEN vorher (Chromium, Asset-Seite, 4 s Leerlauf): 1439 ms Hauptthread
-// (Paint 520, PrePaint 280, Layerize 204, Layout 135) - bei EINEM sichtbaren
-// Symbol. Selbst mit ALLEN Symbolen ausgeblendet noch 557 ms: die SMIL-Welle
-// und die CSS-Animationen lagen in den GETEILTEN Vorlagen (#aiDefs) und
-// liefen dort fuer sich weiter; jeder Takt zog die Render-Pipeline der ganzen
-// Seite mit (Layout der <use>-Kopien, Layerize ueber alle Ebenen). Beides aus:
-// 33 ms. Im Seiten-Wisch bei 4x gedrosselter CPU: Median 50 ms je Bild statt 17.
-// JETZT: jede Bewegung wird EINMAL als senkrechter Streifen aus Einzelbildern
-// gebaut (SVG-Bild, 30 Bilder/s) - aus DENSELBEN Quellen wie vorher: Welle
-// und Falten aus aiWellenPfad/AI_WELLE_*, Glanz/Tropfen/Metallglanz/Index-
-// Linie aus den CSS-Keyframes (aiFilmTabellen tastet sie ab, statt sie
-// nachzubauen). Danach schiebt nur noch die GPU den Streifen um je ein Bild
-// weiter (transform + steps()) - auf dem Hauptthread passiert pro Bild NICHTS.
-// Alle Symbole laufen auf der gemeinsamen Uhr (negative animation-delay aus
-// performance.now()), ein Neuzeichnen der Seite setzt sie also nicht zurueck.
-// Die Vorlagen (#aiDefs) enthalten seither keine einzige Animation mehr; das
-// statische Symbol darunter zeigt die Ruhelage (AUS-Schalter, Fallback).
-// ⚠ Einzige Abweichung: der Flaggen-Glanz laeuft in 3,6 s statt 3,4 s, damit
-// Welle (2 x 1,8 s) und Glanz in EINEN Zyklus passen (sonst 30,6 s = 918 Bilder).
-const AI_FILM_FPS = 30, AI_FILM_RAND = 2;     // Rand in px um das Symbol: Platz fuer den Schatten
-const _aiFilme = new Map(), _aiFilmBereit = new Set();
-let _aiTab = null;
-// Tastet die CSS-Keyframes einmal ab (pausierte Animationen auf einer
-// unsichtbaren Probe, danach wieder entfernt) - so stimmt der Film exakt mit
-// dem CSS ueberein, auch dort, wo CSS still interpoliert (aiTick-Deckkraft).
-function aiFilmTabellen() {
-  if (_aiTab) return _aiTab;
-  const d = document.createElement('div');
-  d.className = 'ai-probe';
-  d.style.cssText = 'position:fixed;left:-400px;top:0;width:36px;height:24px;visibility:hidden;pointer-events:none';
-  d.innerHTML = '<svg viewBox="0 0 36 24" width="36" height="24"><rect class="ai-sheen" width="14" height="24"/>'
-    + '<path class="ai-drip" d="M18,3 L19,5 L17,5Z"/><path class="ai-sheen-el" d="M2,22 L10,2 L14,2Z"/>'
-    + '<path class="ai-tick" d="M6.4,16.4 L29.6,6.6"/><circle class="ai-tick-dot" cx="29.6" cy="6.6" r="1.5"/></svg>';
-  document.body.appendChild(d);
-  const tab = {};
-  try {
-    for (const k of ['ai-sheen', 'ai-drip', 'ai-sheen-el', 'ai-tick', 'ai-tick-dot']) {
-      const el = d.querySelector('.' + k), a = el.getAnimations()[0];
-      if (!a) { tab[k] = null; continue; }
-      a.pause();
-      const dauer = a.effect.getComputedTiming().duration;
-      tab[k] = { dauer, probe: t => {
-        a.currentTime = ((t % dauer) + dauer) % dauer;
-        const cs = getComputedStyle(el);
-        return { tf: cs.transform, to: cs.transformOrigin, op: +cs.opacity, dash: parseFloat(cs.strokeDashoffset) || 0, r: parseFloat(cs.r) };
-      } };
-    }
-    // Einmal fuer alle Bilder auslesen, damit die Probe sofort wieder weg kann.
-    const reihe = (k, dauer, n, f) => tab[k] ? Array.from({ length: n }, (_, i) => tab[k].probe(i * dauer / n * (f || 1))) : null;
-    const flagDauer = 2 * AI_WELLE_T * 1000, nF = Math.round(flagDauer / 1000 * AI_FILM_FPS);
-    const s = tab['ai-sheen'];
-    _aiTab = {
-      flagge: { dauer: flagDauer, n: nF, glanz: reihe('ai-sheen', flagDauer, nF, s ? s.dauer / flagDauer : 1) },
-    };
-    for (const [art, k, k2] of [['oel', 'ai-drip'], ['metall', 'ai-sheen-el'], ['index', 'ai-tick', 'ai-tick-dot']]) {
-      if (!tab[k]) continue;
-      const dauer = tab[k].dauer, n = Math.round(dauer / 1000 * AI_FILM_FPS);
-      _aiTab[art] = { dauer, n, a: reihe(k, dauer, n), b: k2 ? reihe(k2, dauer, n) : null };
-    }
-  } finally { d.remove(); }
-  return _aiTab;
-}
-function aiFilmArt(id) {
-  if (AI_FLAG_IDS.indexOf(id) !== -1) return 'flagge';
-  if (AI_MARKEN[id]) return null;   // eigene Symbole stehen still (kein Kurs-Strich zum Animieren)
-  if (AI_INDEX_ACCENT[id]) return 'index';
-  const sym = AI_SYMBOLS[id] || '';
-  if (sym.indexOf('ai-drip') !== -1) return 'oel';
-  if (sym.indexOf('ai-sheen-el') !== -1) return 'metall';
-  return null;
-}
-// CSS-transform (Matrix) samt transform-origin als SVG-Attribut.
-function aiTfAttr(w) {
-  if (!w || !w.tf || w.tf === 'none') return '';
-  const o = (w.to || '0 0').split(' ').map(parseFloat);
-  const m = w.tf.replace(/^matrix\(|\)$/g, '');
-  return o[0] || o[1] ? `translate(${o[0]} ${o[1]}) matrix(${m}) translate(${-o[0]} ${-o[1]})` : `matrix(${m})`;
-}
-// Alles, worauf ein Vorlagen-Element per href/url(#..) verweist, mitnehmen.
-function aiFilmDefs(startIds) {
-  const ser = new XMLSerializer(), da = new Set(), teile = [];
-  const nimm = id => {
-    if (da.has(id)) return; da.add(id);
-    const el = document.querySelector('#aiDefs [id="' + id + '"]'); if (!el) return;
-    const txt = ser.serializeToString(el);
-    teile.push(txt);
-    for (const m of txt.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) nimm(m[1]);
-  };
-  startIds.forEach(nimm);
-  return teile.join('');
-}
-// Film fuer EIN Symbol in EINER Hoehe (px, ganzzahlig): Blob-URL eines
-// senkrechten SVG-Streifens, Bild k um k*Abstand nach unten versetzt.
-function aiFilm(id, h) {
-  const art = aiFilmArt(id);
-  if (!art || !Number.isInteger(h)) return null;
-  // '|alt' nur mit Gegenprobe-Schalter: alter und neuer Aufbau aus DENSELBEN Tabellen in einer
-  // Seite (check/filmgroesse.js - WebKit tastet die Tabellen nicht reproduzierbar ab).
-  const key = id + '|' + h + (window.__gpWelleDoppelt ? '|alt' : '');
-  if (_aiFilme.has(key)) return _aiFilme.get(key);
-  let f = null;
-  try {
-    const T = aiFilmTabellen()[art];
-    if (!T) throw new Error('keine Abtastung fuer ' + art);   // -> null, zwischengespeichert
-    const sk = h / 24, mu = AI_FILM_RAND / sk, Pu = 24 + 2 * mu, w = Math.round(h * 1.5 * 10) / 10;
-    let defs, bild;
-    // Pruefdurchgang 2026-11-29: jede Welle steht EINMAL in den defs (id wp<j>), Zuschnitt
-    // und Kontur verweisen per <use> darauf. Vorher stand derselbe Pfad zweimal je Bild, und
-    // Bild k und k+n/2 tragen dieselbe Welle (ph = 2t mod 1): 279 KB SVG je Flaggen-Film,
-    // ~3/4 davon Wiederholung - jeder Film wird als eigenes SVG-Dokument geparst (CPU 4x
-    // 100-150 ms je Film). Geometrie identisch: derselbe Pfadtext aus aiWellenPfad.
-    const _wl = new Map(); let _wdefs = '';
-    const _wid = welle => { let j = _wl.get(welle); if (j === undefined) { j = _wl.size; _wl.set(welle, j); _wdefs += `<path id="wp${j}" d="${welle}" vector-effect="non-scaling-stroke"/>`; } return j; };
-    if (art === 'flagge') {
-      // Welle/Falten wie bisher: eine Wellenlaenge (AI_WELLE_L) je AI_WELLE_T,
-      // im Film zwei Wellen je Zyklus. Schatten = .ai-flag (drop-shadow 0 .5px 1px).
-      defs = aiFilmDefs(['ai-' + id, 'aiFoldG', 'aiShadeG', 'aiSheenG'])
-        + `<filter id="fS" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="${(0.5 / sk).toFixed(3)}" stdDeviation="${(0.5 / sk).toFixed(3)}" flood-color="rgb(15,25,40)" flood-opacity=".3"/></filter>`;
-      bild = k => {
-        const t = k / T.n, ph = (2 * t) % 1, welle = aiWellenPfad(ph);
-        const g = T.glanz ? T.glanz[k] : null, gx = g && g.tf !== 'none' ? aiTfAttr(g) : 'translate(-14 0)';
-        const j = window.__gpWelleDoppelt ? -1 : _wid(welle);   // Gegenprobe check/filmgroesse.js
-        const wz = j < 0 ? `<path d="${welle}"/>` : `<use href="#wp${j}"/>`;
-        return `<clipPath id="w${k}" clipPathUnits="userSpaceOnUse">${wz}</clipPath>`
-          + `<g filter="url(#fS)"><g clip-path="url(#w${k})"><use href="#ai-${id}" width="36" height="24"/>`
-          + `<rect x="${-AI_WELLE_L}" width="${36 + AI_WELLE_L}" height="24" fill="url(#aiFoldG)" style="mix-blend-mode:multiply" transform="translate(${(AI_WELLE_L * ph).toFixed(3)} 0)"/>`
-          + `<rect width="36" height="24" fill="url(#aiShadeG)"/>`
-          + (window.__gpGlanzOhneClip ? '</g>' : '')   // Gegenprobe check/symbole.js B
-          + `<rect width="14" height="24" fill="url(#aiSheenG)" opacity=".85" transform="${gx}"/>` + (window.__gpGlanzOhneClip ? '' : '</g>')
-          + (j < 0 ? `<path d="${welle}" fill="none" stroke="rgba(20,32,56,.24)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g>`
-                   : `<use href="#wp${j}" fill="none" stroke="rgba(20,32,56,.24)" stroke-width=".6"/></g>`);
-      };
-    } else {
-      // Nicht-Flaggen: das Symbol selbst, das bewegte Element je Bild mit den
-      // abgetasteten Werten als feste Attribute.
-      const sym = document.querySelector('#aiDefs [id="ai-' + id + '"]');
-      if (!sym) throw new Error('Vorlage fehlt: ai-' + id);
-      const ser = new XMLSerializer(), roh = [...sym.childNodes];
-      const innen = roh.filter(n => !(n.nodeType === 1 && n.tagName.toLowerCase() === 'defs'));
-      const symDefs = roh.filter(n => n.nodeType === 1 && n.tagName.toLowerCase() === 'defs').map(n => [...n.childNodes].map(c => ser.serializeToString(c)).join('')).join('');
-      const refs = [...sym.innerHTML.matchAll(/(?:href="#|url\(#)([\w-]+)/g)].map(m => m[1]).filter(r => !sym.querySelector('[id="' + r + '"]'));
-      defs = symDefs + aiFilmDefs(refs);
-      bild = k => {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        innen.forEach(n => g.appendChild(n.cloneNode(true)));
-        const a = T.a[k], b = T.b ? T.b[k] : null;
-        g.querySelectorAll('.ai-drip').forEach(e => { e.setAttribute('transform', aiTfAttr(a)); e.setAttribute('opacity', a.op); });
-        g.querySelectorAll('.ai-sheen-el').forEach(e => { const tf = aiTfAttr(a); if (tf) e.setAttribute('transform', tf); });
-        g.querySelectorAll('.ai-tick').forEach(e => { e.setAttribute('stroke-dasharray', '46'); e.setAttribute('stroke-dashoffset', a.dash); e.setAttribute('opacity', a.op); });
-        if (b) g.querySelectorAll('.ai-tick-dot').forEach(e => { e.setAttribute('opacity', b.op); if (isFinite(b.r)) e.setAttribute('r', b.r); });
-        return [...g.childNodes].map(c => ser.serializeToString(c)).join('');
-      };
-    }
-    let body = '';
-    for (let k = 0; k < T.n; k++) body += `<g transform="translate(0 ${(k * Pu).toFixed(4)})">${bild(k)}</g>`;
-    if (_wdefs) defs += _wdefs;
-    const W = w + 2 * AI_FILM_RAND, H = T.n * (h + 2 * AI_FILM_RAND);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${(-mu).toFixed(4)} ${(-mu).toFixed(4)} ${(W / sk).toFixed(4)} ${(T.n * Pu).toFixed(4)}" preserveAspectRatio="none"><defs>${defs}</defs>${body}</svg>`;
-    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-    f = { key, url, n: T.n, dauer: T.dauer, W, P: h + 2 * AI_FILM_RAND };
-    // Vorladen: sobald das Bild einmal dekodiert ist, steht es jedem weiteren
-    // Symbol derselben Groesse SOFORT zur Verfuegung (kein Aufblitzen der
-    // Ruhelage beim minuetlichen Neuzeichnen).
-    const im = new Image(); im.src = url;
-    (im.decode ? im.decode() : Promise.resolve()).then(() => _aiFilmBereit.add(key)).catch(() => {});
-  } catch (e) { f = null; }
-  _aiFilme.set(key, f);
-  return f;
-}
-
-function aiFilmFenster(f, img) {
-  return `<span class="ai-film-win" data-film="${f.key}" style="left:${-AI_FILM_RAND}px;top:${-AI_FILM_RAND}px;width:${f.W}px;height:${f.P}px">${img}</span>`;
-}
-// Der Film laeuft auf der GEMEINSAMEN Uhr: negative Verzoegerung = Phase jetzt.
-function aiFilmImg(f) {
-  return `<img class="ai-film" alt="" src="${f.url}" style="width:${f.W}px;height:${f.n * f.P}px;animation-duration:${f.dauer}ms;animation-timing-function:steps(${f.n});animation-delay:${-Math.round(performance.now() % f.dauer)}ms"`
-    + (_aiFilmBereit.has(f.key) ? '' : ` onload="this.parentNode.parentNode.classList.add('ai-film-on')"`) + `>`;
-}
-// Fehlende Filme im Leerlauf bauen und in alle wartenden Fenster setzen -
-// je Durchgang nur so viele, wie in die Leerlaufzeit passen.
-let _aiFilmPlan = 0;
-function aiFilmPlanen() {
-  if (_aiFilmPlan) return;
-  _aiFilmPlan = window.requestIdleCallback ? requestIdleCallback(aiFilmeNachziehen, { timeout: 700 }) : setTimeout(aiFilmeNachziehen, 60);
-}
-function aiFilmeNachziehen(frist) {
-  _aiFilmPlan = 0;
-  const offen = new Map();
-  document.querySelectorAll('.ai-film-win[data-film]:empty').forEach(w => {
-    const k = w.dataset.film; if (!offen.has(k)) offen.set(k, []); offen.get(k).push(w);
-  });
-  const t0 = performance.now();
-  for (const [k, fenster] of offen) {
-    const zeit = frist && frist.timeRemaining ? frist.timeRemaining() > 3 : performance.now() - t0 < 12;
-    if (!zeit) { aiFilmPlanen(); return; }
-    const i = k.lastIndexOf('|'), f = _aiFilme.has(k) ? _aiFilme.get(k) : aiFilm(k.slice(0, i), +k.slice(i + 1));
-    if (!f) continue;
-    fenster.forEach(w => {
-      w.innerHTML = aiFilmImg(f);
-      if (_aiFilmBereit.has(k)) w.parentNode.classList.add('ai-film-on');
-    });
-  }
-}
-
 /* Ein Icon. `size` ist die HOEHE in px; die Breite folgt aus 3:2.
    `gezeichnet`: Flagge farblos in der Motiv-Palette (Wisch, Asset-Kopf). */
 function assetIconHtml(id, size, gezeichnet) {
@@ -528,34 +279,15 @@ function assetIconHtml(id, size, gezeichnet) {
   const isFlag = AI_FLAG_IDS.indexOf(id) !== -1;
   const known = isFlag || AI_SYMBOLS[id] || AI_INDEX_ACCENT[id];
   if (!known) return '';
-  // Flagge: EIN Stueck Stoff im Wellen-Umriss, darueber Falten, Stangen-
-  // schatten und Glanz - alles in DERSELBEN Clip-Welle, damit der Glanz nicht
-  // vor der Flagge beginnt und hinter ihr aufhoert (Nutzer 2026-09-23;
-  // gemessen lief er von 107 px vor bis 100 px hinter einer 240-px-Flagge).
-  // Darueber der feine Rand (.ai-rim) entlang derselben Welle.
+  // Flagge: flaches Rechteck mit leicht abgerundeten Ecken (Zuschnitt #aiFlagR) und
+  // feinem Rand (.ai-rim) - als Vektor gezeichnet, auf jedem Bildschirm scharf.
   const inner = isFlag
-    ? `<g clip-path="url(#aiWave)"><use href="#ai-${id}${gezeichnet ? '-g' : ''}"/>`
-      + `<rect class="ai-fold" width="36" height="24" fill="url(#aiFoldG)"/>`
-      + `<rect class="ai-shade" width="36" height="24" fill="url(#aiShadeG)"/>`
-      + `<rect class="ai-sheen" width="14" height="24" fill="url(#aiSheenG)"/></g>`
-      + `<use class="ai-rim" href="#aiRim"/>`
+    ? `<g clip-path="url(#aiFlagR)"><use href="#ai-${id}${gezeichnet ? '-g' : ''}" width="36" height="24"/></g>`
+      + `<rect class="ai-rim" x=".3" y=".3" width="35.4" height="23.4" rx="2.1" fill="none"/>`
     : `<use href="#ai-${id}"/>`;
-  // Film obenauf (siehe FILMSTREIFEN); das statische Symbol darunter bleibt
-  // die Ruhelage fuer AUS und solange der Film noch nicht fertig ist.
-  // Gezeichnete Flaggen (Wisch, Kopf-Band) stehen bewusst still.
-  // ⚠ Ein noch nicht gebauter Film wird NICHT hier gebaut, sondern im
-  // Leerlauf nachgezogen (aiFilmeNachziehen): gemessen 5 ms je Film, beim
-  // ersten Dashboard 15 Filme = 75 ms (4x gedrosselt 268 ms) im Aufbau.
-  let film = '', an = '';
-  const key = id + '|' + h;
-  if (!gezeichnet && aiFilmArt(id) && Number.isInteger(h)) {
-    const f = _aiFilme.get(key);
-    if (f) { film = aiFilmFenster(f, aiFilmImg(f)); if (_aiFilmBereit.has(key)) an = ' ai-film-on'; }
-    else if (f === undefined) { film = aiFilmFenster({ key, W: w + 2 * AI_FILM_RAND, P: h + 2 * AI_FILM_RAND }, ''); aiFilmPlanen(); }
-  }
-  return `<span class="ai-wrap${gezeichnet ? ' ai-gezeichnet' : ''}${an}" style="width:${w}px;height:${h}px">`
+  return `<span class="ai-wrap${gezeichnet ? ' ai-gezeichnet' : ''}" style="width:${w}px;height:${h}px">`
        + `<svg class="ai-svg${isFlag ? ' ai-flag' : ''}" viewBox="0 0 36 24" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`
-       + film + `</span>`;
+       + `</span>`;
 }
 
 const SK='fxpro_v1';
@@ -12973,12 +12705,12 @@ function wischFlaggeHtml(id,h){
   if(AI_FLAG_IDS.indexOf(id)===-1)return inline;
   try{
     const ser=new XMLSerializer(),q=sel=>document.querySelector('#aiDefs '+sel);
-    const teile=['#aiUjA','#aiUjB','#aiUJg','#ai-'+id+'-g'].map(q);
+    const teile=['#aiUjT','#aiFlagR','#aiUJg','#ai-'+id+'-g'].map(q);   // 2026-11-29: Union-Jack-Zuschnitt neu, Ecken gerundet
     if(teile.some(t=>!t))return inline;
     const w=Math.round(h*1.5);
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" width="${w}" height="${h}"><defs>${teile.map(t=>ser.serializeToString(t)).join('')}</defs>`
-      +`<use href="#ai-${id}-g" width="36" height="24"/>`
-      +`<rect x=".2" y=".2" width="35.6" height="23.6" fill="none" stroke="#9DB8DE" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+      +`<g clip-path="url(#aiFlagR)"><use href="#ai-${id}-g" width="36" height="24"/></g>`
+      +`<rect x=".3" y=".3" width="35.4" height="23.4" rx="2.1" fill="none" stroke="#9DB8DE" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
     return`<img class="wisch-flagge-img" alt="" width="${w}" height="${h}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" onerror="this.outerHTML=this.dataset.ersatz" data-ersatz="${escH(inline)}">`;
   }catch(e){return inline;}
 }
@@ -27969,9 +27701,9 @@ try{localStorage.removeItem('fxpro_intro_anim_enabled');}catch(e){}
 // Save-Funktion (unten), cloudPush, cloudPull mit prefPending-Schutz und
 // Export/Import (siehe CLAUDE.md, "WICHTIGSTE REGEL").
 let assetAnimEnabled=localStorage.getItem('fxpro_asset_anim_enabled')!=='0';
-// Seit 2026-10-03 laufen alle Bewegungen als Filmstreifen (siehe FILMSTREIFEN,
-// assetIconHtml) - body.no-asset-anim blendet sie aus, das statische Symbol
-// darunter zeigt die Ruhelage. Kein SMIL mehr, das gesondert anzuhalten waere.
+// ⚠ Seit 2026-11-29 OHNE WIRKUNG: Asset-Symbole bewegen sich nicht mehr, die
+// Einstellungs-Zeile ist weg. Die Variable bleibt nur, damit der Abgleich mit
+// Geraeten auf altem App-Stand (die das Feld noch senden/lesen) nichts verliert.
 function applyAssetAnim(){document.body.classList.toggle('no-asset-anim',!assetAnimEnabled);}
 function updAssetAnimToggleBtn(){const b=document.getElementById('assetAnimToggleBtn');if(b)b.checked=assetAnimEnabled;}
 function toggleAssetAnimEnabled(){
@@ -28095,11 +27827,10 @@ function toggleDataAnimEnabled(){
   markPrefEdit();cloudAutoSync();applyDataAnim();updDataAnimToggleBtn();updAllAnimToggleBtn();
 }
 // "Alles aus" soll ein Klick sein, nicht vier.
-function allAnimOn(){return assetAnimEnabled||uiAnimEnabled||dataAnimEnabled;}
+function allAnimOn(){return uiAnimEnabled||dataAnimEnabled;}   // Asset-Symbole seit 2026-11-29 ohne Bewegung
 function updAllAnimToggleBtn(){const b=document.getElementById('allAnimToggleBtn');if(b)b.checked=allAnimOn();}
 function toggleAllAnim(){
   const to=!allAnimOn();
-  if(assetAnimEnabled!==to)toggleAssetAnimEnabled();
   if(uiAnimEnabled!==to)toggleUiAnimEnabled();
   if(dataAnimEnabled!==to)toggleDataAnimEnabled();
   updAllAnimToggleBtn();
@@ -29200,7 +28931,7 @@ Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsL
   setAbChartRange,setAbChartRangeVal,AB_RANGES,AB_INVERS_KLASSEN,AB_INVERS_ARTEN,
   assetMonthCalHtml,abCalShift,abCalPick,openAssetCal,closeAssetCal,renderAssetCalBody,setAbCalSicht,setCalpRange,calpMehr,calpDaten,calVergangen,abCalNachTag,abTagStr,AB_MONATE,AB_WOCHENTAGE,
   openRecoverM,recoverNotiz,recoverAlle,notizenAusSicherungen,
-  AI_GLYPH_FRAME,_gPunkte,_gSterne,AI_GLYPHS,AI_GLYPH_BOND_BADGE,AI_GLYPH_INDEX,assetGlyphHtml,aiDefsSvg,AI_WELLE_L,AI_WELLE_T,AI_WELLE_A,aiWellenPfad,aiFilm,aiFilmTabellen,AI_FLAG_WHITE,WISCH_MS,wischFlaggeHtml,flaggenBandHtml,
+  AI_GLYPH_FRAME,_gPunkte,_gSterne,AI_GLYPHS,AI_GLYPH_BOND_BADGE,AI_GLYPH_INDEX,assetGlyphHtml,aiDefsSvg,AI_FLAG_WHITE,WISCH_MS,wischFlaggeHtml,flaggenBandHtml,
   AI_FLAG_IDS,aiEnsureDefs,assetIconHtml,SK,DATA_BASE,FEED_TIMEOUT_MS,DATA_LIVE_OK,
   DATA_SRC_LABEL,ALL_PAIRS,SETUP_CAT,NODIR_CAT,FX_PAIRS,SB_CATS,assetFilterSelect,
   applyMultiAssetFilter,uid,escH,safeUrl,ICONS,icn,ar,mvArr,NONFX_IDS,assetCls,isNonFx,macroSyncIds,isCrypto,

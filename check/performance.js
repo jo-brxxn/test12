@@ -35,9 +35,9 @@
 //   D) Ein Asset-Wechsel = EIN Aufbau der Asset-Seite (Dashboard -> Asset per
 //      gotoSym und per Panel, Asset -> Asset), im Fenster liegt beim ersten
 //      Asset auch die Ankunft des Kalender-Archivs.
-//   E) Asset-Symbole (Flaggen-Welle, Glanz, Oel, Metall, Index) laufen als
-//      FILMSTREIFEN auf der GPU: keine SMIL-Animation, keine live laufende
-//      CSS-Animation auf Symbol-Teilen, jeder Film bewegt nur transform.
+//   E) Asset-Symbole stehen still (seit 2026-11-29, Nutzer: Wehen/Glanz weg):
+//      keine SMIL-Animation, keine laufende Animation an Symbolen, keine
+//      Filmstreifen-Reste. (2026-10-03 bis 2026-11-28: Filme auf der GPU.)
 //      Vorher (gemessen 2026-10-03): Asset-Seite 28 %, Dashboard 33 %
 //      Hauptthread im Leerlauf, selbst mit ALLEN Symbolen ausgeblendet noch
 //      557 ms je 4 s - die Animationen liefen in den geteilten Vorlagen.
@@ -46,7 +46,7 @@
 //   --gegenprobe-fill      .list-in wieder mit fill-mode both            -> B rot
 //   --gegenprobe-text      Textwechsel-Filter aus (window.__gpNurText)   -> C rot
 //   --gegenprobe-doppelt   alter Ablauf showTab('cur') + selSym          -> D rot
-//   --gegenprobe-smil      Wellen-SMIL wieder in den Vorlagen             -> E rot
+//   --gegenprobe-smil      SMIL wieder in den Vorlagen (#aiFlagR)         -> E rot
 //   --gegenprobe-chv       Aufraeumen der Chart-Registry aus               -> F rot
 //   --gegenprobe-globus    Kugel wieder in jedem Bild neu gezeichnet       -> G rot
 //   --gegenprobe-drehung   Worker rechnet wieder aus altem Stand hoch      -> G rot (Drehung bei belegtem Hauptthread)
@@ -233,32 +233,25 @@ function statisch() {
     if (zeile.length === 3) gruen(`${name.padEnd(10)} ${zeile.join(' · ')}`);
   }
 
-  // ── E) Asset-Symbole nur als GPU-Film ────────────────────────────────────
-  console.log('E) Asset-Symbole: Film statt Live-Animation');
+  // ── E) Asset-Symbole stehen still (seit 2026-11-29) ──────────────────────
+  // Nutzer 2026-11-29: Wehen + Schimmer weg (Flaggen), Glanz weg (Gold/Silber/BTC/SOL),
+  // Oel-Tropfen + Index-Linie still. Damit entfaellt das Film-System ganz.
+  console.log('E) Asset-Symbole: keine Bewegung');
   for (const [code, name] of [["showTab('dash')", 'Dashboard'], ["gotoSym('USD')", 'Asset USD'], ["gotoSym('GOLD')", 'Asset GOLD']]) {
     const r = await p.evaluate(async ([code, gp]) => {
-      if (gp) { const w = document.querySelector('#aiWave path'); if (w && !w.querySelector('animate')) w.insertAdjacentHTML('beforeend', '<animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="' + w.getAttribute('d') + ';' + w.getAttribute('d').replace(/,0\./g, ',0.5') + '"/>'); }
+      if (gp) { const w = document.querySelector('#aiFlagR rect'); if (w && !w.querySelector('animate')) w.insertAdjacentHTML('beforeend', '<animate attributeName="rx" dur="1.8s" repeatCount="indefinite" values="2.4;4;2.4"/>'); }
       (0, eval)(code);
-      // Filme werden im Leerlauf nachgezogen und erst im onload ihres Bildes
-      // eingeschaltet (.ai-film-on). Gewartet wird deshalb, bis jedes sichtbare
-      // Fenster gefuellt UND eingeschaltet ist - nicht nur gefuellt: im
-      // Volllauf 2026-10-05 lagen zwischen Fuellen und onload ~100 ms (Spur:
-      // 215 -> 317 ms), die Messung fiel hinein und meldete "0 von 1" (GOLD).
-      // Kommt ein Film nie, bleibt es nach 4 s rot wie bisher.
-      const offen = () => document.querySelector('.ai-film-win[data-film]:empty') || [...document.querySelectorAll('.ai-wrap')].some(w => w.getClientRects().length && w.querySelector('.ai-film-win') && !w.classList.contains('ai-film-on'));
-      for (let i = 0; i < 40 && offen(); i++) await new Promise(r => setTimeout(r, 100));
+      await new Promise(r => setTimeout(r, 400));
       const smil = document.querySelectorAll('animate, animateTransform, animateMotion').length;
-      const live = document.getAnimations().filter(a => a.playState === 'running' && /^ai(Sheen|Drip|MetalSheen|Tick|TickDot)$/.test(a.animationName || '')).length;
-      const filme = [...document.querySelectorAll('.ai-wrap.ai-film-on .ai-film')].filter(f => f.getClientRects().length);
-      const fremd = filme.filter(f => f.getAnimations().some(a => a.animationName !== 'aiFilm')).length;
-      const sichtbar = [...document.querySelectorAll('.ai-wrap')].filter(w => w.getClientRects().length && w.querySelector('.ai-film-win')).length;
-      return { smil, live, filme: filme.length, fremd, sichtbar };
+      const live = document.getAnimations().filter(a => { const t = a.effect && a.effect.target; return a.playState === 'running' && t && t.closest && t.closest('.ai-wrap,#aiDefs'); }).length;
+      const filme = document.querySelectorAll('.ai-film-win,.ai-film').length;
+      const sichtbar = [...document.querySelectorAll('.ai-wrap')].filter(w => w.getClientRects().length).length;
+      return { smil, live, filme, sichtbar };
     }, [code, GP_SMIL]);
     const z = [];
     if (r.smil) rot(`${name}: ${r.smil} SMIL-Animationen im Dokument - laufen auch fuer unsichtbare Symbole und ziehen die ganze Seite mit`); else z.push('kein SMIL');
-    if (r.live) rot(`${name}: ${r.live} CSS-Animationen auf Symbol-Teilen laufen live`); else z.push('nichts live');
-    if (r.fremd) rot(`${name}: ${r.fremd} Filme mit anderer Animation als aiFilm (transform)`);
-    if (r.filme < r.sichtbar) rot(`${name}: nur ${r.filme} von ${r.sichtbar} sichtbaren animierbaren Symbolen zeigen ihren Film`); else z.push(`${r.filme}/${r.sichtbar} Symbole als Film`);
+    if (r.live) rot(`${name}: ${r.live} laufende Animationen an Asset-Symbolen`); else z.push('nichts live');
+    if (r.filme) rot(`${name}: ${r.filme} Filmstreifen-Reste (.ai-film-win/.ai-film)`); else z.push(`${r.sichtbar} Symbole still`);
     if (z.length === 3) gruen(`${name.padEnd(10)} ${z.join(' · ')}`);
   }
 

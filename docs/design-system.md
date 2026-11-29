@@ -600,19 +600,14 @@ auf Textur 2026-09-04). Nach links ausgeblendet per Maske.
 (wurden höher als der Kopf) — jetzt auf die Höhe; die Flagge war 225 px breit
 und stand als harter Block da — jetzt 510 px, die Maske greift.
 
-### Flaggen (seit 2026-09-23): ein Stück, Welle nur am Umriss
-⚠ **Seit 2026-10-03 laufen alle Asset-Symbol-Bewegungen als vorberechneter
-Filmstreifen** (`aiFilm`, Abschnitt „FILMSTREIFEN" in `js/main.js`), nicht
-mehr live per SMIL/CSS: die GPU schiebt einen fertigen Streifen, der
-Hauptthread tut pro Bild nichts. Eine neue Bewegung eines Asset-Symbols wird
-deshalb NICHT als Live-Animation gebaut, sondern als Keyframes auf
-`.ai-probe` (werden abgetastet) plus Einbau in `aiFilm`. Details/Messung:
-`docs/performance.md`.
-Nie wieder zerschneiden: Streifen, die einzeln bewegt werden, reißen Lücken
-auf. Bewegt werden nur der gemeinsame Umriss `#aiWave` und der
-Faltenverlauf `#aiFoldG` — seit 2026-10-03 im Filmstreifen, nicht mehr per
-SMIL; Glanz/Falten liegen IN der Welle; `.ai-rim` als Rand;
-Weiß in Flaggen = `AI_FLAG_WHITE`. Geprüft von `check/symbole.js`.
+### Flaggen und Asset-Symbole: flach, still, Vektor (seit 2026-11-29)
+Nutzer 2026-11-29: *„entfern die wehenden Flaggen also das Wehen und diesen Schimmer … mach die Flaggen in besserer Auflösung“*.
+- **Flaggen:** flaches Rechteck, Ecken gerundet (Zuschnitt `#aiFlagR`, rx 2,4 von 24), feiner Rand `.ai-rim` (non-scaling, ~1 px). Keine Welle, keine Falten, kein Glanz, kein Schlagschatten.
+- **Direkt als Vektor** (`<use>` auf das Motiv) — scharf auf jedem Bildschirm. **Keine Filmstreifen** mehr (2026-10-03 bis 2026-11-28, auf Retina weich).
+- **Keine Bewegung an Asset-Symbolen:** kein Metall-Glanz (Gold/Silber/BTC/SOL), Öl-Tropfen unsichtbar, Index-Linie steht ganz gezeichnet. Neue Bewegung an einem Symbol nur auf ausdrücklichen Wunsch.
+- **Zeichnungen:** Sterne sind Sterne (`aiStars`). Union Jack nach offizieller Konstruktion mit versetzten roten Diagonalen (Zuschnitt `#aiUjT`, vier Dreiecke). Kanada mit dem offiziellen Ahornblatt (`AI_MAPLE`, Originalkoordinaten). Weiß in Flaggen = `AI_FLAG_WHITE`.
+- Einstellungs-Zeile „Asset symbols“ entfernt (nichts mehr zu schalten).
+- Geprüft: `check/symbole.js` A (flach, kein Wehen/Glanz/Film, keine Animation an Symbolen), B (steht still per Pixel, Union Jack rot in allen vier Vierteln), `check/performance.js` E.
 
 ### Wisch-Übergang und Kartensymbole (seit 2026-09-23)
 Jeder Seitenwechsel wischt (1,0 s seit dem Nachtrag 2026-09-23, vorher 0,5 s; Bild = Flagge/Motiv/Szene), Fenster nicht.

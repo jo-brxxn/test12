@@ -70,6 +70,8 @@ einmal je Asset und Datenstand (`mktMovesFor`).
 
 ## 8. Dauerbewegung = Filmstreifen, nie Live-Animation in geteilten Vorlagen
 
+⚠ **Seit 2026-11-29 gibt es an Asset-Symbolen keine Dauerbewegung mehr** (Nutzer: Wehen + Schimmer weg), das Film-System ist entfernt. Die Regel gilt weiter für jede KÜNFTIGE Dauerbewegung.
+
 Nutzer 2026-10-03 auf die Frage, ob die Asset-Animationen kürzer laufen
 sollen: *„Das kann nicht sein dann baust du das falsch die Animationen werden
 nur ganz am Anfang einmal geladen dann nur wiederholt das ist nicht
@@ -284,7 +286,7 @@ Kalender-Abgleich 131 → ~0, FF-Abgleich 93 → ~0, `indOverdueCycles` 63 → 2
 ## 18. Ein generiertes SVG wiederholt nichts (2026-11-29, VERSION-CHECK-835)
 
 - Jedes `<img>` mit SVG-Quelle ist ein eigenes Dokument, das der Browser im Hauptthread parst. Die Kosten wachsen mit dem Text.
-- Gleiche Pfade/Formen in einem generierten SVG stehen EINMAL in den `<defs>` und werden per `<use>` verwendet (Filmstreifen: 279 → 118 KB, pixelgleich).
+- Gleiche Pfade/Formen in einem generierten SVG stehen EINMAL in den `<defs>` und werden per `<use>` verwendet (Filmstreifen: 279 → 118 KB, pixelgleich; die Filme selbst sind seit 2026-11-29 entfernt).
 - Optik-Gleichheit wird per Pixelvergleich belegt (Maßstab 1 und 3, Paare über einen Schlüssel). Wächter: `check/filmgroesse.js`.
 
 ## 19. Startlast ist Ausführen, nicht Übersetzen (gemessen 2026-11-29)

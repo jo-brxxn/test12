@@ -35,7 +35,10 @@
 //      kommt die gezeichnete Flagge ganz ohne Filter aus (Farben vorab
 //      umgerechnet) - geprueft wird: KEIN Filter im Band. Chromium zeigt den
 //      Fehler nicht, deshalb die Bauform.
-//   node check/symbole.js [--gegenprobe]          (Glanz ohne Clip)
+//   Seit 2026-11-29 (Nutzer: Wehen + Schimmer weg, schaerfer): A) flach im Zuschnitt
+//   #aiFlagR, Rand, keine Welle/Falten/Glanz/Film, keine Animation an Symbolen;
+//   B) steht still (Pixel) + Union Jack mit roten Diagonalen in allen vier Vierteln.
+//   node check/symbole.js [--gegenprobe]          (Union Jack mit altem, falschem Zuschnitt)
 //   node check/symbole.js [--gegenprobe-sterne]   (Punkte + Riesenflagge)
 //   node check/symbole.js [--gegenprobe-band]     (Band mit Filter)
 //   node check/symbole.js [--gegenprobe-doppelt]  (Symbol im Titel-Span + nachgetragenes)
@@ -58,87 +61,64 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
   await p.goto(URL); await wartenBisDatenDa(p);
   await p.evaluate(() => { ['introOv', 'lockScreen'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); });
 
-  // ── A) Aufbau ───────────────────────────────────────────────────────
+  // ── A) Aufbau (seit 2026-11-29: flach, still, Vektor) ─────────────
+  // Nutzer 2026-11-29: "entfern die wehenden Flaggen also das Wehen und diesen Schimmer
+  // ... mach die Flaggen in besserer Aufloesung". Gewaehlt: flach + feiner Rand, Vektor.
   const a = await p.evaluate(() => AI_FLAG_IDS.map(id => {
     const d = document.createElement('div'); d.innerHTML = assetIconHtml(id, 160);
     const uses = d.querySelectorAll(`use[href="#ai-${id}"]`).length;
-    const streifen = d.querySelectorAll('[clip-path*="aiStrip"]').length;
-    const sheen = d.querySelector('.ai-sheen'), fold = d.querySelector('.ai-fold');
-    const imClip = el => !!(el && el.closest('[clip-path="url(#aiWave)"]'));
+    const imZuschnitt = !!d.querySelector(`[clip-path="url(#aiFlagR)"] use[href="#ai-${id}"]`);
+    const alt = d.querySelectorAll('.ai-sheen,.ai-fold,.ai-shade,[clip-path*="aiWave"],[clip-path*="aiStrip"],.ai-film-win,img').length;
     const sym = document.getElementById('ai-' + id);
     const weiss = sym ? /fill="#fff(fff)?"/i.test(sym.innerHTML) : false;
-    return { id, uses, streifen, sheenClip: imClip(sheen), foldClip: imClip(fold), rand: !!d.querySelector('.ai-rim'), weiss };
+    return { id, uses, imZuschnitt, alt, rand: !!d.querySelector('rect.ai-rim'), weiss };
   }));
   a.forEach(r => {
-    if (r.uses !== 1 || r.streifen) fail('FLAGGE ZERSCHNITTEN', `${r.id}: ${r.uses} Kopien des Motivs, ${r.streifen} Streifen-Clips - die Flagge muss EIN Stueck sein (sonst Luecken beim Wehen)`);
-    if (!r.sheenClip || !r.foldClip) fail('GLANZ/FALTEN AUSSERHALB DER WELLE', `${r.id}: Glanz oder Falten liegen nicht in clip-path #aiWave - der Glanz lief frueher vor und hinter der Flagge`);
+    if (r.uses !== 1 || !r.imZuschnitt) fail('FLAGGE NICHT FLACH', `${r.id}: ${r.uses} Kopien des Motivs, im Zuschnitt #aiFlagR: ${r.imZuschnitt} - verlangt EIN Stueck im abgerundeten Rechteck`);
+    if (r.alt) fail('WEHEN/GLANZ NOCH DA', `${r.id}: ${r.alt} Teile von Welle/Falten/Glanz/Film - Nutzer 2026-11-29: Wehen + Schimmer weg`);
     if (!r.rand) fail('RAND FEHLT', `${r.id}: kein .ai-rim - weisse Flaechen verschwinden sonst auf dem hellen Grund (JPY)`);
     if (r.weiss) fail('REINES WEISS IN DER FLAGGE', `${r.id}: fill="#fff" im Motiv - auf #F8FAFD unsichtbar (AI_FLAG_WHITE verwenden)`);
   });
-  // Seit 2026-10-03 laeuft die Bewegung als FILMSTREIFEN (js/main.js,
-  // FILMSTREIFEN): die Welle muss sich IM FILM bewegen, und live darf nichts
-  // mehr laufen - weder SMIL in den Vorlagen noch CSS-Animationen auf den
-  // Symbol-Teilen (das war die Leerlauf-Last, siehe check/performance.js E).
-  const film = await p.evaluate(async () => {
-    const out = [];
-    for (const id of AI_FLAG_IDS) {
-      const f = aiFilm(id, 34);
-      if (!f) { out.push({ id, film: false }); continue; }
-      const txt = await (await fetch(f.url)).text();
-      // Seit 2026-11-29 steht jede Welle einmal in den defs (<path id="wpJ">), der Zuschnitt
-      // verweist per <use href="#wpJ"/> darauf (check/filmgroesse.js) - beide Formen aufloesen.
-      const wp = new Map([...txt.matchAll(/<path id="(wp\d+)" d="([^"]+)"/g)].map(m => [m[1], m[2]]));
-      const wellen = new Set([...txt.matchAll(/<clipPath id="w\d+"[^>]*>(?:<path d="([^"]+)"|<use href="#(wp\d+)")/g)].map(m => m[1] || wp.get(m[2])).filter(Boolean));
-      out.push({ id, film: true, n: f.n, wellen: wellen.size });
-    }
-    const live = document.getAnimations().filter(a => /^ai(Sheen|Drip|MetalSheen|Tick|TickDot)$/.test(a.animationName || '') && !(a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.ai-probe'))).length;
-    return { out, smil: document.querySelectorAll('#aiDefs animate, #aiDefs animateTransform').length, live };
-  });
-  film.out.forEach(r => {
-    if (!r.film) fail('WELLE STEHT', `${r.id}: kein Filmstreifen - die Flagge steht still`);
-    else if (r.wellen < r.n / 2) fail('WELLE STEHT', `${r.id}: nur ${r.wellen} verschiedene Wellenformen in ${r.n} Bildern`);
-  });
-  if (film.smil) fail('LIVE-ANIMATION', `${film.smil} SMIL-Animationen in #aiDefs - sie laufen auch fuer unsichtbare Symbole und ziehen die ganze Seite mit`);
-  if (film.live) fail('LIVE-ANIMATION', `${film.live} CSS-Animationen auf Symbol-Teilen laufen live statt im Film`);
+  // Keine Bewegung an Asset-Symbolen: kein SMIL in den Vorlagen, kein Metall-Glanz-Element,
+  // keine laufende Animation auf einem Symbol (Flaggen, Gold/Silber/BTC/SOL, Oel, Index).
+  const still = await p.evaluate(() => ({
+    smil: document.querySelectorAll('#aiDefs animate, #aiDefs animateTransform').length,
+    glanz: document.querySelectorAll('#aiDefs .ai-sheen-el').length,
+    live: document.getAnimations().filter(a => { const t = a.effect && a.effect.target; return t && t.closest && t.closest('.ai-wrap,#aiDefs'); }).map(a => a.animationName || '?')
+  }));
+  if (still.smil) fail('BEWEGUNG AN SYMBOLEN', `${still.smil} SMIL-Animationen in #aiDefs`);
+  if (still.glanz) fail('BEWEGUNG AN SYMBOLEN', `${still.glanz} Metall-Glanz-Elemente (.ai-sheen-el) in den Vorlagen - Nutzer 2026-11-29: Glanz weg`);
+  if (still.live.length) fail('BEWEGUNG AN SYMBOLEN', `${still.live.length} laufende Animationen an Asset-Symbolen (${[...new Set(still.live)].join(', ')})`);
 
-  // ── B) Glanz am Bildschirm nie ausserhalb ──────────────────────────
+  // ── B) Steht still + Union Jack vollstaendig (Pixel) ──────────────
   await p.evaluate(g => {
     const d = document.createElement('div'); d.id = 'symTest';
-    // Dunkler Testgrund: auf dem fast weissen Seitengrund ist ein Glanz mit
-    // 42 % Weiss nicht messbar (erste Fassung war dadurch blind - Gegenprobe).
-    d.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;background:#6F84A6;padding:60px;width:520px;height:320px';
-    // Gegenprobe: Glanz im Film ausserhalb der Welle bauen (Haken in aiFilm)
-    if (g) window.__gpGlanzOhneClip = true;
-    d.innerHTML = assetIconHtml('JPY', 160);
+    d.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;background:#6F84A6;padding:60px;width:620px;height:320px;display:flex;gap:40px';
+    // Gegenprobe: alter (falscher) Zuschnitt der roten Diagonalen -> sie fehlen fast ganz
+    if (g) { const t = document.querySelector('#aiUjT path'); if (t) t.setAttribute('d', 'M18,0 H36 V12 H18Z M0,12 H18 V24 H0Z'); }
+    d.innerHTML = '<span id="symJPY">' + assetIconHtml('JPY', 160) + '</span><span id="symGBP">' + assetIconHtml('GBP', 160) + '</span>';
     document.body.appendChild(d);
   }, GEGENPROBE);
-  // Der Film wird im Leerlauf gebaut - warten, bis er laeuft.
-  await p.waitForFunction(() => { const w = document.querySelector('#symTest .ai-wrap'); return w && w.classList.contains('ai-film-on'); }, null, { timeout: 15000 }).catch(() => fail('FILM FEHLT', 'JPY 160px: der Filmstreifen erschien nicht'));
-  const rahmen = await p.evaluate(() => { const r = document.querySelector('#symTest .ai-svg').getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
-  let ausserhalb = 0;
-  for (const t of [300, 900, 1500, 2100, 2700, 3300]) {
-    await p.evaluate(t => document.querySelectorAll('#symTest .ai-film').forEach(e => e.getAnimations().forEach(a => { a.pause(); a.effect.updateTiming({ delay: 0 }); a.currentTime = t; })), t);
-    await p.waitForTimeout(120);
-    // Streifen NEBEN der Flagge: weit daneben (der alte Fehler, 100 px) und
-    // direkt am Rand (2 px) - seit dem Filmstreifen schneidet dessen Fenster
-    // alles jenseits von 2 px ab, ein unbeschnittener Glanz zeigte sich nur
-    // noch dort.
-    for (const [x, b] of [[rahmen.x - 40, 16], [rahmen.x + rahmen.w + 24, 16], [rahmen.x - 2, 2], [rahmen.x + rahmen.w, 2]]) {
-      const buf = await p.screenshot({ clip: { x, y: rahmen.y + 10, width: b, height: rahmen.h - 20 } });
-      // Pixel im Browser auswerten (keine PNG-Bibliothek noetig).
-      const hell = await p.evaluate(async b64 => {
-        const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
-        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
-        const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
-        // Grund #6F84A6 = (111,132,166): alles deutlich Hellere ist Glanz.
-        for (let i = 0; i < d.length; i += 4) if (d[i] > 140 && d[i + 1] > 160) n++;
-        return n;
-      }, buf.toString('base64'));
-      if (hell > (b === 2 ? 6 : 20)) ausserhalb++;
+  await p.waitForTimeout(300);
+  const box = async sel => p.evaluate(s => { const r = document.querySelector(s + ' .ai-svg').getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) }; }, sel);
+  const jb = await box('#symJPY'), gb = await box('#symGBP');
+  const s1 = await p.screenshot({ clip: jb }); await p.waitForTimeout(1500); const s2 = await p.screenshot({ clip: jb });
+  if (!s1.equals(s2)) fail('FLAGGE BEWEGT SICH', 'JPY 160 px: zwei Aufnahmen im Abstand von 1,5 s unterscheiden sich');
+  // Union Jack: in JEDEM der vier Viertel (ausserhalb des Mittelkreuzes) liegt Rot der Diagonalen.
+  const gbuf = await p.screenshot({ clip: gb });
+  const rot = await p.evaluate(async b64 => {
+    const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data;
+    const W = c.width, H = c.height, n = [0, 0, 0, 0];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const fx = x / W * 36, fy = y / H * 24;
+      if (Math.abs(fx - 18) < 5 || Math.abs(fy - 12) < 5) continue;   // Mittelkreuz samt weissem Saum auslassen
+      const i = (y * W + x) * 4; if (d[i] > 160 && d[i + 1] < 60 && d[i + 2] < 80) n[(fy < 12 ? 0 : 2) + (fx < 18 ? 0 : 1)]++;
     }
-  }
-  if (ausserhalb) fail('GLANZ AUSSERHALB DER FLAGGE', `${ausserhalb} Messungen neben der Flagge zeigen den weissen Glanz`);
+    return n;
+  }, gbuf.toString('base64'));
+  if (rot.some(v => v < 150)) fail('UNION JACK OHNE ROTE DIAGONALEN', `rote Pixel je Viertel (oben links/rechts, unten links/rechts): ${rot.join('/')} - verlangt in jedem Viertel >= 150`);
   await p.evaluate(() => document.getElementById('symTest').remove());
 
   // ── D) Sterne statt Punkte, Rand waechst nicht ─────────────────────
@@ -152,14 +132,15 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
       out.push({ id, wo: 'Flagge', kreise: sym.querySelectorAll('circle').length, sterne: zacken(sym), soll: SOLL[id] });
       if (id !== 'USD') out.push({ id, wo: 'Symbol', kreise: g.querySelectorAll('circle').length, sterne: zacken(g), soll: SOLL[id] });
     }
-    const rim = document.getElementById('aiRim');
-    return { out, rimFest: !!rim && rim.getAttribute('vector-effect') === 'non-scaling-stroke' };
+    const t = document.createElement('div'); t.innerHTML = assetIconHtml('JPY', 160); document.body.appendChild(t);
+    const rim = t.querySelector('.ai-rim'); const ve = rim ? getComputedStyle(rim).vectorEffect : ''; t.remove();
+    return { out, rimFest: ve === 'non-scaling-stroke' };
   }, GP_STERNE);
   d.out.forEach(r => {
     if (r.kreise) fail('PUNKTE STATT STERNE', `${r.id} (${r.wo}): ${r.kreise} <circle> - dort gehoeren Sterne hin`);
     if (r.sterne < r.soll) fail('STERNE FEHLEN', `${r.id} (${r.wo}): ${r.sterne} Sterne, verlangt ${r.soll}`);
   });
-  if (!d.rimFest) fail('RAND WAECHST MIT', '#aiRim ohne vector-effect="non-scaling-stroke" - an .ai-rim wirkt es nicht (vererbt sich nicht durch <use>), der Rand stand als 9-37 px dicker Rahmen um grosse Flaggen');
+  if (!d.rimFest) fail('RAND WAECHST MIT', '.ai-rim ohne vector-effect: non-scaling-stroke - der Rand stand frueher als 9-37 px dicker Rahmen um grosse Flaggen');
 
   // ── C) Kartensymbole ───────────────────────────────────────────────
   const SEITEN = ['sym:USD', 'sym:GOLD', 'dash', 'cot', 'sent', 'seas', 'data', 'rate',  'carry', 'mx'];
@@ -224,9 +205,9 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
     console.log(ok ? 'symbole --gegenprobe-band: ok (Filter am Kopf-Band wird gemeldet)' : 'symbole --gegenprobe-band: FEHLER - nicht gemeldet'); process.exit(ok ? 0 : 1);
   }
   if (GEGENPROBE) {
-    const ok = F.some(x => x.startsWith('GLANZ AUSSERHALB'));
-    console.log(ok ? 'symbole --gegenprobe: ok (Glanz ohne Clip wird gemeldet)' : 'symbole --gegenprobe: FEHLER - nicht gemeldet'); process.exit(ok ? 0 : 1);
+    const ok = F.some(x => x.startsWith('UNION JACK OHNE ROTE DIAGONALEN'));
+    console.log(ok ? 'symbole --gegenprobe: ok (Union Jack mit altem Zuschnitt wird gemeldet)' : 'symbole --gegenprobe: FEHLER - nicht gemeldet: ' + F.slice(0, 3).join(' | ')); process.exit(ok ? 0 : 1);
   }
   if (F.length) { console.log(`symbole: ${F.length} Befund(e)\n  ` + F.slice(0, 40).join('\n  ')); process.exit(1); }
-  console.log(`symbole: ok (${a.length} Flaggen je ein Stueck mit Rand und begrenztem Glanz, Sterne statt Punkte, Kopf-Flagge ganz in der Karte ohne Filter, ${koepfe} Kartenkoepfe mit genau einem Symbol)`);
+  console.log(`symbole: ok (${a.length} Flaggen flach im abgerundeten Zuschnitt mit Rand, ohne Welle/Glanz/Film, stehen still, Union Jack mit roten Diagonalen ${rot.join('/')}, keine Animation an Symbolen, Sterne statt Punkte, Kopf-Flagge ganz in der Karte ohne Filter, ${koepfe} Kartenkoepfe mit genau einem Symbol)`);
 })();

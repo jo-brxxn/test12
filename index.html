@@ -62,9 +62,8 @@
 <!-- ⚠ DIAGNOSE-SCHALTER (777, wie #sprungtest): Nutzer 2026-11-19 sieht in SAFARI (Mac), dass die Karten der
      ersten 2 Dashboard-Reihen beim Zurueckscrollen kurz fehlen; auf der Asset-Seite nicht. Safari/Mac ist hier
      nicht nachstellbar (Chrome und Linux-WebKit zeigen es nicht). Je ein Verdaechtiger laesst sich ueber die
-     Adresse abschalten, z. B. ...index.html#diag=film oder #diag=film,kugel:
-       film   = animierte Asset-Symbole (56 laufende Filme auf dem Dashboard, 1 auf der Asset-Seite)
-       flagge = Flaggen-Effekte (drop-shadow-Filter + mix-blend-mode, 51 vs 1)
+     Adresse abschalten, z. B. ...index.html#diag=kugel oder #diag=kugel,zoom:
+       (film/flagge entfallen 2026-11-29: Asset-Symbole haben keine Filme und keine Flaggen-Effekte mehr)
        kugel  = Globus (Canvas + Animationen)      hero = Hero-Grafik + Logo      zoom = Dashboard-Zoom
      Ohne #diag aendert sich nichts. Unten links steht dann, was aus ist. -->
 <script>
@@ -78,10 +77,6 @@
 })();
 </script>
 <style>
-html.diag-film .ai-wrap>.ai-film-win{display:none!important}
-html.diag-film .ai-wrap>.ai-svg{visibility:visible!important}
-html.diag-flagge .ai-flag{filter:none!important}
-html.diag-flagge .ai-fold{mix-blend-mode:normal!important}
 html.diag-kugel #dashGlobeHost{visibility:hidden!important}
 html.diag-kugel #dashGlobeHost *{animation:none!important}
 html.diag-kugel #dashGlobeHost canvas{display:none!important}
@@ -6491,61 +6486,16 @@ table.si-ftab td:last-child{text-align:right;color:var(--t0);font-weight:800}
 /* ===== Asset-Symbole (Flaggen/Rohstoffe) ===== */
 
 .ai-wrap{position:relative;display:inline-block;vertical-align:-.18em;line-height:0;flex:0 0 auto}
-/* Filmstreifen (2026-10-03, siehe FILMSTREIFEN in js/main.js): die GPU schiebt
-   den fertigen Streifen um je ein Bild weiter, der Hauptthread tut pro Bild
-   nichts. Das statische Symbol darunter ist die Ruhelage: sichtbar bei AUS und
-   bis der Film dekodiert ist (.ai-film-on). */
-.ai-film-win{position:absolute;overflow:hidden;pointer-events:none;display:none}
-.ai-wrap.ai-film-on>.ai-film-win{display:block}
-.ai-wrap.ai-film-on>.ai-svg{visibility:hidden}
-.ai-film{display:block;max-width:none;will-change:transform;animation-name:aiFilm;animation-iteration-count:infinite}
-@keyframes aiFilm{to{transform:translateY(-100%)}}
-body.no-asset-anim .ai-wrap>.ai-film-win{display:none}
-body.no-asset-anim .ai-wrap>.ai-svg{visibility:visible}
+/* Seit 2026-11-29 KEINE Bewegung mehr an Asset-Symbolen (Nutzer: Wehen + Schimmer
+   weg, Flaggen schaerfer): kein Filmstreifen, keine Welle, kein Glanz, kein Tropfen,
+   Index-Linie steht. Alles direkt als Vektor - scharf auf jedem Bildschirm. */
 .ai-svg{display:block;overflow:visible}
-/* Flaggen bekommen einen echten Schlagschatten + minimal gerundete Ecken -
-   das hebt sie vom Untergrund ab, ohne bunt zu werden. */
-.ai-flag{filter:drop-shadow(0 .5px 1px rgba(15,25,40,.30))}
-/* ⚠ Die Streifen-Welle (.ai-strip, @keyframes aiWave) ist am 2026-09-23
-   entfallen: sie zerschnitt die Flagge und riss Luecken auf (siehe
-   aiWellenPfad in js/main.js). Die Welle ist jetzt der gemeinsame Umriss
-   #aiWave, die Falten laufen als Verlauf #aiFoldG - beides SMIL in den Defs.
-   Rand entlang derselben Welle: haelt weisse Flaechen (JPY, CHF-Kreuz, CAD)
+/* Feiner Rand um die flache Flagge: haelt weisse Flaechen (JPY, CHF-Kreuz, CAD)
    vom hellen Grund ab. 1 px bei jeder Groesse (non-scaling-stroke). */
-.ai-rim{stroke:rgba(20,32,56,.24);stroke-width:.6px;vector-effect:non-scaling-stroke;pointer-events:none}
-.ai-fold{pointer-events:none;mix-blend-mode:multiply}
-/* Wandernder Glanz = das Licht, das ueber die Falte laeuft. Reines
-   translate, also Compositor-Arbeit statt Repaint. */
-/* ⚠ Die Bewegungen laufen NUR noch auf der Abtast-Probe (.ai-probe, siehe
-   aiFilmTabellen) - dort werden sie einmal in Einzelbilder uebersetzt. Ein
-   live laufendes Symbol gibt es nicht mehr (2026-10-03). */
-.ai-probe .ai-sheen{animation:aiSheen 3.4s linear infinite}
-@keyframes aiSheen{0%{transform:translateX(-14px)}55%,100%{transform:translateX(36px)}}
-.ai-shade{pointer-events:none}
-
-/* Oel: ein Tropfen loest sich, faellt und zerplatzt - Kernwunsch des Nutzers. */
-.ai-probe .ai-drip{animation:aiDrip 3.4s cubic-bezier(.45,0,.75,.35) infinite;transform-origin:18px 4px}
-@keyframes aiDrip{
-  0%,42%{transform:translateY(0) scale(.55);opacity:0}
-  50%   {transform:translateY(0) scale(1);opacity:1}
-  86%   {transform:translateY(9px) scale(.78);opacity:1}
-  100%  {transform:translateY(12px) scale(1.35,.3);opacity:0}
-}
-/* Metall: schmaler Lichtreflex wandert ueber den Barren/die Muenze. */
-.ai-probe .ai-sheen-el{animation:aiMetalSheen 3.8s ease-in-out infinite}
-@keyframes aiMetalSheen{0%,100%{transform:translateX(0)}55%,100%{transform:translateX(34px)}}
-/* Index: der Kursverlauf zeichnet sich immer wieder neu, der Punkt am Ende
-   erscheint erst, wenn die Linie dort angekommen ist. */
-.ai-probe .ai-tick{stroke-dasharray:46;stroke-dashoffset:46;animation:aiTick 4.5s ease-in-out infinite}
-@keyframes aiTick{0%{stroke-dashoffset:46}45%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
-.ai-probe .ai-tick-dot{animation:aiTickDot 4.5s ease-in-out infinite}
-@keyframes aiTickDot{0%,40%{opacity:0;r:0}52%,88%{opacity:1;r:1.5}100%{opacity:0;r:1.5}}
-
-/* RUHELAGE des statischen Symbols (AUS, Fallback, Vorlagen) - dieselbe wie
-   bisher bei AUS: Glanz und Tropfen weg, Index-Linie ganz gezeichnet. */
+.ai-rim{stroke:rgba(20,32,56,.28);stroke-width:.75px;vector-effect:non-scaling-stroke;pointer-events:none}
+/* Ruhelage der Symbol-Teile: Tropfen unsichtbar, Index-Linie ganz gezeichnet. */
 .ai-sheen,.ai-drip{opacity:0}
 .ai-tick{stroke-dasharray:46;stroke-dashoffset:0}
-.ai-probe .ai-sheen,.ai-probe .ai-drip{opacity:1}
 
 
 /* ═══ BEDIEN-ICONS: KEINE Bewegung (seit 2026-09-23) ═══════════════════
@@ -7293,7 +7243,6 @@ html:not([data-fx-theme="midnight"]) .zb-bau{--zb-hell:#F8FAFC;--zb-stein:#EDF1F
    Wisch: 96 % der Inhaltshoehe (Nutzer 2026-09-23: "die Flaggen sind zu
    klein" - vorher 78 %). */
 .ai-gezeichnet .ai-rim{stroke:#9DB8DE;stroke-width:1.5px}
-.ai-gezeichnet .ai-flag{filter:none}
 /* ══ ENDE BILD-DESIGN ══ */
 /* ── FX-LOGO: Ladebildschirm + leere Karten (Nutzer 2026-09-24) ─────────
    "ich will das du dieses Bild eine Animation hinzufuegst ... wenn man die
@@ -8494,11 +8443,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-837 - Geteilte Indikator-Reihen eingefroren (Beweisbaustein: nie veraendert), Waechter unveraendert mit Schreib-Protokoll, Beweis in docs/score-model.md"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-838 - Flaggen flach und scharf (Vektor, Rand, runde Ecken), kein Wehen/Glanz/Film, Union Jack mit roten Diagonalen, offizielles Ahornblatt, Metall-Glanz/Oel-Tropfen/Index-Linie still"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-837</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-838</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9324,10 +9273,7 @@ window.fxLogoSvg=function(art){
           <label class="tgl"><input type="checkbox" id="fxThemeToggleBtn" onchange="toggleFxTheme()"><span class="tgl-track"></span></label>
         </div>
         <div class="set-sec">Animation</div>
-        <div class="set-row">
-          <span class="set-row-txt">Asset symbols<span class="set-row-sub">waving flags, dripping oil, shifting metal sheen</span></span>
-          <label class="tgl"><input type="checkbox" id="assetAnimToggleBtn" onchange="toggleAssetAnimEnabled()"><span class="tgl-track"></span></label>
-        </div>
+        <!-- 2026-11-29: Zeile "Asset symbols" entfernt - Asset-Symbole bewegen sich nicht mehr (Nutzer: Wehen + Schimmer weg). -->
         <div class="set-row">
           <span class="set-row-txt">Interface<span class="set-row-sub">button icons and hover reactions</span></span>
           <label class="tgl"><input type="checkbox" id="uiAnimToggleBtn" onchange="toggleUiAnimEnabled()"><span class="tgl-track"></span></label>

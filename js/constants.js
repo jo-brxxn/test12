@@ -88,11 +88,14 @@ export const AI_EU_STARS = (() => {
 
 // Union Jack als eigenes <symbol>, weil GBP/AUD/NZD ihn alle brauchen -
 // dreimal denselben Pfadsatz im DOM zu halten waere Verschwendung.
+// Union Jack nach der offiziellen Konstruktion (2:1-Vorlage auf 3:2 umgerechnet): rote
+// Diagonalen 4/30 der Hoehe, gegeneinander versetzt (Zuschnitt #aiUjT = vier Dreiecke um die
+// Mitte). ⚠ Bis 2026-11-29 lag der Zuschnitt auf den falschen Vierteln - die roten Diagonalen
+// fehlten fast ganz (im Filmstreifen nicht zu sehen, als scharfer Vektor sofort).
 export const AI_UNION_JACK = `
   <rect width="36" height="24" fill="#012169"/>
   <path d="M0,0 36,24 M36,0 0,24" stroke="#fff" stroke-width="4.8"/>
-  <path d="M0,0 36,24" stroke="#C8102E" stroke-width="2.4" clip-path="url(#aiUjA)"/>
-  <path d="M36,0 0,24" stroke="#C8102E" stroke-width="2.4" clip-path="url(#aiUjB)"/>
+  <path d="M0,0 36,24 M36,0 0,24" stroke="#C8102E" stroke-width="3.2" clip-path="url(#aiUjT)"/>
   <path d="M18,0 V24 M0,12 H36" stroke="#fff" stroke-width="8"/>
   <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4.8"/>`;
 
@@ -100,9 +103,14 @@ export const AI_UNION_JACK = `
 //    per transform an seinen Platz gesetzt. In 36x24-Koordinaten direkt zu
 //    tippen war der erste Versuch - das Ergebnis sah aus wie ein Busch, weil
 //    sich die Rundungsfehler bei so kleinen Schrittweiten aufsummieren.
-export const AI_MAPLE = 'M50,7 L55,27 L67,23 L64,36 L78,32 L74,45 L93,43 L86,51 L95,62'
-  + ' L69,59 L68,65 L54,61 L57,89 L43,89 L46,61 L32,65 L31,59 L5,62 L14,51'
-  + ' L7,43 L26,45 L22,32 L36,36 L33,23 L45,27 Z';
+// Seit 2026-11-29 die offizielle Form (11 Spitzen, gerundete Einschnitte, duenner Stiel) in
+// ihren Originalkoordinaten (y-Achse nach oben, Breite 3720, Hoehe 4030, Mitte 2400/1475) -
+// gezeichnet per transform (CAD unten). Nutzer: Flaggen "in besserer Aufloesung ... schoener".
+export const AI_MAPLE = 'M2400,-540 l-45,863 a95,95 0 0 1 -111,98 l-859,-151 116,320 a65,65 0 0 1 -20,73'
+  + ' l-941,762 212,99 a65,65 0 0 1 34,79 l-186,572 542,-115 a65,65 0 0 1 73,38 l105,247 423,-454'
+  + ' a65,65 0 0 1 111,57 l-204,1052 327,-189 a65,65 0 0 1 91,27 l332,652 332,-652 a65,65 0 0 1 91,-27'
+  + ' l327,189 -204,-1052 a65,65 0 0 1 111,-57 l423,454 105,-247 a65,65 0 0 1 73,-38 l542,115 -186,-572'
+  + ' a65,65 0 0 1 34,-79 l212,-99 -941,-762 a65,65 0 0 1 -20,-73 l116,-320 -859,151 a95,95 0 0 1 -111,-98 l-45,-863 z';
 
 /* Motive. Alle im selben 36x24-Koordinatenraum gezeichnet.
    ⚠ Auch die Schweiz bekommt 3:2 statt des quadratischen Nationalformats:
@@ -140,7 +148,7 @@ export const AI_FLAGS = {
 
   CAD: `<rect width="36" height="24" fill="#fff"/><rect width="9" height="24" fill="#D52B1E"/>` +
     `<rect x="27" width="9" height="24" fill="#D52B1E"/>` +
-    `<path transform="translate(18,12) scale(.215) translate(-50,-50)" d="${AI_MAPLE}" fill="#D52B1E"/>`,
+    `<path transform="translate(18,12) scale(.004367,-.004367) translate(-2400,-1475)" d="${AI_MAPLE}" fill="#D52B1E"/>`,
 
   // ⚠ <use> auf ein <symbol> braucht width/height, sonst rendert Chromium
   //   NICHTS (kein Fehler, einfach leer) - genau daran sind GBP/AUD/NZD im
@@ -192,7 +200,6 @@ export const AI_SYMBOLS = {
     <path d="M8.2,9.6 h19.6 l2.6,9.4 h-24.8Z" fill="url(#aiGoldFront)"/>
     <path d="M10.6,5.4 h14.8 l2.4,4.2 h-19.6Z" fill="url(#aiGoldTop)"/>
     <path d="M8.2,9.6 h19.6" stroke="#fff" stroke-width=".5" opacity=".45"/>
-    <g clip-path="url(#aiBarClip)"><path class="ai-sheen-el" d="M2,22 L10,2 L14,2 L6,22Z" fill="#fff" opacity=".5"/></g>
     </g>`,
 
   // Kupfer (2026-11-16): Drahtspule in Kupferfarbe - eigenes Bild, kein Barren (sonst wie Gold/Silber).
@@ -256,7 +263,6 @@ export const AI_SYMBOLS = {
     <path d="M8.2,9.6 h19.6 l2.6,9.4 h-24.8Z" fill="url(#aiSilFront)"/>
     <path d="M10.6,5.4 h14.8 l2.4,4.2 h-19.6Z" fill="url(#aiSilTop)"/>
     <path d="M8.2,9.6 h19.6" stroke="#fff" stroke-width=".5" opacity=".5"/>
-    <g clip-path="url(#aiBarClip)"><path class="ai-sheen-el" d="M2,22 L10,2 L14,2 L6,22Z" fill="#fff" opacity=".55"/></g>
     </g>`,
 
   BTC: `
@@ -271,8 +277,7 @@ export const AI_SYMBOLS = {
              M17.3,8.7 v2.6 h1.7 c1.1,0 1.7-.45 1.7-1.3 0-.85-.6-1.3-1.7-1.3Z
              M17.3,13 v3 h1.9 c1.3,0 2-.5 2-1.5 0-1-.7-1.5-2-1.5Z" fill="#fff"/>
     <path d="M17.2,4.6 h1.5 v2.6 h-1.5Z M19.6,4.6 h1.5 v2.6 h-1.5Z
-             M17.2,16.9 h1.5 v2.6 h-1.5Z M19.6,16.9 h1.5 v2.6 h-1.5Z" fill="#fff"/>
-    <g clip-path="url(#aiCoinClip)"><path class="ai-sheen-el" d="M-2,22 L6,2 L10,2 L2,22Z" fill="#fff" opacity=".38"/></g>`,
+             M17.2,16.9 h1.5 v2.6 h-1.5Z M19.6,16.9 h1.5 v2.6 h-1.5Z" fill="#fff"/>`,
 
   // Solana (2026-11-17): eigene Muenze - violett-tuerkiser Verlauf, drei schraege Balken.
   SOL: `
@@ -283,8 +288,7 @@ export const AI_SYMBOLS = {
     </defs>
     <circle cx="18" cy="12" r="9.4" fill="url(#aiSolG)"/>
     <circle cx="18" cy="12" r="9.4" fill="none" stroke="#fff" stroke-width=".7" opacity=".3"/>
-    <path d="M14.3,7.8 h8.4 l-1.6,1.9 h-8.4Z M12.7,11.1 h8.4 l1.6,1.9 h-8.4Z M14.3,14.4 h8.4 l-1.6,1.9 h-8.4Z" fill="#fff"/>
-    <g clip-path="url(#aiCoinClip)"><path class="ai-sheen-el" d="M-2,22 L6,2 L10,2 L2,22Z" fill="#fff" opacity=".38"/></g>`,
+    <path d="M14.3,7.8 h8.4 l-1.6,1.9 h-8.4Z M12.7,11.1 h8.4 l1.6,1.9 h-8.4Z M14.3,14.4 h8.4 l-1.6,1.9 h-8.4Z" fill="#fff"/>`,
 };
 // Yields-Kategorie, grosser animierter Icon-Satz (Asset-Kopfzeile, Research-
 // Terminal-Sidebar, ...): dieselbe Verkleinern-plus-Abzeichen-Idee wie bei
