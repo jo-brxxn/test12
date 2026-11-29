@@ -23748,3 +23748,9 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - `check/unveraendert.js`: Protokoll-Modus (`__frierProtokoll`, Hülle schreibt jeden Schreibversuch mit, auch verschluckte). 21 Seiten, 43 Assets mit Zeiträumen/Charts/Hover, Speichern/Abgleich/Undo/Feeds: **0 Versuche**. Gegenprobe rot.
 - Klick-Durchlauf (1.260 Klicks, 21 Seiten) mit eingefrorenen Reihen: 0 Fehler. 15 Chart-/Score-Wächter grün (chartzahlen, charts, grosschart, preiskarte, chartsync, zeitspanne, datalayout, preisvergleich, chartreihen, historie, startrechnung, scorenachrechnung, trend, korb, journal). Scores alt gegen neu gleich.
 - Vollständiger Beweis B1–B6: `docs/score-model.md` „Beweis: Startlast-Optimierung ändert keinen Score, zu keinem Zeitpunkt“.
+
+### Nachtrag 837 — Beweisbausteine B1/B2 statisch geschlossen, erster Dashboard-Aufbau gemessen (2026-11-29)
+
+- **B1 transitiv:** `check/zeitfrei.js` verfolgt jede Funktion, die eine gemerkte Rechnung aufruft oder als Wert weitergibt, über `score.js`, `main.js`, `calendar.js`, `data-feeds.js`, `event-matchers.js`, `constants.js`, `journal.js`. Ohne Parser (CI hat keinen), bewusst übervorsichtig. Lokal deklarierte Namen verdecken gleichnamige Funktionen wie in JS; erster Entwurf ohne das: 15 Fehlalarme über `c`/`avg`/`sc`. Gegenprobe `--gegenprobe-tief` (Uhr in `tagMs`, nur indirekt erreicht) wird rot.
+- **B2 statisch:** kein Schreibzugriff auf `chartHist`/`historyFull` in `js/*.js`, direkt oder über Alias-Variable. Gegenprobe `--gegenprobe-schreib` wird rot. Zusätzlich zur Laufzeit eingefroren (`check/unveraendert.js`).
+- **Erster Dashboard-Aufbau** (CPU 4x, 412 ms): 257 ms HTML-Aufbau des ganzen Dashboards (Browser, erstes Bild), Scores 42 ms (kalt, je Asset einmal), Benachrichtigungen 48 ms (davon 35 ms einmaliger Aufbau des New-York-Formats in `cotNyParts`). **Keine Doppelarbeit mehr.** Weniger ginge nur über weniger Inhalt im ersten Bild, also eine sichtbare Änderung.
