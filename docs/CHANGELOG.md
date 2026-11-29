@@ -23686,3 +23686,25 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
   - (I) kam vom lokalen Test-Umweg (`route.continue()` ging ins Netz). Mit Umweg-Korrektur grün.
   - (G2) und (H1) sind Test-Drift seit „Net Bullish/Bearish Positioning“ in `SCORE_ZERO`: Die Gegenprobe benutzt diese 0-Zeile als Hebel. `histIndBeitragAm` gibt für sie 0 statt „–“ zurück (SCORE_ZERO-Zweig vor dem Laufender-Zustand-Zweig, `js/main.js` ~1836). Offen, nicht Teil der Performance-Arbeit.
 - **Entscheidung 2026-11-29 (Nutzer):** „App bleibt, Wächter angleichen“. `check/scorenachrechnung.js` rechnet den Faktor auf 4 Stellen wie die App. CMP-RUNDUNG meldet nur noch Abweichungen jenseits dieser Rundung (eine 2-Stellen-Doppelrundung läge bei bis zu 0,45). Der Kommentar bei `symCmpFactor` ist korrigiert. Kein Score geändert (scorediff 0/43/215/42).
+
+## 2026-11-29 — Flaggen-Filme ohne Wiederholung, Nachweis über zufällige Zeitpunkte, historie-Wächter nachgezogen (VERSION-CHECK-835)
+
+**Filmstreifen** (offen aus 834):
+- **Gemessen:** Die Blöcke nach dem Laden sind Browser-Arbeit. Jeder Flaggen-Film wird als eigenes SVG-Dokument geparst (`IsolatedSVGDocumentHost::load`, CPU 4x 100–150 ms) und gemalt (85–100 ms).
+- Ein Flaggen-Film hatte **272–283 KB** (108 Bilder). Der Wellen-Pfad stand je Bild zweimal, und Bild k = k+n/2 (`ph=(2t) mod 1`).
+- **Jetzt:** Jede Welle steht einmal in den defs (`wp<j>`), Zuschnitt und Kontur per `<use>`. **117–123 KB** je Film, gesamt 4,5 → 2,45 MB.
+- **Pixelgleich:** Alt gegen neu, Paare über Flagge + Größe, Maßstab 1/2/3: 0 von 47,7 Mio. Farbwerten verschieden. Der Gegenprobe-Text (`__gpWelleDoppelt`) ist in allen 26 Fällen gleich dem echten alten Text.
+- Long Tasks nach den Feeds (CPU 4x, je 3 Läufe): alt 1.531–1.970 ms (max 154–244), neu 1.218–1.529 ms (max 114–139). Rest = Malen der 108 Bilder mit Schatten-Filter, nur über die Optik lösbar, nicht angefasst.
+- `check/symbole.js` zählte Wellen per Textmuster `<clipPath><path d=…>` und löst jetzt auch `<use href="#wpJ">` auf. Die Bedingung (≥ n/2 Wellenformen) ist unverändert.
+- ⚠ **Messfalle im eigenen Test:** Filme nach Reihenfolge gepaart → verschiedene Flaggen verglichen („30 Mio. Werte verschieden“). Die Reihenfolge des Leerlauf-Aufbaus hängt an der Zeit. Paaren immer über einen Schlüssel.
+
+**„Zu keinem Zeitpunkt“:**
+- **Struktur:** Alle neuen Merker hängen nur an unveränderlichen, zeitunabhängigen Eingaben (Datumslisten, Reihenwerte, Kursreihe, Feed-Objekt, Feed-Stand) und liefern damit zu jeder Zeit dasselbe.
+- Zeitabhängig sind nur `mitScoreMerker` und der Awaiting-Vorfilter. Sie rechnen denselben Ausdruck für EINEN Zeitpunkt statt für mehrere Millisekunden auseinander.
+- **Differenztest:** 400 zufällige Zeitpunkte (20.11.2026–31.01.2027, Europe/Berlin), neuer Weg gegen alten Weg (kein Merker, kalte Kopien, Awaiting ohne Vorfilter): 0 Abweichungen in allen Score-Teilen, Asset- und Paar-Scores. Awaiting bei 18.591 Treffern je Indikator dasselbe Ereignis-Objekt. Fest im Wächter: `check/startrechnung.js` F (80 Zeitpunkte).
+
+**`check/historie.js`** (2 Funde, bei `origin/main` identisch):
+- **G2:** Der Hebel war die erste USD-COT-Zeile „Net Bullish Positioning“. Seit `SCORE_ZERO` ist sie Nur-Anzeige, ihr Bias-Wechsel bewegt nichts. Jetzt die zählende Zeile „WoW Change in Net Position (%)“: +0,7, genau ein Journal-Eintrag mit Ursache „cot“.
+- **H1:** Nur-Anzeige-Zeilen wirken an jedem Tag exakt 0. Die App zeigt „Why 0: display only“, das ist Modell und keine unbegründete Zahl. Der Wächter erlaubt dort genau 0, jeder andere Wert bleibt ein Fund. Der Prüfling für die angehängte Historie ist eine zählende laufende Zeile.
+- Fund I kam vom lokalen Test-Umweg (`route.continue()`).
+- **Keine App-Änderung.** Wächter grün, Gegenprobe `--gegenprobe-woche` weiter rot.

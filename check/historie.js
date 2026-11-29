@@ -436,7 +436,10 @@ const gruen = (m) => console.log('  ✓ ' + m);
     const sc = () => { const s = (syms || []).find(x => x.id === 'USD'); return s ? symScoreCmp(s) : null; };
     const sy = (syms || []).find(x => x.id === 'USD');
     const rub = sy && (sy.rubrics || []).find(r => r.name === 'COT Data');
-    const ind = rub && (rub.indicators || [])[0];
+    // Hebel: die zaehlende COT-Zeile (WoW). Die frueher erste Zeile "Net Bullish Positioning"
+    // ist seit SCORE_ZERO Nur-Anzeige - ihr Bias-Wechsel bewegt nichts (2026-11-29).
+    const ind = rub && ((rub.indicators || []).find(i => /^WoW Change in Net Position/.test(i.name) && !indScoreParts(i, rub).zero)
+      || (rub.indicators || []).find(i => !indScoreParts(i, rub).zero));
     if (!ind) return null;
     const v = sc(), n = (scoreLog || []).length, alt = ind.bias, altPkt = ind.pkt;
     ind.bias = (alt === 'bull') ? 'bear' : 'bull';
@@ -482,7 +485,7 @@ const gruen = (m) => console.log('  ✓ ' + m);
     const heute = todayStr();
     const rel = [], lauf = [];
     Object.keys(byD).forEach(d => (byD[d] || []).forEach(e => {
-      const o = { d, n: e.name, sc: e.sc, wk: e.scWirkung, art: e.bond ? 'bond' : e.cot ? 'cot' : e.sent ? 'sent' : 'release' };
+      const o = { d, n: e.name, sc: e.sc, wk: e.scWirkung, nur: !!e.scDisplayOnly, art: e.bond ? 'bond' : e.cot ? 'cot' : e.sent ? 'sent' : 'release' };
       (o.art === 'release' ? rel : lauf).push(o);
     }));
     // Ein vergangenes Release mit spuerbarem Beitrag - dort muss der Decay
@@ -490,7 +493,11 @@ const gruen = (m) => console.log('  ✓ ' + m);
     const probe = rel.filter(o => o.d < heute && o.sc != null && Math.abs(o.sc) > 0.2);
     const gleich = probe.filter(o => o.wk == null || Math.abs(o.wk - o.sc) < 0.01);
     return { relN: rel.length, laufN: lauf.length, probeN: probe.length,
-      gleich: gleich.slice(0, 4), mitZahl: lauf.filter(o => o.wk != null).slice(0, 4) };
+      gleich: gleich.slice(0, 4), mitZahl: lauf.filter(o => o.wk != null && !(o.nur && o.wk === 0)).slice(0, 4) };
+    // ⚠ 2026-11-29: Nur-Anzeige-Zeilen (SCORE_ZERO, z. B. COT "Net Bullish/Bearish Positioning"
+    // seit sie nicht mehr zaehlen) wirken an JEDEM Tag exakt 0 - das ist keine Behauptung ohne
+    // Grundlage, sondern Modell; die App zeigt dazu "Why 0: display only". Jeder ANDERE Wert
+    // bleibt ein Fund.
   });
   if (!h1.probeN) rot('Kein vergangenes Release mit Beitrag gefunden - Stufe H kann nichts zeigen');
   else if (h1.gleich.length === h1.probeN)
@@ -509,7 +516,8 @@ const gruen = (m) => console.log('  ✓ ' + m);
     let ziel = null, rubZ = null;
     (sy.rubrics || []).forEach(r => (r.indicators || []).forEach(i => {
       const rr = i.research || {};
-      if (!ziel && (rr.bond || rr.cot || rr.sent)) { ziel = i; rubZ = r; }
+      // nur eine Zeile, die zaehlt (Nur-Anzeige-Zeilen tragen per Modell 0, siehe H1 oben)
+      if (!ziel && (rr.bond || rr.cot || rr.sent) && !indScoreParts(i, r).zero) { ziel = i; rubZ = r; }
     }));
     if (!ziel) return null;
     const alt = ziel.chartHist;

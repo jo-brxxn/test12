@@ -280,3 +280,9 @@ Kalender-Abgleich 131 → ~0, FF-Abgleich 93 → ~0, `indOverdueCycles` 63 → 2
 - **Kein Neurechnen im Sortier-Vergleich:** Werte vorher einmal je Element.
 - **Exaktheit mit fester Uhr prüfen** (`p.clock.setFixedTime`): Die Score-Rohwerte altern mit `Date.now`.
 - Wächter: `check/startrechnung.js`, dazu `check/scorediff.js` gegen `origin/main`.
+
+## 18. Ein generiertes SVG wiederholt nichts (2026-11-29, VERSION-CHECK-835)
+
+- Jedes `<img>` mit SVG-Quelle ist ein eigenes Dokument, das der Browser im Hauptthread parst. Die Kosten wachsen mit dem Text.
+- Gleiche Pfade/Formen in einem generierten SVG stehen EINMAL in den `<defs>` und werden per `<use>` verwendet (Filmstreifen: 279 → 118 KB, pixelgleich).
+- Optik-Gleichheit wird per Pixelvergleich belegt (Maßstab 1 und 3, Paare über einen Schlüssel). Wächter: `check/filmgroesse.js`.

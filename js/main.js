@@ -420,6 +420,13 @@ function aiFilm(id, h) {
     if (!T) throw new Error('keine Abtastung fuer ' + art);   // -> null, zwischengespeichert
     const sk = h / 24, mu = AI_FILM_RAND / sk, Pu = 24 + 2 * mu, w = Math.round(h * 1.5 * 10) / 10;
     let defs, bild;
+    // Pruefdurchgang 2026-11-29: jede Welle steht EINMAL in den defs (id wp<j>), Zuschnitt
+    // und Kontur verweisen per <use> darauf. Vorher stand derselbe Pfad zweimal je Bild, und
+    // Bild k und k+n/2 tragen dieselbe Welle (ph = 2t mod 1): 279 KB SVG je Flaggen-Film,
+    // ~3/4 davon Wiederholung - jeder Film wird als eigenes SVG-Dokument geparst (CPU 4x
+    // 100-150 ms je Film). Geometrie identisch: derselbe Pfadtext aus aiWellenPfad.
+    const _wl = new Map(); let _wdefs = '';
+    const _wid = welle => { let j = _wl.get(welle); if (j === undefined) { j = _wl.size; _wl.set(welle, j); _wdefs += `<path id="wp${j}" d="${welle}" vector-effect="non-scaling-stroke"/>`; } return j; };
     if (art === 'flagge') {
       // Welle/Falten wie bisher: eine Wellenlaenge (AI_WELLE_L) je AI_WELLE_T,
       // im Film zwei Wellen je Zyklus. Schatten = .ai-flag (drop-shadow 0 .5px 1px).
@@ -428,13 +435,16 @@ function aiFilm(id, h) {
       bild = k => {
         const t = k / T.n, ph = (2 * t) % 1, welle = aiWellenPfad(ph);
         const g = T.glanz ? T.glanz[k] : null, gx = g && g.tf !== 'none' ? aiTfAttr(g) : 'translate(-14 0)';
-        return `<clipPath id="w${k}" clipPathUnits="userSpaceOnUse"><path d="${welle}"/></clipPath>`
+        const j = window.__gpWelleDoppelt ? -1 : _wid(welle);   // Gegenprobe check/filmgroesse.js
+        const wz = j < 0 ? `<path d="${welle}"/>` : `<use href="#wp${j}"/>`;
+        return `<clipPath id="w${k}" clipPathUnits="userSpaceOnUse">${wz}</clipPath>`
           + `<g filter="url(#fS)"><g clip-path="url(#w${k})"><use href="#ai-${id}" width="36" height="24"/>`
           + `<rect x="${-AI_WELLE_L}" width="${36 + AI_WELLE_L}" height="24" fill="url(#aiFoldG)" style="mix-blend-mode:multiply" transform="translate(${(AI_WELLE_L * ph).toFixed(3)} 0)"/>`
           + `<rect width="36" height="24" fill="url(#aiShadeG)"/>`
           + (window.__gpGlanzOhneClip ? '</g>' : '')   // Gegenprobe check/symbole.js B
           + `<rect width="14" height="24" fill="url(#aiSheenG)" opacity=".85" transform="${gx}"/>` + (window.__gpGlanzOhneClip ? '' : '</g>')
-          + `<path d="${welle}" fill="none" stroke="rgba(20,32,56,.24)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g>`;
+          + (j < 0 ? `<path d="${welle}" fill="none" stroke="rgba(20,32,56,.24)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g>`
+                   : `<use href="#wp${j}" fill="none" stroke="rgba(20,32,56,.24)" stroke-width=".6"/></g>`);
       };
     } else {
       // Nicht-Flaggen: das Symbol selbst, das bewegte Element je Bild mit den
@@ -459,6 +469,7 @@ function aiFilm(id, h) {
     }
     let body = '';
     for (let k = 0; k < T.n; k++) body += `<g transform="translate(0 ${(k * Pu).toFixed(4)})">${bild(k)}</g>`;
+    if (_wdefs) defs += _wdefs;
     const W = w + 2 * AI_FILM_RAND, H = T.n * (h + 2 * AI_FILM_RAND);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${(-mu).toFixed(4)} ${(-mu).toFixed(4)} ${(W / sk).toFixed(4)} ${(T.n * Pu).toFixed(4)}" preserveAspectRatio="none"><defs>${defs}</defs>${body}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));

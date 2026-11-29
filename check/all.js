@@ -97,6 +97,7 @@ const PRUEFUNGEN = [
   { n: 'snaprunde', s: 12,  d: 'Eigener Stand laesst sich wieder einspielen (applySnap, adoptExternalState, loadState) - kein toter Aufruf auf Sync-/Undo-Wegen', f: 'check/snaprunde.js', args: [], browser: true },
   { n: 'sektoren',  s: 40,  d: 'Sectors der MACRO-Zeile: drei Karten, je Reihe eine Zeile = sektor_data.json, Haupt-Indikatoren = ind_data.json, Verlauf per Tipp, Score unveraendert', f: 'check/sektoren.js', args: [], browser: true },
   { n: 'startrechnung', s: 35, d: 'Start ohne doppelte Score-Arbeit: gleiche Reihen geteilt, Score-Kette <= 50.000x, Werte geteilt = kalt = im Merker (feste Uhr), Awaiting-Vorfilter gleich', f: 'check/startrechnung.js', args: [], browser: true },
+  { n: 'filmgroesse', s: 60, d: 'Flaggen-Filme: jede Welle einmal (<= 160 KB je Film statt 280), pixelgleich zum alten Aufbau in Massstab 1 und 3', f: 'check/filmgroesse.js', args: [], browser: true },
   { n: 'minutentakt', s: 30, d: 'Minutentakt baut Calendar/Dashboard/Matrix nur bei geaendertem Zeitstand neu (vorher 345-920 ms je Minute bei CPU 4x), Jetzt-Linie zieht die Uhrzeit nach', f: 'check/minutentakt.js', args: [], browser: true },
   { n: 'leerlauf',  s: 25,  d: 'Dashboard im Leerlauf: keine Schleife je Bild im Hauptthread (Kugel im ruhigen Takt), hoechstens 40 Stilberechnungen je 4 s', f: 'check/leerlauf.js', args: [], browser: true },
   { n: 'titelzeile', s: 30, d: 'Kartentitel jeder Reihe auf einer Linie (Asset-Seiten + Dashboard, 1366/1180/1024 px)', f: 'check/titelzeile.js', args: [], browser: true },

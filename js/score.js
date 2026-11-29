@@ -2123,7 +2123,7 @@ export {
   SCORE_NORM_MIN,SCORE_NORM_MAX,NORM_MIN_OBS,DECAY_HALFLIFE_CYCLES,
   indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indDecayWeight,indMarketWeight,_mktWeightCache,
   invalidateNormCache,indNormFactor,indNormBreakdown,IND_STALE_CYCLES,indOverdueCycles,indIsStale,staleIndicators,AWAIT_GRACE_H,
-  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
+  AWAIT_MAX_DAYS,indAwaitingEvent,awaitingKandidaten,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
   scoreInfoTotalRow,indSurpriseStats,indHalfLifeDays,dqNum,openDataQuality,openScoreInfoRub,openScoreInfoSym,symStrengthSectionHtml,
   countActiveInds,openScoreInfoPair,indTrendAdjMag,rubScore,symScore,scoreColor,scoreBias,scoreBadge,
   _animPrev,animChanges,flipNotes,flipRankRows,carryStufe,pairCarryAdj,carryDetails,carryRegelText,_rateStufenCache,rateSteps,

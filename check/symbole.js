@@ -85,7 +85,10 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
       const f = aiFilm(id, 34);
       if (!f) { out.push({ id, film: false }); continue; }
       const txt = await (await fetch(f.url)).text();
-      const wellen = new Set([...txt.matchAll(/<clipPath id="w\d+"[^>]*><path d="([^"]+)"/g)].map(m => m[1]));
+      // Seit 2026-11-29 steht jede Welle einmal in den defs (<path id="wpJ">), der Zuschnitt
+      // verweist per <use href="#wpJ"/> darauf (check/filmgroesse.js) - beide Formen aufloesen.
+      const wp = new Map([...txt.matchAll(/<path id="(wp\d+)" d="([^"]+)"/g)].map(m => [m[1], m[2]]));
+      const wellen = new Set([...txt.matchAll(/<clipPath id="w\d+"[^>]*>(?:<path d="([^"]+)"|<use href="#(wp\d+)")/g)].map(m => m[1] || wp.get(m[2])).filter(Boolean));
       out.push({ id, film: true, n: f.n, wellen: wellen.size });
     }
     const live = document.getAnimations().filter(a => /^ai(Sheen|Drip|MetalSheen|Tick|TickDot)$/.test(a.animationName || '') && !(a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.ai-probe'))).length;
