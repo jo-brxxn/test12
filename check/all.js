@@ -43,6 +43,7 @@ const PRUEFUNGEN = [
   { n: 'score',     s: 15,  d: 'Rechenkette, _symId, Bias gegen Rohdaten, Idempotenz', f: 'check/score.js', args: ['normalized'], browser: true },
   { n: 'display',   s: 27,  d: 'angezeigte Scores im DOM gegen den Sollwert, Feed-Zuordnung, News-Einordnung', f: 'check/display.js', args: ['normalized'], browser: true },
   { n: 'runtime',   s: 151, d: 'alle Tabs, Modals und Zustaende ohne JS-Fehler', f: 'check/runtime.js', args: [], browser: true },
+  { n: 'zeitfrei', s: 1, d: 'Score-Merker haengen an keiner Uhr: jede gemerkte Rechnung ohne Date.now/new Date()/todayStr/nowHM (sonst nicht fuer jeden Zeitpunkt exakt)', f: 'check/zeitfrei.js', args: [], browser: false },
   { n: 'putcall',   s: 1,   d: 'Put/Call: eine Schwellen-Wahrheit, passend zur eigenen Reihe', f: 'check/putcall.js', args: [], browser: false },
   { n: 'datum',     s: 32,  d: 'Jedes Datum mit Jahr, und zwar zweistellig', f: 'check/datum.js', args: [], browser: true },
   { n: 'achsen',    s: 30,  d: 'Achsen: gleiche Abstaende, runde Zahlen, spiegelgleich um die Null', f: 'check/achsen.js', args: [], browser: true },

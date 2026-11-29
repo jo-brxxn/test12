@@ -412,7 +412,9 @@ function aiFilmDefs(startIds) {
 function aiFilm(id, h) {
   const art = aiFilmArt(id);
   if (!art || !Number.isInteger(h)) return null;
-  const key = id + '|' + h;
+  // '|alt' nur mit Gegenprobe-Schalter: alter und neuer Aufbau aus DENSELBEN Tabellen in einer
+  // Seite (check/filmgroesse.js - WebKit tastet die Tabellen nicht reproduzierbar ab).
+  const key = id + '|' + h + (window.__gpWelleDoppelt ? '|alt' : '');
   if (_aiFilme.has(key)) return _aiFilme.get(key);
   let f = null;
   try {

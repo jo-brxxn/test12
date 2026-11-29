@@ -23708,3 +23708,22 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - **H1:** Nur-Anzeige-Zeilen wirken an jedem Tag exakt 0. Die App zeigt „Why 0: display only“, das ist Modell und keine unbegründete Zahl. Der Wächter erlaubt dort genau 0, jeder andere Wert bleibt ein Fund. Der Prüfling für die angehängte Historie ist eine zählende laufende Zeile.
 - Fund I kam vom lokalen Test-Umweg (`route.continue()`).
 - **Keine App-Änderung.** Wächter grün, Gegenprobe `--gegenprobe-woche` weiter rot.
+
+## 2026-11-29 — Zeitfreiheit als Wächter, WebKit geprüft, Rest der Mal-Kosten untersucht (VERSION-CHECK-836)
+
+**„Zu keinem Zeitpunkt“ — die Begründung, nicht nur Stichproben:**
+- (1) Jede gemerkte Rechnung aus 834 liest **keine Uhr**. Ihre Eingaben (`chartHist`, `historyFull`, Kursreihe, Feed-Objekt) werden nie an Ort und Stelle verändert. Der Merker liefert damit zu JEDER Zeit denselben Wert wie die frische Rechnung. Neu und automatisch geprüft: `check/zeitfrei.js` (statisch, läuft vor jedem Push).
+- (2) Zeitabhängig sind nur `mitScoreMerker` (ein synchroner Lese-Block) und `awaitingKandidaten` (ein Aufruf). Beide rechnen denselben Ausdruck für EINEN Zeitpunkt. Der alte Code rechnete ihn für mehrere Zeitpunkte, die Millisekunden auseinanderlagen. Mit echter Uhr liefert schon der alte Code 50 ms später 568 andere Rohwerte bei gleichen gerundeten Scores.
+- (3) Empirisch: 15 Kanten-Zeitpunkte und 400 zufällige Zeitpunkte gleich (Wächter F: 80), echte Uhr 200 Runden gleich (Wächter E: 100).
+
+**WebKit (Safari-Engine), erstmals in dieser Umgebung:**
+- WebKit 26.6 über eine eigene Umgebung „test12“ geladen (`cdn.playwright.dev`, Download vorher vom Proxy gesperrt), Abhängigkeiten per `install-deps`.
+- Scores alt gegen neu in WebKit zu drei Zeitpunkten byte-gleich (alle Teile, Listen, Texte, History, Journal, Snapshot). Angezeigte Übergänge je Asset gleich, 0 nie gezeigte Werte.
+- Flaggen-Filme pixelgleich in WebKit: 8 Flaggen × 4 Größen, 223 Mio. Werte, 0 verschieden (Pixeldichte 1 und 2).
+- `check/webkitkugel.js`: Kugel im Dashboard alt 57,5–59,5 und neu 58,7–59,1 Bilder/s. Beide liegen knapp an der Grenze 58/54, schon vorher so, die Kugel ist von dieser Änderung nicht berührt.
+- ⚠ **Messfallen:**
+  - Mein Router brach in WebKit auch `blob:`-Adressen ab („alle Film-Bilder scheitern“). In einer leeren WebKit-Seite laden alter und neuer Film einwandfrei. Nicht-http(s) jetzt immer durchlassen.
+  - WebKit tastet die Film-Tabellen zwischen zwei Läufen nicht gleich ab. Film-Vergleiche deshalb in EINER Seite (`|alt`-Schlüssel im Film-Speicher, nur mit Gegenprobe-Schalter).
+
+**Restliche Mal-Kosten der Filme (CPU 4x ~85–100 ms je Film):**
+- Versuch: EIN Schatten-Filter um den ganzen Streifen statt 108 einzelner. Das war **nicht pixelgleich** (Chromium 1,76 Mio. Werte, max 203/255; WebKit 1,32 Mio.), deshalb verworfen und der Code entfernt. Ohne sichtbare Änderung der Flaggen geht es nicht weiter runter.

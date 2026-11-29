@@ -8,11 +8,12 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 // 117-123 KB je Film, 2,45 MB gesamt, Long Tasks nach den Feeds ~-25 %.
 // Geprueft:
 //   A) jeder Flaggen-Film <= 160 KB, und kein Wellen-Pfad steht mehr als einmal im Film
-//   B) PIXELGLEICH: alter Aufbau (window.__gpWelleDoppelt, zweite Seite) gegen neuen,
-//      jeder Film in Massstab 1 und 3 auf eine Leinwand gezeichnet - 0 abweichende Werte
+//   B) PIXELGLEICH: alter Aufbau (window.__gpWelleDoppelt) gegen neuen in DERSELBEN Seite,
+//      8 Flaggen x 4 Groessen, Massstab 1 und 3 auf eine Leinwand gezeichnet - 0 abweichende Werte.
+//      Laeuft auch in WebKit: BROWSER=webkit (PLAYWRIGHT_BROWSERS_PATH mit webkit).
 // Gegenprobe --gegenprobe: alter Aufbau auf der Hauptseite -> A rot.
-// Gegenprobe --gegenprobe-pixel: Kontur im neuen Film 1,6 statt 0,6 breit -> B rot.
-const {chromium}=require(PW);
+// Gegenprobe --gegenprobe-pixel: neuer Film um 1 px versetzt gezeichnet -> B rot.
+const pwm=require(PW);const chromium=process.env.BROWSER==='webkit'?pwm.webkit:pwm.chromium;
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPX=process.argv.includes('--gegenprobe-pixel');
 const MAX_KB=160;
 async function filme(b,alt){
@@ -26,8 +27,7 @@ async function filme(b,alt){
 }
 (async()=>{
   const b=await chromium.launch();const F=[];
-  let neu=await filme(b,GP);
-  if(GPX)neu=neu.map(t=>t.replace(/stroke-width=".6"/g,'stroke-width="1.6"'));
+  const neu=await filme(b,GP);
   const flaggen=neu.filter(t=>/<clipPath id="w0"/.test(t));
   if(!flaggen.length)F.push('A: kein Flaggen-Film gefunden');
   flaggen.forEach((t,i)=>{
@@ -36,24 +36,26 @@ async function filme(b,alt){
     if(dop)F.push(`A: Flaggen-Film #${i}: ${dop} Wellen-Pfade doppelt`);
   });
   if(!GP){
-    const alt=await filme(b,true);
-    const fehlt=neu.filter(t=>/<clipPath id="w0"/.test(t)).map(t=>[t.match(/href="#ai-([A-Za-z0-9]+)"/),t.match(/^<svg[^>]*?width="([\d.]+)" height="([\d.]+)"/)]).filter(([a,b])=>!a||!b).length;
-    if(fehlt)F.push(`B: ${fehlt} Flaggen-Film(e) ohne erkennbare Flagge/Groesse`);
-    const ctx=await b.newContext({deviceScaleFactor:1});const p=await ctx.newPage();await p.setContent('<html><body></body></html>');
-    // Paare ueber Flagge + Groesse, NICHT ueber die Reihenfolge: welcher Film zuerst im
-    // Leerlauf gebaut wird, haengt an der Zeit (erster Entwurf verglich so verschiedene Flaggen).
-    const schl=t=>{const id=(t.match(/href="#ai-([A-Za-z0-9]+)"/)||[])[1],wh=(t.match(/^<svg[^>]*?width="([\d.]+)" height="([\d.]+)"/)||[]).slice(1).join('x');return id&&wh?id+'|'+wh:null;};
-    const altM=new Map(alt.map(t=>[schl(t),t]));
-    let d=0,n=0,m=0,paare=0;
-    for(const z of neu){const k=schl(z),a=k&&altM.get(k);if(!a||a===z)continue;paare++;const i0={a,z};
-      for(const sk of [1,3]){const r=await p.evaluate(async([a,z,sk])=>{const lade=t=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(new Blob([t],{type:'image/svg+xml'}));});
-        const A=await lade(a),N=await lade(z);const w=Math.round(A.naturalWidth*sk),h=Math.round(A.naturalHeight*sk);
-        const px=im=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);return g.getImageData(0,0,w,h).data;};
-        const x=px(A),y=px(N);let d=0,m=0;for(let k=0;k<x.length;k++){const q=Math.abs(x[k]-y[k]);if(q){d++;if(q>m)m=q;}}return{d,m,n:x.length};},[i0.a,i0.z,sk]);
-        d+=r.d;n+=r.n;m=Math.max(m,r.m);}}
-    if(!paare)F.push('B: kein geaenderter Film zum Vergleichen (Aufbau gleich?)');
-    if(d)F.push(`B: ${d} von ${n} Farbwerten verschieden (max ${m}/255) - der neue Aufbau sieht anders aus`);
-    console.log(`filmgroesse: ${paare} Flaggen-Filme pixelverglichen (${n} Werte, ${d} verschieden)`);
+    // B in EINER Seite: alter (window.__gpWelleDoppelt) und neuer Aufbau aus DENSELBEN
+    // abgetasteten Tabellen (WebKit tastet sie zwischen zwei Laeufen nicht gleich ab).
+    const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});const p=await ctx.newPage();
+    await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
+    await p.goto('http://127.0.0.1:'+PORT+'/index.html');
+    const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);
+    const r=await p.evaluate(async GPX=>{let d=0,n=0,m=0,paare=0;
+      const lade=u=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('Bild laedt nicht'));im.src=u;});
+      for(const id of AI_FLAG_IDS)for(const h of [14,16,34,44]){
+        window.__gpWelleDoppelt=true;const fa=aiFilm(id,h);window.__gpWelleDoppelt=false;const fn=aiFilm(id,h);
+        if(!fa||!fn||fa.url===fn.url)continue;paare++;
+        const A=await lade(fa.url),N=await lade(fn.url);
+        for(const sk of [1,3]){const w=Math.round(A.naturalWidth*sk),hh=Math.round(A.naturalHeight*sk);
+          const px=(im,dx)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;const g=c.getContext('2d');g.drawImage(im,dx,0,w,hh);return g.getImageData(0,0,w,hh).data;};
+          const x=px(A,0),y=px(N,GPX?1:0);for(let k=0;k<x.length;k++){const q=Math.abs(x[k]-y[k]);if(q){d++;if(q>m)m=q;}}n+=x.length;}}
+      return{d,n,m,paare};},GPX);
+    await ctx.close();
+    if(!r.paare)F.push('B: kein Film-Paar gebaut (Gegenprobe-Schalter wirkt nicht?)');
+    if(r.d)F.push(`B: ${r.d} von ${r.n} Farbwerten verschieden (max ${r.m}/255) - der neue Aufbau sieht anders aus`);
+    console.log(`filmgroesse: ${r.paare} Film-Paare (8 Flaggen x 4 Groessen) pixelverglichen, ${r.n} Werte, ${r.d} verschieden`);
   }
   await b.close();
   if(GPX){const ok=F.some(x=>/^B:/.test(x));console.log(ok?'filmgroesse --gegenprobe-pixel: ok (Pixelabweichung gemeldet)':'filmgroesse --gegenprobe-pixel: FEHLER - nicht gemeldet');process.exit(ok?0:1);}
