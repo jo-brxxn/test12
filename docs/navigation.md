@@ -1616,6 +1616,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 
 ### Nachtrag 2026-11-06 (678)
 - Reihen: Hero | Kennzahlen / Market overview | World map / **Open trades** | Key events | Sentiment & COT / Bias scores | Your insights / Biggest movers | Performance.
+- **Open trades auf dem Dashboard = Kurzansicht** (seit 833): ohne Gameplan-Zeilen (die stehen im Journal), Now-Punkt weiß mit dunklem Ring.
 - **Kugel wird nie ohne Not neu gebaut:** `stopGlobe()` parkt Gerüst + Referenzen, `startGlobes()` setzt fort; Neuaufbau nur bei Größenänderung der Karte (ResizeObserver). Kein `resetGlobeLon()` beim Betreten. Keine Leerlauf-Ruhe (Nutzer: *„Es muss nur drehen“*).
 - Kugelgröße = kleinere Seite des Kartenkörpers (`globeHostGroesse`), der Host selbst ist rechteckig.
 - **Begrüßung (Hero, 2026-11-08):** das Logo bleibt frei - die gezeichneten Kerzen liegen im unteren Drittel und enden unter dem Logo (`js/heroart.js` `Y_OBEN`), keine Linie über den Kerzen. Geprüft: `check/dashboard.js` (Kerzen außerhalb des Logos, jede Breite).

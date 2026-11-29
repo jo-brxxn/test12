@@ -832,7 +832,7 @@ function tjpAnordnen(el){
   for(let i=0;i<x.length;i++)x[i]=Math.max(x[i],i===0?0:x[i-1]+TJP_PKT);
   mks.forEach((m,i)=>{m.style.left=x[i].toFixed(1)+'px';m.classList.remove('li','re','unten');});
   // 2) Beschriftungen: erste freie Reihe
-  const reihen=[];let obenMax=0,untenMax=0;
+  const reihen=[];let obenMax=0,untenMax=0,unten=false;
   mks.forEach((m,i)=>{
     const l=m.querySelector('.tjp-lbl');if(!l)return;
     const w=l.offsetWidth;
@@ -844,14 +844,16 @@ function tjpAnordnen(el){
         const oben=r%2===0,stufe=r>>1;
         l.style.left=(L-x[i]).toFixed(1)+'px';l.style.transform='none';l.style.right='auto';
         if(oben){l.style.bottom=(18+stufe*TJP_REIHE)+'px';l.style.top='auto';obenMax=Math.max(obenMax,stufe);}
-        else{l.style.top=(18+stufe*TJP_REIHE)+'px';l.style.bottom='auto';untenMax=Math.max(untenMax,stufe);}
+        else{l.style.top=(18+stufe*TJP_REIHE)+'px';l.style.bottom='auto';untenMax=Math.max(untenMax,stufe);unten=true;}
         break;
       }
       if(r>12)break;
     }
   });
   el.style.paddingTop=obenMax?`calc(var(--tjp-pt) + ${obenMax*TJP_REIHE}px)`:'';
-  el.style.paddingBottom=untenMax?`calc(var(--tjp-pb) + ${untenMax*TJP_REIHE}px)`:'';
+  // Keine Beschriftung unten -> keine leere Zeile freihalten (Nutzer 2026-11-29: Karten "nicht so in die Laenge";
+  // gemessen Dashboard: 24 px Innenabstand unter der Leiste ohne eine einzige Beschriftung darunter)
+  el.style.paddingBottom=!unten?'12px':untenMax?`calc(var(--tjp-pb) + ${untenMax*TJP_REIHE}px)`:'';
 }
 function tjpAlle(root){(root||document).querySelectorAll('.tjp').forEach(tjpAnordnen);}
 let _tjpT=0;
@@ -1147,7 +1149,9 @@ function tjLive(t){
 }
 // Eine offene Position als Karte (Journal UND Dashboard-Karte "Open trades",
 // Nutzer 2026-11-06: "fueg die Karte Open trades hinzu wie auf dem Bild").
-function tjOffenKarte(t){
+// kurz = Dashboard-Kurzansicht: ohne Gameplan-Zeilen (Nutzer 2026-11-29: "die Gameplans aus dieser Kurzansicht
+// entfernst ... damit sich diese Karten dann nicht so in die Laenge ziehen"); im Journal bleiben sie.
+function tjOffenKarte(t,kurz){
   const L=tjLive(t),dz=L.e!=null?tjDez(L.e):5;
   const kl=L.zug==null?'':L.zug>0?' plus':L.zug<0?' minus':'';
   const stand=L.r!=null?`<b class="tjo-r" style="color:${tjFarbe(L.r)}">${tjRText(L.r)}</b>`:L.zug!=null?`<b class="tjo-r" style="color:${tjFarbe(L.zug)}">${L.zug>0?'+':L.zug<0?'−':''}${Math.abs(L.zug).toFixed(dz)}</b>`:'<b class="tjo-r" style="color:var(--t3)">–</b>';
@@ -1155,7 +1159,7 @@ function tjOffenKarte(t){
   const zeile2=L.zug!=null?`<b style="color:${tjFarbe(L.zug)}">${L.zug>0?'+':L.zug<0?'−':''}${Math.abs(L.zug).toFixed(dz)}</b> since entry${L.r==null?' · <i>add a stop for R</i>':''}`:(L.e!=null?(PRICE_DATA_FEED?`<i>No price data for ${escH(tjName(t.a))}</i>`:'<i>Loading prices</i>'):'');
   return`<div class="tjo${kl}" role="button" tabindex="0" onclick="tjAbschliessen('${escJH(t.id)}')" title="Close this trade">
     <div class="tjo-kopf"><div class="tjo-a"><b>${escH(tjName(t.a))}</b>${tjSeiteHtml(t.dir)}</div>${stand}</div>
-    ${Array.isArray(t.gp)?t.gp.map(k=>gpTradeHtml(k,k.id,'',true)).join(''):''}
+    ${!kurz&&Array.isArray(t.gp)?t.gp.map(k=>gpTradeHtml(k,k.id,'',true)).join(''):''}
     <div class="tjo-z">${zeile1}</div>
     ${zeile2?`<div class="tjo-z">${zeile2}</div>`:''}
     ${L.j&&L.e!=null?tjPreisleisteHtml(t,L.j.v):''}
@@ -1167,14 +1171,14 @@ function tjOffenKartenHtml(){
   const l=tjChrono(tjOffeneListe());
   if(l.length&&!PRICE_DATA_FEED)tjPreiseLaden();
   if(!l.length)return`<div class="db-leer"><i>No open trades</i><button class="btn g" onclick="tjNeu()">＋ Add open trade</button></div>`;
-  return`<div class="tjo-grid dx-tjo">${l.map(tjOffenKarte).join('')}</div>`;
+  return`<div class="tjo-grid dx-tjo">${l.map(t=>tjOffenKarte(t,true)).join('')}</div>`;
 }
 function tjOffenHtml(){
   const l=tjChrono(tjOffeneListe());
   if(l.length&&!PRICE_DATA_FEED)tjPreiseLaden();
   const kopf=`<div class="tj-kh">${tjTitel(`Open trades${l.length?` <span class="tj-anz">${l.length}</span>`:''}`,TJ_ERKL.offen)}<div class="tj-kh-r"><i>${l.length?'Tap a trade to close it':'Log a position you are in now - close it later'}</i></div></div>`;
   if(!l.length)return`<div class="tj-card tj-offen leer">${kopf}<div class="tj-leertext"><i>No open trades</i><button class="btn g" onclick="tjNeu()">＋ Add open trade</button></div></div>`;
-  return`<div class="tj-card tj-offen">${kopf}<div class="tjo-grid">${l.map(tjOffenKarte).join('')}</div></div>`;
+  return`<div class="tj-card tj-offen">${kopf}<div class="tjo-grid">${l.map(t=>tjOffenKarte(t,false)).join('')}</div></div>`;
 }
 // ── DASHBOARD: OFFENE POSITIONEN ─────────────────────────────────────────
 // Nutzer 2026-11-05 ("Dann sollen da die offenen Positionen stehen"): kompakte

@@ -6145,7 +6145,9 @@ body.no-ui-anim .tj-flamme.an svg{animation:none}
 .tjo-fuss{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:var(--fs-xs);color:var(--t3)}
 .tjo-btn{height:28px}
 .tjp.klein{--tjp-pt:22px;--tjp-pb:24px;padding:var(--tjp-pt) 10px var(--tjp-pb);margin:0}
-.tjp-mk.k-now .tjp-pkt{background:var(--t0)}
+/* Now-Punkt (Nutzer 2026-11-29: "in einer anderen Farbe, damit er sich besser heraushebt", per Rueckfrage "weiss"):
+   weiss mit dickem dunklem Ring, groesser als SL/Entry/TP - bis 832 fast schwarz wie der Navy-Entry-Punkt */
+.tjp-mk.k-now .tjp-pkt{width:18px;height:18px;background:#fff;border:3px solid #141B2E;box-shadow:0 0 0 2px var(--bg2),0 1px 4px rgba(20,27,46,.25);box-sizing:border-box}
 /* Editor: Schluss-Block, Abschluss-Fenster */
 /* Gameplan am Trade (2026-11-17): Block im Formular/Details, Kurzzeile auf der Karte "Open trades" */
 /* Asset: links tippen, rechts Filter (2026-11-17) */
@@ -8492,11 +8494,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-832 - Zeit-Pille ueberall: jeder Zeitfilter als ein zusammengefasstes Bedienelement"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-833 - Dashboard Open trades: ohne Gameplans, Now-Punkt weiss mit dunklem Ring, kein leerer Platz unter der Leiste"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-832</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-833</span>
     </span>
   </div>
   <div class="hdr-r">

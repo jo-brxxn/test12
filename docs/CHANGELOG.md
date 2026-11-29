@@ -23628,3 +23628,13 @@ Nutzer (iPad-Foto großer Chart): *„Das neue Design, wo der Zeitfilter so zusa
   - Data bei 1180/1440 px: Die Trefferfläche der Schere (`::after -5px`) ragte oben in die Zeile darüber, seit die Leiste durch die Pille 34 px hoch ist. Jetzt `-3px` vor einer Pille, also genau die Zeile.
   - Price-Karte „2 Bedienzeilen“: Messfehler des Wächters. Knöpfe in der Pille liegen 3 px tiefer (314 statt 311 px), sichtbar ist es eine Zeile. Der Wächter fasst Zeilen jetzt mit ±8 px zusammen.
 
+## 2026-11-29 — Dashboard „Open trades“: ohne Gameplans, Now-Punkt weiß (VERSION-CHECK-833)
+
+Nutzer (iPad-Foto Dashboard, EUR/AUD-Karte): *„Damit sich diese Karten dann nicht so in die Länge ziehen … die Gameplans aus dieser Kurzansicht entfernst … diesen einen Kreis, der anzeigt, wo der Preis aktuell ist. Mach den in einer anderen Farbe, damit er sich besser heraushebt“*; per Rückfrage: *„weiß“*.
+
+- **Gameplans:** `tjOffenKarte(t, kurz)` lässt die Zeilen auf dem Dashboard weg. Im Journal bleiben sie.
+- **Now-Punkt:** 18 px (statt 14), weiß, mit 3 px Ring `#141B2E`. Der Ring ist eine feste Farbe, damit er auch im dunklen Thema dunkel bleibt. Bis 832 war der Punkt fast schwarz, kaum vom Navy-Entry zu unterscheiden.
+- **Gefunden beim Messen:** Unter der Leiste blieben 24 px frei, ohne dass darunter eine Beschriftung stand. `tjpAnordnen` reserviert die untere Zeile jetzt nur noch, wenn sie belegt ist, sonst 12 px.
+  - Gemessen: Karte 185 → 173 px (+ 2 Gameplan-Zeilen weniger).
+- **Wächter:** `check/tradegameplan.js` K, Gegenprobe `--gegenprobe-kurz` meldet rot.
+

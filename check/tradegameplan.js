@@ -10,6 +10,8 @@
 //  D) Asset ohne eigene Seite: kein Fenster, Trade ohne Plan gespeichert
 //  E) Karte "Open trades" zeigt Asset-Name + These
 //  F) 390 px: Fenster ohne Seitenueberlauf
+//  K) (833) Dashboard-Kurzansicht OHNE Gameplan-Zeilen (Journal behaelt sie); Now-Punkt weiss mit dunklem Ring,
+//     groesser als Entry; ohne Beschriftung unter der Leiste kein freigehaltener Platz (<= 14 px)
 //  J) Forex mit nur einer These: beide Teile, vorhandene vorbelegt, nur Thesen-Felder; Skip speichert
 //  G) Asset-Auswahl wie jeder Asset-Filter (Nutzer 2026-11-17): Gruppen FX Pairs + Kategorien,
 //     Antippen oeffnet das 2-Spalten-Fenster, Wahl setzt das Asset und zeigt den Plan
@@ -18,10 +20,11 @@
 //     Wahl rechts (Copper) fuellt links den Namen, gespeichert wird die Kennung
 // --gegenprobe H: node check/tradegameplan.js --gegenprobe-datum (tjDatumNeu ohne Verschieben) -> H rot.
 // --gegenprobe: Pflicht-Pruefung entfernt -> C rot.
+// --gegenprobe-kurz: Dashboard zeigt die Gameplans wieder -> K rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPD = process.argv.includes('--gegenprobe-datum');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPD = process.argv.includes('--gegenprobe-datum'), GPK = process.argv.includes('--gegenprobe-kurz');
 (async () => {
   const F = [];
   const b = await chromium.launch();
@@ -29,6 +32,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
     const o = W + 'px';
     const ctx = await b.newContext({ viewport: { width: W, height: H }, serviceWorkers: 'block' });
     if (GPD) await ctx.route(/\/js\/trades\.js/, async r => { const res = await r.fetch(); let t = await res.text(); t = t.replace('a.value=d;if(b)b.value=\'\';', ''); r.fulfill({ response: res, body: t }); });
+    if (GPK) await ctx.route(/\/js\/trades\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'trades.js'), 'utf8').replace('${!kurz&&Array.isArray(t.gp)', '${Array.isArray(t.gp)') }));
     if (GP) await ctx.route(/\/js\/trades\.js/, async r => { const res = await r.fetch(); let t = await res.text(); t = t.replace('if(ohne.length&&!_tjgSkip){tjGpFensterAuf(ids);return false;}', ''); r.fulfill({ response: res, body: t }); });
     const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
     await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
@@ -125,6 +129,15 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
     await p.evaluate(() => renderJournal()); await p.waitForTimeout(300);
     const E = await p.evaluate(() => [...document.querySelectorAll('.tjo .tj-gp-kurz')].map(x => x.innerText.replace(/\s+/g, ' ').trim()));
     if (!E.some(x => /Gold/i.test(x) && /Real yields falling/.test(x))) F.push(`${o} E: Karte "Open trades" ohne Asset + These (${E.join(' | ').slice(0, 120)})`);
+    // K
+    await p.evaluate(() => selectTab('dash')); await p.waitForTimeout(900);
+    const K = await p.evaluate(() => { const d = document.querySelector('.dx-tjo'); if (!d) return null; const pk = d.querySelector('.k-now .tjp-pkt'), en = d.querySelector('.k-entry .tjp-pkt'), tj = d.querySelector('.tjp');
+      const cs = pk && getComputedStyle(pk); return { gp: d.querySelectorAll('.tj-gp-kurz').length, bg: cs && cs.backgroundColor, w: pk && pk.offsetWidth, we: en && en.offsetWidth, pb: tj && parseFloat(getComputedStyle(tj).paddingBottom), unten: tj && !!tj.querySelector('.tjp-lbl[style*="top"]') }; });
+    if (!K) F.push(`${o} K: keine Karte "Open trades" auf dem Dashboard`);
+    else { if (K.gp) F.push(`${o} K: Dashboard zeigt ${K.gp} Gameplan-Zeile(n)`);
+      if (K.bg && (K.bg !== 'rgb(255, 255, 255)' || !(K.w > K.we))) F.push(`${o} K: Now-Punkt nicht weiss/groesser (${K.bg}, ${K.w} vs Entry ${K.we} px)`);
+      if (K.pb != null && !K.unten && K.pb > 14) F.push(`${o} K: ${K.pb} px frei unter der Leiste ohne Beschriftung`); }
+    await p.evaluate(() => showTab('journal')); await p.waitForTimeout(600);
     const ue = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (ue > 1) F.push(`${o} F: Journal laeuft ${ue} px ueber`);
     err.forEach(e => F.push(o + ' JS-Fehler: ' + e));
@@ -132,6 +145,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
   }
   await b.close();
   if (GPD) { const ok = F.some(f => / H: neues/.test(f)); console.log(ok ? 'tradegameplan --gegenprobe-datum: ok (stehengebliebenes Werkzeug gemeldet)' : 'tradegameplan --gegenprobe-datum: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
+  if (GPK) { const ok = F.some(f => / K: Dashboard zeigt/.test(f)); console.log(ok ? 'tradegameplan --gegenprobe-kurz: ok (Gameplans im Dashboard gemeldet)' : 'tradegameplan --gegenprobe-kurz: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => / C: /.test(f)); console.log(ok ? 'tradegameplan --gegenprobe: ok (fehlendes Pflicht-Fenster gemeldet)' : 'tradegameplan --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('tradegameplan: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
   console.log('tradegameplan: ok (Plan im Formular, Kopie am Trade bleibt, leerer Plan -> Pflicht-Fenster mit beiden Waehrungen, Eingabe auch im Gameplan, Asset ohne Plan ohne Fenster, These auf der Karte, 1194/390 px)');
