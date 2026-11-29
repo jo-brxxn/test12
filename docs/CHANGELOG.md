@@ -23727,3 +23727,10 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 
 **Restliche Mal-Kosten der Filme (CPU 4x ~85–100 ms je Film):**
 - Versuch: EIN Schatten-Filter um den ganzen Streifen statt 108 einzelner. Das war **nicht pixelgleich** (Chromium 1,76 Mio. Werte, max 203/255; WebKit 1,32 Mio.), deshalb verworfen und der Code entfernt. Ohne sichtbare Änderung der Flaggen geht es nicht weiter runter.
+
+## 2026-11-29 — Zeitabhängige Merker beweisbar exakt (Nachtrag 836)
+
+- Der Block-Merker (`mitScoreMerker`) und der Score-Merker in `dashBiasDaten` gelten nur noch für **dieselbe Millisekunde** der Uhr. Springt `Date.now()`, wird geleert. Ein Treffer ist damit per Definition die Rechnung, die der alte Weg zur selben Uhrzeit gemacht hätte (auch `new Date()`/`todayStr` lesen diese Uhr). Kosten: Score-Kette beim Start 36.227 → ~35.000–39.500 (schwankt mit dem Takt).
+- Awaiting: `indAwaitingEvent` rechnet wieder mit frischer Uhr je Indikator. `awaitingKandidaten` filtert nur mit 60 s Sicherheitsabstand vor (Obermenge für jeden Zeitpunkt im Abstand, Reihenfolge erhalten). Außerhalb des Abstands läuft die Prüfung ohne Vorfilter.
+- `check/zeitfrei.js` hält beide Bedingungen fest. Gegenprobe `--gegenprobe-ms` meldet fehlendes ms-Leeren rot.
+- Nutzer-Entscheidungen 2026-11-29: Flaggen-Optik bleibt exakt (Rest-Malzeit im Leerlauf bleibt). Seiten-Module sollen bei Bedarf laden: *„Bau es um aber stell wieder sicher das nichts kaputt geht also prüf alles bevor du etwas machst“*.

@@ -18657,8 +18657,10 @@ function dashBiasDaten(){
   // Je Asset EINMAL rechnen (Pruefdurchgang 2026-11-28): sc lief im Sortier-Vergleich
   // ~250-mal statt 43-mal. Gleicher Zustand = gleicher Wert; Sortierung und Anzeige
   // nutzen damit garantiert dieselbe Zahl.
-  const _m=new Map();
-  const sc=s=>{let v=_m.get(s);if(v===undefined){v=symScoreCmp(s);_m.set(s,v);}return v;};
+  // Nur fuer DIESELBE Millisekunde der Uhr (wie mitScoreMerker): ein Treffer ist genau die
+  // Rechnung zur selben Uhrzeit - beweisbar exakt (check/zeitfrei.js).
+  const _m=new Map();let _t=0;
+  const sc=s=>{const t=Date.now();if(t!==_t){_m.clear();_t=t;}let v=_m.get(s);if(v===undefined){v=symScoreCmp(s);_m.set(s,v);}return v;};
   const alle=syms.filter(s=>DASH_KLASSEN.some(([k])=>assetCls(s.id)===k)&&dashKatPasst(s.id,dashBiasKat)).sort((a,b)=>sc(b)-sc(a));
   return{sc,alle,mx:Math.max(1,...alle.map(s=>Math.abs(sc(s))))};
 }

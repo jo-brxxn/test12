@@ -773,12 +773,11 @@ function indAwaitingEvent(symId,ind,_kand){
   const ccy=macroCcyFor(symId);
   if(!ccy)return null;
   const have=(ind.research&&ind.research.date)||'';
-  // _kand (nur aus awaitingIndicators): die schon nach Zeitfenster vorgefilterten
-  // Termine EINES Zeitpunkts fuer alle Indikatoren des Durchlaufs - dieselben
-  // Bedingungen wie unten, nur einmal statt je Indikator (Pruefdurchgang 2026-11-28).
-  const now=_kand?_kand.now:Date.now();
+  // _kand (nur aus awaitingIndicators): Vorfilter mit Sicherheitsabstand (awaitingKandidaten);
+  // alle Bedingungen unten laufen trotzdem mit frischer Uhr - exakt wie ohne Vorfilter.
+  const now=Date.now();   // immer frische Uhr je Indikator, wie vor 834
   let best=null;
-  (_kand?_kand.l:(calEvts||[])).forEach(ev=>{
+  (_kand&&now>=_kand.now&&now<=_kand.bis?_kand.l:(calEvts||[])).forEach(ev=>{
     if(ev.actual)return;                         // Wert ist da - kein Fall
     // Pruefdurchgang 2026-11-28: das Zeitfenster ZUERST (alle Bedingungen sind reine
     // UND-Filter, die Reihenfolge aendert das Ergebnis nicht) - es sortiert fast alle
@@ -808,15 +807,24 @@ function indAwaitingEvent(symId,ind,_kand){
 // Veraltungs-Fehler, der heute erst beim Fairness-Faktor gefixt wurde:
 // nach einer Aenderung an calEvts lieferte sie den alten Stand. Kein
 // Gewinn gegen ein echtes Risiko - deshalb rausgelassen.
+// Vorfilter fuer awaitingIndicators: laesst nur Termine weg, die das Zeitfenster fuer JEDEN
+// Zeitpunkt der naechsten AWAIT_VOR_SPIEL_MS verfehlen (Sicherheitsabstand). Die eigentliche
+// Pruefung laeuft in indAwaitingEvent unveraendert mit frischer Uhr - Ergebnis also exakt wie
+// ohne Vorfilter. Dauert ein Durchlauf laenger als der Abstand, wird ohne Vorfilter gerechnet.
+const AWAIT_VOR_SPIEL_MS=60000;
 function awaitingKandidaten(){
   const now=Date.now(),l=[];
   (calEvts||[]).forEach(ev=>{
     if(ev.actual)return;
     const t=tagMs(ev.date+'T'+(ev.time&&/^\d/.test(ev.time)?ev.time:'12:00'));
-    if(isNaN(t)||now-t<AWAIT_GRACE_H*3600e3||now-t>AWAIT_MAX_DAYS*864e5)return;
+    if(isNaN(t))return;
+    // innerhalb [now, now+Spiel] koennte now'-t >= Grace werden -> behalten, wenn now+Spiel-t >= Grace
+    if(now+AWAIT_VOR_SPIEL_MS-t<AWAIT_GRACE_H*3600e3)return;
+    // now'-t > Max fuer alle now' >= now -> weglassen, wenn schon now-t > Max
+    if(now-t>AWAIT_MAX_DAYS*864e5)return;
     l.push(ev);
   });
-  return{now,l};
+  return{now,l,bis:now+AWAIT_VOR_SPIEL_MS};
 }
 function awaitingIndicators(){
   const out=[];
@@ -902,7 +910,11 @@ const DECKEL_ALLE=[{id:'yields',name:'Yields (2Y + 10Y)',namen:['2Y Bond Yield',
 // gerechnet (indScoreParts, indScore, symScore, symScoreCmp, rubScoreByName).
 // Innerhalb des Blocks aendert sich kein Score-Eingang -> derselbe Wert, kein
 // veralteter Stand ueber den Block hinaus. Ausserhalb: unveraendert jedes Mal neu.
-let _spMerker=null;
+// ⚠ 2026-11-29 (Nutzer: "zu keinem Zeitpunkt"): Merker gilt nur fuer DIESELBE Millisekunde
+// der Uhr (Date.now - auch new Date()/todayStr lesen genau diese Uhr). Ein Treffer ist damit
+// per Definition genau die Rechnung, die der alte Weg zur selben Uhrzeit gemacht haette;
+// sobald die Uhr weiterspringt, wird geleert. Beweisbar exakt fuer jeden Zeitpunkt.
+let _spMerker=null,_spMs=0;
 function mitScoreMerker(fn){
   // window.__gpOhneTeilen: Gegenprobe check/startrechnung.js (alter Weg ohne Merker)
   if(_spMerker||(typeof window!=='undefined'&&window.__gpOhneTeilen))return fn();
@@ -911,6 +923,7 @@ function mitScoreMerker(fn){
 }
 function indScoreParts(ind,rub,symId,ohneAltersgrenze){
   if(!_spMerker)return indScorePartsRechnen(ind,rub,symId,ohneAltersgrenze);
+  const jetzt=Date.now();if(jetzt!==_spMs){_spMerker.clear();_spMs=jetzt;}
   let m=_spMerker.get(ind);if(!m){m=new Map();_spMerker.set(ind,m);}
   let mr=m.get(rub);if(!mr){mr=new Map();m.set(rub,mr);}
   const k=(symId===undefined?'u':symId===null?'n':'s'+String(symId))+'|'+String(ohneAltersgrenze);
