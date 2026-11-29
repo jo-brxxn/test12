@@ -3129,7 +3129,7 @@ function adoptChartHist(ind,f,curatedForecast){
   let geteilt,js;
   if(mm&&mm.date===f.date&&mm.cf===curatedForecast&&!window.__gpOhneTeilen){geteilt=mm.pts;js=mm.js;}
   else{
-    const pts=f.historyFull.map(h=>[String((h&&h[0])||'').slice(0,10),parseNumLike(h&&h[1]),h&&h[2]!=null?parseNumLike(h[2]):null]).filter(p=>p[1]!=null);
+    let pts=f.historyFull.map(h=>[String((h&&h[0])||'').slice(0,10),parseNumLike(h&&h[1]),h&&h[2]!=null?parseNumLike(h[2]):null]).filter(p=>p[1]!=null);
     if(!pts.length)return false;
     // Bugreport 2026-07-20 (Audit-Agent, CAD "GDP Growth QoQ q/q"): liefert
     // der rohe Feed fuer GENAU das aktuelle Release keinen Forecast, aber
@@ -3151,8 +3151,23 @@ function adoptChartHist(ind,f,curatedForecast){
     geteilt=window.__gpOhneTeilen?null:_chartHistGleich.get(js);   // Gegenprobe: jede Zeile eigene Reihe
     if(!geteilt){
       if(_chartHistGleich.size>4000)_chartHistGleich.clear();
+      // EINGEFROREN (2026-11-29): die Reihe wird von mehreren Zeilen geteilt und von den
+      // Merkern je Array vorausgesetzt, dass sie sich nie aendert. Ein Schreibversuch wirft
+      // jetzt sofort (Module = strict mode), statt still die Reihe anderer Assets zu aendern.
+      pts.forEach(Object.freeze);Object.freeze(pts);
+      // Test-Protokoll (check/unveraendert.js): jeder Schreibversuch wird mitgeschrieben -
+      // auch einer, den ein try/catch der App sonst verschlucken wuerde.
+      if(window.__frierProtokoll){const log=w=>{(window.__frierVersuche=window.__frierVersuche||[]).push(w+' @ '+String(new Error().stack).split('\n').slice(2,5).join(' | '));return false;};
+        const hd={set:(t,k)=>log('set '+String(k)),deleteProperty:(t,k)=>log('delete '+String(k)),defineProperty:(t,k)=>log('define '+String(k))};
+        const innen=pts.map(e=>new Proxy(e,hd));pts=new Proxy(innen,hd);}
       _chartHistGleich.set(js,pts);_chartHistJsonMerker.set(pts,js);geteilt=pts;
     }
+    // Die Quelle der fertigen Reihe ebenfalls einfrieren (Merker _adoptMerker setzt voraus,
+    // dass historyFull nie an Ort und Stelle geaendert wird).
+    if(!Object.isFrozen(f.historyFull)){f.historyFull.forEach(h=>{if(h&&typeof h==='object')Object.freeze(h);});Object.freeze(f.historyFull);
+      if(window.__frierProtokoll){const log=w=>{(window.__frierVersuche=window.__frierVersuche||[]).push('historyFull '+w+' @ '+String(new Error().stack).split('\n').slice(2,5).join(' | '));return false;};
+        const hd={set:(t,k)=>log('set '+String(k)),deleteProperty:(t,k)=>log('delete '+String(k)),defineProperty:(t,k)=>log('define '+String(k))};
+        try{f.historyFull=new Proxy(f.historyFull.map(e=>e&&typeof e==='object'?new Proxy(e,hd):e),hd);}catch(e){}}}
     _adoptMerker.set(f.historyFull,{date:f.date,cf:curatedForecast,pts:geteilt,js});
   }
   if(chartHistJson(ind.chartHist||[])===js)return false;

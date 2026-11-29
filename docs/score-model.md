@@ -932,3 +932,20 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 
 - `symCmpFactor` rundet auf 4 Stellen. An einer x,x5-Kante kann das den Vergleichs-Score um 0,1 kippen (AAPL/META/TSLA: 9,11 × 0,7958 = 7,2497 → 7,2, ungerundet 7,3). Das bleibt so.
 - `check/scorenachrechnung.js` rechnet dieselbe Rundung nach.
+
+
+## Beweis: Startlast-Optimierung ändert keinen Score, zu keinem Zeitpunkt (834–836)
+
+**Behauptung:** Für jeden App-Zustand Z und jede Uhrzeit t liefert der neue Code bei jeder Score-Rechnung denselben Wert wie der alte Code bei derselben Rechnung zu derselben Uhrzeit t.
+
+**Bausteine (jeder maschinell geprüft):**
+- **B1 Uhrfrei:** Die 9 gemerkten Rechnungen (`reiheLuecken`, `indSurpriseScaleRoh`, `mktMovesFor`, `indMarketWeight`, `indCycleDaysCalc`, `indCycleIsGuessRoh`, `adoptChartHist`, `chartHistJson`, `korbReihe`) lesen keine Uhr → `check/zeitfrei.js` (statisch, vor jedem Push).
+- **B2 Unveränderlich:** Ihre Eingaben (geteilte `chartHist`-Reihe, `f.historyFull`) sind eingefroren (`Object.freeze`, strict mode). Der Test-Modus protokolliert jeden Schreibversuch, auch verschluckte: 0 → `check/unveraendert.js`.
+- **B3 Gleiche Eingabe = gleicher Wert:** Aus B1 + B2 ist jede gemerkte Rechnung eine reine Funktion unveränderlicher Eingaben. Der Merker gibt zu jedem t denselben Wert wie die frische Rechnung.
+- **B4 Uhr-Merker:** `mitScoreMerker` und `dashBiasDaten` merken nur innerhalb DERSELBEN Millisekunde von `Date.now()` (`new Date()`/`todayStr` lesen dieselbe Uhr). Ein Treffer = die Rechnung zur selben Uhrzeit t → `check/zeitfrei.js` (Gegenprobe `--gegenprobe-ms`).
+- **B5 Awaiting:** `indAwaitingEvent` prüft alle Bedingungen mit frischer Uhr je Indikator, wie vor 834. `awaitingKandidaten` lässt nur Termine weg, die für JEDES t' in [t, t+60 s] die Bedingung `t'−T ≥ Grace` bzw. `t'−T ≤ Max` verfehlen. Damit ist es eine Obermenge, die Reihenfolge bleibt erhalten, außerhalb des Abstands gilt der volle Weg → `check/zeitfrei.js`.
+- **B6 Keine Ablaufänderung:** Boot-Bündelung, Journal-Sperre, Zahl der Neuberechnungen und Formeln sind unverändert → `check/scorediff.js` + `check/rules.js` (kein `SCORE_MODEL_VERSION`-Bump nötig).
+
+**Schluss:** Jede Score-Rechnung des neuen Codes ist entweder unverändert (B6), eine reine Funktion unveränderlicher, uhrfreier Eingaben (B1–B3) oder ein Merker-Treffer derselben Millisekunde (B4/B5). In allen drei Fällen ist der Wert gleich dem alten zur selben Uhrzeit. ∎
+
+**Zusätzlich gemessen (keine Beweisbausteine):** 15 Kanten- und 550 zufällige Zeitpunkte, 300 Runden mit echter Uhr, Chromium + WebKit. Alles gleich, ebenso jede beim Start angezeigte Score-Folge.

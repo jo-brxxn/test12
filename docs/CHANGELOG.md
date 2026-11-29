@@ -23741,3 +23741,10 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - Startcode von `main.js` (817 ms): erster `renderDash` 409, `loadState` 164, `addMacroRub` 64, `renderTabBar` 37, `undoInit` 32.
 - Eigenzeit je Datei über den ganzen Start (7.809 ms Hauptthread): alle Seiten-Module zusammen **< 30 ms (< 0,4 %)**.
 - **Nutzer-Entscheidung:** nicht umbauen (kein Gewinn, volles Risiko für die window-Brücke).
+
+## 2026-11-29 — Geteilte Reihen eingefroren, Beweis vollständig (VERSION-CHECK-837)
+
+- Letzter Beweisbaustein „die geteilten Reihen ändern sich nie“ war nur per Code-Suche begründet. Jetzt **zur Laufzeit erzwungen**: `adoptChartHist` friert die geteilte Reihe samt Punkten und `f.historyFull` ein. Ein Schreibversuch wirft (strict mode), statt still andere Assets zu verfälschen.
+- `check/unveraendert.js`: Protokoll-Modus (`__frierProtokoll`, Hülle schreibt jeden Schreibversuch mit, auch verschluckte). 21 Seiten, 43 Assets mit Zeiträumen/Charts/Hover, Speichern/Abgleich/Undo/Feeds: **0 Versuche**. Gegenprobe rot.
+- Klick-Durchlauf (1.260 Klicks, 21 Seiten) mit eingefrorenen Reihen: 0 Fehler. 15 Chart-/Score-Wächter grün (chartzahlen, charts, grosschart, preiskarte, chartsync, zeitspanne, datalayout, preisvergleich, chartreihen, historie, startrechnung, scorenachrechnung, trend, korb, journal). Scores alt gegen neu gleich.
+- Vollständiger Beweis B1–B6: `docs/score-model.md` „Beweis: Startlast-Optimierung ändert keinen Score, zu keinem Zeitpunkt“.
