@@ -7232,10 +7232,16 @@ html:not([data-fx-theme="midnight"]) .zb-bau{--zb-hell:#F8FAFC;--zb-stein:#EDF1F
 .rub-hdr .k-ic{margin-right:4px}
 .dw-t .k-ic{margin-right:2px}
 .st .ic{vertical-align:-3px;margin-right:3px}
-/* Reihen-Ueberschriften (MACRO, POSITIONING) enger - Nutzerbild 2026-09-23.
-   Gemessen vorher: 16 px darueber, 12 px darunter (Rasterabstand 14 px plus
-   eigener Rand). Jetzt 8 / 6 px. */
-.ab-cards>.ab-rtitel{margin:-6px 0 -8px}
+/* Reihen-Ueberschriften (MACRO, POSITIONING) enger - Nutzerbild 2026-09-23: Ziel 8 px ueber /
+   6 px unter der Schrift. ⚠ 2026-11-29 (Nutzer-Foto iPad, "schau dir da mal den Abstand an"):
+   die festen Raender -6/-8 waren auf 14 px Rasterabstand gerechnet; seit der Abstand 8 px
+   (--gap-block) bzw. 10 px (Kompakt) ist, standen gemessen nur noch 4 / 2 px (1180 px) bzw.
+   6 / 4 px da. Jetzt aus dem Rasterabstand berechnet (Schrift sitzt 2 px tief in ihrer 15-px-Zeile):
+   ueber = Abstand + Rand + 2 = 8, unter = Abstand + Rand + 2 = 6 - fuer JEDEN Abstand.
+   Waechter: check/rtitel.js. */
+.ab-cards{--ab-gap:var(--gap-block);gap:var(--ab-gap)}
+body.dense-mode .ab-cards{--ab-gap:10px}
+.ab-cards>.ab-rtitel{margin:calc(6px - var(--ab-gap)) 0 calc(4px - var(--ab-gap))}
 /* Headlines-Karte klebte mit 0 px am Asset-Raster darueber: .ab-board hatte
    keinen Abstand nach unten. */
 .dp>.ab-board{margin-bottom:var(--gap-block)}
@@ -8464,11 +8470,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-839 - Nebeneinander symmetrisch: Schere in eigener 34-px-Huelle wie die Zeitraum-Leiste, mittig; Carry 2Y|10Y in Leiste neben der Auswahl; Kalender-Glocke = x; Handy-Leiste einzeilig"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-840 - Reihen-Ueberschriften der Asset-Seite (MACRO, POSITIONING) wieder mit 8/6 px Luft - Raender aus dem Rasterabstand berechnet"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-839</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-840</span>
     </span>
   </div>
   <div class="hdr-r">

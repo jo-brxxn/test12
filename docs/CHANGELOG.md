@@ -23802,3 +23802,23 @@ Nutzer (Screenshot: Schere neben der Zeitraum-Leiste 3M|6M|1Y…): *„Ich will 
 **Regel** (`docs/design-system.md`): Bedienelemente nebeneinander = gleiche Mitte und gleiche Höhe. Ausnahme ist nur das (i), das kleiner ist, aber mittig sitzt.
 
 **Wächter:** `check/symmetrie.js`, 2.583 Paare auf 24 Ansichten × 3 Breiten. Die Gegenprobe (alte Schere) wird rot.
+
+## 2026-11-29 — Reihen-Überschriften der Asset-Seite wieder mit Luft (VERSION-CHECK-840)
+
+Nutzer (iPad-Foto NZD, „POSITIONING“ klebt zwischen Makro-Karten und COT-Karte): *„schau dir da mal den Abstand an beheb das“*.
+
+**Reproduziert und gemessen** (NZD, Chromium + WebKit):
+- 1180 px: Schrift **4 px** unter der Karte darüber, **2 px** über der Karte darunter.
+- 1366 px: **6 / 4 px**.
+- Ziel seit 2026-09-23 („enger“): 8 / 6 px.
+
+**Ursache:** `.ab-cards>.ab-rtitel{margin:-6px 0 -8px}` war auf 14 px Rasterabstand gerechnet. Der Abstand ist inzwischen `--gap-block` = 8 px bzw. 10 px im Kompakt-Modus, die festen negativen Ränder drücken die Überschrift an die Karten.
+
+**Jetzt:**
+- `.ab-cards{--ab-gap:var(--gap-block);gap:var(--ab-gap)}`, Kompakt `--ab-gap:10px`.
+- Ränder `calc(6px − var(--ab-gap))` / `calc(4px − var(--ab-gap))`: 8 / 6 px bei **jedem** Abstand.
+- Gemessen nachher: 8/6 bei 1180 und 1366 px, Chromium und WebKit.
+
+**Fehlerklasse:** Scan aller Seiten (1180/390) nach kleinen Großbuchstaben-Überschriften zwischen Karten mit < 6 px Luft. Sonst nichts gefunden; `np-cat`-Treffer liegen im eingeklappten Asset-Panel.
+
+**Wächter:** `check/rtitel.js`, 48 Überschriften. Die Gegenprobe (alte Ränder) wird rot.
