@@ -286,3 +286,8 @@ Kalender-Abgleich 131 → ~0, FF-Abgleich 93 → ~0, `indOverdueCycles` 63 → 2
 - Jedes `<img>` mit SVG-Quelle ist ein eigenes Dokument, das der Browser im Hauptthread parst. Die Kosten wachsen mit dem Text.
 - Gleiche Pfade/Formen in einem generierten SVG stehen EINMAL in den `<defs>` und werden per `<use>` verwendet (Filmstreifen: 279 → 118 KB, pixelgleich).
 - Optik-Gleichheit wird per Pixelvergleich belegt (Maßstab 1 und 3, Paare über einen Schlüssel). Wächter: `check/filmgroesse.js`.
+
+## 19. Startlast ist Ausführen, nicht Übersetzen (gemessen 2026-11-29)
+
+- Seiten-Module bei Bedarf zu laden bringt < 0,4 % (< 30 ms von 7.809 ms bei CPU 4x). Der Browser parst sie im Hintergrund und führt sie erst beim Öffnen aus. **Nicht wieder anfangen**, ohne neu zu messen (`docs/CHANGELOG.md` 2026-11-29). Nutzer-Entscheidung: nicht umbauen.
+- Hebel beim Start sind Doppelarbeit im Startcode und in der Score-Kette (§17), nicht die Dateigröße.

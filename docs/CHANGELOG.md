@@ -23734,3 +23734,10 @@ Wächter: `check/startrechnung.js` A–D, Gegenprobe `__gpOhneTeilen` meldet C+D
 - Awaiting: `indAwaitingEvent` rechnet wieder mit frischer Uhr je Indikator. `awaitingKandidaten` filtert nur mit 60 s Sicherheitsabstand vor (Obermenge für jeden Zeitpunkt im Abstand, Reihenfolge erhalten). Außerhalb des Abstands läuft die Prüfung ohne Vorfilter.
 - `check/zeitfrei.js` hält beide Bedingungen fest. Gegenprobe `--gegenprobe-ms` meldet fehlendes ms-Leeren rot.
 - Nutzer-Entscheidungen 2026-11-29: Flaggen-Optik bleibt exakt (Rest-Malzeit im Leerlauf bleibt). Seiten-Module sollen bei Bedarf laden: *„Bau es um aber stell wieder sicher das nichts kaputt geht also prüf alles bevor du etwas machst“*.
+
+### Laden bei Bedarf für Seiten-Module: gemessen, verworfen (2026-11-29)
+
+- Meine Annahme „der Rest ist das Übersetzen von 4,3 MB JS“ war **falsch**. Trace bei CPU 4x: Nebenmodule werden im Hintergrund-Thread geparst (`v8.parseOnBackground` 1–8 ms je Datei). `main.js` kostet 852 ms, und das ist das **Ausführen** des Startcodes, nicht das Übersetzen.
+- Startcode von `main.js` (817 ms): erster `renderDash` 409, `loadState` 164, `addMacroRub` 64, `renderTabBar` 37, `undoInit` 32.
+- Eigenzeit je Datei über den ganzen Start (7.809 ms Hauptthread): alle Seiten-Module zusammen **< 30 ms (< 0,4 %)**.
+- **Nutzer-Entscheidung:** nicht umbauen (kein Gewinn, volles Risiko für die window-Brücke).
