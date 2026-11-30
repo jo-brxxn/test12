@@ -1,0 +1,69 @@
+# Sonde: Risk-Sentiment-Indikatoren fuer die neue Dashboard-Karte - schreibt NICHTS.
+# Anlass: Nutzer 2026-11-29/30 "Schau bitte mal, was es fuer gute Risk-Sentiment-Indikatoren gibt ...
+# neue Karte ... aktueller Wert, Extremwerte ... Diagramm ... jeden Tag updaten ... einmalig die Historie".
+# Gewaehlt: ALLE umschaltbar - OFR FSI, ECB CISS, Chicago Fed NFCI, St. Louis Fed FSI, VIX, MOVE,
+# VIX/VIX3M, SKEW, AUD/JPY. Je Quelle: HTTP, Zahl der Werte, erstes/letztes Datum, letzter Wert.
+name: Probe risk sentiment indices
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kandidaten abfragen
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, json, re, io, csv
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+          def hol(url, timeout=90, h=None):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(url, headers=dict({"User-Agent": UA, "Accept": "*/*"}, **(h or {}))), timeout=timeout)
+                  return r.status, r.read(), r.headers.get("content-type", "")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()[:300], ""
+              except Exception as e:
+                  return 0, str(e).encode()[:200], ""
+          def csvbericht(name, url, datum_spalte=None, wert_spalte=None, skip=0):
+              code, b, ct = hol(url)
+              t = b.decode("utf8", "ignore")
+              rows = list(csv.reader(io.StringIO(t)))[skip:]
+              print(f"=== {name} :: {code} :: {ct} :: {len(b)} Bytes\n    {url}")
+              print("    Kopf:", [r[:8] for r in rows[:3]])
+              daten = [r for r in rows if r and re.match(r"^\s*(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})", r[0])]
+              if daten: print(f"    {len(daten)} Zeilen :: {daten[0][:6]} .. {daten[-1][:6]}")
+          # OFR Financial Stress Index
+          for u in ["https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
+                    "https://www.financialresearch.gov/financial-stress-index/files/indicators.csv"]:
+              csvbericht("OFR FSI", u)
+          # ECB CISS (Euroraum, taeglich)
+          for key in ["D.U2.Z0Z.4F.EC.SS_CIN.IDX", "D.U2.Z0Z.4F.EC.SS_CI.IDX"]:
+              csvbericht("ECB CISS " + key, f"https://data-api.ecb.europa.eu/service/data/CISS/{key}?format=csvdata&detail=dataonly")
+          # Chicago Fed NFCI
+          for u in ["https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-csv.csv",
+                    "https://www.chicagofed.org/research/data/nfci/current-data"]:
+              csvbericht("Chicago NFCI", u)
+          # St. Louis Fed FSI (STLFSI4) - FRED sperrte den Runner (Sonde 2026-11-23); Alternativen
+          for u in ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+                    "https://api.db.nomics.world/v22/series/FRED/STLFSI4?observations=1&format=json",
+                    "https://www.stlouisfed.org/news-releases/st-louis-fed-financial-stress-index"]:
+              code, b, ct = hol(u)
+              print(f"=== STLFSI4 :: {code} :: {ct} :: {len(b)} Bytes\n    {u}\n    {b[:200]!r}")
+          code, b, ct = hol("https://api.db.nomics.world/v22/search?q=" + urllib.parse.quote("St. Louis Fed Financial Stress Index") + "&limit=8")
+          try:
+              for x in json.loads(b)["results"]["docs"][:8]: print("    DBnomics:", x.get("provider_code"), x.get("code"), "|", (x.get("name") or "")[:80])
+          except Exception: print("    DBnomics Suche:", code, b[:150])
+          # Cboe: VIX, VIX3M, SKEW
+          for s in ["VIX", "VIX3M", "SKEW", "MOVE"]:
+              csvbericht("Cboe " + s, f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv")
+          # Yahoo: MOVE, AUDJPY, VIX3M, SKEW
+          for s in ["^MOVE", "AUDJPY=X", "^VIX3M", "^SKEW", "^VIX"]:
+              u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?range=max&interval=1d"
+              code, b, ct = hol(u)
+              try:
+                  r = json.loads(b)["chart"]["result"][0]; ts = r["timestamp"]; cl = r["indicators"]["quote"][0]["close"]
+                  import datetime
+                  d = [(datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d"), c) for t, c in zip(ts, cl) if c is not None]
+                  print(f"=== Yahoo {s} :: {code} :: {len(d)} Werte :: {d[0]} .. {d[-1]}")
+              except Exception as e:
+                  print(f"=== Yahoo {s} :: {code} :: keine Werte {b[:150]!r}")
+          PY
