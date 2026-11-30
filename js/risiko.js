@@ -82,7 +82,7 @@ export function risikoHtml() {
   const d = r.prev ? v - r.prev[1] : null;
   const angst = r.hoch === 'angst';
   const zeit = `<div class="perf-winbar rs-zeit" role="group" aria-label="Time range">${ZEITEN.map(([z]) => `<button class="perf-win${z === _zeit ? ' on' : ''}" onclick="risikoZeit('${z}')">${z}</button>`).join('')}</div>`;
-  const leiste = `<div class="rs-leiste"><select class="m-inp rs-wahl" onchange="risikoWahl(this.value)" aria-label="Risk gauge">${opt}</select>${zeit}</div>`;
+  const leiste = `<div class="rs-leiste"><select class="dw-sel rs-wahl" onchange="risikoWahl(this.value)" aria-label="Risk gauge">${opt}</select>${zeit}</div>`;
   const kopf = `<div class="rs-wert">
       <b class="rs-big" style="color:${l.extrem ? l.c : 'var(--t0)'}">${fmt(r, v)}</b>${d != null ? `<span class="rs-d" style="color:${d === 0 ? 'var(--t3)' : (d > 0) === angst ? H.BC.bear : H.BC.bull}">${d > 0 ? '+' : ''}${fmt(r, d)}</span>` : ''}
       <span class="rs-tag" style="--c:${l.c}">${l.t}</span>
