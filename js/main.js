@@ -3861,7 +3861,7 @@ const IND_INFO_DEFAULTS={
   'China Retail Sales':'Chinese retail sales, year-over-year in % (NBS). Stronger consumption than expected is bullish for AUD and copper. China block, see weight in the row.',
   'China NBS Manufacturing PMI':'Official Chinese manufacturing PMI (NBS), above 50 = expansion. China is about half of world copper demand - a beat is bullish for copper.',
   'Global Yields':'Average of the 10-year government yields of all currencies in the app (USD, EUR, GBP, CHF, JPY, CAD, AUD, NZD), daily, from the day all of them have data. Trend: daily close vs 90-day EMA. Above the EMA = global yields rising = bearish −0.5, below = bullish +0.5. Fixed points. On every non-FX asset except the yield assets.',
-  '10Y Real Yield':'US 10-year real yield (TIPS, US Treasury real yield curve), in %. Trend like the bond yields (5-day vs 21-day average, 3 bp dead band). Rising real yields are bearish for metals, crypto, indices and stocks (higher opportunity cost, heavier discounting). Fixed ±0.5. Not on FX, energy or yields.',
+  '10Y Real Yield':'10-year real yield of the linked currency, in %. USD: market real yield (TIPS, US Treasury real yield curve). Other currencies (e.g. EUR for the DAX, JPY for the Nikkei): 10Y government yield minus CPI y/y of that currency, using the CPI released by each day. Trend like the bond yields (5-day vs 21-day average, 3 bp dead band). Rising real yields are bearish for metals, crypto, indices and stocks (higher opportunity cost, heavier discounting). Fixed ±0.5. Not on FX, energy or yields.',
   'US ISM Manufacturing PMI':'US ISM manufacturing index, above 50 = expansion. Industrial demand for silver: a beat counts as bullish (0.5). Measured 2016-2026, beats tended to weigh on silver via higher yields - kept as chosen.',
   'US Industrial Production':'US industrial production, month-over-month in %. Industrial demand for silver: a beat counts as bullish (0.5).',
   'Oil Rig Count':'Weekly count of active US oil rigs (Baker Hughes, Friday). More rigs = more future supply = bearish for oil; fewer = bullish. Counts 0.5.',
@@ -13477,6 +13477,8 @@ function assetCfgApply(){
   if(cs&&isNonFx(cs.id))pullMacroFromCcy(cs);
   if(selId)syncAssetGroup(selId);
   if(typeof IND_DATA_FEED!=='undefined'&&IND_DATA_FEED)applyIndDataFeed();
+  // 834: andere verknuepfte Waehrung -> anderer Realzins (USD-TIPS bzw. 10Y minus CPI der neuen Waehrung)
+  try{applyRealzinsFeed();}catch(e){}
   _flipCauseTag='assetcfg';recomputeAuto();_flipCauseTag=null;save();renderSidebar();renderAssetCfgBody();renderDetail();
   if(curPage==='dash')renderDash();else if(curPage==='pairs')renderPairs();
 }
@@ -16209,7 +16211,7 @@ function autoFetchFF(){
 // Daten-Feeds nach js/data-feeds.js ausgekoppelt (docs/module-split.md).
 import {
   IND_DATA_FEED,fetchIndData,indResearchEntry,indResearchSource,applyIndDataFeed,BOND_INDS,BOND_DATA_FEED,fetchBondData,
-  isoMinusDays,BOND_SMA_FAST,BOND_SMA_SLOW,BOND_DEAD_BAND,bondSma,bondPick,fmtYield,applyBondDataFeed,applyRealzinsFeed,applyGlobalYieldsFeed,gasFuenfJahreReihe,ohneKopienAmEnde,globalYieldsReihe,GLOBAL_YIELDS_PKT,GLOBAL_YIELDS_EMA,applyGasFuenfJFeed,fetchBtcScore,applyBtcScoreFeed,
+  isoMinusDays,BOND_SMA_FAST,BOND_SMA_SLOW,BOND_DEAD_BAND,bondSma,bondPick,fmtYield,applyBondDataFeed,applyRealzinsFeed,realzinsReihe,applyGlobalYieldsFeed,gasFuenfJahreReihe,ohneKopienAmEnde,globalYieldsReihe,GLOBAL_YIELDS_PKT,GLOBAL_YIELDS_EMA,applyGasFuenfJFeed,fetchBtcScore,applyBtcScoreFeed,
   PRICE_DATA_FEED,priceDataLastFetch,fetchPriceData,autoFetchPriceData,NEWS_DATA,fetchNewsData,autoFetchNewsData,holeNewsArchiv,newsArchivFuer,newsVollstaendig,RISK_INDEX_DATA,
   fetchRiskIndexData,autoFetchRiskIndex,relTime,priceChangeInfo,assetTickerInfo,pairTickerInfo,FX_PAIR_PRIORITY,canonicalFxPairs,
   tickerInfoForItem,tickerChipHtml,computeFxMovers,priceSeriesFor,priceSeriesAnzeige,kerzenArchivBei,pairPriceSeries,fmtPriceTick,CCY_MAX_ASSETS,ccyAllOptions,
@@ -21558,7 +21560,8 @@ function indChartSeries(ind,symId){
   // 804 (Nutzer-Foto 2026-11-22: "hat keine Historie"): berechnete Zins-Zeilen zeigen die Reihe, aus der sie
   // gerechnet werden - Kurve = 10Y minus 2Y derselben Waehrung, Realzins = US-TIPS, Global Yields = der Durchschnitt.
   else if(ccy&&base===KURVE_IND){pts=bondSpreadPts(ccy);unit=' pp';}
-  else if(base===REALZINS_IND){pts=bondSeriesPts('USD',REALZINS_IND);unit='%';}
+  // 834: Realzins der verknuepften Waehrung (USD = TIPS, sonst 10Y minus CPI y/y) - dieselbe Reihe wie die Rechnung
+  else if(base===REALZINS_IND){const R=realzinsReihe(ccy||'USD');pts=R?R.series.map(e=>[String(e[0]).slice(0,10),Number(e[1]),null]).filter(x=>isFinite(x[1])):[];unit='%';}
   else if(base==='Gas Storage vs 5Y'){pts=gasFuenfJahreReihe();unit='B';}
   else if(base==='BTC Sentiment Score'){const D=bsDaten();
     if(D)pts=bsScoreReihe(D).map(x=>[new Date(x[0]).toISOString().slice(0,10),Math.round(x[1]*10)/10,null]);
@@ -28121,7 +28124,9 @@ async function bootFetchScoreFeeds(){
   let _jrFrei=false;const jrFrei=()=>{if(!_jrFrei){_jrFrei=true;jrFreigeben();}};
   try{
   const results=await Promise.all([
-    fetchIndData().then(()=>{try{const a=applyIndDataFeed(),b=applyGasFuenfJFeed();return a||b;}catch(e){return false;}}),
+    // Realzins (834): ausser USD braucht er den CPI der verknuepften Waehrung - nach dem Indikator-Feed neu rechnen,
+    // sonst stuende er bis zum naechsten Bond-Abgleich auf "No data", wenn der Bond-Feed zuerst kam.
+    fetchIndData().then(()=>{try{const a=applyIndDataFeed(),b=applyGasFuenfJFeed(),c=applyRealzinsFeed();return a||b||c;}catch(e){return false;}}),
     fetchBondData().then(()=>{try{return applyBondDataFeed();}catch(e){return false;}}),
     fetchCotData().then(()=>{try{return applyCotDataFeed();}catch(e){return false;}}),
     fetchSentimentData().then(()=>{try{return applySentimentFeed();}catch(e){return false;}}),

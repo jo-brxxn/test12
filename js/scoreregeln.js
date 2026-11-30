@@ -185,7 +185,7 @@ export function srFensterHtml(sym) {
     rz.push(zeile(`${vor(x.rub)}2Y gap to peers ±${bp} bp in ${h.ZINSDIFF_TAGE}d`, mal([p, -p], vzZ(x)), 'widens / narrows'))));
   if (fx) { const g = h.M28_DECKEL.find(d => d.id === 'rates'); if (g && z.some(x => g.namen.includes(h.stripPeriodSuffix(x.ind.name).base) && x.typ !== 'anzeige')) rz.push(zeile(g.name + ' together', 'max ±' + g.max)); }
   h.DECKEL_ALLE.forEach(g => { if (z.some(x => x.typ === 'bond' && g.namen.includes(x.ind.name))) rz.push(zeile(g.name + ' together', 'max ±' + g.max)); });
-  if (hat('realzins')) rz.push(zeile('US 10Y real yield rising / falling', [-h.REALZINS_PKT, h.REALZINS_PKT]));
+  if (hat('realzins')) rz.push(zeile('10Y real yield of the linked currency rising / falling', [-h.REALZINS_PKT, h.REALZINS_PKT]));
   if (hat('globalyields')) rz.push(zeile('Global yields above / below EMA ' + h.GLOBAL_YIELDS_EMA, [-h.GLOBAL_YIELDS_PKT, h.GLOBAL_YIELDS_PKT], 'average of all 10Y yields'));
   if (rz.length) rz.push(zeile(`Change < ${Math.round(h.BOND_DEAD_BAND * 100)} bp`, 0, 'dead band'));
   html += blockHtml('rates', '', rz);
