@@ -371,30 +371,78 @@ function applyBondDataFeed(){
 // Feste Punkte (ind.pkt) wie bei allen Feed-Zeilen: kein Normierungs-Faktor, kein Altersabschlag.
 // Ohne Reihe (Feed fehlt) bleibt eine vorhandene Zeile unveraendert stehen; es wird nichts geschaetzt.
 const REALZINS_PKT=0.5;
+// ── REALZINS JE VERKNUEPFTER WAEHRUNG (Nutzer 2026-11-30, VERSION-CHECK-834, Score-Modell 46) ──
+// Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden. Das heisst, wenn es mit
+// Euro oder JPY verknuepft ist, dann auch von der Waehrung die Inflationsdaten genommen werden und die Zinsen".
+// Bis 833 zaehlten Nikkei (JPY) und DAX (EUR) den US-Realzins.
+//   USD   = Markt-Realzins (US Treasury Par Real Yield Curve, TIPS) - wie bisher.
+//   sonst = 10Y-Staatsanleihe dieser Waehrung MINUS CPI (Headline) y/y derselben Waehrung, Tag fuer Tag mit dem
+//           an diesem Tag zuletzt veroeffentlichten CPI (keine Vorwegnahme, nichts geschaetzt). Fuer EUR/JPY/GBP...
+//           gibt es keinen frei abrufbaren taeglichen Markt-Realzins; die Rechnung nutzt nur Live-Reihen der App.
+// Fehlt Rendite oder CPI: Zeile bleibt stehen, zaehlt 0 und sagt "No data" (Regel 4) - nie der US-Wert als Ersatz.
+const RZ_CPI='CPI (Headline)';
+const _rzMemo=new Map();
+function rzZahl(x){const v=parseFloat(String(x==null?'':x).replace(/[^0-9.+-]/g,''));return isFinite(v)?v:null;}
+function realzinsReihe(ccy){
+  if(!ccy)return null;
+  if(ccy==='USD'){const e=BOND_DATA_FEED&&BOND_DATA_FEED.USD&&BOND_DATA_FEED.USD[REALZINS_IND];
+    return e&&Array.isArray(e.series)&&e.series.length?{series:e.series,source:e.source||'',markt:true,ccy}:null;}
+  const n=BOND_DATA_FEED&&BOND_DATA_FEED[ccy]&&BOND_DATA_FEED[ccy]['10Y Bond Yield'];
+  const f=IND_DATA_FEED&&IND_DATA_FEED[ccy]&&IND_DATA_FEED[ccy][RZ_CPI];
+  if(!n||!Array.isArray(n.series)||!n.series.length||!f)return null;
+  const schl=n.series.length+'|'+String(n.series[n.series.length-1])+'|'+f.date+'|'+f.actual+'|'+(f.history||[]).length;
+  const m=_rzMemo.get(ccy);if(m&&m.schl===schl)return m.r;
+  // CPI-Releases: Historie + juengster Wert, je Tag der letzte
+  const rel=new Map();
+  (Array.isArray(f.history)?f.history:[]).forEach(h=>{const d=String(h&&h[0]||'').slice(0,10),v=rzZahl(h&&h[1]);if(d&&v!=null)rel.set(d,v);});
+  {const d=String(f.date||'').slice(0,10),v=rzZahl(f.actual);if(d&&v!=null)rel.set(d,v);}
+  const cpi=[...rel.entries()].sort((a,b)=>a[0]<b[0]?-1:1);
+  let r=null;
+  if(cpi.length){
+    const series=[];let k=-1;
+    n.series.forEach(e=>{const d=String(e&&e[0]||'').slice(0,10),y=rzZahl(e&&e[1]);if(!d||y==null)return;
+      while(k+1<cpi.length&&cpi[k+1][0]<=d)k++;
+      if(k<0)return;   // vor dem ersten bekannten CPI: kein Wert
+      series.push([d,(Math.round((y-cpi[k][1])*1000)/1000).toFixed(3)]);});
+    if(series.length)r={series,source:n.source||'',markt:false,ccy,cpi:cpi[k<0?0:cpi.length-1]};
+  }
+  _rzMemo.set(ccy,{schl,r});
+  return r;
+}
 function applyRealzinsFeed(yesterday=isoMinusDays(todayStr(),1)){
-  const bd=BOND_DATA_FEED&&BOND_DATA_FEED.USD,e=bd&&bd[REALZINS_IND];
-  const series=e&&Array.isArray(e.series)&&e.series.length?e.series:null;
-  const sg=series?bondSignal(series,yesterday):null;
+  const sgMemo=new Map();
+  const sigFuer=ccy=>{if(!sgMemo.has(ccy)){const R=realzinsReihe(ccy);sgMemo.set(ccy,R?{R,sg:bondSignal(R.series,yesterday)}:null);}return sgMemo.get(ccy);};
   let changed=false;
   syms.forEach(c=>{
     const rub=(c.rubrics||[]).find(r=>r&&r.name==='Inflation');
     if(!rub||!Array.isArray(rub.indicators))return;
     const idx=rub.indicators.findIndex(i=>i&&i.name===REALZINS_IND);
     if(!realzinsGilt(c.id)){if(idx>=0){rub.indicators.splice(idx,1);changed=true;}return;}
-    if(!sg)return;
+    const ccy=macroCcyFor(c.id)||'USD',S=sigFuer(ccy),sg=S&&S.sg;
     let ind=idx>=0?rub.indicators[idx]:null;
+    if(!sg&&!ind)return;   // ohne Daten keine neue Zeile anlegen
     if(!ind){
       ind={id:'rz'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:REALZINS_IND,bias:'neu',imp:false,date:'',interval:'',points:[]};
       const n10=rub.indicators.findIndex(i=>i&&stripPeriodSuffix(i.name).base==='10Y Bond Yield');
       rub.indicators.splice(n10>=0?n10+1:rub.indicators.length,0,ind);changed=true;
     }
+    if(!sg){
+      // Keine Reihe fuer diese Waehrung: 0 und sichtbar "No data" statt eines fremden (US-)Werts
+      const r=ind.research||{};
+      if(!(r.realzins&&r.keineDaten&&r.rzCcy===ccy)){ind.research={actual:'',forecast:null,previous:'',date:'',source:'',bond:true,realzins:true,keineDaten:true,rzCcy:ccy,
+        note:`No data: ${ccy} needs its 10Y yield and CPI y/y`};changed=true;}
+      if(ind.bias!=='neu'){ind.bias='neu';changed=true;}
+      if(ind.pkt!==0){ind.pkt=0;changed=true;}
+      return;
+    }
     // steigt -> bearish (umgekehrt zur Rendite-Richtung)
     const bias=sg.bias==='bull'?'bear':sg.bias==='bear'?'bull':'neu';
     const pkt=bias==='bull'?REALZINS_PKT:bias==='bear'?-REALZINS_PKT:0;
-    const aStr=fmtYield(sg.aVal),src=e.source||'';
+    const aStr=fmtYield(sg.aVal),src=S.R.source||'';
     const r=ind.research||{};
-    if(!(r.bond&&r.realzins&&r.actual===aStr&&r.previous===sg.pStr&&r.date===sg.aDate&&r.bondColor===sg.bondColor&&r.prevDate===sg.pDate&&r.source===src)){
-      ind.research={actual:aStr,forecast:null,previous:sg.pStr,date:sg.aDate,prevDate:sg.pDate,source:src,bond:true,realzins:true,bondColor:sg.bondColor,sma:true};
+    if(!(r.bond&&r.realzins&&!r.keineDaten&&r.rzCcy===ccy&&r.actual===aStr&&r.previous===sg.pStr&&r.date===sg.aDate&&r.bondColor===sg.bondColor&&r.prevDate===sg.pDate&&r.source===src)){
+      ind.research={actual:aStr,forecast:null,previous:sg.pStr,date:sg.aDate,prevDate:sg.pDate,source:src,bond:true,realzins:true,bondColor:sg.bondColor,sma:true,rzCcy:ccy,
+        note:S.R.markt?'US 10Y real yield (TIPS, US Treasury)':`${ccy} 10Y yield minus ${ccy} CPI y/y (last release on each day)`};
       changed=true;
     }
     if(ind.bias!==bias){ind.bias=bias;changed=true;}
@@ -971,7 +1019,7 @@ function updFFLastUpd(){
 
 
 export {
-  IND_DATA_FEED,fetchIndData,indResearchEntry,indResearchSource,applyIndDataFeed,BOND_INDS,BOND_DATA_FEED,fetchBondData,applyRealzinsFeed,applyGlobalYieldsFeed,globalYieldsReihe,GLOBAL_YIELDS_PKT,GLOBAL_YIELDS_EMA,applyGasFuenfJFeed,gasFuenfJahreReihe,ohneKopienAmEnde,fetchBtcScore,applyBtcScoreFeed,
+  IND_DATA_FEED,fetchIndData,indResearchEntry,indResearchSource,applyIndDataFeed,BOND_INDS,BOND_DATA_FEED,fetchBondData,applyRealzinsFeed,realzinsReihe,applyGlobalYieldsFeed,globalYieldsReihe,GLOBAL_YIELDS_PKT,GLOBAL_YIELDS_EMA,applyGasFuenfJFeed,gasFuenfJahreReihe,ohneKopienAmEnde,fetchBtcScore,applyBtcScoreFeed,
   isoMinusDays,BOND_SMA_FAST,BOND_SMA_SLOW,BOND_DEAD_BAND,bondSma,bondPick,fmtYield,applyBondDataFeed,
   PRICE_DATA_FEED,priceDataLastFetch,fetchPriceData,autoFetchPriceData,NEWS_DATA,fetchNewsData,autoFetchNewsData,holeNewsArchiv,newsArchivFuer,newsVollstaendig,NEWS_AI,fetchNewsAi,mergeNewsAi,RISK_INDEX_DATA,
   fetchRiskIndexData,autoFetchRiskIndex,relTime,priceChangeInfo,assetTickerInfo,pairTickerInfo,FX_PAIR_PRIORITY,canonicalFxPairs,

@@ -23822,3 +23822,20 @@ Nutzer (iPad-Foto NZD, „POSITIONING“ klebt zwischen Makro-Karten und COT-Kar
 **Fehlerklasse:** Scan aller Seiten (1180/390) nach kleinen Großbuchstaben-Überschriften zwischen Karten mit < 6 px Luft. Sonst nichts gefunden; `np-cat`-Treffer liegen im eingeklappten Asset-Panel.
 
 **Wächter:** `check/rtitel.js`, 48 Überschriften. Die Gegenprobe (alte Ränder) wird rot.
+
+## 2026-11-30 — Realzins der verknüpften Währung (VERSION-CHECK-841, Score-Modell 46)
+
+Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins): *„Die Realzinsen sollen immer zu der verknüpften Währung genommen werden … Oder man findet direkt den passenden Indikator, um Erwartungen damit reinzupreisen, wie es aktuell beim USD ist … Behebt das.“*
+
+- Umsetzung wie in `docs/score-model.md` „Realzins je verknüpfter Währung“. Ein marktbasierter Realzins für EUR/JPY (inflationsgeschützte Bunds, JGBi) hätte eine neue Quelle samt Sonde gebraucht. Gewählt ist deshalb der erste Weg des Nutzers: Rendite minus Inflation derselben Währung.
+- **Gemessen** (Stand 2026-11-30):
+  - **DAX (EUR):** 10Y 3,26 % − CPI 4,0 % = **−0,73 %**, Vortag −0,66 %, fallend, also bullish +0,5 (vorher der US-Wert 2,79 %, flach, 0).
+  - **Nikkei (JPY):** **0,34 %** (Vortag 0,56 %), fallend, bullish +0,5.
+  - **Gold, S&P 500, BTC:** unverändert US-TIPS 2,79 %.
+  - **Gold auf EUR umgestellt:** Der Realzins wechselt sofort auf EUR.
+- Diagramm der Zeile = dieselbe Reihe: DAX 59 Punkte, Nikkei 102 (so weit die CPI-Historie in `ind_data.json` reicht), Gold 400.
+- Score-Fenster (`js/scoreregeln.js`), Erklärtext und `JR_MODELL_NOTIZ` 46 angepasst.
+- **Wächter:**
+  - `check/realzins.js` D, Gegenprobe `--gegenprobe-d` (immer USD) rot.
+  - A/B prüfen nur noch die USD-verknüpften Assets gegen die eingeschleuste US-Reihe.
+

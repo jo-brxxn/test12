@@ -6,11 +6,15 @@
 //     DAX und einer Aktie - NICHT bei USD, EUR, Oel, Erdgas und den Yield-Assets
 //  B) Realzins steigt (SMA5 > SMA21 + 3 bp) -> bearish, Beitrag genau -0,5; faellt -> +0,5; flach -> 0
 //  C) die Zeile ist auf der Asset-Seite sichtbar (Inflation-Karte von Gold) und zeigt den letzten Wert
+//  D) (834) Realzins der VERKNUEPFTEN Waehrung: DAX = EUR, Nikkei = JPY (10Y minus CPI y/y derselben Waehrung,
+//     nachgerechnet aus bond_data + ind_data), NICHT die US-Reihe; Gold auf EUR umgestellt -> EUR
+//     (A/B pruefen deshalb nur die USD-verknuepften Assets gegen die eingeschleuste US-Reihe)
 // --gegenprobe: ohne Umkehr (steigt -> bullish) -> B rot.
+// --gegenprobe-d: Realzins immer aus USD (Stand bis 833) -> D rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPD = process.argv.includes('--gegenprobe-d');
 // 40 Handelstage bis vorgestern; Verlauf je Fall
 function reihe(fall) {
   const out = []; const d = new Date(); d.setUTCDate(d.getUTCDate() - 2);
@@ -21,11 +25,13 @@ function reihe(fall) {
 (async () => {
   const F = [];
   const b = await chromium.launch();
-  const MIT = ['GOLD', 'SILVER', 'COPPER', 'PLATINUM', 'IRONORE', 'BTC', 'SOL', 'SP500', 'NAS', 'DAX', 'NIKKEI', 'RUSSELL'];
+  // DAX (EUR) und Nikkei (JPY) haben seit 834 ihren eigenen Realzins -> Teil D, nicht A/B
+  const MIT = ['GOLD', 'SILVER', 'COPPER', 'PLATINUM', 'IRONORE', 'BTC', 'SOL', 'SP500', 'NAS', 'RUSSELL'];
   const OHNE = ['USD', 'EUR', 'JPY', 'OIL', 'NATGAS'];
   for (const [fall, soll] of [['steigt', -0.5], ['faellt', 0.5], ['flach', 0]]) {
     const ctx = await b.newContext({ viewport: { width: 1194, height: 834 }, serviceWorkers: 'block' });
     await ctx.route(/\/bond_data\.json/, async r => { const res = await r.fetch(); const d = await res.json(); (d.USD = d.USD || {})['10Y Real Yield'] = { source: 'https://home.treasury.gov/', series: reihe(fall) }; r.fulfill({ response: res, body: JSON.stringify(d) }); });
+    if (GPD) await ctx.route(/\/js\/data-feeds\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'data-feeds.js'), 'utf8').replace("const ccy=macroCcyFor(c.id)||'USD'", "const ccy='USD'") }));
     if (GP) await ctx.route(/\/js\/data-feeds\.js/, async r => { const res = await r.fetch(); let t = await res.text(); t = t.replace("const bias=sg.bias==='bull'?'bear':sg.bias==='bear'?'bull':'neu';", 'const bias=sg.bias;'); r.fulfill({ response: res, body: t }); });
     const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
     await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
@@ -54,10 +60,22 @@ function reihe(fall) {
       if (!C) F.push('steigt C: Zeile "10Y Real Yield" auf der Gold-Seite nicht sichtbar');
       else if (!/2\.58%/.test(C.text)) F.push(`steigt C: Zeile zeigt den letzten Wert 2.58% nicht ("${C.text.slice(0, 80)}")`);
     }
+    if (fall === 'flach') {
+      const D = await p.evaluate(() => { const zeile = id => { const s = syms.find(x => x.id === id); return s.rubrics.find(r => r.name === 'Inflation').indicators.find(i => i.name === '10Y Real Yield'); };
+        const soll = ccy => { const n = BOND_DATA_FEED[ccy]['10Y Bond Yield'].series, f = IND_DATA_FEED[ccy]['CPI (Headline)'];
+          const y = parseFloat(n[n.length - 1][1]), c = parseFloat(String(f.actual).replace(/[^0-9.+-]/g, '')); return Math.round((y - c) * 100) / 100; };
+        const o = {}; ['DAX', 'NIKKEI'].forEach(id => { const i = zeile(id), r = i && i.research || {}; o[id] = { ccy: r.rzCcy, act: parseFloat(r.actual), soll: soll(id === 'DAX' ? 'EUR' : 'JPY') }; });
+        gotoSym('GOLD'); setAssetLinkCcy('EUR'); const g = zeile('GOLD'); o.GOLD_EUR = g && g.research && g.research.rzCcy; return o; });
+      [['DAX', 'EUR'], ['NIKKEI', 'JPY']].forEach(([id, c]) => { const x = D[id];
+        if (x.ccy !== c) F.push(`D: ${id} Realzins aus ${x.ccy} statt ${c}`);
+        else if (!(Math.abs(x.act - x.soll) <= 0.011)) F.push(`D: ${id} Realzins ${x.act} statt 10Y minus CPI = ${x.soll}`); });
+      if (D.GOLD_EUR !== 'EUR') F.push(`D: Gold auf EUR umgestellt, Realzins bleibt ${D.GOLD_EUR}`);
+    }
     err.forEach(e => F.push(fall + ' JS-Fehler: ' + e));
     await ctx.close();
   }
   await b.close();
+  if (GPD) { const ok = F.some(f => /^D: /.test(f)); console.log(ok ? 'realzins --gegenprobe-d: ok (US-Realzins bei DAX/Nikkei gemeldet)' : 'realzins --gegenprobe-d: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => / B: /.test(f)); console.log(ok ? 'realzins --gegenprobe: ok (ohne Umkehr falsche Richtung gemeldet)' : 'realzins --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('realzins: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
   console.log('realzins: ok (Inflation-Karte bei Metallen, Krypto, Indizes, Aktie; nicht bei FX, Energie, Yields; steigt -0,5 / faellt +0,5 / flach 0; sichtbar auf der Gold-Seite)');

@@ -2044,7 +2044,10 @@ function symScoreCmp(sym){
 // 44 -> 45 (2026-11-25, Nutzer-Screenshot AUD Nov "average and hit rate disagree" -> Wahl "Abgestuft"):
 // Saisonalitaet im Graubereich (Trefferquote 40-60 %) +/-0,25 in Richtung des Schnitts (ind.pkt), vorher 0.
 // Beide einig weiter +/-0,5, Trefferquote in Gegenrichtung 0 (seasBiasFor in main.js).
-const SCORE_MODEL_VERSION=45;
+// 45 -> 46 (2026-11-30, Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden"): Zeile
+// 10Y Real Yield nimmt die verknuepfte Waehrung - USD wie bisher US-TIPS, sonst 10Y-Rendite minus CPI y/y dieser
+// Waehrung (applyRealzinsFeed/realzinsReihe in js/data-feeds.js). Betroffen ab Werk: DAX (EUR), Nikkei (JPY).
+const SCORE_MODEL_VERSION=46;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.

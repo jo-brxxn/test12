@@ -949,3 +949,17 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 **Schluss:** Jede Score-Rechnung des neuen Codes ist entweder unverändert (B6), eine reine Funktion unveränderlicher, uhrfreier Eingaben (B1–B3) oder ein Merker-Treffer derselben Millisekunde (B4/B5). In allen drei Fällen ist der Wert gleich dem alten zur selben Uhrzeit. ∎
 
 **Zusätzlich gemessen (keine Beweisbausteine):** 15 Kanten- und 550 zufällige Zeitpunkte, 300 Runden mit echter Uhr, Chromium + WebKit. Alles gleich, ebenso jede beim Start angezeigte Score-Folge.
+
+## Realzins je verknüpfter Währung (seit 2026-11-30, Modell 46, VERSION-CHECK-841)
+
+- **Nutzer:** *„Die Realzinsen sollen immer zu der verknüpften Währung genommen werden … wenn es mit Euro oder JPY verknüpft ist, dann auch von der Währung die Inflationsdaten genommen werden und die Zinsen.“*
+- **Quelle je Währung** (`realzinsReihe` in `js/data-feeds.js`, Währung = `macroCcyFor` des Assets):
+  - **USD:** Markt-Realzins, US Treasury Par Real Yield 10Y (TIPS), wie seit Modell 36.
+  - **Andere Währungen:** 10Y-Staatsanleihe minus CPI (Headline) y/y derselben Währung. Je Tag gilt der an diesem Tag zuletzt veröffentlichte CPI, also keine Vorwegnahme.
+  - Für EUR, JPY usw. gibt es keinen frei abrufbaren täglichen Markt-Realzins. Die Rechnung nutzt nur Live-Reihen, die die App ohnehin lädt.
+- **Signal, Richtung und Punkte unverändert:** SMA5 gegen SMA21, 3 bp Totzone; steigt = bearish −0,5.
+- **Ab Werk betroffen:** DAX (EUR), Nikkei (JPY). Jedes Asset, dessen Verknüpfung umgestellt wird, folgt sofort (`assetCfgApply`).
+- **Fehlen Rendite oder CPI:** Die Zeile zählt 0 und zeigt „No data“. Nie wird der US-Wert als Ersatz genommen.
+- ⚠ **Unterschied zum USD:** Der berechnete Realzins ist rückblickend (Ist-Inflation), der US-Wert marktbasiert (erwartete Inflation). Ein CPI-Release springt deshalb sichtbar in die Reihe.
+- Geprüft von `check/realzins.js` D, Gegenprobe `--gegenprobe-d`.
+
