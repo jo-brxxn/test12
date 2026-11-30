@@ -122,7 +122,7 @@ function kritHtml(id,feld,titel,cls){
     :k.k==='p'?`<input type="text" inputmode="decimal" class="gp-in gp-in-p" value="${escH(k.v)}" placeholder="Price level" onchange="gpWert('${escJH(id)}','${feld}',this.value)" aria-label="${titel} price level">`:'';
   return`<div class="gp-krit ${cls}"><div class="gp-lab">${titel}</div>
     <textarea class="gp-ta" rows="2" placeholder="${feld==='en'?'What has to happen before you enter?':'What proves the idea wrong?'}" oninput="ar(this);gpText('${escJH(id)}','${feld}',this.value)">${escH(k.t)}</textarea>
-    <div class="gp-link"><span class="gp-arten" role="group" aria-label="Link ${titel}">${art}</span>${feldWert}${bezugHtml(id,k)}</div></div>`;
+    <div class="gp-link"><span class="gp-arten zp" role="group" aria-label="Link ${titel}">${art}</span>${feldWert}${bezugHtml(id,k)}</div></div>`;
 }
 function biasSchalter(id){
   const b=gp(id).b;

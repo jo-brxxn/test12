@@ -9136,7 +9136,7 @@ function calpDaten(assetId){
 // Die Werkzeugzeile (Dauerregel 2026-09-26): links die Ansicht, rechts der
 // Zeitfilter - im Monat gibt es keinen Zeitfilter.
 function calSichtLeisteHtml(){
-  const sw=`<span class="ctyp calp-sw" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
+  const sw=`<span class="ctyp calp-sw zp" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
     `<button class="ind-hist-range-btn ctyp-b${abCalSicht===v?' on':''}" onclick="event.stopPropagation();setAbCalSicht('${v}')" title="${v==='month'?'Month grid with upcoming and past days':'List of past releases for this asset with their actual values'}">${l}</button>`).join('')}</span>`;
   const rg=abCalSicht==='past'?`<span class="zp" role="group" aria-label="Time range">${calpRangesVerfuegbar().map(([l])=>
     `<button class="ind-hist-range-btn${calpRange===l?' on':''}" onclick="event.stopPropagation();setCalpRange('${l}')" title="Past releases of the last ${escH(l)}">${l}</button>`).join('')}</span>`:'';
@@ -9748,7 +9748,7 @@ function pxTypNeuZeichnen(){
 // Der Name bleibt fuer Screenreader (aria-label) und im Tooltip; der Waechter
 // check/einheit.js prueft die aria-labels. Ein Baustein fuer alle Preis-Charts.
 function chartTypSchalterHtml(){
-  return`<span class="ctyp" role="group" aria-label="Chart type">${CHART_TYPEN.map(([t,l])=>`<button class="ind-hist-range-btn ctyp-b ctyp-ic${pxChartTyp===t?' on':''}" onclick="setPxChartTyp('${t}')" aria-label="${l}" title="${l} - ${t==='candle'?'one candle per trading day, applies to every price chart':'line through the daily closes, applies to every price chart'}">${icn(t==='candle'?'candles':'line',16)}</button>`).join('')}</span>`;
+  return`<span class="ctyp zp" role="group" aria-label="Chart type">${CHART_TYPEN.map(([t,l])=>`<button class="ind-hist-range-btn ctyp-b ctyp-ic${pxChartTyp===t?' on':''}" onclick="setPxChartTyp('${t}')" aria-label="${l}" title="${l} - ${t==='candle'?'one candle per trading day, applies to every price chart':'line through the daily closes, applies to every price chart'}">${icn(t==='candle'?'candles':'line',16)}</button>`).join('')}</span>`;
 }
 // ── Werkzeugzeile ueber einem Chart (Dauerregel 2026-09-26) ─────────────
 // Links: Ansicht (Candles|Line, Chart-Varianten, Schalter), rechts: der
@@ -13448,7 +13448,7 @@ function renderAssetCfgBody(){
       }
       h+=`<div class="acfg-rubrow">
         <div class="acfg-rubname">${escH(r.displayName||r.name)}</div>
-        <div class="acfg-seg">
+        <div class="acfg-seg zp" role="group">
           <button class="${rule==='same'?'on-bull':''}" onclick="setAssetDeriveRule('${escJs(r.name)}','same')" title="Strong data → Bullish">Bullish</button>
           <button class="${rule==='inverse'?'on-bear':''}" onclick="setAssetDeriveRule('${escJs(r.name)}','inverse')" title="Strong data → Bearish">Bearish</button>
           <button class="${rule==='off'?'on-off':''}" onclick="setAssetDeriveRule('${escJs(r.name)}','off')" title="Exclude category (bias manual)">Off</button>
@@ -13462,7 +13462,7 @@ function renderAssetCfgBody(){
         h+=`<details class="acfg-inds"${n?' open':''}><summary>Single indicators${n?` · <b>${n}</b> own rule${n>1?'s':''}`:''}</summary>`
           +inds.map(i=>{const b=stripPeriodSuffix(i.name).base,rg=indRegel(c,i),eig=istAssetEigen(c.id,i.name);
             return`<div class="acfg-indrow"><span class="acfg-indname">${escH(indName(i))}${eig?' <i>own data</i>':''}</span>
-              <div class="acfg-seg">
+              <div class="acfg-seg zp" role="group">
                 <button class="${!rg?'on-off':''}" onclick="setAssetIndRule('${escJs(b)}','')" title="${eig?'Own data: strong value counts bullish':'Follows the card rule'}">${eig?'Default':'Card'}</button>
                 <button class="${rg==='same'?'on-bull':''}" onclick="setAssetIndRule('${escJs(b)}','same')" title="Strong data → Bullish">Bullish</button>
                 <button class="${rg==='inverse'?'on-bear':''}" onclick="setAssetIndRule('${escJs(b)}','inverse')" title="Strong data → Bearish">Bearish</button>
@@ -15578,7 +15578,7 @@ function renderPairsRoh(){
   const alleAn=!active&&!setupFxOnly&&!setupNonFxOnly&&!setupKlasse;
   const filterBar=cloudNotConnectedNoticeHtml()+`<div class="cmp-filter" style="margin-bottom:11px">
     <div class="cmp-filter-grp"><span class="cmp-filter-lbl">Filter by currency</span>${FX.map(chip).join('')}</div>
-    <div class="cmp-filter-grp">
+    <div class="cmp-filter-grp zp" role="group" aria-label="Filter by type">
       <button class="cmp-quick${alleAn?' on':''}" aria-pressed="${alleAn}" onclick="clearSetupCcy()" title="Show every pair &amp; asset">All</button>
       <button class="cmp-quick${setupFxOnly?' on':''}" onclick="toggleSetupFxOnly()" title="Only FX currency pairs - hides Gold/Oil/BTC/indices/stocks and any cross pairs with them">FX</button>
       <button class="cmp-quick${setupNonFxOnly?' on':''}" onclick="toggleSetupNonFxOnly()" title="Only non-FX assets (Gold/Oil/BTC/indices/Yields/...) and cross pairs with a non-FX leg">Non-FX</button>
@@ -18408,7 +18408,7 @@ function dashKatSetzen(karte,k){
   }catch(e){alert('Could not save the filter: '+(e&&e.message||e));}
   renderDash();
 }
-function dashKatLeiste(karte,akt){return`<div class="db-kat" role="group" aria-label="Filter by category">${DASH_KATS.map(([k,l])=>`<button class="perf-win db-kat-b${k===akt?' on':''}" aria-pressed="${k===akt}" onclick="dashKatSetzen('${karte}','${k}')">${l}</button>`).join('')}</div>`;}
+function dashKatLeiste(karte,akt){return`<div class="db-kat zp" role="group" aria-label="Filter by category">${DASH_KATS.map(([k,l])=>`<button class="perf-win db-kat-b${k===akt?' on':''}" aria-pressed="${k===akt}" onclick="dashKatSetzen('${karte}','${k}')">${l}</button>`).join('')}</div>`;}
 function dashBiasDaten(){
   // Je Asset EINMAL rechnen (Pruefdurchgang 2026-11-28): sc lief im Sortier-Vergleich
   // ~250-mal statt 43-mal. Gleicher Zustand = gleicher Wert; Sortierung und Anzeige
@@ -24126,8 +24126,8 @@ function newsCardHtml(){
   const tabs=[['day','Today'],['week','Week'],['month','Month']];
   const zaehl=k=>newsPool(k,newsWatchOnly,newsAssetSel,false).length;
   const neuN=heads.filter(newsIsNew).length;
-  const bar=`<div class="hl-tabs">${tabs.map(([k,l])=>
-      `<button class="hl-tab${newsRange===k?' on':''}" onclick="setNewsRange('${k}')">${l}<span class="hl-cnt">${zaehl(k)}</span></button>`).join('')}
+  const bar=`<div class="hl-tabs"><span class="zp" role="group" aria-label="Time range">${tabs.map(([k,l])=>
+      `<button class="hl-tab${newsRange===k?' on':''}" onclick="setNewsRange('${k}')">${l}<span class="hl-cnt">${zaehl(k)}</span></button>`).join('')}</span>
     <button class="hl-tab${newsWatchOnly?' on':''}" onclick="toggleNewsWatch()" title="Only headlines that touch an asset in your Watchlist">${icn('star',11)}</button>
     <button class="hl-tab${neuN?' hl-new':''}" onclick="markNewsSeen()" title="${escH(newsSeenTs?'Mark everything as read':'Set the read marker to now - anything newer is then flagged')}">${icn('bell',11)}${neuN?`<span class="hl-cnt">${neuN}</span>`:''}</button></div>`;
   // Leitthema des Tages: kommt fertig aus dem Workflow (dort gezaehlt, nicht
@@ -25487,7 +25487,7 @@ function renderAaiiCard(D){
   const ANSICHTEN=[['spread','Spread'],['shares','Shares'],['bars','Weekly bars'],['stack','100% stacked'],['dist','Distribution'],['price','vs S&P 500']];
   // Ansicht = linke Seite der Werkzeugzeile, gleiche Knoepfe wie jeder
   // Zeitfilter (Dauerregel 2026-09-26) - vorher eigene Tab-Zeile darueber.
-  const umschalter=`<span class="ctyp aaii-views">${ANSICHTEN.map(([k,l])=>`<button class="ind-hist-range-btn${aaiiView===k?' on':''}" onclick="setAaiiView('${k}')">${escH(l)}</button>`).join('')}</span>`;
+  const umschalter=`<span class="ctyp aaii-views zp" role="group" aria-label="View">${ANSICHTEN.map(([k,l])=>`<button class="ind-hist-range-btn${aaiiView===k?' on':''}" onclick="setAaiiView('${k}')">${escH(l)}</button>`).join('')}</span>`;
   const inhalt=aaiiView==='shares'?ansichtAnteile():aaiiView==='bars'?ansichtSaeulen():aaiiView==='stack'?ansichtStapel()
     :aaiiView==='dist'?ansichtVerteilung():aaiiView==='price'?ansichtPreis():ansichtSpread();
 
@@ -26141,7 +26141,7 @@ function renderRegimeRoh(){
       </div>
       <div class="rg-top-r">
         <div class="rg-top-lbl">Currency for curve, real yield, CPI &amp; labour</div>
-        <div class="rg-ccys">${waehler}</div>
+        <div class="rg-ccys zp" role="group" aria-label="Currency">${waehler}</div>
       </div>
     </div>
     <div class="rg-grid">${stand.map(regimeKarteHtml).join('')}</div>

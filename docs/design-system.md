@@ -2158,6 +2158,17 @@ Nutzer: *„Das neue Design, wo der Zeitfilter so zusammengefasst ist … setz d
 
 
 
+## Einzelauswahl = Segment-Block (Dauerregel seit 2026-11-30, 845)
+
+Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann man aber auch mit ganz vielen anderen Kategorien so machen“*.
+
+- **Jede Gruppe mit genau einer wählbaren Stufe** (Kategorie-Filter, Ansichts-Umschalter, Währungswahl, Bullish/Neutral/Bearish) steht in **einer** `.zp`-Pille, wie die Zeitfilter.
+- Knöpfe 28 px → Pille 34 px (Radius 17); Knöpfe 34 px → Pille 40 px (Radius 20).
+- Aktiv = Navy-Kapsel `--ui-act`. **Ausnahme:** Bias-Wahl behält die Bias-Farbe.
+- **Keine Pille:** Mehrfachauswahl (Chips), Navigation/Seitenreiter, Legenden. Liste mit Grund: `AUSNAHMEN` in `check/segmente.js`.
+- Eigene Regeln je Gruppe als `.klasse.zp` im Block „Segment-Bloecke“ hinter `.zp` in `index.html`.
+- Geprüft von `check/segmente.js`.
+
 ## Nebeneinander = symmetrisch (Nutzer-Regel 2026-11-29)
 
 *„Ich will das Elemente nebeneinander immer symmetrisch sind und nicht so verschoben“*.

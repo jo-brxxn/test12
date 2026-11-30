@@ -23851,3 +23851,16 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 ## 2026-11-30 — Risk sentiment zeigt nur noch den VIX (VERSION-CHECK-843)
 - Nutzer: *„Setz am Dashboard den vix also Risk Indikator um“* → Rückfrage → *„Karte zeigt nur VIX“*
 - Auswahl der acht Reihen entfernt, Kopfzeile *VIX · S&P 500 fear gauge* + 1Y/5Y/Max; `tools/risiko.mjs` holt nur VIX; `risk_sentiment.json` auf die VIX-Reihe gekürzt (echte Daten, ~50 KB); Wächter `check/risiko.js` angepasst (keine Auswahl, Titel VIX)
+
+## 2026-11-30 — Kategorie-Filter und Umschalter als ein Block (VERSION-CHECK-845)
+- Nutzer: *„du hattest ja für mich die Zeitfilter alle schon zu so einem Block zusammengefasst … Das kann man aber auch mit ganz vielen anderen Kategorien so machen … Find aber auch noch alle anderen Stellen“*
+- Suche per Playwright über alle Seiten: jede Gruppe aus ≥ 2 Knöpfen mit einer gewählten Stufe außerhalb `.zp`
+- Rückfrage, gewählt:
+  - **Kategorien:** Dashboard Performance + Bias scores (`.db-kat`), Set-ups Typ-Filter, Regime-Währung
+  - **Umschalter:** Kalender Month|Past, AAII-Ansicht (Chart-Typ und News Today|Week|Month auch umgestellt, sind aber **toter Code**: `chartTypSchalterHtml`/`newsCardHtml` werden nirgends aufgerufen)
+  - **Alte eckige Segmente vereinheitlicht:** Density, Trade journal Status + Long/Short, Notes Bias + Branch-Art, Gameplan Text/Date/Price, Asset-Einstellungen Bullish/Bearish/Off
+  - abgeraten + nicht gewählt: Set-ups Währungs-Chips (Mehrfachauswahl), Assets|Pair-Reiter (Navigation)
+- Eigener Fehler mitbehoben: Risk-Karte **1Y/5Y/Max** stand seit 840 als Einzelknöpfe, obwohl Zeitfilter seit 832 Pille sein müssen (der `zeitfilter`-Wächter prüft nur bekannte Leisten)
+- Gemessen 1440 px: alle Pillen 34 px um 28-px-Knöpfe, Density/Journal/Notes 40 px um 34-px-Knöpfe (Radius 20), aktiv `rgb(23,42,70)` = `--ui-act`; Bias-Wahl (Notes, Asset-Einstellungen) behält Bias-Farbe
+- 390 px: Dashboard-Kategorien und Set-ups brechen in 2 Zeilen um (64 px), kein waagrechter Überlauf
+- Wächter `check/segmente.js` neu (A Pille/Höhe/Navy je Gruppe, B Klassen-Suche jede Einzelauswahl ohne Pille, C 390 px); Gegenprobe ohne Pille an den Dashboard-Kategorien → A und B rot

@@ -2198,6 +2198,29 @@ body.compact-view .rub-summary{display:block}
    (Data, 1180 px): mit ::after -5px ragte sie oben in die Zeile darueber, seit die Leiste durch die Pille 34 px hoch ist */
 .br-sch:has(+ .zp)::after{inset:-3px -1px!important}
 @media (hover:hover){.zp>button:not(.on):hover{background:color-mix(in srgb,var(--t2) 12%,transparent)!important}}
+/* ══ Segment-Bloecke (Nutzer 2026-11-30, 845): "die Zeitfilter alle schon zu so einem Block zusammengefasst ... Das kann
+   man aber auch mit ganz vielen anderen Kategorien so machen". Gewaehlt: Dashboard-Kategorien, Set-ups Typ, Regime-Waehrung,
+   Kalender Month|Past, Chart-Typ, AAII-Ansicht, News Today|Week|Month + die alten eckigen Segmente (Density, Trade journal,
+   Notes, Gameplan, Asset-Einstellungen) vereinheitlicht. NUR Einzelauswahl - Mehrfachauswahl (Waehrungs-Chips) bleibt Chip.
+   Aktiv = Navy-Kapsel (ausser Bias-Wahl: bull/bear behalten ihre Bias-Farbe). Waechter: check/segmente.js ══ */
+.db-kat.zp,.cmp-filter-grp.zp,.rg-ccys.zp,.ctyp.zp{display:inline-flex;gap:2px;flex-wrap:wrap;margin-top:0}
+.cmp-filter-grp.zp>.cmp-quick,.rg-ccys.zp>.rg-ccy{height:var(--h-s);padding:0 10px;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xs)}
+.rs-zeit.zp{min-width:0}
+.rs-zeit.zp .perf-win{flex:0 0 auto;min-width:40px;height:var(--h-s);padding:0 8px}
+.cmp-filter-grp.zp>.cmp-quick.on,.rg-ccys.zp>.rg-ccy.on,.hl-tabs>.zp>.hl-tab.on,.seg3.zp>button.on,.tj-seg.zp>.tj-seg-b.on,
+.gp-arten.zp>.gp-art.on,.no-seg.zp>button.on:not(.b-bull):not(.b-bear){background:var(--ui-act)!important;color:var(--ui-act-fg)!important}
+.hl-tabs>.zp>.hl-tab.on .hl-cnt{color:inherit;opacity:.8}
+/* alte eckige Segmente -> Pille: Grund/Rand/Radius wie .zp (ihre eigenen Regeln stehen spaeter und gewaennen sonst) */
+.seg3.zp,.tj-seg.zp,.no-seg.zp,.gp-arten.zp,.acfg-seg.zp{border:1px solid var(--ctl-bd);background:var(--ctl-bg);overflow:visible;padding:2px;gap:2px}
+.seg3.zp,.tj-seg.zp,.no-seg.zp{border-radius:20px}   /* 34-px-Knoepfe -> 40-px-Pille */
+.gp-arten.zp,.acfg-seg.zp{border-radius:17px}        /* 28-px-Knoepfe -> 34-px-Pille */
+.no-seg.zp{display:flex}.no-seg.zp>button{flex:1}
+.seg3.zp>button,.tj-seg.zp>.tj-seg-b,.no-seg.zp>button,.gp-arten.zp>.gp-art,.acfg-seg.zp>button{border-width:0!important}
+.tj-seg.zp>.tj-seg-b{height:100%}
+.acfg-seg.zp>button{min-height:var(--h-s)}
+.acfg-seg.zp>button.on-bull{background:rgba(var(--blue-rgb),.22)!important}
+.acfg-seg.zp>button.on-bear{background:rgba(239,107,120,.22)!important}
+.acfg-seg.zp>button.on-off{background:var(--ui-act)!important;color:var(--ui-act-fg)!important}
 /* ══ Grosser Preischart (825) ══ */
 .modal.gc-win{max-width:100%;width:100%;height:calc(100dvh - var(--ov-t,0px) - 24px);max-height:none;display:flex;flex-direction:column}
 .gc-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
@@ -7948,7 +7971,7 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 .rs-titel{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .rs-titel b{font:800 var(--fs-md)/1.2 var(--ff-text);color:var(--t0)}
 .rs-titel i{font-size:var(--fs-xs);color:var(--t3)}
-.rs-zeit{flex:none;margin:0;min-width:132px}
+.rs-zeit{flex:none;margin:0}
 .rs-zeit .perf-win{height:28px;padding:0}
 .rs-wert{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .rs-big{font:800 24px/1 var(--ff-num);letter-spacing:-.4px}
@@ -8509,11 +8532,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-844 - Risk sentiment info text describes the VIX"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-845 - Category filters and toggles as one segmented block"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-844</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-845</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -8740,13 +8763,13 @@ window.fxLogoSvg=function(art){
       </div>
       <div class="tj-ed-form">
         <div class="tj-f"><div class="tj-lbl">Status</div>
-          <div class="tj-seg" role="group" aria-label="Status"><button type="button" class="tj-seg-b tj-st-b" data-st="open" aria-pressed="true" onclick="tjStatus('open')">Open</button><button type="button" class="tj-seg-b tj-st-b" data-st="closed" aria-pressed="false" onclick="tjStatus('closed')">Closed</button></div>
+          <div class="tj-seg zp" role="group" aria-label="Status"><button type="button" class="tj-seg-b tj-st-b" data-st="open" aria-pressed="true" onclick="tjStatus('open')">Open</button><button type="button" class="tj-seg-b tj-st-b" data-st="closed" aria-pressed="false" onclick="tjStatus('closed')">Closed</button></div>
           <input type="hidden" id="tjSt" value="open"></div>
         <div class="tj-f"><div class="tj-lbl">Open date</div><input class="m-inp" id="tjDate" type="date" onchange="tjDatumNeu()"></div>
         <div class="tj-f"><div class="tj-lbl">Asset</div><div class="tj-asset2"><input class="m-inp" id="tjAssetTxt" placeholder="Type an asset" autocomplete="off" oninput="tjAssetTippen()"><select class="m-inp" id="tjAsset" aria-label="Filter assets" onchange="tjAssetGewaehlt()"></select></div></div>
         <div id="tjGpBox" class="tj-gp" hidden></div>
         <div class="tj-f"><div class="tj-lbl">Direction</div>
-          <div class="tj-seg" role="group" aria-label="Direction"><button type="button" class="tj-seg-b" data-dir="long" aria-pressed="true" onclick="tjRichtung('long')">Long</button><button type="button" class="tj-seg-b" data-dir="short" aria-pressed="false" onclick="tjRichtung('short')">Short</button></div>
+          <div class="tj-seg zp" role="group" aria-label="Direction"><button type="button" class="tj-seg-b" data-dir="long" aria-pressed="true" onclick="tjRichtung('long')">Long</button><button type="button" class="tj-seg-b" data-dir="short" aria-pressed="false" onclick="tjRichtung('short')">Short</button></div>
           <input type="hidden" id="tjDir" value="long"><input type="hidden" id="tjW0"><input type="hidden" id="tjW1"></div>
         <div class="tj-f2">
           <div><div class="tj-lbl">Entry</div><input class="m-inp" id="tjEntry" type="number" step="any" inputmode="decimal" placeholder="e.g. 1.08500" oninput="tjEdEingabe()"></div>
@@ -9181,9 +9204,9 @@ window.fxLogoSvg=function(art){
     <label class="dm-lbl" for="noPtTx">Content</label>
     <textarea class="m-inp no-pt-ta" id="noPtTx" maxlength="4000" placeholder="Details — shown shortened in the map"></textarea>
     <span class="dm-lbl">Bias</span>
-    <div class="no-seg" id="noPtBias"><button type="button" data-v="bull" class="b-bull" onclick="punktBias('bull')">Bullish</button><button type="button" data-v="neu" onclick="punktBias('neu')">Neutral</button><button type="button" data-v="bear" class="b-bear" onclick="punktBias('bear')">Bearish</button></div>
+    <div class="no-seg zp" role="group" id="noPtBias"><button type="button" data-v="bull" class="b-bull" onclick="punktBias('bull')">Bullish</button><button type="button" data-v="neu" onclick="punktBias('neu')">Neutral</button><button type="button" data-v="bear" class="b-bear" onclick="punktBias('bear')">Bearish</button></div>
     <span class="dm-lbl">Place on</span>
-    <div class="no-seg"><button type="button" id="noPtArtNeu" onclick="punktArt('neu')">New branch</button><button type="button" id="noPtArtAst" onclick="punktArt('ast')">Branch of a point</button></div>
+    <div class="no-seg zp" role="group"><button type="button" id="noPtArtNeu" onclick="punktArt('neu')">New branch</button><button type="button" id="noPtArtAst" onclick="punktArt('ast')">Branch of a point</button></div>
     <select class="m-inp no-pt-par" id="noPtPar" data-nativ hidden aria-label="Parent point"></select>
     <div class="m-btns"><button class="btn" id="noPtDel" style="margin-right:auto" onclick="punktLoeschen()" hidden>Delete</button><button class="btn" id="noPtAlt" onclick="punktNachAlt()" hidden title="Move this point and its sub-points into the same branch of Old">Move to Old</button><button class="btn" onclick="closeMGuarded('mNoPunkt')">Cancel</button><button class="btn g" onclick="punktSpeichern()">Save</button></div>
   </div>
@@ -9217,9 +9240,9 @@ window.fxLogoSvg=function(art){
     <h3>New mark</h3>
     <label class="dm-lbl" for="gcMarkTi">Text</label>
     <input class="m-inp" id="gcMarkTi" maxlength="120" placeholder="e.g. CEO resigns" onkeydown="if(event.key==='Enter')gcMarkSpeichern()">
-    <div id="gcMarkAsset" hidden><span class="dm-lbl">Currency</span><div class="no-seg"></div></div>
+    <div id="gcMarkAsset" hidden><span class="dm-lbl">Currency</span><div class="no-seg zp" role="group"></div></div>
     <span class="dm-lbl">Bias</span>
-    <div class="no-seg"><button type="button" data-b="bull" class="b-bull" onclick="gcMarkBias('bull')">Bullish</button><button type="button" data-b="neu" onclick="gcMarkBias('neu')">Neutral</button><button type="button" data-b="bear" class="b-bear" onclick="gcMarkBias('bear')">Bearish</button></div>
+    <div class="no-seg zp" role="group"><button type="button" data-b="bull" class="b-bull" onclick="gcMarkBias('bull')">Bullish</button><button type="button" data-b="neu" onclick="gcMarkBias('neu')">Neutral</button><button type="button" data-b="bear" class="b-bear" onclick="gcMarkBias('bear')">Bearish</button></div>
     <div class="m-btns"><button class="btn" onclick="closeMGuarded('mGcMark')">Cancel</button><button class="btn g" onclick="gcMarkSpeichern()">Save</button></div>
   </div>
 </div>
@@ -9378,7 +9401,7 @@ window.fxLogoSvg=function(art){
         <div class="set-sec">Layout</div>
         <div class="set-row">
           <span class="set-row-txt">Density<span class="set-row-sub"><b>Auto</b>: compact with a mouse on wide screens, roomy on touch</span></span>
-          <div class="seg3" id="denseSeg"><button data-v="auto" onclick="setDenseMode('auto')">Auto</button><button data-v="compact" onclick="setDenseMode('compact')">Compact</button><button data-v="comfy" onclick="setDenseMode('comfy')">Comfortable</button></div>
+          <div class="seg3 zp" id="denseSeg" role="group" aria-label="Density"><button data-v="auto" onclick="setDenseMode('auto')">Auto</button><button data-v="compact" onclick="setDenseMode('compact')">Compact</button><button data-v="comfy" onclick="setDenseMode('comfy')">Comfortable</button></div>
         </div>
         <div class="set-sec">Notifications</div>
         <div class="set-row">

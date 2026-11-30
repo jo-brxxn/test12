@@ -77,6 +77,7 @@ const PRUEFUNGEN = [
   { n: 'datalayout', s: 27, d: 'Data: bis 8 Panels, Charts fuellen den Bildschirm, kompakter Kopf', f: 'check/datalayout.js', args: [], browser: true },
   { n: 'kopfleiste', s: 27, d: 'Asset-Kopf: Knoepfe gross, mittig, rechtsbuendig, Zahnrad = Schrifthoehe', f: 'check/kopfleiste.js', args: [], browser: true },
   { n: 'zellen',    s: 44,  d: 'Werte-Zellen der Indikator-Tabellen: kein Ueberlauf, kein Satz, kein Deutsch', f: 'check/zellen.js', args: [], browser: true },
+  { n: 'segmente', s: 30, d: 'Segment-Bloecke: jede Einzelauswahl-Gruppe als Pille (.zp), aktiv Navy, Huelle = Knopf + 6, 390 px', f: 'check/segmente.js', args: [], browser: true },
   { n: 'zeitfilter', s: 28, d: 'Zeitfilter: gross 3M..10Y/Max, Mini 6M/1Y/6Y/Max, nur mit Daten, rechtsbuendig', f: 'check/zeitfilter.js', args: [], browser: true },
   { n: 'trend',     s: 22,  d: 'Trend 1D/4H: EMA20 +-0,25 ATR, 1D in Node nachgerechnet, Schalter, Overlay', f: 'check/trend.js', args: [], browser: true },
   { n: 'fliesstext', s: 47, d: 'Kein Fliesstext: alle Tabs, Asset-Seite, jedes ⓘ-Fenster und Help nur Punkte/Fakten', f: 'check/fliesstext.js', args: [], browser: true },
