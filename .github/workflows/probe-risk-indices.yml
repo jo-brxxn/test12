@@ -31,39 +31,33 @@ jobs:
               print("    Kopf:", [r[:8] for r in rows[:3]])
               daten = [r for r in rows if r and re.match(r"^\s*(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})", r[0])]
               if daten: print(f"    {len(daten)} Zeilen :: {daten[0][:6]} .. {daten[-1][:6]}")
-          # OFR Financial Stress Index
-          for u in ["https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
-                    "https://www.financialresearch.gov/financial-stress-index/files/indicators.csv"]:
-              csvbericht("OFR FSI", u)
-          # ECB CISS (Euroraum, taeglich)
-          for key in ["D.U2.Z0Z.4F.EC.SS_CIN.IDX", "D.U2.Z0Z.4F.EC.SS_CI.IDX"]:
-              csvbericht("ECB CISS " + key, f"https://data-api.ecb.europa.eu/service/data/CISS/{key}?format=csvdata&detail=dataonly")
-          # Chicago Fed NFCI
-          for u in ["https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-csv.csv",
-                    "https://www.chicagofed.org/research/data/nfci/current-data"]:
-              csvbericht("Chicago NFCI", u)
-          # St. Louis Fed FSI (STLFSI4) - FRED sperrte den Runner (Sonde 2026-11-23); Alternativen
-          for u in ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
-                    "https://api.db.nomics.world/v22/series/FRED/STLFSI4?observations=1&format=json",
-                    "https://www.stlouisfed.org/news-releases/st-louis-fed-financial-stress-index"]:
-              code, b, ct = hol(u)
-              print(f"=== STLFSI4 :: {code} :: {ct} :: {len(b)} Bytes\n    {u}\n    {b[:200]!r}")
-          code, b, ct = hol("https://api.db.nomics.world/v22/search?q=" + urllib.parse.quote("St. Louis Fed Financial Stress Index") + "&limit=8")
-          try:
-              for x in json.loads(b)["results"]["docs"][:8]: print("    DBnomics:", x.get("provider_code"), x.get("code"), "|", (x.get("name") or "")[:80])
-          except Exception: print("    DBnomics Suche:", code, b[:150])
-          # Cboe: VIX, VIX3M, SKEW
-          for s in ["VIX", "VIX3M", "SKEW", "MOVE"]:
-              csvbericht("Cboe " + s, f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv")
-          # Yahoo: MOVE, AUDJPY, VIX3M, SKEW
-          for s in ["^MOVE", "AUDJPY=X", "^VIX3M", "^SKEW", "^VIX"]:
-              u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?range=max&interval=1d"
+          # Runde 2 (Runde 1: OFR 6810 Tage ab 2000 ok; CISS ok; NFCI-CSV endet 04/2026; STLFSI Zeitueberschreitung;
+          # Cboe VIX/VIX3M/SKEW ok; Yahoo range=max liefert nur Monatswerte)
+          import datetime, time
+          code, b, ct = hol("https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX?format=csvdata&detail=dataonly")
+          rows = list(csv.DictReader(io.StringIO(b.decode("utf8", "ignore"))))
+          print("=== CISS Spalten:", list(rows[0].keys()) if rows else None)
+          if rows: print(f"    {len(rows)} Zeilen :: {rows[0].get('TIME_PERIOD')} {rows[0].get('OBS_VALUE')} .. {rows[-1].get('TIME_PERIOD')} {rows[-1].get('OBS_VALUE')}")
+          jetzt = int(time.time())
+          for sym in ["^MOVE", "AUDJPY=X"]:
+              u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?period1=946684800&period2={jetzt}&interval=1d"
               code, b, ct = hol(u)
               try:
                   r = json.loads(b)["chart"]["result"][0]; ts = r["timestamp"]; cl = r["indicators"]["quote"][0]["close"]
-                  import datetime
                   d = [(datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d"), c) for t, c in zip(ts, cl) if c is not None]
-                  print(f"=== Yahoo {s} :: {code} :: {len(d)} Werte :: {d[0]} .. {d[-1]}")
+                  print(f"=== Yahoo taeglich {sym} :: {code} :: {len(d)} Werte :: {d[0]} .. {d[-1]}")
               except Exception as e:
-                  print(f"=== Yahoo {s} :: {code} :: keine Werte {b[:150]!r}")
+                  print(f"=== Yahoo taeglich {sym} :: {code} :: {b[:150]!r}")
+          code, b, ct = hol("https://www.chicagofed.org/research/data/nfci/current-data")
+          t = b.decode("utf8", "ignore")
+          print("=== NFCI Seite:", code, "Daten-Links:", sorted(set(re.findall(r'href="([^"]*(?:nfci|NFCI)[^"]*\.(?:csv|xlsx|xls))"', t)))[:10])
+          print("    Stand-Text:", [m[:160] for m in re.findall(r"(?:week ending|Week Ending|released|updated)[^<]{0,140}", t)[:4]])
+          for u in ["https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-xlsx.xlsx",
+                    "https://www.chicagofed.org/-/media/publications/nfci/nfci-indexes-csv.csv"]:
+              code, b, ct = hol(u); print(f"=== NFCI {u.rsplit('/',1)[1]} :: {code} :: {ct} :: {len(b)} Bytes")
+          for u in ["https://api.db.nomics.world/v22/series/FED/NFCI?observations=1&format=json",
+                    "https://api.db.nomics.world/v22/search?q=" + urllib.parse.quote("financial stress index") + "&limit=10",
+                    "https://fred.stlouisfed.org/data/STLFSI4.txt"]:
+              code, b, ct = hol(u, 60)
+              print(f"=== Versuch :: {code} :: {len(b)} Bytes\n    {u}\n    {b[:240]!r}")
           PY
