@@ -16,6 +16,12 @@ jobs:
           node-version: 22
       - name: Abruf-Skript im Probelauf (rechnet, schreibt nichts)
         run: node tools/risiko.mjs --probe
+      - name: Datei einmal erzeugen (nur als Artefakt, wird nicht committet)
+        run: node tools/risiko.mjs --force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: risk_sentiment
+          path: risk_sentiment.json
       - name: Kandidaten abfragen
         run: |
           python3 - <<'PY'
