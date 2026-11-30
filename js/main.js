@@ -18315,7 +18315,7 @@ function renderDash(){sprungLog('renderDash');
     ins:dashInsSlot(),
     // Risk sentiment (2026-11-30): unter Your insights, fuellt deren frei gewordenen Platz
     risk:dashSek('dbRisk','risk_sentiment','Risk sentiment',risikoHtml(),{link:['Regime',"showTab('regime')"],
-      erkl:['<b>Eight risk gauges</b> | stress indices (OFR, ECB, Chicago Fed) and market gauges (VIX, MOVE, VIX curve, SKEW, AUD/JPY)','<b>Extremes</b> | highest and lowest 5 % of the whole history of each series, shaded in the chart','<b>Percentile</b> | where today sits in that history','<b>Updated</b> | every few hours from the sources · a series without new data shows <i>Stale</i>']}),
+      erkl:['<b>VIX</b> | expected 30-day volatility of the S&P 500 · the equity fear gauge (Cboe, since 1990)','<b>Extremes</b> | highest and lowest 5 % of all days since 1990, shaded in the chart','<b>Percentile</b> | where today sits in that history','<b>Updated</b> | every few hours from Cboe · without new data it shows <i>Stale</i>']}),
     bias:dashSek('dbBias','bias_scores','Bias scores',dashBiasHtml(),{link:['All assets',"showTab('cur')"],
       erkl:['Top: the 3 strongest long and short scores.','Below: every other asset by bias — bullish | neutral | bearish, strongest first.','Filter by category above · each column shows 3 — Show all for the rest.','Tap an asset to open it, the number for the score breakdown.']}),
     mover:dashSek('dbMover','movers_fx','Biggest movers',dashMoverHtml(),{link:['Trends',"showTab('trends')"],
