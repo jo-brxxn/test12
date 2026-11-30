@@ -7932,6 +7932,43 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 .dx-r2{display:grid;grid-template-columns:var(--dx-spalten);gap:var(--dx-gap);align-items:stretch}
 .dx-r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--dx-gap);align-items:stretch}
 .dx-r4{display:grid;grid-template-columns:var(--dx-spalten);gap:var(--dx-gap);align-items:stretch}
+/* Rechte Spalte der Reihe 4 (Nutzer 2026-11-30): Your insights so hoch wie ihr Inhalt, darunter
+   Risk sentiment im frei gewordenen Platz - zusammen so hoch wie Bias scores. */
+.dx-r4-r{display:flex;flex-direction:column;gap:var(--dx-gap);min-width:0}
+.dx-r4-r>[data-slot="ins"]{flex:0 0 auto}
+.dx-r4-r>[data-slot="risk"]{flex:1 1 auto}
+/* ── Risk sentiment (js/risiko.js) ── kompakt: passt in den frei gewordenen Platz unter Your insights,
+   das Diagramm fuellt die Resthoehe (min. 96 px), die Karte macht die Reihe nicht hoeher. */
+#dbRisk{display:flex;flex-direction:column}
+#dbRisk>.dw-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.rs{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.rs-leer{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);color:var(--t3);padding:12px 2px}
+.rs-leer b{color:var(--t1)}
+.rs-leiste{display:flex;align-items:center;gap:8px}
+#dbRisk .rs-wahl{flex:1 1 auto;min-width:0;height:28px;min-height:28px;padding:0 8px;font-weight:700;font-size:var(--fs-xs);margin:0}
+.rs-zeit{flex:none;margin:0;min-width:132px}
+.rs-zeit .perf-win{height:28px;padding:0}
+.rs-wert{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.rs-big{font:800 24px/1 var(--ff-num);letter-spacing:-.4px}
+.rs-d{font:700 var(--fs-sm)/1 var(--ff-num)}
+.rs-tag{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;font:800 var(--fs-2xs)/1 var(--ff-text);letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.rs-pct{font-size:var(--fs-xs);color:var(--t2)}
+.rs-pct b{color:var(--t0);font-family:var(--ff-num)}
+.rs-ext{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:var(--fs-xs);color:var(--t2)}
+.rs-ext a{color:var(--t2);font-weight:600;text-decoration:none}
+.rs-ext i{color:var(--t3)}
+.rs-ext b{font-family:var(--ff-num);color:var(--t0)}
+.rs-chart{position:relative;flex:1 1 auto;min-height:84px;padding:2px 2px 16px 40px}
+.rs-plot{position:relative;width:100%;height:100%;min-height:66px}
+.rs-svg{display:block;width:100%;height:100%}
+.rs-plot .chv{position:absolute;inset:0}
+.rs-ay{position:absolute;left:-40px;width:34px;transform:translateY(-50%);text-align:right;font:600 var(--fs-2xs)/1 var(--ff-num);color:var(--t3);pointer-events:none}
+.rs-ax{position:absolute;top:100%;margin-top:4px;font:600 var(--fs-2xs)/1 var(--ff-text);color:var(--t3);white-space:nowrap;pointer-events:none}
+.rs-ax.mid{transform:translateX(-50%)}.rs-ax.end{transform:translateX(-100%)}
+.rs-quelle{font-size:var(--fs-xs);color:var(--t3)}
+.rs-quelle b{color:var(--t1)}
+.rs-quelle a{color:var(--t2);font-weight:600;text-decoration:none}
+.rs-stale{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--due) 14%,transparent);color:var(--due);font-weight:800}
 .dx-r5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--dx-gap);align-items:stretch}
 .dx-tjo{grid-template-columns:minmax(0,1fr)!important;gap:10px}
 .dx [data-slot]{display:flex;flex-direction:column;min-width:0}
@@ -8470,11 +8507,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-841 - Realzins der verknuepften Waehrung: USD = TIPS, sonst 10Y minus CPI (DAX EUR, Nikkei JPY), Score-Modell 46"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-842 - Dashboard: new Risk sentiment card (8 gauges, extremes from own history) below Your insights"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-841</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-842</span>
     </span>
   </div>
   <div class="hdr-r">

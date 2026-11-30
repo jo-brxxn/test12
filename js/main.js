@@ -28,6 +28,8 @@ import {heroArtSvg} from './heroart.js';
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand} from './notizordner.js';
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
+// Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
+import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu} from './grosschart.js';
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
@@ -18214,7 +18216,8 @@ function dashInsights(){
   // 4) Naechster High-Impact-Termin heute
   const ev=dashHeuteListe().find(e=>!isEvtPast(e)&&evtImpact(e)==='high');
   if(ev){const c=String(ev.currencies||'').split(/[ ,\/]+/)[0],s=syms.find(x=>x.id===c);out.push({ic:'calendar',b:'neu',t:`${c} — ${ev.name} at ${ev.time||'—'}`,s:s?`High impact · ${c} score ${symScoreCmp(s)>0?'+':''}${symScoreCmp(s)}`:'High impact',go:"showTab('cal')"});}
-  return out.slice(0,4);
+  // hoechstens 3 (seit 2026-11-30, vorher 4): darunter steht Risk sentiment im frei gewordenen Platz
+  return out.slice(0,3);
 }
 function dashInsightsHtml(){
   const l=dashInsights();
@@ -18238,7 +18241,7 @@ function dashGeruest(){
         <div class="dw-body"><div class="globe-host" id="dashGlobeHost"></div></div>
       </section></div>
     <div class="dx-r3"><div data-slot="trades"></div><div data-slot="heute"></div><div data-slot="sent"></div></div>
-    <div class="dx-r4"><div data-slot="bias"></div><div data-slot="ins"></div></div>
+    <div class="dx-r4"><div data-slot="bias"></div><div class="dx-r4-r"><div data-slot="ins"></div><div data-slot="risk"></div></div></div>
     <div class="dx-r5"><div data-slot="mover"></div><div data-slot="perf"></div></div>
   </div>`;
 }
@@ -18310,6 +18313,9 @@ function renderDash(){sprungLog('renderDash');
     sent:dashSek('dbSent','sentiment','Sentiment & COT',dashSentCotHtml(),{link:['COT',"showTab('cot')"],
       erkl:['Left: retail crowd positioning for the first pair of your market overview (Myfxbook).','Right: the currency whose COT net position moved most in 4 weeks — net long/short as % of open interest.']}),
     ins:dashInsSlot(),
+    // Risk sentiment (2026-11-30): unter Your insights, fuellt deren frei gewordenen Platz
+    risk:dashSek('dbRisk','risk_sentiment','Risk sentiment',risikoHtml(),{link:['Regime',"showTab('regime')"],
+      erkl:['<b>Eight risk gauges</b> | stress indices (OFR, ECB, Chicago Fed) and market gauges (VIX, MOVE, VIX curve, SKEW, AUD/JPY)','<b>Extremes</b> | highest and lowest 5 % of the whole history of each series, shaded in the chart','<b>Percentile</b> | where today sits in that history','<b>Updated</b> | every few hours from the sources · a series without new data shows <i>Stale</i>']}),
     bias:dashSek('dbBias','bias_scores','Bias scores',dashBiasHtml(),{link:['All assets',"showTab('cur')"],
       erkl:['Top: the 3 strongest long and short scores.','Below: every other asset by bias — bullish | neutral | bearish, strongest first.','Filter by category above · each column shows 3 — Show all for the rest.','Tap an asset to open it, the number for the score breakdown.']}),
     mover:dashSek('dbMover','movers_fx','Biggest movers',dashMoverHtml(),{link:['Trends',"showTab('trends')"],
@@ -18318,6 +18324,7 @@ function renderDash(){sprungLog('renderDash');
       erkl:['Actual price performance over '+win[0]+' — compare it with the score to spot where the market disagrees.','Filter by category on the left · window on the right.']}),
   };
   Object.keys(slot).forEach(k=>{const s=el.querySelector('[data-slot="'+k+'"]');if(s)s.innerHTML=slot[k];});
+  try{attachChartHovers(el.querySelector('[data-slot="risk"]'));}catch(e){}
   if(_dashScroll)_dashScroll.scrollTop=_scrollY;
   const _evL=el.querySelector('.db-ev-list'),_evN=_evL&&_evL.querySelector('.db-ev.next');
   if(_evN)_evL.scrollTop=Math.max(0,_evN.offsetTop-_evL.offsetTop-68);
@@ -28006,6 +28013,7 @@ document.addEventListener('visibilitychange',()=>{
 // ══ INIT ══════════════════════════════════════════════════════════
 try{sprungtestStart();}catch(e){}
 // Notes-Ordner (813).
+try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
@@ -28808,6 +28816,8 @@ setInterval(()=>{
 // Movers-Karte "live" anfuehlen - auch wenn der stuendliche GitHub-Workflow
 // dazwischen oft noch denselben Stand liefert).
 setInterval(()=>{autoFetchPriceData();},10*60*1000);
+// Risk sentiment: Datei erneuert sich alle paar Stunden - stuendlich nachladen reicht
+setInterval(()=>{try{risikoNeu();}catch(e){}},60*60*1000);
 // ── Zeitstand des Minutentakts (Pruefdurchgang 2026-11-28) ─────────────
 // Was sich auf Calendar/Dashboard/Matrix mit der Uhr aendert:
 //  - Datum (Tageswechsel, Countdowns "3d", eingeklappte Vortage)

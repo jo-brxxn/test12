@@ -1058,3 +1058,9 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
   - Kein CFTC-Kontrakt.
   - Fehlende Daten werden angezeigt, nicht geschätzt.
 - **Platin:** PL=F hat nur 834 von 2518 Tagen mit Docht → ältere Kerzen ohne echten Docht.
+
+## Risk sentiment (seit 2026-11-30, 842) — `tools/risiko.mjs` → `risk_sentiment.json`
+- Acht Reihen, Sonde `probe-risk-indices.yml` (CI): **OFR FSI** (financialresearch.gov `fsi.csv`, täglich ab 2000) · **ECB CISS** (data-api.ecb.europa.eu `CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX`, täglich ab 1980) · **Chicago Fed NFCI** (chicagofed.org CSV, wöchentlich ab 1971 — Datei endet 2026-04-24 → *Stale*) · **VIX / VIX3M / SKEW** (cdn.cboe.com `*_History.csv`) · **MOVE / AUD/JPY** (Yahoo chart API, `period1` + `interval=1d`; `range=max` liefert nur Monatswerte)
+- **Nicht dabei:** St. Louis Fed FSI — nur über FRED, vom Runner nicht erreichbar (Zeitüberschreitung, auch DBnomics); Cboe `MOVE_History.csv` 403
+- Extreme = unterste/oberste **5 %** aller Werte der jeweiligen Reihe (Nutzerwahl „aus der eigenen Historie“); Perzentil des aktuellen Werts; Verlauf letzte 3 Jahre täglich, davor 1 Wert je Woche (Datei ~400 KB)
+- Workflow-Schritt *Fetch risk sentiment* (`continue-on-error`), holt neu, wenn der Stand > 6 h alt ist; fällt eine Quelle aus, bleibt ihr letzter Stand mit echtem Datum; > 7 Tage (wöchentlich > 21) alt → `stale`

@@ -23839,3 +23839,11 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
   - `check/realzins.js` D, Gegenprobe `--gegenprobe-d` (immer USD) rot.
   - A/B prüfen nur noch die USD-verknüpften Assets gegen die eingeschleuste US-Reihe.
 
+
+## 2026-11-30 — Neue Dashboard-Karte Risk sentiment (VERSION-CHECK-842)
+- Nutzer, Foto (leere Fläche unter *Your insights* eingekreist): *„was es für gute Risk-Sentiment-Indikatoren gibt … neue Karte … aktuellen Wert … die Extremwerte … Diagramm, wo die Extremwerte markiert sind … Historie … jeden Tag updaten … einmalig die Historie … die Insights-Karte wird kleiner und der Platz, der entsteht, ist dann für die neue Karte“*
+- Rückfragen: *„Gibt es nicht noch andere Risk Indexe“* → Liste mit Stress-Indizes; *„Mach alle umschaltbar“*, Markt *„Alle“*; Extreme *aus der eigenen Historie*
+- Sonde (2 Runden): OFR 6.810 Tage ab 2000, CISS 12.243 ab 1980, NFCI 2.886 Wochen ab 1971 (**endet 24.04.2026**), VIX 9.326 ab 1990, VIX3M ab 2009, SKEW 9.279 ab 1990, MOVE 5.945 ab 2002, AUD/JPY 5.986 ab 2003; **St. Louis FSI nicht erreichbar** (FRED/DBnomics Zeitüberschreitung)
+- Stand 27.–30.11.: AUD/JPY 105,98 = 96. Perzentil = **Extreme risk-on**; SKEW 145,9 (94.), VIX-Kurve 0,9996 (92.), VIX 23,81 (79.)
+- Layout gemessen (1180 px): erste Fassung machte *Bias scores* 473 → **818 px** hoch → kompakt umgebaut, Auswahl als Liste, `m-inp`-Abstand entfernt, Insights höchstens 3 Zeilen → **475 px**; Hoch/Tief-Punkte saßen versetzt (anderer Bezugsrahmen) → Linie, Punkte, Achsen in einem Rahmen; Y-Achse bei Max nur 1 Teilstrich und „0.000“ → 4 Teilstriche, Stellen nach Schrittweite
+- Wächter `check/risiko.js` neu (Gegenprobe rot)

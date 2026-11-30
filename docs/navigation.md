@@ -1788,3 +1788,10 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Instanzen seit 827:** ein Chart je Behälter `[data-gc]` (`gcBoxHtml`, `gcEinbetten`), Elemente über Klassen, nie feste IDs. Fenster = `data-gc="modal"`, Seite Charts = `data-gc="charts"`. Tastatur: offenes Fenster vor der zuletzt bedienten Instanz.
 - Kästen: Breite = Inhalt (max. 240 px / 48 %), am rechten Rand nach links aufgeklappt; feste Kästen weichen einander nach oben aus.
 
+
+## Dashboard: Risk sentiment unter Your insights (seit 2026-11-30, 842) — `js/risiko.js`
+- Nutzer (Foto, leere Fläche unter *Your insights* eingekreist): *„die Insights-Karte wird kleiner und der Platz, der entsteht, ist dann für die neue Karte“*
+- Reihe 4 rechts: `.dx-r4-r` = *Your insights* (Inhaltshöhe, **höchstens 3 Zeilen**) + *Risk sentiment* (füllt den Rest); zusammen so hoch wie *Bias scores* — die Karte macht die Reihe **nicht** höher (gemessen 473 → 475 px)
+- Kompakt: Auswahl (Liste mit Gruppen *Stress indices* / *Market* → 2-Spalten-Fenster) + Zeitraum **1Y · 5Y · Max**; Wert + Änderung + Einstufung + Perzentil; Zeile *≥ p95 extreme … · ≤ p5 extreme … · as of … · Quelle*; Diagramm füllt die Resthöhe: rote/blaue Extremzonen + gestrichelte Grenzen, Hoch/Tief im Zeitraum als Punkt, Achsen als HTML
+- Farben: Stress/Angst = Rot, Ruhe = Blau; bei AUD/JPY umgekehrt (hoch = risk-on = Blau)
+- Auswahl und Zeitraum nur Sitzung; Wächter `check/risiko.js`
