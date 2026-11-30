@@ -2368,6 +2368,14 @@ jobs:
           node tools/geldmenge.mjs
           rm -f mg_prev.json
 
+      # ── RISK SENTIMENT (tools/risiko.mjs) ── 2026-11-30: Dashboard-Karte "Risk sentiment"
+      # Nutzer: "aktuellen Wert ... jeden Tag updaten ... einmalig die Historie". Acht Reihen
+      # (OFR FSI, ECB CISS, NFCI, VIX, MOVE, VIX/VIX3M, SKEW, AUD/JPY), Sonde probe-risk-indices.yml.
+      # Holt neu, wenn der letzte Stand aelter als 6 h ist; faellt eine Quelle aus, bleibt ihr Stand.
+      - name: Fetch risk sentiment -> risk_sentiment.json
+        continue-on-error: true
+        run: node tools/risiko.mjs
+
       # ── EUR JOB VACANCY RATE (Eurostat jvs_q_r21, tools/stellen.mjs) ── 2026-11-22, VERSION-CHECK-804
       # Nutzer-Foto: "Job vacancies ist irgendwie kaputt und hat keine Historie". Vorher keine Reihe (Startwert
       # vom 18.03.). Faellt Eurostat aus, bleibt der letzte Stand aus HEAD stehen.
@@ -6513,6 +6521,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ff_calendar.json ind_data.json
           [ -f bond_data.json ] && git add bond_data.json
+          [ -f risk_sentiment.json ] && git add risk_sentiment.json
           [ -f cot_data.json ] && git add cot_data.json
           [ -f cot_hist.json ] && git add cot_hist.json
           [ -d cal_hist ] && git add cal_hist

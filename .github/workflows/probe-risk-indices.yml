@@ -10,6 +10,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Abruf-Skript im Probelauf (rechnet, schreibt nichts)
+        run: node tools/risiko.mjs --probe
       - name: Kandidaten abfragen
         run: |
           python3 - <<'PY'
