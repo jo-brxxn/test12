@@ -14,7 +14,8 @@ let H = null;
 export function risikoHelfer(h) { H = h; }
 export let RISK_SENT = null;
 let _laedt = false, _fehler = false, _wahl = 'vix', _zeit = '5Y';
-const REITER = [['stress', 'Stress indices', ['ofr', 'ciss', 'nfci']], ['markt', 'Market', ['vix', 'move', 'vixkurve', 'skew', 'audjpy']]];
+// Seit 2026-11-30 (Nutzer: "Setz am Dashboard den vix also Risk Indikator um" -> Rueckfrage "Karte zeigt nur VIX")
+// zeigt die Karte NUR den VIX; die Auswahl der acht Reihen ist weg (tools/risiko.mjs holt nur noch den VIX).
 const ZEITEN = [['1Y', 1], ['5Y', 5], ['Max', 0]];
 
 export function risikoLaden() {
@@ -74,15 +75,14 @@ export function risikoHtml() {
     return _fehler ? `<div class="rs-leer"><b>Risk data unavailable</b><i>risk_sentiment.json could not be loaded</i></div>` : `<div class="rs-leer"><i>Loading risk data</i></div>`;
   }
   const ind = RISK_SENT.ind;
-  if (!ind[_wahl]) _wahl = Object.keys(ind)[0];
+  if (!ind[_wahl]) return `<div class="rs-leer"><b>VIX data unavailable</b><i>risk_sentiment.json has no VIX series</i></div>`;
   const r = Object.assign({ id: _wahl }, ind[_wahl]);
   if (!r || !r.last) return `<div class="rs-leer"><b>No data</b></div>`;
   const e = H.escH, v = r.last[1], l = lage(r, v);
-  const opt = REITER.map(([g, gt, ids]) => `<optgroup label="${gt}">${ids.filter(id => ind[id]).map(id => { const x = ind[id], lx = lage(x, x.last[1]); return `<option value="${id}"${id === _wahl ? ' selected' : ''}>${e(x.kurz)}${lx.extrem ? ' · ' + lx.t : ''}${x.stale ? ' · stale' : ''}</option>`; }).join('')}</optgroup>`).join('');
   const d = r.prev ? v - r.prev[1] : null;
   const angst = r.hoch === 'angst';
   const zeit = `<div class="perf-winbar rs-zeit" role="group" aria-label="Time range">${ZEITEN.map(([z]) => `<button class="perf-win${z === _zeit ? ' on' : ''}" onclick="risikoZeit('${z}')">${z}</button>`).join('')}</div>`;
-  const leiste = `<div class="rs-leiste"><select class="dw-sel rs-wahl" onchange="risikoWahl(this.value)" aria-label="Risk gauge">${opt}</select>${zeit}</div>`;
+  const leiste = `<div class="rs-leiste"><span class="rs-titel" title="${e(r.was)}"><b>${e(r.name)}</b><i>S&amp;P 500 fear gauge</i></span>${zeit}</div>`;
   const kopf = `<div class="rs-wert">
       <b class="rs-big" style="color:${l.extrem ? l.c : 'var(--t0)'}">${fmt(r, v)}</b>${d != null ? `<span class="rs-d" style="color:${d === 0 ? 'var(--t3)' : (d > 0) === angst ? H.BC.bear : H.BC.bull}">${d > 0 ? '+' : ''}${fmt(r, d)}</span>` : ''}
       <span class="rs-tag" style="--c:${l.c}">${l.t}</span>
@@ -91,7 +91,6 @@ export function risikoHtml() {
     <div class="rs-ext"><span><b style="color:${angst ? H.BC.bear : H.BC.bull}">≥ ${fmt(r, r.p95)}</b> <i>${angst ? 'extreme stress' : 'extreme risk-on'}</i></span><span><b style="color:${angst ? H.BC.bull : H.BC.bear}">≤ ${fmt(r, r.p5)}</b> <i>${angst ? 'extreme calm' : 'extreme risk-off'}</i></span><span>${r.stale ? '<span class="rs-stale">Stale</span> ' : ''}<i>${r.stale ? 'last' : 'as of'}</i> <b>${e(H.fmtDayHdr(r.last[0]))}</b> · <a href="${e(r.link)}" target="_blank" rel="noopener" title="${e(r.was)} · record ${fmt(r, r.max[1])} (${e(H.fmtDayHdr(r.max[0]))}), low ${fmt(r, r.min[1])} (${e(H.fmtDayHdr(r.min[0]))})">${e(r.quelle)} ↗</a></span></div>`;
   return `<div class="rs">${leiste}${kopf}${diagramm(r)}</div>`;
 }
-export function risikoWahl(id) { _wahl = id; risikoNachziehen(); }
 export function risikoZeit(z) { _zeit = z; risikoNachziehen(); }
 // nur die Karte tauschen (das Dashboard baut sein Geruest nur einmal)
 export function risikoNachziehen() {
@@ -99,4 +98,4 @@ export function risikoNachziehen() {
   b.innerHTML = risikoHtml();
   try { H.attachChartHovers(b); } catch (e) { }
 }
-Object.assign(window, { risikoWahl, risikoZeit });
+Object.assign(window, { risikoZeit });

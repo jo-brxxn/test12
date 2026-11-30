@@ -1064,3 +1064,4 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - **Nicht dabei:** St. Louis Fed FSI — nur über FRED, vom Runner nicht erreichbar (Zeitüberschreitung, auch DBnomics); Cboe `MOVE_History.csv` 403
 - Extreme = unterste/oberste **5 %** aller Werte der jeweiligen Reihe (Nutzerwahl „aus der eigenen Historie“); Perzentil des aktuellen Werts; Verlauf letzte 3 Jahre täglich, davor 1 Wert je Woche (Datei ~400 KB)
 - Workflow-Schritt *Fetch risk sentiment* (`continue-on-error`), holt neu, wenn der Stand > 6 h alt ist; fällt eine Quelle aus, bleibt ihr letzter Stand mit echtem Datum; > 7 Tage (wöchentlich > 21) alt → `stale`
+- **Seit 2026-11-30 (843): Skript holt nur noch VIX** (Karte zeigt nur VIX). Die übrigen sieben Quellen oben bleiben als gemessene Wege dokumentiert; `probe-risk-indices.yml` prüft sie weiter auf Abruf

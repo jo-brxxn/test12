@@ -23847,3 +23847,7 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - Stand 27.–30.11.: AUD/JPY 105,98 = 96. Perzentil = **Extreme risk-on**; SKEW 145,9 (94.), VIX-Kurve 0,9996 (92.), VIX 23,81 (79.)
 - Layout gemessen (1180 px): erste Fassung machte *Bias scores* 473 → **818 px** hoch → kompakt umgebaut, Auswahl als Liste, `m-inp`-Abstand entfernt, Insights höchstens 3 Zeilen → **475 px**; Hoch/Tief-Punkte saßen versetzt (anderer Bezugsrahmen) → Linie, Punkte, Achsen in einem Rahmen; Y-Achse bei Max nur 1 Teilstrich und „0.000“ → 4 Teilstriche, Stellen nach Schrittweite
 - Wächter `check/risiko.js` neu (Gegenprobe rot)
+
+## 2026-11-30 — Risk sentiment zeigt nur noch den VIX (VERSION-CHECK-843)
+- Nutzer: *„Setz am Dashboard den vix also Risk Indikator um“* → Rückfrage → *„Karte zeigt nur VIX“*
+- Auswahl der acht Reihen entfernt, Kopfzeile *VIX · S&P 500 fear gauge* + 1Y/5Y/Max; `tools/risiko.mjs` holt nur VIX; `risk_sentiment.json` auf die VIX-Reihe gekürzt (echte Daten, ~50 KB); Wächter `check/risiko.js` angepasst (keine Auswahl, Titel VIX)

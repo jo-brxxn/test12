@@ -1795,3 +1795,4 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Kompakt: Auswahl (Liste mit Gruppen *Stress indices* / *Market* → 2-Spalten-Fenster) + Zeitraum **1Y · 5Y · Max**; Wert + Änderung + Einstufung + Perzentil; Zeile *≥ p95 extreme … · ≤ p5 extreme … · as of … · Quelle*; Diagramm füllt die Resthöhe: rote/blaue Extremzonen + gestrichelte Grenzen, Hoch/Tief im Zeitraum als Punkt, Achsen als HTML
 - Farben: Stress/Angst = Rot, Ruhe = Blau; bei AUD/JPY umgekehrt (hoch = risk-on = Blau)
 - Auswahl und Zeitraum nur Sitzung; Wächter `check/risiko.js`
+- **Seit 843 (2026-11-30) nur VIX** (Nutzer: *„Setz am Dashboard den vix also Risk Indikator um“* → Rückfrage *„Karte zeigt nur VIX“*): keine Auswahl mehr; Kopfzeile *VIX · S&P 500 fear gauge* + Zeitraum; `tools/risiko.mjs` holt nur noch den VIX (Datei ~50 KB statt ~400 KB). Quellen der übrigen sieben Reihen stehen in `docs/data-sources.md`, falls sie zurückkommen
