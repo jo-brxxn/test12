@@ -20,7 +20,7 @@
 const fs=require('fs'),path=require('path');
 const GP=process.argv.includes('--gegenprobe'),GPMS=process.argv.includes('--gegenprobe-ms');
 const R=path.join(__dirname,'..');
-const PRUEF={'js/score.js':['reiheLuecken','indSurpriseScaleRoh','mktMovesFor','indMarketWeight','indCycleDaysCalc','indCycleIsGuessRoh'],
+const PRUEF={'js/score.js':['reiheLuecken','indSurpriseScaleRoh','mktMovesFor','indMarketWeight','indCycleDaysCalc','indCycleIsGuessRoh','indStepScaleRoh','indStepMag'],
              'js/main.js':['adoptChartHist','chartHistJson','korbReihe']};
 const UHR=/Date\.now\s*\(|new Date\(\s*\)|\btodayStr\s*\(|\bnowHM\s*\(|performance\.now\s*\(/;
 function koerper(src,name){

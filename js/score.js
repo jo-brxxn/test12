@@ -455,6 +455,45 @@ function indSurpriseScaleRoh(src){
   }
   return out;
 }
+// ── Schrittgroesse ohne Forecast (Modell 47) ────────────────────────────────
+// Faktor = Wurzel(|Schritt| / typischer Schritt), Klammer 0,4-1,8 wie jede Normierung
+// (indNormFactor). Schritt = letzte zwei gemerkte Werte (valHist) - derselbe Schritt, aus dem
+// die Richtung kommt. Typischer Schritt = Mittel der |Schritte| der Chart-Historie; bei
+// Monats-/Quartalsreihen (Median-Abstand > 20 Tage) faellt ein Flash weg, dem sein Final
+// hoechstens 14 Tage spaeter folgt (sonst zaehlte die kleine Revision als Schritt). Weniger als
+// NORM_MIN_OBS Schritte -> Faktor 1 (nicht auf duenner Basis raten). Keine Uhr (check/zeitfrei.js).
+const _stepMerker=new WeakMap();
+function indStepScale(ind){
+  const src=Array.isArray(ind.chartHist)?ind.chartHist:null;
+  if(!src)return null;
+  if(_stepMerker.has(src))return _stepMerker.get(src);
+  const out=indStepScaleRoh(src);
+  _stepMerker.set(src,out);
+  return out;
+}
+function indStepScaleRoh(h){
+  const p=h.filter(e=>Array.isArray(e)&&e[0]&&parseNumLike(e[1])!=null)
+    .map(e=>[String(e[0]).slice(0,10),parseNumLike(e[1])])
+    .sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  if(p.length<NORM_MIN_OBS+1)return null;
+  const gap=i=>(tagMs(p[i+1][0])-tagMs(p[i][0]))/86400000;
+  const gs=[];for(let i=0;i+1<p.length;i++)gs.push(gap(i));
+  const med=gs.slice().sort((a,b)=>a-b)[Math.floor(gs.length/2)];
+  const keep=p.filter((e,i)=>!(med>20&&i+1<p.length&&gs[i]<=14));
+  const d=[];for(let i=1;i<keep.length;i++)d.push(Math.abs(keep[i][1]-keep[i-1][1]));
+  if(d.length<NORM_MIN_OBS)return null;
+  const m=d.reduce((a,b)=>a+b,0)/d.length;
+  return isFinite(m)&&m>0?m:null;
+}
+function indStepMag(ind){
+  const v=Array.isArray(ind.valHist)?ind.valHist:[];
+  if(v.length<2)return 1;
+  const x=Number(v[v.length-1]),y=Number(v[v.length-2]);
+  if(!isFinite(x)||!isFinite(y))return 1;
+  const sc=indStepScale(ind);
+  if(sc==null)return 1;
+  return Math.sqrt(Math.max(0.05,Math.abs(x-y)/sc));
+}
 // Wie gross war die AKTUELLE Ueberraschung, gemessen an der typischen
 // Abweichung dieses Indikators? 1,0 = so gross wie ein durchschnittlicher
 // Prognosefehler.
@@ -468,6 +507,10 @@ function indSurpriseScaleRoh(src){
 function indSurpriseMag(ind){
   const r=ind.research||{};
   const a=parseNumLike(r.actual),f=parseNumLike(r.forecast);
+  // Modell 47 (Nutzer 2026-12-01: "wenn der actual um 0.2 oder so groesser oder kleiner ist dann
+  // sollte das weniger impact haben und nicht fast die vollen 0,5"; Wahl: ab- UND verstaerken):
+  // ohne Forecast zaehlt die GROESSE des Schritts, gemessen am typischen Schritt der Reihe.
+  if(f==null&&ind.stepDriven)return indStepMag(ind);
   if(a==null||f==null)return 1;
   const sd=indSurpriseScale(ind);
   if(sd==null)return 1;
@@ -2047,7 +2090,7 @@ function symScoreCmp(sym){
 // 45 -> 46 (2026-11-30, Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden"): Zeile
 // 10Y Real Yield nimmt die verknuepfte Waehrung - USD wie bisher US-TIPS, sonst 10Y-Rendite minus CPI y/y dieser
 // Waehrung (applyRealzinsFeed/realzinsReihe in js/data-feeds.js). Betroffen ab Werk: DAX (EUR), Nikkei (JPY).
-const SCORE_MODEL_VERSION=46;
+const SCORE_MODEL_VERSION=47;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
@@ -2137,7 +2180,7 @@ export {
   indGroupPartners,indIsHalfWeight,COT_WOW_BASE,COT_WOW_FULL_AT,cotWowIsSmall,indBaseWeight,COT_NET_HALF,SENT_SOURCE,
   SENT_MAP,SENT_IND_NAMES,SENT_HALF,AAII_STALE_DAYS,CB_TONE_HALF,SEAS_RETAIL_HALF,SCORE_ZERO,NO_TREND_RUBS,scoreMode,
   SCORE_NORM_MIN,SCORE_NORM_MAX,NORM_MIN_OBS,DECAY_HALFLIFE_CYCLES,
-  indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indDecayWeight,indMarketWeight,_mktWeightCache,
+  indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indStepScale,indStepMag,indDecayWeight,indMarketWeight,_mktWeightCache,
   invalidateNormCache,indNormFactor,indNormBreakdown,IND_STALE_CYCLES,indOverdueCycles,indIsStale,staleIndicators,AWAIT_GRACE_H,
   AWAIT_MAX_DAYS,indAwaitingEvent,awaitingKandidaten,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
   scoreInfoTotalRow,indSurpriseStats,indHalfLifeDays,dqNum,openDataQuality,openScoreInfoRub,openScoreInfoSym,symStrengthSectionHtml,

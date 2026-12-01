@@ -709,7 +709,7 @@ import {
   indGroupPartners,indIsHalfWeight,COT_WOW_BASE,COT_WOW_FULL_AT,cotWowIsSmall,indBaseWeight,COT_NET_HALF,SENT_SOURCE,
   SENT_MAP,SENT_IND_NAMES,SENT_HALF,AAII_STALE_DAYS,CB_TONE_HALF,SEAS_RETAIL_HALF,SCORE_ZERO,NO_TREND_RUBS,scoreMode,
   SCORE_NORM_MIN,SCORE_NORM_MAX,NORM_MIN_OBS,DECAY_HALFLIFE_CYCLES,
-  indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indDecayWeight,indMarketWeight,_mktWeightCache,
+  indCycleDays,indCycleTextDays,indCycleDaysCalc,indCycleIsGuess,indSurpriseScale,indSurpriseMag,indStepScale,indStepMag,indDecayWeight,indMarketWeight,_mktWeightCache,
   invalidateNormCache,indNormFactor,indNormBreakdown,IND_STALE_CYCLES,indOverdueCycles,indIsStale,staleIndicators,AWAIT_GRACE_H,
   AWAIT_MAX_DAYS,indAwaitingEvent,awaitingIndicators,indScoreParts,mitScoreMerker,roundSc,indScore,fmtScNum,scoreInfoIndRow,
   scoreInfoTotalRow,indSurpriseStats,indHalfLifeDays,dqNum,openDataQuality,openScoreInfoRub,openScoreInfoSym,symStrengthSectionHtml,
@@ -2757,15 +2757,46 @@ function trackIndValues(ind,ccy,dateKey,actualRaw,prevRaw){
     ind.valDate=dateKey;
     return true;
   }
-  if(ind.valDate===dateKey)return false;
+  // Final ersetzt Flash (Modell 47, Nutzer 2026-12-01): Reparatur eines schon falsch
+  // gespeicherten Verlaufs (Flash UND Final angehaengt) - laeuft auch, wenn das Release
+  // schon bekannt ist (valDate===dateKey), sonst bliebe ein altes Geraet falsch.
+  const prevN=parseNumLike(prevRaw);
+  const geheilt=flashFinalHeilen(ind,prevN);
+  if(ind.valDate===dateKey)return geheilt;
   // Dasselbe Release aus einer zweiten Quelle mit leicht anderem Datum
   // (Kalender vs. Feed): gleicher Wert innerhalb weniger Tage -> kein Push.
   const last=ind.valHist[ind.valHist.length-1];
   const dDays=ind.valDate?Math.abs(new Date(dateKey)-new Date(ind.valDate))/86400000:99;
   if(dDays<5&&act===last){if(!ind.valDate||dateKey>ind.valDate)ind.valDate=dateKey;return false;}
-  if(ind.valDate&&dateKey<=ind.valDate)return false; // aelteres Release einer zweiten Quelle
+  if(ind.valDate&&dateKey<=ind.valDate)return geheilt; // aelteres Release einer zweiten Quelle
+  // Final derselben Periode (Nutzer-Foto 2026-12-01, JPY Manufacturing PMI: Flash 53,7 am 24.11.,
+  // Final 53,6 am 01.12., beide mit Vorwert 53,3): die neue Meldung traegt den VORLETZTEN Wert
+  // als Vorwert und kommt hoechstens 14 Tage nach dem letzten Release -> sie ersetzt den Flash,
+  // statt angehaengt und mit ihm verglichen zu werden (53,6 vs 53,7 = "gefallen" war falsch,
+  // richtig ist 53,6 vs 53,3). Ein frisches Geraet rechnete schon richtig - jetzt jedes.
+  const n=ind.valHist.length,abst=(new Date(dateKey)-new Date(ind.valDate))/86400000;
+  if(!ind._feedHist&&prevN!=null&&n>=2&&abst>0&&abst<=14&&indCycleDays(ind)>20&&prevN===Number(ind.valHist[n-2])&&prevN!==Number(ind.valHist[n-1])){
+    ind.valHist[n-1]=act;
+    if(Array.isArray(ind.valDates)&&ind.valDates.length===n)ind.valDates[n-1]=dateKey;
+    ind.valDate=dateKey;
+    return true;
+  }
   pushValHist(ind,act,dateKey);
   ind.valDate=dateKey;
+  return true;
+}
+// Repariert Flash + Final, die beide angehaengt wurden (vor Modell 47): letzter und
+// vorletzter Wert hoechstens 14 Tage auseinander, Vorwert der Meldung = drittletzter Wert und
+// != vorletzter -> der vorletzte (Flash) faellt weg. true bei Aenderung.
+function flashFinalHeilen(ind,prevN){
+  const v=ind.valHist,d=ind.valDates;
+  if(ind._feedHist||prevN==null||!Array.isArray(v)||!Array.isArray(d)||v.length<3||d.length!==v.length)return false;
+  const n=v.length;
+  if(!d[n-1]||!d[n-2])return false;
+  const abst=(new Date(d[n-1])-new Date(d[n-2]))/86400000;
+  if(!(abst>0&&abst<=14)||!(indCycleDays(ind)>20))return false; // Wochenreihen (Claims) nie
+  if(prevN!==Number(v[n-3])||prevN===Number(v[n-2]))return false;
+  v.splice(n-2,1);d.splice(n-2,1);
   return true;
 }
 // Uebernimmt die vom Workflow mitgelieferte echte Release-Historie
@@ -2820,6 +2851,10 @@ function adoptFeedHistory(ind,f){
   const pairs=f.history.map(h=>[String((h&&h[0])||'').slice(0,10),parseNumLike(h&&h[1])]).filter(p=>p[1]!=null);
   if(!pairs.length)return false;
   const have=Array.isArray(ind.valHist)?ind.valHist.length:0;
+  // Modell 47: ab 3 Feed-Punkten gehoert valHist dem Feed - die Flash/Final-Regel in
+  // trackIndValues haelt sich dann raus (sonst pendeln beide bei jedem Lauf, gemessen 846:
+  // EUR Core CPI, EUR Consumer Confidence, Michigan Inflation Expectations). Nicht gespeichert.
+  if(pairs.length>=3)try{Object.defineProperty(ind,'_feedHist',{value:true,writable:true,enumerable:false,configurable:true});}catch(e){}
   if(pairs.length<3&&pairs.length<=have)return false;
   const nh=pairs.slice(-4).map(p=>p[1]);
   const ndates=pairs.slice(-4).map(p=>p[0]);
@@ -3004,7 +3039,9 @@ function openTrendInfo(ri,ii){
       if(ind.stepDriven){
         const total=0.5+(ind.trendDriven?mag:0);
         const sign=ind.bias==='bull'?'+':'−';
-        html+=`<div style="margin-top:7px">No forecast for this release - the latest print simply moved ${ind.bias==='bull'?'up':'down'} vs. the previous one, which counts just like a beat/miss would: <b>${sign}0.5</b>.</div>`;
+        html+=`<div style="margin-top:7px">No forecast for this release - the latest print simply moved ${ind.bias==='bull'?'up':'down'} vs. the previous one, base <b>${sign}0.5</b>.</div>`;
+        {const sm=indStepMag(ind),sc=indStepScale(ind);
+        html+=sc==null?`<div style="margin-top:5px;color:var(--t3)">Size of the move: <i>not enough history yet</i> · factor <b>×1</b></div>`:`<div style="margin-top:5px">Size of the move vs typical step (<b>${fmtTrendVal(sc)}</b>): factor <b>×${sm.toFixed(2)}</b> · <i>inside the weight, 0.4–1.8</i></div>`;}
         if(ind.trendDriven){
           html+=`<div style="margin-top:5px">PLUS: 2 consecutive ${ind.bias==='bull'?'improving':'worsening'} prints (2/2) confirm the trend → an extra <b>${sign}${fmtMag(mag)}</b> on top → total <b>${sign}${fmtMag(total)}</b>.</div>`;
         }else{

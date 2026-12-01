@@ -84,7 +84,13 @@ const init = () => { try { localStorage.setItem('fxpro_help_seen', '1'); localSt
  // Silber US ISM/IP (docs/score-model.md). Unabhaengig nachgebaut, nicht aus score.js uebernommen.
  const weight=(i,rub)=>(typeof i.gew==='number'&&i.gew>0&&i.gew<=2)?i.gew:BOND.has(i.name)?0.75:i.stepDriven?0.5:half(i,rub)?0.5:1;
  const mad=i=>{const s=[];(i.chartHist||[]).forEach(e=>{if(!Array.isArray(e)||e.length<3)return;const a=num(e[1]),f=num(e[2]);if(a==null||f==null)return;s.push(a-f)});if(s.length<5)return null;const m=s.reduce((x,y)=>x+y,0)/s.length;const d=s.reduce((x,y)=>x+Math.abs(y-m),0)/s.length;return d>0&&isFinite(d)?d:null};
- const mag=i=>{const r=i.research||{};const a=num(r.actual),f=num(r.forecast);if(a==null||f==null)return 1;const sd=mad(i);if(sd==null)return 1;return Math.sqrt(Math.max(0.05,Math.abs(a-f)/sd))};
+ // Modell 47 (846): ohne Forecast bei Schritt-Zeilen zaehlt die Schrittgroesse - unabhaengig nachgebaut:
+ // typischer Schritt = Mittel |Differenz| aufeinanderfolgender Chartwerte, Flash (Final <= 14 T. spaeter) bei Reihen mit Median-Abstand > 20 T. raus.
+ const typStep=i=>{const p=[];(i.chartHist||[]).forEach(e=>{if(!Array.isArray(e)||!e[0])return;const v=num(e[1]);if(v==null)return;p.push({d:String(e[0]).slice(0,10),v})});p.sort((a,b)=>a.d.localeCompare(b.d));if(p.length<6)return null;
+   const t=x=>Date.UTC(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10))/864e5;const g=p.slice(1).map((x,k)=>t(x.d)-t(p[k].d));const med=[...g].sort((a,b)=>a-b)[Math.floor(g.length/2)];
+   const k=p.filter((x,j)=>!(med>20&&j<g.length&&g[j]<=14));let su=0,c=0;for(let j=1;j<k.length;j++){su+=Math.abs(k[j].v-k[j-1].v);c++}return c>=5&&su>0?su/c:null};
+ const stepMag=i=>{const v=i.valHist||[];if(v.length<2)return 1;const x=+v[v.length-1],y=+v[v.length-2];if(!isFinite(x)||!isFinite(y))return 1;const sc=typStep(i);return sc==null?1:Math.sqrt(Math.max(0.05,Math.abs(x-y)/sc))};
+ const mag=i=>{const r=i.research||{};const a=num(r.actual),f=num(r.forecast);if(f==null&&i.stepDriven)return stepMag(i);if(a==null||f==null)return 1;const sd=mad(i);if(sd==null)return 1;return Math.sqrt(Math.max(0.05,Math.abs(a-f)/sd))};
  const decay=(i,rub)=>{if(rub.name==='COT Data'||rub.name==='Risk Environment'||BOND.has(strip(i.name)))return 1;const r=i.research||{};const d=r.date||i.date;if(!d)return 1;const age=(Date.now()-new Date(d+'T00:00:00Z').getTime())/864e5;if(!isFinite(age)||age<=0)return 1;return Math.pow(0.5,age/(1.5*cycle(i)))};
  const mvCache={};
  const moves=sid=>{const ccy=macroCcyFor(sid);const key=ccy+'|'+sid;if(key in mvCache)return mvCache[key];const ser=DF.priceSeriesFor(ccy)||DF.priceSeriesFor(sid);let out=null;

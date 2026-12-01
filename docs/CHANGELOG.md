@@ -23864,3 +23864,32 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - Gemessen 1440 px: alle Pillen 34 px um 28-px-Knöpfe, Density/Journal/Notes 40 px um 34-px-Knöpfe (Radius 20), aktiv `rgb(23,42,70)` = `--ui-act`; Bias-Wahl (Notes, Asset-Einstellungen) behält Bias-Farbe
 - 390 px: Dashboard-Kategorien und Set-ups brechen in 2 Zeilen um (64 px), kein waagrechter Überlauf
 - Wächter `check/segmente.js` neu (A Pille/Höhe/Navy je Gruppe, B Klassen-Suche jede Einzelauswahl ohne Pille, C 390 px); Gegenprobe ohne Pille an den Dashboard-Kategorien → A und B rot
+
+## 2026-12-01 — Modell 47: Final ersetzt Flash, Schrittgröße ohne Forecast (VERSION-CHECK-846)
+
+**Nutzer-Foto:** JPY Manufacturing PMI, History „beat“, Score **−0.95 / −0.49**. *„Ist das logisch? Bei einem Beat ein schlechter Score?“*
+
+**Reproduziert** (Geräte-Abfolge: Datenstand 30.11. aus Commit 9bbce0e laden + speichern, dann Stand 01.12.):
+- 30.11.: JPY `valHist` 55.1 > 53.3 > **53.7** (Flash) → bull +0.44.
+- 01.12. alt: 55.1 > 53.3 > 53.7 > **53.6** → Final gegen Flash = „gefallen“ → **−0.49**. AUD umgekehrt falsch bull (Flash 48.7, Final 49.1, Vorwert 49.6).
+- Frisches Gerät (ohne gespeicherten Flash): richtig. Der Fehler trifft also nur Geräte, die den Flash schon gemerkt hatten.
+
+**Ursache:** `trackIndValues` hängte jeden neuen Release-Wert an. Flash und Final derselben Periode kommen ohne Forecast und mit demselben Vorwert (53.3). Der Final wurde dadurch mit dem Flash verglichen.
+
+**Fix (Nutzer: „Ja, ersetzen“ · „Ab- und verstärken“):**
+- Final ersetzt Flash und alte Verläufe werden repariert, Wochenreihen nie.
+- Schrittgröße ohne Forecast: Faktor √(|Schritt| / typischer Schritt), Klammer 0,4–1,8.
+
+**Nachher** (gleiche Abfolge): JPY 55.1 > 53.3 > 53.6 → **bull +0.49**; AUD 51.3 > 49.6 > 49.1 → **bear −0.49**; EUR/GBP bull +0.49.
+
+**Fehlerklasse:** Jede `stepDriven`-Reihe mit Flash/Final (alle S&P-Global-PMIs, Services + Manufacturing, EUR/GBP/JPY/AUD/USD). Alle laufen durch denselben Pfad, behoben an der Wurzel (`trackIndValues`).
+
+**Schrittgröße:** Die PMIs haben aktuell 3–4 Chartpunkte, also Faktor ×1 (Regel: < 5 Schritte → nicht raten). Sie wirkt dort erst, wenn die Historie reicht.
+
+**Wächter:** `check/flashfinal.js` (A–D), Gegenprobe rot mit 5 Funden; `check/scorenachrechnung.js` rechnet die Schrittgröße unabhängig nach.
+
+**Zweiter Fund beim Prüfen (check/score.js „Feed nicht idempotent“):** Die Reparatur pendelte mit `adoptFeedHistory` bei Reihen, deren `valHist` aus der Feed-Historie kommt (≥ 3 Punkte: EUR Core CPI, EUR Consumer Confidence, Michigan Inflation Expectations). Bei jedem Lauf kam der Flash aus dem Feed zurück, die Reparatur nahm ihn wieder heraus. Die Folge wäre ein Save und ein Cloud-Push bei jedem Abgleich gewesen. Bei EUR Core CPI war die Reparatur zudem falsch: Der Vorwert der Meldung (2.5) passt nicht zur Feed-Historie (Oktober-Final 2.6).
+- **Fix:** Ab 3 Feed-Punkten gehört `valHist` dem Feed (`ind._feedHist`, nicht gespeichert), die Flash/Final-Regel hält sich dort raus. Danach: drei Abgleiche in Folge → 0 Änderungen. Wächter-Fall E, Gegenprobe `--gegenprobe-e` rot.
+- ⚠ **Offen (eigene Entscheidung nötig):** Die Feed-Historie selbst enthält Flash + Final derselben Periode (EUR Consumer Confidence 10-22/10-29 −17.9/−17.9 und 11-20/11-27 −16.9/−16.9 → Schritt 0 → neutral statt bull; Michigan Prelim/Final). Aus Datum + Wert allein ist das nicht sicher trennbar (EUR CPI: Flash→Final 14 T., Final→nächster Flash 13 T.). Nötig wäre die Periode je Punkt im Workflow.
+
+**scorediff gegen origin/main** (gleiche Daten, frisches Gerät, also nur die Schrittgröße sichtbar): Symbol-Score 33/43 verändert (USD 6 → 5.6, EUR −4.1 → −3.9, CHF 4 → 3.7, JPY −0.1 → −0.3, CAD −1.9 → −1.5, GOLD 1 → 1.4, SILVER −4.9 → −4.5, SP500 6.5 → 6.9, NAS 6.8 → 7.2); Karten 54/215; Paare 40/42 (EUR/USD −10.6 → −10, USD/CAD 8.4 → 7.6, NZD/USD −12.8 → −12.2); Stärke + Carry unverändert.

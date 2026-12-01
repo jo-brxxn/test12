@@ -151,6 +151,8 @@ export function srFensterHtml(sym) {
     if (rel.length) {
       mz.push(zeile('Beats / misses forecast', [1, -1], '× weight'));
       mz.push(zeile('No forecast: better / worse than previous', [0.5, -0.5], '× weight'));
+      mz.push(zeile('No forecast: size of the move', '×0.4–1.8', 'vs typical step'));
+      mz.push(zeile('Final print of a flash', 'replaces flash', 'not compared'));
       const halb = [...new Set(rel.map(x => h.stripPeriodSuffix(x.ind.name).base).filter(b => h.M28_GEWICHT[b]))];
       if (halb.length) mz.push(zeile(halb.join(' · '), '×' + h.M28_GEWICHT[halb[0]], 'measured weak'));
       if (rel.some(x => h.indIsCorePaired(x.ind, x.rub))) mz.push(zeile('Headline + core of one release', '×0.5 each'));
@@ -164,7 +166,7 @@ export function srFensterHtml(sym) {
       else mz.push(zeile(`${vor(rub)}${kurz} beats / misses forecast`, mal([1, -1], v), v < 0 ? 'inverse · × weight' : '× weight'));
     });
     rel.filter(eigenR).forEach(x => mz.push(zeile(`${vor(x.rub)}${h.indName(x.ind)} beats / misses`, mal([1, -1], vzZ(x)), 'own rule · × weight')));
-    if (rel.length) mz.push(zeile('No forecast: vs previous', '±0.5', '× weight'));
+    if (rel.length) { mz.push(zeile('No forecast: vs previous', '±0.5', '× weight')); mz.push(zeile('No forecast: size of the move', '×0.4–1.8', 'vs typical step')); }
   }
   von('eigen').forEach(x => { const r = h.indRegel(sym, x.ind), g = typeof x.ind.gew === 'number' ? x.ind.gew : 1;
     mz.push(zeile(`${h.indName(x.ind)} beats / misses`, [1, -1].map(v => v * g * (r === 'inverse' ? -1 : 1)), (r === 'inverse' ? 'own row · inverse' : 'own row') + ' · × weight')); });

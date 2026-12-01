@@ -939,7 +939,7 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 **Behauptung:** Für jeden App-Zustand Z und jede Uhrzeit t liefert der neue Code bei jeder Score-Rechnung denselben Wert wie der alte Code bei derselben Rechnung zu derselben Uhrzeit t.
 
 **Bausteine (jeder maschinell geprüft):**
-- **B1 Uhrfrei:** Die 9 gemerkten Rechnungen (`reiheLuecken`, `indSurpriseScaleRoh`, `mktMovesFor`, `indMarketWeight`, `indCycleDaysCalc`, `indCycleIsGuessRoh`, `adoptChartHist`, `chartHistJson`, `korbReihe`) lesen keine Uhr → `check/zeitfrei.js` (statisch, vor jedem Push).
+- **B1 Uhrfrei:** Die 9 gemerkten Rechnungen (seit Modell 47 + `indStepScaleRoh`, `indStepMag`) (`reiheLuecken`, `indSurpriseScaleRoh`, `mktMovesFor`, `indMarketWeight`, `indCycleDaysCalc`, `indCycleIsGuessRoh`, `adoptChartHist`, `chartHistJson`, `korbReihe`) lesen keine Uhr → `check/zeitfrei.js` (statisch, vor jedem Push).
 - **B2 Unveränderlich:** Ihre Eingaben (geteilte `chartHist`-Reihe, `f.historyFull`) sind eingefroren (`Object.freeze`, strict mode). Der Test-Modus protokolliert jeden Schreibversuch, auch verschluckte: 0 → `check/unveraendert.js`.
 - **B3 Gleiche Eingabe = gleicher Wert:** Aus B1 + B2 ist jede gemerkte Rechnung eine reine Funktion unveränderlicher Eingaben. Der Merker gibt zu jedem t denselben Wert wie die frische Rechnung.
 - **B4 Uhr-Merker:** `mitScoreMerker` und `dashBiasDaten` merken nur innerhalb DERSELBEN Millisekunde von `Date.now()` (`new Date()`/`todayStr` lesen dieselbe Uhr). Ein Treffer = die Rechnung zur selben Uhrzeit t → `check/zeitfrei.js` (Gegenprobe `--gegenprobe-ms`).
@@ -963,3 +963,18 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 - ⚠ **Unterschied zum USD:** Der berechnete Realzins ist rückblickend (Ist-Inflation), der US-Wert marktbasiert (erwartete Inflation). Ein CPI-Release springt deshalb sichtbar in die Reihe.
 - Geprüft von `check/realzins.js` D, Gegenprobe `--gegenprobe-d`.
 
+
+## Modell 47 (2026-12-01, VERSION-CHECK-846): Final ersetzt Flash · Schrittgröße ohne Forecast
+
+- **Nutzer:** *„Bei einem Beat ein schlechter Score?“* (JPY Manufacturing PMI −0.49) · *„wenn der actual um 0.2 oder so größer oder kleiner ist dann sollte das weniger impact haben und nicht fast die vollen 0,5“*.
+- **Final ersetzt Flash** (`trackIndValues`, `flashFinalHeilen` in `js/main.js`):
+  - Bedingung: neue Meldung ≤ 14 Tage nach der letzten · ihr Vorwert = **vorletzter** gemerkter Wert (≠ letzter) · Zyklus der Reihe > 20 Tage.
+  - Dann wird der letzte Wert (Flash) **ersetzt**, nicht angehängt. Verglichen wird Final gegen den Vormonat, nie Final gegen Flash.
+  - **Reparatur:** Ein schon gespeicherter Verlauf mit Flash + Final (alte Geräte) wird beim nächsten Abgleich bereinigt.
+  - **Wochenreihen nie** (Claims: Abstand 7 T., Revisionen können zufällig dem Vorvorwert gleichen).
+- **Schrittgröße ohne Forecast** (`indStepMag`/`indStepScale` in `js/score.js`):
+  - Nur `stepDriven`-Zeilen ohne Forecast. Faktor = √(|Schritt| / typischer Schritt) und ersetzt die Überraschungsgröße. Er läuft in `indNormFactor` mit Alter und Markteinfluss, Klammer **0,4–1,8**.
+  - Schritt = letzte zwei Werte von `valHist`, also derselbe Schritt, aus dem die Richtung kommt.
+  - Typischer Schritt = Mittel der |Schritte| der Chart-Historie. Bei Reihen mit Median-Abstand > 20 T. fällt ein Flash weg, dem ≤ 14 T. später der Final folgt.
+  - **< 5 Schritte Historie → Faktor 1** (nicht auf dünner Basis raten). Stand 01.12.: die Flash-PMIs haben nur 3–4 Chartpunkte und bleiben bei ×1, bis die Historie reicht.
+- Geprüft von `check/flashfinal.js` (Gegenprobe `--gegenprobe`) + `check/scorenachrechnung.js` (unabhängig nachgebaut).
