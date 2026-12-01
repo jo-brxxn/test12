@@ -12,9 +12,11 @@
 //      vergangen, keine Low-Zeile, bei "High-impact only" nur High;
 //   B) pro Tag genau EINE Quelle: an einem Tag, den der Live-Kalender kennt,
 //      steht keine Archivzeile (sonst Doppelzeilen aus zwei Schreibweisen);
-//   C) Zeitfilter nur so weit, wie das Archiv reicht (meta.von), und ein
-//      Klick darauf erweitert die Liste bis zum Stichtag;
-//   D) "Show older" zeichnet weitere Zeilen, das Fenster zeigt dieselbe Sicht;
+//   C) KEIN Zeitfilter (Nutzer 2026-12-01): Start = laufende Woche ab Montag, "Show previous
+//      week" haengt je eine ganze Woche an (Wochenkopf je Block), nach 4 Wochen ist Schluss;
+//   D) das Fenster zeigt dieselbe Sicht, der Wochen-Knopf oeffnet es nicht;
+//   F) High impact sitzt rechts in der Werkzeugzeile und ueberdeckt nichts (vorher in der
+//      Titelzeile ueber dem i, Nutzerfoto 2026-12-01); Agenda-Zeilen: Name nie einspaltig.
 //   E) Monat bleibt Standard, der Umschalter bringt das Raster zurueck.
 //   node check/calpast.js [--gegenprobe]   (Ein-Quelle-pro-Tag-Regel aus)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -81,27 +83,48 @@ function archivJahr(y, liveTag, hist) {
   await p.waitForFunction(() => !document.querySelector('#detail .abc-cal .lade-platz'), null, { timeout: 15000 }).catch(() => fail('A', 'das Archiv laedt nicht fertig'));
   const lesen = () => p.evaluate(() => {
     const k = document.querySelector('#detail .abc-cal');
-    const tage = [...k.querySelectorAll('.cal-day-hdr')].map(h => h.textContent);
-    const zeilen = [...k.querySelectorAll('.cal-row')].map(r => r.querySelector('.cal-evname').textContent);
+    const zeilen = [...k.querySelectorAll('.calp-ev .calp-name')].map(r => r.textContent);
+    const wochen = [...k.querySelectorAll('.calp-woche .calp-wk')].map(r => r.textContent);
     const rg = [...k.querySelectorAll('.chart-leiste-r button')].map(x => x.textContent);
-    return { tage, zeilen, rg, grid: !!k.querySelector('.abc-grid'), titel: (k.querySelector('.abc-mon') || {}).textContent };
+    const mo = calpMontag(todayStr()), d = calpDaten('USD').evts.map(e => e.date);
+    return { zeilen, wochen, rg, mo, aeltester: d[d.length - 1], n: d.length, mehr: !!k.querySelector('.calp-mehr'), grid: !!k.querySelector('.abc-grid'), titel: (k.querySelector('.abc-mon') || {}).textContent };
   });
-  const a = await lesen();
+  // C) Start: nur die laufende Woche, kein Zeitfilter
+  const c0 = await lesen();
+  if (c0.rg.join('|') !== 'High impact') fail('C', `rechts in der Werkzeugzeile steht "${c0.rg.join('|')}" statt nur "High impact" (kein Zeitfilter)`);
+  if (c0.wochen.join('|') !== 'This week') fail('C', `Start zeigt die Wochen ${c0.wochen.join('|')} statt "This week"`);
+  if (c0.aeltester && c0.aeltester < c0.mo) fail('C', `Start reicht bis ${c0.aeltester}, Montag ist ${c0.mo}`);
+  const wochen = [c0];
+  for (let i = 0; i < 3; i++) {
+    const k = await p.$('#detail .abc-cal .calp-mehr');
+    if (!k) { fail('C', `nach ${i + 1} Woche(n) fehlt "Show previous week"`); break; }
+    await k.click(); await p.waitForTimeout(250);
+    if (await p.evaluate(() => document.getElementById('mAssetCal').style.display === 'flex')) fail('D', 'der Wochen-Knopf oeffnet zusaetzlich das Fenster');
+    wochen.push(await lesen());
+  }
+  wochen.forEach((w, i) => {
+    if (w.wochen.length !== i + 1) fail('C', `${i + 1}. Stand: ${w.wochen.length} Wochenkoepfe`);
+    const grenze = dateAddStr0(w.mo, -7 * i);
+    if (w.aeltester && w.aeltester < grenze) fail('C', `${i + 1} Woche(n): aeltester Termin ${w.aeltester} vor ${grenze}`);
+    if (i && !(w.n > wochen[i - 1].n)) fail('C', `Woche ${i + 1} bringt keine weiteren Termine (${wochen[i - 1].n} -> ${w.n})`);
+  });
+  const a = wochen[wochen.length - 1];
+  if (a.mehr) fail('C', 'nach 4 Wochen steht noch "Show previous week"');
   // A)
   if (a.grid) fail('A', '"Past" zeigt weiter das Monatsraster');
   if (a.titel !== 'PAST RELEASES') fail('A', `Kartentitel "${a.titel}" statt PAST RELEASES`);
-  if (!a.zeilen.some(z => /^Archive /.test(z))) fail('A', 'keine Archivzeile in der 2W-Liste');
+  if (!a.zeilen.some(z => /^Archive /.test(z))) fail('A', 'keine Archivzeile in der Liste');
   if (a.zeilen.some(z => /Low Thing/.test(z))) fail('A', 'eine Low-Impact-Zeile steht in der Liste');
   if (a.zeilen.some(z => /German Inflation/.test(z))) fail('A', 'eine EUR-Zeile steht in der USD-Liste');
   const reihenfolge = await p.evaluate(() => {
-    const k = document.querySelector('#detail .abc-cal');
-    // Tage aus den Zeilen-Events: calpDaten liefert die Reihenfolge der Anzeige.
     const d = calpDaten('USD').evts.map(e => e.date);
-    const heute = todayStr();
-    return { absteigend: d.every((x, i) => i === 0 || d[i - 1] >= x), zukunft: calpDaten('USD').evts.filter(e => !isEvtPast(e)).length, n: d.length, erster: d[0], heute };
+    return { absteigend: d.every((x, i) => i === 0 || d[i - 1] >= x), zukunft: calpDaten('USD').evts.filter(e => !isEvtPast(e)).length };
   });
   if (!reihenfolge.absteigend) fail('A', 'die Tage stehen nicht mit dem juengsten zuoberst');
   if (reihenfolge.zukunft) fail('A', `${reihenfolge.zukunft} Termin(e) aus der Zukunft in der Liste`);
+  // Agenda lesbar: Namenszeile mindestens 150 px breit, Name hoechstens 3 Zeilen hoch (vorher 1 Buchstabe je Zeile)
+  const eng = await p.evaluate(() => [...document.querySelectorAll('#detail .abc-cal .calp-name')].filter(n => { const r = n.getBoundingClientRect(), z = n.parentElement.getBoundingClientRect(), lh = parseFloat(getComputedStyle(n).lineHeight) || 16; return z.width < 150 || r.height > lh * 3.2; }).map(n => n.textContent).slice(0, 3));
+  if (eng.length) fail('A', `Eventname zu schmal/zu hoch (unlesbar): ${eng.join(' | ')}`);
   // B)
   const doppel = await p.evaluate(tag => calpDaten('USD').evts.filter(e => e.date === tag).map(e => e.name), liveTag);
   if (!doppel.includes('Live Test Release')) fail('B', `der Live-Termin am ${liveTag} fehlt in der Liste`);
@@ -109,43 +132,29 @@ function archivJahr(y, liveTag, hist) {
   // A) High-only
   const nurHigh = await p.evaluate(() => { const alt = calHighOnly; setCalHighOnlyVal(true); const r = calpDaten('USD').evts.filter(e => evtImpact(e) !== 'high').length; setCalHighOnlyVal(alt); return r; });
   if (nurHigh) fail('A', `"High-impact only" laesst ${nurHigh} Nicht-High-Zeile(n) durch`);
-  // C) Zeitfilter bis zur Archivtiefe (~400 Tage: bis 1Y, kein 5Y/10Y)
-  if (a.rg.join('|') !== '2W|1M|3M|6M|1Y') fail('C', `Zeitfilter ${a.rg.join('|')} statt 2W|1M|3M|6M|1Y bei ~400 Tagen Archiv`);
-  await p.click('#detail .abc-cal .chart-leiste-r button:last-child');
-  await p.waitForFunction(() => !document.querySelector('#detail .abc-cal .lade-platz'), null, { timeout: 15000 }).catch(() => {});
-  const c1 = await p.evaluate(() => { const d = calpDaten('USD').evts.map(e => e.date); return { n: d.length, aeltester: d[d.length - 1], stich: dateAddStr(todayStr(), -365) }; });
-  if (!(c1.n > reihenfolge.n)) fail('C', `1Y zeigt nicht mehr Termine als 2W (${c1.n} vs ${reihenfolge.n})`);
-  if (c1.aeltester < c1.stich) fail('C', `1Y reicht bis ${c1.aeltester}, Stichtag ${c1.stich}`);
-  if (c1.aeltester > dateAddStr0(c1.stich, 7)) fail('C', `1Y endet schon bei ${c1.aeltester}, Stichtag ${c1.stich}`);
-  // D) Show older + Fenster
-  const vor = await p.evaluate(() => document.querySelectorAll('#detail .abc-cal .cal-row').length);
-  const mehr = await p.$('#detail .abc-cal .calp-mehr');
-  if (!mehr) fail('D', 'kein "Show older" bei 1Y');
-  else {
-    await mehr.click(); await p.waitForTimeout(300);
-    const nach = await p.evaluate(() => document.querySelectorAll('#detail .abc-cal .cal-row').length);
-    if (!(nach > vor)) fail('D', `"Show older" zeichnet keine weiteren Zeilen (${vor} -> ${nach})`);
-    if (await p.evaluate(() => document.getElementById('mAssetCal').style.display === 'flex')) fail('D', 'der Klick auf "Show older" oeffnet zusaetzlich das Fenster');
-  }
+  // D) Fenster
   await p.evaluate(() => openAssetCal()); await p.waitForTimeout(500);
-  const f = await p.evaluate(() => ({ sw: [...document.querySelectorAll('#assetCalBody .calp-sw button.on')].map(x => x.textContent), rows: document.querySelectorAll('#assetCalBody .calp .cal-row').length }));
+  const f = await p.evaluate(() => ({ sw: [...document.querySelectorAll('#assetCalBody .calp-sw button.on')].map(x => x.textContent), rows: document.querySelectorAll('#assetCalBody .calp .cal-row').length, rg: [...document.querySelectorAll('#assetCalBody .chart-leiste-r button')].length }));
   if (f.sw[0] !== 'Past' || !f.rows) fail('D', `das Fenster zeigt nicht dieselbe Past-Liste (${f.sw.join()} / ${f.rows} Zeilen)`);
+  if (f.rg) fail('C', `im Fenster stehen ${f.rg} Knoepfe rechts in der Werkzeugzeile (Zeitfilter?)`);
   await p.click('#assetCalBody .calp-sw button:first-child'); await p.waitForTimeout(300);
   if (!(await p.evaluate(() => !!document.querySelector('#assetCalBody .acm-grid')))) fail('E', '"Month" im Fenster bringt das Raster nicht zurueck');
-  // F) High-impact-Filter in der Titelzeile (Nutzer 2026-09-27) - im Fenster
-  //    steht noch die Past-Liste? Dann erst schliessen, der Filter sitzt in der Karte.
+  // F) High-impact-Filter rechts in der Werkzeugzeile, ueberdeckt nichts
   await p.evaluate(() => closeAssetCal());
   await p.evaluate(() => setAbCalSicht('past')); await p.waitForTimeout(300);
-  const hf = await p.evaluate(() => { const b = document.querySelector('#detail .abc-cal .abc-hd .calp-high'); return b ? { on: b.classList.contains('on'), vor: calpDaten('USD').evts.filter(e => evtImpact(e) !== 'high').length } : null; });
-  if (!hf) fail('F', 'kein High-impact-Filter in der Titelzeile der Past-Karte');
+  const hf = await p.evaluate(() => { const k = document.querySelector('#detail .abc-cal'), b = k.querySelector('.chart-leiste-r .calp-high'); if (!b) return null;
+    const rb = b.getBoundingClientRect(), ueber = [...k.querySelectorAll('.abc-hd *, .calp-sw button')].filter(x => !x.contains(b) && !b.contains(x)).filter(x => { const r = x.getBoundingClientRect(); return r.width && Math.min(r.right, rb.right) - Math.max(r.left, rb.left) > 0.5 && Math.min(r.bottom, rb.bottom) - Math.max(r.top, rb.top) > 0.5; }).map(x => x.className || x.tagName);
+    return { on: b.classList.contains('on'), vor: calpDaten('USD').evts.filter(e => evtImpact(e) !== 'high').length, ueber }; });
+  if (!hf) fail('F', 'kein High-impact-Filter rechts in der Werkzeugzeile der Past-Karte');
   else {
-    await p.click('#detail .abc-cal .abc-hd .calp-high'); await p.waitForTimeout(400);
-    const nach = await p.evaluate(() => ({ on: document.querySelector('#detail .abc-cal .abc-hd .calp-high').classList.contains('on'), rest: calpDaten('USD').evts.filter(e => evtImpact(e) !== 'high').length, fenster: document.getElementById('mAssetCal').style.display === 'flex' }));
+    if (hf.ueber.length) fail('F', `High impact ueberlappt: ${hf.ueber.join(', ')}`);
+    await p.click('#detail .abc-cal .chart-leiste-r .calp-high'); await p.waitForTimeout(400);
+    const nach = await p.evaluate(() => ({ on: document.querySelector('#detail .abc-cal .chart-leiste-r .calp-high').classList.contains('on'), rest: calpDaten('USD').evts.filter(e => evtImpact(e) !== 'high').length, fenster: document.getElementById('mAssetCal').style.display === 'flex' }));
     if (!(hf.vor > 0)) fail('F', 'Voraussetzung: keine Medium-Zeile in der Liste');
     if (nach.on === hf.on) fail('F', 'der Filter schaltet nicht um');
     if (nach.on && nach.rest) fail('F', `"High impact" an, aber ${nach.rest} Nicht-High-Zeile(n) in der Liste`);
     if (nach.fenster) fail('F', 'der Klick auf den Filter oeffnet zusaetzlich das Fenster');
-    await p.click('#detail .abc-cal .abc-hd .calp-high'); await p.waitForTimeout(300);
+    await p.click('#detail .abc-cal .chart-leiste-r .calp-high'); await p.waitForTimeout(300);
   }
   await p.evaluate(() => setAbCalSicht('month')); await p.waitForTimeout(200);
   if (!(await p.evaluate(() => !!document.querySelector('#detail .abc-cal .abc-grid')))) fail('E', '"Month" gilt nicht auch fuer die Karte');
@@ -154,8 +163,8 @@ function archivJahr(y, liveTag, hist) {
   if (!hist) fail('G', 'Voraussetzung: keine USD-Manufacturing-PMI-Historie in ind_data.json');
   else {
     const g = await p.evaluate(h => {
-      calpRange = '1Y';
-      const past = calpDaten('USD').evts.filter(e => /Manufacturing PMI Check/.test(e.name));
+      // Der Release liegt meist vor den 4 Wochen der Liste - geprueft wird die gemeinsame Quelle calVergangen.
+      const past = calVergangen('USD', dateAddStr(h.d, -1)).evts.filter(e => /Manufacturing PMI Check/.test(e.name));
       const d0 = new Date(h.d + 'T12:00:00'), jetzt = new Date();
       // ⚠ Ueber die echte Bedienfunktion blaettern: abCalMonat ist eine
       // Modul-Variable ohne Schreib-Bruecke - eine Zuweisung von hier landete
@@ -175,6 +184,6 @@ function archivJahr(y, liveTag, hist) {
   if (perr.length) fail('Seitenfehler', perr.slice(0, 3).join(' | '));
   await b.close();
   if (F.length) { console.log('✗ Past Releases:\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log(`✓ Past Releases: Karte + Fenster, ${a.zeilen.length} Zeilen (2W), 1Y bis ${c1.aeltester}, ein Quelle je Tag (Live-Tag ${liveTag}), Zeitfilter ${a.rg.join('/')}`);
+  console.log(`✓ Past Releases: Karte + Fenster, ${c0.zeilen.length} Zeilen diese Woche, ${a.zeilen.length} nach 4 Wochen (bis ${a.aeltester}), eine Quelle je Tag (Live-Tag ${liveTag}), kein Zeitfilter`);
 })().catch(e => { console.log('✗ calpast: ' + e.message); process.exit(1); });
 function dateAddStr0(d, n) { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }

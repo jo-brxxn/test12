@@ -5,7 +5,7 @@
 // Feld "ab", news_archiv.json = alles). Hier wird die Aufteilung aus der echten Datei nachgestellt:
 //  A) Dashboard (Standard day): news_archiv.json wird NICHT geladen
 //  B) Dashboard Woche: Archiv laedt, die Karte zaehlt genau so viele Schlagzeilen wie der volle Bestand
-//  C) News-Tab "all stored": alle Schlagzeilen des Archivs
+//  C) News-Tab 4 Wochen: alle Schlagzeilen des Archivs
 //  D) Asset-Seite (USD): Anzahl der News-Karte = voller Bestand; Kalendertag vor "ab" zaehlt richtig
 // --gegenprobe: newsArchivFuer tut nichts -> B/C/D rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -42,7 +42,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
   if (Math.abs(istWoche - sollWoche) > 2) F.push(`B: Woche zeigt ${istWoche} Schlagzeilen, voller Bestand ${sollWoche}`);
   await p.evaluate(() => setNewsRange('day'));
   // C
-  await p.evaluate(() => { showTab('news'); setNewsTabRange('MAX'); }); await p.waitForTimeout(2500);
+  await p.evaluate(() => { showTab('news'); setNewsTabWochen(4); }); await p.waitForTimeout(2500);
   const istAlle = await p.evaluate(async () => { const m = await import('/js/data-feeds.js'); return (m.NEWS_DATA && m.NEWS_DATA.headlines || []).length; });
   if (istAlle !== voll.headlines.length) F.push(`C: News-Tab kennt ${istAlle} von ${voll.headlines.length} Schlagzeilen`);
   // D

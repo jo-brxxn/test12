@@ -23893,3 +23893,27 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - ⚠ **Offen (eigene Entscheidung nötig):** Die Feed-Historie selbst enthält Flash + Final derselben Periode (EUR Consumer Confidence 10-22/10-29 −17.9/−17.9 und 11-20/11-27 −16.9/−16.9 → Schritt 0 → neutral statt bull; Michigan Prelim/Final). Aus Datum + Wert allein ist das nicht sicher trennbar (EUR CPI: Flash→Final 14 T., Final→nächster Flash 13 T.). Nötig wäre die Periode je Punkt im Workflow.
 
 **scorediff gegen origin/main** (gleiche Daten, frisches Gerät, also nur die Schrittgröße sichtbar): Symbol-Score 33/43 verändert (USD 6 → 5.6, EUR −4.1 → −3.9, CHF 4 → 3.7, JPY −0.1 → −0.3, CAD −1.9 → −1.5, GOLD 1 → 1.4, SILVER −4.9 → −4.5, SP500 6.5 → 6.9, NAS 6.8 → 7.2); Karten 54/215; Paare 40/42 (EUR/USD −10.6 → −10, USD/CAD 8.4 → 7.6, NZD/USD −12.8 → −12.2); Stärke + Carry unverändert.
+
+## 2026-12-01 — Kalender: Heatmap, Past als Agenda, Listen wochenweise ohne Zeitfilter (VERSION-CHECK-847)
+
+**Nutzer-Fotos (GBP, iPad):** *„da gucken manche Zahlen so ganz komisch hoch raus … macht das gleichmäßig“* · *„das Past muss neu designt werden. Weil man kann da überhaupt nichts lesen“* · *„keine Zeitfilter … Intervall 1 Woche … Mach auf 4 Wochen“*.
+
+**Reproduziert** (1000×695, GBP, Dezember):
+- Versatz Zahlmitte zu Zellmitte: **−3 px** an jedem Tag mit Punkt (1, 3, 11, 15–18, 22), **0** an allen anderen.
+- Ursache: `.abc-d` ist eine Flex-Spalte mit `justify-content:center`. Zahl + 2 px Abstand + 5 px Punktzeile wurden gemeinsam zentriert, die Zahl rutschte um (5+2)/2 ≈ 3 px nach oben.
+- Past: Die 5-Spalten-Tabelle ließ dem Eventnamen in der ~300 px Karte ein Zeichen Breite („F / i / n / a / l …“).
+- „High impact“ lag über dem ⓘ der Titelzeile.
+
+**Fix (Nutzerwahl per Rückfrage: Heatmap · Agenda-Liste · Wochen bis 4 · Regel auch für News):**
+- Die Punkte sind weg, die Zelle trägt die Impact-Farbe. Danach ist der Versatz an allen 31 Tagen 0 px.
+- Past in der Karte als Agenda mit Wochen- und Tageskopf. 2W…10Y entfällt, „Show previous week“ bis 4 Wochen, ebenso im Fenster.
+- High impact sitzt in der Werkzeugzeile (rechts frei, seit der Zeitfilter weg ist).
+- Die „Covers …“-Fußzeile ist Fließtext statt Flex-Spalten (vorher brach jedes Datum in eine eigene Spalte um).
+- News-Seite: Today/3/5/7 days/All/Custom entfällt. Stattdessen Wochenköpfe und „Show previous week“ bis 4 Wochen. Der Sprung aus dem Kalender (`gotoNewsFor`) lädt so viele Wochen, dass der Tag drin ist, und scrollt hin.
+
+**Wächter:**
+- `check/kalender.js` H: Zahlen gleich hoch, Gegenprobe `--gegenprobe-mitte` (alte Punktzeile nachgebaut) rot −3,5 px.
+- `check/calpast.js` neu gefasst: C Wochen, kein Zeitfilter, 4er-Grenze; Agenda lesbar; F High impact ohne Überlappung. Gegenprobe rot.
+- `check/zeitfilter.js`: News ohne Zeitfilter, Gegenprobe `--gegenprobe-liste` rot.
+
+**Offen:** Die News-Karte des Dashboards (Today/Week/Month) ist nicht umgebaut, sie trägt Leitthema und Zähler. Das braucht eine eigene Entscheidung.

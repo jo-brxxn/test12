@@ -2177,3 +2177,20 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - Ausnahme: das (i) (`.info-b`/`.rinfo`) ist bewusst kleiner, sitzt aber mittig.
 - Eine Leiste darf neben einem Einzelknopf nicht umbrechen (Handy: Innenabstand/Mindestbreite verkleinern, nicht zweizeilig).
 - Geprüft von `check/symmetrie.js` (1180/390/360 px).
+
+## Scrollbare Listen: kein Zeitfilter, wochenweise (Dauerregel seit 2026-12-01, 847)
+
+- **Nutzer:** *„Generell bei so Sachen, wo man scrollen kann, macht da keine Zeitfilter hin. Man soll einfach runterscrollen können. Intervall 1 Woche … bis zu dem letzten Montag … dann drückt man auf noch eine Woche … Mach auf 4 Wochen.“*
+- **Regel:** Eine scrollbare Liste (Releases, News …) hat **keinen** Zeitfilter (keine 2W/1M/…, kein Today/3 days/Custom).
+  - Start: **laufende Woche ab Montag** bis heute.
+  - Knopf **„Show previous week“** unten hängt je eine **ganze Woche Mo–So** an. Jede Woche hat einen Wochenkopf (`.calp-woche`: *This week* / *Week of Nov 24*, rechts der Zeitraum).
+  - **Höchstens 4 Wochen**, dann verschwindet der Knopf. Die Daten dafür werden gleich mitgeladen, nicht erst beim Klick.
+- **Charts behalten ihre Zeitfilter** (sie scrollen nicht): Zeit-Pille-Regel (832).
+- Umgesetzt: Past-Liste (Kalender-Karte + Fenster), News-Seite. Geprüft: `check/calpast.js` C, `check/zeitfilter.js` (News, Gegenprobe `--gegenprobe-liste`).
+- ⚠ Offen: Die News-Karte des Dashboards hat noch Today/Week/Month. Daran hängen das Leitthema (nur Tagesfenster) und die Zähler; Umbau nur nach Rückfrage.
+
+## Kalender-Karte: Heatmap + Past als Agenda (Nutzerwahl 2026-12-01, 847)
+
+- **Monat = Heatmap:** Die Zelle trägt die Farbe des höchsten Impacts (rot High, gelb Medium, grau Low). Die Zahl steht allein in der Mitte und ist überall gleich hoch (`check/kalender.js` H, ±0,5 px). Vergangene Tage: Zahl blass, Farbe voll.
+- **Past = Agenda-Liste** (nur Karte): Wochenkopf, Tageskopf, je Release zwei Zeilen. Oben Uhrzeit + voller Name, darunter **Actual** fett in Beat/Miss-Farbe | *Fc* | *Prev*, Impact als Streifen links. Das Fenster behält die breite Tabelle.
+- **High impact** sitzt in der Past-Karte rechts in der Werkzeugzeile, nicht mehr in der Titelzeile (dort lag er gemessen über dem ⓘ).

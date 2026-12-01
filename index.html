@@ -637,12 +637,13 @@ body.no-ui-anim .btn,body.no-ui-anim .ab,body.no-ui-anim .mover-row,body.no-ui-a
 .abc-d.gew .abc-n{background:var(--bg4)}
 .abc-d.heute .abc-n{background:var(--accent);color:#fff;font-weight:800}
 @media(hover:hover){.abc-d:not(.leer):not(.heute):hover .abc-n{background:var(--bg3)}}
-.abc-dots{display:flex;gap:3px;height:5px;align-items:center}
-.abc-dot{width:5px;height:5px;border-radius:50%;display:block}
-.abc-dot.ih{background:var(--red)}
-.abc-dot.im{background:var(--amber)}
-.abc-dot.il{background:var(--t3)}
-.abc-d.heute .abc-dot{background:#fff;opacity:.85}
+/* Heatmap (Nutzer 2026-12-01): die Zelle traegt den hoechsten Impact des Tages, die Zahl
+   steht allein in der Mitte - vorher schob die Punktzeile Zahlen mit Termin 3 px nach oben.
+   Vergangene Tage: Zahl blass, Farbe voll (Regel 2026-09-23 "der Punkt bleibt"). */
+.abc-d.hm{border-radius:var(--rss)}
+.abc-d.ih{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.abc-d.im{background:color-mix(in srgb,var(--amber) 20%,transparent)}
+.abc-d.il{background:color-mix(in srgb,var(--t3) 14%,transparent)}
 .abc-foot{margin-top:7px;padding-top:6px;border-top:1px solid var(--bd);
   font-size:var(--fs-2xs);color:var(--t3);line-height:1.45}
 /* Der Schalter zur Vollansicht sitzt im Fuss der Kalenderkarte statt als
@@ -1750,6 +1751,27 @@ body.no-ui-anim .np-sub-wrap,body.no-ui-anim .np-arrow,body.no-ui-anim .np-lbl,b
    Rand reicht keine Zeile mehr darunter. Gleiche Klasse: .histp (unten). */
 .calp-karte .calp,.calp.gross{padding-right:8px}
 .calp-mehr{display:block;margin:8px auto}
+/* Past als Agenda-Liste (Nutzerwahl 2026-12-01): Wochenkopf, Tageskopf, je Release zwei Zeilen.
+   Vorher 5-Spalten-Tabelle - in der Karte gemessen ein Buchstabe des Eventnamens je Zeile. */
+.calp-woche{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 2px 4px;
+  font:700 var(--fs-xs)/1.3 var(--ff-text);letter-spacing:.06em;text-transform:uppercase;color:var(--t2);border-bottom:1px solid var(--bd)}
+.calp-woche:first-child{padding-top:0}
+.hl-list>.calp-woche{padding:10px 8px 4px}
+.hl-list>.calp-woche:first-child{padding-top:6px}
+.calp-wd{font-weight:600;letter-spacing:0;text-transform:none;color:var(--t3)}
+.calp-tag{position:sticky;top:0;z-index:1;background:var(--card);padding:6px 2px 2px;font:700 var(--fs-xs)/1.3 var(--ff-text);letter-spacing:.04em;text-transform:uppercase;color:var(--t1)}
+.calp-tag.heute{color:var(--accent)}
+.calp-ev{border-left:3px solid var(--t3);padding:3px 0 4px 8px;margin:3px 0}
+.calp-ev.ih{border-left-color:var(--red)}
+.calp-ev.im{border-left-color:var(--amber)}
+.calp-z1{display:flex;gap:8px;align-items:baseline;min-width:0}
+.calp-t{flex:none;font:600 var(--fs-xs)/1.3 var(--ff-num);color:var(--t3)}
+.calp-name{min-width:0;font:600 var(--fs-base)/1.3 var(--ff-text);color:var(--t1);overflow-wrap:anywhere}
+.calp-z2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:1px;font:var(--fs-sm)/1.3 var(--ff-num);color:var(--t2)}
+.calp-a{font:700 var(--fs-base)/1.3 var(--ff-num);color:var(--t1)}
+.calp-a.act-good{color:var(--green)}
+.calp-a.act-bad{color:var(--red)}
+.calp-w i{font-style:italic;color:var(--t3)}
 .abc-cal .chart-leiste{margin-bottom:6px}
 .abc-hd .calp-high{margin-left:auto;flex:none}
 /* ⚠ GEMESSEN 2026-09-16: die drei Makro-Karten der Asset-Seite werden von
@@ -5093,7 +5115,7 @@ body.dense-mode .cot-card,body.dense-mode .rub-card{margin-bottom:10px}
   .abc-cal .abc-hd{gap:4px}
   .abc-cal .abc-hd>.ab-ticon,.abc-cal .abc-hd>svg:first-child{display:none}
   .abc-cal .abc-mon{font-size:var(--fs-sm)}
-  .abc-cal .abc-foot.abc-range{flex-wrap:wrap;gap:2px 6px}
+
   .ab-htile .histp-name{white-space:normal}
   .ab-htile .histp-agetag{margin-left:0}
   .ab-htile .cax-mid{display:none}   /* drei Daten passen nicht auf 224 px (gemessen: ueberlappt) */
@@ -6800,7 +6822,7 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
    der Rueckfrage zugesagt. Nur in der Karte; das Fenster-Raster (.acm-cal,
    28px-Zellen) behaelt 1,9em. */
 .abc-cal .abc-n{min-width:2.2em;height:2.2em}
-.abc-foot.abc-range{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rs);
+.abc-foot.abc-range{display:block;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rs);
   padding:9px 12px;margin-top:10px;font:500 var(--fs-sm)/1.3 var(--ff-text);color:var(--t2)}
 
 .abc-cal>.abc-hd .info-b{position:static;transform:none}
@@ -7656,8 +7678,8 @@ select.px-panel-sel,select.res-sfield,select.dw-sel,select.bt-sel{height:var(--h
 .cal-now-time{background:var(--ui-act);color:var(--ui-act-fg)}
 .cal-now-rule{background:var(--ui-act);box-shadow:0 0 4px rgba(var(--ui-act-rgb),.35)}
 .cal-imp.ih,.hie-imp{color:var(--due)}
-.cal-row.compact.ih,.abc-u.ih,.abc-e.ih{border-left-color:var(--due)}
-.abc-dot.ih{background:var(--due)}
+.cal-row.compact.ih,.abc-u.ih,.abc-e.ih,.calp-ev.ih{border-left-color:var(--due)}
+.abc-d.ih{background:color-mix(in srgb,var(--due) 16%,transparent)}
 .abc-e-i.ih{color:var(--due)}
 /* Das "!" an "Today" (Nutzer 2026-09-14: "auffaelliges Ausrufezeichen")
    bleibt auffaellig und pulsiert, aber in --due ("Termin steht bevor")
@@ -8532,11 +8554,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-846 - Final PMI replaces its flash, step size without forecast"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-847 - Calendar heatmap, Past as agenda by week, news by week"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-846</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-847</span>
     </span>
   </div>
   <div class="hdr-r">

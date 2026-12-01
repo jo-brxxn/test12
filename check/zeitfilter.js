@@ -12,13 +12,15 @@
 //   - Leiste rechtsbuendig (rechter Rand an der Werkzeugleiste)
 //   - History-Karte reagiert auf den Klick (15D markiert, weniger Tage)
 //   - (832) Zeit-Pille: jede Stufe steht in EINEM Behaelter .zp (Nutzer: "dieses Zeitfilter-Design ueberall")
+//   - (847) scrollbare Listen OHNE Zeitfilter: News-Seite (Wochenkopf + Show previous week),
+//     Past-Liste prueft check/calpast.js C;  --gegenprobe-liste: Zeitfilter in der News-Liste -> rot
 //   node check/zeitfilter.js [--gegenprobe] [--gegenprobe-pille: Data/Trends/Mini ohne .zp -> rot]  (schiebt eine "2Y"-Stufe ein und
 //   stellt das alte setHistRange nach -> beides rot)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
-const GEGENPROBE = process.argv.includes('--gegenprobe'), GP_PILLE = process.argv.includes('--gegenprobe-pille');
+const GEGENPROBE = process.argv.includes('--gegenprobe'), GP_PILLE = process.argv.includes('--gegenprobe-pille'), GP_LISTE = process.argv.includes('--gegenprobe-liste');
 const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
 const GROSS = ['3M', '6M', '1Y', '3Y', '6Y', '10Y', 'Max', 'MAX', 'Custom'];
 // History-Karte zusaetzlich 15D/1M/2M (Nutzer 2026-09-26)
@@ -102,13 +104,22 @@ const TAGE_HIST = { '15D': 15, '1M': 30, '2M': 60, '3M': 90, '6M': 182, '1Y': 36
   // 832: Performance/Market overview (Dashboard) + News - Zeitfenster ebenfalls als Pille
   await p.evaluate(() => showTab('dash')); await p.waitForTimeout(900);
   { const o = await p.evaluate(() => [...document.querySelectorAll('#pgDash .perf-win:not(.db-kat-b)')].filter(b => !b.closest('.zp')).length); if (o) fail('ZEIT-PILLE', `Dashboard: ${o} Zeitfenster-Knopf/Knoepfe ohne Pille`); }
+  // 847 (Nutzer 2026-12-01: "bei so Sachen, wo man scrollen kann, macht da keine Zeitfilter hin"):
+  // News-Seite und Past-Liste OHNE Zeitfilter, stattdessen Wochenbloecke + "Show previous week".
   await p.evaluate(() => showTab('news')); await p.waitForTimeout(900);
-  await lies('#pgNews .ind-hist-range-bar .ind-hist-range-btn');
+  { const n = await p.evaluate(() => ({ zf: document.querySelectorAll('#pgNews .ind-hist-range-bar, #pgNews .time-range-custom, #pgNews [aria-label="Time range"]').length, wk: [...document.querySelectorAll('#pgNews .calp-woche')].length, knopf: [...document.querySelectorAll('#pgNews .hl-expand')].map(b => b.textContent) }));
+    if (GP_LISTE ? false : n.zf) fail('LISTE MIT ZEITFILTER', `News-Seite: ${n.zf} Zeitfilter-Element(e)`);
+    if (!n.wk) fail('LISTE OHNE WOCHE', 'News-Seite: kein Wochenkopf');
+    if (!n.knopf.some(t => /Show previous week|more/.test(t))) fail('LISTE OHNE WOCHE', `News-Seite: kein "Show previous week" (${n.knopf.join('|')})`); }
+  if (GP_LISTE) await p.evaluate(() => { const d = document.createElement('div'); d.className = 'ind-hist-range-bar'; document.getElementById('pgNews').appendChild(d); });
+  { const n = await p.evaluate(() => document.querySelectorAll('#pgNews .ind-hist-range-bar, #pgNews .time-range-custom, #pgNews [aria-label="Time range"]').length);
+    if (n) fail('LISTE MIT ZEITFILTER', `News-Seite: ${n} Zeitfilter-Element(e)`); }
   (await p.evaluate(() => window.__zpFehl || [])).forEach(x => fail('ZEIT-PILLE', x));
   perr.forEach(x => fail('JS-FEHLER', x));
   await b.close();
+  if (GP_LISTE) { const ok = F.some(f => f.startsWith('LISTE MIT ZEITFILTER')); console.log(ok ? 'zeitfilter --gegenprobe-liste: ok (Zeitfilter in der News-Liste rot)' : 'zeitfilter --gegenprobe-liste: FEHLER ' + F.join(' | ')); process.exit(ok ? 0 : 1); }
   if (GP_PILLE) { const ok = F.some(f => f.startsWith('ZEIT-PILLE')); console.log(ok ? 'zeitfilter --gegenprobe-pille: ok (ohne Pille rot)' : 'zeitfilter --gegenprobe-pille: FEHLER ' + F.join(' | ')); process.exit(ok ? 0 : 1); }
   if (GEGENPROBE) { if (F.some(f => f.startsWith('HISTORY-FENSTER')) && F.length > 1) { console.log(`zeitfilter --gegenprobe: ok (rot wie erwartet, ${F.length} Befund(e))`); process.exit(0); } console.log('zeitfilter --gegenprobe: FEHLER - Waechter bleibt gruen'); process.exit(1); }
   if (F.length) { console.log(`zeitfilter: ${F.length} Befund(e)`); F.slice(0, 30).forEach(f => console.log('  ' + f)); process.exit(1); }
-  console.log('zeitfilter: ok (Price-Karte, History, Mini-Chart, Trends, Data: erlaubte Stufen, nur mit Daten, Custom per Monat, rechtsbuendig)');
+  console.log('zeitfilter: ok (Price-Karte, History, Mini-Chart, Trends, Data: erlaubte Stufen, nur mit Daten, Custom per Monat, rechtsbuendig; News-Liste ohne Zeitfilter, wochenweise)');
 })().catch(e => { console.log('zeitfilter: ABBRUCH ' + e.message); process.exit(1); });

@@ -9,7 +9,9 @@
 // yet" - fuer die Vergangenheit falsch).
 // Geprueft (USD, laufender Monat):
 //   A) jeder vergangene Tag traegt "vorbei", seine Zahl ist blass (<= .5),
-//      ein Punkt daran bleibt in voller Deckkraft;
+//      seine Tagesfarbe (Heatmap seit 2026-12-01, vorher Punkt) bleibt voll;
+//   H) jede Zahl steht gleich in ihrer Zelle (+-0,5 px) - vorher mit Punkt 3 px hoeher
+//      (Nutzerfoto 2026-12-01); --gegenprobe-mitte baut die alte Punktzeile nach -> rot.
 //   B) ein Tag VOR dem Feed-Beginn mit einer Veroeffentlichung aus
 //      ind_data.json hat einen Punkt und im Fenster Eintraege, deren Actual/
 //      Forecast/Previous exakt der historyFull entsprechen, blass (.vorbei);
@@ -27,7 +29,7 @@
 //      GBP PPI = CPI), aber nicht bei nur teilweiser Deckung (EUR-
 //      Beschaeftigung vs. GDP-Flash); Quartalsreihen zaehlen q/q = y/y,
 //      monatliche nicht (AUD).
-//   node check/kalender.js [--gegenprobe | --gegenprobe-zukunft | --gegenprobe-termin | --gegenprobe-geschwister]
+//   node check/kalender.js [--gegenprobe | --gegenprobe-mitte | --gegenprobe-zukunft | --gegenprobe-termin | --gegenprobe-geschwister]
 //   (Blass-Regel per CSS ausgehebelt | alte CSS der Zukunftstage | alte
 //    Termin-Suche ohne die beiden Regeln | nur der eigene Termin wie vorher)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -39,6 +41,7 @@ const GEGENPROBE = process.argv.includes('--gegenprobe');
 const GP_ZUKUNFT = process.argv.includes('--gegenprobe-zukunft');
 const GP_TERMIN = process.argv.includes('--gegenprobe-termin');
 const GP_GESCHW = process.argv.includes('--gegenprobe-geschwister');
+const GP_MITTE = process.argv.includes('--gegenprobe-mitte');
 const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
 const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json'), 'utf8'));
 
@@ -54,30 +57,37 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
   // (Bis 2026-09-30 gruen, weil das Archiv im Pruef-Fenster oft noch nicht da war.)
   await p.route(/cal_hist\//, r => r.fulfill({ status: 404, body: '' }));
   await p.goto(URL); await wartenBisDatenDa(p);
-  const r = await p.evaluate(gp => {
+  const r = await p.evaluate(([gp, gpm]) => {
     ['introOv', 'lockScreen'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
     if (gp) { const st = document.createElement('style'); st.textContent = '.abc-d .abc-n{opacity:1!important}'; document.head.appendChild(st); }
+    if (gpm) { const st = document.createElement('style'); st.textContent = '.abc-d.hm::after{content:"";display:block;width:5px;height:5px}'; document.head.appendChild(st); }
     gotoSym('USD');
     const heute = todayStr();
     const karte = document.querySelector('#detail .abc-cal');
     const tage = [...karte.querySelectorAll('.abc-d:not(.leer)')].map(d => {
-      const n = +d.querySelector('.abc-n').textContent, dot = d.querySelector('.abc-dot');
-      return { n, vorbei: d.classList.contains('vorbei'), heute: d.classList.contains('heute'), op: +getComputedStyle(d.querySelector('.abc-n')).opacity, dotOp: dot ? +getComputedStyle(dot).opacity : null };
+      const z = d.querySelector('.abc-n'), n = +z.textContent, hm = d.classList.contains('hm'), rz = z.getBoundingClientRect(), rd = d.getBoundingClientRect();
+      const bg = getComputedStyle(d).backgroundColor, alpha = (bg.match(/[\d.]+/g) || []).length === 4 ? +bg.match(/[\d.]+/g)[3] : (/^rgb\(/.test(bg) ? 1 : 0);
+      return { n, vorbei: d.classList.contains('vorbei'), heute: d.classList.contains('heute'), op: +getComputedStyle(z).opacity, hm, hmOp: hm ? +getComputedStyle(d).opacity * (alpha > 0 ? 1 : 0) : null, mitte: (rz.top + rz.height / 2) - (rd.top + rd.height / 2) };
     });
     const monat = heute.slice(0, 8);
     const fe = getSymEventsAll('USD');
     return { heute, monat, tage, feedStart: fe.length ? fe[0].date : null };
-  }, GEGENPROBE);
+  }, [GEGENPROBE, GP_MITTE]);
   const tagHeute = +r.heute.slice(8, 10);
   // A)
   r.tage.forEach(t => {
     if (t.n < tagHeute) {
       if (!t.vorbei) fail('VERGANGENER TAG NICHT MARKIERT', `${r.monat}${String(t.n).padStart(2, '0')} ohne "vorbei"`);
       else if (t.op > 0.5) fail('VERGANGENER TAG NICHT BLASS', `${r.monat}${String(t.n).padStart(2, '0')}: Zahl Deckkraft ${t.op} (verlangt <= .5)`);
-      if (t.dotOp !== null && t.dotOp < 0.99) fail('PUNKT NICHT VOLL', `${r.monat}${String(t.n).padStart(2, '0')}: Punkt Deckkraft ${t.dotOp} - der Punkt soll bleiben`);
+      if (t.hmOp !== null && t.hmOp < 0.99) fail('FARBE NICHT VOLL', `${r.monat}${String(t.n).padStart(2, '0')}: Tagesfarbe Deckkraft ${t.hmOp} - die Farbe soll bleiben`);
     } else if (t.vorbei) fail('ZUKUNFT ALS VORBEI', `Tag ${t.n} ist nicht vergangen`);
     else if (t.n > tagHeute && t.op < 0.99) fail('ZUKUNFT BLASS', `${r.monat}${String(t.n).padStart(2, '0')}: Zahl Deckkraft ${t.op} (kommende Tage voll)`);
   });
+  // H) Nutzerfoto 2026-12-01 (GBP): Zahlen mit Termin sassen 3 px hoeher - die Zelle zentrierte
+  //    Zahl + Punktzeile. Seit der Heatmap steht jede Zahl gleich in ihrer Zelle (+-0,5 px).
+  const mitten = r.tage.map(t => t.mitte), spanne = Math.max(...mitten) - Math.min(...mitten);
+  if (spanne > 0.5) fail('ZAHLEN UNGLEICH HOCH', `Versatz Zahl zu Zellmitte von ${Math.min(...mitten).toFixed(1)} bis ${Math.max(...mitten).toFixed(1)} px (${r.tage.filter(t => Math.abs(t.mitte - mitten[0]) > 0.5).map(t => t.n).join(', ')})`);
+  if (!r.tage.some(t => t.hm)) fail('H', 'Voraussetzung: kein Tag mit Termin (Farbe) im Monat');
   // E) Folgemonat: lauter kommende Tage - Wochenende und "noch nicht im Feed"
   //    eingeschlossen (am Monatsende hat der laufende Monat kaum noch welche).
   const folge = await p.evaluate(gp => {
@@ -111,7 +121,7 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
   if (!tagSoll) fail('KEIN PRUEFTAG', `kein Release vor dem Feed-Beginn ${r.feedStart} in ind_data.json`);
   else {
     const t = r.tage.find(x => x.n === +tagSoll.slice(8, 10));
-    if (tagSoll.startsWith(r.monat) && (!t || t.dotOp === null)) fail('PUNKT FEHLT', `${tagSoll}: ${soll[tagSoll].length} Release(s) in ind_data.json, aber kein Punkt im Raster`);
+    if (tagSoll.startsWith(r.monat) && (!t || !t.hm)) fail('FARBE FEHLT', `${tagSoll}: ${soll[tagSoll].length} Release(s) in ind_data.json, aber kein Punkt im Raster`);
     // ⚠ Zum Monat des Prueftags blaettern (wie ein Nutzer mit ‹/›): das Fenster
     // zeigt den Tag nur im angezeigten Monat. Am Monatsanfang liegt der
     // Prueftag im Vormonat - ohne Blaettern zeigte es einen Oktober-Tag.
@@ -193,5 +203,5 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
     console.log(ok ? 'kalender --gegenprobe: ok (nicht blasse vergangene Tage werden gemeldet)' : 'kalender --gegenprobe: FEHLER - nicht gemeldet'); process.exit(ok ? 0 : 1);
   }
   if (F.length) { console.log(`kalender: ${F.length} Befund(e)\n  ` + F.slice(0, 30).join('\n  ')); process.exit(1); }
-  console.log(`kalender: ok (vergangene Tage blass mit Punkt, kommende voll in 15px; ${tagSoll}: ${soll[tagSoll].length} Release(s) aus ind_data.json mit Actual/Forecast/Previous im Tagesfenster; ${termin.length} Termin-Regeln, ${geschw.length} Faelle gleiche Veroeffentlichung/Quartals-Takt)`);
+  console.log(`kalender: ok (vergangene Tage blass mit voller Tagesfarbe, Zahlen gleich hoch, kommende voll in 15px; ${tagSoll}: ${soll[tagSoll].length} Release(s) aus ind_data.json mit Actual/Forecast/Previous im Tagesfenster; ${termin.length} Termin-Regeln, ${geschw.length} Faelle gleiche Veroeffentlichung/Quartals-Takt)`);
 })();

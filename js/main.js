@@ -8860,10 +8860,10 @@ function assetMonthCalHtml(c,gross){
   // genannt") - ohne ihn sieht ein leerer Tag aus wie "nichts los", statt wie
   // "weiss noch niemand".
   const calErkl=[von&&bis
-      ?`Past days are dimmed but keep their dot: before the feed window they show the recorded releases of this asset's indicators with their actual values. The calendar reaches about three months ahead — high- and medium-impact releases for roughly the next month, beyond that <b>high-impact releases only</b> (no reachable source publishes medium ones that far ahead). A day past the window is <b>not published yet</b>, which is not the same as "nothing scheduled".`
+      ?`Past days are dimmed but keep their colour: before the feed window they show the recorded releases of this asset's indicators with their actual values. The calendar reaches about three months ahead — high- and medium-impact releases for roughly the next month, beyond that <b>high-impact releases only</b> (no reachable source publishes medium ones that far ahead). A day past the window is <b>not published yet</b>, which is not the same as "nothing scheduled".`
       :'No calendar data has loaded for this asset yet.',
-    'A dot marks the highest impact level on that day — red high, amber medium, grey low. Click a day to open it.',
-    '<b>Past</b> lists every high- and medium-impact release of this asset with its actual value, newest day first — up to 10 years back with the time filter. Actual in green or red: better or worse than the forecast for this asset.']
+    'The <b>day colour</b> marks the highest impact level on that day — red high, amber medium, grey low. Click a day to open it.',
+    '<b>Past</b> lists every high- and medium-impact release of this asset with its actual value, newest day first — this week from Monday, <b>Show previous week</b> adds one more (up to 4 weeks). Actual in green or red: better or worse than the forecast for this asset.']
     .concat(calHighOnly?['The card is currently filtered to <b>high-impact</b> releases only.']:[]);
   const infoSlot=abInfoBtn('Calendar',calErkl);
 
@@ -8877,11 +8877,13 @@ function assetMonthCalHtml(c,gross){
     // Vergangene Tage sind bekannt (Feed oder Historie) - "not published yet"
     // gilt nur fuer die Zukunft jenseits des Feeds.
     const bekannt=vorbei||!!(von&&bis&&datum>=von&&datum<=bis);
+    // Heatmap statt Punkt (Nutzer 2026-12-01, Bildschirmfoto GBP: Zahlen mit Punkt sassen
+    // gemessen 3 px hoeher - die Zelle zentrierte Zahl + Punktzeile gemeinsam). Jetzt traegt
+    // die ZELLE die Farbe des hoechsten Impacts, die Zahl steht allein und damit ueberall gleich.
     const imps=evs.map(evtImpact);
-    const punkte=evs.length?`<span class="abc-dots">${
-      (imps.includes('high')?['high']:[]).concat(imps.includes('medium')?['medium']:[],imps.includes('low')?['low']:[])
-        .slice(0,3).map(i=>`<span class="abc-dot ${i==='high'?'ih':i==='medium'?'im':'il'}"></span>`).join('')}</span>`:'';
+    const stufe=imps.includes('high')?'ih':imps.includes('medium')?'im':imps.includes('low')?'il':'';
     const klassen=['abc-d'];
+    if(stufe)klassen.push('hm',stufe);
     if(datum===heuteStr)klassen.push('heute');
     if(datum===abCalTag)klassen.push('gew');
     if(wochenende)klassen.push('we');
@@ -8893,7 +8895,7 @@ function assetMonthCalHtml(c,gross){
     // der Klick nur den Tag aus.
     const tun=gross?`abCalPick('${datum}')`:`openAssetCal('${datum}')`;
     zellen+=`<button class="${klassen.join(' ')}" onclick="event.stopPropagation();${tun}" title="${escH(titel)}">
-      <span class="abc-n">${t}</span>${punkte}</button>`;
+      <span class="abc-n">${t}</span></button>`;
   }
   // Das ⓘ sitzt neben dem Kartennamen - der Name der Kalenderkarte IST der
   // Monat in der Kopfzeile (Dauerregel 2026-09-18, siehe abInfoBtn). Im
@@ -8922,8 +8924,8 @@ function assetMonthCalHtml(c,gross){
       ?`Covers <b>${escH(fmtDayHdr(von))}</b> – <b>${escH(fmtDayHdr(bis))}</b>`
       :'No calendar data for this asset yet.'}${calHighOnly?' · <b>High-impact only</b>':''}</div>`;
   if(abCalSicht==='past')return`<div class="abc-cal calp-karte" onclick="openAssetCal()" title="Open the full calendar for this asset">
-      <div class="abc-hd">${abTileIcon('Calendar')}<span class="abc-mon">PAST RELEASES</span>${/* Nutzer 2026-09-27: "Bau bitte noch einen high impact Filter bei der history ein" - derselbe Schalter wie in der Kalender-Leiste (calHighOnly, geraeteuebergreifend), als Filter in der Titelzeile vor dem ⓘ (Dauerregel). */''}<button class="ind-hist-range-btn calp-high${calHighOnly?' on':''}" onclick="event.stopPropagation();toggleCalHighOnly()" title="${calHighOnly?'Showing high-impact releases only — tap to show high and medium':'Showing high- and medium-impact releases — tap for high impact only'}">High impact</button>${infoSlot}</div>
-      ${calSichtLeisteHtml()}
+      <div class="abc-hd">${abTileIcon('Calendar')}<span class="abc-mon">PAST RELEASES</span>${/* Nutzer 2026-09-27: "Bau bitte noch einen high impact Filter bei der history ein" - derselbe Schalter wie in der Kalender-Leiste (calHighOnly, geraeteuebergreifend), als Filter in der Titelzeile vor dem ⓘ (Dauerregel). */''}${infoSlot}</div>
+      ${calSichtLeisteHtml(true)}
       ${calpListeHtml(c,false)}
       ${abGoToHtml('cal',true)}
     </div>`;
@@ -9028,12 +9030,14 @@ function renderAssetCalBody(){
 // Termine sind High, CNY Medium); der Filter "High-impact only" der
 // Kalender-Leiste gilt auch hier - sonst zeigten zwei Kalender verschiedene
 // Mengen fuer denselben Tag.
-// Sicht und Zeitraum sind bewusst nur Sitzungs-Zustand (wie cotHistRange):
-// die Karte startet immer im Monat, die Liste immer bei 2W.
+// Sicht und Wochenzahl sind bewusst nur Sitzungs-Zustand (wie cotHistRange):
+// die Karte startet immer im Monat, die Liste immer bei der laufenden Woche.
+// ⚠ Seit 2026-12-01 KEIN Zeitfilter mehr (Nutzer: "bei so Sachen, wo man scrollen kann,
+// macht da keine Zeitfilter hin ... Intervall 1 Woche ... bis zu dem letzten Montag ...
+// dann drueckt man auf noch eine Woche ... Mach auf 4 Wochen"). Vorher 2W/1M/.../10Y.
 let abCalSicht='month';        // 'month' | 'past'
-let calpRange='2W';
-let calpLimit=200;             // so viele Zeilen werden gezeichnet, Rest per "Show older"
-const CALP_RANGES=[['2W',14],['1M',30],['3M',91],['6M',182],['1Y',365],['5Y',1826],['10Y',3653]];
+let calpWochen=1;              // laufende Woche (ab Montag) + bis zu 3 Vorwochen
+const CALP_MAX_WOCHEN=4;
 const CAL_ARCHIV={meta:null,metaStatus:'',jahre:{},status:{}};
 // Nur die Kalenderkarte tauschen, nicht die ganze Asset-Seite (2026-10-03,
 // Performance): das Archiv trifft beim ersten Asset jeder Sitzung ein, also
@@ -9054,9 +9058,8 @@ function calpNeuZeichnen(){
   }catch(e){}
   try{if(abCalOffen)renderAssetCalBody();}catch(e){}
 }
-function setAbCalSicht(v){abCalSicht=v==='past'?'past':'month';calpLimit=200;calpNeuZeichnen();}
-function setCalpRange(v){if(CALP_RANGES.some(r=>r[0]===v)){calpRange=v;calpLimit=200;}calpNeuZeichnen();}
-function calpMehr(){calpLimit+=400;calpNeuZeichnen();}
+function setAbCalSicht(v){abCalSicht=v==='past'?'past':'month';calpWochen=1;calpNeuZeichnen();}
+function calpWocheMehr(){if(calpWochen<CALP_MAX_WOCHEN)calpWochen++;calpNeuZeichnen();}
 async function calArchivMetaLaden(){
   if(CAL_ARCHIV.metaStatus)return;
   CAL_ARCHIV.metaStatus='laedt';
@@ -9097,15 +9100,10 @@ function calArchivZeileZuEvt(z){
   return{id:'arch:'+z[1]+':'+z[2]+':'+z[0],name:String(z[2]||''),date,time,currencies:String(z[1]||''),
     impact:z[3]===1?'high':z[3]===0?'medium':'low',actual:String(z[4]||''),forecast:String(z[5]||''),previous:String(z[6]||''),src:'arch'};
 }
-function calpTage(){return(CALP_RANGES.find(r=>r[0]===calpRange)||CALP_RANGES[0])[1];}
-// Welche Zeitraeume gibt es wirklich? Nur die, die das Archiv voll abdeckt -
-// ein "5Y", das nur 13 Monate zeigt, waere eine falsche Beschriftung. Waehrend
-// der Workflow rueckwaerts auffuellt, kommen die langen Stufen nach und nach dazu.
-function calpRangesVerfuegbar(){
-  const m=CAL_ARCHIV.meta,heute=todayStr();
-  const von=m&&m.von?m.von:null;
-  return CALP_RANGES.filter(([,t],i)=>i===0||(von&&dateAddStr(heute,-t)>=von));
-}
+// Montag der laufenden Woche (Ortsdatum) - die Wochenbloecke der Past-Liste beginnen dort.
+function calpMontag(tag){const d=new Date(tag+'T12:00:00');return dateAddStr(tag,-((d.getDay()+6)%7));}
+function tagUtcMs(d){return Date.parse(String(d).slice(0,10)+'T00:00:00Z');}
+function calpAb(){return dateAddStr(calpMontag(todayStr()),-7*(calpWochen-1));}
 // ══ VERGANGENE TERMINE EINES ASSETS - EINE Quelle fuer Monat UND Past ══
 // Nutzer 2026-09-27 (zwei Bildschirmfotos AUD): "Es wird das gleiche
 // angezeigt und einmal mit und einmal ohne Daten also die Daten sind da es
@@ -9163,7 +9161,7 @@ function calVergangen(assetId,ab){
 // Liefert {evts, laedt, fehlt}. evts: vergangene Events des Assets im Zeitraum,
 // neuester Tag zuerst, im Tag nach Uhrzeit.
 function calpDaten(assetId){
-  const heute=todayStr(),ab=dateAddStr(heute,-calpTage());
+  const ab=calpAb();
   const sicht=ev=>{const i=evtImpact(ev);return calHighOnly?i==='high':(i==='high'||i==='medium');};
   const v=calVergangen(assetId,ab);
   const evts=v.evts.filter(sicht)
@@ -9172,24 +9170,40 @@ function calpDaten(assetId){
 }
 // Die Werkzeugzeile (Dauerregel 2026-09-26): links die Ansicht, rechts der
 // Zeitfilter - im Monat gibt es keinen Zeitfilter.
-function calSichtLeisteHtml(){
+function calSichtLeisteHtml(mitHigh){
   const sw=`<span class="ctyp calp-sw zp" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
     `<button class="ind-hist-range-btn ctyp-b${abCalSicht===v?' on':''}" onclick="event.stopPropagation();setAbCalSicht('${v}')" title="${v==='month'?'Month grid with upcoming and past days':'List of past releases for this asset with their actual values'}">${l}</button>`).join('')}</span>`;
-  const rg=abCalSicht==='past'?`<span class="zp" role="group" aria-label="Time range">${calpRangesVerfuegbar().map(([l])=>
-    `<button class="ind-hist-range-btn${calpRange===l?' on':''}" onclick="event.stopPropagation();setCalpRange('${l}')" title="Past releases of the last ${escH(l)}">${l}</button>`).join('')}</span>`:'';
-  return chartLeisteHtml(sw,rg);
+  // High impact sitzt seit 2026-12-01 rechts in der Werkzeugzeile (frei, seit der Zeitfilter weg
+  // ist): in der Titelzeile ueberdeckte er gemessen das ⓘ (Nutzerfoto GBP, Karte ~300 px breit).
+  return chartLeisteHtml(sw,mitHigh&&abCalSicht==='past'?`<button class="ind-hist-range-btn calp-high${calHighOnly?' on':''}" onclick="event.stopPropagation();toggleCalHighOnly()" title="${calHighOnly?'Showing high-impact releases only — tap to show high and medium':'Showing high- and medium-impact releases — tap for high impact only'}">High impact</button>`:'');
 }
 function calpListeHtml(c,gross){
   const {evts,laedt,fehlt}=calpDaten(c.id);
-  const gezeigt=evts.slice(0,calpLimit);
-  const tabelle=gezeigt.length?calTableHtml(gezeigt,{compact:!gross,symId:c.id,datesDesc:true}):'';
-  const mehr=evts.length>gezeigt.length
-    ?`<button class="btn calp-mehr" onclick="event.stopPropagation();calpMehr()" title="Show the next older releases">Show older (${evts.length-gezeigt.length} more)</button>`:'';
+  const heute=todayStr(),mo=calpMontag(heute);
+  const kurz=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const nachTag={};evts.forEach(ev=>(nachTag[ev.date]=nachTag[ev.date]||[]).push(ev));
+  // Agenda-Liste (Nutzerwahl 2026-12-01 "A Agenda-Liste"): die 5-Spalten-Tabelle war in der
+  // schmalen Karte unlesbar (Eventname gemessen ein Buchstabe je Zeile). Je Release zwei Zeilen:
+  // Uhrzeit + voller Name, darunter Actual fett in Beat/Miss-Farbe | Fc | Prev. Impact = Streifen.
+  // Das grosse Fenster behaelt die breite Tabelle - dort ist Platz.
+  const zeile=ev=>{const i=evtImpact(ev),ic=i==='high'?'ih':i==='medium'?'im':'il',ac=actualColor(ev,c.id);
+    return`<div class="calp-ev ${ic}"><div class="calp-z1"><span class="calp-t">${escH(ev.time||'—')}</span><span class="calp-name">${escH(ev.name)}</span></div>
+      <div class="calp-z2"><b class="calp-a${ac?' '+ac:''}">${ev.actual?escH(ev.actual):'–'}</b><span class="calp-w"><i>Fc</i> ${ev.forecast?escH(ev.forecast):'–'}</span><span class="calp-w"><i>Prev</i> ${ev.previous?escH(ev.previous):'–'}</span></div></div>`;};
+  let html='';
+  for(let w=0;w<calpWochen;w++){
+    const von=dateAddStr(mo,-7*w),bis=w?dateAddStr(von,6):heute;
+    const tage=Object.keys(nachTag).filter(d=>d>=von&&d<=bis).sort().reverse();
+    const inhalt=tage.map(d=>gross
+        ?calTableHtml(nachTag[d],{compact:false,symId:c.id,datesDesc:true,skipHeader:true})
+        :`<div class="calp-tag${d===heute?' heute':''}">${escH(fmtDayHdr(d))}${d===heute?' · TODAY':''}</div>${nachTag[d].map(zeile).join('')}`).join('');
+    html+=`<div class="calp-woche"><span class="calp-wk">${w?'Week of '+escH(kurz(von)):'This week'}</span><span class="calp-wd">${escH(kurz(von))} – ${w?escH(kurz(bis)):'today'}</span></div>`
+      +(inhalt||(laedt?'':`<div class="abc-empty">No ${calHighOnly?'high-impact ':'high- or medium-impact '}release this week.</div>`));
+  }
   const hinweis=laedt?ladeLogoHtml('Loading the release archive …')
-    :fehlt?`<div class="abc-empty">The long release archive is not available yet — only the last days from the live calendar are shown.</div>`:'';
-  const leer=!gezeigt.length&&!laedt
-    ?`<div class="abc-empty">No ${calHighOnly?'high-impact ':'high- or medium-impact '}release for this asset in the last ${escH(calpRange)}.</div>`:'';
-  return`<div class="calp${gross?' gross':''}">${tabelle}${leer}${hinweis}${mehr}</div>`;
+    :fehlt?`<div class="abc-empty">The release archive is not available yet — only days from the live calendar are shown.</div>`:'';
+  const mehr=calpWochen<CALP_MAX_WOCHEN
+    ?`<button class="btn calp-mehr" onclick="event.stopPropagation();calpWocheMehr()" title="Add the week before (up to ${CALP_MAX_WOCHEN} weeks)">Show previous week</button>`:'';
+  return`<div class="calp${gross?' gross':' agenda'}">${gross?'<div class="cal-table"><div class="cal-col-hdr"><span>Time</span><span>Sym</span><span>Impact</span><span>Event</span><span>Actual</span><span>Forecast</span><span>Previous</span><span></span></div></div>':''}${html}${hinweis}${mehr}</div>`;
 }
 // ══ NEUE ASSET-SEITE (Layout-Umbau 2026-09-13) ═════════════════════════
 //
@@ -24040,12 +24054,14 @@ function newsArchivDa(seite){
 // Ueberlappung der Renditefenster ausweisen (docs/CHANGELOG.md 2026-09-24).
 // ── News-Tab ──────────────────────────────────────────────────────────────
 // Volle Historie (bis 35 Tage), Volltextsuche, Asset- und Quellenfilter.
-// Zeitraum ueber den app-weiten TIME_RANGES-Helfer, kein eigener Filter
-// (CLAUDE.md: wiederkehrende UI-Bausteine muessen einheitlich sein).
-let newsTabQuery='',newsTabAsset='ALL',newsTabSrc='ALL',newsTabRange='D1',newsTabFrom='',newsTabTo='';
+// ⚠ Seit 2026-12-01 KEIN Zeitfilter (Nutzer: "bei so Sachen, wo man scrollen kann, macht da
+// keine Zeitfilter hin"; vorher Today/3/5/7 days/All/Custom). Wie Past im Kalender: laufende
+// Woche ab Montag, "Show previous week" haengt je eine ganze Woche an, hoechstens 4.
+let newsTabQuery='',newsTabAsset='ALL',newsTabSrc='ALL',newsTabWochen=1,newsTabZiel='';
+const NEWS_MAX_WOCHEN=4;
 let newsTabLimit=60;
-function setNewsTabRange(v){newsTabRange=v;newsTabLimit=60;renderNewsTab();}
-function setNewsTabRangeCustom(a,b){newsTabFrom=a;newsTabTo=b;newsTabLimit=60;renderNewsTab();}
+function setNewsTabWochen(n){newsTabWochen=Math.max(1,Math.min(NEWS_MAX_WOCHEN,Math.round(+n)||1));newsTabLimit=60;renderNewsTab();}
+function newsTabWocheMehr(){setNewsTabWochen(newsTabWochen+1);}
 function setNewsTabQuery(v){newsTabQuery=v;newsTabLimit=60;renderNewsTab();}
 function setNewsTabAsset(v){newsTabAsset=v;newsTabLimit=60;renderNewsTab();}
 function setNewsTabSrc(v){newsTabSrc=v;newsTabLimit=60;renderNewsTab();}
@@ -24053,8 +24069,12 @@ function newsTabMore(){newsTabLimit+=60;renderNewsTab();}
 // Sprung aus dem Kalender: Asset und Tag setzen, dann den Tab oeffnen.
 function gotoNewsFor(sym,datum){
   newsTabAsset=sym||'ALL';newsTabQuery='';newsTabSrc='ALL';newsTabLimit=60;
-  if(datum){newsTabRange='CUSTOM';newsTabFrom=datum;newsTabTo=datum;}
+  // Sprung zu einem Tag: so viele Wochen laden, dass der Tag drin ist, dann zu ihm scrollen.
+  newsTabWochen=1;newsTabZiel='';
+  if(datum){const mo=calpMontag(todayStr());const w=datum>=mo?1:Math.ceil((tagUtcMs(mo)-tagUtcMs(datum))/(7*864e5))+1;
+    newsTabWochen=Math.max(1,Math.min(NEWS_MAX_WOCHEN,w));newsTabZiel=datum;newsTabLimit=100000;}
   showTab('news');
+  if(newsTabZiel){const z=document.getElementById('hlday-'+newsTabZiel);if(z)z.scrollIntoView({block:'start'});newsTabZiel='';}
 }
 // Wie viele Schlagzeilen am Tag eines Kalender-Events dessen Waehrung nennen.
 // ⚠ Das Feld heisst zur Laufzeit "currencies" (String oder Liste), nicht
@@ -24082,7 +24102,8 @@ function renderNewsTabRoh(){
   const el=document.getElementById('newsBody');if(!el)return;
   const alle=(NEWS_DATA&&Array.isArray(NEWS_DATA.headlines))?NEWS_DATA.headlines:[];
   const daten=[...new Set(alle.map(h=>String(h.d||'').slice(0,10)).filter(Boolean))].sort();
-  const erlaubt=new Set(filterDatesByRange(daten,newsTabRange,newsTabFrom,newsTabTo));
+  const mo=calpMontag(todayStr()),ab=dateAddStr(mo,-7*(newsTabWochen-1));
+  const erlaubt=new Set(daten.filter(d=>d>=ab));
   const q=newsTabQuery.trim().toLowerCase();
   let l=alle.filter(h=>{
     if(!erlaubt.has(String(h.d||'').slice(0,10)))return false;
@@ -24106,11 +24127,10 @@ function renderNewsTabRoh(){
       oninput="setNewsTabQuery(this.value)">
     ${filterResetHtml("setNewsTabAsset('ALL')",'All assets',null,newsTabAsset==='ALL')}<select onchange="setNewsTabAsset(this.value)" title="Filter by asset">${opt('ALL','All assets',newsTabAsset)}${sbCatsOptgroups(assetIds,id=>opt(id,(COT_NAME[id]||id),newsTabAsset))}</select>
     <select onchange="setNewsTabSrc(this.value)">${opt('ALL','All sources',newsTabSrc)}${quellen.map(x=>opt(x,x,newsTabSrc)).join('')}</select>
-  </div>
-  ${chartLeisteHtml('',timeRangeBarHtml(newsTabRange,'setNewsTabRange',NEWS_RANGES)+timeRangeCustomHtml(newsTabRange,newsTabFrom,newsTabTo,'setNewsTabRange'))}`;
+  </div>`;
   if(!l.length){
     el.innerHTML=kopf+`<div class="cot-card" style="margin-top:10px"><div class="dw-empty" style="text-align:left">${
-      alle.length?'Nothing matches these filters.':'No headlines yet - the hourly workflow fills this from free RSS feeds.'}</div></div>`;
+      alle.length?'Nothing matches these filters this week.':'No headlines yet - the hourly workflow fills this from free RSS feeds.'}</div>${alle.length&&newsTabWochen<NEWS_MAX_WOCHEN?`<button class="hl-expand" onclick="newsTabWocheMehr()" title="Add the week before (up to ${NEWS_MAX_WOCHEN} weeks)">Show previous week</button>`:''}</div>`;
     return;
   }
   const sichtbar=l.slice(0,newsTabLimit);
@@ -24127,7 +24147,7 @@ function renderNewsTabRoh(){
     const z={};liste.forEach(h=>(Array.isArray(h.a)?h.a:[]).forEach(id=>{z[id]=(z[id]||0)+1;}));
     const top=Object.keys(z).sort((a,b)=>z[b]-z[a]).slice(0,3);
     const hoch=liste.filter(h=>(+h.w||0)>=5).length;
-    return`<div class="hl-day">
+    return`<div class="hl-day" id="hlday-${escH(d)}">
       <span class="hl-day-d">${escH(newsDayLabel(liste[0].d))}</span>
       <span class="hl-day-m">
         <span class="hl-day-n">${liste.length}</span>
@@ -24136,22 +24156,25 @@ function renderNewsTabRoh(){
       </span></div>`;
   };
   let rows='';
+  // Wochenkopf vor dem ersten Tag jeder Woche (gleiches Muster wie Past im Kalender).
+  let wkZuletzt=null;
   Object.keys(proTag).sort((a,b)=>b.localeCompare(a)).forEach(d=>{
+    const w=d>=mo?0:Math.ceil((tagUtcMs(mo)-tagUtcMs(d))/(7*864e5));
+    if(w!==wkZuletzt){wkZuletzt=w;const von=dateAddStr(mo,-7*w),kurz=x=>new Date(x+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+      rows+=`<div class="calp-woche"><span class="calp-wk">${w?'Week of '+escH(kurz(von)):'This week'}</span><span class="calp-wd">${escH(kurz(von))} – ${w?escH(kurz(dateAddStr(von,6))):'today'}</span></div>`;}
     rows+=tagKopf(d,proTag[d])+proTag[d].map(newsRowHtml).join('');
   });
   const rest=l.length-sichtbar.length;
   // Zeitraum im Kartentitel benennen - sonst weiss man bei "12 headlines"
   // nicht, ob das ein ruhiger Tag oder ein leerer Filter ist.
-  const zeitraum=newsTabRange==='MAX'?'all stored'
-    :newsTabRange==='CUSTOM'?'selected range'
-    :newsTabRange==='D1'?'today'
-    :'last '+String(newsTabRange).slice(1)+' days';
+  const zeitraum=newsTabWochen===1?'this week':'last '+newsTabWochen+' weeks';
   // Zeilen in .hl-list wie auf dem Dashboard: die Liste ist der Container,
   // nach dem schmale Ansichten Quelle/Zeit unter den Titel setzen (2026-11-02).
   el.innerHTML=kopf+`<div class="cot-card" style="margin-top:10px">
     <div class="cot-card-title"><span>${l.length} headline${l.length===1?'':'s'} &middot; ${escH(zeitraum)}</span>${iBtn('news')}</div>
     <div class="hl-list">${rows}</div>
-    ${rest>0?`<button class="hl-expand" onclick="newsTabMore()">Show ${Math.min(rest,60)} more</button>`:''}
+    ${rest>0?`<button class="hl-expand" onclick="newsTabMore()">Show ${Math.min(rest,60)} more</button>`
+      :newsTabWochen<NEWS_MAX_WOCHEN?`<button class="hl-expand" onclick="newsTabWocheMehr()" title="Add the week before (up to ${NEWS_MAX_WOCHEN} weeks)">Show previous week</button>`:''}
   </div>`;
 }
 function newsCardHtml(){
@@ -28983,7 +29006,7 @@ Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsL
   seasBiasFor,retailBiasFor,abScoreZeile,applySeasRetailFeed,SEAS_IND_NAME,RETAIL_IND_NAME,
   SEAS_HIT_HOCH,SEAS_HIT_TIEF,SEAS_GRAU_PKT,RETAIL_AB,RETAIL_STIMME,retailAenderung,retailStimme,cotPunkte,cotRegelText,
   setAbChartRange,setAbChartRangeVal,AB_RANGES,AB_INVERS_KLASSEN,AB_INVERS_ARTEN,
-  assetMonthCalHtml,abCalShift,abCalPick,openAssetCal,closeAssetCal,renderAssetCalBody,setAbCalSicht,setCalpRange,calpMehr,calpDaten,calVergangen,abCalNachTag,abTagStr,AB_MONATE,AB_WOCHENTAGE,
+  assetMonthCalHtml,abCalShift,abCalPick,openAssetCal,closeAssetCal,renderAssetCalBody,setAbCalSicht,calpWocheMehr,calpMontag,calpDaten,calVergangen,abCalNachTag,abTagStr,AB_MONATE,AB_WOCHENTAGE,
   openRecoverM,recoverNotiz,recoverAlle,notizenAusSicherungen,
   AI_GLYPH_FRAME,_gPunkte,_gSterne,AI_GLYPHS,AI_GLYPH_BOND_BADGE,AI_GLYPH_INDEX,assetGlyphHtml,aiDefsSvg,AI_FLAG_WHITE,WISCH_MS,wischFlaggeHtml,flaggenBandHtml,
   AI_FLAG_IDS,aiEnsureDefs,assetIconHtml,SK,DATA_BASE,FEED_TIMEOUT_MS,DATA_LIVE_OK,
@@ -29117,7 +29140,7 @@ Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsL
   setNewsAsset,toggleNewsTopic,toggleNewsSrc,NEWS_TOP_N,NEWS_MAX_N,newsLevel,newsWatchAssets,saveNewsSeen,
   markNewsSeen,newsIsNew,newsPool,newsTopicWord,schluesselWortTreffer,newsPressureHtml,newsAttentionHtml,newsRowHtml,
   newsDayLabel,newsForAsset,symBiasFlipDays,newsAssetSectionHtml,
-  setNewsTabRange,setNewsTabRangeCustom,setNewsTabQuery,setNewsTabAsset,setNewsTabSrc,
+  setNewsTabWochen,newsTabWocheMehr,setNewsTabQuery,setNewsTabAsset,setNewsTabSrc,
   newsTabMore,gotoNewsFor,evtNewsIds,evtNewsCount,renderNewsTab,newsCardHtml,setAaiiView,aaiiBarsRange,setAaiiRange,
   setAaiiRangeCustom,setSentSub,setSentSym,setPcAsset,setSentimentRange,setPcRange,setFearGreedRange,
   setSentimentRangeCustom,setPcRangeCustom,setFearGreedRangeCustom,SENT_NONFX_SYMS,SENT_NONFX_PRICE_ID,
@@ -29344,9 +29367,7 @@ Object.defineProperty(window,'newsSeenTs',{get:()=>newsSeenTs,set:v=>{newsSeenTs
 Object.defineProperty(window,'newsTabQuery',{get:()=>newsTabQuery,set:v=>{newsTabQuery=v;},configurable:true});
 Object.defineProperty(window,'newsTabAsset',{get:()=>newsTabAsset,set:v=>{newsTabAsset=v;},configurable:true});
 Object.defineProperty(window,'newsTabSrc',{get:()=>newsTabSrc,set:v=>{newsTabSrc=v;},configurable:true});
-Object.defineProperty(window,'newsTabRange',{get:()=>newsTabRange,set:v=>{newsTabRange=v;},configurable:true});
-Object.defineProperty(window,'newsTabFrom',{get:()=>newsTabFrom,set:v=>{newsTabFrom=v;},configurable:true});
-Object.defineProperty(window,'newsTabTo',{get:()=>newsTabTo,set:v=>{newsTabTo=v;},configurable:true});
+Object.defineProperty(window,'newsTabWochen',{get:()=>newsTabWochen,set:v=>{newsTabWochen=v;},configurable:true});
 Object.defineProperty(window,'newsTabLimit',{get:()=>newsTabLimit,set:v=>{newsTabLimit=v;},configurable:true});
 Object.defineProperty(window,'aaiiRange',{get:()=>aaiiRange,set:v=>{aaiiRange=v;},configurable:true});
 Object.defineProperty(window,'aaiiCustomFrom',{get:()=>aaiiCustomFrom,set:v=>{aaiiCustomFrom=v;},configurable:true});
