@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "stand": "2026-12-02",
+ "regel": "Jeder Marker nennt Nachrichten der Waehrung SELBST - kein Paar-Vergleich, keine Fremd-Ursachen (Nutzer 2026-12-02)",
+ "events": [
+  {
+   "id": "ce_USD_2026-11-04",
+   "a": "USD",
+   "d": "2026-11-04",
+   "b": "bear",
+   "t": "Democrats win Congress → USD to 1-month low",
+   "p": [
+    "Dollar index lowest since Sep 30"
+   ],
+   "src": "Vantage Markets / EBC, Nov 4"
+  },
+  {
+   "id": "ce_USD_2026-11-06",
+   "a": "USD",
+   "d": "2026-11-06",
+   "b": "bull",
+   "t": "Strong payrolls → broad USD rally",
+   "p": [
+    "Oct NFP +165k, well above forecast",
+    "Treasury yields up"
+   ],
+   "src": "CNBC / FXStreet, Nov 6"
+  },
+  {
+   "id": "ce_USD_2026-11-09",
+   "a": "USD",
+   "d": "2026-11-09",
+   "b": "bear",
+   "t": "Profit-taking after payroll rally → USD dips",
+   "p": [
+    "Dollar index −0.5%"
+   ],
+   "src": "FXStreet, Nov 9"
+  },
+  {
+   "id": "ce_USD_2026-11-10",
+   "a": "USD",
+   "d": "2026-11-10",
+   "b": "bull",
+   "t": "Hot CPI + hawkish Fed talk → rally",
+   "p": [
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "Goolsbee: CPI \"borderline disturbing\"",
+    "Goldman adds another Fed hike"
+   ],
+   "src": "CBS News / Bloomberg / Yahoo Finance, Nov 10–11"
+  },
+  {
+   "id": "ce_USD_2026-11-23",
+   "a": "USD",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Williams: act \"over time\" on inflation → hike bets",
+   "p": [
+    "Dec 9 hike priced as base case"
+   ],
+   "src": "Reuters / Bloomberg, Nov 23"
+  },
+  {
+   "id": "ce_USD_2026-11-24",
+   "a": "USD",
+   "d": "2026-11-24",
+   "b": "bear",
+   "t": "New tariff threat + stock slide → USD slips",
+   "p": [
+    "Stocks fall as Trump turns to fresh tariffs",
+    "Treasuries rally on cheaper oil"
+   ],
+   "src": "ForexLive / Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_USD_2026-11-30",
+   "a": "USD",
+   "d": "2026-11-30",
+   "b": "bull",
+   "t": "Fed hike bets → USD near 21-month high",
+   "p": [
+    "Dec 9 hike expected",
+    "2Y yield ~4.75%"
+   ],
+   "src": "Forbes / TMGM, Nov 30"
+  },
+  {
+   "id": "ce_EUR_2026-11-24",
+   "a": "EUR",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "ECB hawks → EUR rebounds",
+   "p": [
+    "Simkus: \"prudent\" to hike as inflation broadens"
+   ],
+   "src": "Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_EUR_2026-11-30",
+   "a": "EUR",
+   "d": "2026-11-30",
+   "b": "bear",
+   "t": "German inflation slows → ECB hike bets ease",
+   "p": [
+    "German CPI cools in November"
+   ],
+   "src": "Bloomberg / Reuters, Nov 30"
+  },
+  {
+   "id": "ce_GBP_2026-10-20",
+   "a": "GBP",
+   "d": "2026-10-20",
+   "b": "bull",
+   "t": "Strong UK jobs data → BoE hike bets",
+   "p": [
+    "Case for a November BoE hike firms"
+   ],
+   "src": "Exchange Rates UK, Oct 20"
+  },
+  {
+   "id": "ce_GBP_2026-11-18",
+   "a": "GBP",
+   "d": "2026-11-18",
+   "b": "bear",
+   "t": "Softer UK CPI → BoE hike bets cut",
+   "p": [
+    "Dec BoE hike odds down to ~80%"
+   ],
+   "src": "Bloomberg / economies.com, Nov 18"
+  },
+  {
+   "id": "ce_JPY_2026-10-22",
+   "a": "JPY",
+   "d": "2026-10-22",
+   "b": "bull",
+   "t": "AI earnings jitters + Mideast risk → haven yen bid",
+   "p": [
+    "Yen strongest in ~3 weeks",
+    "Risk aversion across markets"
+   ],
+   "src": "Bloomberg / StoneX, Oct 22"
+  },
+  {
+   "id": "ce_JPY_2026-11-11",
+   "a": "JPY",
+   "d": "2026-11-11",
+   "b": "bear",
+   "t": "Yen sell-off → Tokyo intervention warnings",
+   "p": [
+    "Katayama: will coordinate on one-sided moves",
+    "No intervention confirmed"
+   ],
+   "src": "TMGM / forextraders.com, Nov 11–13"
+  },
+  {
+   "id": "ce_JPY_2026-11-20",
+   "a": "JPY",
+   "d": "2026-11-20",
+   "b": "bull",
+   "t": "Global equity sell-off → safe-haven yen rally",
+   "p": [
+    "Nikkei & Kospi −5%, VIX > 30",
+    "Yen carry trades unwind"
+   ],
+   "src": "FXStreet / FinScans, Nov 20"
+  },
+  {
+   "id": "ce_CHF_2026-10-22",
+   "a": "CHF",
+   "d": "2026-10-22",
+   "b": "bull",
+   "t": "AI earnings jitters + Mideast risk → haven franc bid",
+   "p": [
+    "Risk aversion across markets"
+   ],
+   "src": "StoneX / Bloomberg, Oct 22"
+  },
+  {
+   "id": "ce_CHF_2026-11-20",
+   "a": "CHF",
+   "d": "2026-11-20",
+   "b": "bull",
+   "t": "Global equity sell-off → haven franc bid",
+   "p": [
+    "Tech rout, VIX > 30"
+   ],
+   "src": "Yahoo Finance / briefs.co, Nov 20"
+  },
+  {
+   "id": "ce_CHF_2026-11-24",
+   "a": "CHF",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "AI stock rout → franc surges for days",
+   "p": [
+    "Carry trades unwind, SNB rate bets shift",
+    "Franc strong despite new US tariff list"
+   ],
+   "src": "StoneX / Vantage Markets, Nov 24–26"
+  },
+  {
+   "id": "ce_CHF_2026-11-30",
+   "a": "CHF",
+   "d": "2026-11-30",
+   "b": "bear",
+   "t": "Swiss Q3 GDP contracts → franc weakens",
+   "p": [
+    "GDP misses estimates"
+   ],
+   "src": "FXStreet / ForexLive, Nov 30"
+  },
+  {
+   "id": "ce_AUD_2026-11-03",
+   "a": "AUD",
+   "d": "2026-11-03",
+   "b": "bear",
+   "t": "Cautious RBA hike → AUD sell-off for days",
+   "p": [
+    "Hike to 4.85%, 6–3 vote",
+    "Tightening pledge dropped"
+   ],
+   "src": "StoneX / bestexchangerates, Nov 3–6"
+  },
+  {
+   "id": "ce_AUD_2026-11-19",
+   "a": "AUD",
+   "d": "2026-11-19",
+   "b": "bear",
+   "t": "Jobs −43.5k → RBA peak-rate fears",
+   "p": [
+    "Unemployment 4.9%",
+    "Markets see end of RBA hikes"
+   ],
+   "src": "Bloomberg / FXStreet / StoneX, Nov 19"
+  },
+  {
+   "id": "ce_AUD_2026-12-01",
+   "a": "AUD",
+   "d": "2026-12-01",
+   "b": "bull",
+   "t": "Equities + commodities rebound → AUD bounces",
+   "p": [
+    "Relief rally after worst month since 2022"
+   ],
+   "src": "FXStreet / TMGM, Dec 1"
+  },
+  {
+   "id": "ce_CAD_2026-10-28",
+   "a": "CAD",
+   "d": "2026-10-28",
+   "b": "bull",
+   "t": "BoC hikes to 2.5% (first since 2023) → CAD up",
+   "p": [
+    "Economists: not the last hike"
+   ],
+   "src": "Bank of Canada / Bloomberg, Oct 28"
+  },
+  {
+   "id": "ce_CAD_2026-11-24",
+   "a": "CAD",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "Macklem warns on sticky inflation → Dec hike bets",
+   "p": [
+    "Nomura + all Big Six banks now see a Dec hike"
+   ],
+   "src": "Reuters / Bloomberg / marketscreener, Nov 24–26"
+  },
+  {
+   "id": "ce_NZD_2026-10-28",
+   "a": "NZD",
+   "d": "2026-10-28",
+   "b": "bear",
+   "t": "RBNZ surprise hold → NZD slumps",
+   "p": [
+    "OCR kept at 2.75% vs ~90% hike priced",
+    "4–3 vote"
+   ],
+   "src": "XTB / FXStreet, Oct 28"
+  },
+  {
+   "id": "ce_NZD_2026-11-09",
+   "a": "NZD",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "National leads after election → NZD up",
+   "p": [
+    "Political uncertainty eases"
+   ],
+   "src": "Bloomberg, Nov 8–9"
+  },
+  {
+   "id": "ce_NZD_2026-11-30",
+   "a": "NZD",
+   "d": "2026-11-30",
+   "b": "bear",
+   "t": "Low RBNZ rate + tech rout → NZD slides further",
+   "p": [
+    "OCR 2.75%, lowest rate among peers",
+    "Risk-off in equities hits the kiwi"
+   ],
+   "src": "TMGM / Trading Economics / 1News, Nov 23–30"
+  }
+ ]
+}

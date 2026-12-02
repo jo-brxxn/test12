@@ -1,0 +1,85 @@
+const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
+// ══ WAECHTER: ANALYSE-MARKER (chart_events.json) + KAESTEN NIE AUF KERZEN (848) ══════════════════
+// Nutzer 2026-12-02: Marker zu den groesseren Moves je Waehrung, gespeichert im Seed-Muster ("Ok mach
+// das so und wenn man Marker Doppel tippt oeffnet sich das Fenster wo man sie komplett bearbeiten und
+// loeschen kann") + "die Notizen muessen sich auch immer so anordnen, dass sie nicht die Kerzen
+// ueberdecken" + "wenn du ueber den australischen Dollar schreibst ... nicht mit dem US-Dollar vergleichen".
+//   A) jeder Eintrag aus chart_events.json steht als Marker (seed 'ce'), aber NICHT im gespeicherten Stand (snap)
+//   B) geloescht -> bleibt nach applySeedNoteFlags weg; verschoben -> eigene Notiz (gespeichert), kein Doppel
+//   C) Texte: keine Paar-Kurse/-Vergleiche (AUD/USD, USD/CHF, "vs USD", "US cents")
+//   D) 1180 px, Charts-Seite, 8 Waehrungen x 3M/1Y: kein Kasten auf einer Kerze (Canvas-Pixel in Kerzenfarbe
+//      unter dem Kasten, durchgehende Linien wie Kurslinie/Raster ausgenommen), kein Kasten auf einem anderen
+//      + kein Strich laeuft unter/durch einen fremden Kasten; alles auch bei 390 px (zur Not Kasten -> Punkt)
+//   E) Tipp = Stichpunkte auf, Doppeltipp = Bearbeitungsfenster
+//   F) EMA 1D / 4H im Chart-Kopf schalten den gesyncten Zustand abTrendLinien
+// --gegenprobe: Anordnung abgeschaltet (Route) -> D rot.
+const {chromium}=require(PW);const fs=require('fs'),path=require('path');
+const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
+const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'),'utf8')).events;
+(async()=>{
+  const F=[];
+  // C) statisch
+  CE.forEach(e=>{const t=[e.t,...(e.p||[])].join(' ');if(/\b[A-Z]{3}\/[A-Z]{3}\b|\bvs\.? USD\b|US cents|against the (US )?dollar/i.test(t)&&e.a!=='USD')F.push(`C ${e.id}: Paar-Vergleich im Text "${t}"`);});
+  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});
+  if(GP)await ctx.route(/\/js\/grosschart\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace('    kaestenAnordnen();\n','')});});
+  const p=await ctx.newPage();const E=[];p.on('pageerror',e=>E.push(e.message));
+  await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
+  await p.goto('http://127.0.0.1:'+PORT+'/index.html');
+  const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);
+  await p.waitForFunction(()=>resNotes().some(n=>n.seed==='ce'),null,{timeout:20000}).catch(()=>F.push('A: keine Analyse-Marker eingespielt'));
+  const a=await p.evaluate(ids=>{const da=new Set(resNotes().filter(n=>n.seed==='ce').map(n=>n.id));const s=snap();return {fehlt:ids.filter(i=>!da.has(i)),imSnap:ids.filter(i=>s.includes('"'+i+'"')).length};},CE.map(e=>e.id));
+  if(a.fehlt.length)F.push(`A: ${a.fehlt.length} Eintraege fehlen als Marker (${a.fehlt.slice(0,3).join(', ')})`);
+  if(a.imSnap)F.push(`A: ${a.imSnap} Analyse-Marker stehen im gespeicherten Stand (Datenbank waechst)`);
+  // D + E
+  await p.evaluate(()=>{['introOv','lockScreen'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});showTab('charts');});
+  for(const vw of [1180,390]){await p.setViewportSize({width:vw,height:820});await p.waitForTimeout(400);
+  for(const c of [...new Set(CE.map(e=>e.a))])for(const r of ['3M','1Y']){
+    await p.evaluate(c=>chartsWahl(c),c);await p.waitForTimeout(500);
+    await p.evaluate(r=>{const x=[...document.querySelectorAll('#pgCharts button')].find(y=>y.textContent.trim()===r);if(x)x.click();},r);await p.waitForTimeout(500);
+    const d=await p.evaluate(()=>{const fl=document.querySelector('#pgCharts .gc-flaeche'),cv=fl.querySelector('canvas'),cx=cv.getContext('2d'),dpr=cv.width/cv.getBoundingClientRect().width,fr=fl.getBoundingClientRect();
+      const bs=[...document.querySelectorAll('#pgCharts .gc-nt[data-fest]')];const kerze=[];
+      bs.forEach(b=>{const r=b.getBoundingClientRect(),x0=Math.round((r.left-fr.left)*dpr),y0=Math.round((r.top-fr.top)*dpr),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w<4||h<4)return;
+        const px=cx.getImageData(x0,y0,w,h).data;let n=0;
+        for(let y=0;y<h;y++){let z=0;for(let x=0;x<w;x++){const i=(y*w+x)*4,R=px[i],G=px[i+1],B=px[i+2],A=px[i+3];if(A>230&&(R+G+B<260||(B>170&&R<110&&G<140)))z++;}if(z<w*0.3)n+=z;}   // durchgehende Zeile = Linie, keine Kerze
+        if(n>30)kerze.push(b.textContent.slice(0,40)+' ('+n+' px)');});
+      const ue=[];const rs=[...document.querySelectorAll('#pgCharts .gc-nt')].map(b=>b.getBoundingClientRect());
+      for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const x=rs[i],y=rs[j];if(x.left<y.right-1&&x.right>y.left+1&&x.top<y.bottom-1&&x.bottom>y.top+1)ue.push(i+'/'+j);}
+      // Striche: kein Strich unter/durch einen fremden Kasten (Nutzer: "dass man die Striche nicht mehr sieht")
+      const mr=document.querySelector('#pgCharts .gc-marker').getBoundingClientRect();const strich=[];
+      const alle=[...document.querySelectorAll('#pgCharts .gc-nt')].map(b=>{const r=b.getBoundingClientRect();return {id:b.dataset.nt,l:r.left-mr.left,r:r.right-mr.left,t:r.top-mr.top,b:r.bottom-mr.top};});
+      const sch=(s,q)=>{const x0=s[0],y0=s[1],dx=s[2]-x0,dy=s[3]-y0;let u0=0,u1=1;for(const [pp,qq] of [[-dx,x0-(q.l+2)],[dx,(q.r-2)-x0],[-dy,y0-(q.t+2)],[dy,(q.b-2)-y0]]){if(pp===0){if(qq<0)return false;}else{const t=qq/pp;if(pp<0){if(t>u1)return false;if(t>u0)u0=t;}else{if(t<u0)return false;if(t<u1)u1=t;}}}return u0<u1;};
+      document.querySelectorAll('#pgCharts .gc-marker line[data-nt]').forEach(ln=>{const s=['x1','y1','x2','y2'].map(k=>+ln.getAttribute(k));alle.forEach(q=>{if(q.id!==ln.dataset.nt&&sch(s,q))strich.push(ln.dataset.nt.slice(3)+' unter '+q.id.slice(3));});});
+      return {n:bs.length,kerze,ue,strich};});
+    if(!d.n)F.push(`D ${c} ${r} ${vw}px: keine Marker im Chart`);
+    d.kerze.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Kasten auf Kerzen: ${k}`));
+    if(d.ue.length)F.push(`D ${c} ${r} ${vw}px: Kaesten ueberlappen ${d.ue.join(',')}`);
+    d.strich.forEach(x=>F.push(`D ${c} ${r} ${vw}px: Strich ${x}`));
+  }
+  }
+  await p.setViewportSize({width:1180,height:820});
+  await p.evaluate(()=>chartsWahl('AUD'));await p.waitForTimeout(600);
+  const k=await p.$('#pgCharts .gc-nt');
+  if(k){await k.click();await p.waitForTimeout(450);if(!(await p.evaluate(()=>!!document.querySelector('#pgCharts .gc-nt-bd'))))F.push('E: Tipp klappt die Stichpunkte nicht auf');
+    await p.waitForTimeout(500);await (await p.$('#pgCharts .gc-nt')).click();await p.waitForTimeout(100);await (await p.$('#pgCharts .gc-nt')).click();await p.waitForTimeout(500);
+    if(await p.evaluate(()=>document.getElementById('mResNote').style.display)!=='flex')F.push('E: Doppeltipp oeffnet das Bearbeitungsfenster nicht');
+    await p.evaluate(()=>closeM('mResNote'));}
+  // F) EMA-Schalter
+  const f0=await p.evaluate(()=>abTrendLinien);
+  await p.evaluate(()=>{const b=document.querySelector('#pgCharts .gc-k-ema[data-ema="d"]');b.click();});await p.waitForTimeout(300);
+  const f1=await p.evaluate(()=>({v:abTrendLinien,on:document.querySelector('#pgCharts .gc-k-ema[data-ema="d"]').classList.contains('on')}));
+  if(f1.v===f0||f1.on===f0.includes('d'))F.push(`F: EMA 1D schaltet nicht (${f0} -> ${f1.v}, Knopf an=${f1.on})`);
+  await p.evaluate(()=>document.querySelector('#pgCharts .gc-k-ema[data-ema="d"]').click());await p.waitForTimeout(200);
+  if(await p.evaluate(()=>abTrendLinien)!==f0)F.push('F: zweiter Klick stellt EMA 1D nicht zurueck');
+  // B) loeschen + verschieben
+  const bb=await p.evaluate(ids=>{const [i1,i2]=ids;const n1=resNotes().find(x=>x.id===i1);trashResNote(n1);research.notes=research.notes.filter(x=>x!==n1);
+    const n2=resNotes().find(x=>x.id===i2);delete n2.seed;n2.pm={...n2.pm,bp:1};applySeedNoteFlags();
+    return {weg:!resNotes().some(x=>x.id===i1),doppel:resNotes().filter(x=>x.id===i2).length,gespeichert:snap().includes('"'+i2+'"')};},[CE[0].id,CE[1].id]);
+  if(!bb.weg)F.push('B: geloeschter Analyse-Marker kommt zurueck');
+  if(bb.doppel!==1)F.push(`B: verschobener Marker steht ${bb.doppel}x da`);
+  if(!bb.gespeichert)F.push('B: verschobener Marker nicht gespeichert');
+  E.forEach(e=>F.push('JS-Fehler: '+e));
+  await b.close();
+  if(GP){const ok=F.some(f=>f.startsWith('D '));console.log(ok?'chartmarker --gegenprobe: ok (ohne Anordnung rot)':'chartmarker --gegenprobe: FEHLER, blieb gruen');process.exit(ok?0:1);}
+  if(F.length){console.log('chartmarker: '+F.length+' Befund(e)\n  '+F.slice(0,25).join('\n  '));process.exit(1);}
+  console.log(`chartmarker: ok (${CE.length} Analyse-Marker, nicht gespeichert; Kaesten frei von Kerzen und einander, 3M/1Y; Tipp/Doppeltipp; Loeschen/Verschieben)`);
+})().catch(e=>{console.log('chartmarker: ABBRUCH '+e.message);process.exit(1);});

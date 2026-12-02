@@ -56,6 +56,7 @@ const paarTeile = q => String(q || '').includes('/') ? String(q).split('/') : nu
 export function gcKopfHtml(schliessen) {
   return `<div class="gc-leiste"><span class="gc-seg" role="group" aria-label="Time range">${RANGES.map(r => `<button type="button" data-r="${r[0]}" onclick="gcBereich('${r[0]}',this)">${r[0]}</button>`).join('')}</span>
       <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
+      <button type="button" class="gc-k gc-k-ema" data-ema="d" onclick="gcEma('d',this)" aria-pressed="true" title="Show or hide the daily EMA20 with its neutral band">EMA 1D</button><button type="button" class="gc-k gc-k-ema" data-ema="h" onclick="gcEma('h',this)" aria-pressed="true" title="Show or hide the 4-hour EMA with its neutral band">EMA 4H</button>
       <button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
       <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
       ${schliessen ? `<button type="button" class="btn gc-zu" onclick="closeM('${schliessen}')">Close</button>` : ''}</div>`;
@@ -139,6 +140,8 @@ function erstellen(root) {
     if (E.leiste) E.leiste.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === S.aktiv));
     // Auto zeigt seinen Zustand (Nutzer 828: "faerbt sich die Taste irgendwie nicht"): an = Preisachse folgt den Kerzen
     if (E.auto) { E.auto.classList.toggle('on', !S.manY); E.auto.setAttribute('aria-pressed', String(!S.manY)); }
+    // EMA-Schalter (Nutzer 2026-12-02): derselbe gesyncte Zustand wie die Price-Karte (abTrendLinien); im Paar kein EMA
+    if (E.leiste) { const an = String(H.abTrendLinien() || '').split(','); E.leiste.querySelectorAll('[data-ema]').forEach(b => { const on = an.includes(b.dataset.ema); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.hidden = !!S.paar; }); }
     if (E.mark) { E.mark.classList.toggle('on', !!S.mark); E.mark.textContent = S.mark ? '✕ Cancel' : '＋ Mark'; }
   }
 
@@ -277,6 +280,66 @@ function erstellen(root) {
   // ── Marker (eigene Notizen mit pm), nur im grossen Chart ──────────────────
   // fremd = Notiz, deren Preislage nicht in diesem Chart gilt (Waehrungs-Notiz im Paar-Chart)
   const fremd = n => !!S.paar;
+  // Nutzer 2026-12-02: "die Notizen muessen sich auch immer so anordnen, dass sie nicht die Kerzen
+  // ueberdecken". Kaesten ohne eigene Lage (bp, also nie vom Nutzer gezogen) werden nach dem Zeichnen
+  // gemessen und frei gestellt: zuerst ueber dem hoechsten Docht im eigenen x-Bereich, sonst darunter;
+  // kein Kasten auf einem anderen oder auf der Legende. Vom Nutzer gezogene Kaesten bleiben, wo er sie hinlegte.
+  function kaestenAnordnen() {
+    const M = E.M; if (!M || !S.kz.length) return;
+    const mr = M.getBoundingClientRect(), PH = ph(), PW = pw(), RAND = 6;
+    const rel = r => ({ l: r.left - mr.left, r: r.right - mr.left, t: r.top - mr.top, b: r.bottom - mr.top });
+    const kaesten = [], striche = [];   // belegte Rechtecke und Verbindungsstriche
+    const legende = E.L && E.L.getBoundingClientRect && E.L.getBoundingClientRect();
+    if (legende && legende.width) kaesten.push(rel(legende));
+    // Strich gegen Rechteck (Liang-Barsky): schneidet die Strecke das (etwas verkleinerte) Rechteck?
+    const schneidet = (s, q) => { const x0 = s[0], y0 = s[1], dx = s[2] - x0, dy = s[3] - y0; let u0 = 0, u1 = 1;
+      for (const [pp, qq] of [[-dx, x0 - (q.l + 1)], [dx, (q.r - 1) - x0], [-dy, y0 - (q.t + 1)], [dy, (q.b - 1) - y0]]) {
+        if (pp === 0) { if (qq < 0) return false; } else { const t = qq / pp; if (pp < 0) { if (t > u1) return false; if (t > u0) u0 = t; } else { if (t < u0) return false; if (t < u1) u1 = t; } } }
+      return u0 < u1; };
+    const linie = b => M.querySelector(`line[data-nt="${CSS.escape(b.dataset.nt)}"]`);
+    const boxen = [...M.querySelectorAll('.gc-nt')];
+    boxen.forEach(b => b.classList.remove('gc-nt-punkt'));
+    // vom Nutzer gezogene Kaesten bleiben - sie und ihre Striche sind Hindernisse
+    boxen.filter(b => !b.dataset.fest).forEach(b => { kaesten.push(rel(b.getBoundingClientRect())); const ln = linie(b); if (ln) striche.push(['x1', 'y1', 'x2', 'y2'].map(k => +ln.getAttribute(k))); });
+    const frei = (q, s) => !kaesten.some(o => q.l < o.r + RAND && q.r > o.l - RAND && q.t < o.b + RAND && q.b > o.t - RAND)
+      && !striche.some(x => schneidet(x, { l: q.l - 2, r: q.r + 2, t: q.t - 2, b: q.b + 2 }))
+      && !kaesten.some(o => schneidet(s, o));
+    // Nutzer 2026-12-02: Kaesten nie auf Kerzen, nie aufeinander, kein Kasten verdeckt einen Strich (und kein
+    // Strich laeuft durch einen Kasten). Reihenfolge: ueber den Kerzen, darunter, seitlich versetzt, schmaler
+    // (160/120 px), zuletzt nur ein Punkt am Strich (Tipp klappt den Text auf) - Nutzerwahl "Kasten wird zum Punkt".
+    const platz = (b, ax, ay, punkt) => {
+      const r0 = rel(b.getBoundingClientRect()), hh = r0.b - r0.t, links = b.classList.contains('gc-nt-l');
+      const suche = dx => {
+        const l = r0.l + dx, r = r0.r + dx; if (l < 2 || r > PW - 2) return null;
+        const i0 = Math.max(0, Math.floor(iOf(l - RAND))), i1 = Math.min(S.kz.length - 1, Math.ceil(iOf(r + RAND)));
+        let ob = Infinity, un = -Infinity;
+        for (let i = i0; i <= i1; i++) { const c = S.kz[i]; if (!c) continue; ob = Math.min(ob, yOf(c.h != null ? c.h : Math.max(c.o, c.c))); un = Math.max(un, yOf(c.l != null ? c.l : Math.min(c.o, c.c))); }
+        if (!isFinite(ob)) { ob = PH; un = 0; }
+        const k = [];
+        for (let m = ob - RAND - hh / 2; m >= hh / 2 + 4; m -= 6) k.push(m);
+        for (let m = un + RAND + hh / 2; m <= PH - hh / 2 - 4; m += 6) k.push(m);
+        const sx = links ? r : l;
+        for (const m of k) { const q = { l, r, t: m - hh / 2, b: m + hh / 2 }; if (frei(q, [ax, ay, sx, m])) return { m, q, s: [ax, ay, sx, m] }; }
+        return null;
+      };
+      let dx = 0, z = suche(0);
+      for (let st = 1; !z && st <= 12; st++) for (const d of [-st * 40, st * 40]) { const y = suche(d); if (y) { dx = d; z = y; break; } }
+      return z ? { dx, z } : null;
+    };
+    boxen.filter(b => b.dataset.fest).forEach(b => {
+      const ln = linie(b), ax = ln ? +ln.getAttribute('x1') : 0, ay = ln ? +ln.getAttribute('y1') : 0, left0 = parseFloat(b.style.left) || 0;
+      let erg = platz(b, ax, ay);
+      if (!erg && S.auf !== b.dataset.nt) for (const w of [160, 120]) { b.style.maxWidth = w + 'px'; erg = platz(b, ax, ay); if (erg) break; }
+      if (!erg && S.auf !== b.dataset.nt) { b.classList.add('gc-nt-punkt'); erg = platz(b, ax, ay); }
+      if (!erg) {   // nicht einmal fuer den Punkt Platz: Punkt direkt ueber der Kerze
+        const r0 = rel(b.getBoundingClientRect()); b.style.top = Math.max(r0.b - r0.t, ay - 24) + 'px';
+        if (ln) ln.setAttribute('y2', b.style.top.replace('px', ''));
+        kaesten.push(rel(b.getBoundingClientRect())); return; }
+      b.style.top = erg.z.m + 'px'; if (erg.dx) b.style.left = (left0 + erg.dx) + 'px';
+      if (ln) { ln.setAttribute('x2', erg.z.s[2]); ln.setAttribute('y2', erg.z.m); }
+      kaesten.push(erg.z.q); striche.push(erg.z.s);
+    });
+  }
   function marker() {
     const M = E.M; if (!M) return;
     // Ebene nur ueber der Chartflaeche: Kaesten ragen nie in die Achsen (dort greift sonst das Strecken nicht)
@@ -296,11 +359,16 @@ function erstellen(root) {
       const links = bx > Math.max(PW / 2, PW - 250);
       if ((ax < -40 || ax > PW + 40) && (bx < -40 || bx > PW + 40)) return;
       const col = n.bias === 'bull' ? H.BC.bull : n.bias === 'bear' ? H.BC.bear : H.BC.neu;
-      svg += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="1.3"/>`;
-      h += `<span class="gc-dot" style="left:${ax}px;top:${ay}px;--c:${col}"></span><button type="button" class="gc-nt${fr ? ' gc-nt-fr' : ''}${links ? ' gc-nt-l' : ''}" data-nt="${e(n.id)}" style="left:${kl(bx, 4, PW - 4)}px;top:${kl(by, 4, PH - 4)}px;--c:${col}" title="${fr ? 'Tap to edit' : 'Drag to move · tap to edit'}">${S.paar ? `<i class="gc-nt-a">${e(n.pm.a)}</i>` : ''}${e(String(n.title || 'Note'))}</button>`;
+      svg += `<line data-nt="${e(n.id)}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="1.3"/>`;
+      h += `<span class="gc-dot" style="left:${ax}px;top:${ay}px;--c:${col}"></span><button type="button" class="gc-nt${fr ? ' gc-nt-fr' : ''}${links ? ' gc-nt-l' : ''}" data-nt="${e(n.id)}"${fest ? ' data-fest="1"' : ''} style="left:${kl(bx, 4, PW - 4)}px;top:${kl(by, 4, PH - 4)}px;--c:${col}" title="${fr ? 'Tap for details · double-tap to edit' : 'Drag to move · tap for details · double-tap to edit'}">${S.paar ? `<i class="gc-nt-a">${e(n.pm.a)}</i>` : ''}${e(String(n.title || 'Note'))}${S.auf === n.id && n.body ? `<span class="gc-nt-bd">${String(n.body).split('\n').map(z => `<span>${e(z)}</span>`).join('')}</span>` : ''}</button>`;
     });
     if (S.mark && S.mark.d) { const ai = naechster(S.mark.d), c = S.kz[ai]; h += `<span class="gc-dot gc-dot-neu" style="left:${xOf(ai)}px;top:${yOf((c.o + c.c) / 2)}px"></span>`; }
     M.innerHTML = `<svg class="gc-mk-svg" width="${PW}" height="${PH}">${svg}</svg>${h}${S.mark ? `<span class="gc-hint">${S.mark.d ? 'Tap where the label goes' : 'Tap a candle to mark'} · Esc cancels</span>` : ''}`;
+    kaestenAnordnen();
+    // Aufgeklappter Kasten (Stichpunkte) bleibt ganz in der Flaeche - sonst oben/unten abgeschnitten (848, gemessen AUD 1Y)
+    const auf = S.auf && M.querySelector(`.gc-nt[data-nt="${CSS.escape(S.auf)}"]`);
+    if (auf) { const mr = M.getBoundingClientRect(), r = auf.getBoundingClientRect(), t = parseFloat(auf.style.top) || 0;
+      if (r.top < mr.top + 4) auf.style.top = (t + (mr.top + 4 - r.top)) + 'px'; else if (r.bottom > mr.bottom - 4) auf.style.top = (t - (r.bottom - mr.bottom + 4)) + 'px'; }
   }
   function markUmschalten() { S.mark = S.mark ? null : { d: null }; knoepfe(); marker(); }
   function markKlick(x, y) {
@@ -337,7 +405,8 @@ function erstellen(root) {
     try {
       const i = kl(Math.round(iOf(x)), 0, S.kz.length - 1), pm = Object.assign({}, n.pm);
       pm.bd = S.kz[i].d; pm.bo = 0; pm.bp = +vOf(y).toPrecision(7); delete pm.by;
-      H.pushU(); n.pm = pm; n.up = new Date().toISOString(); H.save();
+      // Analyse-Marker (seed 'ce'): verschoben = eigene Notiz mit derselben Id, ersetzt den Seed (848)
+      H.pushU(); if (n.seed) delete n.seed; n.pm = pm; n.up = new Date().toISOString(); H.save();
     } catch (e) { alert('The note could not be moved: ' + (e && e.message || e)); }
     laden(); zeichnen();
   }
@@ -390,7 +459,12 @@ function erstellen(root) {
     const ende = e => {
       const p = lokal(e); zeiger.delete(e.pointerId);
       if (G && G.lang) { clearTimeout(G.lang); G.lang = 0; }
-      if (G && G.art === 'nt') { if (G.weit && !G.fr) markerVerschieben(G.nid, kl(p.x, 4, pw() - 4), kl(p.y, 4, ph() - 4)); else if (!G.weit) { try { H.openResNote(G.nid); } catch (x) { alert('The note could not be opened.'); } } }
+      if (G && G.art === 'nt') { if (G.weit && !G.fr) markerVerschieben(G.nid, kl(p.x, 4, pw() - 4), kl(p.y, 4, ph() - 4)); else if (!G.weit) {
+        // Nutzer 2026-12-02: Doppeltipp = Fenster zum Bearbeiten/Loeschen; einfacher Tipp klappt die Stichpunkte auf
+        const t = Date.now();
+        if (S.tipp && S.tipp.id === G.nid && t - S.tipp.t < 400) { S.auf = S.tipp.vor; S.tipp = null; marker(); try { H.openResNote(G.nid); } catch (x) { alert('The note could not be opened.'); } }
+        else { S.tipp = { id: G.nid, t, vor: S.auf }; S.auf = S.auf === G.nid ? null : G.nid; marker(); }
+      } }
       else if (G && G.art === 'kreuz' && !G.weit && !G.neu) kreuzWeg();   // kurz ins Leere = Kreuz weg
       else if (G && G.art === 'pan' && !G.weit) markKlick(p.x, p.y);
       if (!zeiger.size) G = null;
@@ -403,7 +477,7 @@ function erstellen(root) {
       else zoomUm(p.x, Math.exp(e.deltaY * 0.0015));
       zeichnen();
     }, { passive: false });
-    f.addEventListener('dblclick', () => { if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
+    f.addEventListener('dblclick', ev => { if (ev.target && ev.target.closest && ev.target.closest('.gc-nt')) return; if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
     new ResizeObserver(() => { if (offen()) { groesse(); zeichnen(); } }).observe(f);
   }
   // V5: Tastatur (der globale Hoerer ruft die aktive, sichtbare Instanz)
@@ -430,7 +504,7 @@ function erstellen(root) {
   }
 
   const api = {
-    root, S, setzen, offen, taste, bild, markSpeichern, markFensterZeigen,
+    root, S, setzen, offen, taste, bild, markSpeichern, markFensterZeigen, knoepfe,
     bereich(r) { const x = RANGES.find(z => z[0] === r); if (!x) return; bereich(x[1]); S.aktiv = r; knoepfe(); zeichnen(); },
     auto() { S.manY = false; knoepfe(); zeichnen(); },
     mark: markUmschalten,
@@ -480,6 +554,7 @@ export function gcMarkSpeichern() { if (MK) MK.markSpeichern(); else { try { H.c
 export function gcMarkPruef(wer) { const i = wer ? inst(document.querySelector(`[data-gc="${wer}"]`)) : von(null); if (i) i.pruef(); }
 export function gcZustand(wer) { const i = wer ? inst(document.querySelector(`[data-gc="${wer}"]`)) : von(null); return i ? i.zustand() : null; }
 /** Nach Datenwechsel (neue Kurse, Notiz geloescht): jede sichtbare Instanz neu laden. */
+export function gcEma(k, btn) { const i = von(btn); if (i) AKTIV = i; try { H.toggleAbTrendLinie(k); } catch (e) { } gcAlleNeu(); INST.forEach(x => { try { x.knoepfe && x.knoepfe(); } catch (e) { } }); }
 export function gcAlleNeu() { INST.forEach(i => { if (i.offen()) i.neu(); }); }
 export function gcStart() {
   if (document.body.dataset.gcTaste) return; document.body.dataset.gcTaste = '1';
@@ -493,4 +568,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

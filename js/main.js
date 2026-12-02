@@ -31,7 +31,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
-import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu} from './grosschart.js';
+import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
 import {AI_MARKEN,aiMarkeMono} from './marken-icons.js';
 import {sprungLog,sprungtestStart} from './sprungtest.js';
@@ -5492,6 +5492,7 @@ function seedNoteId(assetId,themeKey,bias,i){return'sd_'+assetId+'_'+themeKey+'_
 // angewandt. Idempotent, darf beliebig oft laufen.
 function applySeedNoteFlags(){
   if(!research||!Array.isArray(research.notes))return;
+  chartEventsEinsetzen();   // Analyse-Marker (seed 'ce') vor den Schaltern neu einsetzen
   seedPinsUmwandeln(research);   // 755: angepinnte Beispielnotiz -> eigene Pinned note
   const weg=[];
   research.notes.forEach(n=>{
@@ -5517,6 +5518,40 @@ function setSeedNoteFlag(id,feld,wert){
   seedNoteFlags[id][feld]=wert;
   const f=seedNoteFlags[id];
   if(!f.pin&&!f.fav&&!f.del&&!f.arch)delete seedNoteFlags[id];
+}
+// ══ ANALYSE-MARKER "MARKET DRIVER" (Nutzer 2026-12-02, VERSION-CHECK-848) ════════════════
+// Nutzer: "in den Charts der Assets Marker hinzufuegst ... was groessere Preisbewegungen
+// ausgeloest hat" - per Rueckfrage im Seed-Muster: die Marker stehen in chart_events.json
+// (Repo, von Claude recherchiert bzw. spaeter von der Samstags-Routine), entstehen bei jedem
+// Start neu (seed:'ce') und werden NICHT gespeichert (researchForSnap filtert n.seed). Was der
+// Nutzer daran tut, bleibt: verschieben/bearbeiten -> eigene Notiz mit derselben Id (ersetzt
+// den Seed), loeschen -> seedNoteFlags[id].del bzw. Loesch-Marker n:<id>. Gemessen vorher:
+// Stand ~924 KB; ~1 MB/Jahr zusaetzlich waere jeder Cloud-Push und Undo-Schritt gewesen.
+let CHART_EVENTS=[];
+function chartEventsEinsetzen(){
+  if(!research||!Array.isArray(research.notes))return;
+  const g=(research.geloescht&&typeof research.geloescht==='object')?research.geloescht:{};
+  const eigen=new Set(research.notes.filter(n=>n&&!n.seed).map(n=>n.id));
+  research.notes=research.notes.filter(n=>!(n&&n.seed==='ce'));
+  CHART_EVENTS.forEach(ev=>{
+    if(!ev||!ev.id||!ev.a||!ev.d||!ev.t)return;
+    if(eigen.has(ev.id)||g['n:'+ev.id])return;
+    const f=seedNoteFlags&&seedNoteFlags[ev.id];if(f&&f.del)return;
+    const punkte=Array.isArray(ev.p)?ev.p:[];
+    const body=punkte.map(x=>'• '+x).join('\n')+(ev.src?(punkte.length?'\n':'')+'Source: '+ev.src:'');
+    research.notes.push({id:ev.id,seed:'ce',fids:[],title:String(ev.t),body,tags:['chart','driver'],fav:false,pin:false,arch:false,
+      ts:ev.ts||ev.d+'T12:00:00.000Z',up:ev.ts||ev.d+'T12:00:00.000Z',bias:['bull','bear','neu'].includes(ev.b)?ev.b:'neu',evt:null,asset:'',pm:{a:ev.a,d:ev.d,bd:ev.d,bo:0}});
+  });
+}
+async function chartEventsLaden(){
+  try{
+    const r=await fetch(DATA_BASE+'chart_events.json?t='+Date.now(),{signal:AbortSignal.timeout(FEED_TIMEOUT_MS),cache:'no-store'});
+    if(!r.ok)return;
+    const d=await r.json();
+    CHART_EVENTS=Array.isArray(d&&d.events)?d.events:[];
+    applySeedNoteFlags();
+    try{gcAlleNeu();}catch(e){}
+  }catch(e){}
 }
 // ⚠ EINMALIGE UEBERNAHME fuer Geraete, die die 1.440 Seed-Notizen noch
 // gespeichert haben. Sie werden entfernt (sie entstehen ja neu) - aber
@@ -28077,7 +28112,7 @@ try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartH
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
-  preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
+  preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
   pxChartTyp:()=>pxChartTyp,korbName:id=>KORB_NAME[id],kerzenWochenende:kerzenWochenendeErlaubt,
   abChartTage:()=>{const r=AB_RANGES.find(x=>x[0]===abChartRange);return r?r[1]:90;}});gcStart();}catch(e){}
 try{ordnerHelfer({FX,isNonFx,effLinkCcy,effDeriveRules,pushU,save,BC,escH,escJH,syms:()=>syms,curPage:()=>curPage,renderDetail,openM,closeM,guardArm,
@@ -28293,6 +28328,7 @@ function applyScoreHistServerFeed(){
   bootFetchScoreFeeds();
   autoFetchPriceData();
   autoFetchNewsData();
+  chartEventsLaden();
   autoFetchRiskIndex();
   // ⚠ Saisonalitaet wurde bis 2026-09-13 NUR beim Oeffnen des Seasonality-
   // Tabs geladen. Seit die Asset-Seite eine eigene Seasonality-Kachel hat,
