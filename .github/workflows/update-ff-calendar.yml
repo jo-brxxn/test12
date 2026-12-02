@@ -2971,6 +2971,7 @@ jobs:
             try{const d=JSON.parse(fs.readFileSync("bond_data.json","utf8"));if(d&&typeof d==="object"&&!Array.isArray(d))out=d;}catch(e){}
             // Historien-Tiefe: siehe Kommentar beim Backfill-Schritt.
             const BOND_KEEP=400;
+            const SITZ=require("./tools/sitzung.cjs");
             let okN=0;const miss=[];
             rows.forEach(r=>{
               const key=MAP[r.s];if(!key)return;
@@ -2979,7 +2980,8 @@ jobs:
               const val=String(Math.round(Number(v)*1000)/1000);
               const [ccy,ind]=key.split("|");
               const cur=(out[ccy]&&out[ccy][ind])||{};
-              let series=Array.isArray(cur.series)?cur.series.filter(e=>e&&e[0]!==today):[];
+              // 850: Datum = Handelstag der eigenen Boerse (tools/sitzung.cjs), nicht UTC-Datum des Laufs
+              const markt=SITZ.ANLEIHE_MARKT[ccy]||"us",tag=SITZ.sitzungsTag(markt);
               // ⚠ DOCHTE FUER DIE RENDITEN-CHARTS (Nutzer 2026-09-13:
               // "ergaenzt dann die ganzen Wicks in den Charts ueberall").
               // GEMESSEN im Probelauf probe-ohlc-sources.yml, Schritt E:
@@ -2991,8 +2993,7 @@ jobs:
               const r3=(x)=>String(Math.round(Number(x)*1000)/1000);
               const o=Number(r.d&&r.d[1]),h=Number(r.d&&r.d[2]),l=Number(r.d&&r.d[3]);
               const ohlc=[o,h,l].every(x=>isFinite(x))&&h>=l;
-              series.push(ohlc?[today,val,r3(o),r3(h),r3(l)]:[today,val]);
-              series.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+              let series=SITZ.zeileSetzen(cur.series,markt,tag,ohlc?[tag,val,r3(o),r3(h),r3(l)]:[tag,val]);
               series=series.slice(-BOND_KEEP);
               (out[ccy]=out[ccy]||{})[ind]={source:SRC[key]||cur.source||"",series:series};
               okN++;
@@ -3188,6 +3189,7 @@ jobs:
             };
             let out={};
             try{const d=JSON.parse(fs.readFileSync("price_data.json","utf8"));if(d&&typeof d==="object"&&!Array.isArray(d))out=d;}catch(e){}
+            const SITZ=require("./tools/sitzung.cjs");
             let okN=0;const miss=[];
             rows.forEach(r=>{
               const m=MAP[r.s];if(!m)return;
@@ -3195,7 +3197,8 @@ jobs:
               if(v==null||!isFinite(Number(v))){miss.push(r.s);return;}
               const val=Number(v);
               const cur=out[m.id]||{};
-              let series=Array.isArray(cur.series)?cur.series.filter(e=>e&&e[0]!==today):[];
+              // 850: Datum = Handelssitzung wie bei TradingView (tools/sitzung.cjs), nicht UTC-Datum des Laufs
+              const markt=SITZ.preisMarkt(m.id),tag=SITZ.sitzungsTag(markt);
               // ⚠ ECHTE DOCHTE (Nutzer 2026-09-13: "das wenn das geht man
               // auch die wicks sieht"). Der Scanner liefert neben close auch
               // open, high und low - GEMESSEN am 2026-09-13 im Probelauf
@@ -3211,8 +3214,7 @@ jobs:
               // waechst die Reihe mit Dochten weiter.
               const o=Number(r.d&&r.d[1]),h=Number(r.d&&r.d[2]),l=Number(r.d&&r.d[3]);
               const ohlc=[o,h,l].every(x=>isFinite(x)&&x>0)&&h>=l;
-              series.push(ohlc?[today,val,o,h,l]:[today,val]);
-              series.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+              let series=SITZ.zeileSetzen(cur.series,markt,tag,ohlc?[tag,val,o,h,l]:[tag,val]);
               // 2026-08-07 von 100 auf 1100 Punkte (~3 Jahre Handelstage)
               // angehoben: der Yahoo-Backfill-Schritt weiter unten laedt
               // 3 Jahre Tageskurse nach, die hier sonst sofort wieder
@@ -3316,16 +3318,17 @@ jobs:
               // Nur Handelstage aufzeichnen (2026-09-28): die App legt einen
               // EMA20 ueber diese Reihe - Sa/So trugen den Freitagskurs doppelt
               // und haetten die EMA um 2 von 7 Tagen verzerrt.
-              const wtag=new Date(today+"T00:00:00Z").getUTCDay(),handelstag=wtag>0&&wtag<6;
-              let hist=Array.isArray(cur.history)?cur.history.filter(e=>{if(!e||e[0]===today)return false;const w=new Date(e[0]+"T00:00:00Z").getUTCDay();return w>0&&w<6;}):[];
-              if(isFinite(close)){if(handelstag)hist.push([today,close]);ok++;}
+              // 850: Datum = Handelstag des Marktes (tools/sitzung.cjs); Wochenende faellt auf Freitag
+              const tag=require("./tools/sitzung.cjs").sitzungsTag(require("./tools/sitzung.cjs").ROHSTOFF_MARKT[id]||"fx");
+              let hist=Array.isArray(cur.history)?cur.history.filter(e=>{if(!e||e[0]===tag)return false;const w=new Date(e[0]+"T00:00:00Z").getUTCDay();return w>0&&w<6;}):[];
+              if(isFinite(close)){hist.push([tag,close]);hist.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);ok++;}
               hist=hist.slice(-400);
               const s=def.y?sigma(def.y):null;
               out[id]={name:def.name,ticker:def.tv,note:def.note,
                 close:isFinite(close)?close:(cur.close??null),
                 perf1m:isFinite(perf)?Math.round(perf*100)/100:(cur.perf1m??null),
                 sigma1m:s?s.sigma:(cur.sigma1m??null),sigmaFrom:def.y,sigmaDays:s?s.tage:(cur.sigmaDays??null),
-                asOf:isFinite(close)?today:(cur.asOf||null),history:hist,
+                asOf:isFinite(close)?tag:(cur.asOf||null),history:hist,
                 yhist:(def.y&&id!=="COAL")?(yReihe(def.y)||cur.yhist||null):null};
             });
             if(ok>0){
@@ -3454,7 +3457,8 @@ jobs:
           zeig "retail json" sent_retail.json 200
           node -e '
             const fs=require("fs");
-            const today=new Date().toISOString().slice(0,10);
+            // 850: US-Handelstag statt UTC-Datum (VIX, Put/Call, Fear & Greed kommen aus US-Maerkten; ein Abendlauf nach 00:00 UTC legte den US-Tag sonst unter dem Folgetag ab)
+            const today=require("./tools/sitzung.cjs").sitzungsTag("us");
             let out={};
             try{const d=JSON.parse(fs.readFileSync("sentiment_data.json","utf8"));if(d&&typeof d==="object"&&!Array.isArray(d))out=d;}catch(e){}
             const appendSeries=(prev,val)=>{
@@ -3966,7 +3970,8 @@ jobs:
           node -e '
             const fs=require("fs");
             const raw=JSON.parse(fs.readFileSync("yopt_all.json","utf8"));
-            const today=new Date().toISOString().slice(0,10);
+            // 850: US-Handelstag statt UTC-Datum (Optionsketten der US-ETFs; ein Abendlauf nach 00:00 UTC legte den US-Tag sonst unter dem Folgetag ab)
+            const today=require("./tools/sitzung.cjs").sitzungsTag("us");
             const out=JSON.parse(fs.readFileSync("sentiment_data.json","utf8"));
             const byAsset=out.putCallByAsset||{};
             // ⚠ 5000 STATT 500 (Nutzer-Einwand 2026-09-19, woertlich: "wenn an

@@ -487,7 +487,11 @@ function tjChartBauen(boxId,opt){
   const datum=opt.datum&&/^\d{4}-\d{2}-\d{2}$/.test(opt.datum)?opt.datum:k[k.length-1].d;
   let iDat=-1;k.forEach((c,i)=>{if(c.d<=datum)iDat=i;});
   if(iDat<0)iDat=0;
-  const iEnde=Math.min(k.length-1,iDat+(opt.edit?5:10)),iStart=Math.max(0,iEnde-n+1);
+  // Bis zum letzten Kurs (Nutzer 2026-12-02, GBP/CAD mit Eroeffnung 01.11.: der Chart endete 5 Tage
+  // danach im Anstieg, TradingView zeigte bis heute den Abstieg - "genau verkehrt herum"). Der Trade-Tag
+  // bleibt markiert und mit mindestens 10 Kerzen Vorlauf sichtbar; nur wenn beides nicht in die Breite
+  // passt, endet der Ausschnitt frueher.
+  const iStart=Math.max(0,Math.min(iDat-10,k.length-n)),iEnde=Math.min(k.length-1,iStart+n-1);
   // Rechts Platz fuer kuenftige Tage (wie TradingView): sonst klebte das
   // Werkzeug eines heute eroeffneten Trades als eine Kerze am rechten Rand.
   const kk=k.slice(iStart,iEnde+1),zukunft=opt.edit?14:6,nSlots=kk.length+zukunft,slot=pw/nSlots;
@@ -503,12 +507,13 @@ function tjChartBauen(boxId,opt){
   const step=Math.max(1,Math.ceil(78/slot));
   for(let i=kk.length-1;i>=0;i-=step){const x=pl+(i+.5)*slot;if(x<pl+30)break;
     svg+=`<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="middle" class="x-lbl">${escH(fmtDayShort(kk[i].d))}</text>`;}
-  const iD=kk.findIndex(c=>c.d===datum);
+  // Trade-Tag am Wochenende/Feiertag (01.11.2026 = Sonntag): Linie an der letzten Kerze davor - vorher fehlte sie ganz
+  const iD=kk.findIndex(c=>c.d===k[iDat].d);
   if(iD>=0){const x=pl+(iD+.5)*slot;svg+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pt}" y2="${pt+ph}" class="tj-tagmarke"/>`;}
   svg+=`<g id="${boxId}-kerzen">${tjKerzenSvg(boxId)}</g><g id="${boxId}-tool"></g></svg>`;
   const pts=kk.map((c,i)=>({fx:(pl+(i+.5)*slot)/W,fy:st.y(c.c)/H,t:c.d,col:'var(--t2)',
     tip:`<b>${escH(fmtDayHdr(c.d))}</b><br>Close <b>${tjPreis(c.c)}</b>${c.ohlc?` · H ${tjPreis(c.h)} · L ${tjPreis(c.l)}`:''}`}));
-  box.innerHTML=`<div class="tj-ch${st.edit?' edit':''}" style="height:${H}px">${chartHoverWrap(svg,pts)}<div class="tj-ch-hd" id="${boxId}-hd"></div></div>`;
+  box.innerHTML=`<div class="tj-ch${st.edit?' edit':''}" data-ende="${escH(kk[kk.length-1].d)}" data-tag="${iD>=0?escH(kk[iD].d):''}" style="height:${H}px">${chartHoverWrap(svg,pts)}<div class="tj-ch-hd" id="${boxId}-hd"></div></div>`;
   attachChartHovers(box);
   if(st.edit){
     const flaeche=box.querySelector('.tj-ch');

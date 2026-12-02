@@ -23948,3 +23948,27 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - **Fehlerklasse:** Jedes Fenster, das im HTML vor einem anderen steht, öffnete darunter. Die Gegenprobe des Wächters findet ohne Fix **53 Fälle** bei 51 Fenstern.
 - **Fix an der Wurzel:** `openM()` vergibt die nächste Ebene (`ovNachOben`). Der Zähler beginnt neu, wenn alles zu ist, und wächst nicht beim erneuten Öffnen. `.zb-ent-pop` liegt jetzt auf 9400 statt 260 (sonst unter einem Fenster).
 - **Nachher:** mResNote 202 über mPreisGross 201, oben in der Bildmitte. Wächter `check/fensterstapel.js` A–D grün.
+
+## 2026-12-02 — Kurse nach Handelssitzung, Trade-Chart bis heute (VERSION-CHECK-850)
+**Nutzer (TradingView GBP/CAD neben dem Trade-Fenster der App):** *„die beiden Charts zeigen das gleiche Asset, aber sie widersprechen sich“* · *„der Kurs [ist] einfach genau verkehrt herum“*.
+
+**Zwei Ursachen, beide gemessen:**
+1. **Zeitraum.** Das Trade-Fenster endete 5 Tage nach dem Eröffnungsdatum (01.11. → 06.11., Kurs steigt); TradingView zeigte bis heute (Kurs fällt). Mit Datum 02.12. zeigte die App dieselbe Form wie TradingView.
+   - Fix (Nutzerwahl „Bis heute, Tag markiert“): Der Chart reicht bis zum letzten Kurs, mit mindestens 10 Kerzen Vorlauf vor dem Trade-Tag.
+   - Mitgefunden: Fiel der Trade-Tag auf ein Wochenende (01.11. = Sonntag), fehlte die Tageslinie ganz. Jetzt steht sie an der letzten Kerze davor.
+2. **Datierung.** Der stündliche Workflow schrieb Kurse unter dem **UTC-Datum** des Laufs. Ein FX-Tag endet um 17:00 New York (22:00 UTC).
+   - GBP/USD 24.11.: Spanne 0,06 %, Eröffnung 1,31142 = schon Sitzung 25.11.; die Sitzung 24.11. war verloren.
+   - Median |Eröffnung − Vortagsschluss| 0,1–0,23 % bei allen FX-Reihen (echt ~0,01 %).
+   - GBP/CAD 01.12.: App **1,8636**, TradingView **1,85776**.
+   - Fix: `tools/sitzung.cjs`, angewendet in Preisen, Anleihen, Rohstoffen, Sentiment und Put/Call. Dazu die einmalige Reparatur von FX + DXY ab 13.09. (Nutzerwahl „Ja, reparieren“).
+   - Danach GBP/CAD 01.12. **1,85774**, Median-Lücke GBP **0,000 %**.
+
+**Fehlerklasse:** Dieselbe UTC-Datierung steckte in 5 Workflow-Schritten. Die Korb-Reihen und damit die Marker-Phasen hingen ebenfalls daran.
+
+**Score-Verschiebung** durch die reparierten Kurse (Marktgewicht, Trend 1D; gleiche Uhr, alte vs. neue Daten): 25 von 43 Assets verändert, meist ±0,1–0,2.
+- JPY −1,5 → −2,3 · USD 6 → 5,9 · CHF −0,3 → −0,2
+- SILVER −4,7 → −4,5 · USYIELD 6,5 → 6,3
+
+**Wächter:**
+- `check/sitzungstag.js` (statisch): A Baustein, B Workflow, C Daten. Die Gegenprobe mit dem alten Stand meldet 20 Befunde.
+- `check/tradechart.js` A–C, Gegenprobe rot.

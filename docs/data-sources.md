@@ -1065,3 +1065,16 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - Extreme = unterste/oberste **5 %** aller Werte der jeweiligen Reihe (Nutzerwahl „aus der eigenen Historie“); Perzentil des aktuellen Werts; Verlauf letzte 3 Jahre täglich, davor 1 Wert je Woche (Datei ~400 KB)
 - Workflow-Schritt *Fetch risk sentiment* (`continue-on-error`), holt neu, wenn der Stand > 6 h alt ist; fällt eine Quelle aus, bleibt ihr letzter Stand mit echtem Datum; > 7 Tage (wöchentlich > 21) alt → `stale`
 - **Seit 2026-11-30 (843): Skript holt nur noch VIX** (Karte zeigt nur VIX). Die übrigen sieben Quellen oben bleiben als gemessene Wege dokumentiert; `probe-risk-indices.yml` prüft sie weiter auf Abruf
+
+## Datum = Handelssitzung, nicht UTC-Datum des Laufs (Dauerregel seit 2026-12-02, 850)
+- **Nutzer:** *„die beiden Charts zeigen das gleiche Asset, aber sie widersprechen sich … Verhindert, dass es in der Zukunft passiert.“*
+- **Regel:** Jede stündliche Marktreihe (Preise, Anleihen, Rohstoffe, Sentiment, Put/Call) datiert ihre Zeile über **`tools/sitzung.cjs`**, nie über `new Date().toISOString().slice(0,10)`.
+  - **FX, Dollar-Index, CME-Futures:** Wechsel 17:00 New York (+7 h), Sommer- und Winterzeit automatisch.
+  - **US-Indizes und -Aktien, Sentiment, Put/Call:** New-York-Datum. **DAX:** Berlin. **Nikkei:** Tokio. **Anleihen:** Börse des Landes. **Krypto:** UTC.
+  - **Wochenende → Freitag** (außer Krypto). Der Scanner liefert nach Handelsschluss die fertige Freitagskerze. Sonntagabend nach 17:00 New York gehört schon zum Montag.
+  - **Durchgehende Märkte** (FX innerhalb der Woche, Krypto): Der Schluss der Vorsitzung wird auf die Eröffnung der neuen Sitzung gesetzt, so exakt wie bei TradingView. Nicht über das Wochenende.
+- **Historie FX + DXY ab 13.09.** einmalig repariert (`tools/sitzung-reparieren.mjs`):
+  - Zeilen mit gleicher Eröffnung = eine Sitzung. Schluss = Eröffnung der Folgesitzung, verlorene Sitzungen mit ihrem Schluss ergänzt.
+  - Wochenend-Kopien entfallen.
+  - Zeilen davor (Yahoo, nur Schluss) bleiben, wie sie sind.
+- Geprüft von `check/sitzungstag.js` (statisch, vor jedem Push).
