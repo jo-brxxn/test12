@@ -23941,3 +23941,10 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 **EMA 1D / 4H** als zwei Schalter im Chart-Kopf (Nutzerwahl), Zustand `abTrendLinien` (wie die Price-Karte, gesynct).
 
 **Wächter:** `check/chartmarker.js` A–F, Gegenprobe (Anordnung aus) rot.
+
+## 2026-12-02 — Ein geöffnetes Fenster liegt immer oben (VERSION-CHECK-849)
+- **Nutzer:** Doppeltipp auf einen Marker im Vollbild-Chart → das Bearbeitungsfenster öffnete sich *unter* dem Chart.
+- **Reproduziert:** `mPreisGross` und `mResNote` beide auf z-index 200; die HTML-Reihenfolge entschied (mResNote an Platz 10, mPreisGross an Platz 32). `elementFromPoint` in der Bildmitte lieferte mPreisGross.
+- **Fehlerklasse:** Jedes Fenster, das im HTML vor einem anderen steht, öffnete darunter. Die Gegenprobe des Wächters findet ohne Fix **53 Fälle** bei 51 Fenstern.
+- **Fix an der Wurzel:** `openM()` vergibt die nächste Ebene (`ovNachOben`). Der Zähler beginnt neu, wenn alles zu ist, und wächst nicht beim erneuten Öffnen. `.zb-ent-pop` liegt jetzt auf 9400 statt 260 (sonst unter einem Fenster).
+- **Nachher:** mResNote 202 über mPreisGross 201, oben in der Bildmitte. Wächter `check/fensterstapel.js` A–D grün.

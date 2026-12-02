@@ -246,28 +246,6 @@
    "src": "FXStreet / TMGM, Dec 1"
   },
   {
-   "id": "ce_CAD_2026-10-28",
-   "a": "CAD",
-   "d": "2026-10-28",
-   "b": "bull",
-   "t": "BoC hikes to 2.5% (first since 2023) → CAD up",
-   "p": [
-    "Economists: not the last hike"
-   ],
-   "src": "Bank of Canada / Bloomberg, Oct 28"
-  },
-  {
-   "id": "ce_CAD_2026-11-24",
-   "a": "CAD",
-   "d": "2026-11-24",
-   "b": "bull",
-   "t": "Macklem warns on sticky inflation → Dec hike bets",
-   "p": [
-    "Nomura + all Big Six banks now see a Dec hike"
-   ],
-   "src": "Reuters / Bloomberg / marketscreener, Nov 24–26"
-  },
-  {
    "id": "ce_NZD_2026-10-28",
    "a": "NZD",
    "d": "2026-10-28",
@@ -301,6 +279,126 @@
     "Risk-off in equities hits the kiwi"
    ],
    "src": "TMGM / Trading Economics / 1News, Nov 23–30"
+  },
+  {
+   "id": "ce_CAD_2026-10-16",
+   "a": "CAD",
+   "d": "2026-10-16",
+   "b": "bull",
+   "t": "Oil surge + BoC hike bets → CAD rally begins",
+   "p": [
+    "Brent > $110 on Middle East supply fears",
+    "WTI +10% in the week",
+    "Markets price an October BoC hike"
+   ],
+   "src": "CNBC / EnergyNow / Business Upturn, Oct 16–21"
+  },
+  {
+   "id": "ce_CAD_2026-10-20",
+   "a": "CAD",
+   "d": "2026-10-20",
+   "b": "bull",
+   "t": "CPI 3.1% (Sep) → BoC hike bets firm",
+   "p": [
+    "Headline up from 3.0%, driven by fuel",
+    "Core measures eased"
+   ],
+   "src": "Babypips / DailyForex, Oct 20"
+  },
+  {
+   "id": "ce_CAD_2026-10-28",
+   "a": "CAD",
+   "d": "2026-10-28",
+   "b": "bull",
+   "t": "BoC hikes to 2.5% (first since 2023) → CAD up",
+   "p": [
+    "2027 inflation forecast raised to 3.1%",
+    "Economists: not the last hike"
+   ],
+   "src": "Bank of Canada / Bloomberg, Oct 28"
+  },
+  {
+   "id": "ce_CAD_2026-11-06",
+   "a": "CAD",
+   "d": "2026-11-06",
+   "b": "bear",
+   "t": "Weak jobs report → BoC hike bets fade",
+   "p": [
+    "Jobs −4.7k vs +15k fc",
+    "Unemployment 6.7%, 6-month high",
+    "Private sector −53k"
+   ],
+   "src": "Statistics Canada / TD Economics, Nov 6"
+  },
+  {
+   "id": "ce_CAD_2026-11-09",
+   "a": "CAD",
+   "d": "2026-11-09",
+   "b": "bear",
+   "t": "Oil slides from its peak → CAD sell-off",
+   "p": [
+    "Crude at lowest since August",
+    "Brent from $111 toward $90 in November"
+   ],
+   "src": "Tradingpedia / Reuters, Nov 9–10"
+  },
+  {
+   "id": "ce_CAD_2026-11-10",
+   "a": "CAD",
+   "d": "2026-11-10",
+   "b": "bull",
+   "t": "BoC minutes: more hikes may be needed → CAD recovers",
+   "p": [
+    "Governing Council: decisions meeting by meeting"
+   ],
+   "src": "Bank of Canada / BNN Bloomberg, Nov 10"
+  },
+  {
+   "id": "ce_CAD_2026-11-24",
+   "a": "CAD",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "Macklem warns on sticky inflation → Dec hike bets",
+   "p": [
+    "Dec hike odds ~80% from 65%",
+    "CAD best day since August"
+   ],
+   "src": "Reuters / Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_CAD_2026-11-25",
+   "a": "CAD",
+   "d": "2026-11-25",
+   "b": "bull",
+   "t": "Banks call a December hike → CAD extends rally",
+   "p": [
+    "Nomura + all Big Six banks now see a Dec hike"
+   ],
+   "src": "marketscreener / Bloomberg, Nov 25–26"
+  },
+  {
+   "id": "ce_CAD_2026-11-30",
+   "a": "CAD",
+   "d": "2026-11-30",
+   "b": "bull",
+   "t": "Q3 GDP 2.2% beats 1.5% fc → CAD outperforms",
+   "p": [
+    "Government + business spending lead",
+    "Dec hike priced ~85%"
+   ],
+   "src": "Statistics Canada / BigGo Finance, Nov 30"
+  },
+  {
+   "id": "ce_CAD_2026-12-02",
+   "a": "CAD",
+   "d": "2026-12-02",
+   "b": "bull",
+   "t": "Oil rebounds on Hormuz attacks + hike bets → CAD jumps",
+   "p": [
+    "Brent > $95, +10% from last week low",
+    "Dec 9 hike priced ~90%"
+   ],
+   "src": "FXStreet / iux24, Dec 2"
   }
  ]
 }

@@ -7929,12 +7929,30 @@ function getSym(){return syms.find(c=>c.id===selId)||syms[0];}
 // auch fuer einen, der erst spaeter dazukommt. ⚠ try/catch, weil openM
 // schon beim Laden des Moduls laufen kann (Erststart-Hilfe, Cloud-Fenster
 // aus dem Sperrbildschirm), bevor MODAL_GUARDS weiter unten existiert.
-function openM(id){try{ovRahmen();}catch(e){}const el=document.getElementById(id);el.style.display='flex';try{guardArm(id);}catch(e){}
+// Stapel (Nutzer 2026-12-02, Doppeltipp auf einen Marker im Vollbild-Chart: "oeffnet sich das Fenster ...
+// unter dem anderen Fenster. Es soll aber immer so sein, dass wenn ich ein Fenster oeffne, egal wie, es immer
+// ganz oben sein muss"). Gemessen: alle .ov auf z-index 200 -> die HTML-Reihenfolge entschied (mResNote Platz 10
+// unter mPreisGross Platz 32). Jetzt bekommt jedes geoeffnete Fenster die naechste Ebene; sind alle zu, faengt
+// der Zaehler wieder bei 200 an (bleibt so unter den Auswahl-Popups ab 9500). Fenster mit eigener hoeherer
+// Ebene (mUnsaved 100060) behalten sie. `var`: openM laeuft schon beim Boot (TDZ).
+var _ovZ=200;
+function ovNachOben(el){
+  try{
+    if(el.style.zIndex&&+el.style.zIndex===_ovZ)return;   // liegt schon oben (erneutes openM beim Neuzeichnen)
+    el.style.zIndex='';
+    if((+getComputedStyle(el).zIndex||0)>200)return;
+    const offen=[...document.querySelectorAll('.ov')].filter(o=>o!==el&&o.style.display==='flex');
+    if(!offen.length)_ovZ=200;
+    else if(_ovZ>=9000){_ovZ=200;offen.sort((a,b)=>(+a.style.zIndex||200)-(+b.style.zIndex||200)).forEach(o=>{if(o.style.zIndex)o.style.zIndex=String(++_ovZ);});}   // unter den Popups (ab 9400) bleiben
+    el.style.zIndex=String(++_ovZ);
+  }catch(e){}
+}
+function openM(id){try{ovRahmen();}catch(e){}const el=document.getElementById(id);el.style.display='flex';ovNachOben(el);try{guardArm(id);}catch(e){}
   // Kein Fliesstext (Dauerregel 2026-10-11): jedes Fenster, das Absaetze oder
   // mehrsaetzige Listenpunkte enthaelt, zeigt sie als Punkte. Eingabefelder
   // und Notiz-Inhalte bleiben unberuehrt (kurzDom ueberspringt sie).
   try{kurzDom(el);}catch(e){}}
-function closeM(id){document.getElementById(id).style.display='none';try{guardDisarm(id);}catch(e){}}
+function closeM(id){const _el=document.getElementById(id);_el.style.display='none';_el.style.zIndex='';try{guardDisarm(id);}catch(e){}}
 
 // ── Schutz vor verlorenen Eingaben ─────────────────────────────────────
 // Nutzer-Bugreport 2026-09-01: "wenn man eine Notiz oder ein Rezept

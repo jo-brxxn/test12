@@ -2209,3 +2209,9 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Bedienung:** Tipp = Stichpunkte auf/zu, **Doppeltipp = Bearbeitungsfenster** (bearbeiten, löschen), Ziehen = verschieben.
 - **EMA 1D / EMA 4H** im Chart-Kopf: zwei Schalter, derselbe gesyncte Zustand wie die Price-Karte (`abTrendLinien`); im Paar-Chart ausgeblendet.
 - Geprüft von `check/chartmarker.js` (Gegenprobe `--gegenprobe`).
+
+## Fenster-Stapel: das zuletzt geöffnete Fenster liegt oben (Dauerregel seit 2026-12-02, 849)
+- **Nutzer:** *„wenn ich ein Fenster öffne, egal wie, es immer ganz oben sein muss … sonst kann ich es ja auch nicht benutzen.“*
+- `openM()` → `ovNachOben()`: Jedes geöffnete `.ov` bekommt die nächste Ebene (201, 202, …). Sind alle zu, beginnt der Zähler wieder bei 200. Erneutes `openM` auf ein oberstes Fenster ändert nichts. Ab 9000 wird neu durchnummeriert.
+- Ausnahmen mit eigener höherer Ebene bleiben darüber: `mUnsaved` (100060), Auswahl-Popups `.data-picker` (9500), `.zb-ent-pop` (9400, vorher 260), `.rtp` (100001).
+- Neue Fenster **immer über `openM()`** öffnen, nie per `style.display='flex'`. Geprüft von `check/fensterstapel.js`.
