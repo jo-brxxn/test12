@@ -23917,3 +23917,27 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - `check/zeitfilter.js`: News ohne Zeitfilter, Gegenprobe `--gegenprobe-liste` rot.
 
 **Offen:** Die News-Karte des Dashboards (Today/Week/Month) ist nicht umgebaut, sie trägt Leitthema und Zähler. Das braucht eine eigene Entscheidung.
+
+## 2026-12-02 — Analyse-Marker „Market driver“, Kästen nie auf Kerzen, EMA-Schalter (VERSION-CHECK-848)
+
+**Nutzer:** Routine-Idee (Samstag 11:30). Vorher einmalig für die 8 FX-Assets die letzten 45 Tage: Was hat die größeren Moves ausgelöst? Marker in die Charts, kurz.
+
+**Speicherform (Rückfrage):** in deiner Datenbank, aber nicht voll → Seed-Muster (`chart_events.json`, nur Nutzer-Änderungen gespeichert). Doppeltipp = Bearbeitungsfenster.
+
+**Recherche:**
+- Korb-Tagesbewegungen 17.10.–01.12. je Währung, Schwelle ≥ 1,6 × mittlere |Tagesbewegung| der Vorperiode.
+- Ursachen aus `news_archiv.json` (ab 27.10., vor dem 23.11. nur 3–7 Schlagzeilen je Tag) plus Websuche, je Marker mit Quelle.
+- 26 Marker: USD 7, CHF 4, JPY/AUD/NZD 3, EUR/GBP/CAD 2.
+- Große Tage **ohne** belegte Ursache bekommen keinen Marker:
+  - CHF 02.11. (+0,81 %), JPY 03./05./06.11., CAD 06.11. (−0,81 %), EUR 27.10.
+  - AUD 12.11., NZD 06.11.
+- Nutzer-Korrektur: *„nicht im australischen Dollar diesen mit dem US-Dollar vergleichen“*. Daraufhin wurden Paar-Kurse und Marker mit fremder Ursache entfernt (z. B. EUR „Strong US payrolls“), die Titel nennen nur noch die eigene Nachricht.
+
+**Kästen** (Nutzer: nicht auf Kerzen, nicht aufeinander, Striche sichtbar):
+- `kaestenAnordnen()` misst nach dem Zeichnen und stellt frei.
+- Gemessen 8 Währungen × 3M/1Y bei 1180 und 390 px: 0 Kästen auf Kerzen, 0 Überlappungen, 0 verdeckte Striche. Vorher bei NZD 1Y z. B. 2 Kästen übereinander.
+- Auf dem Handy werden Kästen zur Not zum Punkt.
+
+**EMA 1D / 4H** als zwei Schalter im Chart-Kopf (Nutzerwahl), Zustand `abTrendLinien` (wie die Price-Karte, gesynct).
+
+**Wächter:** `check/chartmarker.js` A–F, Gegenprobe (Anordnung aus) rot.

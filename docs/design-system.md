@@ -2194,3 +2194,18 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Monat = Heatmap:** Die Zelle trägt die Farbe des höchsten Impacts (rot High, gelb Medium, grau Low). Die Zahl steht allein in der Mitte und ist überall gleich hoch (`check/kalender.js` H, ±0,5 px). Vergangene Tage: Zahl blass, Farbe voll.
 - **Past = Agenda-Liste** (nur Karte): Wochenkopf, Tageskopf, je Release zwei Zeilen. Oben Uhrzeit + voller Name, darunter **Actual** fett in Beat/Miss-Farbe | *Fc* | *Prev*, Impact als Streifen links. Das Fenster behält die breite Tabelle.
 - **High impact** sitzt in der Past-Karte rechts in der Werkzeugzeile, nicht mehr in der Titelzeile (dort lag er gemessen über dem ⓘ).
+
+## Chart-Marker: Analyse-Marker „Market driver“ + Anordnung (seit 2026-12-02, 848)
+
+- **Inhalt (Nutzer-Regel):** *„wenn du über den australischen Dollar schreibst, dann musst du dich auch auf den australischen Dollar beziehen … nicht die ganze Zeit mit dem Dollar vergleichen.“*
+  - Ein Marker nennt **Nachrichten der Währung selbst** (Zentralbank, eigene Daten, Politik, Risk-on/off). Keine Paar-Kurse (AUD/USD …), kein „vs USD“, keine Tiefs/Hochs, die nur Paar-Stände sind.
+  - Nur **größere Moves** (Korb-Tagesbewegung ≥ ~1,6 × üblich oder mehrtägig). Kleine Datenabweichungen nicht. Eine Rede reicht, wenn sie den Move ausgelöst hat.
+  - Ursache nur **belegt** (Quelle im Marker). Ohne Beleg kein Marker (Regel 4).
+  - Form: Kasten *Ursache → Wirkung*, Bias-Farbe aus Sicht der Währung; Tipp = 1–3 Stichpunkte + Quelle.
+- **Anordnung** (Nutzer: *„nicht die Kerzen überdecken“ · „nicht gegenseitig überdecken“ · „die Striche … sehen“*): `kaestenAnordnen()` in `js/grosschart.js`.
+  - Kein Kasten liegt auf Kerzen, auf einem anderen Kasten, auf der Legende oder auf einem Verbindungsstrich. Kein Strich läuft durch einen fremden Kasten.
+  - Reihenfolge: über den Kerzen → darunter → seitlich versetzt → schmaler (160/120 px) → **Punkt** am Strich (Nutzerwahl, Tipp klappt den Text auf).
+  - Vom Nutzer gezogene Kästen bleiben, wo er sie hinlegte.
+- **Bedienung:** Tipp = Stichpunkte auf/zu, **Doppeltipp = Bearbeitungsfenster** (bearbeiten, löschen), Ziehen = verschieben.
+- **EMA 1D / EMA 4H** im Chart-Kopf: zwei Schalter, derselbe gesyncte Zustand wie die Price-Karte (`abTrendLinien`); im Paar-Chart ausgeblendet.
+- Geprüft von `check/chartmarker.js` (Gegenprobe `--gegenprobe`).

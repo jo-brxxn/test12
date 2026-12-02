@@ -413,3 +413,10 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 ## Checklists (seit 2026-11-25, 822)
 - `checklisten` = `{listeId:{id,name,c,o,t,del?,f:{ordnerId:{id,name,o,t,del?}},q:{frageId:{id,fid,ti,tx,o,t,del?}}}}` im Snapshot (`snap()`), Pflege über `chkRein()`; Abgleich `chkVereinen` je Liste/Ordner/Frage (neuerer Stempel gewinnt, gleich alt → Löschen gewinnt); in `neueFelderBehalten` geschützt; Papierkorb-Arten `chkl`/`chkf`/`chkq`
 - Auf-/Zugeklappt nur Sitzung
+
+## Analyse-Marker (seed `'ce'`, seit 2026-12-02, 848) — nicht im Zustand
+- Quelle `chart_events.json` (Repo; von Claude recherchiert, später Samstags-Routine). `chartEventsEinsetzen()` setzt sie bei jedem `applySeedNoteFlags()` als Notizen mit `seed:'ce'`, `pm`, `tags:['chart','driver']` neu ein. `researchForSnap()` filtert `n.seed`, damit wächst der gespeicherte Stand nicht.
+- Nutzer-Änderungen bleiben:
+  - **verschoben** (`markerVerschieben`) oder **bearbeitet** (`saveResNote`): `seed` entfällt, es entsteht eine eigene Notiz mit **derselben Id**, die den Seed ersetzt.
+  - **gelöscht:** `seedNoteFlags[id].del` bzw. der Lösch-Marker `n:<id>`.
+- Begründung (Nutzer: *„Ist sie dann nicht schnell voll?“*): der Stand liegt bei ~924 KB; volle Notizen hätten ~1 MB/Jahr in jeden Push und jeden Undo-Schritt gebracht.
