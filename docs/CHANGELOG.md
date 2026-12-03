@@ -23972,3 +23972,14 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 **Wächter:**
 - `check/sitzungstag.js` (statisch): A Baustein, B Workflow, C Daten. Die Gegenprobe mit dem alten Stand meldet 20 Befunde.
 - `check/tradechart.js` A–C, Gegenprobe rot.
+
+## 2026-12-03 — Notes-Kategorie (Nachrichten-Mindmap, Designs 1–5), Gameplan + Economy in Insights (VERSION-CHECK-851)
+- **Nutzer:** *„Pack die Kategorien Gameplan und Economy in Insights. Und … eine neue Kategorie …, die Notes heißt … Nachrichten, die man täglich liest … Cyberattacken, wie das Bitcoin, aber auch Banken … Oberthema … Unterthemen … Mindmap … Überschrift … Beschreibung … Bias … Gerät übertragen … 5 Designs … umschaltbaren Knöpfen“*.
+- **Gebaut:**
+  - `js/themen.js` mit Datenmodell je Knoten, Abgleich mit Lösch-Markern, Papierkorb, Undo (über `snap`) und Fenster `mThema` mit Nachfrage bei ungespeicherten Eingaben.
+  - Dazu 5 Designs mit Suche, Bias- und Asset-Filter, Bias-Messbalken je Thema und einer Beispiel-Mindmap (Cyber attack → Bitcoin · Banks · Safe havens).
+- **Beim Bauen gemessen und behoben:**
+  - Design 1: Die dritte Ebene war abgeschnitten (Kästen 236 → 214 px). Die Kastenhöhe richtet sich jetzt nach dem Inhalt, Titel bleiben ungekürzt.
+  - Design 2: Der Titel wurde gekürzt („payment n…“). Bei 390 px ragte ein Kasten über den Rand, lag auf „Banks“ und wurde zur Buchstabenspalte. Jetzt gibt es Umbruch, eine Breite nach Inhalt und eine Entzerrung im Feld.
+- **Wächter:** `check/themen.js` A–E, Gegenprobe rot.
+- **Offen:** Der Nutzer wählt ein Design. Danach entfallen Schalter und die übrigen vier.

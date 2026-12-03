@@ -31,6 +31,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
+import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
 import {AI_MARKEN,aiMarkeMono} from './marken-icons.js';
@@ -6009,7 +6010,7 @@ function researchForSnap(){
 // (VERSION-CHECK-484): was ohnehin im Code oder im Feed steht, gehoert nicht
 // zusaetzlich auf das Geraet.
 const SNAP_REPLACER=(k,v)=>k==='chartHist'?undefined:v;
-function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten},SNAP_REPLACER);}
+function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen},SNAP_REPLACER);}
 // Banner-Quittungen der Zentralbank-Karte: nur Waehrung -> Datum, alles andere faellt raus.
 function zbEntscheidRein(v){
   const o={};
@@ -6253,7 +6254,7 @@ function applySnapRoh(s){const d=sanitizeSnapIds(JSON.parse(s));
   // haette die veralteten Indikatoren ueber Cloud-Sync/Undo-Redo/Import daher
   // nie bereinigt bekommen - dieselbe Bug-Klasse wie ensureBuiltinSyms() oben.
   (syms||[]).forEach(sy=>migrateRubInds(sy.rubrics,sy));
-  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
+  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));thSetzeAlle(_mergeSync?thVereinen(themen,d.themen):('themen' in d?d.themen:themen));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
 // Markiert "der Nutzer hat gerade selbst editiert" OHNE pushU()s Stack-
 // Mutation (uStack.push+Cap+rStack-Reset) - fuer Undo/Redo selbst, die die
 // Stacks bereits direkt verwalten. Ohne diese Markierung erkannte weder
@@ -6452,6 +6453,7 @@ function trashEntryLabel(t){
   if(t.kind==='gphist'){const e=t.data.e||{};return(t.data.asset||'')+' · '+(e.th||'Gameplan').slice(0,80);}
   if(t.kind==='econth')return ecThLabel(t.data);
   if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq')return chkLabel(t.kind,t.data);
+  if(t.kind==='thema')return thLabel(t.data);
   if(t.kind==='dslot')return dsLabel(t.data);
   const d=t.data;
   switch(t.kind){
@@ -6521,6 +6523,7 @@ function restoreTrashItem(id){
   if(t.kind==='gphist'){gpHistZurueck(t.data);}
   else if(t.kind==='econth'){ecThZurueck(t.data);}
   else if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq'){chkZurueck(t.kind,t.data);}
+  else if(t.kind==='thema'){thZurueck(t.data);}
   else if(t.kind==='dslot'){dsZurueck(t.data);}
   else if(['trade','calev','pair','watch','palert','ealert','sym','rub','ind','widget'].includes(t.kind)){
     if(!trashZurueck(t)){alert('Could not restore this item - its place no longer exists.');return;}
@@ -6849,7 +6852,7 @@ function loadState(){
       // Wert ist gespeichert, kommt aber nie an. Genau so ging der Test
       // 2026-09-07 aus (angepinnte Seed-Notiz nach dem Neuladen ohne Pin).
       btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};
-      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);chkSetzeAlle(d.checklisten);
+      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);chkSetzeAlle(d.checklisten);thSetzeAlle(d.themen);
       seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};
       eventAlerts=pruneEventAlerts(d.eventAlerts||[]);
       priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];
@@ -7430,7 +7433,7 @@ function neueFelderBehalten(fremd,lokal){
   // notizOrdner: Notes-Ordner mit Mindmap (seit 2026-11-23, 813).
   // checklisten: Kategorie Checklists (seit 2026-11-25, 822).
   // dataSlots: Speicherplaetze der Data-Seite (seit 2026-11-22, 805).
-  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
+  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten','themen'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
   // Makro-Einstufungen und ihr Verlauf (614-619; seit 620 ohne Oberflaeche, die
   // gespeicherten bleiben erhalten): researchAnalysis[ccy][karte].tags/.hist
   const fa=fremd.researchAnalysis,la=lokal.researchAnalysis;
@@ -8061,6 +8064,8 @@ const MODAL_GUARD_TABELLE={
   mChkListe:{felder:['chkLName'],extra:()=>chkListeZustand(),save:()=>CHK_WINDOW.chkListeSpeichern(),was:'This list'},
   mChkOrdner:{felder:['chkOName'],save:()=>CHK_WINDOW.chkOrdnerSpeichern(),was:'This folder name'},
   mChkFrage:{felder:['chkQTi','chkQTx'],extra:()=>chkFrageZustand(),save:()=>CHK_WINDOW.chkFrageSpeichern(),was:'This question'},
+  // Notes (851): Eintrag (Titel, Beschreibung, Datum, Quelle, Pin + Bias/Assets/Eltern/Wichtig als Zustand).
+  mThema:{felder:['thTi','thTx','thD','thSrc','thPin'],extra:()=>thZustand(),save:()=>TH_WINDOW.thSpeichern(),was:'This note'},
   // Notes-Ordner (813): Punkt (Titel, Inhalt + Bias/Ast/Ordner als Zustand) und Ordnername.
   mNoPunkt:{felder:['noPtTi','noPtTx'],extra:()=>punktZustand(),save:()=>ORDNER_WINDOW.punktSpeichern(),was:'This point'},
   mNoName:{felder:['noNameIn'],save:()=>ORDNER_WINDOW.ordnerNameSpeichern(),was:'This folder name'},
@@ -26933,9 +26938,17 @@ function tabStacksOhneEntfernte(ts){
       ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
     if(ziel){const i=ziel.members.indexOf('regime');i>=0?ziel.members.splice(i+1,0,'charts'):ziel.members.push('charts');weg=true;}
   }
+  // Gameplan + Economy (2026-12-03, Nutzer: "Pack die Kategorien Gameplan und Economy in Insights") ans Ende
+  // des Stapels mit Charts (sonst News/Analyse-Stapel) - beim Laden, Cloud-Pull und Import.
+  ['gameplan','econ'].forEach(tid=>{
+    if(!Array.isArray(ts)||!ts.length||ts.some(st=>st&&Array.isArray(st.members)&&st.members.includes(tid)))return;
+    const ziel=ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('charts'))||ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('news'))
+      ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
+    if(ziel){ziel.members.push(tid);weg=true;}
+  });
   return weg;
 }
-const PAGE_IDS={charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',notes:'pgNotes'};
+const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',notes:'pgNotes'};
 // ── Tab-Leiste mit Stapeln (Gruppen) ───────────────────────────────
 // Reihenfolge + Definition aller Kategorien. FX und Non-FX sind seit
 // 2026-08-03 EIN gemeinsamer Tab (Nutzer-Wunsch "die beiden Kategorien
@@ -26946,7 +26959,9 @@ const PAGE_IDS={charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',
 // Kategorie ueber Dashboard").
 // 2026-11-25 (Nutzer): "links in der Leiste ... die Kategorie Trash wegkommt. Die soll nur in den Einstellungen
 // oeffnbar sein" -> 'notes' (Trash) steht nicht mehr in der Leiste (Seite bleibt, Knopf in mCloud), neu 'chk'.
-const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','gameplan','econ','journal','cal','chk'];
+// 2026-12-03 (Nutzer): "Pack die Kategorien Gameplan und Economy in Insights" + neue Kategorie Notes ('notiz', Schluessel
+// 'notes' gehoert seit 755 dem Papierkorb) direkt nach dem Journal.
+const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','gameplan','econ','journal','notiz','cal','chk'];
 const TABS={
   dash:{label:'Dashboard',tab:'dash'},
   // Label 2026-08-03 von 'FX' auf 'Assets' umbenannt (Nutzer-Wunsch, per Foto):
@@ -26983,6 +26998,8 @@ const TABS={
   // Economy Map (Nutzer 2026-11-21, Orbit): eigener Eintrag nach dem Gameplan, in keinem Stapel.
   econ:{label:'Economy',tab:'econ'},   // Seitenleiste einzeilig (designregeln D); Seitentitel bleibt "Economy Map"
   journal:{label:'Journal',tab:'journal'},
+  // Notes (Nutzer 2026-12-03): taegliches Nachrichten-Log als Mindmap, js/themen.js
+  notiz:{label:'Notes',tab:'notiz'},
   cal:{label:'Calendar',tab:'cal'},
   chk:{label:'Checklists',tab:'chk'},
   // Label 2026-08-02 von 'Notes' auf 'Research' umbenannt, 2026-09-19 auf
@@ -27053,7 +27070,7 @@ function loadTabStacks(){
     }
     return;}}catch(e){}
   // Standard: die Analyse-Kategorien im Stapel "Insights" buendeln.
-  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts']}];
+  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts','gameplan','econ']}];
   try{localStorage.setItem(TABSTACKS_KEY,JSON.stringify(tabStacks));}catch(e){} // Default nur lokal, kein Sync-Anstoss
 }
 function saveTabStacks(){
@@ -27096,6 +27113,7 @@ const TAB_ICONS={
   watch:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   gameplan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   econ:'<circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.3" r="1.6"/>',
+  notiz:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M8.6 12h7.2M8.2 10.6l7.6-4.6M8.2 13.4l7.6 4.6"/>',
   chk:'<polyline points="3 6 4.6 7.6 7.4 4.8"/><polyline points="3 12 4.6 13.6 7.4 10.8"/><polyline points="3 18 4.6 19.6 7.4 16.8"/><line x1="11" y1="6" x2="21" y2="6"/><line x1="11" y1="12" x2="21" y2="12"/><line x1="11" y1="18" x2="21" y2="18"/>',
   journal:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>',
   cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
@@ -27416,6 +27434,7 @@ function showTab(tab,btn,fxMode){
   else if(tab==='gameplan')renderGameplan();
   else if(tab==='econ')renderEcon();
   else if(tab==='chk')renderChecklisten();
+  else if(tab==='notiz')renderThemen();
   else if(tab==='journal')renderJournal();
   else if(tab==='cal')renderCalendar();
   else if(tab==='notes')rerenderNotesHost();
@@ -27438,6 +27457,7 @@ function rerender(){sprungLog('rerender');
   else if(curPage==='gameplan')renderGameplan();
   else if(curPage==='econ')renderEcon();
   else if(curPage==='chk')renderChecklisten();
+  else if(curPage==='notiz')renderThemen();
   else if(curPage==='journal')renderJournal();
   else if(curPage==='cal')renderCalendar();
   else if(curPage==='notes')rerenderNotesHost();
@@ -28128,6 +28148,7 @@ try{sprungtestStart();}catch(e){}
 // Notes-Ordner (813).
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
+try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
   preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,

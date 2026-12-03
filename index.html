@@ -8470,6 +8470,132 @@ html:not([data-fx-theme]) :is(.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.abc-cal,.r
 #pageArea :is(.db-ev-list,.nb-list,.mv-list,.hl-list,.cal-scroll,.gp2-l,.abc-day-list,.ab-nt-list,.aqn-list,.histp,.calp).ks-mehr:not(.ov *):not(.ks-an){cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
 .ab-scoreline .ab-scoreline-go{margin-left:auto}
 .ab-scoreline .ab-scoreline-go .ab-goto{margin:0;padding:0}
+
+/* ── NOTES: Nachrichten-Mindmap, 5 Designs (Nutzer 2026-12-03, 851, js/themen.js) ── */
+.th-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.th-suche{flex:1 1 220px;min-width:160px;height:34px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--t0);padding:0 14px;font:500 var(--fs-sm)/1 var(--ff-text)}
+.th-suche:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.th-design{margin-left:auto}.th-design b{font-family:var(--ff-num);margin-right:3px}
+.th-stats{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 12px;font:500 var(--fs-xs)/1.3 var(--ff-text);color:var(--t2)}
+.th-stats b{color:var(--t0);font-family:var(--ff-num)}
+.th-stat-b{display:inline-flex;align-items:center;gap:6px}
+.th-meter{display:inline-flex;width:64px;height:6px;border-radius:99px;overflow:hidden;background:var(--bg3);flex:none;vertical-align:middle}
+.th-meter i{display:block;height:100%}
+.th-as{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);font:700 var(--fs-2xs)/1 var(--ff-num);cursor:pointer;white-space:nowrap}
+.th-as.on{background:var(--ui-act);border-color:var(--ui-act);color:var(--ui-act-fg)}
+.th-as-filter{height:28px}
+.th-as-mehr{font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t3)}
+.th-bp{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+.th-hi{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--t0);background:var(--bg3);border:1px dashed var(--t3)}
+.th-src{display:inline-flex;align-items:center;gap:4px;font:600 var(--fs-xs)/1 var(--ff-text);color:var(--accent);text-decoration:none}
+.th-leer{padding:10px 2px;color:var(--t3);font-size:var(--fs-sm)}
+.th-leise{color:var(--t3)}
+.th-plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--accent);cursor:pointer;flex:none}
+@media(hover:hover){.th-plus:hover{background:var(--accent);color:#fff;border-color:var(--accent)}}
+.treffer{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)!important}
+/* Start */
+.th-pk{margin:2px 0 12px 18px;padding:0;color:var(--t1);font-size:var(--fs-sm);line-height:1.7}
+.th-vorlagen{display:flex;flex-wrap:wrap;gap:10px}
+.th-vl{flex:1 1 220px;display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:var(--r);border:1px solid var(--bd);border-left:4px solid var(--accent);background:var(--bg2);cursor:pointer;color:var(--t0)}
+.th-vl b{font:700 var(--fs-base)/1.2 var(--ff-text)}.th-vl span{font-size:var(--fs-xs);color:var(--t2)}.th-vl.leer{border-left-style:dashed;border-left-color:var(--t3)}
+/* Themenliste links (Design 1 + 3) */
+.th-d1,.th-d3{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:820px){.th-d1,.th-d3{grid-template-columns:1fr}}
+.th-liste{display:flex;flex-direction:column;gap:6px}
+.th-li{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px 12px;border-radius:var(--r);border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--card);cursor:pointer;color:var(--t0)}
+.th-li.on{border-color:var(--ui-act);border-left-color:var(--c);box-shadow:0 0 0 1px var(--ui-act)}
+.th-li-t{display:flex;align-items:center;gap:5px;font:700 var(--fs-sm)/1.25 var(--ff-text);overflow-wrap:anywhere}
+.th-li-m{display:flex;align-items:center;gap:8px}.th-li-m i{font-size:var(--fs-2xs);color:var(--t3);font-style:normal}
+.th-flaeche{min-width:0}
+.th-dk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+.th-dk-t{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.th-dk-t .ab-tile-t{overflow-wrap:anywhere}
+.th-dk-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.th-dk-m{display:inline-flex;align-items:center;gap:6px}.th-dk-m i{font-size:var(--fs-2xs);color:var(--t3);font-style:normal}
+/* Design 1: Mindmap */
+.th-map-scroll{overflow:auto;overscroll-behavior:contain;padding:4px 18px 8px 4px;margin:0 -4px}
+.th-map{position:relative}
+.th-map-svg{position:absolute;left:0;top:0;pointer-events:none}
+.th-map-svg path{fill:none;stroke-width:2.2;opacity:.7}
+.th-kn{position:absolute;display:flex;flex-direction:column;gap:3px;padding:8px 12px 8px 11px;border-radius:12px;border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--card);box-shadow:0 2px 10px rgba(20,30,50,.07);cursor:pointer;box-sizing:border-box}
+.th-kn.wurzel{background:color-mix(in srgb,var(--c) 9%,var(--card));border-color:color-mix(in srgb,var(--c) 45%,var(--bd))}
+.th-kn-t{display:flex;align-items:flex-start;gap:5px;font:700 var(--fs-sm)/1.25 var(--ff-text);color:var(--t0);overflow-wrap:anywhere}
+.th-kn-x{font:500 var(--fs-2xs)/1.35 var(--ff-text);color:var(--t2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.th-kn-f{margin-top:auto;display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;padding-right:10px}
+.th-kn-d{margin-left:auto;font:600 var(--fs-2xs)/1 var(--ff-num);color:var(--t3);white-space:nowrap}
+.th-kn>.th-plus{position:absolute;right:-14px;top:50%;transform:translateY(-50%);box-shadow:0 1px 4px rgba(20,30,50,.12)}
+.th-zu{flex:none;height:22px;min-width:26px;padding:0 7px;border-radius:99px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);font:700 var(--fs-2xs)/1 var(--ff-num);cursor:pointer}
+.th-stern{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;margin-top:5px}
+/* Design 2: Radial */
+.th-rw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.th-rw-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--card);color:var(--t0);font:700 var(--fs-sm)/1 var(--ff-text);cursor:pointer}
+.th-rw-b i{font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t3);font-style:normal}
+.th-rw-b.on{background:var(--ui-act);border-color:var(--ui-act);color:var(--ui-act-fg)}.th-rw-b.on i{color:var(--ui-act-fg)}
+.th-rad-zeile{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
+@media(max-width:900px){.th-rad-zeile{grid-template-columns:1fr}}
+.th-rad-k{min-width:0;padding:6px}
+.th-rad{position:relative;width:100%;overflow:hidden;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 6%,transparent) 0,transparent 62%)}
+.th-rad-svg{position:absolute;left:0;top:0}.th-rad-svg path{fill:none;opacity:.6}
+.th-rk{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:min(170px,34vw);min-height:28px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--c);background:var(--card);color:var(--t0);font:700 var(--fs-xs)/1.2 var(--ff-text);cursor:pointer;white-space:normal;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 8px rgba(20,30,50,.08)}
+.th-rk0{min-height:40px;max-width:min(220px,46vw);padding:8px 16px;font-size:var(--fs-sm);background:color-mix(in srgb,var(--c) 14%,var(--card));border-width:2px}
+.th-rk1{min-height:34px}.th-rk2{font-weight:600;max-width:min(140px,30vw)}
+.th-rk.on{background:var(--ui-act);color:var(--ui-act-fg);border-color:var(--ui-act)}
+.th-rk-n{position:absolute;transform:translate(-50%,0);font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t3)}
+.th-det .ab-tile-t{overflow-wrap:anywhere}
+.th-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:-4px 0 8px;font-size:var(--fs-xs);color:var(--t3)}
+.th-pfad button{border:0;background:none;padding:0;color:var(--accent);font:600 var(--fs-xs)/1.3 var(--ff-text);cursor:pointer}
+.th-det-m{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.th-det-d{font:600 var(--fs-xs)/1 var(--ff-num);color:var(--t2)}
+.th-det-x{white-space:pre-wrap;font-size:var(--fs-sm);line-height:1.55;color:var(--t1);margin-bottom:10px;overflow-wrap:anywhere}
+.th-det-as{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.th-det-k{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.th-det-kt{font:700 var(--fs-2xs)/1 var(--ff-text);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
+.th-det-ki{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:6px 10px;border-radius:8px;border:1px solid var(--bd);border-left:3px solid var(--c);background:var(--bg2);cursor:pointer;color:var(--t0);text-align:left}
+.th-det-ki b{font:600 var(--fs-sm)/1.25 var(--ff-text)}.th-det-ki i{font-size:var(--fs-2xs);color:var(--c);font-style:normal;font-weight:700}
+.th-det-btn{display:flex;gap:8px;justify-content:flex-end}
+/* Design 3: Gliederung */
+.th-ol-baum{display:flex;flex-direction:column}
+.th-ol{position:relative;padding-left:calc(var(--t) * 22px)}
+.th-ol-z{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border-radius:8px;cursor:pointer}
+@media(hover:hover){.th-ol-z:hover{background:var(--bg2)}}
+.th-ol-pf{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:6px;background:none;color:var(--t2);cursor:pointer;flex:none;transition:transform .15s}
+.th-ol-pf.zu{transform:rotate(-90deg)}.th-ol-pf.leer{visibility:hidden}
+.th-ol-dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.th-ol-t{font:700 var(--fs-sm)/1.3 var(--ff-text);color:var(--t0);overflow-wrap:anywhere;min-width:0}
+.th-ol>.th-ol-z .th-ol-t{font-size:var(--fs-base)}
+.th-ol-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.th-ol-r>i{font:600 var(--fs-2xs)/1 var(--ff-num);color:var(--t3);font-style:normal;white-space:nowrap}
+.th-ol-x{margin:-2px 8px 6px 62px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:pre-wrap;font-size:var(--fs-xs);line-height:1.5;color:var(--t2);overflow-wrap:anywhere}
+/* Design 4: Karten */
+.th-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;align-items:start}
+.th-karte{border-top:4px solid var(--c)!important;display:flex;flex-direction:column;gap:10px}
+.th-karte .ab-tile-hd{margin-bottom:0}.th-karte .ab-tile-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:5px}
+.th-mini{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);cursor:pointer}
+.th-k-m{display:flex;align-items:center;gap:8px;font-size:var(--fs-2xs);color:var(--t2)}.th-k-m .th-meter{width:110px;height:8px}
+.th-k-x{font-size:var(--fs-sm);line-height:1.5;color:var(--t1);white-space:pre-wrap;overflow-wrap:anywhere}
+.th-k-l{display:flex;flex-direction:column;gap:4px}
+.th-k-z{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);cursor:pointer;text-align:left;color:var(--t0)}
+.th-k-dot{width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:4px;flex:none}
+.th-k-zt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.th-k-zt b{font:700 var(--fs-sm)/1.25 var(--ff-text);overflow-wrap:anywhere}.th-k-zt i{font-size:var(--fs-2xs);color:var(--t2);font-style:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.th-k-zr{display:flex;align-items:center;gap:5px;font:600 var(--fs-2xs)/1.3 var(--ff-num);color:var(--t3);white-space:nowrap}.th-k-zr em{font-style:normal;color:var(--accent)}
+.th-k-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.th-k-as{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}.th-k-add{margin-left:auto}
+.th-k-u{font-size:var(--fs-2xs);color:var(--t3);margin-top:-4px}
+.th-karte-neu{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:var(--r);border:2px dashed var(--bd);background:none;color:var(--t2);font:700 var(--fs-sm)/1 var(--ff-text);cursor:pointer}
+/* Design 5: Zeitleiste */
+.th-tag{margin-bottom:6px}
+.th-tag-hd{display:flex;align-items:center;gap:10px;padding:8px 2px 6px;border-bottom:1px solid var(--bd);margin-bottom:6px;font-size:var(--fs-xs);color:var(--t2)}
+.th-tag-hd b{font:800 var(--fs-xs)/1 var(--ff-text);letter-spacing:.06em;text-transform:uppercase;color:var(--t0)}.th-tag-hd .th-meter{margin-left:auto}
+.th-ev{position:relative;display:flex;gap:12px;padding:8px 6px 10px 6px;border-radius:8px;cursor:pointer}
+@media(hover:hover){.th-ev:hover{background:var(--bg2)}}
+.th-ev::before{content:"";position:absolute;left:11px;top:22px;bottom:-6px;width:2px;background:var(--bd)}
+.th-ev:last-child::before{display:none}
+.th-ev-dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);margin-top:4px;flex:none;position:relative;z-index:1}
+.th-ev-i{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.th-ev-p{font:700 var(--fs-2xs)/1.2 var(--ff-text);letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.th-ev-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.th-ev-t b{font:700 var(--fs-base)/1.3 var(--ff-text);color:var(--t0);overflow-wrap:anywhere}
+.th-ev-x{font-size:var(--fs-sm);line-height:1.5;color:var(--t1);white-space:pre-wrap;overflow-wrap:anywhere}
+.th-ev-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* Fenster */
+.th-ta{min-height:120px;resize:vertical}
+.th-ed-as{display:flex;flex-direction:column;gap:6px}.th-ed-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;align-items:center;font-size:var(--fs-xs)}
+.th-ed-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.th-ed-2{grid-template-columns:1fr}}
+.th-ed-chk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:var(--fs-sm);color:var(--t1)}.th-ed-chk label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -8557,11 +8683,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-850 - Prices dated by trading session like TradingView, trade chart up to today"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-851 - Notes category (news mind map, designs 1-5), Gameplan + Economy in Insights"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-850</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-851</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -8716,6 +8842,14 @@ window.fxLogoSvg=function(art){
     <div class="pg-titel">Gameplan</div><div class="pg-sub">One plan per asset &middot; <b>bias</b>, thesis, <b>entry</b> and <b>break</b> &middot; next high-impact events &middot; watchlist pinned on top</div>
   </div>
   <div id="gameplanBody"></div>
+</div>
+<!-- PAGE: NOTES (Nutzer 2026-12-03: taegliches Nachrichten-Log als Mindmap - Oberthema, Unterthemen,
+     Titel/Beschreibung/Bias, 5 Designs zum Umschalten; Aufbau in renderThemen(), js/themen.js) -->
+<div class="pc" id="pgNotiz" style="display:none">
+  <div style="margin-bottom:11px">
+    <div class="pg-titel">Notes</div><div class="pg-sub">Your <b>daily news map</b> &middot; a <b>topic</b> with as many <b>subtopics</b> as you need &middot; title, description, bias, linked assets</div>
+  </div>
+  <div id="notizBody"></div>
 </div>
 <!-- PAGE: CHECKLISTS (Nutzer 2026-11-25: Listen mit Ordnern und Fragen als Routine; Aufbau in
      renderChecklisten(), js/checklisten.js) -->
@@ -9218,6 +9352,25 @@ window.fxLogoSvg=function(art){
     <label class="dm-lbl" for="chkQOrd">Folder</label>
     <select class="m-inp" id="chkQOrd" data-nativ></select>
     <div class="m-btns"><button class="btn" id="chkQDel" style="margin-right:auto" onclick="chkFrageLoeschen()" hidden>Delete</button><button class="btn" onclick="closeMGuarded('mChkFrage')">Cancel</button><button class="btn g" onclick="chkFrageSpeichern()">Save</button></div>
+  </div>
+</div>
+<div class="ov" id="mThema" style="display:none">
+  <div class="modal th-modal" style="max-width:560px">
+    <h3 id="thTitel">New topic</h3>
+    <label class="dm-lbl" for="thTi">Title</label>
+    <input class="m-inp" id="thTi" maxlength="140" placeholder="e.g. Cyber attack on payment networks" onkeydown="if(event.key==='Enter')thSpeichern()">
+    <label class="dm-lbl" for="thTx">Description</label>
+    <textarea class="m-inp th-ta" id="thTx" maxlength="6000" placeholder="What happened · why it matters · what to watch"></textarea>
+    <span class="dm-lbl">Bias</span>
+    <div class="no-seg zp" role="group" id="thBias"><button type="button" data-v="bull" class="b-bull" onclick="thEdBias('bull')">Bullish</button><button type="button" data-v="neu" onclick="thEdBias('neu')">Neutral</button><button type="button" data-v="bear" class="b-bear" onclick="thEdBias('bear')">Bearish</button></div>
+    <label class="dm-lbl" for="thPar">Belongs to</label>
+    <select class="m-inp" id="thPar" data-nativ onchange="thParWechsel()"></select>
+    <span class="dm-lbl">Linked assets</span>
+    <div class="th-ed-as"><div class="th-ed-chips" id="thAs"></div><select class="m-inp th-as-sel" id="thAsWahl" data-nativ onchange="thEdAssetDazu(this)" aria-label="Add an asset"></select></div>
+    <div class="th-ed-2"><div><label class="dm-lbl" for="thD">News date</label><input class="m-inp" id="thD" type="date"></div>
+      <div><label class="dm-lbl" for="thSrc">Source link</label><input class="m-inp" id="thSrc" type="url" maxlength="500" placeholder="https://…"></div></div>
+    <div class="th-ed-chk"><label><input type="checkbox" id="thHi"> Mark as important</label><label id="thPinWrap"><input type="checkbox" id="thPin"> Pin topic to the top</label></div>
+    <div class="m-btns"><button class="btn" id="thDel" style="margin-right:auto" onclick="thLoeschen()" hidden>Delete</button><button class="btn" onclick="closeMGuarded('mThema')">Cancel</button><button class="btn g" onclick="thSpeichern()">Save</button></div>
   </div>
 </div>
 <div class="ov" id="mNoPunkt" style="display:none">

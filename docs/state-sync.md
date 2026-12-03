@@ -420,3 +420,13 @@ in `seedNoteFlags` — winzig, aber gespeichert.
   - **verschoben** (`markerVerschieben`) oder **bearbeitet** (`saveResNote`): `seed` entfällt, es entsteht eine eigene Notiz mit **derselben Id**, die den Seed ersetzt.
   - **gelöscht:** `seedNoteFlags[id].del` bzw. der Lösch-Marker `n:<id>`.
 - Begründung (Nutzer: *„Ist sie dann nicht schnell voll?“*): der Stand liegt bei ~924 KB; volle Notizen hätten ~1 MB/Jahr in jeden Push und jeden Undo-Schritt gebracht.
+
+## Notes – Nachrichten-Mindmap (seit 2026-12-03, 851)
+- `themen` im Snapshot: `{id:{id,par,ti,tx,b,a[],d,src,pin,hi,c,t,del?}}` (`js/themen.js`, `thRein`)
+  - `par` = Eltern, `null` = Oberthema; `a` = verknüpfte Assets; `d` = Tag der Nachricht; `src` = Quelle
+  - `pin` = Thema oben; `hi` = wichtig; `c` = angelegt; `t` = letzte Änderung
+- Abgleich `thVereinen` **je Knoten** nach neuerem `t`; gleich alt → Löschen gewinnt. Gelöschtes bleibt als Marker `{del}`.
+- Ist der Eltern-Knoten gelöscht, das Kind aber nicht (Abgleich-Rand), wird das Kind als Oberthema gezeigt. Es geht also nichts verloren.
+- Papierkorb-Art `thema` (Knoten samt Unterthemen); in `neueFelderBehalten` geschützt.
+- Nur Sitzung: Design 1–5, Suche, Filter, gewähltes Thema, Zugeklapptes.
+- Wächter `check/themen.js`.

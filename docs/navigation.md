@@ -1796,3 +1796,11 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Farben: Stress/Angst = Rot, Ruhe = Blau; bei AUD/JPY umgekehrt (hoch = risk-on = Blau)
 - Auswahl und Zeitraum nur Sitzung; Wächter `check/risiko.js`
 - **Seit 843 (2026-11-30) nur VIX** (Nutzer: *„Setz am Dashboard den vix also Risk Indikator um“* → Rückfrage *„Karte zeigt nur VIX“*): keine Auswahl mehr; Kopfzeile *VIX · S&P 500 fear gauge* + Zeitraum; `tools/risiko.mjs` holt nur noch den VIX (Datei ~50 KB statt ~400 KB). Quellen der übrigen sieben Reihen stehen in `docs/data-sources.md`, falls sie zurückkommen
+
+## Notes – Nachrichten-Mindmap (seit 2026-12-03, 851) — Seite `pgNotiz`, Tab `notiz`
+- **Nutzer:** *„eine neue Kategorie … Notes … Nachrichten, die man täglich liest, dort festzuhalten … ein Oberthema und dazu ganz viele Unterthemen … eine Art Mindmap … Überschrift … Beschreibung … Bias … 5 Designs … umschaltbaren Knöpfen“*
+- **Leiste:** eigener Eintrag nach dem Journal. Der Schlüssel `notes` gehört seit 755 dem Papierkorb, deshalb `notiz`.
+- **Eintrag:** Titel, Beschreibung, Bias, „Belongs to“ (Eltern, beliebig tief), verknüpfte Assets, Datum der Nachricht, Quellen-Link, *Important*, *Pin topic* (nur Oberthema).
+- **Leiste der Seite:** New topic · Suche (Titel/Text/Assets) · Bias-Filter · Asset-Filter (Chip antippen) · Design 1–5 · Zahlen (Themen, Unterthemen, heute neu, Gesamt-Bias).
+- **Designs (zur Auswahl, Nutzer entscheidet):** 1 Map (Baum links→rechts) · 2 Radial (Ring + Detail rechts) · 3 Outline (aufklappbarer Baum) · 4 Cards (Karte je Thema) · 5 Timeline (Tageslog).
+- **Gameplan + Economy** liegen seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*). Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).
