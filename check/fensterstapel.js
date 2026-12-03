@@ -7,6 +7,7 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 //   A) Vollbild-Chart offen, Doppeltipp-Weg (openResNote) -> Notizfenster oben (elementFromPoint)
 //   B) JEDES .ov-Fenster, ueber dem Vollbild-Chart geoeffnet, liegt oben (und umgekehrt)
 //   C) erneutes openM auf ein offenes Fenster laesst den Zaehler nicht wachsen; alles zu -> wieder 200
+//   E) Escape schliesst das oberste Fenster (nicht das letzte im HTML)
 //   D) die Nachfrage "ungespeichert" (mUnsaved) bleibt ueber allem
 // --gegenprobe: ovNachOben ausgebaut (Route) -> A/B rot.
 const {chromium}=require(PW);
@@ -37,6 +38,11 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
     openM('mPreisGross');openM('mResNote');const z1=document.getElementById('mResNote').style.zIndex;for(let i=0;i<50;i++)openM('mResNote');
     if(document.getElementById('mResNote').style.zIndex!==z1)F.push(`C: erneutes openM laesst den Zaehler wachsen (${z1} -> ${document.getElementById('mResNote').style.zIndex})`);
     closeM('mResNote');closeM('mPreisGross');openM('mResNote');if(document.getElementById('mResNote').style.zIndex!=='201')F.push('C: alles zu, aber der Zaehler beginnt nicht wieder bei 201 ('+document.getElementById('mResNote').style.zIndex+')');
+    // E (851) Escape schliesst das OBERSTE Fenster, nicht das letzte im HTML
+    openM('mPreisGross');openM('mResNote');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+    if(document.getElementById('mResNote').style.display==='flex'||document.getElementById('mPreisGross').style.display!=='flex')F.push('E: Escape schliesst nicht das oberste Fenster (Notizfenster ueber dem Vollbild-Chart)');
+    try{document.getElementById('mUnsaved').style.display='none';}catch(e){}
+    allesZu();
     // D
     openM('mUnsaved');if(!oben('mUnsaved'))F.push('D: mUnsaved liegt nicht ueber allem');
     allesZu();

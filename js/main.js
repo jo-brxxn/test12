@@ -8179,13 +8179,15 @@ addEventListener('resize',nivBald);
 // Steht die Nachfrage offen, fuehrt Escape zurueck ins Fenster (der
 // harmlose Weg, wie der Klick neben die Nachfrage).
 const ESC_MODALS=['mAddSym','mAssetCfg','mHist','mAddPair','mRename','mDelSym','mInfo','mCloud','mRateWatch','mIndLink','mBackup','mTrash',
-  'mPinHist','mGpHist','mResNote','mPriceAlert','mEvtAlert','mEvtAlertCustom','mTrade','mTradeGp','mTradeView','mTradeDay','mTradeClose','mNotesOrdner','mNoPunkt','mNoName','mChkListe','mChkOrdner','mChkFrage','mPreisGross','mGcMark'];
+  'mPinHist','mGpHist','mResNote','mPriceAlert','mEvtAlert','mEvtAlertCustom','mTrade','mTradeGp','mTradeView','mTradeDay','mTradeClose','mNotesOrdner','mNoPunkt','mNoName','mChkListe','mChkOrdner','mChkFrage','mThema','mPreisGross','mGcMark'];
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   const nf=document.getElementById('mUnsaved');
   if(nf&&nf.style.display!=='none'){unsavedKeepEditing();return;}
   const offen=[...document.querySelectorAll('.ov')].filter(o=>ESC_MODALS.includes(o.id)&&o.style.display!=='none');
-  if(offen.length)closeMGuarded(offen[offen.length-1].id);
+  // Oberstes = hoechste Ebene (ovNachOben, 849), nicht das letzte im HTML - sonst schloss Escape bei offenem
+  // Notizfenster ueber dem Vollbild-Chart das Chart darunter (gefunden 2026-12-03, Fehlerklasse 849).
+  if(offen.length){offen.sort((a,b)=>(+a.style.zIndex||200)-(+b.style.zIndex||200));closeMGuarded(offen[offen.length-1].id);}
 });
 
 // ══ SIDEBAR ════════════════════════════════════════════════════════

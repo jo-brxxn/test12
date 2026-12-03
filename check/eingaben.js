@@ -72,6 +72,7 @@ const OEFFNER = {
   mChkListe: [`(showTab('chk'),chkListeAuf(null))`],
   mChkOrdner: [`(showTab('chk'),chkVorlage('entry'),chkOrdnerNeu(Object.keys(JSON.parse(snap()).checklisten).pop()))`],
   mChkFrage: [`(showTab('chk'),chkVorlage('entry'),chkFrageNeu(Object.keys(JSON.parse(snap()).checklisten).pop(),null))`],
+  mThema: [`(showTab('notiz'),thNeu(null))`],
   mResNote: [
     `newResNoteIn('USD','')`,                    // Asset-Seite "+ New note"
     `newResNoteForAsset('USD')`,                 // Watchlist + Pinned notes
