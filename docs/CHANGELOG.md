@@ -23983,3 +23983,19 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
   - Design 2: Der Titel wurde gekürzt („payment n…“). Bei 390 px ragte ein Kasten über den Rand, lag auf „Banks“ und wurde zur Buchstabenspalte. Jetzt gibt es Umbruch, eine Breite nach Inhalt und eine Entzerrung im Feld.
 - **Wächter:** `check/themen.js` A–E, Gegenprobe rot.
 - **Offen:** Der Nutzer wählt ein Design. Danach entfallen Schalter und die übrigen vier.
+
+## 2026-12-03 — Notes: Karten + aufklappbare Mindmap, keine Zähl-Leisten (VERSION-CHECK-852)
+- **Nutzer (Foto Design 4):**
+  - *„Design Nummer 4 [spricht mich] am meisten an“*
+  - *„diese Leisten. Bau die nicht ein … entfernen die komplett“*
+  - *„maximal eine Zeile … von der Beschreibung und dann kommt Punkt“*
+  - *„wenn man auf eine Karte draufdrückt … Mindmaps ausklappen … nicht von links nach rechts …, sondern von oben nach unten“*
+- **Umgesetzt:**
+  - Designs 1, 2, 3, 5 und der Schalter entfernt.
+  - Zähl-Leisten und Statistikzeile (Themen, Unterthemen, heute neu, Overall) entfernt.
+  - Beschreibung eingeklappt einzeilig.
+  - Tipp auf die Karte klappt sie zur Mindmap oben→unten auf.
+- **Gemessen beim Bauen:**
+  - Ein klassischer Baum oben→unten wurde bei 7 Stichpunkten 1 500 px breit, auf einem iPad mit 1 000 px. Das Thema stand außerhalb, die Breite war nicht genutzt. Jetzt Äste als Spalten mit Umbruch.
+  - Gebogene Linien zur 2. Reihe liefen hinter Kästen, auf dem Handy mitten durch. Jetzt rechtwinklige Linien in den Lücken; der Wächter prüft „keine Linie durch einen Kasten“.
+- **Wächter:** `check/themen.js` E–G, Gegenproben `--gegenprobe` (C) und `--gegenprobe-leiste` (F).

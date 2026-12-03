@@ -1801,6 +1801,6 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Nutzer:** *„eine neue Kategorie … Notes … Nachrichten, die man täglich liest, dort festzuhalten … ein Oberthema und dazu ganz viele Unterthemen … eine Art Mindmap … Überschrift … Beschreibung … Bias … 5 Designs … umschaltbaren Knöpfen“*
 - **Leiste:** eigener Eintrag nach dem Journal. Der Schlüssel `notes` gehört seit 755 dem Papierkorb, deshalb `notiz`.
 - **Eintrag:** Titel, Beschreibung, Bias, „Belongs to“ (Eltern, beliebig tief), verknüpfte Assets, Datum der Nachricht, Quellen-Link, *Important*, *Pin topic* (nur Oberthema).
-- **Leiste der Seite:** New topic · Suche (Titel/Text/Assets) · Bias-Filter · Asset-Filter (Chip antippen) · Design 1–5 · Zahlen (Themen, Unterthemen, heute neu, Gesamt-Bias).
-- **Designs (zur Auswahl, Nutzer entscheidet):** 1 Map (Baum links→rechts) · 2 Radial (Ring + Detail rechts) · 3 Outline (aufklappbarer Baum) · 4 Cards (Karte je Thema) · 5 Timeline (Tageslog).
+- **Leiste der Seite:** New topic · Suche (Titel/Text/Assets) · Bias-Filter · Asset-Filter (Chip antippen).
+- **Darstellung (seit 852, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte); Tipp → volle Breite, **Mindmap oben→unten** (Äste als Spalten, Organigramm-Linien). Keine Zähl-Leisten (`docs/design-system.md`).
 - **Gameplan + Economy** liegen seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*). Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).

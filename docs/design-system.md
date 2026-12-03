@@ -2215,3 +2215,23 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - `openM()` → `ovNachOben()`: Jedes geöffnete `.ov` bekommt die nächste Ebene (201, 202, …). Sind alle zu, beginnt der Zähler wieder bei 200. Erneutes `openM` auf ein oberstes Fenster ändert nichts. Ab 9000 wird neu durchnummeriert.
 - Ausnahmen mit eigener höherer Ebene bleiben darüber: `mUnsaved` (100060), Auswahl-Popups `.data-picker` (9500), `.zb-ent-pop` (9400, vorher 260), `.rtp` (100001).
 - Neue Fenster **immer über `openM()`** öffnen, nie per `style.display='flex'`. Geprüft von `check/fensterstapel.js`.
+
+## Keine Zähl-Leisten bull / neutral / bear (Dauerregel seit 2026-12-03, 852)
+- **Nutzer:** *„generell merkt euch für die Zukunft immer dieses Zählen von positiven Faktoren und negativen Faktoren und neutralen Faktoren, diese Leisten. Bau die nicht ein … entfernen die komplett.“*
+- Nie wieder einbauen:
+  - Anteils-Balken aus Bull/Neutral/Bear-Zählungen
+  - Zähltexte wie „1 bull · 0 neutral · 6 bear“
+  - Netto-Summen wie „Overall −7“
+- Ein Bias wird nur einzeln angezeigt: als Farbe, Punkt oder Pille am Eintrag selbst.
+- Geprüft von `check/themen.js` F (Gegenprobe `--gegenprobe-leiste`).
+
+## Notes: Karten + aufklappbare Mindmap (Nutzerwahl 2026-12-03, 852)
+- **Wahl:** Design 4 (Karten) + Design 1 (Mindmap), verbunden; Mindmap **von oben nach unten**.
+- **Karte eingeklappt:**
+  - Titel ganz, Bias-Pille.
+  - Beschreibung **eine Zeile, dann „…“** (`.th-1z`).
+  - Stichpunkte (1. Ebene) je mit Titel + einer Zeile Beschreibung. Tiefere Punkte nur als „+N“.
+- **Tipp auf die Karte** → volle Breite, Mindmap:
+  - Thema oben mittig, jeder Stichpunkt ein Ast (Spalte), Unterpunkte im Ast darunter. Die Äste brechen in die nächste Reihe um, kein waagerechtes Scrollen.
+  - Linien als Organigramm: Verteiler je Reihe, der Stamm in einer Spaltenlücke (Handy: am linken Rand). **Keine Linie durch einen Kasten.**
+  - Tipp auf einen Kasten = bearbeiten, ＋ = Punkt darunter, „−“ klappt einen Ast ein, × schließt.

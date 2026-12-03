@@ -7,14 +7,17 @@
 //   C) Abgleich je Knoten: zwei Geraete aendern verschiedene Knoten -> beide bleiben; geloescht + aelterer
 //      Stand vom anderen Geraet -> bleibt geloescht (Marker); gleich alt -> Loeschen gewinnt
 //   D) Loeschen mit Unterthemen -> Papierkorb; Wiederherstellen bringt alle zurueck
-//   E) Designs 1-5: je Design ein Aufbau ohne JS-Fehler, jedes Thema/Unterthema sichtbar (Titel ungekuerzt)
-// --gegenprobe: Abgleich ohne Loesch-Marker (Route) -> C rot.
+//   E) Karte (852): Thema + Stichpunkte, Unter-Unterpunkte erst in der Mindmap, Beschreibung genau EINE Zeile + "…"
+//   F) Dauerregel 852: keine Zaehl-Leisten bull/neutral/bear (Nutzer: "Bau die nicht ein ... entfernen die komplett")
+//   G) Tipp auf die Karte -> Mindmap oben->unten mit allen Ebenen, keine Linie durch einen Kasten
+// --gegenprobe: Abgleich ohne Loesch-Marker (Route) -> C rot.  --gegenprobe-leiste: Zaehl-Leiste eingebaut -> F rot.
 const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 const {chromium}=require(PW);const {wartenBisDatenDa}=require('./warten.js');
-const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
+const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPL=process.argv.includes('--gegenprobe-leiste');
 (async()=>{
   const F=[];const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:860},serviceWorkers:'block'});
   if(GP)await ctx.route(/\/js\/themen\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace("if (k.del) return { id: k.id, del: zeit(k.del) || 1, t: zeit(k.t) };","if (k.del) return null;")});});
+  if(GPL)await ctx.route(/\/js\/themen\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace("${eineZeile(k.tx, 'th-k-x')}","<span class=\"th-meter\"></span><i>1 bull · 0 neutral · 2 bear</i>${eineZeile(k.tx, 'th-k-x')}")});});
   const p=await ctx.newPage();const E=[];p.on('pageerror',e=>E.push(e.message));p.on('dialog',d=>d.accept());
   await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');
     // Bestands-Geraet: Stapel ohne Gameplan/Economy (Stand vor 851)
@@ -63,16 +66,38 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
     else{restoreTrashItem(tr.id);if(!M.themen[wurzel.id]||M.themen[wurzel.id].del||!M.themen[kind.id]||M.themen[kind.id].del)F.push('D: Wiederherstellen bringt nicht alles zurueck');}
     try{closeM('mTrash');}catch(e){}
     showTab('notiz');
-    // E
-    for(const d of [1,2,3,4,5]){thDesign(d);thFokus(wurzel.id);
-      const txt=document.getElementById('notizBody').innerText;
-      if(!txt.includes(M.themen[wurzel.id].ti))F.push(`E: Design ${d} zeigt das Thema nicht ungekuerzt`);
-      if(d!==4&&!txt.includes(M.themen[kind.id].ti))F.push(`E: Design ${d} zeigt das Unterthema nicht`);
-      if(!document.querySelector(`.th-design .on`)||!document.querySelector('.th-design .on').textContent.startsWith(String(d)))F.push(`E: Schalter ${d} nicht aktiv`);}
+    // E-G (852: Karten + aufklappbare Mindmap, keine Zaehl-Leisten, Beschreibung eine Zeile)
+    thBearbeiten(kind.id);g('thTx').value='A very long description that certainly needs more than one line in a card of this width, so it must end with an ellipsis after the first line';thSpeichern();
+    thNeu(kind.id);g('thTi').value='Exchange hack';thEdBias('bear');thSpeichern();
+    const enkel=Object.values(M.themen).find(k=>!k.del&&k.ti==='Exchange hack');
+    thAufZu(null);showTab('notiz');
+    const karte=[...document.querySelectorAll('.th-karte')].find(k=>k.textContent.includes(M.themen[wurzel.id].ti));
+    if(!karte)F.push('E: Karte des Themas fehlt');
+    else{
+      if(!karte.textContent.includes(M.themen[kind.id].ti))F.push('E: Stichpunkt fehlt auf der Karte');
+      if(karte.textContent.includes('Exchange hack'))F.push('E: Unter-Unterpunkt steht schon auf der eingeklappten Karte');
+      karte.querySelectorAll('.th-1z').forEach(z=>{const cs=getComputedStyle(z),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4;
+        if(cs.whiteSpace!=='nowrap'||cs.textOverflow!=='ellipsis'||z.getBoundingClientRect().height>lh*1.3)F.push('E: Beschreibung mehr als eine Zeile ('+z.textContent.slice(0,30)+')');});
+      if(!karte.querySelector('.th-1z'))F.push('E: Beschreibung auf der Karte nicht einzeilig gesetzt');
+    }
+    // F Dauerregel: keine Zaehl-Leisten bull/neutral/bear
+    const txt=document.getElementById('notizBody').innerText;
+    if(document.querySelector('#notizBody .th-meter')||/\d+\s*bull\s*·\s*\d+\s*neutral|Overall/.test(txt))F.push('F: Zaehl-Leiste bull/neutral/bear auf der Notes-Seite');
+    // G aufklappen
+    karte&&karte.click();
+    const off=document.querySelector('.th-offen');
+    if(!off)F.push('G: Tipp auf die Karte klappt keine Mindmap auf');
+    else{
+      ['ti'].forEach(()=>{[wurzel,kind,enkel].forEach(k=>{if(!off.querySelector(`.th-kn[data-id="${k.id}"]`))F.push('G: Mindmap ohne '+k.ti.slice(0,30));});});
+      const kn=[...off.querySelectorAll('.th-kn')].map(x=>x.getBoundingClientRect()),svg=document.getElementById('thBaumSvg'),sr=svg.getBoundingClientRect();
+      let quer=0;svg.querySelectorAll('path').forEach(pa=>{const L=pa.getTotalLength();for(let i=2;i<L-2;i+=3){const q=pa.getPointAtLength(i),x=q.x+sr.left,y=q.y+sr.top;if(kn.some(r=>x>r.left+2&&x<r.right-2&&y>r.top+2&&y<r.bottom-2)){quer++;break;}}});
+      if(quer)F.push(`G: ${quer} Linie(n) laufen durch einen Kasten`);
+    }
     return F;
   });
   F.push(...r);E.forEach(e=>F.push('JS-Fehler: '+e));await b.close();
+  if(GPL){const ok=F.some(f=>f.startsWith('F'));console.log(ok?'themen --gegenprobe-leiste: ok (Zaehl-Leiste rot)':'themen --gegenprobe-leiste: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
   if(GP){const ok=F.some(f=>f.startsWith('C'));console.log(ok?'themen --gegenprobe: ok (ohne Loesch-Marker rot)':'themen --gegenprobe: FEHLER, blieb gruen '+F.join(' | '));process.exit(ok?0:1);}
   if(F.length){console.log('themen: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
-  console.log('themen: ok (Notes in der Leiste, Gameplan/Economy in Insights, Anlegen/Bearbeiten, Abgleich je Knoten mit Loesch-Markern, Papierkorb, Designs 1-5)');
+  console.log('themen: ok (Notes in der Leiste, Gameplan/Economy in Insights, Anlegen/Bearbeiten, Abgleich je Knoten mit Loesch-Markern, Papierkorb, Karte einzeilig ohne Zaehl-Leisten, Mindmap ohne Linie durch Kasten)');
 })().catch(e=>{console.log('themen: ABBRUCH '+e.message);process.exit(1);});
