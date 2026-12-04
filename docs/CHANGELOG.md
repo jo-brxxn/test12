@@ -24023,3 +24023,17 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - **Score vorher → nachher:** BTC 1.79 → 7.85 · SOL 0.79 → 6.85 · Copper 0.96 → 7.02 · Platinum 1.04 → 7.10 · Iron Ore 3.29 → 9.35 · NatGas 2.79 → 8.85 · Oil 0.99 → 7.05 · Nikkei 1.44 → −0.23 · DAX 3.63 → −0.76
 - y/y-Verfügbarkeit (nur Doku): EUR/GBP/AUD/NZD/CHF mit Prognose, CAD ohne (1.62 %), USD 2 Termine ohne, JPY keine
 - Wächter `check/zeilenfarbe.js` neu (A Farbe = Score je Zeile, B jedes verknüpfte Nicht-FX-Asset mit Regel); Gegenprobe rot. `check/feedregeln.js` + 7 Titel-Fälle (Gegenprobe ohne CAD-Ausschluss: FREMDER RELEASE + 40 Doppel-Tage rot)
+
+## 2026-12-04 — VERSION-CHECK-855: Kopfzeilen-Varianten zum Umschalten (Prototyp)
+
+Nutzer (Screenshot COT-Kopf): *„Diese Ecke oben links, wo immer die Überschrift und so Sachen stehen, das gefällt
+mir nicht so gut … generell bei allen Sachen, wo oben links so eine Überschrift … steht“*. Fünf Entwürfe als
+Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches“*, zu D: *„Mach daraus auch eine Variante“*.
+- **Schalter** unten links (`#kvSchalter`, Segment-Block `.zp`): **Now | A | B | C | D | E**, gilt für jede Seite mit `.pg-titel`
+  (Dashboard-Hero ausgenommen). Wahl nur für die Sitzung, **kein Sync** — bewusst, da Prototyp.
+- **A** Band (Kopf als weiße Karte) · **B** Akzent-Strich + Untertitel als Chips (Teile an „ · “ getrennt) ·
+  **C** Rubrik aus der Leiste (z. B. *INSIGHTS*) über dem Titel + Trennlinie · **D** Titel und Untertitel in einer Zeile ·
+  **E** Icon-Kachel mit dem Symbol des aktiven Leisten-Punkts.
+- COT: der Countdown wird in A–E zur Pille.
+- Code: `js/kopfstil.js` (Markierung `.pg-kopf`, `data-rubrik`, `.pg-ic`, `.pg-sub-t`), CSS-Block „Kopfzeilen-Varianten“ in `index.html`.
+- **Nach der Wahl:** die gewählte Variante fest ins Basis-CSS übernehmen, `js/kopfstil.js` + Import + Schalter entfernen.

@@ -396,6 +396,38 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
    check/hierarchie.js. */
 .pg-titel{font:800 var(--fs-xl)/1.15 var(--ff-text);color:var(--t0);letter-spacing:-.2px}
 .pg-sub{font:400 var(--fs-sm)/1.4 var(--ff-num);color:var(--t2);margin-top:3px}
+/* ══ Kopfzeilen-Varianten (Prototyp 855, js/kopfstil.js): Nutzer 2026-12-04 "Diese Ecke oben links ... gefaellt mir
+   nicht so gut ... neue Designs" -> "Setz es um mit Schaltern zum Wechseln ich sag dann welches". Body-Klasse kopf-A..E. ══ */
+.pg-sub-t+.pg-sub-t::before{content:' · '}
+.pg-kopf>.pg-ic{display:none}
+.kv-schalter{position:fixed;left:calc(var(--rail-w,76px) + 16px);bottom:16px;z-index:900;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:21px;background:var(--card);border:1px solid var(--bd2);box-shadow:0 6px 20px rgba(15,30,60,.16)}
+.kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+@media (max-width:700px){.kv-schalter{left:auto;right:8px;bottom:12px}.kv-schalter-l{display:none}}
+/* COT-Countdown als Pille in jeder neuen Variante */
+body[class*="kopf-"] .cot-cd-box{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;min-height:34px;padding:6px 14px;border-radius:17px;background:var(--ctl-bg);border:1px solid var(--ctl-bd)}
+body[class*="kopf-"] .cot-cd-lbl{font-size:11px;letter-spacing:.06em}
+body[class*="kopf-"] .cot-cd{font-size:var(--fs-sm);font-weight:700}
+/* A Band */
+body.kopf-A .pg-kopf:not(.pg-kopf-reihe .pg-kopf),body.kopf-A .pg-kopf-reihe{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;box-shadow:0 1px 2px rgba(15,30,60,.05);margin-bottom:14px!important}
+body.kopf-A .pg-kopf-reihe{align-items:center}
+/* B Akzent + Chips */
+body.kopf-B .pg-kopf{border-left:4px solid var(--ui-act);padding-left:14px}
+body.kopf-B .pg-kopf>.pg-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+body.kopf-B .pg-sub-t+.pg-sub-t::before{content:none}
+body.kopf-B .pg-sub-t{min-height:24px;padding:4px 10px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font:600 11px/14px var(--ff-num);color:var(--t2);max-width:100%}
+body.kopf-B .pg-sub-t:first-child{color:var(--t0)}
+/* C Rubrik + Trennlinie */
+body.kopf-C .pg-kopf[data-rubrik]::before{content:attr(data-rubrik);display:block;font:700 11px/1 var(--ff-num);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+body.kopf-C .pg-kopf:not(.pg-kopf-reihe .pg-kopf),body.kopf-C .pg-kopf-reihe{padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:14px!important}
+/* D eine Zeile */
+body.kopf-D .pg-kopf{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:2px}
+body.kopf-D .pg-kopf>.pg-sub{margin:0;padding-left:12px;border-left:1px solid var(--bd2)}
+/* E Icon-Kachel */
+body.kopf-E .pg-kopf{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:center}
+body.kopf-E .pg-kopf>.pg-ic{display:flex;grid-row:1 / span 2;width:46px;height:46px;border-radius:12px;background:var(--ui-act);color:var(--ui-act-fg);align-items:center;justify-content:center}
+body.kopf-E .pg-kopf>.pg-ic svg{width:24px;height:24px}
+body.kopf-E .pg-kopf>.pg-titel,body.kopf-E .pg-kopf>.pg-sub{grid-column:2}
+body.kopf-E .pg-kopf>:not(.pg-ic):not(.pg-titel):not(.pg-sub){grid-column:1 / -1}
 .logo{flex-shrink:0;font-size:21px;letter-spacing:.2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 /* "FX" tritt in einem tiefen, kraeftigen Blau hervor (Nutzer-Wunsch
    2026-08-23) - derselbe Farbton wie der Profil-Kreis und die aktive
@@ -8601,11 +8633,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-854 - Macro rows follow the linked currency, CAD GDP annualized, rate rows coloured by score"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-855 - Header style switcher (prototype A-E)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-854</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-855</span>
     </span>
   </div>
   <div class="hdr-r">
