@@ -1078,3 +1078,8 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
   - Wochenend-Kopien entfallen.
   - Zeilen davor (Yahoo, nur Schluss) bleiben, wie sie sind.
 - Geprüft von `check/sitzungstag.js` (statisch, vor jedem Push).
+
+## GDP-Reihen je Währung (2026-12-04, Sonde `probe-gdp-yoy.yml`)
+- **CAD:** „GDP Growth Rate Annualized“ (mit Prognose). „GDP Growth Rate QoQ“ hat bei TradingView **nie** eine Prognose.
+- **CHF:** „GDP Growth Rate QoQ Final“ (mit Prognose); „… (Sport-Adjusted)“ ausgeschlossen.
+- **y/y vorhanden** (nicht eingebaut, Nutzer: *„Nicht einbauen“*): EUR, GBP, AUD, NZD, CHF mit Prognose · CAD „GDP YoY“ ohne · USD nur „YoY Adv“ (2 Termine, ohne) · JPY keine.

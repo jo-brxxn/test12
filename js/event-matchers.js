@@ -128,7 +128,10 @@ const IND_EVENT_MATCHERS={
   // die Quartalsreihe - 2 von 3 gemessenen Terminen lagen auf keinem
   // Release-Tag des Feeds. Ebenso Schaetzer/Teilgroessen (NIESR-Tracker,
   // US "GDP Sales").
-  'GDP Growth QoQ':mkIndMatcher([/\bgdp\b/],[/price index/,/deflator/,/yoy/,/y\/y/,/\bmom\b/,/m\/m/,/3-month/,/niesr/,/tracker/,/sales/]),
+  // ⚠ 2026-12-04: CAD nur die annualisierte Meldung (wie der Feed, update-ff-calendar.yml): Kanadas
+  // QoQ fuehrt bei TradingView nie eine Prognose. Ohne Waehrung (High-Impact-Einstufung) bleibt es breit.
+  'GDP Growth QoQ':(()=>{const m=mkIndMatcher([/\bgdp\b/],[/price index/,/implicit price/,/deflator/,/yoy/,/y\/y/,/\bmom\b/,/m\/m/,/3-month/,/niesr/,/tracker/,/sales/]);
+    return (name,ccy)=>m(name)&&(ccy!=='CAD'||/annuali[sz]ed/i.test(name||''));})(),
   // Retail Sales: ueberall der m/m-Wert (monatliche Aenderung), NICHT y/y -
   // sonst wuerde bei Waehrungen, die im Kalender BEIDE Varianten melden, die
   // falsche (y/y) gezogen. Einzige Ausnahme: Schweiz (BFS) veroeffentlicht

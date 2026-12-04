@@ -4553,6 +4553,13 @@ const MACRO_DERIVE_RULES={
   // davon unberuehrt Beat = bullish.
   SILVER:{Inflation:'inverse','Interest Rates':'inverse','Labour Market':'inverse','Economic Growth':'inverse'},
 };
+// Modell 48 (Nutzer 2026-12-04, Rueckfrage -> "Regel 'same' setzen"): diese Assets hatten KEINE Regel. Ihre
+// Makro-Zeilen zaehlten dadurch den Bias, den die Startdaten vom Juni 2026 einmal gesetzt hatten - eingefroren
+// (gemessen: Oel GDP 4.3 % gegen Prognose 3.5 % zaehlte -1.54, Claims 181K gegen 195K bearish). Jetzt wie die
+// verknuepfte Waehrung: starke Daten = bullish. Eine eigene Wahl im Zahnrad (sym.deriveRules) geht weiter vor.
+['OIL','NATGAS','COPPER','PLATINUM','IRONORE','BTC','SOL','DAX','NIKKEI'].forEach(id=>{
+  MACRO_DERIVE_RULES[id]={Inflation:'same','Interest Rates':'same','Labour Market':'same','Economic Growth':'same'};
+});
 // Aktien: dieselben Regeln wie der S&P 500 (Nutzer 2026-11-13: "die Indikatoren sollen die gleichen wie bei sp500 sein also ... so gewertet werden").
 STOCK_IDS.forEach(id=>{MACRO_DERIVE_RULES[id]={...MACRO_DERIVE_RULES.SP500};});
 // Yields-Kategorie (Nutzer-Wunsch 2026-08-24, woertlich: "mach interest
@@ -12614,7 +12621,10 @@ function indZeilenWerte(ind,rub){
     // dem Bias ab - applyCotDataFeed und applySeasRetailFeed. Dieses hier
     // war die einzige Kopie mit der Richtung.
     const biasFarbe=b=>(b==='bull'||b==='sbull')?'bond-up':(b==='bear'||b==='sbear')?'bond-down':'bond-flat';
-    const ac=(r.bond||r.rohstoff||r.niveau)?biasFarbe(ind.bias):(r.cot||r.sent)?r.cotColor:actualColor({name:ind.name,actual:r.actual,forecast:r.forecast,previous:r.previous},getSym().id);
+    // 2026-12-04 (Nutzer: "schau ob irgendwo noch die bias Farbe falsch ist"): Zinsdifferenz und Zinskurve
+    // trugen dieselbe Fehlerklasse - Farbe aus Actual gegen Vorwert, Score aus der eigenen Zinsregel. Gemessen
+    // CAD Yield Curve +0.38pp rot bei Score-Bias bullish, 2Y Yield Gap blau bei Score 0.
+    const ac=(r.bond||r.rohstoff||r.niveau||r.zinsdiff||r.kurve)?biasFarbe(ind.bias):(r.cot||r.sent)?r.cotColor:actualColor({name:ind.name,actual:r.actual,forecast:r.forecast,previous:r.previous},getSym().id);
     // Zustands-Zeilen (Zinsdifferenz, Niveau) tragen bewusst kein research.date - ihr Datenstand steht in r.stand.
     const dt=fmtResearchDateFull(r.date||((r.niveau||r.zinsdiff)&&r.stand?String(r.stand).slice(0,10):null));
     const A=splitResearchVal(r.actual),F=splitResearchVal(r.forecast),P=splitResearchVal(r.previous);

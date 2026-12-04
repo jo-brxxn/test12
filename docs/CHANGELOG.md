@@ -24006,3 +24006,20 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 - **Wieder wie Design 4:** Tipp auf einen Stichpunkt öffnet das Bearbeitungsfenster, tiefere Punkte als „+N“.
 - **Bleibt aus 852:** Beschreibung eine Zeile + „…“, keine Zähl-Leisten (Dauerregel), kein Design-Schalter.
 - **Wächter:** `check/themen.js` G prüft jetzt das Karten-Design.
+
+## 2026-12-04 — Zeilenfarbe = Score, eingefrorene Makro-Zeilen, CAD GDP annualisiert (VERSION-CHECK-854, Modell 48)
+- Nutzer (Screenshot CAD, GDP Growth q/q 0.5 % rot): *„Rot ergibt kein Sinn also das ist doch bullish und schau ob irgendwo noch die bias Farbe falsch ist und guck ob das dann auch im Score falsch ist und guck ob du dafür auch ein y/y wert findest“*
+- **Reproduziert:** CAD GDP `bias=bear`, `stepDriven`, Zelle `act-bad` rgb(220,36,48). Farbe = Score, Ursache = **kein Forecast** → Schritt 0.5 % < Vorwert 1 %
+- **Sonde** `probe-gdp-yoy.yml` (TradingView, 2 Jahre): CA „GDP Growth Rate QoQ“ **8/8 Termine ohne Prognose**; „GDP Growth Rate Annualized“ 30.11. **2.2 % vs Prognose 1.5 %** = Beat
+- **Fehlerklasse, Rundgang 43 Assets / 656 Zeilen** (Farbe der Actual-Zelle gegen `ind.bias`):
+  - Zinsdifferenz + Zinskurve auf allen FX: Farbe aus Actual gegen Vorwert, Score aus Zinsregel (CAD Yield Curve +0.38pp **rot bei bullish**, 2Y Yield Gap blau bei 0) → Farbe folgt `ind.bias` (wie Renditen seit dem Gold-Fix)
+  - **Score falsch:** OIL, NATGAS, COPPER, PLATINUM, IRONORE, BTC, SOL, DAX, NIKKEI ohne Ableitungsregel → Makro-Zeilen zählten den Bias der **Startdaten vom Juni 2026**, eingefroren (OIL GDP 4.3 % vs 3.5 % = **−1.54**, Claims 181K vs 195K bearish)
+- **Rückfrage, gewählt:** CAD annualisiert · y/y **nicht einbauen** · Regel **„same“** für die neun Assets
+- Umsetzung:
+  - Feed: CAD-Regel nur „GDP Growth Rate Annualized“, alte CAD-Historie (andere Skala) einmal verworfen, `HIST_REGELN=2026-12-04`
+  - Feed: CHF „QoQ Final (Sport-Adjusted)“ ausgeschlossen (zweiter Wert am selben Tag, ohne Prognose) – `feedregeln` wieder grün
+  - `js/event-matchers.js`: CAD-GDP nur annualisiert, „implicit price“ ausgeschlossen
+  - `MACRO_DERIVE_RULES`: neun Assets alle vier Karten `same`
+- **Score vorher → nachher:** BTC 1.79 → 7.85 · SOL 0.79 → 6.85 · Copper 0.96 → 7.02 · Platinum 1.04 → 7.10 · Iron Ore 3.29 → 9.35 · NatGas 2.79 → 8.85 · Oil 0.99 → 7.05 · Nikkei 1.44 → −0.23 · DAX 3.63 → −0.76
+- y/y-Verfügbarkeit (nur Doku): EUR/GBP/AUD/NZD/CHF mit Prognose, CAD ohne (1.62 %), USD 2 Termine ohne, JPY keine
+- Wächter `check/zeilenfarbe.js` neu (A Farbe = Score je Zeile, B jedes verknüpfte Nicht-FX-Asset mit Regel); Gegenprobe rot. `check/feedregeln.js` + 7 Titel-Fälle (Gegenprobe ohne CAD-Ausschluss: FREMDER RELEASE + 40 Doppel-Tage rot)

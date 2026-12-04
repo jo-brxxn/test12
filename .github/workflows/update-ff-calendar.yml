@@ -1463,7 +1463,8 @@ jobs:
           # Confidence Index, M3 Annual Growth) - Tiefen-Historie neu holen.
           # 2026-11-16: Gas Storage (NATGAS) neu - Tiefen-Historie einmal neu.
           # 2026-11-19: US ISM Manufacturing PMI / US Industrial Production (SILVER) + Oil Rig Count (OIL) neu.
-          export HIST_REGELN=2026-11-19
+          # 2026-12-04: CAD GDP = annualisierte Reihe statt QoQ ohne Prognose - Tiefen-Historie neu.
+          export HIST_REGELN=2026-12-04
           CHUNKS_DONE=$(node -e '
             const T=+process.env.TARGET_CHUNKS||84;
             try{const d=JSON.parse(require("fs").readFileSync("ind_data.json","utf8"));console.log(d._histRegeln!==process.env.HIST_REGELN?5:Math.max(5,Math.min(T,+d._histChunksFetched||5)));}catch(e){console.log(5);}
@@ -1588,7 +1589,17 @@ jobs:
               // der Startbefuellung (Mai) still. y/y wie die Lohnreihen der
               // anderen Waehrungen und wie die Startbefuellung.
               {ind:"Avg Hourly Earnings",period:"y/y",test:(t,c)=>c==="NZD"&&/labou?r costs? index/.test(t)},
-              {ind:"GDP Growth QoQ",period:"q/q",test:t=>/\bgdp growth rate\b/.test(t)&&!/year/.test(t)},
+              // ⚠ CAD (2026-12-04, Nutzer: "Rot ergibt kein Sinn"): TradingView fuehrt fuer Kanadas
+              // "GDP Growth Rate QoQ" NIE eine Prognose (Sonde probe-gdp-yoy.yml: 8 von 8 Terminen F=None) -
+              // die Zeile lief deshalb ueber die Schritt-Regel (0.5 % gegen Vorwert 1 % = bearish), obwohl die
+              // annualisierte Meldung desselben Releases 2.2 % gegen Prognose 1.5 % war. CAD nimmt deshalb die
+              // annualisierte Reihe (wie USD, dessen q/q ebenfalls annualisiert ist). period:null, weil der Titel
+              // keine Periodenkennung traegt.
+              // CHF (2026-12-04): am 30.11. kamen "QoQ Final" (-0.1 %, Prognose 0.2 %) und "QoQ Final (Sport-Adjusted)"
+              // (0.2 %, ohne Prognose) am selben Tag - zwei Werte in einer Reihe (check/feedregeln.js SELBER TAG). Es
+              // zaehlt die Meldung mit Prognose; die sportbereinigte Variante ist eine Nebenreihe.
+              {ind:"GDP Growth QoQ",period:"q/q",test:(t,c)=>c!=="CAD"&&/\bgdp growth rate\b/.test(t)&&!/year/.test(t)&&!/sport/.test(t)},
+              {ind:"GDP Growth QoQ",period:null,test:(t,c)=>c==="CAD"&&/\bgdp growth rate annuali[sz]ed\b/.test(t)},
               // ⚠ USD = ISM (wie IND_EVENT_MATCHERS in js/event-matchers.js).
               // Bis 2026-10-07 traf das Muster auch S&P Globals Flash-/Final-
               // PMI - eine ANDERE Umfrage. Gemessen: 16 Flash-Punkte (Tag 20-27)
@@ -2035,7 +2046,10 @@ jobs:
               Object.keys(out[ccy]).forEach(indName=>{
                 const v=out[ccy][indName];
                 const prevEntry=prevOut[ccy]&&prevOut[ccy][indName];
-                const prevHist=(prevEntry&&Array.isArray(prevEntry.historyFull))?prevEntry.historyFull:[];
+                // CAD GDP: Reihenwechsel QoQ -> annualisiert (2026-12-04). Die alte Historie hat eine andere
+                // Skala (0.5 % statt 2.2 %) - einmal verwerfen, der Tiefenabruf (HIST_REGELN) fuellt neu.
+                const reihenwechsel=ccy==="CAD"&&indName==="GDP Growth QoQ"&&prevEntry&&!/annuali[sz]ed/i.test(String(prevEntry.event||""));
+                const prevHist=(!reihenwechsel&&prevEntry&&Array.isArray(prevEntry.historyFull))?prevEntry.historyFull:[];
                 const newHist=v._newHistFull||[];
                 const byDate={};
                 // ⚠ Punkte, die TradingView fuer diese Reihe NICHT (mehr) fuehrt

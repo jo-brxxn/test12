@@ -78,6 +78,14 @@ if (rules && excore) {
       ['S&P Global Manufacturing PMI Final', 'JPY', 'Manufacturing PMI', true],
       ['S&P Global Services PMI Flash', 'GBP', 'Services PMI', true],
       ['Employment Change', 'CAD', 'NFP / Employment Change', true],
+      // 2026-12-04: CAD GDP = annualisierte Reihe (QoQ hat bei TradingView nie eine Prognose)
+      ['GDP Growth Rate Annualized', 'CAD', 'GDP Growth QoQ', true],
+      ['GDP Growth Rate QoQ', 'CAD', 'GDP Growth QoQ', false],
+      ['GDP Implicit Price QoQ', 'CAD', 'GDP Growth QoQ', false],
+      ['GDP Growth Rate QoQ', 'AUD', 'GDP Growth QoQ', true],
+      ['GDP Growth Rate QoQ Final (Sport-Adjusted)', 'CHF', 'GDP Growth QoQ', false],
+      ['GDP Growth Rate QoQ Final', 'CHF', 'GDP Growth QoQ', true],
+      ['GDP Growth Rate QoQ 2nd Est', 'USD', 'GDP Growth QoQ', true],
       // 2026-10-27: Fremdreihen am selben Tag bzw. im selben Muster
       ['Retail Sales MoM', 'USD', 'Retail Sales', true],
       ['Retail Sales Control Group MoM', 'USD', 'Retail Sales', false],

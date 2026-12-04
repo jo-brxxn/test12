@@ -964,6 +964,14 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 - Geprüft von `check/realzins.js` D, Gegenprobe `--gegenprobe-d`.
 
 
+## Modell 48 (2026-12-04, VERSION-CHECK-854): jedes verknüpfte Asset mit Regel · CAD GDP annualisiert
+
+- **Nutzer:** *„schau ob irgendwo noch die bias Farbe falsch ist und guck ob das dann auch im Score falsch ist“* → Rückfrage → *„Regel 'same' setzen“*.
+- **OIL, NATGAS, COPPER, PLATINUM, IRONORE, BTC, SOL, DAX, NIKKEI:** alle vier Makro-Karten `same` (`MACRO_DERIVE_RULES`). Vorher ohne Regel → Zeilen-Bias der Startdaten eingefroren.
+- **Dauerregel:** Kein Nicht-FX-Asset mit verknüpfter Währung ohne Regel. Geprüft von `check/zeilenfarbe.js` B.
+- **Actual-Farbe = Score-Bias jeder Zeile**, auch Zinsdifferenz/Zinskurve (`check/zeilenfarbe.js` A).
+- **CAD GDP = „GDP Growth Rate Annualized“** (hat Prognose; QoQ bei TradingView nie). Wie USD.
+
 ## Modell 47 (2026-12-01, VERSION-CHECK-846): Final ersetzt Flash · Schrittgröße ohne Forecast
 
 - **Nutzer:** *„Bei einem Beat ein schlechter Score?“* (JPY Manufacturing PMI −0.49) · *„wenn der actual um 0.2 oder so größer oder kleiner ist dann sollte das weniger impact haben und nicht fast die vollen 0,5“*.
