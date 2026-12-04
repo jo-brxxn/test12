@@ -24029,7 +24029,7 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
 Nutzer (Screenshot COT-Kopf): *„Diese Ecke oben links, wo immer die Überschrift und so Sachen stehen, das gefällt
 mir nicht so gut … generell bei allen Sachen, wo oben links so eine Überschrift … steht“*. Fünf Entwürfe als
 Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches“*, zu D: *„Mach daraus auch eine Variante“*.
-- **Schalter** unten links (`#kvSchalter`, Segment-Block `.zp`): **Now | A | B | C | D | E**, gilt für jede Seite mit `.pg-titel`
+- **Schalter** als eigene Zeile über dem Seitenkopf (`#kvSchalter`, Segment-Block `.zp`; erst schwebend unten links → `check/ueberlappung.js` rot, da er beim Scrollen Text deckte): **Now | A | B | C | D | E**, gilt für jede Seite mit `.pg-titel`
   (Dashboard-Hero ausgenommen). Wahl nur für die Sitzung, **kein Sync** — bewusst, da Prototyp.
 - **A** Band (Kopf als weiße Karte) · **B** Akzent-Strich + Untertitel als Chips (Teile an „ · “ getrennt) ·
   **C** Rubrik aus der Leiste (z. B. *INSIGHTS*) über dem Titel + Trennlinie · **D** Titel und Untertitel in einer Zeile ·

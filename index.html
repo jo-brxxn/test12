@@ -400,9 +400,9 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
    nicht so gut ... neue Designs" -> "Setz es um mit Schaltern zum Wechseln ich sag dann welches". Body-Klasse kopf-A..E. ══ */
 .pg-sub-t+.pg-sub-t::before{content:' · '}
 .pg-kopf>.pg-ic{display:none}
-.kv-schalter{position:fixed;left:calc(var(--rail-w,76px) + 16px);bottom:16px;z-index:900;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:21px;background:var(--card);border:1px solid var(--bd2);box-shadow:0 6px 20px rgba(15,30,60,.16)}
+
+.kv-schalter{display:flex;align-items:center;gap:8px;margin:0 0 12px}
 .kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
-@media (max-width:700px){.kv-schalter{left:auto;right:8px;bottom:12px}.kv-schalter-l{display:none}}
 /* COT-Countdown als Pille in jeder neuen Variante */
 body[class*="kopf-"] .cot-cd-box{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;min-height:34px;padding:6px 14px;border-radius:17px;background:var(--ctl-bg);border:1px solid var(--ctl-bd)}
 body[class*="kopf-"] .cot-cd-lbl{font-size:11px;letter-spacing:.06em}
