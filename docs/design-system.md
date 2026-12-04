@@ -2225,13 +2225,10 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - Ein Bias wird nur einzeln angezeigt: als Farbe, Punkt oder Pille am Eintrag selbst.
 - Geprüft von `check/themen.js` F (Gegenprobe `--gegenprobe-leiste`).
 
-## Notes: Karten + aufklappbare Mindmap (Nutzerwahl 2026-12-03, 852)
-- **Wahl:** Design 4 (Karten) + Design 1 (Mindmap), verbunden; Mindmap **von oben nach unten**.
-- **Karte eingeklappt:**
-  - Titel ganz, Bias-Pille.
-  - Beschreibung **eine Zeile, dann „…“** (`.th-1z`).
-  - Stichpunkte (1. Ebene) je mit Titel + einer Zeile Beschreibung. Tiefere Punkte nur als „+N“.
-- **Tipp auf die Karte** → volle Breite, Mindmap:
-  - Thema oben mittig, jeder Stichpunkt ein Ast (Spalte), Unterpunkte im Ast darunter. Die Äste brechen in die nächste Reihe um, kein waagerechtes Scrollen.
-  - Linien als Organigramm: Verteiler je Reihe, der Stamm in einer Spaltenlücke (Handy: am linken Rand). **Keine Linie durch einen Kasten.**
-  - Tipp auf einen Kasten = bearbeiten, ＋ = Punkt darunter, „−“ klappt einen Ast ein, × schließt.
+## Notes: Karten-Design (Nutzerwahl 2026-12-03, seit 853 ohne Mindmap)
+- **Karte je Thema:** Titel ganz, Bias-Pille, Bearbeiten-Knopf.
+- **Beschreibung:** eine Zeile, dann „…“ (`.th-1z`).
+- **Stichpunkte (1. Ebene):** je Titel + eine Zeile Beschreibung; tiefere Punkte als „+N“.
+- **Unten:** verknüpfte Assets, „＋ Subtopic“.
+- **Tipp auf einen Stichpunkt** = Bearbeitungsfenster (dort die volle Beschreibung).
+- Die aufklappbare Mindmap (852) ist auf Nutzerwunsch zurückgenommen: *„Ne mach das rückgängig zu der Karten Design wieder“*.

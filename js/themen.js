@@ -62,11 +62,10 @@ function pfad(id) { const p = []; let k = themen[id], n = 0; while (k && istLebe
 const wurzelVon = id => { const p = pfad(id); return p.length ? p[0] : themen[id]; };
 
 // ── Ansicht (nur Sitzung) ────────────────────────────────────────────────────
-// Nutzer 2026-12-03 (Wahl nach den 5 Entwuerfen): Karten (Design 4) + Mindmap (Design 1) verbunden - die Karte
-// zeigt Thema + Stichpunkte, ein Tipp klappt sie ueber die volle Breite zur Mindmap von OBEN NACH UNTEN auf
-// (alle Ebenen, dort weitere Unterpunkte). KEINE Zaehl-Leisten bull/neutral/bear (Dauerregel, docs/design-system.md).
+// Nutzer 2026-12-03/04: Karten (Design 4). Die aufklappbare Mindmap (852) auf Wunsch zurueckgenommen ("Ne mach das
+// rueckgaengig zu der Karten Design wieder"). KEINE Zaehl-Leisten bull/neutral/bear (Dauerregel, docs/design-system.md).
 // Beschreibung eingeklappt hoechstens EINE Zeile, dann "…"; der Titel steht immer ganz.
-const V = { suche: '', bias: 'all', asset: null, offen: null, zu: new Set() };
+const V = { suche: '', bias: 'all', asset: null };
 function passt(k) {
   if (V.bias !== 'all' && k.b !== V.bias) return false;
   if (V.asset && !(k.a || []).includes(V.asset)) return false;
@@ -101,7 +100,6 @@ const eineZeile = (t, cls) => t ? `<div class="th-1z ${cls || ''}" title="${e(t)
 export function renderThemen() {
   const el = document.getElementById('notizBody'); if (!el) return;
   const alle = lebend();
-  if (V.offen && !istLebend(V.offen)) V.offen = null;
   const seg = (arr, akt, fn) => arr.map(([v, l]) => `<button type="button" class="ind-hist-range-btn${akt === v ? ' on' : ''}" onclick="${fn}('${v}')">${l}</button>`).join('');
   const leiste = `<div class="th-leiste">
     <button type="button" class="btn g th-neu" onclick="thNeu(null)">${H.icn('plus', 14)}<span>New topic</span></button>
@@ -116,107 +114,34 @@ export function renderThemen() {
     return;
   }
   el.innerHTML = leiste + kartenHtml();
-  if (V.offen) baumLinien();
 }
 const INFO = ['<b>Topic</b> | a big theme of the day — e.g. a cyber attack, a tariff wave', '<b>Subtopic</b> | what it affects — assets, sectors, central banks; any depth',
-  '<b>Tap a card</b> | opens its full mind map, top to bottom — add points at any level there', '<b>Bias</b> | bullish / neutral / bearish for what the entry is about',
+  '<b>Tap a point</b> | opens it to edit — the description shows in full there', '<b>Bias</b> | bullish / neutral / bearish for what the entry is about',
   '<b>Assets</b> | tap a chip to filter everything linked to it', '<b>Saved</b> | on every device, deleted entries go to the Trash'];
 
 // ── Karten (eingeklappt: Thema + Stichpunkte) ─────────────────────────────────
 function kartenHtml() {
   const w = wurzeln().filter(sichtbar);
-  return `<div class="th-karten">${w.map(k => k.id === V.offen ? offenHtml(k) : karteHtml(k)).join('') || '<div class="th-leer"><i>Nothing matches the filter</i></div>'}<button type="button" class="th-karte-neu" onclick="thNeu(null)">${H.icn('plus', 18)}<span>New topic</span></button></div>`;
+  return `<div class="th-karten">${w.map(karteHtml).join('') || '<div class="th-leer"><i>Nothing matches the filter</i></div>'}<button type="button" class="th-karte-neu" onclick="thNeu(null)">${H.icn('plus', 18)}<span>New topic</span></button></div>`;
 }
-function kartenKopf(k, offen) {
+function kartenKopf(k) {
   return `<div class="ab-tile-hd"><span class="ab-tile-t">${k.pin ? H.icn('pin', 12) : ''}${e(k.ti)}</span>${biasPille(k.b)}${k.hi ? '<span class="th-hi">Important</span>' : ''}
-    <button type="button" class="th-mini" onclick="event.stopPropagation();thBearbeiten('${j(k.id)}')" title="Edit topic" aria-label="Edit topic">${H.icn('edit', 13)}</button>
-    ${offen ? `<button type="button" class="th-mini" onclick="event.stopPropagation();thAufZu('${j(k.id)}')" title="Close the mind map" aria-label="Close the mind map">×</button>` : ''}</div>`;
+    <button type="button" class="th-mini" onclick="thBearbeiten('${j(k.id)}')" title="Edit topic" aria-label="Edit topic">${H.icn('edit', 13)}</button></div>`;
 }
 function karteHtml(k) {
   const ks = kinder(k.id).filter(sichtbar), as = [...new Set([k, ...nachkommen(k.id)].flatMap(x => x.a || []))];
-  const tief = nachkommen(k.id).length - kinder(k.id).length;
   const letzt = Math.max(k.t || 0, ...nachkommen(k.id).map(x => x.t || 0));
-  return `<div class="ab-tile th-karte" style="--c:${farbe(k.b)}" onclick="thAufZu('${j(k.id)}')" title="Tap to open the mind map">
-    ${kartenKopf(k, false)}
+  return `<div class="ab-tile th-karte" style="--c:${farbe(k.b)}">
+    ${kartenKopf(k)}
     ${eineZeile(k.tx, 'th-k-x')}
     <div class="th-k-l">${ks.map(c => {
       const gs = nachkommen(c.id).length;
-      return `<div class="th-k-z" style="--c:${farbe(c.b)}"><span class="th-k-dot"></span><span class="th-k-zt"><b>${e(c.ti)}</b>${eineZeile(c.tx)}</span><span class="th-k-zr">${gs ? `<em>+${gs}</em>` : ''}${e(datumKurz(tagVon(c)))}</span></div>`;
+      return `<button type="button" class="th-k-z" style="--c:${farbe(c.b)}" onclick="thBearbeiten('${j(c.id)}')"><span class="th-k-dot"></span><span class="th-k-zt"><b>${e(c.ti)}</b>${eineZeile(c.tx)}</span><span class="th-k-zr">${gs ? `<em>+${gs}</em>` : ''}${e(datumKurz(tagVon(c)))}</span></button>`;
     }).join('') || '<div class="th-leer"><i>No subtopics yet</i></div>'}</div>
-    <div class="th-k-f"><span class="th-k-as">${assetChips(as, 6)}</span><button type="button" class="btn th-k-add" onclick="event.stopPropagation();thNeu('${j(k.id)}')">${H.icn('plus', 13)}<span>Subtopic</span></button></div>
-    <div class="th-k-u"><span>Updated ${e(datumKurz(new Date(letzt).toISOString().slice(0, 10)))}</span><span class="th-k-auf">${tief > 0 ? `<b>+${tief}</b> more in the map · ` : ''}Open map ›</span></div>
+    <div class="th-k-f"><span class="th-k-as">${assetChips(as, 6)}</span><button type="button" class="btn th-k-add" onclick="thNeu('${j(k.id)}')">${H.icn('plus', 13)}<span>Subtopic</span></button></div>
+    <div class="th-k-u"><span>Updated ${e(datumKurz(new Date(letzt).toISOString().slice(0, 10)))}</span></div>
   </div>`;
 }
-
-// ── Aufgeklappt: Mindmap von oben nach unten, volle Breite ────────────────────
-// Gemessen 852 (iPad 1000 px, "Fed" mit 7 Stichpunkten): ein klassischer Baum wurde 1 500 px breit, das Thema
-// stand rechts ausserhalb, waagerecht scrollen - die Breite war gerade NICHT genutzt. Jetzt: Thema oben mittig,
-// jeder Stichpunkt ein Ast (Spalte) mit seinen Unterpunkten darunter; die Aeste brechen in die naechste Reihe um.
-function knotenHtml(n, wurzel) {
-  const ks = kinder(n.id), zu = V.zu.has(n.id) && ks.length;
-  return `<div class="th-kn${wurzel ? ' wurzel' : ''}${filterAktiv() && passt(n) ? ' treffer' : ''}" data-id="${e(n.id)}" style="--c:${farbe(n.b)}" onclick="event.stopPropagation();thBearbeiten('${j(n.id)}')" title="Tap to edit">
-    <div class="th-kn-t">${n.hi ? '<i class="th-stern" title="Important"></i>' : ''}${e(n.ti)}</div>
-    ${wurzel ? '' : eineZeile(n.tx, 'th-kn-x')}
-    <div class="th-kn-f">${ks.length && !wurzel ? `<button type="button" class="th-zu" onclick="event.stopPropagation();thZuAuf('${j(n.id)}')" title="${zu ? 'Show' : 'Hide'} ${ks.length} subtopic${ks.length === 1 ? '' : 's'}">${zu ? '+' + ks.length : '−'}</button>` : ''}${wurzel ? '' : assetChips(n.a, 2)}<span class="th-kn-d">${e(datumKurz(tagVon(n)))}</span>${plusKnopf(n.id, wurzel ? 'Add a point' : 'Add a point below')}</div>
-  </div>`;
-}
-function astHtml(n) {
-  const ks = V.zu.has(n.id) ? [] : kinder(n.id).filter(sichtbar);
-  return knotenHtml(n, false) + (ks.length ? `<div class="th-ast-k">${ks.map(c => `<div class="th-ast-z">${astHtml(c)}</div>`).join('')}</div>` : '');
-}
-function offenHtml(k) {
-  const aeste = kinder(k.id).filter(sichtbar);
-  return `<div class="ab-tile th-karte th-offen" style="--c:${farbe(k.b)}">
-    ${kartenKopf(k, true)}
-    ${k.tx ? `<div class="th-o-x">${e(k.tx)}</div>` : ''}
-    <div class="th-o-m">${quelleLink(k)}<span class="th-k-as">${assetChips(k.a)}</span><span class="th-o-tip">Tap a box to edit · ＋ adds a point below</span></div>
-    <div class="th-baum" id="thBaum"><svg class="th-map-svg" id="thBaumSvg"></svg>
-      <div class="th-b-wurzel">${knotenHtml(k, true)}</div>
-      ${aeste.length ? `<div class="th-b-aeste">${aeste.map(c => `<div class="th-ast">${astHtml(c)}</div>`).join('')}</div>` : '<div class="th-leer th-b-leer"><i>No points yet — tap ＋ on the topic</i></div>'}
-    </div>
-  </div>`;
-}
-function baumLinien() {
-  const box = document.getElementById('thBaum'), svg = document.getElementById('thBaumSvg'), k = themen[V.offen];
-  if (!box || !svg || !k) return;
-  const br = box.getBoundingClientRect(), W = box.clientWidth, Hh = box.scrollHeight;
-  svg.setAttribute('width', W); svg.setAttribute('height', Hh);
-  const w = box.querySelector('.th-b-wurzel .th-kn'); if (!w) { svg.innerHTML = ''; return; }
-  // Organigramm statt Kurven (852): keine Linie laeuft durch einen Kasten. Je Reihe eine Verteilerlinie ueber den
-  // Aesten; der Stamm zwischen den Reihen liegt in einer Spaltenluecke (Handy: eine Spalte -> Stamm am linken Rand).
-  const R = el => { const r = el.getBoundingClientRect(); return { l: r.left - br.left, r: r.right - br.left, t: r.top - br.top, b: r.bottom - br.top, m: (r.left + r.right) / 2 - br.left, el }; };
-  const wr = R(w), aeste = [...box.querySelectorAll('.th-b-aeste > .th-ast > .th-kn')].map(R);
-  const farbeVon = n => { const kn = themen[n.el.dataset.id]; return farbe(kn ? kn.b : 'neu'); };
-  const GRAU = 'var(--t3)';
-  let d = '';
-  const linie = (pfad, c, dick) => { d += `<path d="${pfad}" stroke="${c}" stroke-width="${dick || 2}"/>`; };
-  if (aeste.length) {
-    const reihen = []; aeste.forEach(a => { const r = reihen.find(x => Math.abs(x[0].t - a.t) < 3); r ? r.push(a) : reihen.push([a]); });
-    reihen.sort((x, y) => x[0].t - y[0].t);
-    if (reihen[0].length === 1) {
-      // eine Spalte: Stamm am linken Rand, kurze Stiche zu jedem Ast
-      const sx = aeste[0].l - 9, letzt = aeste[aeste.length - 1];
-      linie(`M${wr.m},${wr.b} V${aeste[0].t - 14} H${sx} V${letzt.t + 18}`, GRAU, 1.6);
-      aeste.forEach(a => linie(`M${sx},${a.t + 18} H${a.l}`, farbeVon(a), 2.2));
-    } else {
-      const r0 = reihen[0].slice().sort((x, y) => x.m - y.m);
-      // Luecke zwischen zwei Spalten, die der Mitte des Themas am naechsten liegt
-      let gx = (r0[0].r + r0[1].l) / 2;
-      for (let i = 0; i + 1 < r0.length; i++) { const g = (r0[i].r + r0[i + 1].l) / 2; if (Math.abs(g - wr.m) < Math.abs(gx - wr.m)) gx = g; }
-      reihen.forEach((reihe, ri) => {
-        const by = reihe[0].t - 15, xs = reihe.map(a => a.m).concat(ri === 0 ? [wr.m] : [gx]);
-        linie(`M${Math.min(...xs)},${by} H${Math.max(...xs)}`, GRAU, 1.6);
-        reihe.forEach(a => linie(`M${a.m},${by} V${a.t}`, farbeVon(a), 2.2));
-      });
-      linie(`M${wr.m},${wr.b} V${reihen[0][0].t - 15}`, GRAU, 1.6);
-      if (reihen.length > 1) linie(`M${gx},${reihen[0][0].t - 15} V${reihen[reihen.length - 1][0].t - 15}`, GRAU, 1.6);
-    }
-  }
-  svg.innerHTML = d;
-  const off = document.querySelector('.th-offen'); if (off && V._springen) { V._springen = false; try { off.scrollIntoView({ block: 'nearest' }); } catch (x) { } }
-}
-let _rz = 0;
-window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { try { if (V.offen && H && H.curPage() === 'notiz') baumLinien(); } catch (x) { } }, 120); });
 
 // ── Bedienung ─────────────────────────────────────────────────────────────────
 function neu() { renderThemen(); }
@@ -224,8 +149,6 @@ let _sT = 0;
 function thSuche(v) { V.suche = String(v || ''); clearTimeout(_sT); _sT = setTimeout(() => { const f = document.activeElement && document.activeElement.classList.contains('th-suche'); neu(); if (f) { const i = document.querySelector('.th-suche'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } }, 180); }
 function thBias(b) { V.bias = ['all', 'bull', 'neu', 'bear'].includes(b) ? b : 'all'; neu(); }
 function thAsset(a) { V.asset = V.asset === a ? null : a; neu(); }
-function thAufZu(id) { V.offen = V.offen === id ? null : (istLebend(id) ? id : null); V._springen = !!V.offen; neu(); }
-function thZuAuf(id) { V.zu.has(id) ? V.zu.delete(id) : V.zu.add(id); neu(); }
 
 // ── Fenster: Eintrag anlegen / bearbeiten ─────────────────────────────────────
 let _ed = null, _edBias = 'neu', _edAs = [];
@@ -276,7 +199,6 @@ function thSpeichern() {
     const jetzt = Date.now(), alt = _ed ? themen[_ed] : null, par = g('thPar').value || null;
     const k = knotenRein({ id: _ed || neuId(), par, ti, tx: g('thTx').value, b: _edBias, a: _edAs, d: g('thD').value, src: g('thSrc').value, hi: g('thHi').checked, pin: !par && g('thPin').checked, c: alt ? alt.c : jetzt, t: jetzt });
     themen[k.id] = k;
-    if (k.par) { const w = wurzelVon(k.id); if (w) V.offen = w.id; V.zu.delete(k.par); }
     H.save();
   } catch (x) { alert('The note could not be saved: ' + (x && x.message || x)); return; }
   H.guardArm('mThema'); H.closeM('mThema'); neu();
@@ -316,5 +238,5 @@ function thBeispiel() {
   neu();
 }
 
-export const TH_WINDOW = { thSuche, thBias, thAsset, thAufZu, thZuAuf, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel };
-Object.assign(window, { thSuche, thBias, thAsset, thAufZu, thZuAuf, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel });
+export const TH_WINDOW = { thSuche, thBias, thAsset, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel };
+Object.assign(window, { thSuche, thBias, thAsset, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel });

@@ -9,7 +9,7 @@
 //   D) Loeschen mit Unterthemen -> Papierkorb; Wiederherstellen bringt alle zurueck
 //   E) Karte (852): Thema + Stichpunkte, Unter-Unterpunkte erst in der Mindmap, Beschreibung genau EINE Zeile + "…"
 //   F) Dauerregel 852: keine Zaehl-Leisten bull/neutral/bear (Nutzer: "Bau die nicht ein ... entfernen die komplett")
-//   G) Tipp auf die Karte -> Mindmap oben->unten mit allen Ebenen, keine Linie durch einen Kasten
+//   G) Karten-Design (853, Mindmap zurueckgenommen): Tipp auf einen Stichpunkt = bearbeiten
 // --gegenprobe: Abgleich ohne Loesch-Marker (Route) -> C rot.  --gegenprobe-leiste: Zaehl-Leiste eingebaut -> F rot.
 const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 const {chromium}=require(PW);const {wartenBisDatenDa}=require('./warten.js');
@@ -70,7 +70,7 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPL=p
     thBearbeiten(kind.id);g('thTx').value='A very long description that certainly needs more than one line in a card of this width, so it must end with an ellipsis after the first line';thSpeichern();
     thNeu(kind.id);g('thTi').value='Exchange hack';thEdBias('bear');thSpeichern();
     const enkel=Object.values(M.themen).find(k=>!k.del&&k.ti==='Exchange hack');
-    thAufZu(null);showTab('notiz');
+    showTab('notiz');
     const karte=[...document.querySelectorAll('.th-karte')].find(k=>k.textContent.includes(M.themen[wurzel.id].ti));
     if(!karte)F.push('E: Karte des Themas fehlt');
     else{
@@ -83,21 +83,15 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPL=p
     // F Dauerregel: keine Zaehl-Leisten bull/neutral/bear
     const txt=document.getElementById('notizBody').innerText;
     if(document.querySelector('#notizBody .th-meter')||/\d+\s*bull\s*·\s*\d+\s*neutral|Overall/.test(txt))F.push('F: Zaehl-Leiste bull/neutral/bear auf der Notes-Seite');
-    // G aufklappen
-    karte&&karte.click();
-    const off=document.querySelector('.th-offen');
-    if(!off)F.push('G: Tipp auf die Karte klappt keine Mindmap auf');
-    else{
-      ['ti'].forEach(()=>{[wurzel,kind,enkel].forEach(k=>{if(!off.querySelector(`.th-kn[data-id="${k.id}"]`))F.push('G: Mindmap ohne '+k.ti.slice(0,30));});});
-      const kn=[...off.querySelectorAll('.th-kn')].map(x=>x.getBoundingClientRect()),svg=document.getElementById('thBaumSvg'),sr=svg.getBoundingClientRect();
-      let quer=0;svg.querySelectorAll('path').forEach(pa=>{const L=pa.getTotalLength();for(let i=2;i<L-2;i+=3){const q=pa.getPointAtLength(i),x=q.x+sr.left,y=q.y+sr.top;if(kn.some(r=>x>r.left+2&&x<r.right-2&&y>r.top+2&&y<r.bottom-2)){quer++;break;}}});
-      if(quer)F.push(`G: ${quer} Linie(n) laufen durch einen Kasten`);
-    }
+    // G (853) Karten-Design ohne Mindmap: Tipp auf einen Stichpunkt oeffnet das Bearbeitungsfenster
+    const zl=karte&&[...karte.querySelectorAll('.th-k-z')].find(z=>z.textContent.includes(M.themen[kind.id].ti));
+    if(!zl)F.push('G: Stichpunkt-Zeile fehlt');else{zl.click();if(document.getElementById('mThema').style.display!=='flex')F.push('G: Tipp auf den Stichpunkt oeffnet ihn nicht');closeM('mThema');}
+    if(document.querySelector('.th-offen,.th-baum'))F.push('G: Mindmap ist noch da (853 zurueckgenommen)');
     return F;
   });
   F.push(...r);E.forEach(e=>F.push('JS-Fehler: '+e));await b.close();
   if(GPL){const ok=F.some(f=>f.startsWith('F'));console.log(ok?'themen --gegenprobe-leiste: ok (Zaehl-Leiste rot)':'themen --gegenprobe-leiste: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
   if(GP){const ok=F.some(f=>f.startsWith('C'));console.log(ok?'themen --gegenprobe: ok (ohne Loesch-Marker rot)':'themen --gegenprobe: FEHLER, blieb gruen '+F.join(' | '));process.exit(ok?0:1);}
   if(F.length){console.log('themen: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
-  console.log('themen: ok (Notes in der Leiste, Gameplan/Economy in Insights, Anlegen/Bearbeiten, Abgleich je Knoten mit Loesch-Markern, Papierkorb, Karte einzeilig ohne Zaehl-Leisten, Mindmap ohne Linie durch Kasten)');
+  console.log('themen: ok (Notes in der Leiste, Gameplan/Economy in Insights, Anlegen/Bearbeiten, Abgleich je Knoten mit Loesch-Markern, Papierkorb, Karte einzeilig ohne Zaehl-Leisten, Stichpunkt = bearbeiten)');
 })().catch(e=>{console.log('themen: ABBRUCH '+e.message);process.exit(1);});

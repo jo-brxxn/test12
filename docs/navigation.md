@@ -1802,5 +1802,5 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Leiste:** eigener Eintrag nach dem Journal. Der Schlüssel `notes` gehört seit 755 dem Papierkorb, deshalb `notiz`.
 - **Eintrag:** Titel, Beschreibung, Bias, „Belongs to“ (Eltern, beliebig tief), verknüpfte Assets, Datum der Nachricht, Quellen-Link, *Important*, *Pin topic* (nur Oberthema).
 - **Leiste der Seite:** New topic · Suche (Titel/Text/Assets) · Bias-Filter · Asset-Filter (Chip antippen).
-- **Darstellung (seit 852, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte); Tipp → volle Breite, **Mindmap oben→unten** (Äste als Spalten, Organigramm-Linien). Keine Zähl-Leisten (`docs/design-system.md`).
+- **Darstellung (seit 853, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte, tiefere als „+N“); Tipp auf einen Stichpunkt = bearbeiten. Mindmap (852) zurückgenommen. Keine Zähl-Leisten (`docs/design-system.md`).
 - **Gameplan + Economy** liegen seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*). Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).

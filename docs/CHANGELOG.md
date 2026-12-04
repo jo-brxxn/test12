@@ -23999,3 +23999,10 @@ Nutzer (nach der Indikator-Übersicht: Nikkei und DAX zählten den US-Realzins):
   - Ein klassischer Baum oben→unten wurde bei 7 Stichpunkten 1 500 px breit, auf einem iPad mit 1 000 px. Das Thema stand außerhalb, die Breite war nicht genutzt. Jetzt Äste als Spalten mit Umbruch.
   - Gebogene Linien zur 2. Reihe liefen hinter Kästen, auf dem Handy mitten durch. Jetzt rechtwinklige Linien in den Lücken; der Wächter prüft „keine Linie durch einen Kasten“.
 - **Wächter:** `check/themen.js` E–G, Gegenproben `--gegenprobe` (C) und `--gegenprobe-leiste` (F).
+
+## 2026-12-04 — Notes zurück zum Karten-Design (VERSION-CHECK-853)
+- **Nutzer:** *„Ne mach das rückgängig zu der Karten Design wieder“*
+- **Zurückgenommen:** die aufklappbare Mindmap von 852 (Tipp auf die Karte → volle Breite, Baum oben→unten).
+- **Wieder wie Design 4:** Tipp auf einen Stichpunkt öffnet das Bearbeitungsfenster, tiefere Punkte als „+N“.
+- **Bleibt aus 852:** Beschreibung eine Zeile + „…“, keine Zähl-Leisten (Dauerregel), kein Design-Schalter.
+- **Wächter:** `check/themen.js` G prüft jetzt das Karten-Design.
