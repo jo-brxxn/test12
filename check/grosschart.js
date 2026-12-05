@@ -9,7 +9,8 @@
 //     Kreuz, relativ (Chart bleibt stehen); kurzes Tippen -> weg. Kein Log, keine Bedienhinweise, Close im Kopf
 //     (keine eigene Zeile), Auto zeigt seinen Zustand (an / nach Strecken aus / Klick wieder an)
 //  G) (830) keine Release-Striche an der Unterkante: Streifen direkt ueber der Zeitachse ohne farbige Pixel
-// --gegenprobe: Verschieben des Kastens speichert nicht -> D rot.
+// --gegenprobe: Verschieben des Kastens speichert nicht -> D rot. (856: Ersetzung an 848 angepasst - sie griff
+//   seit dem Seed-Loeschen ins Leere, die Gegenprobe war rot = Faelschung lief nicht)
 // --gegenprobe-f: kurzes Tippen laesst das Kreuz stehen -> F rot.
 // --gegenprobe-g: Release-Striche wieder gezeichnet -> G rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -25,7 +26,7 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
   if (GPF) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
     body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace("!G.neu) kreuzWeg();", "!G.neu) {}") }));
   if (GP) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
-    body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace('H.pushU(); n.pm = pm;', 'H.pushU();') }));
+    body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace('if (n.seed) delete n.seed; n.pm = pm;', 'if (n.seed) delete n.seed;') }));
   const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
   await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
   await p.goto(URL); await wartenBisDatenDa(p); await p.waitForTimeout(1500);
@@ -55,7 +56,14 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
   if (Math.abs(z4.i0 - z0.i0) > 0.5) F.push('C: Doppeltipp setzt nicht zurueck');
   // D
   if (!(await p.locator('.gc-nt[data-nt="gcchk1"]').count())) F.push('D: vorhandene Notiz mit pm erscheint nicht als Kasten');
-  await p.click('#gcMarkBtn'); await p.mouse.click(fb.x + fb.width * 0.7, fb.y + fb.height * 0.5); await p.waitForTimeout(100); await p.mouse.click(fb.x + fb.width * 0.5, fb.y + fb.height * 0.3); await p.waitForTimeout(300);
+  // 856: mit 150 Analyse-Markern kann an einer festen Stelle ein Kasten/Punkt liegen -> Klick traf ihn statt der
+  // Flaeche. Deshalb je Klick die naechste freie Stelle (elementFromPoint = Flaeche/Canvas, kein Marker).
+  const freiePos = (fx, fy) => p.evaluate(([fx, fy]) => { const f = document.getElementById('gcFlaeche').getBoundingClientRect();
+    for (let d = 0; d < 0.3; d += 0.02) for (const [a, b] of [[fx, fy - d], [fx, fy + d], [fx - d, fy], [fx + d, fy]]) {
+      const x = f.left + f.width * a, y = f.top + f.height * b, e = document.elementFromPoint(x, y);
+      if (e && !e.closest('.gc-nt') && (e.id === 'gcCanvas' || e.id === 'gcFlaeche' || e.closest('#gcFlaeche') && !e.closest('path,line'))) return { x, y }; }
+    return { x: f.left + f.width * fx, y: f.top + f.height * fy }; }, [fx, fy]);
+  await p.click('#gcMarkBtn'); { const q = await freiePos(0.7, 0.5); await p.mouse.click(q.x, q.y); } await p.waitForTimeout(100); { const q = await freiePos(0.5, 0.3); await p.mouse.click(q.x, q.y); } await p.waitForTimeout(300);
   if (!(await p.isVisible('#mGcMark'))) F.push('D: "+ Mark" -> kein Fenster');
   else { await p.fill('#gcMarkTi', 'GC neu'); await p.click('#mGcMark [data-b=bull]'); await p.click('#mGcMark .btn.g'); await p.waitForTimeout(300); }
   const n = await p.evaluate(() => { const x = resNotes().find(q => q.title === 'GC neu'); return x && { pm: x.pm, b: x.bias }; });

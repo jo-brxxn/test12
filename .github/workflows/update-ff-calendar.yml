@@ -2995,7 +2995,7 @@ jobs:
               const [ccy,ind]=key.split("|");
               const cur=(out[ccy]&&out[ccy][ind])||{};
               // 850: Datum = Handelstag der eigenen Boerse (tools/sitzung.cjs), nicht UTC-Datum des Laufs
-              const markt=SITZ.ANLEIHE_MARKT[ccy]||"us",tag=SITZ.sitzungsTag(markt);
+              const markt=SITZ.ANLEIHE_MARKT[ccy]||"us",tag=SITZ.sitzungsTag(markt,null,{boerse:true});   // 854: vor Handelsbeginn = Vortag
               // ⚠ DOCHTE FUER DIE RENDITEN-CHARTS (Nutzer 2026-09-13:
               // "ergaenzt dann die ganzen Wicks in den Charts ueberall").
               // GEMESSEN im Probelauf probe-ohlc-sources.yml, Schritt E:
@@ -3212,7 +3212,7 @@ jobs:
               const val=Number(v);
               const cur=out[m.id]||{};
               // 850: Datum = Handelssitzung wie bei TradingView (tools/sitzung.cjs), nicht UTC-Datum des Laufs
-              const markt=SITZ.preisMarkt(m.id),tag=SITZ.sitzungsTag(markt);
+              const markt=SITZ.preisMarkt(m.id),tag=SITZ.sitzungsTag(markt,null,{boerse:true});   // 854: vor Handelsbeginn = Vortag, SGX-Abend = Folgetag, CME-Feiertage
               // ⚠ ECHTE DOCHTE (Nutzer 2026-09-13: "das wenn das geht man
               // auch die wicks sieht"). Der Scanner liefert neben close auch
               // open, high und low - GEMESSEN am 2026-09-13 im Probelauf

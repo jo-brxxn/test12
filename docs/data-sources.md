@@ -1069,7 +1069,7 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 ## Datum = Handelssitzung, nicht UTC-Datum des Laufs (Dauerregel seit 2026-12-02, 850)
 - **Nutzer:** *„die beiden Charts zeigen das gleiche Asset, aber sie widersprechen sich … Verhindert, dass es in der Zukunft passiert.“*
 - **Regel:** Jede stündliche Marktreihe (Preise, Anleihen, Rohstoffe, Sentiment, Put/Call) datiert ihre Zeile über **`tools/sitzung.cjs`**, nie über `new Date().toISOString().slice(0,10)`.
-  - **FX, Dollar-Index, CME-Futures:** Wechsel 17:00 New York (+7 h), Sommer- und Winterzeit automatisch.
+  - **FX, Dollar-Index, TVC-Metalle, CME-Futures:** Wechsel 17:00 New York (+7 h), Sommer- und Winterzeit automatisch.
   - **US-Indizes und -Aktien, Sentiment, Put/Call:** New-York-Datum. **DAX:** Berlin. **Nikkei:** Tokio. **Anleihen:** Börse des Landes. **Krypto:** UTC.
   - **Wochenende → Freitag** (außer Krypto). Der Scanner liefert nach Handelsschluss die fertige Freitagskerze. Sonntagabend nach 17:00 New York gehört schon zum Montag.
   - **Durchgehende Märkte** (FX innerhalb der Woche, Krypto): Der Schluss der Vorsitzung wird auf die Eröffnung der neuen Sitzung gesetzt, so exakt wie bei TradingView. Nicht über das Wochenende.
@@ -1077,7 +1077,16 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
   - Zeilen mit gleicher Eröffnung = eine Sitzung. Schluss = Eröffnung der Folgesitzung, verlorene Sitzungen mit ihrem Schluss ergänzt.
   - Wochenend-Kopien entfallen.
   - Zeilen davor (Yahoo, nur Schluss) bleiben, wie sie sind.
-- Geprüft von `check/sitzungstag.js` (statisch, vor jedem Push).
+- **Seit 856 — Börsen-Regel `sitzungsTag(markt, t, {boerse:true})`** (Preise + Anleihen im Workflow):
+  - **Vor Handelsbeginn = voriger Werktag.** Grund: ein Lauf vor der Eröffnung bekommt vom Scanner noch den Vortagsbalken (SP500 01.12. ging so ganz verloren). Beginn Ortszeit: US/CA 09:30, EU/JP/CH-… 09:00, UK/CH/NZ 08:00, AU 10:00.
+  - **SGX-Eisenerz (`sg`):** Abendsitzung ab 21:00 Singapur = nächster Werktag, Wochenende → Montag.
+  - **CME-Futures (`cme` = Öl, Kupfer, Erdgas):** wie FX, aber CME-Feiertage haben keinen Handelstag (Thanksgiving zählt zum Freitag).
+  - **Derselbe Balken unter neuem Datum** (Feiertag, Scanner vor Beginn): `zeileSetzen` aktualisiert die vorige Zeile statt eine Kopie anzulegen. Gleiche Eröffnung + Hoch/Tief umschließen den alten Stand. Nicht bei SGX (0,05er-Ticks).
+- **Historie aller OHLC-Reihen ab 13.09. neu aufgebaut** (`tools/sitzung-rekonstruieren.cjs`, 856):
+  - Quelle: jeder Workflow-Commit = ein Schnappschuss. Gruppen gleicher Eröffnung = eine Sitzung, Datum aus dem ersten Schnappschuss.
+  - Ergebnis: keine Kopien unter zwei Werktagen, keine Zeilen an Börsenfeiertagen (US 26.11., Japan 21.–23.09./12.10./03.11./23.11., NZ 26.10.), verlorene Sitzungen zurück (SP500 01.12., Gold 24.11./30.11. …).
+  - Nicht wiederherstellbar: Eisenerz 19.11. (kein Schnappschuss der Sitzung). Eisenerz vor 19.11. = alte Nachlade-Zeilen ohne Spanne.
+- Geprüft von `check/sitzungstag.js` (statisch, vor jedem Push; D = alle OHLC-Reihen).
 
 ## GDP-Reihen je Währung (2026-12-04, Sonde `probe-gdp-yoy.yml`)
 - **CAD:** „GDP Growth Rate Annualized“ (mit Prognose). „GDP Growth Rate QoQ“ hat bei TradingView **nie** eine Prognose.

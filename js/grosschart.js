@@ -288,22 +288,26 @@ function erstellen(root) {
     const M = E.M; if (!M || !S.kz.length) return;
     const mr = M.getBoundingClientRect(), PH = ph(), PW = pw(), RAND = 6;
     const rel = r => ({ l: r.left - mr.left, r: r.right - mr.left, t: r.top - mr.top, b: r.bottom - mr.top });
-    const kaesten = [], striche = [];   // belegte Rechtecke und Verbindungsstriche
+    let kaesten = [], striche = [];   // belegte Rechtecke und Verbindungsstriche
     const legende = E.L && E.L.getBoundingClientRect && E.L.getBoundingClientRect();
-    if (legende && legende.width) kaesten.push(rel(legende));
+    // Legende: kein Kasten darauf; Striche duerfen unter ihr beginnen (856 GEMESSEN 1Y 390 px: die letzten
+    // Kerzen liegen unter der Legende, jeder Strich von dort "schnitt" sie - kein Platz, Kaesten uebereinander)
+    if (legende && legende.width) kaesten.push(Object.assign(rel(legende), { leg: true }));
     // Strich gegen Rechteck (Liang-Barsky): schneidet die Strecke das (etwas verkleinerte) Rechteck?
     const schneidet = (s, q) => { const x0 = s[0], y0 = s[1], dx = s[2] - x0, dy = s[3] - y0; let u0 = 0, u1 = 1;
       for (const [pp, qq] of [[-dx, x0 - (q.l + 1)], [dx, (q.r - 1) - x0], [-dy, y0 - (q.t + 1)], [dy, (q.b - 1) - y0]]) {
         if (pp === 0) { if (qq < 0) return false; } else { const t = qq / pp; if (pp < 0) { if (t > u1) return false; if (t > u0) u0 = t; } else { if (t < u0) return false; if (t < u1) u1 = t; } } }
       return u0 < u1; };
     const linie = b => M.querySelector(`line[data-nt="${CSS.escape(b.dataset.nt)}"]`);
+    // Phasen-Klammern (854) sind Striche: kein Kasten liegt auf ihnen
+    M.querySelectorAll('path.gc-ph').forEach(p => { const [x0, y, x1] = String(p.dataset.s || '').split(',').map(Number); if (isFinite(x0 + y + x1)) striche.push([x0, y, x1, y]); });
     const boxen = [...M.querySelectorAll('.gc-nt')];
     boxen.forEach(b => b.classList.remove('gc-nt-punkt'));
     // vom Nutzer gezogene Kaesten bleiben - sie und ihre Striche sind Hindernisse
     boxen.filter(b => !b.dataset.fest).forEach(b => { kaesten.push(rel(b.getBoundingClientRect())); const ln = linie(b); if (ln) striche.push(['x1', 'y1', 'x2', 'y2'].map(k => +ln.getAttribute(k))); });
     const frei = (q, s) => !kaesten.some(o => q.l < o.r + RAND && q.r > o.l - RAND && q.t < o.b + RAND && q.b > o.t - RAND)
       && !striche.some(x => schneidet(x, { l: q.l - 2, r: q.r + 2, t: q.t - 2, b: q.b + 2 }))
-      && !kaesten.some(o => schneidet(s, o));
+      && !kaesten.some(o => !o.leg && schneidet(s, o));
     // Nutzer 2026-12-02: Kaesten nie auf Kerzen, nie aufeinander, kein Kasten verdeckt einen Strich (und kein
     // Strich laeuft durch einen Kasten). Reihenfolge: ueber den Kerzen, darunter, seitlich versetzt, schmaler
     // (160/120 px), zuletzt nur ein Punkt am Strich (Tipp klappt den Text auf) - Nutzerwahl "Kasten wird zum Punkt".
@@ -326,19 +330,41 @@ function erstellen(root) {
       for (let st = 1; !z && st <= 12; st++) for (const d of [-st * 40, st * 40]) { const y = suche(d); if (y) { dx = d; z = y; break; } }
       return z ? { dx, z } : null;
     };
-    boxen.filter(b => b.dataset.fest).forEach(b => {
-      const ln = linie(b), ax = ln ? +ln.getAttribute('x1') : 0, ay = ln ? +ln.getAttribute('y1') : 0, left0 = parseFloat(b.style.left) || 0;
-      let erg = platz(b, ax, ay);
-      if (!erg && S.auf !== b.dataset.nt) for (const w of [160, 120]) { b.style.maxWidth = w + 'px'; erg = platz(b, ax, ay); if (erg) break; }
-      if (!erg && S.auf !== b.dataset.nt) { b.classList.add('gc-nt-punkt'); erg = platz(b, ax, ay); }
-      if (!erg) {   // nicht einmal fuer den Punkt Platz: Punkt direkt ueber der Kerze
-        const r0 = rel(b.getBoundingClientRect()); b.style.top = Math.max(r0.b - r0.t, ay - 24) + 'px';
-        if (ln) ln.setAttribute('y2', b.style.top.replace('px', ''));
-        kaesten.push(rel(b.getBoundingClientRect())); return; }
-      b.style.top = erg.z.m + 'px'; if (erg.dx) b.style.left = (left0 + erg.dx) + 'px';
-      if (ln) { ln.setAttribute('x2', erg.z.s[2]); ln.setAttribute('y2', erg.z.m); }
-      kaesten.push(erg.z.q); striche.push(erg.z.s);
-    });
+    // 856 GEMESSEN 1Y bei 390 px (Flaeche 206 px, 9 Marker auf ~40 px): die ersten Kaesten belegten den Platz,
+    // die spaeteren fanden nicht einmal als Punkt Platz und lagen aufeinander/auf Kerzen. Deshalb: passt
+    // nicht jeder Kasten, wird der ganze Chart neu angeordnet - alle Kaesten als Punkte (Tipp klappt auf).
+    const fest = boxen.filter(b => b.dataset.fest);
+    const start = fest.map(b => { const ln = linie(b); return { b, ln, left: b.style.left, top: b.style.top, mw: b.style.maxWidth, x2: ln && ln.getAttribute('x2'), y2: ln && ln.getAttribute('y2') }; });
+    const k0 = kaesten.slice(), s0 = striche.slice();
+    const lauf = alsPunkt => {
+      let ok = true;
+      fest.forEach(b => {
+        const ln = linie(b), ax = ln ? +ln.getAttribute('x1') : 0, ay = ln ? +ln.getAttribute('y1') : 0, left0 = parseFloat(b.style.left) || 0;
+        const offen = S.auf === b.dataset.nt;
+        if (alsPunkt && !offen) b.classList.add('gc-nt-punkt');
+        let erg = platz(b, ax, ay);
+        if (!erg && !offen && !alsPunkt) for (const w of [160, 120]) { b.style.maxWidth = w + 'px'; erg = platz(b, ax, ay); if (erg) break; }
+        if (!erg && !offen && !alsPunkt) { b.classList.add('gc-nt-punkt'); erg = platz(b, ax, ay); }
+        if (!erg) {   // nicht einmal fuer den Punkt Platz: Punkt ueber der Kerze, so hoch, dass er nichts verdeckt
+          ok = false;
+          const r0 = rel(b.getBoundingClientRect()), hh = r0.b - r0.t, m0 = Math.max(hh, ay - 24);
+          const belegt = y => kaesten.some(o => r0.l < o.r && r0.r > o.l && y - hh / 2 < o.b && y + hh / 2 > o.t);
+          let m = m0;
+          for (let d = 0; d < PH; d += 4) { if (m0 - d >= hh / 2 + 2 && !belegt(m0 - d)) { m = m0 - d; break; } if (m0 + d <= PH - hh / 2 - 2 && !belegt(m0 + d)) { m = m0 + d; break; } }
+          b.style.top = m + 'px';
+          if (ln) ln.setAttribute('y2', m);
+          kaesten.push(rel(b.getBoundingClientRect())); return; }
+        b.style.top = erg.z.m + 'px'; if (erg.dx) b.style.left = (left0 + erg.dx) + 'px';
+        if (ln) { ln.setAttribute('x2', erg.z.s[2]); ln.setAttribute('y2', erg.z.m); }
+        kaesten.push(erg.z.q); striche.push(erg.z.s);
+      });
+      return ok;
+    };
+    if (lauf(false)) return;
+    start.forEach(x => { x.b.style.left = x.left; x.b.style.top = x.top; x.b.style.maxWidth = x.mw; x.b.classList.remove('gc-nt-punkt');
+      if (x.ln) { if (x.x2 != null) x.ln.setAttribute('x2', x.x2); if (x.y2 != null) x.ln.setAttribute('y2', x.y2); } });
+    kaesten = k0.slice(); striche = s0.slice();
+    lauf(true);
   }
   function marker() {
     const M = E.M; if (!M) return;
@@ -347,9 +373,29 @@ function erstellen(root) {
     const e = H.escH, PW = pw(), PH = ph();
     let svg = '', h = '';
     const belegt = [];   // feste Kaesten (ohne eigene Lage) weichen einander nach oben aus - nichts ueberlappt
+    const klammern = [];   // Phasen-Klammern (854), stapeln sich, wenn sie sich zeitlich ueberschneiden
     S.notes.slice().sort((x, y) => String(x.pm.d).localeCompare(String(y.pm.d))).forEach(n => {
       const ai = naechster(n.pm.d); if (ai < 0) return;
-      const c = S.kz[ai], ax = xOf(ai), ay = yOf((c.o + c.c) / 2), fr = fremd(n), fest = fr || n.pm.bp == null;
+      const c = S.kz[ai], fr = fremd(n), fest = fr || n.pm.bp == null;
+      let ax = xOf(ai), ay = yOf((c.o + c.c) / 2), ph = '';
+      // ── PHASE (Nutzer 2026-12-05: "Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen
+      // Tagen ... nicht noch einen Marker ... sondern ebenfalls so kennzeichnest") - pm.bis = letzter Tag desselben
+      // Treibers: EINE Klammer ueber allen Kerzen der Phase (ueber dem hoechsten Docht, sonst unter dem tiefsten),
+      // der Kasten haengt an ihrer Mitte. Die Klammer liegt nie auf einer Kerze und ist Hindernis fuer jeden Kasten.
+      const bi2 = n.pm.bis && n.pm.bis > n.pm.d ? naechster(n.pm.bis) : -1;
+      if (bi2 > ai) {
+        let hi = -Infinity, lo = Infinity;
+        for (let i = ai; i <= bi2; i++) { const k = S.kz[i]; if (!k) continue; hi = Math.max(hi, k.h != null ? k.h : Math.max(k.o, k.c)); lo = Math.min(lo, k.l != null ? k.l : Math.min(k.o, k.c)); }
+        const x0 = xOf(ai), x1 = xOf(bi2);
+        let unten = false, yb = yOf(hi) - 9;
+        if (yb < 14) { unten = true; yb = yOf(lo) + 9; }
+        for (let w = 0; w < 8 && klammern.some(q => q.x0 < x1 + 6 && q.x1 > x0 - 6 && Math.abs(q.y - yb) < 8); w++) yb += unten ? 8 : -8;
+        klammern.push({ x0, x1, y: yb });
+        const t = unten ? -5 : 5, colP = n.bias === 'bull' ? H.BC.bull : n.bias === 'bear' ? H.BC.bear : H.BC.neu;
+        ph = `<path class="gc-ph" data-nt="${e(n.id)}" data-s="${x0},${yb},${x1}" d="M${x0} ${yb + t}V${yb}H${x1}V${yb + t}" stroke="${colP}" stroke-width="1.6" fill="none"/>`;
+        ax = (x0 + x1) / 2; ay = yb;
+        if (x1 < -40 || x0 > PW + 40) return;
+      }
       const bi = n.pm.bd ? naechster(n.pm.bd) : ai;
       const bx = fr ? ax : xOf(bi);
       let by = !fest ? yOf(+n.pm.bp) : ay - 60;
@@ -357,9 +403,9 @@ function erstellen(root) {
       // Am rechten Rand nach links aufklappen (gemessen 390 px: Kasten sonst auf eine Buchstabenbreite gequetscht);
       // Breite = Inhalt (max-content), hoechstens 240 px bzw. 48 % der Flaeche - so passt er immer auf eine Seite
       const links = bx > Math.max(PW / 2, PW - 250);
-      if ((ax < -40 || ax > PW + 40) && (bx < -40 || bx > PW + 40)) return;
+      if (!ph && (ax < -40 || ax > PW + 40) && (bx < -40 || bx > PW + 40)) return;
       const col = n.bias === 'bull' ? H.BC.bull : n.bias === 'bear' ? H.BC.bear : H.BC.neu;
-      svg += `<line data-nt="${e(n.id)}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="1.3"/>`;
+      svg += ph + `<line data-nt="${e(n.id)}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="1.3"/>`;
       h += `<span class="gc-dot" style="left:${ax}px;top:${ay}px;--c:${col}"></span><button type="button" class="gc-nt${fr ? ' gc-nt-fr' : ''}${links ? ' gc-nt-l' : ''}" data-nt="${e(n.id)}"${fest ? ' data-fest="1"' : ''} style="left:${kl(bx, 4, PW - 4)}px;top:${kl(by, 4, PH - 4)}px;--c:${col}" title="${fr ? 'Tap for details · double-tap to edit' : 'Drag to move · tap for details · double-tap to edit'}">${S.paar ? `<i class="gc-nt-a">${e(n.pm.a)}</i>` : ''}${e(String(n.title || 'Note'))}${S.auf === n.id && n.body ? `<span class="gc-nt-bd">${String(n.body).split('\n').map(z => `<span>${e(z)}</span>`).join('')}</span>` : ''}</button>`;
     });
     if (S.mark && S.mark.d) { const ai = naechster(S.mark.d), c = S.kz[ai]; h += `<span class="gc-dot gc-dot-neu" style="left:${xOf(ai)}px;top:${yOf((c.o + c.c) / 2)}px"></span>`; }

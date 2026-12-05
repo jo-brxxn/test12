@@ -12,16 +12,20 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 //      + kein Strich laeuft unter/durch einen fremden Kasten; alles auch bei 390 px (zur Not Kasten -> Punkt)
 //   E) Tipp = Stichpunkte auf, Doppeltipp = Bearbeitungsfenster
 //   F) EMA 1D / 4H im Chart-Kopf schalten den gesyncten Zustand abTrendLinien
-// --gegenprobe: Anordnung abgeschaltet (Route) -> D rot.
+//   G) 854 PHASEN (Nutzer 2026-12-05: "Wenn an manchen Tagen immer noch der Faktor den Preis bewegt ...
+//      nicht noch einen Marker ... sondern ebenfalls so kennzeichnest"): jeder Eintrag mit bis steht als EINE
+//      Klammer (path.gc-ph) ueber/unter den Kerzen der Phase - keine Kerzenfarbe auf der Klammerzeile, kein
+//      Kasten auf einer Klammer; Stichpunkt "Period: ..." im Text. Alle Assets mit Markern, 3M/1Y, 1180 + 390 px.
+// --gegenprobe: Anordnung abgeschaltet + Klammer mitten in die Kerzen (Route) -> D und G rot.
 const {chromium}=require(PW);const fs=require('fs'),path=require('path');
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
 const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'),'utf8')).events;
 (async()=>{
   const F=[];
   // C) statisch
-  CE.forEach(e=>{const t=[e.t,...(e.p||[])].join(' ');if(/\b[A-Z]{3}\/[A-Z]{3}\b|\bvs\.? USD\b|US cents|against the (US )?dollar/i.test(t)&&e.a!=='USD')F.push(`C ${e.id}: Paar-Vergleich im Text "${t}"`);});
+  CE.forEach(e=>{const t=[e.t,...(e.p||[])].join(' ');if(e.bis&&!(e.bis>e.d))F.push(`G ${e.id}: bis vor d`);if(/\b[A-Z]{3}\/[A-Z]{3}\b|\bvs\.? USD\b|US cents|against the (US )?dollar/i.test(t)&&e.a!=='USD')F.push(`C ${e.id}: Paar-Vergleich im Text "${t}"`);});
   const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});
-  if(GP)await ctx.route(/\/js\/grosschart\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace('    kaestenAnordnen();\n','')});});
+  if(GP)await ctx.route(/\/js\/grosschart\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace('    kaestenAnordnen();\n','').replace('let unten = false, yb = yOf(hi) - 9;','let unten = false, yb = yOf((hi + lo) / 2);')});});
   const p=await ctx.newPage();const E=[];p.on('pageerror',e=>E.push(e.message));
   await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
   await p.goto('http://127.0.0.1:'+PORT+'/index.html');
@@ -49,7 +53,17 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
       const alle=[...document.querySelectorAll('#pgCharts .gc-nt')].map(b=>{const r=b.getBoundingClientRect();return {id:b.dataset.nt,l:r.left-mr.left,r:r.right-mr.left,t:r.top-mr.top,b:r.bottom-mr.top};});
       const sch=(s,q)=>{const x0=s[0],y0=s[1],dx=s[2]-x0,dy=s[3]-y0;let u0=0,u1=1;for(const [pp,qq] of [[-dx,x0-(q.l+2)],[dx,(q.r-2)-x0],[-dy,y0-(q.t+2)],[dy,(q.b-2)-y0]]){if(pp===0){if(qq<0)return false;}else{const t=qq/pp;if(pp<0){if(t>u1)return false;if(t>u0)u0=t;}else{if(t<u0)return false;if(t<u1)u1=t;}}}return u0<u1;};
       document.querySelectorAll('#pgCharts .gc-marker line[data-nt]').forEach(ln=>{const s=['x1','y1','x2','y2'].map(k=>+ln.getAttribute(k));alle.forEach(q=>{if(q.id!==ln.dataset.nt&&sch(s,q))strich.push(ln.dataset.nt.slice(3)+' unter '+q.id.slice(3));});});
-      return {n:bs.length,kerze,ue,strich};});
+      // G) Phasen-Klammern: Zeile der Klammer frei von Kerzenfarbe, kein Kasten auf der Klammer
+      const phK=[],phS=[];
+      document.querySelectorAll('#pgCharts .gc-marker path.gc-ph').forEach(ph=>{const [x0,y,x1]=String(ph.dataset.s).split(',').map(Number);
+        const xa=Math.max(0,Math.round(Math.min(x0,x1)*dpr)),xb=Math.min(cv.width-1,Math.round(Math.max(x0,x1)*dpr)),yy=Math.round(y*dpr);if(xb<=xa||yy<1||yy>=cv.height-1)return;
+        let n=0;for(const dy of [-1,0,1]){const px=cx.getImageData(xa,yy+dy,xb-xa,1).data;for(let i=0;i<px.length;i+=4){const R=px[i],G=px[i+1],B=px[i+2],A=px[i+3];if(A>230&&(R+G+B<260||(B>170&&R<110&&G<140)))n++;}}
+        if(n>Math.max(6,(xb-xa)*0.08))phK.push(ph.dataset.nt.slice(3)+' ('+n+' px)');
+        alle.forEach(q=>{if(sch([x0,y,x1,y],q))phS.push(ph.dataset.nt.slice(3)+' unter Kasten '+q.id.slice(3));});});
+      return {n:bs.length,kerze,ue,strich,phK,phS,ph:document.querySelectorAll('#pgCharts .gc-marker path.gc-ph').length};});
+    d.phK.forEach(x=>F.push(`G ${c} ${r} ${vw}px: Klammer auf Kerzen: ${x}`));
+    d.phS.forEach(x=>F.push(`G ${c} ${r} ${vw}px: ${x}`));
+    if(r==='3M'&&vw===1180&&CE.some(e=>e.a===c&&e.bis)&&!d.ph)F.push(`G ${c}: Phase ohne Klammer im Chart`);
     if(!d.n)F.push(`D ${c} ${r} ${vw}px: keine Marker im Chart`);
     d.kerze.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Kasten auf Kerzen: ${k}`));
     if(d.ue.length)F.push(`D ${c} ${r} ${vw}px: Kaesten ueberlappen ${d.ue.join(',')}`);
@@ -63,6 +77,9 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
     await p.waitForTimeout(500);await (await p.$('#pgCharts .gc-nt')).click();await p.waitForTimeout(100);await (await p.$('#pgCharts .gc-nt')).click();await p.waitForTimeout(500);
     if(await p.evaluate(()=>document.getElementById('mResNote').style.display)!=='flex')F.push('E: Doppeltipp oeffnet das Bearbeitungsfenster nicht');
     await p.evaluate(()=>closeM('mResNote'));}
+  // G) Text: Phase traegt "Period: ..."
+  {const g=await p.evaluate(ids=>ids.filter(i=>{const n=resNotes().find(x=>x.id===i);return !n||!n.pm||!n.pm.bis||!/^• Period: /.test(n.body||'');}),CE.filter(e=>e.bis).map(e=>e.id));
+   if(g.length)F.push(`G: ${g.length} Phasen ohne pm.bis/"Period" (${g.slice(0,3).join(', ')})`);}
   // F) EMA-Schalter
   const f0=await p.evaluate(()=>abTrendLinien);
   await p.evaluate(()=>{const b=document.querySelector('#pgCharts .gc-k-ema[data-ema="d"]');b.click();});await p.waitForTimeout(300);
@@ -79,7 +96,7 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
   if(!bb.gespeichert)F.push('B: verschobener Marker nicht gespeichert');
   E.forEach(e=>F.push('JS-Fehler: '+e));
   await b.close();
-  if(GP){const ok=F.some(f=>f.startsWith('D '));console.log(ok?'chartmarker --gegenprobe: ok (ohne Anordnung rot)':'chartmarker --gegenprobe: FEHLER, blieb gruen');process.exit(ok?0:1);}
+  if(GP){const ok=F.some(f=>f.startsWith('D '))&&F.some(f=>/^G .*Klammer auf Kerzen/.test(f));console.log(ok?'chartmarker --gegenprobe: ok (ohne Anordnung + Klammer in den Kerzen rot)':'chartmarker --gegenprobe: FEHLER, blieb gruen');process.exit(ok?0:1);}
   if(F.length){console.log('chartmarker: '+F.length+' Befund(e)\n  '+F.slice(0,25).join('\n  '));process.exit(1);}
-  console.log(`chartmarker: ok (${CE.length} Analyse-Marker, nicht gespeichert; Kaesten frei von Kerzen und einander, 3M/1Y; Tipp/Doppeltipp; Loeschen/Verschieben)`);
+  console.log(`chartmarker: ok (${CE.length} Analyse-Marker in ${new Set(CE.map(e=>e.a)).size} Assets, ${CE.filter(e=>e.bis).length} Phasen-Klammern frei von Kerzen/Kaesten, nicht gespeichert; Kaesten frei von Kerzen und einander, 3M/1Y; Tipp/Doppeltipp; Loeschen/Verschieben)`);
 })().catch(e=>{console.log('chartmarker: ABBRUCH '+e.message);process.exit(1);});

@@ -24037,3 +24037,22 @@ Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches�
 - COT: der Countdown wird in A–E zur Pille.
 - Code: `js/kopfstil.js` (Markierung `.pg-kopf`, `data-rubrik`, `.pg-ic`, `.pg-sub-t`), CSS-Block „Kopfzeilen-Varianten“ in `index.html`.
 - **Nach der Wahl:** die gewählte Variante fest ins Basis-CSS übernehmen, `js/kopfstil.js` + Import + Schalter entfernen.
+
+## 2026-12-05 — Marker für alle Assets mit Phasen-Klammern + Kursdaten aller Reihen nach Sitzung (VERSION-CHECK-856)
+- **Nutzer:** *„mach jetzt erstmal, dass du bei die ganzen Marker setzt in den ganzen Assets mit Historie … nur auffällige größere Bewegungen … Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen … nicht noch einen Marker … Mach es sehr genau.“* + *„Korrigiere auch alle Fehler … bei den nicht korrigierten Kursdaten … richtiger Tag.“*
+- **Kursdaten — gemessen** (Werktage seit 14.09. mit der Eröffnung des Vortags): GOLD 13, SILVER 13, OIL 14, COPPER/NATGAS 3, PLATINUM 2, IRONORE 5, NIKKEI 1, SP500/NAS/Aktien 3, NZD-Anleihen 10
+  - **Zweite Ursache, auch nach 850:** Lauf vor Handelsbeginn bekommt den Vortagsbalken, datiert ihn auf heute. SP500 01.12. (o 7368,47) stand nirgends: Zeile 01.12. = Kopie 30.11., die echte Sitzung lag am 02.12. 04:38 UTC unter dem 02.12. und wurde überschrieben
+  - Feiertage als Kopie: NIKKEI 23.11. (Japan), SP500/Aktien 26.11. (Thanksgiving); CME-Futures: Thanksgiving-Handel gehört zum Freitag
+  - **Weg:** `tools/sitzung-rekonstruieren.cjs` baut jede OHLC-Reihe aus 322 Workflow-Commits neu auf (Schnappschuss = neu geschriebene Zeile, Zeit = Commit). Gleiche Eröffnung = gleiche Sitzung, Datum = Börsen-Regel. Rückfall auf einen älteren Balken = Fehllieferung (NIKKEI 23.11.)
+  - Börsen-Regel dauerhaft in `tools/sitzung.cjs` (`{boerse:true}`): vor Handelsbeginn → Vortag, SGX-Abend ab 21:00 → Folgetag, CME-Feiertage, derselbe Balken aktualisiert die vorige Zeile. Workflow-Schritte Preise + Anleihen umgestellt
+  - **Nachher:** 0 Kopien, 0 Feiertagszeilen, verlorene Sitzungen zurück (SP500 01.12., GOLD 24.11. + 30.11. …), Median |Eröffnung − Vortagsschluss| ab 20.11. 0,000 % für FX/Metalle/CME/Krypto (vorher EUR 0,117 %, GOLD 1,605 %, BTC 0,099 %)
+  - Grenzen: Eisenerz 19.11. fehlt (kein Schnappschuss), Eisenerz vor 19.11. alte Nachlade-Zeilen ohne Spanne
+- **Marker:** 150 Einträge in 40 Assets, davon 45 Phasen. Alle Bewegungen aus den korrigierten Kursen gerechnet, Richtung gegen den Bias geprüft
+  - AAPL 1 · AMD 7 · AMZN 4 · AUD 3 · AUYIELD 1 · AVGO 5 · BTC 3 · CAD 10 · CAYIELD 1 · CHF 3 · COPPER 2 · CRWV 6 · DAX 1 · EUR 1 · GBP 2 · GBYIELD 3 · GOLD 4 · GOOGL 4 · INTC 6 · JPY 2 · JPYIELD 1 · META 5 · MSFT 3 · NAS 9 · NATGAS 2 · NIKKEI 2 · NVDA 5 · NZD 3 · NZYIELD 1 · OIL 3 · ORCL 6 · PLATINUM 1 · PLTR 3 · RUSSELL 5 · SILVER 4 · SOL 3 · SP500 9 · TSLA 4 · USD 7 · USYIELD 5
+  - FX neu auf dem **Korb** gewählt (vorher teils USD-Paar-Tage): USD/CHF/JPY/AUD/GBP zu Phasen zusammengefasst, EUR 30.11. und JPY 11.11. entfernt (Korb-Bewegung zu klein)
+  - **Ohne Marker (kein Beleg gefunden):** DEYIELD, CHYIELD, IRONORE, ETH (keine Reihe im Chart); einzelne große Tage ohne belegte Ursache bewusst leer (z. B. NATGAS 24.11. +14,6 %, GOOGL 30.11. +7,3 %)
+- **Phasen:** `bis` in `chart_events.json` → `pm.bis` → eine Klammer im großen Chart (`js/grosschart.js`), Stichpunkt „Period: …“. Klammer = Hindernis in `kaestenAnordnen`
+- **Anordnung schmal (390 px, 1Y) — gemessen:** Chartfläche 206 px, 9 SP500-Marker auf ~40 px. 10 Befunde: Kästen übereinander (SP500, NVDA, RUSSELL, MSFT), Kasten auf Kerzen, Striche unter Kästen
+  - Ursache 1: die letzten Kerzen liegen unter der Legende (x 10–188, y 8–64). Jeder Strich von dort „schnitt“ die Legende → kein Platz, Notlage „Punkt über der Kerze“ legte Punkte aufeinander (MSFT 11-04/11-05: x 168/169, y −1/1)
+  - Fix: Legende sperrt nur Kästen, nicht Striche · passt nicht jeder Kasten, wird der Chart neu angeordnet, alle Marker als Punkte (Tipp klappt auf) · Notlage sucht einen freien Platz nach oben und unten
+- **Wächter:** `check/sitzungstag.js` A+/B+/D (Gegenprobe mit Stand vor 856: 66 Befunde) · `check/chartmarker.js` G (Klammer frei von Kerzen + Kästen, alle Marker-Assets 3M/1Y × 1180/390 px; Gegenprobe: Klammer in die Kerzen → rot)
