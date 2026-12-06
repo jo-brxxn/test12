@@ -380,11 +380,19 @@ function pkEimerFuer(L,k){
   if(!L.B.has(k)){let i0=1e9,i1=-1;L.tage.forEach((d,i)=>{if((L.woche?wocheVon(d):d)===k){i0=Math.min(i0,i);i1=Math.max(i1,i);}});if(i1<0)return false;L.B.set(k,{k,ev:[],eig:[],i0,i1,g:0,s:0,n:0,bias:'neu'});}
   return true;
 }
+// pkHover.k = TAG (YYYY-MM-DD), auch im Wochen-Raster - die Info-Box zeigt einen Tag (864)
 function pkHoverSetzen(a,k){
   if((pkHover&&pkHover.a)===a&&(pkHover&&pkHover.k)===k)return;
   if(!a&&!pkHover)return;
   pkHover=a&&k?{a,k}:null;
-  if(!pkSel)pkSpalteNeu();
+  pkSpalteNeu();
+}
+// Eimer genau EINES Tages, auch wenn die Ebene nach Wochen sammelt (L.B je Woche): eigene
+// Tages-Eimer, einmal je Aufbau gerechnet.
+function pkTagEimer(L,d){
+  const i=L.tage.indexOf(d);if(i<0)return null;
+  const T=L.woche?(L.BT||(L.BT=pkEimer(L.a,L.tage,false))):L.B;
+  return T.get(d)||{k:d,ev:[],eig:[],i0:i,i1:i,g:0,s:0,n:0,bias:'neu'};
 }
 function pkTagAn(e){
   const lage=pkLage();if(!lage)return null;const L=_pkReg[lage.dataset.pk];if(!L||!L.tage.length)return null;
@@ -394,38 +402,32 @@ function pkTagAn(e){
   const k=L.woche?wocheVon(L.tage[bi]):L.tage[bi];
   return pkEimerFuer(L,k)?{L,k}:null;
 }
-// Maus: Fahren zeigt den Tag. Finger: Ziehen ueber den Chart zeigt den Tag (touch-action
-// pan-y: waagrecht = Tag, senkrecht = Seite scrollen).
-// ⚠ Loslassen = zurueck zu Next up (Nutzer 2026-11-28, VERSION-CHECK-829, iPad-Foto: "sobald dieses
-// Info-Ding weg ist ... soll das da links dann auch weggehen. Und dann wird er die zukuenftigen Events
-// anzeigen"). Gemessen vorher: touchend blendet die Info-Box aus (chartHoverWrap leave), die Spalte
-// blieb aber auf "Tue, Oct 6, 26" stehen (bis 828 Absicht: "Loslassen laesst ihn stehen") - und der
-// Klick, den der Browser nach dem Tipp schickt, hielt den Tag zusaetzlich fest. Jetzt haengen Info-Box
-// und Spalte an denselben Ereignissen (touchend/touchcancel), der Nach-Klick wird ignoriert.
+// ══ SPALTE = INFO-BOX (864) ═══════════════════════════════════════════════
+// Nutzer 2026-12-06 (iPad-Foto AUD, Info-Box "Thu, Nov 5, 26", Spalte "Next up"): "solange diese
+// Infokarte auch da ist, soll auch die Information zu den Events angezeigt werden" + "wenn ich ...
+// auf November 19 bin, dann soll auch nur von November 19 die Events angezeigt werden. Und nicht
+// fuer die ganze Woche".
+// Gemessen vorher (Playwright, iPad Pro 11, Tipp + die Maus-Nachereignisse, die Safari nach einem
+// Tipp schickt): Info-Box "Mon, Oct 26, 26" sichtbar, Spalte "Next up". Ursache: zwei getrennte
+// Wege - die Box hing an mouse*/touch* (chartHoverWrap), die Spalte an pointermove(Maus) bzw.
+// touchmove/touchend. Safaris Nachereignisse sind mousemove OHNE pointermove vom Typ Maus -> Box
+// wieder da, Spalte nicht. (Gleiche Klasse wie 789 pointercancel und 829 Loslassen: dort je ein
+// Einzel-Patch an der Spalte.) Jetzt hoert die Spalte NUR auf die Box ('chv-pick' aus
+// chartHoverWrap): Box zeigt einen Tag -> Spalte zeigt GENAU diesen Tag (auch im Wochen-Raster),
+// Box weg -> Next up. Eigene Maus-/Touch-Ereignisse fuer die Spalte gibt es nicht mehr.
 let _pkFingerEnde=0;
 function pkHoverAnbinden(){
-  const el=pkLage();if(!el||el.__hov)return;el.__hov=1;
-  const box=el.closest('.ab-pk-chart')||el.parentElement;
-  // ⚠ Finger: Spalte folgt touchmove, NICHT pointermove (2026-11-22, VERSION-CHECK-789).
-  // Gemessen: Wischen mit kurzem senkrechten Anteil -> der Browser uebernimmt die Geste,
-  // schickt pointercancel und danach keine pointermove mehr (2 statt 12), touchmove laeuft
-  // weiter. Der Tooltip (chartHoverWrap) haengt an touchmove und lief bis Sep 17, die
-  // Spalte blieb bei "Week of Mon, Jun 1" stehen. Beide jetzt aus derselben Quelle.
-  const finger=cx=>{
+  const el=pkLage();if(!el)return;
+  const w=el.closest('.chv');if(!w||w.__pkPick)return;w.__pkPick=1;
+  w.addEventListener('chv-pick',e=>{
     if(pkAdd)return;
-    const t=pkTagAn({clientX:cx});if(!t)return;
-    pkHover=null;if(!(pkSel&&pkSel.k===t.k))pkWaehle(t.k,true);
-  };
-  box.addEventListener('pointermove',e=>{
-    if(pkAdd||e.pointerType!=='mouse')return;
-    const t=pkTagAn(e);
-    pkHoverSetzen(t?t.L.a:null,t?t.k:null);
+    const pt=e.detail,lage=pkLage(),L=lage&&_pkReg[lage.dataset.pk];
+    const i=pt&&pt.t&&L?naechsterTag(L.tage,pt.t):-1,d=i>=0?L.tage[i]:null;
+    pkHoverSetzen(d?L.a:null,d);
   });
-  box.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});
-  box.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});
-  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pkHoverSetzen(null);});
-  const los=()=>{_pkFingerEnde=Date.now();if(pkAdd)return;pkHover=null;if(pkSel)pkWaehle(null);};
-  box.addEventListener('touchend',los,{passive:true});box.addEventListener('touchcancel',los,{passive:true});
+  // der Klick, den der Browser nach einem Tipp schickt, haelt nichts fest (829, Klick-Handler unten)
+  const box=el.closest('.ab-pk-chart')||el.parentElement;
+  box.addEventListener('touchend',()=>{_pkFingerEnde=Date.now();},{passive:true});
 }
 function pkMoveWaehle(k){
   const c=getSym();if(!c)return;
@@ -437,12 +439,18 @@ function pkMoveWaehle(k){
   }
   pkWaehle(k);
 }
+// Tag ohne Events: Satz + stilles Logo (Nutzer 2026-12-06: "No Events this day oder irgendwas
+// aehnliches und dann das FX-Logo"). Stilles Logo, NICHT lg-loop: das animierte heisst "laedt".
+function pkLeerTagHtml(){
+  return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-logo" aria-hidden="true">${window.fxLogoSvg?window.fxLogoSvg(''):''}</div><div class="pk-leer-t">No events this day</div></div>`;
+}
 function pkSpalteHtml(id){
   if(pkForm&&pkForm.a===id&&pkForm.spalte)return'';
   const lid=Object.keys(_pkReg).filter(k=>_pkReg[k].a===id).pop(),L=lid?_pkReg[lid]:null;
-  // Fahren ueber den Chart zeigt den Tag (pkHover), eine Auswahl per Tipp hat Vorrang.
-  const selK=pkSel&&pkSel.a===id?pkSel.k:(pkHover&&pkHover.a===id?pkHover.k:null);
-  const b=selK&&L?L.B.get(selK):null;
+  // Info-Box im Chart (pkHover, ein TAG) hat Vorrang - solange sie steht, zeigt die Spalte ihren Tag (864)
+  const hv=pkHover&&pkHover.a===id&&L?pkTagEimer(L,pkHover.k):null;
+  const b=hv||(pkSel&&pkSel.a===id&&L?L.B.get(pkSel.k):null);
+  const woche=!hv&&L&&L.woche;
   // 762: "Biggest moves" entfernt (Nutzer 2026-11-18: "entfern die biggest movers") - nur noch Next up
   const tabs=`<span class="pk-col-t">Next up</span>`;
   if(!b){
@@ -452,11 +460,11 @@ function pkSpalteHtml(id){
   }
   const d0=L.tage[b.i0],d1=L.tage[b.i1],bw=pkBewegung(id,d0,d1);
   const f=v=>`<b style="color:${v>0?BC.bull:v<0?BC.bear:'var(--t1)'}">${pct(v)}</b>`;
-  const titel=L.woche?`Week of ${tagKurz(b.k)}`:tagJahr(d0);
+  const titel=woche?`Week of ${tagKurz(b.k)}`:tagJahr(d0);
   const ev=b.ev.slice().sort((x,y)=>x.d.localeCompare(y.d));
   return`<div class="pk-col-hd"><span class="pk-col-t">${escH(titel)}</span>${ev.length?`<span class="pk-pill">${ev.length}</span>`:''}<button type="button" class="pk-x" onclick="pkWaehle(null)" title="Back to next up" aria-label="Back to next up">✕</button></div>
     ${/* Prozent-Chips (Week/Next 5D/Umfeld/Zaehler) entfernt - Nutzer 2026-11-17 */''}
-    <div class="pk-list">${ev.length||b.eig.length?'':`<div class="pk-leer">No releases ${L.woche?'this week':'on this day'}</div>`}${ev.map(e=>karteHtml(e,L.woche?escH(tagKurz(e.d)):'')).join('')}${b.eig.map(n=>`<div class="pk-ev pk-ev-eig" style="--c:${bcol(n.bias)}"><div class="pk-ev-o"><span class="pk-mine">Mine</span><span class="pk-ev-n">${escH(n.title||'')}</span><button type="button" class="pk-del" onclick="pkEigenWeg('${escJH(n.id)}')" title="Delete this mark" aria-label="Delete this mark">✕</button></div><div class="pk-ev-u"><span style="color:${bcol(n.bias)};font-weight:800">${(BIAS.find(z=>z[0]===n.bias)||BIAS[1])[1]}</span>${L.woche?`<span>${escH(tagKurz(n.pm.d))}</span>`:''}</div></div>`).join('')}
+    <div class="pk-list">${ev.length||b.eig.length?'':woche?'<div class="pk-leer">No releases this week</div>':pkLeerTagHtml()}${ev.map(e=>karteHtml(e,woche?escH(tagKurz(e.d)):'')).join('')}${b.eig.map(n=>`<div class="pk-ev pk-ev-eig" style="--c:${bcol(n.bias)}"><div class="pk-ev-o"><span class="pk-mine">Mine</span><span class="pk-ev-n">${escH(n.title||'')}</span><button type="button" class="pk-del" onclick="pkEigenWeg('${escJH(n.id)}')" title="Delete this mark" aria-label="Delete this mark">✕</button></div><div class="pk-ev-u"><span style="color:${bcol(n.bias)};font-weight:800">${(BIAS.find(z=>z[0]===n.bias)||BIAS[1])[1]}</span>${L.woche?`<span>${escH(tagKurz(n.pm.d))}</span>`:''}</div></div>`).join('')}
 </div>`;
 }
 
@@ -777,7 +785,7 @@ window.addEventListener('resize',()=>{clearTimeout(_pkRt);_pkRt=setTimeout(()=>{
 
 function pkVergleichAktiv(id){return pkVglListe(id).length>0;}
 function pkVglSkalaWert(){return pkVglSkala;}
-function pkZustand(){return{sel:pkSel,hover:pkHover,add:pkAdd,form:pkForm,vgl:JSON.parse(JSON.stringify(pkVgl)),skala:pkVglSkala};}
+function pkZustand(){const l=pkLage(),L=l&&_pkReg[l.dataset.pk];return{woche:!!(L&&L.woche),sel:pkSel,hover:pkHover,add:pkAdd,form:pkForm,vgl:JSON.parse(JSON.stringify(pkVgl)),skala:pkVglSkala};}
 
 export {pkBandLegende,pkLageHtml,pkSpalteHtml,pkNachAufbau,pkVergleichAktiv,pkVglListe,pkVglSkalaWert,pkReleases,pkEimer,PFEIL,pkAddAktiv};
 function pkAddAktiv(){return pkAdd;}

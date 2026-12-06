@@ -24166,3 +24166,20 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Fix:** eigene AUD-Regel `^rba trimmed mean cpi` (y/y), ohne „Quarterly RBA Trimmed Mean …“ (andere Veröffentlichung am selben Tag), ohne Weighted Median.
 - **Fehlerklasse:** alle Reihen in `ind_data.json` mit Quelle `tepage` oder > 65 Tage alt geprüft — nur AUD Core CPI hing fest (NZD GDP / CHF Leitzins sind Quartalsreihen im Zyklus).
 - **Wächter:** `check/feedregeln.js` +5 Fälle (AUD-Titel trifft Core CPI; Quarterly / Weighted Median / CAD Trimmed-Mean / Headline treffen nicht). Gegenprobe (Regel entfernt) → rot „EIGENER RELEASE FEHLT“.
+
+## 2026-12-06 — VERSION-CHECK-864: Price-Karte — Spalte folgt der Info-Box, nur der Tag, leerer Tag mit Logo
+
+- **Nutzer** (iPad-Foto AUD, 863: Info-Box „AUD BASKET · THU, NOV 5, 26“, Spalte „Next up“): *„solange diese Infokarte auch da ist, soll auch die Information zu den Events angezeigt werden“*; *„wenn man auf einem Tag ist, wo kein Event ist, dass dann da steht No Events this day … und dann das FX-Logo“*; *„wenn ich … auf November 19 bin, dann soll auch nur von November 19 die Events angezeigt werden. Und nicht für die ganze Woche.“*
+- **Reproduziert** (Playwright, iPad Pro 11 quer, AUD 3M): Tipp + Loslassen → Box weg, Spalte *Next up* (ok). Danach die Maus-Nachereignisse, die Safari nach einem Tipp schickt (mouseover/mouseenter/mousemove/mousedown/mouseup/click, **ohne** pointermove vom Typ Maus) → **Box „Mon, Oct 26, 26“ sichtbar, Spalte „Next up“**.
+- **Ursache:** zwei getrennte Wege. Box = `chartHoverWrap` (mouse*/touch*), Spalte = eigenes `pointermove` (nur `pointerType==='mouse'`) + touchmove/touchend. Gleiche Klasse wie 789 (pointercancel) und 829 (Loslassen) — dort je ein Einzel-Patch an der Spalte.
+- **Wochen-Raster:** unter 9 px je Kerze (Handy 3M, 1366 ab ~1Y) sammelte die Spalte nach Wochen → „Week of …“ mit den Events der ganzen Woche.
+- **Fix an der Wurzel:**
+  - `chartHoverWrap` meldet jeden Wechsel der Box als `chv-pick` am `.chv` (Punkt bzw. `null`), nur bei Wechsel.
+  - Spalte hört nur darauf (`pkHoverAnbinden`); eigene pointermove/touch-Wege der Spalte entfernt, `touchend` setzt nur noch die Sperre für den Nach-Klick.
+  - `pkHover.k` = Tag; `pkTagEimer()` liefert den Eimer genau eines Tages (im Wochen-Raster eigene Tages-Eimer `L.BT`). Box hat Vorrang vor einer Auswahl.
+  - Leerer Tag: `pkLeerTagHtml()` = stilles Logo (Kartenfarben wie `.lg-frei`, sonst „ANALYST“ fast weiß) + „No events this day“.
+- **Nachher gemessen:** Safari-Nachereignisse → Box und Spalte „Mon, Oct 26, 26“; 390 px (Wochen-Raster bestätigt, `pkZustand().woche`): 49 Tage, Titel = Tag der Box, 30× weniger Karten als die Woche; leerer Tag → Satz + Logo (110 px).
+- **Fehlerklasse:** alle Stellen mit eigenem pointermove/mousemove/touch neben einer Hover-Box geprüft (Großer Chart, BTC Sentiment, COT-Verlauf, Globe, Trades): dort steuern Kreuz und Info dieselbe Funktion — nur die Price-Karte hatte getrennte Wege. `onPick` von `chartHoverWrap` hatte keinen Nutzer.
+- **Wächter** `check/preiskarte.js`: D (Finger, jetzt über `hover`), **D3** (Tipp + Safari-Nachereignisse → Spalte = Box), **W** (390 px: Titel = Tag der Box, nur Karten des Tages, leerer Tag mit stillem Logo). Gegenproben: `--gegenprobe-finger` (Kopplung aus) → H/D/D3/W rot; `--gegenprobe-loslassen` (Box weg ignoriert) → C/D rot; `--gegenprobe-woche` (Wochen-Eimer, Stand 863) → W rot.
+- Lokal: der Wächter bricht in diesem Container schon vor der Änderung bei H ab (er blockt fremde Hosts, die Testumgebung liefert die Kurse über raw.githubusercontent.com) — gelaufen als Kopie mit dieser einen Ausnahme.
+

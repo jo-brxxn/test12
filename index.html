@@ -953,6 +953,12 @@ html:not([data-fx-theme]) .pk-main .ab-pk-chart{background:#F1F4F9;border-radius
 .pk-del{flex:0 0 auto;width:28px;height:28px;margin:-6px -6px -6px 0;border:0;background:transparent;color:var(--t2);cursor:pointer;font:700 13px/1 var(--ff-text)}
 .pk-neu{flex:0 0 auto;height:34px;border:1px dashed var(--bd2);border-radius:9px;background:transparent;color:var(--t1);font:700 var(--fs-xs)/1 var(--ff-text);cursor:pointer}
 .pk-leer{padding:12px 8px;color:var(--t2);font-size:var(--fs-xs)}
+/* Tag ohne Events (864): stilles FX-Logo + Satz, mittig in der Spalte */
+.pk-leer-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 8px;text-align:center}
+/* Farben wie das Logo in freier Kartenflaeche (.lg-frei): die Standard-Toene sind fuer den dunklen Ladebildschirm, "ANALYST" waere auf der Karte fast weiss */
+.pk-leer-logo{width:min(110px,60%);--lg-f1:color-mix(in srgb,var(--t0) 62%,#2F6FF0);--lg-f2:var(--t0);--lg-x1:#6FB6FF;--lg-x2:#2F6FF0;
+  --lg-kb:#3E8BFF;--lg-kw:color-mix(in srgb,#3E8BFF 38%,var(--card));--lg-t:var(--t2);--lg-p:#2F7BFF}
+.pk-leer-t{font-size:var(--fs-sm);font-weight:600;color:var(--t2)}
 .pk-knopf{height:28px;display:inline-flex;align-items:center;gap:5px;padding:0 9px;white-space:nowrap}
 .pk-knopf em{font-style:normal;font-weight:800;color:var(--t1)}
 .pk-knopf.an{border-color:var(--ui-act);color:var(--t0)}
@@ -8642,11 +8648,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-863 - Chart notes: 5 layouts to switch (prototype)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-864 - Price card: events follow the chart info box, one day only"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-863</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-864</span>
     </span>
   </div>
   <div class="hdr-r">

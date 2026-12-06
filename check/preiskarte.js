@@ -31,10 +31,15 @@
 //   I) (791) Rahmen der Spalte rundum in der Bias-Farbe des Gameplans, live beim Umschalten
 // Gegenproben: --gegenprobe-leer (Tipp ins Leere wirkt nicht) -> C rot,
 //   --gegenprobe-linien (Vergleich als Kerzen) -> F rot,
-//   --gegenprobe-finger (Spalte ohne touchmove) -> D2 rot,
-//   --gegenprobe-loslassen (Spalte bleibt nach touchend stehen, Stand bis 828) -> D rot,
+//   --gegenprobe-finger (Spalte nicht an die Info-Box gekoppelt) -> H/D/D2/D3/W rot,
+//   --gegenprobe-loslassen (Box weg, Spalte bleibt stehen, Stand bis 828) -> D rot,
+//   --gegenprobe-woche (Spalte zeigt im Wochen-Raster die ganze Woche, Stand bis 863) -> W rot,
 //   --gegenprobe-verschieben (1. Tipp oeffnet sofort das Fenster) -> E rot
 //   D2 (789): Wischen mit senkrechtem Anteil -> pointercancel; Spalte laeuft trotzdem mit
+//   D3 (864): Tipp + Safaris Maus-Nachereignisse (mousemove OHNE pointermove vom Typ Maus) -> Box steht,
+//      Spalte zeigt denselben Tag (iPad-Foto 2026-12-06: Box "Thu, Nov 5", Spalte "Next up")
+//   W  (864, 390 px = Wochen-Raster): ueber jedem Tag Spaltentitel = Tag der Box (nie "Week of"),
+//      Karten nur dieses Tages; Tag ohne Events -> "No events this day" + stilles FX-Logo
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
 const fs = require('fs');
@@ -46,9 +51,11 @@ const GP_K = process.argv.includes('--gegenprobe-linien');
 const GP_F = process.argv.includes('--gegenprobe-finger');
 const GP_V = process.argv.includes('--gegenprobe-verschieben');
 const GP_O = process.argv.includes('--gegenprobe-loslassen');
-const M_O = "const los=()=>{_pkFingerEnde=Date.now();if(pkAdd)return;pkHover=null;if(pkSel)pkWaehle(null);};";
+const M_O = "    pkHoverSetzen(d?L.a:null,d);";
+const GP_W = process.argv.includes('--gegenprobe-woche');
+const M_W = "const hv=pkHover&&pkHover.a===id&&L?pkTagEimer(L,pkHover.k):null;";
 const M_V = '  if(pkNtGew===nid){pkNtGew=null;pkNtMarkieren();pkNotizAuf(nid);return;}';
-const M_F = "  box.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)finger(t.clientX);},{passive:true});";
+const M_F = "  w.addEventListener('chv-pick',e=>{";
 const PK = fs.readFileSync(path.join(__dirname, '..', 'js', 'preiskarte.js'), 'utf8');
 const M_L = '  if(pkSel)pkWaehle(null);\n},true);';
 const M_K = "preisChartHtml(keys,W,H,{typ:'linie',";
@@ -59,20 +66,21 @@ const rot = m => { console.log('  ✗ ' + m); fehler++; };
 const gruen = m => console.log('  ✓ ' + m);
 
 (async () => {
-  if ((GP_L && !PK.includes(M_L)) || (GP_K && !PK.includes(M_K)) || (GP_F && !PK.includes(M_F)) || (GP_V && !PK.includes(M_V)) || (GP_O && !PK.includes(M_O))) { rot('Gegenprobe: Marke im Code nicht gefunden'); process.exit(1); }
+  if ((GP_L && !PK.includes(M_L)) || (GP_K && !PK.includes(M_K)) || (GP_F && !PK.includes(M_F)) || (GP_V && !PK.includes(M_V)) || (GP_O && !PK.includes(M_O)) || (GP_W && !PK.includes(M_W))) { rot('Gegenprobe: Marke im Code nicht gefunden'); process.exit(1); }
   let pk = PK;
   if (GP_L) pk = pk.replace(M_L, '\n},true);');
   if (GP_K) pk = pk.replace(M_K, "preisChartHtml(keys,W,H,{typ:'kerze',");
-  if (GP_F) pk = pk.replace(M_F, '');
+  if (GP_F) pk = pk.replace(M_F, "  w.addEventListener('chv-pick-aus',e=>{");
   if (GP_V) pk = pk.replace(M_V, '  pkNotizAuf(nid);return;');
-  if (GP_O) pk = pk.replace(M_O, 'const los=()=>{_pkFingerEnde=Date.now();};');
+  if (GP_O) pk = pk.replace(M_O, '    if(d)pkHoverSetzen(L.a,d);');
+  if (GP_W) pk = pk.replace(M_W, 'const hv=pkHover&&pkHover.a===id&&L?(L.B.get(L.woche?wocheVon(pkHover.k):pkHover.k)||null):null;');
   const b = await chromium.launch();
   const HIER = new globalThis.URL(URL).origin;
   const perr = [];
   async function seite(w, h, asset) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
     await ctx.route(u => u.origin !== HIER, r => ['fetch', 'xhr'].includes(r.request().resourceType()) ? r.abort() : r.fallback());
-    if (GP_L || GP_K || GP_F || GP_V || GP_O) await ctx.route(u => u.origin === HIER && /\/js\/preiskarte\.js$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: pk }));
+    if (GP_L || GP_K || GP_F || GP_V || GP_O || GP_W) await ctx.route(u => u.origin === HIER && /\/js\/preiskarte\.js$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: pk }));
     const p = await ctx.newPage(); p.on('pageerror', e => perr.push(String(e)));
     await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); localStorage.removeItem('fxpro_pk_marken'); } catch (e) {} });
     await p.goto(URL); await wartenBisDatenDa(p);
@@ -136,9 +144,9 @@ const gruen = m => console.log('  ✓ ' + m);
     const yy = box.y + box.height * 0.5, x0 = box.x + box.width * 0.5, x1 = box.x + box.width * 0.8;
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: yy }] });
     for (let i = 1; i <= 6; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / 6, y: yy }] }); await p.waitForTimeout(40); }
-    const d1 = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
+    const d1 = await p.evaluate(() => ({ sel: pkZustand().hover, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(400);
-    const d2 = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: [...document.querySelectorAll('body>.chv-float')].some(x => x.style.display !== 'none') }));
+    const d2 = await p.evaluate(() => ({ sel: pkZustand().hover, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: [...document.querySelectorAll('body>.chv-float')].some(x => x.style.display !== 'none') }));
     // Tipp (touchStart+End ohne Bewegung, Browser schickt danach einen Klick): ebenfalls zurueck zu Next up
     { const tx = box.x + box.width * 0.3;
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: tx, y: yy }] }); await p.waitForTimeout(60);
@@ -146,11 +154,26 @@ const gruen = m => console.log('  ✓ ' + m);
       // der Klick, den Safari/Chrome nach einem Tipp schicken
       await p.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); el && el.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerType: 'touch' })); }, [tx, yy]);
       await p.waitForTimeout(400); }
-    const d2b = await p.evaluate(() => ({ sel: pkZustand().sel, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
+    const d2b = await p.evaluate(() => ({ sel: pkZustand().hover, t: (document.querySelector('.pk-col-t') || {}).textContent || '' }));
     if (!d1.sel || !/\d/.test(d1.t)) rot(`D: Finger ueber dem Chart zeigt keinen Tag (${JSON.stringify(d1)})`);
     else if (d2.box || d2.sel || d2.t !== 'Next up') rot(`D: nach dem Loslassen nicht zurueck zu Next up (${JSON.stringify(d2)})`);
     else if (d2b.sel || d2b.t !== 'Next up') rot(`D: Tipp haelt den Tag fest (${JSON.stringify(d2b)})`);
     else gruen(`D: Finger zieht ueber den Chart -> Spalte "${d1.t}"; Loslassen und Tipp -> Info-Box weg, Next up`);
+    // D3 (864): nach einem Tipp schickt Safari Maus-Nachereignisse (mouseover/mouseenter/mousemove/mousedown/
+    //   mouseup/click) OHNE pointermove vom Typ Maus - die Box steht dann wieder. Spalte muss denselben Tag zeigen.
+    { const tx = box.x + box.width * 0.45;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: tx, y: yy }] }); await p.waitForTimeout(60);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(60);
+      await p.evaluate(([x, y]) => { const t = document.elementFromPoint(x, y); const w = t.closest('.chv');
+        ['mouseover', 'mousemove', 'mousedown', 'mouseup', 'click'].forEach(n => t.dispatchEvent(new MouseEvent(n, { bubbles: true, clientX: x, clientY: y })));
+        if (w) w.dispatchEvent(new MouseEvent('mouseenter', { clientX: x, clientY: y })); }, [tx, yy]);
+      await p.waitForTimeout(300);
+      const d4 = await p.evaluate(() => { const f = [...document.querySelectorAll('body>.chv-float')].find(x => x.style.display !== 'none');
+        return { box: f ? (f.querySelector('.chv-tip-d') || f).textContent.split('·').pop().trim() : '', t: (document.querySelector('.pk-col-t') || {}).textContent || '' }; });
+      if (!d4.box) rot('D3: Safari-Nachereignisse zeigen keine Info-Box - Pruefung wirkungslos');
+      else if (d4.t !== d4.box) rot(`D3: Info-Box "${d4.box}", Spalte "${d4.t}" (iPad-Fehler 863)`);
+      else gruen(`D3: Tipp + Safari-Nachereignisse -> Box und Spalte zeigen beide "${d4.t}"`);
+      await p.mouse.move(2, 2); await p.waitForTimeout(300); }
     await p.evaluate(() => pkModusSetzen('next')); await p.waitForTimeout(300);
     // D2 (789): Wischen mit kurzem senkrechten Anteil -> Browser schickt pointercancel, danach
     //   keine pointermove mehr; die Spalte muss trotzdem bis zum Endpunkt mitlaufen (wie der Tooltip)
@@ -268,6 +291,34 @@ const gruen = m => console.log('  ✓ ' + m);
     });
     if (!g.unter || g.n || g.rechts > 1) rot(`G: Spalte unter dem Chart ${g.unter}, ${g.n} Pfeile (erwartet 0), ueber den Rand ${g.rechts.toFixed(1)} px`);
     else gruen('G: Spalte unter dem Chart, keine Pfeile, nichts ragt ueber den Rand');
+    // W (864): Wochen-Raster - die Spalte zeigt trotzdem nur den Tag der Info-Box
+    const woche = await p.evaluate(() => pkZustand().woche);
+    const cb = await p.locator('.ab-ptile.pk .pk-chart .chv').boundingBox();
+    const wf = []; let wn = 0, wMehr = 0, leer = null;
+    for (let f = 0.02; f < 0.99; f += 0.02) {
+      await p.mouse.move(cb.x + cb.width * f, cb.y + cb.height * 0.5); await p.waitForTimeout(50);
+      const z = await p.evaluate(() => {
+        const h = pkZustand().hover; if (!h) return null;
+        const f = [...document.querySelectorAll('body>.chv-float')].find(x => x.style.display !== 'none');
+        const evs = [...document.querySelectorAll('.pk-col .pk-ev:not(.pk-ev-eig)')];
+        const lt = document.querySelector('.pk-col .pk-leer-tag');
+        return { k: h.k, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: f ? (f.querySelector('.chv-tip-d') || f).textContent.split('·').pop().trim() : '',
+          n: evs.length, leer: lt ? { t: (lt.querySelector('.pk-leer-t') || {}).textContent || '', logo: !!lt.querySelector('.fxlogo'), loop: !!lt.querySelector('.fxlogo.lg-loop') } : null };
+      });
+      if (!z) continue; wn++;
+      if (/Week of/.test(z.t) || z.t !== z.box) wf.push(`${z.k}: Spalte "${z.t}", Box "${z.box}"`);
+      if (!z.n && !leer) leer = z.leer;
+      if (z.n) { const wk = await p.evaluate(k => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); const mo = d.toISOString().slice(0, 10);
+          const rel = pkReleases('USD') || {}; let n = 0; Object.keys(rel).forEach(x => { const t = new Date(x + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); if (t.toISOString().slice(0, 10) === mo) n += rel[x].length; }); return n; }, z.k);
+        if (wk > z.n) wMehr++; else if (z.n > wk) wf.push(`${z.k}: ${z.n} Karten, die ganze Woche hat nur ${wk}`); }
+    }
+    // wMehr: Tage mit weniger Karten als ihre Woche - mit Wochen-Eimern (Stand 863) gaebe es keinen
+    if (!woche) rot('W: 390 px steht nicht im Wochen-Raster - Pruefung wirkungslos');
+    else if (wn < 20) rot(`W: nur ${wn} Tage getroffen`);
+    else if (wf.length) rot('W: ' + wf.slice(0, 4).join(' · '));
+    else if (!wMehr) rot('W: kein Tag mit weniger Karten als seine Woche - Wochen-Eimer statt Tag?');
+    else if (!leer || !/^No events this day$/.test(leer.t) || !leer.logo || leer.loop) rot(`W: leerer Tag ohne "No events this day" + stilles Logo (${JSON.stringify(leer)})`);
+    else gruen(`W: Wochen-Raster, ${wn} Tage: Titel = Tag der Box, ${wMehr}x nur die Karten des Tages statt der Woche, leerer Tag -> "No events this day" + Logo`);
     await ctx.close();
   }
   {
@@ -284,7 +335,7 @@ const gruen = m => console.log('  ✓ ' + m);
   }
   await b.close();
   if (perr.length) rot('JS-Fehler: ' + perr.slice(0, 3).join(' | '));
-  if (GP_L || GP_K || GP_F || GP_V || GP_O) { console.log(fehler ? `\nGegenprobe ok: ${fehler} Befund(e), wie erwartet rot.` : '\nGegenprobe FEHLGESCHLAGEN: Waechter bleibt gruen.'); process.exit(fehler ? 0 : 1); }
+  if (GP_L || GP_K || GP_F || GP_V || GP_O || GP_W) { console.log(fehler ? `\nGegenprobe ok: ${fehler} Befund(e), wie erwartet rot.` : '\nGegenprobe FEHLGESCHLAGEN: Waechter bleibt gruen.'); process.exit(fehler ? 0 : 1); }
   console.log(fehler ? `\n✗ preiskarte: ${fehler} Befund(e)` : '\n✓ preiskarte: Aufbau, Pfeile, Spalte, Ausblenden, eigene Pfeile, Vergleich, Handy');
   process.exit(fehler ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

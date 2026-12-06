@@ -21181,8 +21181,13 @@ function attachChartHovers(root){
     if(w._chvWired)return;w._chvWired=1;
     const line=w.querySelector('.chv-line'),dot=w.querySelector('.chv-dot'),tip=w.querySelector('.chv-tip');
     const extra=[];   // weitere Punkte fuer ys (je Linie einer)
+    // ⚠ 'chv-pick' am Wrapper (864): wer etwas an die Info-Box koppelt (Price-Karte: linke Spalte), hoert
+    // HIER zu statt auf eigene Maus-/Touch-Ereignisse - sonst laufen Box und Kopplung auseinander
+    // (gemessen iPad: nach dem Tipp zeigt Safari die Box per mousemove, die Spalte blieb bei Next up).
+    // Gemeldet wird nur ein Wechsel (Punkt <-> anderer Punkt <-> keiner), nicht jede Mausbewegung.
+    const melde=b=>{const kk=b?(b.t||b.fx):null;if(w._chvGemeldet===kk)return;w._chvGemeldet=kk;try{w.dispatchEvent(new CustomEvent('chv-pick',{detail:b}));}catch(e){}};
     const hide=()=>{if(line)line.style.display='none';if(dot)dot.style.display='none';if(tip)tip.style.display='none';chvTipWeg(w);extra.forEach(d=>{d.style.display='none';});
-      const cb=_chvPick[w.dataset.chv];if(cb)try{cb(null);}catch(e){}};
+      const cb=_chvPick[w.dataset.chv];if(cb)try{cb(null);}catch(e){}melde(null);};
     w._chvHide=hide;
     // Solange der Zeiger IM Diagramm ist, ist IMMER ein Datenpunkt gewaehlt
     // (Nutzer-Wunsch 2026-09-05). Vorher blendete der Cursor am linken/
@@ -21233,6 +21238,7 @@ function attachChartHovers(root){
       if(dot){dot.style.left=px+'px';dot.style.top=py+'px';dot.style.borderColor=best.col||'var(--t3)';dot.style.display='';}
       if(tip){tip.innerHTML=best.tip;tip.style.display='none';chvTipZeigen(w,best.tip,rr.left+px*(rr.width/r.width),rr.top+py*(rr.height/r.height));}   // Inhalt bleibt auch im Chart (Wächter lesen ihn), sichtbar ist die schwebende Box
       const cb=_chvPick[w.dataset.chv];if(cb)try{cb(best);}catch(e){}
+      melde(best);
       return best;
     };
     // Diagramme mit derselben data-chv-group (Insights > Data, bis zu 4
