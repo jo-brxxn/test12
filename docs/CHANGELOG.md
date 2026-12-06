@@ -24084,3 +24084,24 @@ Screenshots 1–5 → *„Setz das um überall“* + *„Erst als Umschalter“*
   **5** Orbit: gestrichelte Bahn, blauer Punkt, weißer Kern mit Schatten.
 - Symbol = das des aktiven Leisten-Punkts (Unterpunkt ohne Symbol → Kategorie). Alle Farben aus Tokens, geprüft hell + midnight.
 - Rückbau der A–E-Reste: COT-Countdown-Pille und Untertitel-Chips (`.pg-sub-t`) entfernt.
+
+## 2026-12-06 — VERSION-CHECK-859: Kopf-Band randlos, 5 Varianten zum Umschalten (Prototyp)
+
+Nutzer zu den Symbol-Varianten (858): *„Nummer 1 gut. Da ist das Icon so deutlich und kraftvoll. Und bei Nummer 4 … dieses
+Hintergrundbild … Kategoriename, man muss halt deutlich sehen können, dass man jetzt aktuell in der Kategorie ist … kein
+Kartendesign … anderen Hintergrund … ein großes Viereck … komplett bis zu den Rändern … 5 Optionen. Übernimm aus 4 das
+Hintergrundfoto und aus 1 das starke Icon.“* Screenshots 1–5 → *„Erst als Umschalter“* (Frage nach der Variante übersprungen).
+- Schalter **Band: Now | 1–5**, jetzt **unter** dem Band (darüber säße das randlose Band oben nicht bündig).
+- Band = äußerster Kopf (`.pg-kopf-reihe` mit Knöpfen oder `.pg-kopf`), `margin:-8px` über die `.pc`-Polsterung → randlos.
+  Immer drin: Verlaufs-Kachel (aus Symbol 1) + großes blasses Wasserzeichen rechts (aus Symbol 4).
+- **1** Navy · **2** zarter Blauton + Linie · **3** Aurora (Navy mit Farbschimmer) · **4** Pastell + Akzentlinie · **5** Navy mit runder Ecke + Punktraster.
+- Gemessen + behoben: Geister-Knopf „+ Add trade“ im dunklen Band = Blau auf Navy → Kartenfläche; erster Fix traf auch
+  den aktiven Knopf „High-impact only“ (weiß auf weiß, Kontrast 1,00) → auf `.btn:not(.active):not(.on)` eingegrenzt.
+- Stolperstein im Entwurf: Kopf im Band als `position:static` nur, wenn das Band die Reihe ist — sonst rutschen
+  Wasserzeichen und Ebenen aus dem Band (COT ohne Symbol/Wasserzeichen).
+- **Asset-Seiten** (Nutzer: *„Bau das bitte auch bei den Assets so ein. Mit der obersten Karte.“*): der Asset-Kopf `.ahead`
+  wird im Band-Modus zum randlosen Band (Hintergrund je Variante, Rahmen/Ecken/Schatten weg). Symbol = Flagge bzw.
+  Asset-Bild mit weißem Rand + Schatten, Wasserzeichen = vorhandenes Motiv rechts (im dunklen Band auf 35 %). Schalter
+  steht dort unter dem Asset-Kopf.
+  - Gemessen + behoben: „Score / History / …“ hatten im dunklen Band einen weißen Hof (Schein in `--card`) → Schein in
+    Bandfarbe; der Navy-Schalter „Data quality“ verschwand im Navy-Band → im Band hellblau.
