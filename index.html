@@ -396,63 +396,34 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
    check/hierarchie.js. */
 .pg-titel{font:800 var(--fs-xl)/1.15 var(--ff-text);color:var(--t0);letter-spacing:-.2px}
 .pg-sub{font:400 var(--fs-sm)/1.4 var(--ff-num);color:var(--t2);margin-top:3px}
-/* ══ Kopf-Band (Prototyp 860, js/kopfstil.js). Nutzer 2026-12-04 Kopf-Varianten A-E -> 2026-12-06 Symbol 1-5 -> "Nummer 1
-   gut ... Icon so deutlich und kraftvoll ... bei Nummer 4 ... dieses Hintergrundbild ... Kategoriename ... deutlich sehen,
-   dass man ... in der Kategorie ist ... kein Kartendesign ... anderen Hintergrund ... grosses Viereck ... bis zu den Raendern
-   ... 5 Optionen. Uebernimm aus 4 das Hintergrundfoto und aus 1 das starke Icon" -> "Erst als Umschalter".
-   body.band-on + body.bd-1..5; Band = aeusserster Kopf (.pg-kopf-reihe oder .pg-kopf), randlos ueber die .pc-Polsterung (8px). ══ */
-.kv-schalter{display:flex;align-items:center;gap:8px;margin:0 0 14px}
-.kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
-.pg-kopf>.pg-ic,.pg-band>.pg-wm{display:none}
-body.band-on .pg-band{position:relative;overflow:hidden;isolation:isolate;margin:-8px -8px 12px!important;padding:22px 24px}
-body.band-on .pg-band>:not(.pg-wm){position:relative;z-index:1}
-body.band-on .pg-band .pg-kopf{position:static}
-body.band-on .pg-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
-body.band-on .pg-kopf>:is(.pg-titel,.pg-sub){grid-column:2;position:relative;z-index:1}
-body.band-on .pg-kopf>:not(.pg-ic):not(.pg-titel):not(.pg-sub):not(.pg-wm){grid-column:1 / -1}
-/* Symbol (aus Symbol-Variante 1): Verlaufs-Kachel mit Glanz */
-body.band-on .pg-kopf>.pg-ic{display:flex;grid-row:1 / span 2;align-items:center;justify-content:center;position:relative;z-index:1;width:54px;height:54px;border-radius:16px;color:#fff;
+/* ══ Seitenkopf = randloses Band (VERSION-CHECK-861). Verlauf: 855 Kopf-Varianten A-E -> 858 Symbol 1-5 -> 860 Band 1-5
+   -> Nutzer 2026-12-06 "Ich nehme die 4. Variante" (Pastell + Akzentlinie). Wunsch dahinter: "man muss halt deutlich sehen
+   koennen, dass man jetzt aktuell in der Kategorie ist ... kein Kartendesign ... anderen Hintergrund ... bis zu den Raendern
+   ... aus 4 das Hintergrundfoto und aus 1 das starke Icon" + "auch bei den Assets ... mit der obersten Karte".
+   Aufbau (fest im HTML, kein Beobachter): .pg-band[data-kopf=<Tab>] = aeusserster Kopf (Reihe mit Knoepfen oder der Kopf
+   selbst), .pg-kopf = Titel + Untertitel. Symbol-Kachel + Wasserzeichen setzt seitenkopfSymbole() (js/main.js) aus TAB_ICONS.
+   Randlos: margin -8px = Polsterung von .pc bzw. .dp. ══ */
+.pg-band{position:relative;overflow:hidden;isolation:isolate;margin:-8px -8px 12px!important;padding:22px 24px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--accent) 14%,transparent) 45%,color-mix(in srgb,var(--purple) 16%,transparent))}
+.pg-band::after,.ahead::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent),var(--purple))}
+.pg-band>:not(.pg-wm){position:relative;z-index:1}
+/* Data: .data-row{padding:0 0 8px} steht spaeter im CSS und schlug die Band-Polsterung (gemessen 62 statt 98 px hoch) */
+.pg-band.data-row{padding:22px 24px}
+.pg-band .pg-kopf{position:static}
+.pg-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+.pg-kopf>:is(.pg-titel,.pg-sub){grid-column:2;position:relative;z-index:1}
+.pg-kopf>:not(.pg-ic):not(.pg-titel):not(.pg-sub):not(.pg-wm){grid-column:1 / -1}
+/* Symbol: Verlaufs-Kachel mit Glanz */
+.pg-kopf>.pg-ic{display:flex;grid-row:1 / span 2;align-items:center;justify-content:center;position:relative;z-index:1;width:54px;height:54px;border-radius:16px;color:#fff;
  background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.30),transparent 55%),linear-gradient(145deg,#2C64C8 0%,#172A46 70%);
  box-shadow:0 10px 22px -8px rgba(23,42,70,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-body.band-on .pg-kopf>.pg-ic svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-/* Wasserzeichen (aus Symbol-Variante 4): grosses blasses Symbol rechts im Band */
-body.band-on .pg-band>.pg-wm{display:block;position:absolute;right:28px;top:50%;width:190px;height:190px;transform:translateY(-50%) rotate(-8deg);pointer-events:none;z-index:0}
-body.band-on .pg-wm svg{width:100%;height:100%;stroke-width:1}
-/* dunkle Baender 1/3/5: heller Text, hellere Kachel */
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band{color:rgba(255,255,255,.75)}
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band .pg-titel{color:#fff}
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band .pg-sub{color:rgba(255,255,255,.72)}
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band [style*="--t3"],:is(body.bd-1,body.bd-3,body.bd-5) .pg-band [style*="--t2"]{color:rgba(255,255,255,.62)!important}
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-kopf>.pg-ic{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.38),transparent 55%),linear-gradient(145deg,#5B9BFF 0%,#1F56C2 75%);box-shadow:0 10px 26px -6px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.35)}
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band>.pg-wm{color:#fff;opacity:.08}
-/* Knoepfe ohne eigene Flaeche (Geister-Knopf "+ Add trade") bekommen im dunklen Band die Kartenflaeche - sonst Blau auf Navy */
-:is(body.bd-1,body.bd-3,body.bd-5) .pg-band .btn:not(.active):not(.on){background:var(--card)}
-/* Asset-Seiten (Nutzer 2026-12-06 "Bau das bitte auch bei den Assets so ein. Mit der obersten Karte."): der
-   Asset-Kopf .ahead wird zum Band. Symbol = Flagge/Asset-Bild mit Rahmen + Schatten, Wasserzeichen = das vorhandene
-   Motiv rechts (.ahead-motif, Flagge bzw. Metall/Index-Bild). Polsterung von .dp = 8px. */
-body.band-on .ahead{margin:-8px -8px var(--gap-block);border:0;border-radius:0;box-shadow:none;padding:22px 24px;isolation:isolate}
-body.band-on .atitle-flag .ai-wrap{border-radius:9px;overflow:hidden;box-shadow:0 10px 22px -8px rgba(8,20,45,.55),0 0 0 2px rgba(255,255,255,.85)}
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .atitle{color:#fff}
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .afull{color:rgba(255,255,255,.72)}
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .dmeta-hist-btn{color:#fff;text-shadow:0 0 2px #13233D,0 0 6px #13233D,0 0 12px #13233D}   /* Schein in Bandfarbe statt Kartenfarbe (sonst weisser Hof) */
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .compact-sw.on{background:#5B9BFF;border-color:#5B9BFF}   /* Navy-Schalter verschwand im Navy-Band */
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .dmeta-ctrl{border-left-color:rgba(255,255,255,.22)}
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead .atitle .score-badge{background:var(--card)}
-:is(body.bd-1,body.bd-3,body.bd-5) .ahead>.ahead-motif{opacity:.35}
-/* 1 Navy */
-body.bd-1 :is(.pg-band,.ahead){background:linear-gradient(115deg,#13233D 0%,#1A3563 60%,#1F4482 100%)}
-/* 2 Zarter Blauton + Linie */
-body.bd-2 :is(.pg-band,.ahead){background:linear-gradient(100deg,color-mix(in srgb,var(--blue) 16%,transparent) 0%,color-mix(in srgb,var(--accent) 10%,transparent) 55%,color-mix(in srgb,var(--blue) 4%,transparent) 100%);border-bottom:1px solid color-mix(in srgb,var(--blue) 28%,transparent)}
-body.bd-2 .pg-band>.pg-wm{color:var(--blue);opacity:.10}
-/* 3 Aurora */
-body.bd-3 :is(.pg-band,.ahead){background:radial-gradient(60% 120% at 88% 0%,rgba(91,155,255,.55),transparent 60%),radial-gradient(50% 140% at 0% 100%,rgba(107,95,168,.55),transparent 60%),radial-gradient(40% 90% at 55% 110%,rgba(39,123,152,.45),transparent 70%),#111F38}
-/* 4 Pastell + Akzentlinie */
-body.bd-4 :is(.pg-band,.ahead){background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--accent) 14%,transparent) 45%,color-mix(in srgb,var(--purple) 16%,transparent))}
-body.bd-4 :is(.pg-band,.ahead)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent),var(--purple))}
-body.bd-4 .pg-band>.pg-wm{color:var(--purple);opacity:.13}
-/* 5 Navy mit Schwung + Punktraster */
-body.bd-5 :is(.pg-band,.ahead){background:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px) 0 0/14px 14px,linear-gradient(115deg,#13233D,#1D3E77);border-bottom-right-radius:56px}
-body.bd-5 :is(.pg-band,.ahead)::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#13233D 0%,#13233D 38%,transparent 75%);z-index:0}
+.pg-kopf>.pg-ic svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+/* Wasserzeichen: grosses blasses Symbol rechts im Band */
+.pg-band>.pg-wm{display:block;position:absolute;right:28px;top:50%;width:190px;height:190px;transform:translateY(-50%) rotate(-8deg);pointer-events:none;z-index:0;color:var(--purple);opacity:.13}
+.pg-wm svg{width:100%;height:100%;stroke-width:1}
+/* Asset-Seiten: der Asset-Kopf .ahead ist dasselbe Band (Flaeche in der .ahead-Regel selbst). Symbol = Flagge/Asset-Bild
+   mit Rand + Schatten, Wasserzeichen = das vorhandene Motiv rechts (.ahead-motif). */
+.atitle-flag .ai-wrap{border-radius:9px;overflow:hidden;box-shadow:0 10px 22px -8px rgba(8,20,45,.55),0 0 0 2px rgba(255,255,255,.85)}
 .logo{flex-shrink:0;font-size:21px;letter-spacing:.2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 /* "FX" tritt in einem tiefen, kraeftigen Blau hervor (Nutzer-Wunsch
    2026-08-23) - derselbe Farbton wie der Profil-Kreis und die aktive
@@ -6801,7 +6772,10 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
 
 /* ── Asset-Kopf: eigene Karte, Motiv rechts hinter den Tabs ── */
 .ahead{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
-  margin-bottom:var(--gap-block);padding:18px 22px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--shadow-card)}
+  /* seit 861 randloses Band wie jeder Seitenkopf (Nutzer 2026-12-06 "auch bei den Assets ... mit der obersten Karte" +
+     "Ich nehme die 4. Variante"); Akzentlinie unten: .ahead::after im Seitenkopf-Block. margin -8px = Polsterung von .dp */
+  margin:-8px -8px var(--gap-block);padding:22px 24px;isolation:isolate;border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--accent) 14%,transparent) 45%,color-mix(in srgb,var(--purple) 16%,transparent))}
 .ahead>*{position:relative;z-index:1}
 .ahead>.ahead-motif{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(46%,520px);pointer-events:none;
   display:flex;align-items:flex-end;justify-content:flex-end;
@@ -8661,11 +8635,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-860 - Header band switcher (prototype 1-5), also on asset pages"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-861 - Page header band (pastel + accent line) on every page and asset"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-860</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-861</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -8696,7 +8670,7 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: MATRIX -->
 <div class="pc" id="pgMx" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="mx">
     <div class="pg-titel">Strength Matrix</div>
     <div class="pg-sub">Live currency-strength ranking, score trend &amp; data-surprise momentum · pair heatmap from the single-currency scores</div>
   </div>
@@ -8704,8 +8678,8 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: TRENDS (Score-Verlauf) -->
 <div class="pc" id="pgTrends" style="display:none">
-  <div style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
-    <div><div class="pg-titel">Score Trends</div><div class="pg-sub">Score history per asset, up to 3 years &middot; one point per day &middot; Total Score + Inflation / Labour Market / Economic Growth &middot; or compare a custom currency pair</div></div>
+  <div class="pg-band pg-kopf-reihe" data-kopf="trends" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+    <div class="pg-kopf"><div class="pg-titel">Score Trends</div><div class="pg-sub">Score history per asset, up to 3 years &middot; one point per day &middot; Total Score + Inflation / Labour Market / Economic Growth &middot; or compare a custom currency pair</div></div>
     <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end">
       <button class="btn flt-x" id="trendsCcyX" hidden onclick="setTrendsFilter('ALL')" title="Reset filter — back to All assets" aria-label="Reset filter — back to All assets">✕</button>
       <select class="btn" id="trendsCcySel" onchange="setTrendsFilter(this.value)" title="Filter by asset" style="cursor:pointer"></select>
@@ -8719,7 +8693,7 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: COT -->
 <div class="pc" id="pgCot" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="cot">
     <div class="pg-titel">COT Report</div>
     <div class="pg-sub">Non-Commercial net long / short positioning (%) &amp; weekly change · source: CFTC</div>
   </div>
@@ -8727,21 +8701,21 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: MARKET SENTIMENT -->
 <div class="pc" id="pgSent" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="sent">
     <div class="pg-titel">Market Sentiment</div>
     <div class="pg-sub">Contrarian crowd sentiment &amp; options positioning · Fear &amp; Greed, Put/Call, VIX · read against the crowd at extremes</div>
   </div>
   <div id="sentBody"></div>
 </div>
 <div class="pc" id="pgNews" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="news">
     <div class="pg-titel">News</div>
     <div class="pg-sub">Economic headlines from free RSS feeds &middot; last 3 days in depth, then only the more relevant ones, 35 days back &middot; display-only, no score impact</div>
   </div>
   <div id="newsBody"></div>
 </div>
 <div class="pc" id="pgSeas" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="seas">
     <div class="pg-titel">Seasonality</div>
     <div class="pg-sub">15-year monthly average &amp; hit rate · currencies as basket vs 7 majors · pairs display only · source: Yahoo Finance</div>
   </div>
@@ -8752,15 +8726,15 @@ window.fxLogoSvg=function(art){
      Webseite hinzufügen"). Abgestimmt: Stufe 1 als eigener Tab. -->
 <!-- SEITE: Charts (Insights, 2026-11-28) - Vollbild-Chart fuer jedes Asset und jedes FX-Paar -->
 <div class="pc" id="pgCharts" style="display:none">
-  <div class="ch-kopf">
-    <div><div class="pg-titel">Charts</div>
+  <div class="ch-kopf pg-band pg-kopf-reihe" data-kopf="charts">
+    <div class="pg-kopf"><div class="pg-titel">Charts</div>
     <div class="pg-sub">Every asset and FX pair &middot; pairs show the marks of <b>both</b> currencies</div></div>
     <select class="btn ch-wahl" id="chWahl" title="Choose a chart" aria-label="Choose a chart" onchange="chartsWahl(this.value)"></select>
   </div>
   <div id="chartsBody"></div>
 </div>
 <div class="pc" id="pgRegime" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="regime">
     <div class="pg-titel">Regime Radar</div>
     <div class="pg-sub">Seven market scenarios, each checked against live data &middot; context for reading the scores &mdash; it never changes one</div>
   </div>
@@ -8777,7 +8751,7 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: RATE PROBABILITIES (Nutzer-Wunsch 2026-07-20: CME-FedWatch-artige Anzeige) -->
 <div class="pc" id="pgRate" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="rate">
     <div class="pg-titel">Rate Probabilities</div>
     <div class="pg-sub">Market-implied Fed hike/hold/cut odds per FOMC meeting, from 30-Day Fed Funds futures · display-only, no score effect</div>
   </div>
@@ -8785,7 +8759,7 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: CARRY TRADE SCANNER -->
 <div class="pc" id="pgCarry" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="carry">
     <div class="pg-titel">Carry Trade Scanner</div>
     <div class="pg-sub">All FX pairs ranked by interest-rate differential (carry / swap proxy) · biggest positive swap on top · live central-bank policy rates from the calendar</div>
   </div>
@@ -8796,8 +8770,8 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: PAIRS -->
 <div class="pc" id="pgPairs" style="display:none">
-  <div id="pairsHdr" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
-    <div><div class="pg-titel">Set-ups</div><div class="pg-sub">All pairs & assets sorted into bullish / neutral / bearish columns</div></div>
+  <div class="pg-band pg-kopf-reihe" data-kopf="pairs" id="pairsHdr" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+    <div class="pg-kopf"><div class="pg-titel">Set-ups</div><div class="pg-sub">All pairs & assets sorted into bullish / neutral / bearish columns</div></div>
     <div style="display:flex;gap:6px">
       <button class="btn" onclick="openPriceAlertM()" title="Get notified when a pair or asset crosses a price level"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="btn-lbl"> Price Alert</span></button>
       <button class="btn g" onclick="openAddPair()">＋ Add Pair</button>
@@ -8807,8 +8781,8 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: WATCHLIST (Nutzer-Wunsch 2026-08-07) -->
 <div class="pc" id="pgWatch" style="display:none">
-  <div style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
-    <div><div class="pg-titel">Watchlist</div><div class="pg-sub">Everything you starred in Set-ups &mdash; with price, carry, positioning, the next event and your own notes</div></div>
+  <div class="pg-band pg-kopf-reihe" data-kopf="watch" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+    <div class="pg-kopf"><div class="pg-titel">Watchlist</div><div class="pg-sub">Everything you starred in Set-ups &mdash; with price, carry, positioning, the next event and your own notes</div></div>
     <button class="btn g" onclick="openAddPair('Watchlist')">&#65291; Add pair</button>
   </div>
   <div id="watchBody"></div>
@@ -8816,7 +8790,7 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: GAMEPLAN (Nutzer 2026-11-16: ein Gameplan je Asset, Watchlist oben angeheftet,
      Aufbau in renderGameplan(), js/gameplan.js) -->
 <div class="pc" id="pgGameplan" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="gameplan">
     <div class="pg-titel">Gameplan</div><div class="pg-sub">One plan per asset &middot; <b>bias</b>, thesis, <b>entry</b> and <b>break</b> &middot; next high-impact events &middot; watchlist pinned on top</div>
   </div>
   <div id="gameplanBody"></div>
@@ -8824,7 +8798,7 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: NOTES (Nutzer 2026-12-03: taegliches Nachrichten-Log als Mindmap - Oberthema, Unterthemen,
      Titel/Beschreibung/Bias, 5 Designs zum Umschalten; Aufbau in renderThemen(), js/themen.js) -->
 <div class="pc" id="pgNotiz" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="notiz">
     <div class="pg-titel">Notes</div><div class="pg-sub">Your <b>daily news map</b> &middot; a <b>topic</b> with as many <b>subtopics</b> as you need &middot; title, description, bias, linked assets</div>
   </div>
   <div id="notizBody"></div>
@@ -8832,7 +8806,7 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: CHECKLISTS (Nutzer 2026-11-25: Listen mit Ordnern und Fragen als Routine; Aufbau in
      renderChecklisten(), js/checklisten.js) -->
 <div class="pc" id="pgChk" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="chk">
     <div class="pg-titel">Checklists</div><div class="pg-sub">Your <b>routines</b> &middot; open a list before a <b>rate decision</b> or an <b>entry</b> &middot; nothing important gets forgotten</div>
   </div>
   <div id="chkBody"></div>
@@ -8840,7 +8814,7 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: ECONOMY MAP (Nutzer 2026-11-21: Orbit - Sektoren, Gruppen, Firmen, Thesen;
      Aufbau in renderEcon(), js/wirtschaft.js) -->
 <div class="pc" id="pgEcon" style="display:none">
-  <div style="margin-bottom:11px">
+  <div class="pg-band pg-kopf" data-kopf="econ">
     <div class="pg-titel">Economy Map</div><div class="pg-sub"><b>17</b> sectors &middot; <b>77</b> industry groups &middot; <b>333</b> listed companies &middot; sourced links: who buys from whom &middot; link your <b>theses</b></div>
   </div>
   <div id="econBody"></div>
@@ -8848,8 +8822,8 @@ window.fxLogoSvg=function(art){
 <!-- PAGE: JOURNAL (Nutzer-Wunsch 2026-10-24: eigene Trades im Kalender,
      Aufbau in renderJournal(), js/trades.js) -->
 <div class="pc" id="pgJournal" style="display:none">
-  <div style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
-    <div><div class="pg-titel">Journal</div><div class="pg-sub">Your trades by day &middot; asset, direction, P/L &middot; tap a trade for all details</div></div>
+  <div class="pg-band pg-kopf-reihe" data-kopf="journal" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+    <div class="pg-kopf"><div class="pg-titel">Journal</div><div class="pg-sub">Your trades by day &middot; asset, direction, P/L &middot; tap a trade for all details</div></div>
     <button class="btn g" onclick="tjNeu()">&#65291; Add trade</button>
   </div>
   <div id="journalBody"></div>
@@ -8964,8 +8938,8 @@ window.fxLogoSvg=function(art){
 </div>
 <!-- PAGE: CALENDAR -->
 <div class="pc" id="pgCal" style="display:none">
-  <div style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
-    <div><div class="pg-titel">Economic Calendar</div><div class="pg-sub">Upcoming events · sorted by date</div></div>
+  <div class="pg-band pg-kopf-reihe" data-kopf="cal" style="margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+    <div class="pg-kopf"><div class="pg-titel">Economic Calendar</div><div class="pg-sub">Upcoming events · sorted by date</div></div>
     <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
       <span id="ffLastUpd" style="font-size:var(--fs-xs);color:var(--t3);font-family:var(--ff-num)"></span>
       <a class="btn" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" title="Open the calendar on Forex Factory" style="text-decoration:none"><span class="h-ic" data-ic="external"></span>Forex Factory</a>

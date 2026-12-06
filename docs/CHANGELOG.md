@@ -24113,3 +24113,21 @@ Hintergrundfoto und aus 1 das starke Icon.“* Screenshots 1–5 → *„Erst al
   steht dort unter dem Asset-Kopf.
   - Gemessen + behoben: „Score / History / …“ hatten im dunklen Band einen weißen Hof (Schein in `--card`) → Schein in
     Bandfarbe; der Navy-Schalter „Data quality“ verschwand im Navy-Band → im Band hellblau.
+
+## 2026-12-06 — VERSION-CHECK-861: Seitenkopf-Band Variante 4 fest eingebaut, Umschalter entfernt
+
+Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
+- **Fest im HTML statt Prototyp-Modul:** 18 Köpfe in `index.html` tragen `.pg-band[data-kopf=<Tab>]` (Kopf allein bzw.
+  Reihe mit Knöpfen + innen `.pg-kopf`), dazu Data (`js/main.js` Data-Kopf) und Trash. `seitenkopfSymbole()` setzt
+  Symbol-Kachel + Wasserzeichen aus `TAB_ICONS` — einmal beim Start, nach Data-/Trash-Aufbau. `js/kopfstil.js` gelöscht:
+  sein Body-weiter MutationObserver prüfte bei jeder DOM-Änderung `offsetParent` (= erzwungenes Layout, z. B. jede Sekunde
+  durch die Uhr) — verstößt gegen `docs/performance.md`.
+- **Asset-Kopf:** die `.ahead`-Regel selbst ist jetzt das Band (vorher Karte); eine Überschreibung im Band-Block verlor,
+  weil die `.ahead`-Regel später im CSS steht (gemessen: Asset-Kopf blieb weiß).
+- **Data:** `.data-row{padding:0 0 8px}` steht später im CSS und schlug die Band-Polsterung (gemessen 62 statt 98 px hoch)
+  → `.pg-band.data-row{padding:22px 24px}`.
+- Gemessen: 20 Seiten + USD/GOLD, Band x = Inhaltsrand, volle Breite, oben bündig an der Kopfzeile; 390 px ebenso.
+- Wächter `check/seitenkopf.js` (A Band + Symbol-Schlüssel, B randlos, C Kachel/Wasserzeichen/Linie, D Asset-Kopf).
+  Erster Lauf rot mit 55/54 px oben: die Seite blendet per `page-fade-in` ein — Wächter misst jetzt erst nach den
+  Animationen. Gegenprobe: COT ohne `data-kopf` + Band mit Rand → rot.
+- Doku: `docs/design-system.md` „Seitenkopf = randloses Band“, Router-Eintrag in `CLAUDE.md`.

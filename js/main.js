@@ -30,7 +30,6 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
-import './kopfstil.js';   // Prototyp Kopfzeilen-Varianten (855), nach der Wahl wieder entfernen
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
@@ -16914,10 +16913,11 @@ function renderResearch(){
     return`<tr><td class="tr-art">${escH(trashArt(t))}</td><td class="tr-ti"><b>${escH(trashEntryLabel(t))}</b>${asset?` <i>${escH(asset)}</i>`:''}</td>
       <td class="tr-d">${escH(datumKurz(t.delAt))}</td><td class="tr-d"><b>${tage}</b> d left</td>
       <td class="tr-kn"><button class="btn" onclick="restoreTrashItem('${escJH(t.id)}')">Restore</button><button class="btn" onclick="permaDeleteTrashItem('${escJH(t.id)}')">Delete forever</button></td></tr>`;};
-  wrap.innerHTML=`<div class="pg-titel">Trash</div><div class="pg-sub">Everything deleted on the site · <b>30 days</b> · then gone for good</div>
+  wrap.innerHTML=`<div class="pg-band pg-kopf" data-kopf="notes"><div class="pg-titel">Trash</div><div class="pg-sub">Everything deleted on the site · <b>30 days</b> · then gone for good</div></div>
     <div class="ab-tile tr-karte"><div class="ab-tile-hd"><span class="ab-tile-t">Deleted</span><span class="ab-tile-s">${l.length}</span>${abInfoBtn('Trash',['<b>Everything deleted</b> on the site lands here','<b>Kept</b> | 30 days, then removed for good','<b>Restore</b> | notes come back as pinned notes','<b>Delete forever</b> | gone at once, on every device'])}</div>
     ${l.length?`<div class="tr-wrap"><table class="tr-tbl"><thead><tr><th>Type</th><th>Name</th><th>Deleted</th><th>Kept</th><th></th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>`
       :'<div class="ph-leer"><i>Trash is empty</i></div>'}</div>`;
+  seitenkopfSymbole(wrap);
 }
 // ── ANALYSIS-BLATT (Nutzer-Wunsch 2026-08-04): pro Asset-Karte (Inflation/
 // Interest Rates/Labour Market/Economic Growth/COT Data/Risk Environment)
@@ -23519,7 +23519,7 @@ function renderDataTabRoh(){
   const imSlot=!!el.closest('.mk-data-slot');
   const voll=dataVoll&&!imSlot;
   const vollKnopf=imSlot?'':`<button class="btn data-voll-b" onclick="dataVollUmschalten()" title="${voll?'Exit full screen (Esc)':'Full screen — only filter and time range above the charts'}" aria-label="${voll?'Exit full screen':'Full screen'}">${icn(voll?'x':'expand',14)}</button>`;
-  const kopf=(sub,filter,knopf,zeit,links2)=>voll?`<div class="data-head data-voll-kopf"><div class="data-voll-z">${filter}${knopf}${zeit}</div>${vollKnopf}</div>`:`<div class="data-head"><div class="data-row"><div class="data-tt"><div class="data-h pg-titel">Data</div><div class="pg-sub">${escH(sub)}</div></div><span class="data-row-r">${vollKnopf}${filter}${knopf}</span>${abInfoBtn('Data',['Compare up to '+N+' panels. <b>By asset</b> shows one indicator for several assets, <b>By indicator</b> several indicators of one asset, <b>Asset vs asset</b> the same indicators for two assets, one row each, <b>Prices</b> up to '+DATA_PREIS_MAX+' prices in one chart (each line low → high). The time range applies to all panels.','Panels showing the <b>same indicator share one y-axis</b>, so their levels can be compared directly. Different indicators keep their own scale.','Bars = the released actual, red line = the consensus forecast; level series such as bond yields are drawn as a line.'])}</div><div class="data-row2">${chartLeisteHtml(modeBar+(links2||'')+dataSlotKnopfHtml(),zeit)}</div></div>`;
+  const kopf=(sub,filter,knopf,zeit,links2)=>voll?`<div class="data-head data-voll-kopf"><div class="data-voll-z">${filter}${knopf}${zeit}</div>${vollKnopf}</div>`:`<div class="data-head"><div class="data-row pg-band pg-kopf-reihe" data-kopf="data"><div class="data-tt pg-kopf"><div class="data-h pg-titel">Data</div><div class="pg-sub">${escH(sub)}</div></div><span class="data-row-r">${vollKnopf}${filter}${knopf}</span>${abInfoBtn('Data',['Compare up to '+N+' panels. <b>By asset</b> shows one indicator for several assets, <b>By indicator</b> several indicators of one asset, <b>Asset vs asset</b> the same indicators for two assets, one row each, <b>Prices</b> up to '+DATA_PREIS_MAX+' prices in one chart (each line low → high). The time range applies to all panels.','Panels showing the <b>same indicator share one y-axis</b>, so their levels can be compared directly. Different indicators keep their own scale.','Bars = the released actual, red line = the consensus forecast; level series such as bond yields are drawn as a line.'])}</div><div class="data-row2">${chartLeisteHtml(modeBar+(links2||'')+dataSlotKnopfHtml(),zeit)}</div></div>`;
   let head,body,n=0;
   // Ein Preis-Panel (Side by side, Compare all): eigener Massstab, echte Preise.
   const preisPanelHtml=(k,titel,sub,ctrls,namen)=>{
@@ -23640,6 +23640,7 @@ function renderDataTabRoh(){
     }).join('')+`</div>`;}
   }
   el.innerHTML=head.replace('<!--DATA-RANGE-BAR-->',rangeBarEcht())+body;
+  seitenkopfSymbole(el);
   if(n)dataRasterFuellen(el,n,panelJobs);
   attachChartHovers(el);
   // Die Buttons wurden gerade neu gebaut - ein offenes Popup muss sich wieder
@@ -27142,7 +27143,23 @@ const TAB_ICONS={
   notes:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
 };
 const TAB_ICON_STACK='<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>';
+try{seitenkopfSymbole();}catch(e){}   // feste Seitenkoepfe aus index.html (861)
 function npIconSvg(d){return`<span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;}
+// ── Seitenkopf-Band (VERSION-CHECK-861, Nutzer 2026-12-06 "Ich nehme die 4. Variante"): Symbol-Kachel + grosses blasses
+// Wasserzeichen aus TAB_ICONS. Die Koepfe stehen fest im HTML (.pg-band[data-kopf=<Tab>]); diese Funktion setzt nur die
+// beiden Symbole ein - einmal beim Start fuer die festen Koepfe, dazu nach dem Aufbau der Seiten mit JS-Kopf (Data, Trash).
+// Bewusst KEIN MutationObserver: der Prototyp (js/kopfstil.js, 855-860) pruefte bei jeder DOM-Aenderung die Sichtbarkeit
+// und haette damit jede Sekunde (Uhr) ein Layout erzwungen (docs/performance.md).
+function kopfSymbolSvg(tab){const d=TAB_ICONS[tab];return d?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`:'';}
+function seitenkopfSymbole(root){
+  (root||document).querySelectorAll('.pg-band[data-kopf]').forEach(band=>{
+    if(band.querySelector(':scope > .pg-wm'))return;
+    const svg=kopfSymbolSvg(band.dataset.kopf);if(!svg)return;
+    const kopf=band.classList.contains('pg-kopf')?band:band.querySelector(':scope > .pg-kopf');
+    if(kopf)kopf.insertAdjacentHTML('afterbegin',`<span class="pg-ic" aria-hidden="true">${svg}</span>`);
+    band.insertAdjacentHTML('beforeend',`<span class="pg-wm" aria-hidden="true">${svg}</span>`);
+  });
+}
 function tabBtnHtml(id,sub){
   const d=TABS[id];if(!d)return'';
   const on=activeTabId===id;
