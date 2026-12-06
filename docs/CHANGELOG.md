@@ -24085,7 +24085,15 @@ Screenshots 1–5 → *„Setz das um überall“* + *„Erst als Umschalter“*
 - Symbol = das des aktiven Leisten-Punkts (Unterpunkt ohne Symbol → Kategorie). Alle Farben aus Tokens, geprüft hell + midnight.
 - Rückbau der A–E-Reste: COT-Countdown-Pille und Untertitel-Chips (`.pg-sub-t`) entfernt.
 
-## 2026-12-06 — VERSION-CHECK-859: Kopf-Band randlos, 5 Varianten zum Umschalten (Prototyp)
+## 2026-12-06 — Kalenderfenster: Month|Past in derselben Zeile wie die Knöpfe (VERSION-CHECK-859)
+- **Nutzer (Foto „Economic events“, markiert):** *„hier stehen jetzt 2 … Auswahl-Buttons … in 2 Zeilen, obwohl sie auch in einer stehen könnten … Mach das gefälligst in eine Zeile und perfekt nebeneinander. Schau auch, wo das noch auf der Webseite ist … Ich möchte generell wenig Weißflächen auf der Webseite haben.“*
+- **Gemessen vorher (1000 px, GBP, Past):** Werkzeugzeile y 149, Knöpfe x 461–961 → links 346 px frei; Month|Past y 192, x 115–240 → rechts 721 px frei; zusammen nur 632 von 846 px
+- **Ursache:** `calToolbarHtml()` und `calSichtLeisteHtml()` waren zwei eigene Zeilen
+- **Fix:** `calToolbarHtml(links)` nimmt Month|Past (`calSichtSegHtml()`) links in dieselbe Zeile → alle 5 Elemente y 170, Höhe 34 px
+  - Handy (≤ 600 px): umgebrochene Knöpfe füllen ihre Zeile (vorher Zeile 2/3 links 67/225 px frei)
+- **Fehlerklasse gesucht:** neuer Wächter `check/zeilenpaar.js` (alle Seiten, 3 Assets, Kalenderfenster Month + Past, 1180/390 px) → nur diese Stelle gefunden. Gegenprobe (alter Aufbau) rot
+
+## 2026-12-06 — VERSION-CHECK-860: Kopf-Band randlos, 5 Varianten zum Umschalten (Prototyp)
 
 Nutzer zu den Symbol-Varianten (858): *„Nummer 1 gut. Da ist das Icon so deutlich und kraftvoll. Und bei Nummer 4 … dieses
 Hintergrundbild … Kategoriename, man muss halt deutlich sehen können, dass man jetzt aktuell in der Kategorie ist … kein

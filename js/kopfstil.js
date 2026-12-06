@@ -1,8 +1,8 @@
 'use strict';
-// ══ KOPF-BAND MIT SYMBOL: VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-855/858/859) ═══════════════
+// ══ KOPF-BAND MIT SYMBOL: VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-855/858/860) ═══════════════
 // 855: Nutzer 2026-12-04 "Diese Ecke oben links ... gefaellt mir nicht so gut" -> Kopf-Varianten A-E.
 // 858: Nutzer 2026-12-06 nur das Icon gefiel -> 5 Symbol-Varianten.
-// 859: Nutzer 2026-12-06 "Nummer 1 gut ... Icon so deutlich und kraftvoll ... bei Nummer 4 ... Hintergrundbild ...
+// 860: Nutzer 2026-12-06 "Nummer 1 gut ... Icon so deutlich und kraftvoll ... bei Nummer 4 ... Hintergrundbild ...
 //      Kategoriename ... deutlich sehen, dass man ... in der Kategorie ist ... kein Kartendesign ... anderen
 //      Hintergrund ... grosses Viereck ... bis zu den Raendern ... 5 Optionen. Uebernimm aus 4 das Hintergrundfoto
 //      und aus 1 das starke Icon" -> Screenshots -> "Erst als Umschalter".

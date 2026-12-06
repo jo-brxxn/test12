@@ -2208,6 +2208,7 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
   - Vom Nutzer gezogene Kästen bleiben, wo er sie hinlegte.
 - **Bedienung:** Tipp = Stichpunkte auf/zu, **Doppeltipp = Bearbeitungsfenster** (bearbeiten, löschen), Ziehen = verschieben.
 - **EMA 1D / EMA 4H** im Chart-Kopf: zwei Schalter, derselbe gesyncte Zustand wie die Price-Karte (`abTrendLinien`); im Paar-Chart ausgeblendet.
+- **Eine Zeile statt zwei halb leerer (Dauerregel seit 2026-12-06, 859):** passen zwei Bedienzeilen nebeneinander (eine links, eine rechts), stehen sie in EINER Zeile; umgebrochene Knopfzeilen füllen auf dem Handy ihre Breite. Nutzer: *„Ich möchte generell wenig Weißflächen auf der Webseite haben.“* Wächter `check/zeilenpaar.js`.
 - **Enge Charts (856):** passt nicht jeder Kasten, werden **alle** Marker des Charts zu Punkten (Tipp klappt auf); die Legende sperrt nur Kästen, Striche dürfen unter ihr beginnen.
 - **Phasen statt Marker-Ketten (Dauerregel seit 2026-12-05, 856):** Nutzer: *„Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen, dann lass dir eine Möglichkeit einfallen, wie du das dann nicht noch einen Marker machen musst … dass du nicht extrem viele Marker hast“*
   - Derselbe Treiber über mehrere Tage = **ein** Eintrag mit `bis` in `chart_events.json` → `pm.bis`.

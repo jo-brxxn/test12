@@ -9070,10 +9070,10 @@ function renderAssetCalBody(){
     </button>`;}).join('')
     :`<div class="abc-empty">Nothing upcoming in the published window.</div>`;
   if(abCalSicht==='past'){
-    el.innerHTML=`${calToolbarHtml()}${calSichtLeisteHtml()}${calpListeHtml(c,true)}`;
+    el.innerHTML=`${calToolbarHtml(calSichtSegHtml())}${calpListeHtml(c,true)}`;
     return;
   }
-  el.innerHTML=`${calToolbarHtml()}${calSichtLeisteHtml()}
+  el.innerHTML=`${calToolbarHtml(calSichtSegHtml())}
     <div class="acm-grid">
       <div class="acm-cal">${assetMonthCalHtml(c,true)}</div>
       <div class="acm-day">
@@ -9243,9 +9243,12 @@ function calpDaten(assetId){
 }
 // Die Werkzeugzeile (Dauerregel 2026-09-26): links die Ansicht, rechts der
 // Zeitfilter - im Monat gibt es keinen Zeitfilter.
-function calSichtLeisteHtml(mitHigh){
-  const sw=`<span class="ctyp calp-sw zp" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
+function calSichtSegHtml(){
+  return`<span class="ctyp calp-sw zp" role="group" aria-label="Calendar view">${[['month','Month'],['past','Past']].map(([v,l])=>
     `<button class="ind-hist-range-btn ctyp-b${abCalSicht===v?' on':''}" onclick="event.stopPropagation();setAbCalSicht('${v}')" title="${v==='month'?'Month grid with upcoming and past days':'List of past releases for this asset with their actual values'}">${l}</button>`).join('')}</span>`;
+}
+function calSichtLeisteHtml(mitHigh){
+  const sw=calSichtSegHtml();
   // High impact sitzt seit 2026-12-01 rechts in der Werkzeugzeile (frei, seit der Zeitfilter weg
   // ist): in der Titelzeile ueberdeckte er gemessen das ⓘ (Nutzerfoto GBP, Karte ~300 px breit).
   return chartLeisteHtml(sw,mitHigh&&abCalSicht==='past'?`<button class="ind-hist-range-btn calp-high${calHighOnly?' on':''}" onclick="event.stopPropagation();toggleCalHighOnly()" title="${calHighOnly?'Showing high-impact releases only — tap to show high and medium':'Showing high- and medium-impact releases — tap for high impact only'}">High impact</button>`:'');
