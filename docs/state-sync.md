@@ -408,6 +408,7 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Geteilt = **ein** Ordner mit mehreren Assets in `assets[]`, keine Kopie.
 - Währungsordner (824): Ordner tragen `ccy` (+ `alt` für Old), Punkte optional `fest` (Ast) und `nur` (Asset-Id). Feste Ids → kein Doppel beim Abgleich; angelegt mit `t:0`, damit jeder echte Stand gewinnt.
 - In `neueFelderBehalten` geschützt.
+- **Seit 860 (drei Karten):** die Karten SIND die festen Äste `b-infl`/`b-lab`/`b-eco` des Ordners `fx-<CCY>` (Nicht-FX ohne Währung: `as-<ASSET>`, gleiche Äste) — keine neue Datenform. `alt`-Ordner (Old) räumt `noAltAufraeumen()` nach jedem Laden/Abgleich ab: je Punkt samt Unterpunkten ein Papierkorb-Eintrag `nopunkt`, Ordner = Lösch-Marker. Gelöschte Punkte ebenfalls → `nopunkt` (wiederherstellbar). Eigene Ordner (813) bleiben als Daten, ihre Punkte stehen in *Unsorted*.
 
 
 ## Checklists (seit 2026-11-25, 822)

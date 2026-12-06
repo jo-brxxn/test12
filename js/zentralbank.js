@@ -141,13 +141,13 @@ function zbNotizZeile(n,dreht,lesen,i,anz){
 const ZB_SPIRALE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a1 1 0 0 1 2 0a2 2 0 0 1-4 0a3 3 0 0 1 6 0a4 4 0 0 1-8 0a5 5 0 0 1 10 0"/></svg>';
 // Farbe: Two-tone (Nutzer 2026-11-22: "Ich nehme uebrigens two tone" - aus
 // den drei Vorschau-Varianten Marble/Bronze/Two-tone; Umschalter entfernt).
-function zbSaeuleHtml(sym,ccy,s,notizen,lesen,m){
+function zbSaeuleHtml(sym,ccy,s,notizen,lesen,m,inst){
   const dreht=zbDreht(sym,ccy,s.rub);
   const liste=zbSortiert(notizen);
   const zeilen=liste.map((n,i)=>zbNotizZeile(n,dreht,lesen,i,liste.length)).join('')
     ||`<div class="ab-nt-empty zb-leer">${lesen?'No notes.':'No notes for this meeting yet.'}</div>`;
   const neu=lesen?'':`<div class="ab-nt-add"><button type="button" class="finp ab-nt-neu" onclick="zbNeuFenster('${escJH(ccy)}','${s.k}')" title="Opens the note window — title, text, tags, bias and the related event">＋ New note…</button></div>`;
-  const zins=s.k==='allg'?zbZinsZeileHtml(sym,ccy,m,lesen):'';
+  const zins=s.k==='allg'?zbZinsZeileHtml(sym,ccy,m,lesen,inst):'';
   return`<div class="zb-s" style="--zb-a:var(${s.a})">
     <div class="zb-kap" aria-hidden="true"><span class="zb-vol l">${ZB_SPIRALE}</span><span class="zb-aba"></span><span class="zb-eier"></span><span class="zb-vol r">${ZB_SPIRALE}</span></div>
     <div class="zb-schaft">
@@ -177,7 +177,8 @@ const ZB_ZWEIG=(()=>{
   }
   return`<svg class="zb-zweig" viewBox="0 0 52 24" aria-hidden="true"><path class="zb-zweig-ast" d="M1 12.5C14 11 30 9.5 50 11.5"/><g class="zb-zweig-bl">${bl.join('')}<ellipse cx="48.5" cy="11.3" rx="4.6" ry="1.9"/></g></svg>`;
 })();
-function zbGiebelHtml(ccy){
+function zbGiebelHtml(ccy,idx){
+  idx=idx||'';
   let flagge='';
   if(FX.includes(ccy)){
     assetIconHtml(ccy,26,true);   // legt die Flaggen-Vorlagen (#ai-XXX) an, falls noch nicht da
@@ -186,11 +187,11 @@ function zbGiebelHtml(ccy){
   return`<div class="zb-giebel">
     <svg class="zb-giebel-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="zbGDach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="zb-gs-hell"/><stop offset="1" class="zb-gs-stein"/></linearGradient>
-        <linearGradient id="zbGTymp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="zb-gs-stein2"/><stop offset="1" class="zb-gs-stein"/></linearGradient>
+        <linearGradient id="zbGDach${idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="zb-gs-hell"/><stop offset="1" class="zb-gs-stein"/></linearGradient>
+        <linearGradient id="zbGTymp${idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="zb-gs-stein2"/><stop offset="1" class="zb-gs-stein"/></linearGradient>
       </defs>
-      <polygon points="0,120 500,3 1000,120" fill="url(#zbGDach)"/>
-      <polygon points="64,112 500,22 936,112" fill="url(#zbGTymp)"/>
+      <polygon points="0,120 500,3 1000,120" fill="url(#zbGDach${idx})"/>
+      <polygon points="64,112 500,22 936,112" fill="url(#zbGTymp${idx})"/>
       <polygon class="zb-g-schatten" points="64,112 500,22 936,112 900,112 500,30 100,112"/>
       <polyline class="zb-g-zahn" points="30,114 500,12 970,114" vector-effect="non-scaling-stroke"/>
       <polyline class="zb-g-tiefe" points="64,112 500,22 936,112" vector-effect="non-scaling-stroke"/>
@@ -203,8 +204,13 @@ function zbGiebelHtml(ccy){
 }
 
 // ── Karte ────────────────────────────────────────────────────────────────
-function zentralbankKarteHtml(sym,nurKarte){
+// inst (seit 860): zweite Ausgabe derselben Karte im Notes-Fenster der Asset-Seite (js/notizordner.js, Nutzer
+// 2026-12-06: "so wie sie auch schon im Asset selber vorhanden ist, steht sie da genauso nochmal ... komplett
+// bearbeitbar"). Dieselben Daten; nur die Ids bekommen ein Suffix, damit beide Karten gleichzeitig im DOM stehen.
+function zentralbankKarteHtml(sym,nurKarte,inst){
   if(!sym)return'';
+  const kid=inst?'zbKarte-'+inst:'zbKarte',idx=inst?'-'+inst:'';
+  const instAttr=` data-zb-sym="${h(sym.id)}"${inst?` data-zb-inst="${h(inst)}"`:''}`;
   const ccy=macroCcyFor(sym.id);
   const info=abInfoBtn('Central bank',[
     '<b>Four pillars</b> · <i>Inflation, Labour market, Economy, General</i> — your notes on what the bank said about each. <b>General</b> · decision, guidance, tone; reads like the <i>Interest Rates</i> card for linked assets.',
@@ -216,7 +222,7 @@ function zentralbankKarteHtml(sym,nurKarte){
   ],'info-b ii-nach');
   const ic=`<span class="ab-tile-ic" aria-hidden="true">${icn('landmark',18)||''}</span>`;
   if(!ccy||!CP[ccy]){
-    const karte=`<div class="ab-tile zb-card" id="zbKarte"><div class="ab-tile-hd">${ic}<span class="ab-tile-t">Central bank</span>${info}</div>
+    const karte=`<div class="ab-tile zb-card" id="${kid}"${instAttr}><div class="ab-tile-hd">${ic}<span class="ab-tile-t">Central bank</span>${info}</div>
       <div class="zb-nolink">No linked currency for ${h(sym.name||sym.id)} · <i>set one in the asset settings</i> ${icn('gear',13)}</div></div>`;
     return nurKarte?karte:`<div class="ab-col zb-row">${karte}</div>`;
   }
@@ -243,14 +249,14 @@ function zentralbankKarteHtml(sym,nurKarte){
   // Go to Rate Probabilities unten rechts (Nutzer 2026-10-31, Regel "jede Karte
   // ein Go-to", check/kartenlook.js) - die Kategorie; der Schnellzugriff
   // darueber oeffnet dagegen direkt die Seite der Bank (openRateWatchFor).
-  const karte=`<div class="ab-tile zb-card" id="zbKarte" data-ccy="${h(ccy)}">
+  const karte=`<div class="ab-tile zb-card" id="${kid}"${instAttr} data-ccy="${h(ccy)}">
     <div class="ab-tile-hd">${ic}<span class="ab-tile-t">Central bank</span>${verknuepft}${archivBtn}${info}</div>
     <div class="zb-bau">
-      ${zbGiebelHtml(ccy)}
+      ${zbGiebelHtml(ccy,idx)}
       <div class="zb-fries"><div class="zb-fries-z"><span class="zb-orn" aria-hidden="true"></span><span class="zb-name">${h(bank.name)}</span><span class="zb-orn r" aria-hidden="true"></span></div></div>
       <div class="zb-zahn" aria-hidden="true"></div>
       <div class="zb-architrav" aria-hidden="true"></div>
-      <div class="zb-saeulen">${ZB_SAEULEN.map(x=>zbSaeuleHtml(sym,ccy,x,jetzt.filter(n=>n.cb.s===x.k),false,s.letzte?akt:null)).join('')}</div>
+      <div class="zb-saeulen">${ZB_SAEULEN.map(x=>zbSaeuleHtml(sym,ccy,x,jetzt.filter(n=>n.cb.s===x.k),false,s.letzte?akt:null,inst)).join('')}</div>
       <div class="zb-stufen">
         ${stufe}
         <div class="zb-st zb-st2" aria-hidden="true"></div>
@@ -306,7 +312,7 @@ const zbProz=v=>v==null||!isFinite(v)?'–':(+v).toFixed(2)+'%';
 // feste erste Zeile der Saeule General, ueber "New note". Zeile 1 Leitzins,
 // Zeile 2 Veraenderung in Bias-Farbe + Datum; Tipp oeffnet das Auswahlfenster.
 // Noch nicht im Feed: bisheriger Satz und die fuenf Knoepfe.
-function zbZinsZeileHtml(sym,ccy,m,lesen){
+function zbZinsZeileHtml(sym,ccy,m,lesen,inst){
   if(!m)return'';
   const dreht=zbDreht(sym,ccy,'Interest Rates'),e=zbEntscheidWert(ccy,m),vor=zbZinsVor(ccy,m);
   const satz=e&&vor!=null?vor+e.w:vor;
@@ -321,19 +327,20 @@ function zbZinsZeileHtml(sym,ccy,m,lesen){
   const farbe=biasCss(zbEntBias(e.w,dreht));
   const zeile2=`<span class="zb-zins-z2"><b class="zb-zins-w">${zbEntText(e.w)}</b> · decision ${h(fmtDayHdr(m))}</span>`;
   if(lesen)return`<div class="zb-zins zb-zins-lesen" style="--nb:${farbe}">${kopf}${zeile2}</div>`;
-  return`<div class="zb-zins" id="zbEntBtn" style="--nb:${farbe}" role="button" tabindex="0" aria-haspopup="dialog" onclick="zbEntscheidAuf('${escJH(ccy)}','${m}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();zbEntscheidAuf('${escJH(ccy)}','${m}');}" title="${e.q==='feed'?'From the rate feed':'Set by you'} — tap to change">${kopf}${zeile2}</div>`;
+  return`<div class="zb-zins zb-ent-btn" id="zbEntBtn${inst?'-'+h(inst):''}" style="--nb:${farbe}" role="button" tabindex="0" aria-haspopup="dialog" onclick="zbEntscheidAuf('${escJH(ccy)}','${m}',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();zbEntscheidAuf('${escJH(ccy)}','${m}',this);}" title="${e.q==='feed'?'From the rate feed':'Set by you'} — tap to change">${kopf}${zeile2}</div>`;
 }
 // Kleines Fenster unter dem Wert: alle Schritte -1.50 ... +1.50, darunter der
 // Feed-Wert und "Use feed value" bzw. "Clear".
-function zbEntDaneben(ev){const t=ev.target;if(t&&t.closest&&t.closest('#zbEntPop,#zbEntBtn'))return;zbEntscheidZu();}
+function zbEntDaneben(ev){const t=ev.target;if(t&&t.closest&&t.closest('#zbEntPop,.zb-ent-btn'))return;zbEntscheidZu();}
 function zbEntEsc(ev){if(ev.key==='Escape')zbEntscheidZu();}
 function zbEntscheidZu(){
   document.removeEventListener('pointerdown',zbEntDaneben,true);document.removeEventListener('keydown',zbEntEsc,true);
   const el=document.getElementById('zbEntPop');if(el)el.remove();
 }
-function zbEntscheidAuf(ccy,m){
+function zbEntscheidAuf(ccy,m,el0){
   if(document.getElementById('zbEntPop')){zbEntscheidZu();return;}
-  const btn=document.getElementById('zbEntBtn'),sym=getSym();if(!btn||!sym)return;
+  const btn=el0||document.getElementById('zbEntBtn'),karte=btn&&btn.closest('.zb-card');
+  const sym=(karte&&syms.find(x=>x.id===karte.dataset.zbSym))||getSym();if(!btn||!sym)return;
   const dreht=zbDreht(sym,ccy,'Interest Rates'),e=zbEntscheidWert(ccy,m),f=zbEntscheidFeed(ccy,m);
   const el=document.createElement('div');el.id='zbEntPop';el.className='zb-ent-pop';el.setAttribute('role','dialog');
   const setz=w=>`zbEntscheidSetzen('${escJH(ccy)}','${m}',${w})`;
@@ -359,10 +366,12 @@ function zbEntscheidSetzen(ccy,m,w){
   }catch(e){alert('Could not be saved: '+(e&&e.message||e));return;}
   zbEntscheidZu();zbNeuZeichnen();
 }
+// Seit 860 jede Ausgabe der Karte (Asset-Seite + Notes-Fenster), jede mit ihrem Asset und ihrer Instanz.
 function zbNeuZeichnen(){
-  const alt=document.getElementById('zbKarte');const sym=getSym();
-  if(!alt||!sym)return;
-  alt.outerHTML=zentralbankKarteHtml(sym,true);
+  document.querySelectorAll('.zb-card[data-zb-sym]').forEach(alt=>{
+    const sym=syms.find(x=>x.id===alt.dataset.zbSym)||getSym();
+    if(sym)alt.outerHTML=zentralbankKarteHtml(sym,true,alt.dataset.zbInst||undefined);
+  });
 }
 // ── Bedienung ────────────────────────────────────────────────────────────
 // Kontext fuer das Notizfenster (main.js, _resZb): Bank, Saeule, Sitzung, und
