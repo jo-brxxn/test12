@@ -396,92 +396,39 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
    check/hierarchie.js. */
 .pg-titel{font:800 var(--fs-xl)/1.15 var(--ff-text);color:var(--t0);letter-spacing:-.2px}
 .pg-sub{font:400 var(--fs-sm)/1.4 var(--ff-num);color:var(--t2);margin-top:3px}
-/* ══ Seitenkopf = randloses Band (VERSION-CHECK-862). Verlauf: 855 Kopf-Varianten A-E -> 858 Symbol 1-5 -> 860 Band 1-5
-   -> Nutzer 2026-12-06 "Ich nehme die 4. Variante" (Pastell + Akzentlinie). Wunsch dahinter: "man muss halt deutlich sehen
-   koennen, dass man jetzt aktuell in der Kategorie ist ... kein Kartendesign ... anderen Hintergrund ... bis zu den Raendern
-   ... aus 4 das Hintergrundfoto und aus 1 das starke Icon" + "auch bei den Assets ... mit der obersten Karte".
+/* ══ Seitenkopf = flache Karte mit Verlaufs-Rahmen (VERSION-CHECK-869). Verlauf: 855 Kopf-Varianten A-E -> 858 Symbol 1-5
+   -> 860 Band 1-5 -> 862 randloses Pastell-Band -> 864 Baender 1-5 -> 868 Karten 1-5 -> Nutzer 2026-12-06: "setz die zweite
+   Option um. Aber vorher war die Karte deutlich weniger hoch. Kannst du die wieder flacher machen" (2 = weisse Karte,
+   2 px Rahmen Blau -> Violett, farbiges Leuchten). Flacher gemessen: COT 114 -> 82 px, USD 144 -> 108 px (1366).
+   Rubrik-Zeile aus 864/868 entfaellt (machte die Karte hoeher).
    Aufbau (fest im HTML, kein Beobachter): .pg-band[data-kopf=<Tab>] = aeusserster Kopf (Reihe mit Knoepfen oder der Kopf
    selbst), .pg-kopf = Titel + Untertitel. Symbol-Kachel + Wasserzeichen setzt seitenkopfSymbole() (js/main.js) aus TAB_ICONS.
-   Randlos: margin -8px = Polsterung von .pc bzw. .dp. ══ */
-.pg-band{position:relative;overflow:hidden;isolation:isolate;margin:-8px -8px 12px!important;padding:22px 24px;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--accent) 14%,transparent) 45%,color-mix(in srgb,var(--purple) 16%,transparent))}
-.pg-band::after,.ahead::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent),var(--purple))}
+   Der Asset-Kopf .ahead hat dieselbe Karte (Regel .ahead weiter unten). ══ */
+.pg-band,.ahead{border:2px solid transparent;border-radius:16px;
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--blue),var(--accent),var(--purple)) border-box;
+  box-shadow:0 12px 28px -16px color-mix(in srgb,var(--blue) 55%,transparent),0 3px 10px -6px color-mix(in srgb,var(--purple) 40%,transparent)}
+/* Asset-Kopf: Rahmen NICHT blau, sondern in der Bias-Farbe des Gameplans (--gpc wie .pk-col; ohne Bias = BC.neu grau).
+   Nutzer 2026-12-06: "bei den Assets, die Umrandung um die Header-Karte darf nicht blau sein ... dass die sich einfach dem
+   Gameplan anpasst. Also mit der Bias-Farbe." Live beim Umschalten: neuZeichnen() in js/gameplan.js setzt --gpc. */
+.ahead{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(var(--gpc,var(--bd2)),var(--gpc,var(--bd2))) border-box;
+  box-shadow:0 12px 28px -16px color-mix(in srgb,var(--gpc,var(--bd2)) 55%,transparent),0 3px 10px -6px rgba(8,20,45,.18)}
+.pg-band{position:relative;overflow:hidden;isolation:isolate;margin:0 0 12px!important;padding:13px 18px}
 .pg-band>:not(.pg-wm){position:relative;z-index:1}
-/* Data: .data-row{padding:0 0 8px} steht spaeter im CSS und schlug die Band-Polsterung (gemessen 62 statt 98 px hoch) */
-.pg-band.data-row{padding:22px 24px}
+/* Data: .data-row{padding:0 0 8px} steht spaeter im CSS und schlug die Polsterung */
+.pg-band.data-row{padding:13px 18px}
 .pg-band .pg-kopf{position:static}
-.pg-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+.pg-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
 .pg-kopf>:is(.pg-titel,.pg-sub){grid-column:2;position:relative;z-index:1}
 .pg-kopf>:not(.pg-ic):not(.pg-titel):not(.pg-sub):not(.pg-wm){grid-column:1 / -1}
 /* Symbol: Verlaufs-Kachel mit Glanz */
-.pg-kopf>.pg-ic{display:flex;grid-row:1 / span 2;align-items:center;justify-content:center;position:relative;z-index:1;width:54px;height:54px;border-radius:16px;color:#fff;
+.pg-kopf>.pg-ic{display:flex;grid-row:1 / span 2;align-items:center;justify-content:center;position:relative;z-index:1;width:44px;height:44px;border-radius:13px;color:#fff;
  background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.30),transparent 55%),linear-gradient(145deg,#2C64C8 0%,#172A46 70%);
- box-shadow:0 10px 22px -8px rgba(23,42,70,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-.pg-kopf>.pg-ic svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-/* Wasserzeichen: grosses blasses Symbol rechts im Band */
-.pg-band>.pg-wm{display:block;position:absolute;right:28px;top:50%;width:190px;height:190px;transform:translateY(-50%) rotate(-8deg);pointer-events:none;z-index:0;color:var(--purple);opacity:.13}
+ box-shadow:0 8px 18px -8px rgba(23,42,70,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.pg-kopf>.pg-ic svg{width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+/* Wasserzeichen: grosses blasses Symbol rechts in der Karte */
+.pg-band>.pg-wm{display:block;position:absolute;right:28px;top:50%;width:130px;height:130px;transform:translateY(-50%) rotate(-8deg);pointer-events:none;z-index:0;color:var(--purple);opacity:.1}
 .pg-wm svg{width:100%;height:100%;stroke-width:1}
-/* Asset-Seiten: der Asset-Kopf .ahead ist dasselbe Band (Flaeche in der .ahead-Regel selbst). Symbol = Flagge/Asset-Bild
-   mit Rand + Schatten, Wasserzeichen = das vorhandene Motiv rechts (.ahead-motif). */
 .atitle-flag .ai-wrap{border-radius:9px;overflow:hidden;box-shadow:0 10px 22px -8px rgba(8,20,45,.55),0 0 0 2px rgba(255,255,255,.85)}
-/* ══ Prototyp 868: Seitenkopf wieder als KARTE, 5 Varianten zum Umschalten (js/kopfband.js). Nutzer 2026-12-06 zu den
-   Baendern aus 864: "Ich finde allerdings alle schlecht. Ich will wieder zurueck, dass der Header in diesem Kartendesign
-   war, wie vorher. Aber dass diese Karte sich irgendwie mehr abhebt. Durch Farbe, Form oder irgendwie praegnanter,
-   dominanter ist." Gemeinsam: Karte mit Abstand zum Rand (nicht randlos), Symbol-Kachel + Wasserzeichen bleiben,
-   Rubrik-Zeile (Stapel der Leiste) ueber dem Titel. body.kb-on + body.kb-1..5. Now = Stand 862 (Band) zum Vergleich.
-   Nach der Wahl fest einbauen, diesen Block + Modul + Schalter entfernen. ══ */
-.kv-schalter{display:flex;align-items:center;gap:8px;margin:0 0 14px}
-.kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
-.kv-schalter .zp{flex-wrap:nowrap}
-@media (max-width:600px){.kv-schalter>.kv-schalter-l{display:none}}
-.pg-rub{display:none}
-body.kb-on .pg-rub{display:block;font:800 11px/1.2 var(--ff-num);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
-body.kb-on .pg-kopf>.pg-rub.pg-rub{grid-column:2!important;position:relative;z-index:1}   /* !important: .pg-kopf>:not(...)x4 wiegt 0,5,0 */
-body.kb-on .pg-kopf:has(>.pg-rub)>.pg-ic{grid-row:1 / span 3}
-body.kb-on .ahead .pg-rub{margin-bottom:6px}
-/* Grundform aller 5: Karte statt Band */
-body.kb-on :is(.pg-band,.ahead){margin:0 0 14px!important;border-radius:18px;padding:22px 24px}
-body.kb-on :is(.pg-band,.ahead)::after{content:none}
-/* dunkle Karten (1, 4): Schrift hell */
-:is(body.kb-1,body.kb-4) :is(.pg-band,.ahead){color:rgba(255,255,255,.78)}
-:is(body.kb-1,body.kb-4) :is(.pg-band .pg-titel,.ahead .atitle){color:#fff}
-:is(body.kb-1,body.kb-4) :is(.pg-band .pg-sub,.ahead .afull){color:rgba(255,255,255,.76)}
-:is(body.kb-1,body.kb-4) .pg-band :is([style*="--t3"],[style*="--t2"]){color:rgba(255,255,255,.68)!important}
-:is(body.kb-1,body.kb-4) .pg-band>.pg-wm{color:#fff;opacity:.09}
-:is(body.kb-1,body.kb-4) .pg-band .btn:not(.active):not(.on){background:var(--card)}
-:is(body.kb-1,body.kb-4) .ahead .dmeta-hist-btn{color:#fff;text-shadow:none}
-:is(body.kb-1,body.kb-4) .ahead .compact-sw.on{background:#5B9BFF;border-color:#5B9BFF}
-:is(body.kb-1,body.kb-4) .ahead .dmeta-ctrl{border-left-color:rgba(255,255,255,.24)}
-:is(body.kb-1,body.kb-4) .ahead .atitle .score-badge{background:var(--card)}
-:is(body.kb-1,body.kb-4) .ahead>.ahead-motif{opacity:.3}
-/* 1 Navy-Karte: Farbe der Kopfzeile, starker Schatten, helle Symbol-Kachel */
-body.kb-1 :is(.pg-band,.ahead){background:radial-gradient(60% 120% at 100% 0%,rgba(91,155,255,.22),transparent 60%),var(--chrome-bg);
-  box-shadow:0 18px 40px -18px rgba(8,20,45,.75)}
-body.kb-1 :is(.pg-band,.ahead) .pg-rub{color:#8FB8FF}
-body.kb-1 .pg-kopf>.pg-ic{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.4),transparent 55%),linear-gradient(145deg,#5B9BFF,#2C64C8);box-shadow:0 10px 24px -8px rgba(91,155,255,.7)}
-/* 2 Verlaufs-Rahmen: weisse Karte, 2 px Rahmen Blau -> Violett, farbiges Leuchten */
-body.kb-2 :is(.pg-band,.ahead){border:2px solid transparent;
-  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--blue),var(--accent),var(--purple)) border-box;
-  box-shadow:0 16px 36px -16px color-mix(in srgb,var(--blue) 55%,transparent),0 4px 12px -6px color-mix(in srgb,var(--purple) 40%,transparent)}
-body.kb-2 .pg-band>.pg-wm{opacity:.1}
-/* 3 Farbkante links: dicke Kante im Verlauf, Toenung laeuft nach rechts aus */
-body.kb-3 :is(.pg-band,.ahead){background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 13%,var(--card)),var(--card) 70%);
-  border:1px solid var(--bd);box-shadow:var(--shadow-card);padding-left:34px}
-body.kb-3 :is(.pg-band,.ahead)::after{content:'';left:0;top:0;bottom:0;right:auto;width:10px;height:auto;background:linear-gradient(180deg,var(--blue),var(--purple))}
-/* 4 Kraeftiger Verlauf: ganze Karte Blau -> Violett, Glas-Kachel */
-body.kb-4 :is(.pg-band,.ahead){background:radial-gradient(70% 140% at 100% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(115deg,#173A8A 0%,#2C64C8 50%,#6B5FA8 100%);
-  box-shadow:0 18px 40px -18px rgba(44,100,200,.75)}
-body.kb-4 :is(.pg-band,.ahead) .pg-rub{color:#CFE0FF}
-body.kb-4 .pg-kopf>.pg-ic{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px -8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
-/* 5 Mappe: weisse Karte, dicke Navy-Oberkante, Rubrik haengt als Reiter an der Kante */
-body.kb-5 :is(.pg-band,.ahead){background:var(--card);border-top:6px solid var(--chrome-bg);border-radius:6px 18px 18px 18px;
-  box-shadow:0 18px 38px -18px rgba(8,20,45,.55),0 0 0 1px var(--bd);padding-top:40px}
-body.kb-5 :is(.pg-band,.ahead) .pg-rub{position:absolute!important;top:-6px;left:24px;margin:0;padding:5px 12px 6px;border-radius:0 0 9px 9px;
-  background:var(--chrome-bg);color:#fff;letter-spacing:.12em}
-body.kb-5 .ahead>.ahead-l{position:static}   /* Reiter haengt an der Karte, nicht am Titelblock (gemessen: lag ueber "USD") */
-body.kb-5 .pg-kopf:has(>.pg-rub)>.pg-ic{grid-row:auto}
-body.kb-5 .pg-kopf>.pg-ic{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.3),transparent 55%),var(--chrome-bg)}
-body.kb-5 .pg-band>.pg-wm{color:var(--chrome-bg);opacity:.08}
 .logo{flex-shrink:0;font-size:21px;letter-spacing:.2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 /* "FX" tritt in einem tiefen, kraeftigen Blau hervor (Nutzer-Wunsch
    2026-08-23) - derselbe Farbton wie der Profil-Kreis und die aktive
@@ -6850,10 +6797,8 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
 
 /* ── Asset-Kopf: eigene Karte, Motiv rechts hinter den Tabs ── */
 .ahead{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
-  /* seit 861 randloses Band wie jeder Seitenkopf (Nutzer 2026-12-06 "auch bei den Assets ... mit der obersten Karte" +
-     "Ich nehme die 4. Variante"); Akzentlinie unten: .ahead::after im Seitenkopf-Block. margin -8px = Polsterung von .dp */
-  margin:-8px -8px var(--gap-block);padding:22px 24px;isolation:isolate;border:0;border-radius:0;box-shadow:none;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--accent) 14%,transparent) 45%,color-mix(in srgb,var(--purple) 16%,transparent))}
+  /* seit 869 flache Karte mit Verlaufs-Rahmen wie jeder Seitenkopf (Rahmen/Flaeche/Schatten: Seitenkopf-Block oben) */
+  margin:0 0 var(--gap-block);padding:14px 20px;isolation:isolate}
 .ahead>*{position:relative;z-index:1}
 .ahead>.ahead-motif{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(46%,520px);pointer-events:none;
   display:flex;align-items:flex-end;justify-content:flex-end;
@@ -8713,11 +8658,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-868 - Page header as a card again: 5 styles to switch (prototype); empty day logo fills the space"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-870 - Page header: flat card with gradient frame; asset header frame in the gameplan bias colour"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-868</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-870</span>
     </span>
   </div>
   <div class="hdr-r">

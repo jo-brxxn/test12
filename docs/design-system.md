@@ -1333,16 +1333,20 @@ den selben Stellen die i dann die Zeitfilterbutton"*; per Rückfrage festgelegt:
   Chart-Zeitraum, sondern das Rangfenster — bleibt als Segment-Leiste.
 - Wächter: `check/einheit.js`.
 
-## Seitenkopf = randloses Band (seit 2026-12-06, VERSION-CHECK-862)
+## Seitenkopf = flache Karte mit Verlaufs-Rahmen (seit 2026-12-06, VERSION-CHECK-869)
 
-Nutzer 2026-12-06: *„Ich nehme die 4. Variante“* (nach Entwürfen 855 A–E, 858 Symbol 1–5, 860 Band 1–5). Ziel:
-*„man muss halt deutlich sehen können, dass man jetzt aktuell in der Kategorie ist … kein Kartendesign … bis zu den Rändern“*.
-- **Jeder Seitenkopf** ist ein Band über die volle Inhaltsbreite, oben bündig an der Kopfzeile: Pastell-Verlauf
-  Blau → Petrol → Violett, **3 px Akzentlinie** unten im selben Verlauf. Kein Rahmen, keine Ecken, kein Schatten.
-- **Links**: Symbol-Kachel 54 px (Verlauf Blau → Navy, Glanz, Schatten) mit dem Symbol des Leisten-Punkts (`TAB_ICONS`).
-- **Rechts**: dasselbe Symbol groß (190 px), blass (13 %), leicht gedreht als Wasserzeichen.
-- **Asset-Seiten**: der Asset-Kopf `.ahead` ist dasselbe Band; Symbol = Flagge/Asset-Bild mit weißem Rand + Schatten,
-  Wasserzeichen = das vorhandene Motiv (`.ahead-motif`).
+Nutzer 2026-12-06 nach 862 (randloses Pastell-Band) und den Varianten 864/868: *„Ich will wieder zurück, dass der Header in
+diesem Kartendesign war … dass diese Karte sich … mehr abhebt“* → *„setz die zweite Option um. Aber vorher war die Karte
+deutlich weniger hoch. Kannst du die wieder flacher machen“*.
+- **Jeder Seitenkopf** ist eine Karte in **normaler Breite** (wie die Karten darunter): weiße Fläche, **2 px Rahmen im
+  Verlauf** Blau → Petrol → Violett, Ecken 16 px, farbiges Leuchten als Schatten. Keine Akzentlinie, keine Rubrik-Zeile.
+- **Flach:** Polsterung 13/18 px (Asset 14/20). Gemessen 1366: COT **77 px**, USD **109 px** (Varianten 868: 114 / 144).
+- **Links**: Symbol-Kachel 44 px (Verlauf Blau → Navy, Glanz, Schatten) mit dem Symbol des Leisten-Punkts (`TAB_ICONS`).
+- **Rechts**: dasselbe Symbol groß (130 px), blass (10 %), leicht gedreht als Wasserzeichen.
+- **Asset-Seiten**: der Asset-Kopf `.ahead` ist dieselbe Karte, aber **Rahmen + Schatten in der Bias-Farbe des Gameplans**
+  (`--gpc` wie `.pk-col`: bearish rot, bullish blau, ohne Bias grau; live über `neuZeichnen()` in `js/gameplan.js`) — nie der
+  Blau-Violett-Verlauf (Nutzer 2026-12-06, 870). Symbol = Flagge/Asset-Bild mit weißem Rand + Schatten, Wasserzeichen =
+  das vorhandene Motiv (`.ahead-motif`).
 - **Neue Seite**: `<div class="pg-band pg-kopf" data-kopf="<tab>">` mit `.pg-titel` + `.pg-sub`; mit Knöpfen daneben
   `<div class="pg-band pg-kopf-reihe" data-kopf="<tab>">` + innen `<div class="pg-kopf">`. Seite mit JS-Kopf →
   nach dem Aufbau `seitenkopfSymbole(el)`. Symbole setzt nur diese Funktion — **kein MutationObserver** (Performance).

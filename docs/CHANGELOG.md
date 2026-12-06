@@ -24230,3 +24230,27 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
     **4** Verlaufs-Karte Blau→Violett · **5** Mappe: Navy-Oberkante, Rubrik als Reiter.
   - Gemessen + behoben: 5 auf der Asset-Seite — Reiter lag über „USD“ (hing am Titelblock `.ahead-l`), jetzt an der Karte.
 
+## 2026-12-06 — VERSION-CHECK-869: Seitenkopf = Variante 2 als flache Karte, Umschalter entfernt
+
+- **Nutzer** zu den Karten-Varianten 868: *„setz die zweite Option um. Aber vorher war die Karte deutlich weniger hoch.
+  Kannst du die wieder flacher machen, also normale Breite?“*
+- **Fest eingebaut:** weiße Karte, 2 px Verlaufsrahmen Blau → Violett, Leuchten; Asset-Kopf `.ahead` ebenso.
+- **Flacher, gemessen (1366 / 390):** COT 114 → **77** / 147 → **111** px · Journal 102 → **77** · Trends 114 → **77** /
+  222 → **186** · USD 144 → **109** / 230 → **195**. Breite = Inhaltsbreite wie die Karten darunter (x 84–1358).
+  - Polsterung 22/24 → 13/18 px (Asset 14/20), Symbol-Kachel 54 → 44 px, Wasserzeichen 190 → 130 px.
+  - Rubrik-Zeile (864/868) entfernt — kostete eine Zeile Höhe.
+- **Rückbau:** `js/kopfband.js`, Import, Schalter-Aufruf in `seitenkopfSymbole`, Prototyp-CSS, Pastell-Band + Akzentlinie (862).
+- **Wächter** `check/seitenkopf.js` umgestellt: B normale Breite + Verlaufsrahmen, neu E (flach: ≤ 90 / ≤ 125 px). Gegenprobe
+  (randlos + Polsterung 30 px) → B und E rot.
+
+## 2026-12-06 — VERSION-CHECK-870: Asset-Kopf-Rahmen in der Bias-Farbe des Gameplans
+
+- **Nutzer:** *„bei den Assets, die Umrandung um die Header-Karte darf nicht blau sein … dass die sich einfach dem Gameplan
+  anpasst. Also mit der Bias-Farbe.“*
+- `.ahead` trägt `--gpc` (`gpFarbe(id)`, wie `.pk-col` seit 791); Rahmen + Leuchten aus `--gpc`, ohne Bias `BC.neu` grau.
+  Live: `neuZeichnen()` (js/gameplan.js) setzt `--gpc` auch am Asset-Kopf. ⚠ Bullish ist in der App Blau (`BC.bull`) — der
+  Rahmen ist dann blau, aber einfarbig in der Bias-Farbe, nicht der Verlauf der Seitenköpfe.
+- **Wächter** `check/seitenkopf.js` D2: bear → rot, bull → blau, je beide Rahmenfarben; kein Dreifarb-Verlauf am Asset-Kopf.
+- `check/hierarchie.js`: Seitenkopf-Karte `.pg-band` (seit 869 mit Rahmen + Ecken) zählt nicht als Inhaltskarte — sonst
+  meldete er „Trash“ (Seitentitel) als Kartentitel 24 px.
+
