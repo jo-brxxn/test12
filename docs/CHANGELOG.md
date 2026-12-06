@@ -24037,3 +24037,15 @@ Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches�
 - COT: der Countdown wird in A–E zur Pille.
 - Code: `js/kopfstil.js` (Markierung `.pg-kopf`, `data-rubrik`, `.pg-ic`, `.pg-sub-t`), CSS-Block „Kopfzeilen-Varianten“ in `index.html`.
 - **Nach der Wahl:** die gewählte Variante fest ins Basis-CSS übernehmen, `js/kopfstil.js` + Import + Schalter entfernen.
+
+## 2026-12-06 — VERSION-CHECK-856: Seiten-Symbol im Kopf, 5 Varianten zum Umschalten (Prototyp)
+
+Nutzer zu den Kopf-Varianten A–E (855): *„Ich finde keins von diesen 5 Designs wirklich gut, außer eins, wo dann auch so
+ein … Icon ist … Gib mir mal auch dazu wieder 5 verschiedene Vorschläge, wie man dieses Symbol umsetzen kann … künstlerisch“*.
+Screenshots 1–5 → *„Setz das um überall“* + *„Erst als Umschalter“*.
+- **A–D raus**, Schalter heißt jetzt **Icon: Now | 1 | 2 | 3 | 4 | 5** (Body-Klasse `ic-N`), weiter als Zeile über dem Seitenkopf.
+- **1** Verlaufs-Kachel Blau→Navy mit Glanz + Farbschatten · **2** weiße Kachel mit Verlaufsrand (Blau/Petrol/Violett) ·
+  **3** zwei weiche Farbflecken hinter dem Symbol · **4** kleiner Kreis + großes blasses Symbol rechts im Kopf-Band ·
+  **5** Orbit: gestrichelte Bahn, blauer Punkt, weißer Kern mit Schatten.
+- Symbol = das des aktiven Leisten-Punkts (Unterpunkt ohne Symbol → Kategorie). Alle Farben aus Tokens, geprüft hell + midnight.
+- Rückbau der A–E-Reste: COT-Countdown-Pille und Untertitel-Chips (`.pg-sub-t`) entfernt.
