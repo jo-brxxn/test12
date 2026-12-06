@@ -24127,8 +24127,25 @@ Hintergrundfoto und aus 1 das starke Icon.“* Screenshots 1–5 → *„Erst al
 - **Wächter `check/notizordner.js` neu (K A F O D Z E)**, Gegenproben `--gegenprobe` (E), `--gegenprobe-f` (F), `--gegenprobe-alt` (O), `--gegenprobe-breit` (K) je rot. `check/eingaben.js`: `mNoName` entfallen, `mNoPunkt` über `punktNeu('b-infl')`
 - **Nicht von dieser Änderung:** `check/kartenlook.js` ist schon vor 861 rot (Price-Karte hat seit 825 zwei Go-to-Knöpfe: *Go to Trends* + *Open chart*)
 
+## 2026-12-06 — VERSION-CHECK-862: Seitenkopf-Band Variante 4 fest eingebaut, Umschalter entfernt
 
-## 2026-12-06 — Chart-Notizen: 5 Layouts zum Umschalten (Prototyp, VERSION-CHECK-862)
+Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
+- **Fest im HTML statt Prototyp-Modul:** 18 Köpfe in `index.html` tragen `.pg-band[data-kopf=<Tab>]` (Kopf allein bzw.
+  Reihe mit Knöpfen + innen `.pg-kopf`), dazu Data (`js/main.js` Data-Kopf) und Trash. `seitenkopfSymbole()` setzt
+  Symbol-Kachel + Wasserzeichen aus `TAB_ICONS` — einmal beim Start, nach Data-/Trash-Aufbau. `js/kopfstil.js` gelöscht:
+  sein Body-weiter MutationObserver prüfte bei jeder DOM-Änderung `offsetParent` (= erzwungenes Layout, z. B. jede Sekunde
+  durch die Uhr) — verstößt gegen `docs/performance.md`.
+- **Asset-Kopf:** die `.ahead`-Regel selbst ist jetzt das Band (vorher Karte); eine Überschreibung im Band-Block verlor,
+  weil die `.ahead`-Regel später im CSS steht (gemessen: Asset-Kopf blieb weiß).
+- **Data:** `.data-row{padding:0 0 8px}` steht später im CSS und schlug die Band-Polsterung (gemessen 62 statt 98 px hoch)
+  → `.pg-band.data-row{padding:22px 24px}`.
+- Gemessen: 20 Seiten + USD/GOLD, Band x = Inhaltsrand, volle Breite, oben bündig an der Kopfzeile; 390 px ebenso.
+- Wächter `check/seitenkopf.js` (A Band + Symbol-Schlüssel, B randlos, C Kachel/Wasserzeichen/Linie, D Asset-Kopf).
+  Erster Lauf rot mit 55/54 px oben: die Seite blendet per `page-fade-in` ein — Wächter misst jetzt erst nach den
+  Animationen. Gegenprobe: COT ohne `data-kopf` + Band mit Rand → rot.
+- Doku: `docs/design-system.md` „Seitenkopf = randloses Band“, Router-Eintrag in `CLAUDE.md`.
+
+## 2026-12-06 — Chart-Notizen: 5 Layouts zum Umschalten (Prototyp, VERSION-CHECK-863)
 - **Auslöser** (Screenshot Charts-Seite EUR/USD, Nutzer): *„Das ist komplett unordentlich … systematischer untereinander angeordnet werden und nicht irgendwie in den Chart stehen … Ich will 5 Varianten. Achte auf Symmetrie und zum Beispiel gemeinsame Anfänge.“* — Zentralbank-Karte (861) bleibt unverändert.
 - **Schalter „Notes layout: Now | 1–5“** im großen Chart (Charts-Seite + `#mPreisGross`), nur Sitzung (Prototyp, wie Band-Schalter `js/kopfstil.js`). `Now` = bisherige freie Kästen.
   - **1 Raster oben:** gleich große Kästen in festen Spalten (gemeinsame linke Kanten), Nummer + Währung + Titel, nach Datum; darunter Nummern-Spur, gestrichelte Linie zur Kerze.

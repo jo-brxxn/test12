@@ -1,5 +1,5 @@
 const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
-// ══ WAECHTER: CHART-NOTIZEN - 5 LAYOUTS (862, Prototyp-Schalter "Notes layout") ══════════════════════
+// ══ WAECHTER: CHART-NOTIZEN - 5 LAYOUTS (863, Prototyp-Schalter "Notes layout") ══════════════════════
 // Nutzer 2026-12-06: "Das ist komplett unordentlich ... systematischer untereinander angeordnet werden und
 // nicht irgendwie in den Chart stehen ... Ich will 5 Varianten. Achte auf Symmetrie und zum Beispiel
 // gemeinsame Anfaenge."

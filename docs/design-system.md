@@ -1322,6 +1322,21 @@ den selben Stellen die i dann die Zeitfilterbutton"*; per Rückfrage festgelegt:
   Chart-Zeitraum, sondern das Rangfenster — bleibt als Segment-Leiste.
 - Wächter: `check/einheit.js`.
 
+## Seitenkopf = randloses Band (seit 2026-12-06, VERSION-CHECK-862)
+
+Nutzer 2026-12-06: *„Ich nehme die 4. Variante“* (nach Entwürfen 855 A–E, 858 Symbol 1–5, 860 Band 1–5). Ziel:
+*„man muss halt deutlich sehen können, dass man jetzt aktuell in der Kategorie ist … kein Kartendesign … bis zu den Rändern“*.
+- **Jeder Seitenkopf** ist ein Band über die volle Inhaltsbreite, oben bündig an der Kopfzeile: Pastell-Verlauf
+  Blau → Petrol → Violett, **3 px Akzentlinie** unten im selben Verlauf. Kein Rahmen, keine Ecken, kein Schatten.
+- **Links**: Symbol-Kachel 54 px (Verlauf Blau → Navy, Glanz, Schatten) mit dem Symbol des Leisten-Punkts (`TAB_ICONS`).
+- **Rechts**: dasselbe Symbol groß (190 px), blass (13 %), leicht gedreht als Wasserzeichen.
+- **Asset-Seiten**: der Asset-Kopf `.ahead` ist dasselbe Band; Symbol = Flagge/Asset-Bild mit weißem Rand + Schatten,
+  Wasserzeichen = das vorhandene Motiv (`.ahead-motif`).
+- **Neue Seite**: `<div class="pg-band pg-kopf" data-kopf="<tab>">` mit `.pg-titel` + `.pg-sub`; mit Knöpfen daneben
+  `<div class="pg-band pg-kopf-reihe" data-kopf="<tab>">` + innen `<div class="pg-kopf">`. Seite mit JS-Kopf →
+  nach dem Aufbau `seitenkopfSymbole(el)`. Symbole setzt nur diese Funktion — **kein MutationObserver** (Performance).
+- Wächter: `check/seitenkopf.js`.
+
 ## Schrifthierarchie — Pflichtprüfung bei jeder Änderung (seit 2026-09-26)
 
 | Stufe | Wert | Klasse |

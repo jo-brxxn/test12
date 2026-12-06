@@ -46,7 +46,7 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 const INST = new Map();    // Behaelter-Element -> Instanz
 let AKTIV = null;          // zuletzt bediente Instanz (Tastatur, Knoepfe ohne Element)
 let MK = null;             // Instanz, deren Marke gerade im Fenster mGcMark steht
-// ── NOTIZ-ANORDNUNG: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, Nutzer 2026-12-06, VERSION-CHECK-862) ──────────
+// ── NOTIZ-ANORDNUNG: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, Nutzer 2026-12-06, VERSION-CHECK-863) ──────────
 // Nutzer (Foto Charts EUR/USD, Notizen eingekreist): "Das ist komplett unordentlich. Irgendwie muessen die
 // Notizen besser und schoener, also systematischer untereinander angeordnet werden und nicht irgendwie in den
 // Chart stehen ... 5 Varianten ... Achte auf Symmetrie und zum Beispiel gemeinsame Anfaenge."
@@ -155,7 +155,7 @@ function erstellen(root) {
     S.start = { i0: S.i0, i1: S.i1 }; S.manY = false;
   }
   function knoepfe() {
-    // Prototyp-Schalter der Notiz-Anordnung (VERSION-CHECK-862)
+    // Prototyp-Schalter der Notiz-Anordnung (VERSION-CHECK-863)
     if (E.V) E.V.innerHTML = `<span class="kv-schalter-l">Notes layout</span><span class="zp" role="group" aria-label="Notes layout">${LAYOUTS.map(([k, l]) => `<button type="button" class="ind-hist-range-btn${k === LAYOUT ? ' on' : ''}" aria-pressed="${k === LAYOUT}" onclick="gcLayout('${k}')">${l}</button>`).join('')}</span>`;
     ['2', '3'].forEach(k => root.classList.toggle('gc-lay-' + k, LAYOUT === k));
     if (E.leiste) E.leiste.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === S.aktiv));
