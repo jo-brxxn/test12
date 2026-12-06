@@ -2304,6 +2304,9 @@ body.compact-view .rub-summary{display:block}
 .gc-nt:active{cursor:grabbing}
 .gc-nt-punkt{width:14px!important;min-width:14px;height:14px;padding:0!important;border-radius:50%;font-size:0!important;background:var(--c)!important;overflow:hidden}
 .gc-nt-punkt>*{display:none}
+/* 857 (Nutzer 2026-12-06 "wenig Weissflaechen"): bricht die Kalender-Werkzeugzeile um (Handy), fuellen die
+   Knoepfe ihre Zeile statt rechtsbuendig Luecken zu lassen; GEMESSEN 390 px vorher: Zeile 2/3 links 67/225 px frei */
+@media (max-width:600px){.cal-toolbar>.btn{flex:1 1 auto;justify-content:center}}
 .gc-nt-bd{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding-top:4px;border-top:1px solid var(--bd);font:500 var(--fs-xs)/1.35 var(--ff-text);color:var(--t1)}
 .gc-hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:var(--ui-act);color:var(--ui-act-fg);font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
 .gc-leg{position:absolute;left:10px;top:8px;pointer-events:none;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 100px)}
@@ -8637,11 +8640,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-858 - Page icon switcher (prototype 1-5)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-859 - Calendar window: Month|Past in the toolbar row"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-858</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-859</span>
     </span>
   </div>
   <div class="hdr-r">
