@@ -1,6 +1,6 @@
 {
  "v": 2,
- "stand": "2026-12-05",
+ "stand": "2026-12-06",
  "regel": "Jeder Marker nennt Nachrichten des Assets SELBST - kein Paar-Vergleich (Nutzer 2026-12-02). Gleicher Treiber ueber mehrere Tage = EIN Marker mit bis (Phase, Nutzer 2026-12-05). Bewegung aus den nach Sitzung korrigierten Kursen (854).",
  "events": [
   {
@@ -206,6 +206,19 @@
    "src": "FXStreet / TMGM, Dec 1"
   },
   {
+   "id": "ce_AUYIELD_2026-10-23",
+   "a": "AUYIELD",
+   "d": "2026-10-23",
+   "b": "bear",
+   "t": "Global tech sell-off → haven bid for bonds",
+   "p": [
+    "Yield -9 bp",
+    "10Y below 5.2%, 7-week low",
+    "Nov RBA hike odds 64%"
+   ],
+   "src": "Trading Economics, Oct 23"
+  },
+  {
    "id": "ce_AUYIELD_2026-11-19",
    "a": "AUYIELD",
    "d": "2026-11-19",
@@ -288,6 +301,45 @@
     "Broadcom −7.8%"
    ],
    "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_BTC_2026-10-22",
+   "a": "BTC",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "Tech sell-off spreads → bitcoin below $82k",
+   "p": [
+    "Move -3.2%",
+    "Meta/Tesla earnings revive AI-spending worries",
+    "Spot BTC ETFs: −$635.6m outflows"
+   ],
+   "src": "The Block / economies.com, Oct 22"
+  },
+  {
+   "id": "ce_BTC_2026-10-29",
+   "a": "BTC",
+   "d": "2026-10-29",
+   "b": "bear",
+   "t": "Big Tech earnings + Fed decision → bitcoin below $80k",
+   "p": [
+    "Move -4.3%",
+    "Broad risk-off tape",
+    "On track for worst October since 2014"
+   ],
+   "src": "Mitrade / Cointelegraph / KuCoin, Oct 29"
+  },
+  {
+   "id": "ce_BTC_2026-11-04",
+   "a": "BTC",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → bitcoin back to $80k",
+   "p": [
+    "Move +4.0%",
+    "Less election uncertainty",
+    "US stocks rally on the result"
+   ],
+   "src": "Cointelegraph / Forklog, Nov 4"
   },
   {
    "id": "ce_BTC_2026-11-05",
@@ -475,6 +527,19 @@
    "src": "Bank of Canada / BNN Bloomberg, Nov 10"
   },
   {
+   "id": "ce_CAYIELD_2026-12-04",
+   "a": "CAYIELD",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Yields track Treasuries lower after weak US payrolls",
+   "p": [
+    "Yield -9 bp",
+    "Canada added 23,900 jobs, unemployment 6.4%",
+    "10Y −7.2 bp to 3.775%"
+   ],
+   "src": "Reuters via Kitco, Dec 4"
+  },
+  {
    "id": "ce_CHF_2026-10-22",
    "a": "CHF",
    "d": "2026-10-22",
@@ -485,6 +550,19 @@
     "Risk aversion across markets"
    ],
    "src": "StoneX / Bloomberg, Oct 22"
+  },
+  {
+   "id": "ce_CHF_2026-10-23",
+   "a": "CHF",
+   "d": "2026-10-23",
+   "b": "bear",
+   "t": "Haven bid fades → franc retreats",
+   "p": [
+    "Basket -0.57%",
+    "Markets turn to next week's Fed decision",
+    "Wide rate gap: SNB at 0%"
+   ],
+   "src": "FXStreet via Mitrade, Oct 23"
   },
   {
    "id": "ce_CHF_2026-11-19",
@@ -539,6 +617,20 @@
     "Physical supply still tight"
    ],
    "src": "Morningstar / Dow Jones, Nov 25"
+  },
+  {
+   "id": "ce_COPPER_2026-11-27",
+   "a": "COPPER",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "China profits + stock support pledge → best day since January",
+   "p": [
+    "Move +4.2%",
+    "China Oct industrial profits +20.1% y/y",
+    "Beijing pledges stock market support",
+    "LME intraday +6.5%"
+   ],
+   "src": "XTB / Trading Economics / Crux Investor, Nov 27"
   },
   {
    "id": "ce_CRWV_2026-10-22",
@@ -637,6 +729,32 @@
    "src": "Kotak Neo, Nov 20"
   },
   {
+   "id": "ce_DEYIELD_2026-11-10",
+   "a": "DEYIELD",
+   "d": "2026-11-10",
+   "b": "bull",
+   "t": "Hot US CPI + hawkish Fed → Bund yields jump",
+   "p": [
+    "Yield +6 bp",
+    "Fed Governor Waller hawkish",
+    "10Y near 3.28% next day"
+   ],
+   "src": "Trading Economics, Nov 11"
+  },
+  {
+   "id": "ce_EUR_2026-11-23",
+   "a": "EUR",
+   "d": "2026-11-23",
+   "b": "bear",
+   "t": "Eurozone flash PMI slows → euro slides",
+   "p": [
+    "Basket -0.43%",
+    "Composite PMI 54.6 vs 55.9",
+    "Growth slows in manufacturing + services"
+   ],
+   "src": "FXStreet / TradingKey, Nov 23"
+  },
+  {
    "id": "ce_EUR_2026-11-24",
    "a": "EUR",
    "d": "2026-11-24",
@@ -725,6 +843,20 @@
     "Below $4,000 on Oct 23"
    ],
    "src": "Mitrade / 247wallst / Nation Thailand, Oct 22–23"
+  },
+  {
+   "id": "ce_GOLD_2026-10-30",
+   "a": "GOLD",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Fed hike bets + strong US data → gold below $3,900",
+   "p": [
+    "Move -3.6%",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout",
+    "Lowest since Oct 2025"
+   ],
+   "src": "USAGold / economies.com / Political.org, Oct 30"
   },
   {
    "id": "ce_GOLD_2026-11-04",
@@ -823,6 +955,19 @@
    "src": "Crypto Briefing / Trefis, Nov 23"
   },
   {
+   "id": "ce_GOOGL_2026-11-30",
+   "a": "GOOGL",
+   "d": "2026-11-30",
+   "b": "bull",
+   "t": "Jefferies reiterates Buy + AI rebound → best day since July",
+   "p": [
+    "Move +7.3%",
+    "Jefferies: recent weakness = attractive entry",
+    "S&P 500 only +0.7% that day"
+   ],
+   "src": "Trefis / InsiderFinance / aktiencheck, Nov 30"
+  },
+  {
    "id": "ce_INTC_2026-10-22",
    "a": "INTC",
    "d": "2026-10-22",
@@ -905,6 +1050,34 @@
    "src": "Forbes / Yahoo Finance, Dec 4"
   },
   {
+   "id": "ce_IRONORE_2026-11-11",
+   "a": "IRONORE",
+   "d": "2026-11-11",
+   "bis": "2026-11-17",
+   "b": "bear",
+   "t": "Weak winter steel outlook → iron ore to 4-year low",
+   "p": [
+    "Move -2.1%",
+    "Nov 16: lowest since Nov 2022",
+    "China Oct steel output −6.9% m/m",
+    "Hot-metal output down 6 weeks"
+   ],
+   "src": "Bloomberg / gmk.center / Wisevoter, Nov 16–25"
+  },
+  {
+   "id": "ce_IRONORE_2026-12-02",
+   "a": "IRONORE",
+   "d": "2026-12-02",
+   "b": "bull",
+   "t": "Hot-metal output stabilises → iron ore firmer",
+   "p": [
+    "Move +1.1%",
+    "Dalian I2701 +1.58%",
+    "Mill output steadies at a yearly low"
+   ],
+   "src": "SMM, Dec 2"
+  },
+  {
    "id": "ce_JPY_2026-10-22",
    "a": "JPY",
    "d": "2026-10-22",
@@ -916,6 +1089,19 @@
     "Risk aversion across markets"
    ],
    "src": "Bloomberg / StoneX, Oct 22"
+  },
+  {
+   "id": "ce_JPY_2026-11-05",
+   "a": "JPY",
+   "d": "2026-11-05",
+   "b": "bull",
+   "t": "Hawkish BoJ minutes + tech rout → yen outperforms",
+   "p": [
+    "Basket +0.76%",
+    "BoJ: underlying inflation at 2% target",
+    "December hike in play"
+   ],
+   "src": "FXStreet via Mitrade, Nov 5"
   },
   {
    "id": "ce_JPY_2026-11-12",
@@ -930,6 +1116,19 @@
     "Yen carry trades unwind"
    ],
    "src": "FXStreet / FinScans, Nov 12–20"
+  },
+  {
+   "id": "ce_JPYIELD_2026-11-06",
+   "a": "JPYIELD",
+   "d": "2026-11-06",
+   "b": "bear",
+   "t": "Global equity sell-off → haven demand for JGBs",
+   "p": [
+    "Yield -11 bp",
+    "10Y at a 4-month low",
+    "−35 bp in four weeks"
+   ],
+   "src": "Trading Economics, Nov 6"
   },
   {
    "id": "ce_JPYIELD_2026-11-09",
@@ -1200,6 +1399,19 @@
     "Lower output, record LNG flows"
    ],
    "src": "Trading Economics / Business Recorder, Nov 9–10"
+  },
+  {
+   "id": "ce_NATGAS_2026-11-24",
+   "a": "NATGAS",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "Interior cold snap + short covering before Dec expiry",
+   "p": [
+    "Move +14.6%",
+    "Lower-48 gas demand 96.9 bcf/d, 8-month high",
+    "Dec Nymex contract expires Nov 25"
+   ],
+   "src": "Barchart via Yahoo Finance, Nov 24"
   },
   {
    "id": "ce_NIKKEI_2026-11-06",
@@ -1473,6 +1685,30 @@
    "src": "Forbes / Yahoo Finance, Dec 4"
   },
   {
+   "id": "ce_PLATINUM_2026-10-30",
+   "a": "PLATINUM",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Tech rout + Fed hike bets → platinum slides with gold",
+   "p": [
+    "Move -3.8%",
+    "Gold to a 1-year low, silver below $50"
+   ],
+   "src": "Political.org, Oct 31"
+  },
+  {
+   "id": "ce_PLATINUM_2026-11-04",
+   "a": "PLATINUM",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → platinum rebounds from 1-year low",
+   "p": [
+    "Move +4.8%",
+    "Futures back above $1,430"
+   ],
+   "src": "Trading Economics, Nov 4"
+  },
+  {
    "id": "ce_PLATINUM_2026-11-10",
    "a": "PLATINUM",
    "d": "2026-11-10",
@@ -1527,6 +1763,20 @@
     "Erases losses since his resignation"
    ],
    "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_PLTR_2026-12-01",
+   "a": "PLTR",
+   "d": "2026-12-01",
+   "b": "bull",
+   "t": "Two Buy initiations → +7.2%",
+   "p": [
+    "Move +7.2%",
+    "Bernstein: Outperform, target $274",
+    "Stifel: Buy, target $205",
+    "Other software stocks barely moved"
+   ],
+   "src": "InsiderFinance / Trefis / Motley Fool, Dec 1"
   },
   {
    "id": "ce_RUSSELL_2026-10-30",
@@ -1609,6 +1859,20 @@
    "src": "economies.com / Mitrade, Oct 22"
   },
   {
+   "id": "ce_SILVER_2026-10-30",
+   "a": "SILVER",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Fed hike bets + strong US data → silver below $50",
+   "p": [
+    "Move -5.9%",
+    "First time below $50 in 11 months",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout"
+   ],
+   "src": "USAGold / GoldSilver / Political.org, Oct 30"
+  },
+  {
    "id": "ce_SILVER_2026-11-04",
    "a": "SILVER",
    "d": "2026-11-04",
@@ -1649,6 +1913,19 @@
    "src": "Kitco / USAGold, Dec 2–3"
   },
   {
+   "id": "ce_SOL_2026-10-29",
+   "a": "SOL",
+   "d": "2026-10-29",
+   "b": "bear",
+   "t": "Altcoin sell-off + SOL ETF outflows → SOL near $100",
+   "p": [
+    "Move -6.7%",
+    "Largest daily SOL ETF outflow since Dec 2025",
+    "Breaks below its September channel"
+   ],
+   "src": "CoinMarketCap / CoinCentral, Oct 29"
+  },
+  {
    "id": "ce_SOL_2026-11-05",
    "a": "SOL",
    "d": "2026-11-05",
@@ -1661,6 +1938,20 @@
     "ETH, SOL, DOGE −6%+"
    ],
    "src": "Bitcoin.com News / Stocktwits, Nov 5"
+  },
+  {
+   "id": "ce_SOL_2026-11-08",
+   "a": "SOL",
+   "d": "2026-11-08",
+   "bis": "2026-11-10",
+   "b": "bear",
+   "t": "ETF outflows + crypto sell-off → SOL to 28-day low",
+   "p": [
+    "Move -7.1%",
+    "SOL ETF outflows Nov 6 + Nov 9",
+    "−22.9% in 28 days, RSI ~27"
+   ],
+   "src": "TechFlow / CoinCentral, Nov 6–10"
   },
   {
    "id": "ce_SOL_2026-11-12",

@@ -24056,3 +24056,15 @@ Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches�
   - Ursache 1: die letzten Kerzen liegen unter der Legende (x 10–188, y 8–64). Jeder Strich von dort „schnitt“ die Legende → kein Platz, Notlage „Punkt über der Kerze“ legte Punkte aufeinander (MSFT 11-04/11-05: x 168/169, y −1/1)
   - Fix: Legende sperrt nur Kästen, nicht Striche · passt nicht jeder Kasten, wird der Chart neu angeordnet, alle Marker als Punkte (Tipp klappt auf) · Notlage sucht einen freien Platz nach oben und unten
 - **Wächter:** `check/sitzungstag.js` A+/B+/D (Gegenprobe mit Stand vor 856: 66 Befunde) · `check/chartmarker.js` G (Klammer frei von Kerzen + Kästen, alle Marker-Assets 3M/1Y × 1180/390 px; Gegenprobe: Klammer in die Kerzen → rot)
+
+## 2026-12-06 — Nachrecherche: 22 weitere Marker für große Bewegungen ohne Ursache (VERSION-CHECK-857)
+- **Nutzer:** *„Zu den Sachen, wo du keine Daten jetzt gefunden hast und auch keine Marke hast, recherchiere da nochmal genauer … Es gibt immer Begründungen.“*
+- **Auswahl gemessen:** je Asset Tagesbewegung ≥ 3× Median |Bewegung| seit 01.08., 21.10.–05.12., nicht von einem Marker/einer Phase abgedeckt; Wochenendzeilen der Renditen (App blendet sie aus) nicht mitgezählt → 37 Tage in 19 Assets
+- **Neu belegt (22):** NATGAS 24.11. (Kältewelle + Eindeckungen vor Dez-Verfall) · GOOGL 30.11. (Jefferies) · PLTR 01.12. (Bernstein/Stifel) · GOLD/SILVER/PLATINUM 30.10. (Fed-Zinserhöhungswetten, BIP 3,4 %) · PLATINUM 04.11. · BTC 22.10./29.10./04.11. · SOL 29.10. + Phase 08.–10.11. · COPPER 27.11. · EUR 23.11. (Flash-PMI) · JPY 05.11. (BoJ-Protokoll) · CHF 23.10. · IRONORE Phase 11.–17.11. + 02.12. · AUYIELD 23.10. · DEYIELD 10.11. · JPYIELD 06.11. · CAYIELD 04.12.
+  - Richtung jeder Bewegung gegen den Bias geprüft: alle passend
+- **Weiter ohne Marker (kein datierter Beleg für genau diesen Tag):** CHF 02.11. (Schweizer CPI kam erst am 03.11.) · JPY 24.11./01.12. · CHYIELD 22.10./20.11./01.12. · CAYIELD 22.10./20.11./01.12. · DEYIELD 20.11./04.12. · JPYIELD 23.10./04.11./25.11. · AUYIELD 13.11. · NZYIELD 02.11. · IRONORE 02.–05.11.
+- **Auffällig in den Renditedaten (nicht geändert, Beleg unvollständig):**
+  - JPY 10Y: TradingView-Schluss 24.11. = 2,722 %, ADB „close of Nov 24“ = 2,732 % (−6,8 bp); die Datei (MoF-Reihe) hat 2,781 am 24.11. und 2,713 (−6,8 bp) am 25.11. → MoF-Zeile womöglich einen Handelstag zu spät. Am 06.11. passt sie dagegen zum Tag
+  - CAD 10Y: BoC-Zeile 19.10. 3,93 %, laut Trading Economics war 3,90 % am 23.10. das Zweiwochenhoch
+  - EUR: ECB-AAA-Kurve ≠ Bund (TradingView-Tageswert vs. ECB im Median −2,3 bp 10Y / +3,5 bp 2Y)
+  - mof.go.jp und bankofcanada.ca sind aus der Sitzung gesperrt → Prüfung per Sonden-Workflow nötig
