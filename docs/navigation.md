@@ -1738,6 +1738,14 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Seit 821 (Nutzer 2026-11-25):** Karte = **Pinned notes oben** (mit **＋ New pinned note**, ★, ▲▼, Unpin) und **Ordner darunter**. Im Ordner-Fenster stehen die Pinned notes in der Leiste mit **Move to folder** (freiwillig) → Punkt, Notiz verlässt Pinned (landet in der History).
 
 
+## Price-Karte: Spalte = Info-Box im Chart (seit 2026-12-06, 865)
+
+- **Info-Box im Chart sichtbar** → Spalte links zeigt **genau diesen Tag**, auch im Wochen-Raster (schmale Kerzen, Handy); nie „Week of …“ beim Fahren/Tippen.
+- **Info-Box weg** → *Next up*. Gilt für Maus, Finger, Loslassen und Safaris Maus-Nachereignisse nach einem Tipp.
+- **Tag ohne Events** → „No events this day“ + **stilles** FX-Logo (nicht `lg-loop`, das heißt „lädt“).
+- **Eine Quelle:** die Spalte hört nur auf `chv-pick` (Ereignis von `chartHoverWrap` am `.chv`); keine eigenen Maus-/Touch-Ereignisse für die Spalte.
+- Wächter `check/preiskarte.js` D/D3/W (Gegenproben `--gegenprobe-finger`, `--gegenprobe-loslassen`, `--gegenprobe-woche`).
+
 ## Price-Karte: Notiz-Kästen verschieben (seit 2026-11-23, 815)
 - **1. Tipp** = Kasten ausgewählt (Ring in Bias-Farbe, Hinweis *Drag to move · tap again to edit*)
 - **Ziehen** = nur der Kasten wandert; Punkt + Linie bleiben auf der Kerze (`pm.d`), neue Lage wie beim Setzen gespeichert (`pm.bd/bo/bp`)
