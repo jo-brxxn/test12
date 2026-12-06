@@ -1,17 +1,12 @@
 'use strict';
-// ══ SEITENKOPF: 5 NEUE BAND-VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-864) ═══════════════════════════
-// Nutzer 2026-12-06 (iPad-Foto AUD-Kopf, Pastell-Band aus 862 markiert): "Ich bin doch nicht oben mit dem Design
-// zufrieden ... alle Ueberschriften ... der Kategorien ... 5 neue Varianten. Wichtig ist, dass die sich von dem
-// restlichen Inhalt, der danach kommt, auf der Kategorieseite abhebt und man sieht, dass das die Ueberschrift und
-// das die Kategorie ist."
-// Ursache am Foto: Pastell-Band (18 % Farbe) auf hellem Grund ~ gleiche Helligkeit wie Gameplan-Leiste und Karten.
-// Darum zielen alle 5 auf KONTRAST + eine Rubrik-Zeile (Kategorie aus der Leiste) ueber dem Titel.
-//   now = Ist-Stand (Pastell, 862)
-//   1 = Chrome: Navy der Leiste, geht nahtlos in Kopfzeile + Leiste ueber
-//   2 = Farbverlauf kraeftig Blau -> Violett, gewoelbte Unterkante
-//   3 = Kategorie-Farbe: jede Kategorie ihre eigene volle Farbe
-//   4 = Hell mit Chart-Raster + dicke Navy-Kante unten
-//   5 = Navy + Blatt: der Inhalt schiebt sich mit runden Ecken ueber das Band
+// ══ SEITENKOPF ALS KARTE: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-868) ══════════════════════════
+// Nutzer 2026-12-06 zu den Baendern aus 864: "Ich finde allerdings alle schlecht. Ich will wieder zurueck, dass der
+// Header in diesem Kartendesign war, wie vorher. Aber dass diese Karte sich irgendwie mehr abhebt. Durch Farbe, Form
+// oder irgendwie praegnanter, dominanter ist. Gib mir da wieder 5 Umsetzungen."
+//   now = Ist-Stand (Pastell-Band, 862) zum Vergleich
+//   1 = Navy-Karte · 2 = Verlaufs-Rahmen + Leuchten · 3 = dicke Farbkante links · 4 = Verlaufs-Karte Blau -> Violett
+//   5 = Mappe: Navy-Oberkante, Rubrik als Reiter
+// Rubrik-Zeile (Stapel der Leiste) ueber dem Titel aus 864 bleibt. CSS: Block "Prototyp 868" in index.html.
 // PROTOTYP: Wahl nur fuer die Sitzung (kein Sync). Nach der Wahl: Variante fest ins CSS, Modul + Import + Schalter weg.
 // Kein Body-weiter MutationObserver (docs/performance.md): Schalter + Rubrik setzt seitenkopfSymbole() bei den festen
 // Koepfen und Data/Trash; der Asset-Kopf wird mit #detail neu gebaut -> Beobachter NUR auf #detail (childList).

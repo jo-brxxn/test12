@@ -1105,6 +1105,13 @@ Geprüft in `check/kalender.js` (A, E, F).
   `lgKarte`/`lgAlleKarten` in `js/main.js`, neu vermessen per
   ResizeObserver + MutationObserver.
 Geprüft in `check/logo.js`.
+- ⚠ **Dauerregel 2026-12-06** (Nutzer: *„das FX-Analyst Pro Logo ist einmalig als Logo oben links gedacht und man
+  benutzt es sonst immer als Platzhalter … der auch größer wird, desto mehr Platz da ist“*):
+  - **Als Logo nur einmal:** oben links in der Kopfzeile. Nirgends sonst als kleines Zier-/Marken-Element.
+  - **Sonst nur als Platzhalter** für Fläche, die normal mit Inhalt gefüllt wäre (z. B. Price-Karte, Tag ohne Events)
+    → **füllt die freie Fläche und wächst mit ihr** (nie feste kleine Größe). Still; animiert nur beim Warten (`lg-loop`).
+  - Abgrenzung zu Regel 3 vom 2026-11-15: ein schlechtes Layout wird nicht mit dem Logo zugedeckt — der Platzhalter
+    gilt für echte Leerzustände (keine Daten/Events an dieser Stelle).
 
 ## Score-Fenster (seit 2026-09-24, `openScoreInfoSym`/`openScoreInfoRub` in js/score.js)
 

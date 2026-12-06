@@ -24,7 +24,7 @@ import {econThesen,econSetzeAlle,econVereinen,renderEcon,ecThNeu,ecThWahl,ecThTi
 import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe} from './gameplan.js';
 // Hero-Zeichnung des Dashboards (Nutzer 2026-11-06, siehe Kopf von heroart.js).
 import {heroArtSvg} from './heroart.js';
-import './kopfband.js';   // Prototyp Kopf-Band-Varianten (864), nach der Wahl wieder entfernen
+import './kopfband.js';   // Prototyp Kopf-Karten-Varianten (868), nach der Wahl wieder entfernen
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';

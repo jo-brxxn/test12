@@ -24212,3 +24212,21 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Gemessen (Playwright):** aktuell −3.6 % → bear, `w` 0,5, Beitrag −0,41 (Faktor 0,82 Alter/Marktwirkung); +1 % nach +3 % → bull (vorher bear); 0 % → neu.
 - **Eingetragen:** `JR_MODELL_NOTIZ` 50, Score-Fenster (`js/scoreregeln.js`: „GDT Price Index: above / below 0 %“ ±0,5), Erklärtext der Zeile, `docs/score-model.md`.
 - **Wächter:** `check/regeln.js` Abschnitt GDT (Vorzeichen, 0 = neutral, Gewicht 0,5, kein Dairy (EMA20)), Gegenprobe `--gegenprobe-gdt` → rot.
+
+## 2026-12-06 — VERSION-CHECK-868: Seitenkopf wieder als Karte (5 Varianten, Prototyp) + Logo-Platzhalter wächst mit
+
+- **Logo** (Nutzer: *„das FX-Analyst Pro Logo ist einmalig als Logo oben links gedacht und man benutzt es sonst immer als
+  Platzhalter … wenn ich dort No Events stehen habe, dann ist hier extrem viel freie Fläche … Da soll dann einfach dieser
+  Platzhalter rein, der auch größer wird, desto mehr Platz da ist“*):
+  - Vorher (865): Logo fest 110 px, mittig, Fläche darunter leer.
+  - Jetzt: Satz oben, Logo füllt den Rest der Liste (Container-Einheiten, Breite UND Höhe, 300:190), Ausblend-Verlauf der
+    Liste bei leerem Tag aus. Gemessen: 168 / 208 / 254 px bei 390 / 1366 / 1920; Wächter W: 84 % der freien Fläche.
+  - Gegenprobe (Logo fest 110 px) → W rot (55 %). Dauerregel in `docs/design-system.md` (FX-Logo).
+- **Seitenkopf** (Nutzer zu den Bändern aus 864: *„alle schlecht … wieder zurück, dass der Header in diesem Kartendesign war,
+  wie vorher. Aber dass diese Karte sich irgendwie mehr abhebt. Durch Farbe, Form oder … prägnanter, dominanter“*):
+  - Schalter **Header: Now | 1–5** bleibt (`js/kopfband.js`), Varianten neu; Now = Pastell-Band 862 zum Vergleich.
+  - Alle 5 = Karte (Abstand zum Rand, 18 px Ecken), Symbol-Kachel + Wasserzeichen + Rubrik-Zeile bleiben.
+  - **1** Navy-Karte · **2** Verlaufs-Rahmen Blau→Violett + Leuchten · **3** dicke Farbkante links + Tönung ·
+    **4** Verlaufs-Karte Blau→Violett · **5** Mappe: Navy-Oberkante, Rubrik als Reiter.
+  - Gemessen + behoben: 5 auf der Asset-Seite — Reiter lag über „USD“ (hing am Titelblock `.ahead-l`), jetzt an der Karte.
+
