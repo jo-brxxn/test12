@@ -24167,7 +24167,17 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Fehlerklasse:** alle Reihen in `ind_data.json` mit Quelle `tepage` oder > 65 Tage alt geprüft — nur AUD Core CPI hing fest (NZD GDP / CHF Leitzins sind Quartalsreihen im Zyklus).
 - **Wächter:** `check/feedregeln.js` +5 Fälle (AUD-Titel trifft Core CPI; Quarterly / Weighted Median / CAD Trimmed-Mean / Headline treffen nicht). Gegenprobe (Regel entfernt) → rot „EIGENER RELEASE FEHLT“.
 
-## 2026-12-06 — VERSION-CHECK-864: Price-Karte — Spalte folgt der Info-Box, nur der Tag, leerer Tag mit Logo
+## 2026-12-06 — VERSION-CHECK-864: Seitenkopf, 5 neue Band-Varianten zum Umschalten (Prototyp)
+- **Nutzer** (iPad-Foto AUD-Kopf, Pastell-Band aus 862 markiert): *„Ich bin doch nicht oben mit dem Design zufrieden … alle Überschriften … der Kategorien … 5 neue Varianten. Wichtig ist, dass die sich von dem restlichen Inhalt … abhebt und man sieht, dass das die Überschrift und das die Kategorie ist.“*
+- **Ursache am Foto:** Pastell-Band (18 % Farbe) ≈ gleiche Helligkeit wie Gameplan-Leiste und Karten → kein Abstand zum Inhalt
+- **Alle 5:** Kontrast zum Inhalt + Rubrik-Zeile über dem Titel (Stapel der Leiste, z. B. *INSIGHTS*; Asset-Seiten *ASSETS*; oberste Punkte ohne Rubrik)
+  - **1** Chrome: Navy der Leiste, nahtlos an Kopfzeile + Leiste · **2** kräftiger Verlauf Blau → Violett, gewölbte Unterkante · **3** Kategorie-Farbe (Insights Violett, Assets Blau, Set-ups/Watchlist Petrol …), Rubrik als Pille · **4** hell mit Chart-Raster + 6 px Navy-Kante, Rubrik als Navy-Etikett · **5** Navy + Blatt: Inhalt schiebt sich mit runden Ecken über das Band
+- Schalter **Header: Now | 1–5** als Zeile unter dem Band (Seiten + Asset-Kopf), nur Sitzung, kein Sync. Handy: Beschriftung aus, Segment ohne Umbruch (gemessen: „5“ brach bei 390 px in Zeile 2)
+- Code: `js/kopfband.js`, CSS-Block „Prototyp 864“ in `index.html`; kein Body-Beobachter (nur `#detail` childList), Schalter/Rubrik über `seitenkopfSymbole()`
+- `check/inlinestyle.js` meldete Selektoren mit `.pg-band` als Vorfahr/`::after` als Display-Konflikt (falscher Treffer) → Selektoren ohne `.pg-band`-Bezug bzw. `content:none` statt `display:none`
+- **Nach der Wahl:** Variante fest ins Basis-CSS, `js/kopfband.js` + Import + Schalter entfernen, `check/seitenkopf.js` anpassen
+
+## 2026-12-06 — VERSION-CHECK-865: Price-Karte — Spalte folgt der Info-Box, nur der Tag, leerer Tag mit Logo
 
 - **Nutzer** (iPad-Foto AUD, 863: Info-Box „AUD BASKET · THU, NOV 5, 26“, Spalte „Next up“): *„solange diese Infokarte auch da ist, soll auch die Information zu den Events angezeigt werden“*; *„wenn man auf einem Tag ist, wo kein Event ist, dass dann da steht No Events this day … und dann das FX-Logo“*; *„wenn ich … auf November 19 bin, dann soll auch nur von November 19 die Events angezeigt werden. Und nicht für die ganze Woche.“*
 - **Reproduziert** (Playwright, iPad Pro 11 quer, AUD 3M): Tipp + Loslassen → Box weg, Spalte *Next up* (ok). Danach die Maus-Nachereignisse, die Safari nach einem Tipp schickt (mouseover/mouseenter/mousemove/mousedown/mouseup/click, **ohne** pointermove vom Typ Maus) → **Box „Mon, Oct 26, 26“ sichtbar, Spalte „Next up“**.

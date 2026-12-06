@@ -424,6 +424,60 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
 /* Asset-Seiten: der Asset-Kopf .ahead ist dasselbe Band (Flaeche in der .ahead-Regel selbst). Symbol = Flagge/Asset-Bild
    mit Rand + Schatten, Wasserzeichen = das vorhandene Motiv rechts (.ahead-motif). */
 .atitle-flag .ai-wrap{border-radius:9px;overflow:hidden;box-shadow:0 10px 22px -8px rgba(8,20,45,.55),0 0 0 2px rgba(255,255,255,.85)}
+/* ══ Prototyp 864: 5 neue Kopf-Baender zum Umschalten (js/kopfband.js). Nutzer 2026-12-06 (Foto AUD-Kopf): "nicht ...
+   zufrieden ... 5 neue Varianten ... dass die sich von dem restlichen Inhalt ... abhebt und man sieht, dass das die
+   Ueberschrift und das die Kategorie ist". Gemeinsam: Rubrik-Zeile (Stapel der Leiste) ueber dem Titel + Kontrast.
+   body.kb-on + body.kb-1..5. Nach der Wahl fest einbauen, diesen Block + Modul + Schalter entfernen. ══ */
+.kv-schalter{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.kv-schalter .zp{flex-wrap:nowrap}
+@media (max-width:600px){.kv-schalter>.kv-schalter-l{display:none}}
+.pg-rub{display:none}
+body.kb-on .pg-rub{display:block;font:800 11px/1.2 var(--ff-num);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+body.kb-on .pg-kopf>.pg-rub.pg-rub{grid-column:2!important;position:relative;z-index:1}   /* !important: .pg-kopf>:not(...)x4 wiegt 0,5,0 */
+body.kb-on .pg-kopf:has(>.pg-rub)>.pg-ic{grid-row:1 / span 3}
+body.kb-on .ahead .pg-rub{margin-bottom:6px}
+/* dunkle Baender 1/2/3/5: heller Text (Regeln aus dem 860-Prototyp, dort gemessen: Geister-Knopf, Schein, Navy-Schalter) */
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) :is(.pg-band,.ahead){color:rgba(255,255,255,.78)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) :is(.pg-band .pg-titel,.ahead .atitle){color:#fff}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) :is(.pg-band .pg-sub,.ahead .afull){color:rgba(255,255,255,.74)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) :is(.pg-band,.ahead) .pg-rub{color:#9CC2FF}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .pg-band :is([style*="--t3"],[style*="--t2"]){color:rgba(255,255,255,.66)!important}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .pg-kopf>.pg-ic{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.38),transparent 55%),linear-gradient(145deg,#5B9BFF 0%,#1F56C2 75%);box-shadow:0 10px 26px -6px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.35)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .pg-band>.pg-wm{color:#fff;opacity:.08}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .pg-band .btn:not(.active):not(.on){background:var(--card)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .ahead .dmeta-hist-btn{color:#fff;text-shadow:none}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .ahead .compact-sw.on{background:#5B9BFF;border-color:#5B9BFF}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .ahead .dmeta-ctrl{border-left-color:rgba(255,255,255,.22)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .ahead .atitle .score-badge{background:var(--card)}
+:is(body.kb-1,body.kb-2,body.kb-3,body.kb-5) .ahead>.ahead-motif{opacity:.3}
+body.kb-1 .pg-band::after,body.kb-1 .ahead::after,body.kb-2 .pg-band::after,body.kb-2 .ahead::after,body.kb-3 .pg-band::after,body.kb-3 .ahead::after,body.kb-5 .pg-band::after,body.kb-5 .ahead::after{content:none}
+/* 1 Chrome: Navy der Leiste, nahtlos an Kopfzeile + Leiste */
+body.kb-1 :is(.pg-band,.ahead){background:var(--chrome-bg)}
+/* 2 Kraeftiger Verlauf Blau -> Violett, gewoelbte Unterkante */
+body.kb-2 :is(.pg-band,.ahead){background:radial-gradient(70% 140% at 100% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(115deg,#173A8A 0%,#2C64C8 45%,#6B5FA8 100%);border-radius:0 0 50% 50% / 0 0 22px 22px;padding-bottom:30px}
+/* 3 Kategorie-Farbe: jede Kategorie eine eigene volle Farbe, Rubrik als Pille */
+body.kb-3 :is(.pg-band,.ahead){--kb-c:#2C3F66;background:linear-gradient(115deg,color-mix(in srgb,var(--kb-c) 100%,#000 18%),var(--kb-c));border-bottom:4px solid color-mix(in srgb,var(--kb-c) 70%,#000)}
+body.kb-3 [data-kat="insights"]{--kb-c:#4B3F94}
+body.kb-3 [data-kat="assets"]{--kb-c:#1F56C2}
+body.kb-3 [data-kat="pairs"],body.kb-3 [data-kat="watch"]{--kb-c:#0E6F78}
+body.kb-3 [data-kat="journal"]{--kb-c:#30428F}
+body.kb-3 [data-kat="cal"]{--kb-c:#1D5C8C}
+body.kb-3 [data-kat="notiz"],body.kb-3 [data-kat="chk"]{--kb-c:#3F5170}
+body.kb-3 .pg-rub{display:inline-block;color:#fff!important;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px}
+body.kb-3 .pg-kopf>.pg-rub.pg-rub{justify-self:start}
+/* 4 Hell mit Chart-Raster + dicke Navy-Kante */
+body.kb-4 :is(.pg-band,.ahead){background:linear-gradient(90deg,var(--card) 0%,color-mix(in srgb,var(--card) 70%,transparent) 100%),
+  repeating-linear-gradient(0deg,color-mix(in srgb,var(--blue) 14%,transparent) 0 1px,transparent 1px 22px),
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--blue) 14%,transparent) 0 1px,transparent 1px 22px),var(--card);
+  border-bottom:6px solid var(--chrome-bg)}
+body.kb-4 .pg-band::after,body.kb-4 .ahead::after{content:none}
+body.kb-4 .pg-rub{display:inline-block;color:#fff;background:var(--chrome-bg);border-radius:6px;padding:4px 9px}
+body.kb-4 .pg-kopf>.pg-rub.pg-rub{justify-self:start}
+body.kb-4 .pg-band>.pg-wm{color:var(--chrome-bg);opacity:.08}
+/* 5 Navy + Blatt: der Inhalt schiebt sich mit runden Ecken ueber das Band */
+body.kb-5 :is(.pg-band,.ahead){background:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(115deg,var(--chrome-bg),#1B3A70);padding-bottom:44px;margin-bottom:0!important}
+body.kb-5 .pg-band::after,body.kb-5 .ahead::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--bg0);border-radius:22px 22px 0 0;z-index:1}
 .logo{flex-shrink:0;font-size:21px;letter-spacing:.2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 /* "FX" tritt in einem tiefen, kraeftigen Blau hervor (Nutzer-Wunsch
    2026-08-23) - derselbe Farbton wie der Profil-Kreis und die aktive
@@ -953,7 +1007,7 @@ html:not([data-fx-theme]) .pk-main .ab-pk-chart{background:#F1F4F9;border-radius
 .pk-del{flex:0 0 auto;width:28px;height:28px;margin:-6px -6px -6px 0;border:0;background:transparent;color:var(--t2);cursor:pointer;font:700 13px/1 var(--ff-text)}
 .pk-neu{flex:0 0 auto;height:34px;border:1px dashed var(--bd2);border-radius:9px;background:transparent;color:var(--t1);font:700 var(--fs-xs)/1 var(--ff-text);cursor:pointer}
 .pk-leer{padding:12px 8px;color:var(--t2);font-size:var(--fs-xs)}
-/* Tag ohne Events (864): stilles FX-Logo + Satz, mittig in der Spalte */
+/* Tag ohne Events (865): stilles FX-Logo + Satz, mittig in der Spalte */
 .pk-leer-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 8px;text-align:center}
 /* Farben wie das Logo in freier Kartenflaeche (.lg-frei): die Standard-Toene sind fuer den dunklen Ladebildschirm, "ANALYST" waere auf der Karte fast weiss */
 .pk-leer-logo{width:min(110px,60%);--lg-f1:color-mix(in srgb,var(--t0) 62%,#2F6FF0);--lg-f2:var(--t0);--lg-x1:#6FB6FF;--lg-x2:#2F6FF0;
@@ -8648,11 +8702,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-864 - Price card: events follow the chart info box, one day only"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-865 - Price card: events follow the chart info box, one day only"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-864</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-865</span>
     </span>
   </div>
   <div class="hdr-r">

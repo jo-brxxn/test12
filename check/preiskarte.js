@@ -36,9 +36,9 @@
 //   --gegenprobe-woche (Spalte zeigt im Wochen-Raster die ganze Woche, Stand bis 863) -> W rot,
 //   --gegenprobe-verschieben (1. Tipp oeffnet sofort das Fenster) -> E rot
 //   D2 (789): Wischen mit senkrechtem Anteil -> pointercancel; Spalte laeuft trotzdem mit
-//   D3 (864): Tipp + Safaris Maus-Nachereignisse (mousemove OHNE pointermove vom Typ Maus) -> Box steht,
+//   D3 (865): Tipp + Safaris Maus-Nachereignisse (mousemove OHNE pointermove vom Typ Maus) -> Box steht,
 //      Spalte zeigt denselben Tag (iPad-Foto 2026-12-06: Box "Thu, Nov 5", Spalte "Next up")
-//   W  (864, 390 px = Wochen-Raster): ueber jedem Tag Spaltentitel = Tag der Box (nie "Week of"),
+//   W  (865, 390 px = Wochen-Raster): ueber jedem Tag Spaltentitel = Tag der Box (nie "Week of"),
 //      Karten nur dieses Tages; Tag ohne Events -> "No events this day" + stilles FX-Logo
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
@@ -159,7 +159,7 @@ const gruen = m => console.log('  ✓ ' + m);
     else if (d2.box || d2.sel || d2.t !== 'Next up') rot(`D: nach dem Loslassen nicht zurueck zu Next up (${JSON.stringify(d2)})`);
     else if (d2b.sel || d2b.t !== 'Next up') rot(`D: Tipp haelt den Tag fest (${JSON.stringify(d2b)})`);
     else gruen(`D: Finger zieht ueber den Chart -> Spalte "${d1.t}"; Loslassen und Tipp -> Info-Box weg, Next up`);
-    // D3 (864): nach einem Tipp schickt Safari Maus-Nachereignisse (mouseover/mouseenter/mousemove/mousedown/
+    // D3 (865): nach einem Tipp schickt Safari Maus-Nachereignisse (mouseover/mouseenter/mousemove/mousedown/
     //   mouseup/click) OHNE pointermove vom Typ Maus - die Box steht dann wieder. Spalte muss denselben Tag zeigen.
     { const tx = box.x + box.width * 0.45;
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: tx, y: yy }] }); await p.waitForTimeout(60);
@@ -291,7 +291,7 @@ const gruen = m => console.log('  ✓ ' + m);
     });
     if (!g.unter || g.n || g.rechts > 1) rot(`G: Spalte unter dem Chart ${g.unter}, ${g.n} Pfeile (erwartet 0), ueber den Rand ${g.rechts.toFixed(1)} px`);
     else gruen('G: Spalte unter dem Chart, keine Pfeile, nichts ragt ueber den Rand');
-    // W (864): Wochen-Raster - die Spalte zeigt trotzdem nur den Tag der Info-Box
+    // W (865): Wochen-Raster - die Spalte zeigt trotzdem nur den Tag der Info-Box
     const woche = await p.evaluate(() => pkZustand().woche);
     const cb = await p.locator('.ab-ptile.pk .pk-chart .chv').boundingBox();
     const wf = []; let wn = 0, wMehr = 0, leer = null;

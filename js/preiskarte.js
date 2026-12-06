@@ -380,7 +380,7 @@ function pkEimerFuer(L,k){
   if(!L.B.has(k)){let i0=1e9,i1=-1;L.tage.forEach((d,i)=>{if((L.woche?wocheVon(d):d)===k){i0=Math.min(i0,i);i1=Math.max(i1,i);}});if(i1<0)return false;L.B.set(k,{k,ev:[],eig:[],i0,i1,g:0,s:0,n:0,bias:'neu'});}
   return true;
 }
-// pkHover.k = TAG (YYYY-MM-DD), auch im Wochen-Raster - die Info-Box zeigt einen Tag (864)
+// pkHover.k = TAG (YYYY-MM-DD), auch im Wochen-Raster - die Info-Box zeigt einen Tag (865)
 function pkHoverSetzen(a,k){
   if((pkHover&&pkHover.a)===a&&(pkHover&&pkHover.k)===k)return;
   if(!a&&!pkHover)return;
@@ -402,7 +402,7 @@ function pkTagAn(e){
   const k=L.woche?wocheVon(L.tage[bi]):L.tage[bi];
   return pkEimerFuer(L,k)?{L,k}:null;
 }
-// ══ SPALTE = INFO-BOX (864) ═══════════════════════════════════════════════
+// ══ SPALTE = INFO-BOX (865) ═══════════════════════════════════════════════
 // Nutzer 2026-12-06 (iPad-Foto AUD, Info-Box "Thu, Nov 5, 26", Spalte "Next up"): "solange diese
 // Infokarte auch da ist, soll auch die Information zu den Events angezeigt werden" + "wenn ich ...
 // auf November 19 bin, dann soll auch nur von November 19 die Events angezeigt werden. Und nicht
@@ -447,7 +447,7 @@ function pkLeerTagHtml(){
 function pkSpalteHtml(id){
   if(pkForm&&pkForm.a===id&&pkForm.spalte)return'';
   const lid=Object.keys(_pkReg).filter(k=>_pkReg[k].a===id).pop(),L=lid?_pkReg[lid]:null;
-  // Info-Box im Chart (pkHover, ein TAG) hat Vorrang - solange sie steht, zeigt die Spalte ihren Tag (864)
+  // Info-Box im Chart (pkHover, ein TAG) hat Vorrang - solange sie steht, zeigt die Spalte ihren Tag (865)
   const hv=pkHover&&pkHover.a===id&&L?pkTagEimer(L,pkHover.k):null;
   const b=hv||(pkSel&&pkSel.a===id&&L?L.B.get(pkSel.k):null);
   const woche=!hv&&L&&L.woche;

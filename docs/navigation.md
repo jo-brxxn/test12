@@ -1738,7 +1738,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Seit 821 (Nutzer 2026-11-25):** Karte = **Pinned notes oben** (mit **＋ New pinned note**, ★, ▲▼, Unpin) und **Ordner darunter**. Im Ordner-Fenster stehen die Pinned notes in der Leiste mit **Move to folder** (freiwillig) → Punkt, Notiz verlässt Pinned (landet in der History).
 
 
-## Price-Karte: Spalte = Info-Box im Chart (seit 2026-12-06, 864)
+## Price-Karte: Spalte = Info-Box im Chart (seit 2026-12-06, 865)
 
 - **Info-Box im Chart sichtbar** → Spalte links zeigt **genau diesen Tag**, auch im Wochen-Raster (schmale Kerzen, Handy); nie „Week of …“ beim Fahren/Tippen.
 - **Info-Box weg** → *Next up*. Gilt für Maus, Finger, Loslassen und Safaris Maus-Nachereignisse nach einem Tipp.

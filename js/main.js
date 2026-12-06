@@ -24,6 +24,7 @@ import {econThesen,econSetzeAlle,econVereinen,renderEcon,ecThNeu,ecThWahl,ecThTi
 import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe} from './gameplan.js';
 // Hero-Zeichnung des Dashboards (Nutzer 2026-11-06, siehe Kopf von heroart.js).
 import {heroArtSvg} from './heroart.js';
+import './kopfband.js';   // Prototyp Kopf-Band-Varianten (864), nach der Wahl wieder entfernen
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';
@@ -21181,7 +21182,7 @@ function attachChartHovers(root){
     if(w._chvWired)return;w._chvWired=1;
     const line=w.querySelector('.chv-line'),dot=w.querySelector('.chv-dot'),tip=w.querySelector('.chv-tip');
     const extra=[];   // weitere Punkte fuer ys (je Linie einer)
-    // ⚠ 'chv-pick' am Wrapper (864): wer etwas an die Info-Box koppelt (Price-Karte: linke Spalte), hoert
+    // ⚠ 'chv-pick' am Wrapper (865): wer etwas an die Info-Box koppelt (Price-Karte: linke Spalte), hoert
     // HIER zu statt auf eigene Maus-/Touch-Ereignisse - sonst laufen Box und Kopplung auseinander
     // (gemessen iPad: nach dem Tipp zeigt Safari die Box per mousemove, die Spalte blieb bei Next up).
     // Gemeldet wird nur ein Wechsel (Punkt <-> anderer Punkt <-> keiner), nicht jede Mausbewegung.
@@ -27188,6 +27189,7 @@ function seitenkopfSymbole(root){
     if(kopf)kopf.insertAdjacentHTML('afterbegin',`<span class="pg-ic" aria-hidden="true">${svg}</span>`);
     band.insertAdjacentHTML('beforeend',`<span class="pg-wm" aria-hidden="true">${svg}</span>`);
   });
+  try{if(window.kopfBandSchalter)window.kopfBandSchalter(root);}catch(e){}   // Prototyp 864
 }
 function tabBtnHtml(id,sub){
   const d=TABS[id];if(!d)return'';
