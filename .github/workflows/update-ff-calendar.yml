@@ -6596,7 +6596,18 @@ jobs:
                 if [ -n "$konflikte" ]; then
                   echo "[debug] Rebase-Konflikt in: $konflikte - eigene (frischere) Fassung gewinnt"
                   for f in $konflikte; do
-                    git checkout --theirs -- "$f" || true
+                    # 857 GEMESSEN 2026-12-05 23:46: ein Lauf, der vor dem Push der Kurs-Reparatur (856)
+                    # gestartet war, gewann den Konflikt mit seiner ALTEN Fassung von price_data.json -
+                    # alle reparierten Sitzungen waren wieder weg (Kopien, Feiertage, Wochenenden).
+                    # Darum: stammt die letzte Aenderung auf main NICHT von diesem Workflow (Reparatur,
+                    # Code-Commit), gewinnt main; die frischen Zeilen dieses Laufs holt der naechste Lauf.
+                    letzte=$(git log -1 --format=%s origin/main -- "$f" 2>/dev/null || true)
+                    if [ -n "$letzte" ] && [ "$letzte" != "Update FF calendar + indicator data" ]; then
+                      echo "[debug] $f: main hat eine Nicht-Workflow-Aenderung ($letzte) - main gewinnt"
+                      git checkout --ours -- "$f" || true
+                    else
+                      git checkout --theirs -- "$f" || true
+                    fi
                     git add "$f"
                   done
                   GIT_EDITOR=true git rebase --continue || git rebase --abort || true

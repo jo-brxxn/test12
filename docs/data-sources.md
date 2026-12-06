@@ -1092,3 +1092,5 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - **CAD:** „GDP Growth Rate Annualized“ (mit Prognose). „GDP Growth Rate QoQ“ hat bei TradingView **nie** eine Prognose.
 - **CHF:** „GDP Growth Rate QoQ Final“ (mit Prognose); „… (Sport-Adjusted)“ ausgeschlossen.
 - **y/y vorhanden** (nicht eingebaut, Nutzer: *„Nicht einbauen“*): EUR, GBP, AUD, NZD, CHF mit Prognose · CAD „GDP YoY“ ohne · USD nur „YoY Adv“ (2 Termine, ohne) · JPY keine.
+
+- **Push-Konflikt im Daten-Workflow (857):** eine Nicht-Workflow-Änderung auf `main` (Reparatur, Code) gewinnt den Konflikt, sonst die Fassung des Laufs. Grund: 05.12. hat ein älterer Lauf die Kurs-Reparatur 856 zurückgeschrieben. Wächter `check/sitzungstag.js` E.

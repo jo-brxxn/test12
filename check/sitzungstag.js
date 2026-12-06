@@ -55,6 +55,10 @@ const schritt=name=>{const i=wf.indexOf('- name: '+name);if(i<0)return null;cons
   if((n==='Fetch asset/FX prices (TradingView)'||n==='Fetch government bond yields')&&!/sitzungsTag\(markt,null,\{boerse:true\}\)/.test(t))F.push(`B+: "${n}" datiert ohne Boersen-Regel (vor Handelsbeginn = Vortag)`);
   if(/const today=new Date\(\)\.toISOString\(\)\.slice\(0,10\);/.test(t)&&/push\(\[today|e\[0\]!==today\)/.test(t)&&!/sitzungsTag\("us"\)/.test(t))F.push(`B: "${n}" schreibt Zeilen unter dem UTC-Datum`);
 });
+// E (857): Push-Konflikt im Workflow - eine Nicht-Workflow-Aenderung auf main (Reparatur) gewinnt; sonst
+// schreibt ein vor der Reparatur gestarteter Lauf seine alte Fassung zurueck (GEMESSEN 05.12. 23:46, 93f947c1)
+{const wfE=GP?wf.replace('git checkout --ours -- "$f"','git checkout --theirs -- "$f"'):wf;
+ if(!/letzte=\$\(git log -1 --format=%s origin\/main -- "\$f"/.test(wfE)||!/git checkout --ours -- "\$f"/.test(wfE))F.push('E: Push-Konflikt ueberschreibt Reparaturen auf main mit der alten Fassung des Laufs');}
 // C
 let pd;
 if(GP){try{pd=JSON.parse(execSync('git show 0218a77:price_data.json',{cwd:R('.'),maxBuffer:64e6}).toString());}catch(e){F.push('C: Gegenprobe-Stand nicht lesbar');}}
@@ -84,6 +88,6 @@ const pruefD=(name,series,markt)=>{
 };
 if(pd)Object.keys(pd).forEach(id=>{if(pd[id]&&Array.isArray(pd[id].series))pruefD(id,pd[id].series,S.preisMarkt(id));});
 if(bd)['GBP','CHF','NZD'].forEach(c=>['10Y Bond Yield','2Y Bond Yield'].forEach(n=>pruefD(c+' '+n,bd[c]&&bd[c][n]&&bd[c][n].series,S.ANLEIHE_MARKT[c])));
-if(GP){const ok=F.some(f=>/^B/.test(f))&&F.some(f=>/^C/.test(f));console.log(ok?`sitzungstag --gegenprobe: ok (alter Stand rot, ${F.length} Befunde)`:'sitzungstag --gegenprobe: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
+if(GP){const ok=F.some(f=>/^B/.test(f))&&F.some(f=>/^C/.test(f))&&F.some(f=>/^E/.test(f));console.log(ok?`sitzungstag --gegenprobe: ok (alter Stand rot, ${F.length} Befunde)`:'sitzungstag --gegenprobe: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
 if(F.length){console.log('sitzungstag: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
 console.log('sitzungstag: ok (Sitzungstage FX/US/EU/JP/Krypto inkl. Sommerzeit, Boersen-Regel vor Handelsbeginn/SGX/CME, 5 Workflow-Schritte, alle OHLC-Reihen ohne Kopien und Feiertagszeilen, Schluss = Folgeeroeffnung)');

@@ -66,6 +66,10 @@ function schnappschuesse(datei, reihen) {
       const alt = new Map((vor[k] || []).map(e => [e[0], JSON.stringify(e)]));
       const neu = r[k].filter(e => e.length >= 5 && e[0] >= '2026-09-12' && alt.get(e[0]) !== JSON.stringify(e));
       if (!neu.length) continue;
+      // 857: ein Lauf, der vor einer Reparatur gestartet war, schrieb seine ALTE Fassung zurueck (93f947c1,
+      // 05.12. 23:46) - viele alte Zeilen auf einmal geaendert. Das ist kein Schnappschuss eines Balkens.
+      const maxD = neu.reduce((a, b) => a[0] > b[0] ? a : b)[0];
+      if (neu.filter(e => S.plusTage(e[0], 6) < maxD).length > 2) continue;
       const e = neu.reduce((a, b) => a[0] > b[0] ? a : b);
       (sn[k] = sn[k] || []).push({ t, d: e[0], c: +e[1], o: +e[2], hi: +e[3], lo: +e[4] });
     }

@@ -24068,3 +24068,7 @@ Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches�
   - CAD 10Y: BoC-Zeile 19.10. 3,93 %, laut Trading Economics war 3,90 % am 23.10. das Zweiwochenhoch
   - EUR: ECB-AAA-Kurve ≠ Bund (TradingView-Tageswert vs. ECB im Median −2,3 bp 10Y / +3,5 bp 2Y)
   - mof.go.jp und bankofcanada.ca sind aus der Sitzung gesperrt → Prüfung per Sonden-Workflow nötig
+- **Nachtrag 857 — Reparatur von 856 war überschrieben (gemessen):** Workflow-Lauf `93f947c1` (05.12. 23:46 UTC) startete vor dem Push von 856, kollidierte beim Push und gewann den Konflikt mit seiner alten `price_data.json` (Regel „eigene Fassung gewinnt“) → RUSSELL u. a. wieder mit 26.11. (Feiertag) und Wochenend-Kopien 28./29.11., `sitzungstag` 60 Befunde
+  - Wurzel: Konfliktregel im Commit-Schritt. Neu: stammt die letzte Änderung der Datei auf `main` nicht vom Workflow, gewinnt `main`; die frischen Zeilen holt der nächste Lauf
+  - Daten neu aufgebaut; `tools/sitzung-rekonstruieren.cjs` überspringt Commits, die > 2 Zeilen älter als 6 Tage ändern (Zurückschreiben, kein Schnappschuss). Ergebnis bis 02.12. identisch mit 856, Preise + Anleihen
+  - Wächter `check/sitzungstag.js` E (Gegenprobe: alte Regel → rot)
