@@ -1,5 +1,5 @@
 'use strict';
-// ══ NOTES DER ASSET-SEITE: DREI KARTEN + ZENTRALBANK (Nutzer 2026-12-06, VERSION-CHECK-860) ══════════
+// ══ NOTES DER ASSET-SEITE: DREI KARTEN + ZENTRALBANK (Nutzer 2026-12-06, VERSION-CHECK-861) ══════════
 // Nutzer: "Bei der Kategorie Notes haben wir dieses Kartendesign ... genau dieses Thema auch umsetzt in den
 // Asset-Notizen ... nur noch diese Karten ... fuer jedes Asset die 3 festen Karten: Inflation, Arbeitsmarkt
 // und Wirtschaftswachstum ... unten eine Karte, die den Namen der jeweiligen Zentralbank traegt ... von ganz

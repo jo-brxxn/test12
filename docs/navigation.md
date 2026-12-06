@@ -1716,7 +1716,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Gilt für **alle fünf Ansichten**; nichts wird automatisch gespeichert
 - Platz mit **genau einem Asset** (By indicator, Compare all mit einem Asset): Auswahl *for* lädt dieselben Charts für ein anderes Asset; was dort fehlt, steht in der Meldung (*not available for GOLD: …*), wird nie ersetzt
 
-## Asset-Seite: Notes = drei Karten + Zentralbank (seit 2026-12-06, 860) — ersetzt die Abschnitte 813/820/824 unten
+## Asset-Seite: Notes = drei Karten + Zentralbank (seit 2026-12-06, 861) — ersetzt die Abschnitte 813/820/824 unten
 - **Nutzer:** *„Bei der Kategorie Notes haben wir dieses Kartendesign … auch umsetzt in den Asset-Notizen … nur noch diese Karten … 3 festen Karten: Inflation, Arbeitsmarkt und Wirtschaftswachstum … unten eine Karte, die den Namen der jeweiligen Zentralbank trägt … 3 Karten breit … komplett bearbeitbar“*
 - **Rückfragen:** Fenster der Notes-Karte umbauen (Ordner → Karten) · Zentralbank = **dieselben Daten** · Nicht-FX = Karten der verknüpften Währung · **Old in den Papierkorb** · Pinned note antippen = *Delete* oder *Move to card*
 - **Karte auf der Asset-Seite:** Pinned notes oben (unverändert), darunter *Cards · 3* (Zeile je Karte mit Akzentfarbe + Anzahl), Tipp öffnet das Fenster
@@ -1730,7 +1730,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Entfallen:** Ordner anlegen/umbenennen/teilen/löschen (`#mNoName`), Mindmap mit Zoom, *Move to Old*
 - Wächter `check/notizordner.js` (K A F O D Z E)
 
-## Asset-Seite: Karte „Notes“ (seit 2026-11-23, 813) — ⚠ seit 860 ersetzt, nur Historie
+## Asset-Seite: Karte „Notes“ (seit 2026-11-23, 813) — ⚠ seit 861 ersetzt, nur Historie
 
 - Ersetzt „Pinned notes“. Karte = Ordnerliste (Name, „shared · n assets“, Bias-Balken, Anzahl Punkte); Tipp irgendwo öffnet `#mNotesOrdner`.
 - Fenster: links Leiste (≈ ⅓) mit **＋ Create new folder** und den Ordnern, rechts (≈ ⅔) Kopf mit *Shared with* (Chips, ＋ Asset über das 2-Spalten-Fenster), Rename, Delete, **＋ Add point**; darunter die Mindmap als **Baum von links nach rechts** (Entwurf B): Ordnername links, je Ebene eine Spalte, rechtwinklige Linien in der Bias-Farbe des Hauptasts, Höhen gemessen → nichts überlappt. Leerer Ordner: nur der Name in der Mitte.
@@ -1745,7 +1745,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Maus: Kasten auch ohne Auswahl ziehbar; Finger: erst antippen, sonst scrollt die Seite
 - Wächter `check/preiskarte.js` E (Gegenprobe `--gegenprobe-verschieben`)
 
-## Notes-Ordner: Fenster fest, Mindmap verschieben/zoomen (seit 2026-11-25, 820) — ⚠ seit 860 entfallen (keine Mindmap mehr)
+## Notes-Ordner: Fenster fest, Mindmap verschieben/zoomen (seit 2026-11-25, 820) — ⚠ seit 861 entfallen (keine Mindmap mehr)
 - Nutzer (Foto, Fläche rot umrandet): *„Dieses Fenster lässt sich nach rechts und links scrollen. Das soll aber fest sein wenn dann kann man in dem markierten Bereich zoomen und hin und her bewegen mehr aber nicht“*
 - Fenster + Überlagerung: `overflow:hidden`, `overscroll-behavior:none` — kein Scrollen, kein Nachfedern
 - Mindmap-Fläche `#noCanvas`: scrollt nicht (`overflow:hidden`, `touch-action:none`); Welt-Ebene `#noWelt` per `transform`
@@ -1772,7 +1772,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Die Liste ist so breit wie ihre breiteste Zeile — jeder Zusatz in einer Zeile (z. B. das frühere rote „!“ bei Aktien, +27 px) streckt sie für alle Assets
 - Warnungen zu Aktien stehen nur in der Firmenkarte; Wächter `check/aktien.js` F
 
-## Notes: Währungsordner (seit 2026-11-25, 824) — ⚠ seit 860: Äste = Karten, Old im Papierkorb
+## Notes: Währungsordner (seit 2026-11-25, 824) — ⚠ seit 861: Äste = Karten, Old im Papierkorb
 
 - Jede der 8 Währungen hat automatisch den Ordner **„<Währung>“** und direkt darunter **„Old“**, beide mit den festen Ästen **Inflation · Labour market · Economy** (feste Ids `fx-AUD`/`fx-AUD-old`, `b-infl`/`b-lab`/`b-eco`; Gelöschtes wird nicht neu angelegt).
 - Tipp auf einen Ast = neuer Punkt an diesem Ast. Im Punkt-Fenster **Move to Old** → Punkt samt Unterpunkten in denselben Ast von Old.

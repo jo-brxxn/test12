@@ -1,4 +1,4 @@
-// ── NOTES DER ASSET-SEITE: DREI KARTEN + ZENTRALBANK (seit 2026-12-06, VERSION-CHECK-860) ─────────────
+// ── NOTES DER ASSET-SEITE: DREI KARTEN + ZENTRALBANK (seit 2026-12-06, VERSION-CHECK-861) ─────────────
 // Vorher (813-859): Ordner mit Mindmap. Nutzer 2026-12-06: Fenster der Notes-Karte = die drei festen Karten
 // Inflation / Labour market / Economic growth (Kartendesign der Seite Notes) + darunter die Zentralbank-Karte
 // ueber die volle Breite, dieselben Daten wie auf der Asset-Seite; "Old in den Papierkorb"; Pinned notes:

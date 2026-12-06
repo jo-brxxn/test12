@@ -16878,7 +16878,7 @@ function rerenderNotesHost(){
   try{return rerenderNotesHostRoh.apply(this,arguments);}finally{zurueck();}
 }
 function rerenderNotesHostRoh(){
-  // 860: das Notes-Fenster zeigt dieselbe Zentralbank-Karte - neue/geloeschte Bank-Notizen auch dort
+  // 861: das Notes-Fenster zeigt dieselbe Zentralbank-Karte - neue/geloeschte Bank-Notizen auch dort
   try{if(ordnerOffen())ordnerFensterZeichnen();}catch(e){}
   if(curPage==='cur')renderDetail();
   else if(curPage==='watch')renderWatchlistTab();   // Notizen stehen jetzt auch dort
@@ -17258,7 +17258,7 @@ function resZbAnzeigen(){
   const k=document.getElementById('resNKopf');
   if(k)k.textContent=_resZb?'Central bank note':'Archive note';
 }
-// ── Pinned note -> Karte der Notes (860, Nutzer 2026-12-06: "die pinned Notes wenn man darauf klickt soll es
+// ── Pinned note -> Karte der Notes (861, Nutzer 2026-12-06: "die pinned Notes wenn man darauf klickt soll es
 // die Option geben die zu loeschen oder in eine Karte einzusortieren"). Loeschen = der bestehende Knopf Delete.
 // Nur fuer gespeicherte, angepinnte Notizen eines Assets (keine Zentralbank-/Chart-Notiz). Asset = das offene,
 // sonst das erste der Notiz.
@@ -17273,7 +17273,7 @@ function resNachKarte(){
   closeM('mResNote');
   karteEinsortieren(n.id,a,v);
 }
-// Nach jedem Laden/Abgleich: Punkte aus "Old" in den Papierkorb (860, js/notizordner.js), dann speichern.
+// Nach jedem Laden/Abgleich: Punkte aus "Old" in den Papierkorb (861, js/notizordner.js), dann speichern.
 function noAltNachLaden(){
   try{if(noAltAufraeumen())setTimeout(()=>{try{save();}catch(e){}},0);}catch(e){}
 }

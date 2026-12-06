@@ -204,7 +204,7 @@ function zbGiebelHtml(ccy,idx){
 }
 
 // ── Karte ────────────────────────────────────────────────────────────────
-// inst (seit 860): zweite Ausgabe derselben Karte im Notes-Fenster der Asset-Seite (js/notizordner.js, Nutzer
+// inst (seit 861): zweite Ausgabe derselben Karte im Notes-Fenster der Asset-Seite (js/notizordner.js, Nutzer
 // 2026-12-06: "so wie sie auch schon im Asset selber vorhanden ist, steht sie da genauso nochmal ... komplett
 // bearbeitbar"). Dieselben Daten; nur die Ids bekommen ein Suffix, damit beide Karten gleichzeitig im DOM stehen.
 function zentralbankKarteHtml(sym,nurKarte,inst){
@@ -366,7 +366,7 @@ function zbEntscheidSetzen(ccy,m,w){
   }catch(e){alert('Could not be saved: '+(e&&e.message||e));return;}
   zbEntscheidZu();zbNeuZeichnen();
 }
-// Seit 860 jede Ausgabe der Karte (Asset-Seite + Notes-Fenster), jede mit ihrem Asset und ihrer Instanz.
+// Seit 861 jede Ausgabe der Karte (Asset-Seite + Notes-Fenster), jede mit ihrem Asset und ihrer Instanz.
 function zbNeuZeichnen(){
   document.querySelectorAll('.zb-card[data-zb-sym]').forEach(alt=>{
     const sym=syms.find(x=>x.id===alt.dataset.zbSym)||getSym();

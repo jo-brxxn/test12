@@ -65,8 +65,8 @@ const AUSNAHMEN = {
 const OEFFNER = {
   // Grosser Preischart (825): Marker-Fenster ueber zwei Tipps in den Chart (hier direkt).
   mGcMark: [`(gcAuf('GOLD'),gcMarkPruef())`],
-  // Notes der Asset-Seite (seit 860: drei Karten): Fenster von USD, dann neuer Punkt auf der Karte Inflation.
-  // (Bis 859 zusaetzlich mNoName = Ordnername - mit den Ordnern entfallen.)
+  // Notes der Asset-Seite (seit 861: drei Karten): Fenster von USD, dann neuer Punkt auf der Karte Inflation.
+  // (Bis 860 zusaetzlich mNoName = Ordnername - mit den Ordnern entfallen.)
   mNoPunkt: [`(ordnerAuf('USD'),punktNeu('b-infl'))`],
   // Checklists (822): neue Liste, Ordner-Name (in einer frisch angelegten Liste), neue Frage
   mChkListe: [`(showTab('chk'),chkListeAuf(null))`],
