@@ -828,6 +828,10 @@ außer bei crypto"*.
    Jahre sind das 107 Wochenendtage im EUR und je 22 in USD, Gold, Öl, S&P und
    Nasdaq. BTC hat in denselben drei Jahren an allen sieben Wochentagen je 157
    Werte — dort ist das Wochenende ein echter Handelstag und bleibt.
+3. **Kein leeres Fach zwischen zwei Kerzen** (866, Nutzer 2026-12-06: *„Mach einfach die Freitagskerze direkt
+   neben die Montagskerze … dann wird die Zeitskala unten ein wenig unsymmetrisch, aber das ist egal“*). Nur
+   Werktage MIT Kerze bekommen ein Fach (`abNurMitDaten`, Price-Karte + gemeinsame Kontext-Achse); Feiertage und
+   Datenlücken stehen nicht als weiße Spalte im Chart. Geprüft von `check/kerzen.js` (Abschnitt 6).
    Die Ausnahme hängt an der **Asset-Klasse** (`KERZEN_WOCHENENDE_OK`), nicht
    an einer ID-Liste, und an der Klasse der **Reihe**, nicht der angezeigten
    Seite: auf der BTC-Seite zeigt die Dollar-Kachel den Dollar, und der

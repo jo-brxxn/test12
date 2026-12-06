@@ -10082,7 +10082,13 @@ function abAchseFuer(reihen,krypto){
       if(d&&(!von||d<von))von=d;
     });
   }
-  return abHandelstage(von||f.bis,f.bis,krypto);
+  const da=new Set();reihen.forEach(r=>{if(Array.isArray(r))r.forEach(e=>{if(e&&e[0])da.add(String(e[0]).slice(0,10));});});
+  return abNurMitDaten(abHandelstage(von||f.bis,f.bis,krypto),da);
+}
+// Nur Tage, an denen eine Reihe einen Wert hat (866) - ohne Daten im Fenster bleibt die volle Werktagsliste.
+function abNurMitDaten(tage,da){
+  const t=tage.filter(d=>da.has(d));
+  return t.length?t:tage;
 }
 
 // ⚠ WARUM IST DIE KACHEL LEER? Zwei voellig verschiedene Gruende sehen
@@ -10143,7 +10149,12 @@ function abKerzenBlock(reihe,titel,einheit,assetId,achse,feed,opt){
   // sitzt mittig darin und fuellt 70% davon - dadurch steht zwischen zwei
   // Kerzen immer ein sichtbarer Abstand, und zwar auf jeder Zeitspanne.
   const f=abFenster();
-  const tage=(achse&&achse.length)?achse:abHandelstage(f.max?k[0].d:f.von,f.bis,kerzenWochenendeErlaubt(assetId));
+  // ⚠ 866 (Nutzer 2026-12-06, NZD Basket 6M: "zwischen den Kerzen weisse Luecken ... Mach einfach die
+  // Freitagskerze direkt neben die Montagskerze"): nur Werktage MIT Kerze bekommen ein Fach. Gemessen waren es
+  // 13 fehlende Freitage (Daten, siehe tools/fx-freitag-reparieren.mjs) - Feiertage und kuenftige Datenluecken
+  // lassen so ebenfalls keine Luecke mehr. Gemeinsame Achse (Kontext-Kacheln): abAchseFuer filtert genauso.
+  const mitKerze=new Set(k.map(x=>x.d));
+  const tage=(achse&&achse.length)?achse:abNurMitDaten(abHandelstage(f.max?k[0].d:f.von,f.bis,kerzenWochenendeErlaubt(assetId)),mitKerze);
   const platz={};tage.forEach((d,i)=>{platz[d]=i;});
   const n=Math.max(tage.length,1);
   const fach=W/n;
@@ -11398,7 +11409,11 @@ function nivVerlauf(t,ccy){
 // nur als Anzeige im Country Profile (Aufnahme-Regel: nur Zeilen mit Beleg).
 // ROHSTOFF_NUR_FX: Koerbe, die nur die Waehrung selbst traegt (Gold, Indizes
 // und Renditen spiegeln sie nicht) - derzeit leer.
-const ROHSTOFF_KORB={AUD:[['IRON',0.5],['COAL',0.3],['GOLD',0.2]],NZD:[['DAIRY',1]],CAD:[['OIL',0.5]]};
+// ⚠ Modell 49 (Nutzer 2026-12-06: "ob es schon einen Indikator gibt fuer ... Milchpreise. Wenn ja, dann entferne
+// ihn und fuege den Indikator GDT-Preisindex hinzu"): NZD ohne Milch-Trend (Dairy EMA20, NZX-WMP-Future). Milch
+// zaehlt fuer NZD nur noch ueber die Zeile GDT Price Index (Auktion alle 2 Wochen, hoeher als Vorwert = bullish).
+// Die Milch-Kurve bleibt im Country Profile sichtbar ("shown only").
+const ROHSTOFF_KORB={AUD:[['IRON',0.5],['COAL',0.3],['GOLD',0.2]],CAD:[['OIL',0.5]]};
 const ROHSTOFF_NUR_FX=new Set([]);
 const ROHSTOFF_NAME={IRON:'Iron Ore (EMA20)',COAL:'Coal (EMA20)',GOLD:'Gold (EMA20)',DAIRY:'Dairy (EMA20)',OIL:'Crude Oil (EMA20)'};
 const ROHSTOFF_NAME_ALT=['Iron Ore (1M)','Coal (1M)','Gold (1M)','Dairy (1M)','Crude Oil (1M)'];

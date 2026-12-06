@@ -107,7 +107,7 @@ function zinsSoll(bond, ccy) {
   const com = lies('commodity_data.json');
   if (com && com.items) {
     // Modell 28: CAD-Oel 0,5 (die Oel-Regel sagt den CAD nicht voraus); JPY/USD-Oel getestet und NICHT im Score.
-    const KORB = { AUD: [['IRON', 'Iron Ore (EMA20)', 0.5], ['COAL', 'Coal (EMA20)', 0.3], ['GOLD', 'Gold (EMA20)', 0.2]], NZD: [['DAIRY', 'Dairy (EMA20)', 1]], CAD: [['OIL', 'Crude Oil (EMA20)', 0.5]] };
+    const KORB = { AUD: [['IRON', 'Iron Ore (EMA20)', 0.5], ['COAL', 'Coal (EMA20)', 0.3], ['GOLD', 'Gold (EMA20)', 0.2]], CAD: [['OIL', 'Crude Oil (EMA20)', 0.5]] };
     const heute = await p.evaluate(() => todayStr());
     const ohneOel = await p.evaluate(() => ['GOLD', 'SP500', 'NAS', 'USYIELD', 'JPYIELD'].filter(id => { const s = syms.find(x => x.id === id), r = s && (s.rubrics || []).find(x => x.name === 'Economic Growth'); return r && (r.indicators || []).some(i => i.name === 'Crude Oil (EMA20)'); }));
     ohneOel.forEach(id => fail('OEL-ZEILE AM FALSCHEN ASSET', `${id}: eine Oel-Zeile gehoert seit Modell 28 nur zu CAD (USD/JPY-Oel getestet, durchgefallen)`));

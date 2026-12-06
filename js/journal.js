@@ -107,6 +107,7 @@ const JR_MODELL_NOTIZ={
   46:'10Y Real Yield follows the linked currency: USD keeps the US TIPS real yield, other currencies use their 10Y yield minus CPI y/y (DAX now EUR, Nikkei now JPY instead of the US value)',
   47:'Releases without a forecast: the size of the move counts (step vs the typical step of that series, factor 0.4-1.8 instead of always the full half point); a final print replaces its flash of the same month instead of being compared with it',
   48:'Oil, Natural Gas, Copper, Platinum, Iron Ore, BTC, SOL, DAX and Nikkei follow their linked currency on all four macro cards (strong data = bullish); before, those rows kept a frozen bias from the start-up data. CAD GDP uses the annualized release, which has a forecast (the q/q release never had one)',
+  49:'NZD: the Dairy (EMA20) commodity row is removed; dairy prices count only through the GDT Price Index row (higher than the previous auction = bullish)',
   34:'new asset SOL (Solana), scored like BTC (crypto group: mirrored macro cards, own COT, seasonality and Crypto Fear & Greed); existing scores unchanged',
   33:'new assets Copper (scored like Silver) and Natural Gas (like WTI Oil, with its own row Gas Storage: weekly EIA natural gas storage, half weight, a draw is bullish); existing scores unchanged',
   30:'new row OIL Oil Inventories (weekly EIA crude stocks, half weight, a draw is bullish); GBP MPC Vote Split (hike-cut-hold) is shown only and counts 0',

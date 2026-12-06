@@ -1069,6 +1069,7 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 ## Datum = Handelssitzung, nicht UTC-Datum des Laufs (Dauerregel seit 2026-12-02, 850)
 - **Nutzer:** *„die beiden Charts zeigen das gleiche Asset, aber sie widersprechen sich … Verhindert, dass es in der Zukunft passiert.“*
 - **Regel:** Jede stündliche Marktreihe (Preise, Anleihen, Rohstoffe, Sentiment, Put/Call) datiert ihre Zeile über **`tools/sitzung.cjs`**, nie über `new Date().toISOString().slice(0,10)`.
+  - **Auch der Yahoo-Backfill (FX, seit 866):** Yahoos FX-Tageskerze beginnt im britischen Sommer um 23:00 UTC am Vortag — nach UTC datiert stand Montag unter Sonntag und der Freitag fehlte (jeder Sommer seit 2023). Reparatur `tools/fx-freitag-reparieren.mjs`, Wächter `check/sitzungstag.js` F.
   - **FX, Dollar-Index, TVC-Metalle, CME-Futures:** Wechsel 17:00 New York (+7 h), Sommer- und Winterzeit automatisch.
   - **US-Indizes und -Aktien, Sentiment, Put/Call:** New-York-Datum. **DAX:** Berlin. **Nikkei:** Tokio. **Anleihen:** Börse des Landes. **Krypto:** UTC.
   - **Wochenende → Freitag** (außer Krypto). Der Scanner liefert nach Handelsschluss die fertige Freitagskerze. Sonntagabend nach 17:00 New York gehört schon zum Montag.

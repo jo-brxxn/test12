@@ -88,6 +88,25 @@ const pruefD=(name,series,markt)=>{
 };
 if(pd)Object.keys(pd).forEach(id=>{if(pd[id]&&Array.isArray(pd[id].series))pruefD(id,pd[id].series,S.preisMarkt(id));});
 if(bd)['GBP','CHF','NZD'].forEach(c=>['10Y Bond Yield','2Y Bond Yield'].forEach(n=>pruefD(c+' '+n,bd[c]&&bd[c][n]&&bd[c][n].series,S.ANLEIHE_MARKT[c])));
+// F (866, Nutzer 2026-12-06 "zwischen den Kerzen weisse Luecken ... Freitagskerze direkt neben die Montagskerze"):
+// FX-Reihen ohne Wochenend-Zeile, kein fehlender Freitag in den britischen Sommern 2024/2025 (Yahoo-Muster:
+// Montag unter Sonntag, Freitag fehlt), Yahoo-Backfill datiert FX ueber tools/sitzung.cjs.
+// --gegenprobe-f: committeter Stand vor der Reparatur (git HEAD~ der Reparatur) + alter Backfill-Text -> F rot.
+const GPF=process.argv.includes('--gegenprobe-f');
+{
+  let pf=pd,wfF=wf;
+  if(GPF){try{pf=JSON.parse(execSync('git show 74cae61:price_data.json',{cwd:R('.'),maxBuffer:64e6}).toString());}catch(e){F.push('F: Gegenprobe-Stand nicht lesbar');}
+    wfF=wf.replace('const d=FXID?SITZ.sitzungsTag("fx",ts[i]*1000):new Date(ts[i]*1000).toISOString().slice(0,10);','const d=new Date(ts[i]*1000).toISOString().slice(0,10);');}
+  if(!/const d=FXID\?SITZ\.sitzungsTag\("fx",ts\[i\]\*1000\)/.test(wfF))F.push('F: Yahoo-Backfill datiert FX nach UTC (im britischen Sommer Montag unter Sonntag, Freitag fehlt)');
+  if(pf)['EUR','GBP','CHF','JPY','CAD','AUD','NZD'].forEach(id=>{
+    const da=new Set((pf[id]&&pf[id].series||[]).map(r=>String(r[0]).slice(0,10)));
+    const we=[...da].filter(d=>wt(d)%6===0);
+    if(we.length)F.push(`F ${id}: ${we.length} Wochenend-Zeilen (z. B. ${we.slice(-2).join(', ')})`);
+    const fr=[];for(let t=Date.parse('2024-04-01');t<=Date.parse('2025-10-24');t+=864e5){const d=new Date(t).toISOString().slice(0,10);if(wt(d)===5&&!da.has(d)&&new Date(t).getUTCMonth()>=3&&new Date(t).getUTCMonth()<=8&&!['2025-04-18','2024-03-29'].includes(d))fr.push(d);}
+    if(fr.length)F.push(`F ${id}: ${fr.length} fehlende Freitage Apr-Sep 2024/2025 (z. B. ${fr.slice(0,2).join(', ')})`);
+  });
+  if(GPF){const ok=F.some(f=>/^F .*Wochenend/.test(f))&&F.some(f=>/^F .*Freitage/.test(f))&&F.some(f=>/^F: Yahoo/.test(f));console.log(ok?`sitzungstag --gegenprobe-f: ok (alter Stand rot, ${F.length} Befunde)`:'sitzungstag --gegenprobe-f: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
+}
 if(GP){const ok=F.some(f=>/^B/.test(f))&&F.some(f=>/^C/.test(f))&&F.some(f=>/^E/.test(f));console.log(ok?`sitzungstag --gegenprobe: ok (alter Stand rot, ${F.length} Befunde)`:'sitzungstag --gegenprobe: FEHLER '+F.join(' | '));process.exit(ok?0:1);}
 if(F.length){console.log('sitzungstag: '+F.length+' Befund(e)\n  '+F.join('\n  '));process.exit(1);}
-console.log('sitzungstag: ok (Sitzungstage FX/US/EU/JP/Krypto inkl. Sommerzeit, Boersen-Regel vor Handelsbeginn/SGX/CME, 5 Workflow-Schritte, alle OHLC-Reihen ohne Kopien und Feiertagszeilen, Schluss = Folgeeroeffnung)');
+console.log('sitzungstag: ok (Sitzungstage FX/US/EU/JP/Krypto inkl. Sommerzeit, Boersen-Regel vor Handelsbeginn/SGX/CME, 5 Workflow-Schritte, alle OHLC-Reihen ohne Kopien und Feiertagszeilen, Schluss = Folgeeroeffnung; FX ohne Wochenend-Zeilen, Sommer-Freitage da, Yahoo-Backfill nach Sitzung)');

@@ -4205,7 +4205,14 @@ jobs:
             try{
               const d=JSON.parse(require("fs").readFileSync("price_data.json","utf8"));
               const short=Object.keys(d).filter(k=>!(d[k]&&Array.isArray(d[k].series)&&d[k].series.length>=700));
-              console.log(short.length?"yes":"no");
+              // 866: fehlende FX-Werktage (Juni 2026: 4 Freitage, nie geschrieben) - einmal am Tag (03 UTC)
+              // nachladen, sonst stuende jede Stunde derselbe Abruf an, wenn Yahoo einen Tag (Feiertag) nicht hat.
+              const wt=x=>new Date(x+"T12:00:00Z").getUTCDay();
+              const luecke=new Date().getUTCHours()===3&&["EUR","GBP","CHF","JPY","CAD","AUD","NZD"].some(k=>{
+                const da=new Set(((d[k]&&d[k].series)||[]).map(e=>String(e[0]).slice(0,10)));
+                for(let t=Date.parse("2026-06-01");t<Date.now()-7*864e5;t+=864e5){const x=new Date(t).toISOString().slice(0,10);if(wt(x)%6&&!da.has(x)&&!/-(12-25|01-01)$/.test(x))return true;}
+                return false;});
+              console.log(short.length||luecke?"yes":"no");
             }catch(e){console.log("yes");}
           ')
           if [ "$NEED" = "no" ]; then
@@ -4235,6 +4242,7 @@ jobs:
           done
           node -e '
             const fs=require("fs");
+            const SITZ=require("./tools/sitzung.cjs");
             const CAP=1100;
             let out={};
             try{const d=JSON.parse(fs.readFileSync("price_data.json","utf8"));if(d&&typeof d==="object"&&!Array.isArray(d))out=d;}catch(e){}
@@ -4255,7 +4263,13 @@ jobs:
               for(let i=0;i<ts.length;i++){
                 const c=cl[i];
                 if(c==null||!isFinite(c)||c<=0)continue;
-                const d=new Date(ts[i]*1000).toISOString().slice(0,10);
+                // ⚠ 866: FX nach Handelssitzung (tools/sitzung.cjs), nicht nach UTC. Yahoos FX-Tageskerze beginnt
+                // im britischen Sommer um 23:00 UTC am VORTAG - nach UTC stand Montag unter Sonntag, Freitag unter
+                // Donnerstag, der Freitag fehlte (jeder Sommer seit 2023, Luecken im Korb-Chart). Krypto bleibt UTC;
+                // die uebrigen Assets haben kein Wochenend-Muster in den Daten (gemessen) und bleiben unveraendert.
+                const FXID=["EUR","GBP","CHF","JPY","CAD","AUD","NZD"].includes(id);
+                const d=FXID?SITZ.sitzungsTag("fx",ts[i]*1000):new Date(ts[i]*1000).toISOString().slice(0,10);
+                if(FXID&&new Date(d+"T12:00:00Z").getUTCDay()%6===0)continue;
                 if(have.has(d))continue;
                 have.add(d);
                 add.push([d,Math.round(Number(c)*100000)/100000]);

@@ -37,7 +37,9 @@ const fail = (t, x) => F.push(`${t}: ${x}`);
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
+  const ctx = await b.newContext({ viewport: { width: 1500, height: 1000 } });
+  if (process.argv.includes('--gegenprobe')) await ctx.route(/\/js\/main\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('const t=tage.filter(d=>da.has(d));', 'const t=tage;') }); });
+  const p = await ctx.newPage();
   await p.addInitScript(() => { try {
     localStorage.setItem('fxpro_help_seen', '1');
     localStorage.setItem('fxpro_intro_anim_enabled', '0');
@@ -226,11 +228,32 @@ const fail = (t, x) => F.push(`${t}: ${x}`);
     if (d.dn < 3) fail('FARBEN DUNKEL', `${d.t}: fallende Kerze nur ${d.dn.toFixed(2)}:1 gegen die Kartenflaeche`);
   });
 
+  // ── 6 (866): keine leeren Faecher zwischen Kerzen ──────────────────────
+  // Nutzer 2026-12-06 (NZD Basket 6M): "zwischen den Kerzen weisse Luecken ... Mach einfach die Freitagskerze
+  // direkt neben die Montagskerze." Gemessen: 13 leere Faecher (fehlende Freitage). Regel: ein Fach nur fuer
+  // Tage mit Kerze. Price-Karte NZD + EUR, 6M und 1Y: kein Abstand zwischen zwei Kerzenmitten > 1,5 Faecher.
+  // --gegenprobe: Filter aus (Route) -> rot (Juni-Freitage 2026 fehlen in den Daten).
+  for (const [id, rg] of [['NZD', '6M'], ['EUR', '1Y']]) {
+    await p.evaluate(([id, rg]) => { localStorage.setItem('fxpro_ab_range', rg); try { abChartRange = rg; } catch (e) {} gotoSym(id); }, [id, rg]);
+    await p.waitForTimeout(2500);
+    const m = await p.evaluate(() => {
+      const svg = [...document.querySelectorAll('svg')].find(s => s.querySelector('.tr-schatten') && s.closest('.ab-chart,.card,section,div'));
+      if (!svg) return null;
+      const xs = [...new Set([...svg.querySelectorAll('rect')].filter(r => !r.classList.contains('tr-schatten') && +r.getAttribute('width') > 0.2 && +r.getAttribute('width') < 6)
+        .map(r => (+r.getAttribute('x') + +r.getAttribute('width') / 2).toFixed(2)))].map(Number).sort((a, b) => a - b);
+      const d = []; for (let i = 1; i < xs.length; i++) d.push(xs[i] - xs[i - 1]);
+      const fach = d.slice().sort((a, b) => a - b)[Math.floor(d.length / 2)] || 1;
+      return { n: xs.length, luecken: d.filter(x => x > fach * 1.5).length };
+    });
+    if (!m) fail('LUECKEN', `${id} ${rg}: Price-Karte ohne Kerzen gefunden`);
+    else if (m.luecken) fail('LUECKEN', `${id} ${rg}: ${m.luecken} leere Faecher zwischen Kerzen (${m.n} Kerzen) - Tage ohne Kerze duerfen kein Fach bekommen`);
+  }
+
   await b.close();
   if (F.length) {
     console.error('KERZEN-REGELN NICHT BESTANDEN:\n' + F.map(x => '  - ' + x).join('\n'));
     process.exit(1);
   }
   const we = r1.map(a => `${a.id} ${a.kerzen}${a.krypto ? ' (7T)' : ''}/${a.anteilDocht}%D`).join(', ');
-  console.log(`[kerzen] ok (${r1.length} Reihen, Kerzen/Docht-Anteil: ${we} · Wochenende nur bei Krypto, Koerper close-to-close, Wochentag im Hover, eigene Farben auf 5 dunklen Vorlagen)`);
+  console.log(`[kerzen] ok (${r1.length} Reihen, Kerzen/Docht-Anteil: ${we} · Wochenende nur bei Krypto, Koerper close-to-close, Wochentag im Hover, eigene Farben auf 5 dunklen Vorlagen, keine leeren Faecher NZD 6M/EUR 1Y)`);
 })().catch(e => { console.error('KERZEN-WAECHTER abgestuerzt:', e && e.message || e); process.exit(1); });

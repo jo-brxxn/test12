@@ -2090,7 +2090,7 @@ function symScoreCmp(sym){
 // 45 -> 46 (2026-11-30, Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden"): Zeile
 // 10Y Real Yield nimmt die verknuepfte Waehrung - USD wie bisher US-TIPS, sonst 10Y-Rendite minus CPI y/y dieser
 // Waehrung (applyRealzinsFeed/realzinsReihe in js/data-feeds.js). Betroffen ab Werk: DAX (EUR), Nikkei (JPY).
-const SCORE_MODEL_VERSION=48;
+const SCORE_MODEL_VERSION=49;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
