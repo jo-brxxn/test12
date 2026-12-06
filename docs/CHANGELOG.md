@@ -24114,7 +24114,20 @@ Hintergrundfoto und aus 1 das starke Icon.“* Screenshots 1–5 → *„Erst al
   - Gemessen + behoben: „Score / History / …“ hatten im dunklen Band einen weißen Hof (Schein in `--card`) → Schein in
     Bandfarbe; der Navy-Schalter „Data quality“ verschwand im Navy-Band → im Band hellblau.
 
-## 2026-12-06 — VERSION-CHECK-861: Seitenkopf-Band Variante 4 fest eingebaut, Umschalter entfernt
+## 2026-12-06 — Asset-Notes: drei Karten + Zentralbank statt Ordner/Mindmap (VERSION-CHECK-861)
+- **Nutzer:** *„Bei der Kategorie Notes haben wir dieses Kartendesign. Ich möchte, dass du genau das … auch umsetzt in den Asset-Notizen … nur noch diese Karten … für jedes Asset die 3 festen Karten: Inflation, Arbeitsmarkt und Wirtschaftswachstum … unten eine Karte, die den Namen der jeweiligen Zentralbank trägt … 3 Karten breit … komplett bearbeitbar … Alles, was da dazu steht, ergänzt das einfach als Stichpunkte“*
+- **Rückfragen:** *„in den Assets die Karte Notes … die Ordner wandle die um zu Karten … dadrunter eine große Karte wo genau das drinne steht von der Zentralbank“* · Zentralbank = dieselben Daten · Nicht-FX = Karten der Währung · *„Old in den Papierkorb und die pinned Notes wenn man darauf klickt soll es die Option geben die zu löschen oder in eine Karte einzusortieren“*
+- **Übersetzt:** Arbeitsmarkt → *Labour market*, Wirtschaftswachstum → *Economic growth*, einsortieren → *Move to card*
+- **Daten:** keine neue Form — Karten = feste Äste `b-infl/b-lab/b-eco` von `fx-<CCY>` (seit 824). Bestehende Punkte stehen damit ohne Umschreiben als Stichpunkte in den Karten
+- **Old:** `noAltAufraeumen()` nach jedem Laden/Abgleich → Papierkorb-Art `nopunkt` (je Punkt samt Unterpunkten), Ordner Lösch-Marker; Wiederherstellen → dieselbe Karte der Währung. Ohne Papierkorb-Helfer wird nichts gelöscht
+- **Kein Datenverlust:** Punkte ohne Karte (alte *New branch*, eigene Ordner aus 813) → Karte *Unsorted*, per *Card* einsortierbar
+- **Zentralbank zweimal im DOM:** feste Ids (`zbKarte`, `zbEntBtn`, Verläufe `zbGDach/zbGTymp`) bekommen im Fenster das Suffix `-notes`; `zbNeuZeichnen()` zeichnet jede `.zb-card[data-zb-sym]` neu; Zinsentscheid-Popup am angetippten Knopf
+- **Gemessen 1194 px (USD):** Karten x 117/466/816, je 337 × 228 px, y 143; Zentralbank x 117–1153 (= linke Kante Karte 1 bis rechte Kante Karte 3), y 383; nur eine `id="zbKarte"`. 390 px: untereinander, 304 px breit, kein seitlicher Überlauf (scrollWidth = clientWidth 308)
+  - Gefunden + behoben: leere Karte ohne *Updated*-Zeile → „＋ Point“ 21 px tiefer als bei den Nachbarn; Zeile steht jetzt immer (*Nothing yet*)
+- **Wächter `check/notizordner.js` neu (K A F O D Z E)**, Gegenproben `--gegenprobe` (E), `--gegenprobe-f` (F), `--gegenprobe-alt` (O), `--gegenprobe-breit` (K) je rot. `check/eingaben.js`: `mNoName` entfallen, `mNoPunkt` über `punktNeu('b-infl')`
+- **Nicht von dieser Änderung:** `check/kartenlook.js` ist schon vor 861 rot (Price-Karte hat seit 825 zwei Go-to-Knöpfe: *Go to Trends* + *Open chart*)
+
+## 2026-12-06 — VERSION-CHECK-862: Seitenkopf-Band Variante 4 fest eingebaut, Umschalter entfernt
 
 Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Fest im HTML statt Prototyp-Modul:** 18 Köpfe in `index.html` tragen `.pg-band[data-kopf=<Tab>]` (Kopf allein bzw.

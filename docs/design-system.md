@@ -1322,7 +1322,7 @@ den selben Stellen die i dann die Zeitfilterbutton"*; per Rückfrage festgelegt:
   Chart-Zeitraum, sondern das Rangfenster — bleibt als Segment-Leiste.
 - Wächter: `check/einheit.js`.
 
-## Seitenkopf = randloses Band (seit 2026-12-06, VERSION-CHECK-861)
+## Seitenkopf = randloses Band (seit 2026-12-06, VERSION-CHECK-862)
 
 Nutzer 2026-12-06: *„Ich nehme die 4. Variante“* (nach Entwürfen 855 A–E, 858 Symbol 1–5, 860 Band 1–5). Ziel:
 *„man muss halt deutlich sehen können, dass man jetzt aktuell in der Kategorie ist … kein Kartendesign … bis zu den Rändern“*.

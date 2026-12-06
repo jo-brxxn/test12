@@ -65,9 +65,9 @@ const AUSNAHMEN = {
 const OEFFNER = {
   // Grosser Preischart (825): Marker-Fenster ueber zwei Tipps in den Chart (hier direkt).
   mGcMark: [`(gcAuf('GOLD'),gcMarkPruef())`],
-  // Notes-Ordner (813): erst das Ordner-Fenster von USD (mit Ordner), dann Punkt bzw. Ordnername.
-  mNoPunkt: [`(ordnerAuf('USD'),Object.values(JSON.parse(snap()).notizOrdner||{}).some(o=>!o.del&&o.assets.includes('USD'))||(ordnerNeu(),document.getElementById('noNameIn').value='WAECHTER folder',ordnerNameSpeichern()),punktNeu())`],
-  mNoName: [`(ordnerAuf('USD'),ordnerNeu())`],
+  // Notes der Asset-Seite (seit 861: drei Karten): Fenster von USD, dann neuer Punkt auf der Karte Inflation.
+  // (Bis 860 zusaetzlich mNoName = Ordnername - mit den Ordnern entfallen.)
+  mNoPunkt: [`(ordnerAuf('USD'),punktNeu('b-infl'))`],
   // Checklists (822): neue Liste, Ordner-Name (in einer frisch angelegten Liste), neue Frage
   mChkListe: [`(showTab('chk'),chkListeAuf(null))`],
   mChkOrdner: [`(showTab('chk'),chkVorlage('entry'),chkOrdnerNeu(Object.keys(JSON.parse(snap()).checklisten).pop()))`],
@@ -325,7 +325,7 @@ const OEFFNER = {
     const kb = await p.locator('.no-karte .ab-tile-hd').boundingBox();
     await p.mouse.click(kb.x + 60, kb.y + kb.height / 2 + 40); await p.waitForTimeout(300);
     const auf = await p.evaluate(() => document.getElementById('mNotesOrdner').style.display !== 'none');
-    if (!auf) rot('Tipp auf die Notes-Karte oeffnet das Ordner-Fenster nicht'); else gruen('Notes-Karte ohne Eingabefeld, New pinned note -> Editor angepinnt, Tipp oeffnet das Ordner-Fenster');
+    if (!auf) rot('Tipp auf die Notes-Karte oeffnet das Notes-Fenster nicht'); else gruen('Notes-Karte ohne Eingabefeld, New pinned note -> Editor angepinnt, Tipp oeffnet das Notes-Fenster (Karten)');
   }
   await aufraeumen();
   await p.close();

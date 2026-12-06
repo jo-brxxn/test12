@@ -1,4 +1,4 @@
-// ── SEITENKOPF = RANDLOSES BAND MIT SYMBOL + WASSERZEICHEN (VERSION-CHECK-861) ───────────────────────────
+// ── SEITENKOPF = RANDLOSES BAND MIT SYMBOL + WASSERZEICHEN (VERSION-CHECK-862) ───────────────────────────
 //
 // Nutzer 2026-12-06 nach drei Entwurfsrunden (855 A-E, 858 Symbol 1-5, 860 Band 1-5): "Ich nehme die 4. Variante".
 // Wunsch dahinter: "man muss halt deutlich sehen koennen, dass man jetzt aktuell in der Kategorie ist ... kein
