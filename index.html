@@ -2308,6 +2308,48 @@ body.compact-view .rub-summary{display:block}
 .gc-nt-a{font-style:normal;font-weight:800;font-size:var(--fs-xs);margin-right:6px;color:var(--c)}
 .gc-nt-fr{cursor:pointer}
 .gc-nt-l{transform:translate(-100%,-50%)}
+/* ══ Notiz-Anordnung 1-5 (Prototyp 862, js/grosschart.js): Baender, gleiche Kaesten, Linie an der Kastenkante ══ */
+.gc-var{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.gc-vband{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--bg3) 55%,transparent);border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd);pointer-events:none}
+.gc-vband-t{position:absolute;right:8px;top:6px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);max-width:84px;text-align:right}
+.gc-vb{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:6px;pointer-events:auto;padding:4px 10px 4px 10px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);box-shadow:0 1px 3px rgba(20,30,50,.08);color:var(--t0);font:600 12px/1.35 var(--ff-text);text-align:left;cursor:pointer;overflow:hidden}
+.gc-vb-r{border-left:1px solid var(--bd);border-right:3px solid var(--c);border-radius:8px 0 0 8px}
+.gc-vb>span{min-width:0;flex:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.gc-vb-z1>span{display:block;white-space:nowrap;text-overflow:ellipsis}
+.gc-vb .gc-nt-a,.gc-vw-z .gc-nt-a,.gc-nl-t .gc-nt-a{flex:none;min-width:30px;margin-right:0}
+.gc-vpin{position:absolute;box-sizing:border-box;width:22px;height:22px;display:flex;align-items:center;justify-content:center;pointer-events:auto;border:2px solid var(--bg2);border-radius:50%;background:var(--c);color:#fff;font:700 11px/1 var(--ff-num);cursor:pointer;box-shadow:0 1px 3px rgba(20,30,50,.18)}
+.gc-vw{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;gap:1px;pointer-events:auto;padding:4px 8px 4px 10px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);box-shadow:0 1px 3px rgba(20,30,50,.08);overflow:hidden}
+.gc-vw-k{font:700 11px/18px var(--ff-num);letter-spacing:.05em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gc-vw-k>em{font-style:normal;letter-spacing:0;color:var(--t2);background:var(--bg3,rgba(120,130,150,.12));border-radius:9px;padding:0 6px;line-height:16px}
+.gc-vnr{flex:none;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font:700 11px/1 var(--ff-num)}
+.gc-vw-z{display:flex;align-items:center;gap:6px;height:19px;padding:0;border:none;background:none;text-align:left;cursor:pointer;color:var(--t0);font:600 12px/19px var(--ff-text);min-width:0}
+.gc-vw-z>span{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-vw-p{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.gc-vw-m{font:italic 500 11px/19px var(--ff-text);color:var(--t3);padding-left:13px}
+.gc-vmehr{position:absolute;right:4px;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:var(--bg3);color:var(--t2);font:700 11px/1 var(--ff-num);pointer-events:none}
+@media (hover:hover){.gc-vb:hover,.gc-vw:hover,.gc-nl-z:hover{border-color:var(--bd2)}.gc-vw-z:hover>span{color:var(--ui-act)}}
+/* Liste (2 rechts, 3 unten) */
+.gc-nl{display:none}
+.gc-lay-2>.gc-nl,.gc-lay-3>.gc-nl{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.gc-nl-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--fs-sm);color:var(--t0)}
+.gc-nl-hd span{font:600 11px/1 var(--ff-num);color:var(--t3)}
+.gc-nl-l{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.gc-nl-z{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:34px;padding:5px 10px 5px 8px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);text-align:left;cursor:pointer;color:var(--t0)}
+.gc-nl-n{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--ff-num)}
+.gc-nl-t{display:flex;align-items:baseline;gap:6px;min-width:0;font:600 12px/1.35 var(--ff-text);overflow-wrap:anywhere}
+.gc-nl-d{font:500 11px/1 var(--ff-num);color:var(--t3);white-space:nowrap}
+.gc-nl-leer{font-size:var(--fs-sm);color:var(--t3)}
+.gc-box.gc-lay-2,.modal.gc-win.gc-lay-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px}
+.gc-lay-2>.gc-hd,.gc-lay-2>.gc-var{grid-column:1 / -1}
+.gc-lay-2>.gc-flaeche{grid-column:1;grid-row:3;min-height:0}
+.gc-lay-2>.gc-nl{grid-column:2;grid-row:3}
+.gc-lay-3>.gc-nl{flex:none;max-height:32%;margin-top:10px}
+.gc-lay-3 .gc-nl-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){
+  .gc-box.gc-lay-2,.modal.gc-win.gc-lay-2{display:flex;flex-direction:column}
+  .gc-lay-2>.gc-nl{flex:none;max-height:32%;margin-top:10px}
+  .gc-lay-3 .gc-nl-l{grid-template-columns:minmax(0,1fr)}
+}
 /* Seite Charts (827): ein Vollbild-Chart, Auswahl rechts im Kopf */
 .ch-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:11px}
 .ch-wahl{min-width:200px;max-width:100%;height:34px}
@@ -8625,11 +8667,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-861 - Asset notes: three cards + central bank"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-862 - Chart notes: 5 layouts to switch (prototype)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-861</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-862</span>
     </span>
   </div>
   <div class="hdr-r">

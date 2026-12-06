@@ -46,6 +46,20 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 const INST = new Map();    // Behaelter-Element -> Instanz
 let AKTIV = null;          // zuletzt bediente Instanz (Tastatur, Knoepfe ohne Element)
 let MK = null;             // Instanz, deren Marke gerade im Fenster mGcMark steht
+// ── NOTIZ-ANORDNUNG: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, Nutzer 2026-12-06, VERSION-CHECK-862) ──────────
+// Nutzer (Foto Charts EUR/USD, Notizen eingekreist): "Das ist komplett unordentlich. Irgendwie muessen die
+// Notizen besser und schoener, also systematischer untereinander angeordnet werden und nicht irgendwie in den
+// Chart stehen ... 5 Varianten ... Achte auf Symmetrie und zum Beispiel gemeinsame Anfaenge."
+// Gemeinsam in 1-5: Notizen stehen NICHT mehr zwischen den Kerzen, sondern in eigenen Baendern ueber/unter den
+// Kerzen bzw. in einer Liste; alle Kaesten einer Variante gleich breit und gleich hoch, Text beginnt immer an
+// derselben Stelle, Verbindung = senkrechte Linie an der linken Kastenkante (gemeinsamer Anfang) bis zur Kerze.
+// Kein Ziehen (die Lage ist automatisch); Tipp = Notizfenster. Gespeicherte Lagen (pm.bd/bp) bleiben unberuehrt.
+//   now = Ist-Stand (frei im Chart)       1 = Band oben (eine Notiz je Kasten, Zeilen)
+//   2   = Nummern im Chart + Liste rechts 3 = Nummern im Chart + Liste unten (2 Spalten)
+//   4   = Zwei Baender: oben Basis/bullish, unten Quote/bearish   5 = je Woche ein Kasten im Band oben
+// Wahl nur fuer die Sitzung; sobald der Nutzer waehlt, wird die Variante fest und der Schalter entfernt.
+const LAYOUTS = [['now', 'Now'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']];
+let LAYOUT = 'now';
 const mkOffen = () => { const m = document.getElementById('mGcMark'); return !!m && m.style.display !== 'none'; };
 const handy = () => { try { return matchMedia('(max-width:700px)').matches; } catch (e) { return false; } };
 const paarTeile = q => String(q || '').includes('/') ? String(q).split('/') : null;
@@ -73,8 +87,12 @@ function erstellen(root) {
   const E = { root, f: root.querySelector('.gc-flaeche'), cv: root.querySelector('.gc-flaeche canvas'), M: root.querySelector('.gc-marker'),
     L: root.querySelector('.gc-leg'), leiste: root.querySelector('.gc-leiste'), titel: root.querySelector('.gc-titel'),
     auto: root.querySelector('.gc-k-auto'), mark: root.querySelector('.gc-k-mark') };
+  // Prototyp-Schalter (Zeile unter dem Kopf) + Notizliste (Varianten 2/3) - in Fenster und Seite gleich
+  if (E.f && !root.querySelector('.gc-var')) { const d = document.createElement('div'); d.className = 'gc-var'; E.f.parentNode.insertBefore(d, E.f); }
+  if (E.f && !root.querySelector('.gc-nl')) { const d = document.createElement('div'); d.className = 'gc-nl'; E.f.after(d); }
+  E.V = root.querySelector('.gc-var'); E.NL = root.querySelector('.gc-nl');
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
-    hov: -1, hy: null, w: 0, h: 0, dpr: 1, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
+    hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
 
   // ── Daten ──────────────────────────────────────────────────────────────────
   function laden() {
@@ -137,6 +155,9 @@ function erstellen(root) {
     S.start = { i0: S.i0, i1: S.i1 }; S.manY = false;
   }
   function knoepfe() {
+    // Prototyp-Schalter der Notiz-Anordnung (VERSION-CHECK-862)
+    if (E.V) E.V.innerHTML = `<span class="kv-schalter-l">Notes layout</span><span class="zp" role="group" aria-label="Notes layout">${LAYOUTS.map(([k, l]) => `<button type="button" class="ind-hist-range-btn${k === LAYOUT ? ' on' : ''}" aria-pressed="${k === LAYOUT}" onclick="gcLayout('${k}')">${l}</button>`).join('')}</span>`;
+    ['2', '3'].forEach(k => root.classList.toggle('gc-lay-' + k, LAYOUT === k));
     if (E.leiste) E.leiste.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === S.aktiv));
     // Auto zeigt seinen Zustand (Nutzer 828: "faerbt sich die Taste irgendwie nicht"): an = Preisachse folgt den Kerzen
     if (E.auto) { E.auto.classList.toggle('on', !S.manY); E.auto.setAttribute('aria-pressed', String(!S.manY)); }
@@ -158,8 +179,9 @@ function erstellen(root) {
   const iOf = x => x / slot() + S.i0 - 0.5;
   // Log-Skala entfernt (Nutzer 828: "diese logarithmische Option sollst du entfernen")
   const tv = v => v, vt = t => t;
-  const yOf = v => 8 + (1 - (tv(v) - tv(S.yLo)) / ((tv(S.yHi) - tv(S.yLo)) || 1)) * (ph() - 16);
-  const vOf = y => vt(tv(S.yLo) + (1 - (y - 8) / (ph() - 16)) * ((tv(S.yHi) - tv(S.yLo)) || 1));
+  // pT/pB = Notiz-Baender oben/unten (Varianten 1-5): die Kerzen stehen nur dazwischen
+  const yOf = v => 8 + S.pT + (1 - (tv(v) - tv(S.yLo)) / ((tv(S.yHi) - tv(S.yLo)) || 1)) * Math.max(20, ph() - 16 - S.pT - S.pB);
+  const vOf = y => vt(tv(S.yLo) + (1 - (y - 8 - S.pT) / Math.max(20, ph() - 16 - S.pT - S.pB)) * ((tv(S.yHi) - tv(S.yLo)) || 1));
   function autoY() {
     if (S.manY) return;
     const a = Math.max(0, Math.floor(S.i0)), b = Math.min(S.kz.length - 1, Math.ceil(S.i1));
@@ -178,6 +200,7 @@ function erstellen(root) {
     if (!S.kz.length) { if (!ctxFremd) leer(); return; }
     const ctx = ctxFremd || cv.getContext('2d'), W = S.w, Hh = S.h, PW = pw(), PH = ph();
     ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    plan(!!ctxFremd);
     autoY();
     const C = { bg: css('--bg2'), t2: css('--t2'), t3: css('--t3'), bd: css('--bd'), up: css('--cndl-up'), dn: css('--cndl-dn'), t0: css('--t0'), act: css('--ui-act') };
     const font = s => `${s}px ${getComputedStyle(document.body).fontFamily}`;
@@ -366,8 +389,154 @@ function erstellen(root) {
     kaesten = k0.slice(); striche = s0.slice();
     lauf(true);
   }
+  // ══ Varianten 1-5 ══════════════════════════════════════════════════════════
+  const GAP = 8;
+  const farbeB = b => b === 'bull' ? H.BC.bull : b === 'bear' ? H.BC.bear : H.BC.neu;
+  const tagKurz = d => `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`;
+  // Sichtbare Notizen mit Anker: x = Kerze (Phase: ihr Anfang), Spanne bis pm.bis, Lage hoch/tief der Spanne
+  function sichtbare() {
+    const PW = pw(), out = [];
+    S.notes.slice().sort((x, y) => String(x.pm.d).localeCompare(String(y.pm.d)) || String(x.id).localeCompare(String(y.id))).forEach(n => {
+      const ai = naechster(n.pm.d); if (ai < 0) return;
+      const bi = n.pm.bis && n.pm.bis > n.pm.d ? Math.max(ai, naechster(n.pm.bis)) : ai;
+      const x0 = xOf(ai), x1 = xOf(bi);
+      if (x1 < 0 || x0 > PW) return;
+      out.push({ n, ai, bi, x: kl(x0, 2, PW - 2), x1: Math.min(x1, PW - 2) });
+    });
+    return out;
+  }
+  // Nummern-Spur: kleine nummerierte Kreise in einer Spur am Rand der Kerzenflaeche, gestrichelte Linie zur
+  // Kerze. Nahe Kerzen stapeln sich zu einer Saeule (Linien liegen hinter den Kreisen) - nie auf einer Kerze.
+  function pinSpur(items, maxRows) {
+    // Erst in derselben Reihe zur Seite ausweichen (naechste freie Stelle, bis 3 Kreise weit, Linie knickt dann ab), erst danach eine
+    // neue Reihe - so bleibt die Spur flach und die Nummern stehen links -> rechts aufsteigend.
+    const PW = pw() - (S.resR || 0), W = 22, rows = [], out = [];
+    items.forEach(it => {
+      const soll = kl(it.x - W / 2, 2, PW - W - 2);
+      let r = 0, left = soll;
+      for (; r < maxRows; r++) {
+        const belegt = rows[r] || [], frei = c => c >= 2 && c <= PW - W - 2 && !belegt.some(([a, b]) => c < b + 3 && c + W > a - 3);
+        const kand = [soll, ...belegt.flatMap(([a, b]) => [b + 3, a - 3 - W])].filter(c => Math.abs(c - soll) <= 3 * (W + 3) && frei(c));
+        if (kand.length) { left = kand.sort((p, q) => Math.abs(p - soll) - Math.abs(q - soll))[0]; break; }
+      }
+      if (r >= maxRows) { r = maxRows - 1; left = soll; }
+      (rows[r] = rows[r] || []).push([left, left + W]); out.push({ it, r, left });
+    });
+    return { out, rows: rows.length };
+  }
+  // Raster: gleich breite, gleich hohe Kaesten in festen Spalten (gemeinsame Anfaenge), nach Datum von links
+  // oben nach rechts unten. Passt nicht alles: erst eine Textzeile, dann die neuesten + Kachel "+N earlier".
+  // fest = feste Kastenhoehe (Wochen-Kaesten), sonst 46 px (2 Zeilen) -> 28 px (1 Zeile).
+  function raster(items, maxH, minW, fest) {
+    const PW = pw() - (S.resR || 0), n = items.length;
+    const cols = Math.max(1, Math.min(n || 1, Math.floor((PW + GAP) / (minW + GAP))));
+    const W = Math.floor((PW - (cols - 1) * GAP) / cols);
+    const passt = bh => Math.max(1, Math.floor((maxH + GAP) / (bh + GAP)));
+    let BH = fest || (eng() ? 28 : 46), z = BH === 28 ? 1 : 2, rows = Math.ceil(n / cols), maxRows = passt(BH);
+    if (!fest && rows > maxRows && BH > 28) { BH = 28; z = 1; maxRows = passt(BH); }
+    let zeigen = items, weg = 0;
+    if (rows > maxRows) { const platz = maxRows * cols - 1; weg = n - platz; zeigen = items.slice(n - platz); }
+    rows = Math.min(rows, maxRows);
+    const zellen = zeigen.map((it, i) => ({ it, c: (i + (weg ? 1 : 0)) % cols, r: Math.floor((i + (weg ? 1 : 0)) / cols) }));
+    return { W, BH, z, cols, rows: n ? rows : 0, zellen, weg, h: n ? rows * BH + (rows - 1) * GAP : 0 };
+  }
+  const eng = () => pw() < 560;
+  const minBreite = () => eng() ? 150 : 200;
+  const spurH = rows => rows ? rows * 26 - 4 : 0;
+  // Vor dem Zeichnen: Baender planen und Platz oben/unten reservieren (Kerzen ruecken zusammen).
+  // Budget: Kaesten + Nummern-Spur zusammen hoechstens 45 % (Variante 4: je Seite 27 %) der Flaeche.
+  function plan(fremd) {
+    S.pT = 0; S.pB = 0; S.vp = null; S.resR = 0;
+    if (LAYOUT === 'now' || !S.kz.length) return;
+    if (!fremd && S.hov < 0 && E.L) { legende(); S.legH = Math.max(20, E.L.offsetHeight); }
+    const PH = ph(), oben = S.legH + 12, it = sichtbare();
+    it.forEach((x, i) => { x.nr = i + 1; });
+    const vp = { art: LAYOUT, it, raster: [], spuren: [] };
+    root.__gcN = it.length;   // fuer check/notizlayout.js: Notizen im Bild
+    const spur = (liste, seite, y0) => { const p = pinSpur(liste, 12); p.seite = seite; p.h = spurH(p.rows); p.y0 = y0; vp.spuren.push(p); return p; };
+    const rest = (anteil, liste) => Math.max(28, PH * anteil - spurH(pinSpur(liste, 12).rows) - 12);
+    if (LAYOUT === '1' || LAYOUT === '5') {
+      let liste = it, fest = 0;
+      if (LAYOUT === '5') {   // je Kalenderwoche (Montag) EIN Kasten, alle gleich hoch (groesste Woche, max. 3 Zeilen + "+N more")
+        const wo = new Map();
+        it.forEach(x => { const d = new Date(x.n.pm.d + 'T12:00:00Z'), m = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10); (wo.get(m) || wo.set(m, []).get(m)).push(x); });
+        liste = [...wo.entries()].map(([m, l]) => ({ woche: m, l }));
+        const z = Math.max(1, ...liste.map(w => Math.min(3, w.l.length) + (w.l.length > 3 ? 1 : 0)));
+        fest = 26 + z * 19;
+      }
+      const r = raster(liste, rest(0.45, it), LAYOUT === '5' ? Math.max(minBreite(), eng() ? 150 : 230) : minBreite(), fest);
+      if (fest) r.z = (fest - 26) / 19;
+      r.y0 = oben; vp.raster.push(r);
+      const sp = spur(it, 'o', oben + r.h + (r.h ? 12 : 0));
+      S.pT = sp.y0 + sp.h + 10 - 8;
+    } else if (LAYOUT === '2' || LAYOUT === '3') {
+      const sp = spur(it, 'o', oben); S.pT = sp.y0 + sp.h + 10 - 8;
+    } else if (LAYOUT === '4') {
+      // Paar: Basis oben, Quote unten. Einzelnes Asset: bullish + neutral oben, bearish unten.
+      // Schmal: kein Titel-Rand rechts (Waehrungs-Etikett steht ohnehin in jedem Kasten).
+      S.resR = eng() ? 0 : 96;
+      const ob = x => S.paar ? x.n.pm.a === S.paar[0] : x.n.bias !== 'bear';
+      const A = it.filter(ob), B = it.filter(x => !ob(x));
+      const ra = raster(A, rest(0.27, A), minBreite()), rb = raster(B, rest(0.27, B), minBreite());
+      ra.y0 = oben; ra.titel = S.resR ? (S.paar ? S.paar[0] : 'Bullish · neutral') : ''; vp.raster.push(ra);
+      const sa = spur(A, 'o', oben + ra.h + (ra.h ? 12 : 0)); S.pT = sa.y0 + sa.h + 10 - 8;
+      const sbH = spurH(pinSpur(B, 12).rows);
+      rb.y0 = PH - rb.h - 4; rb.titel = S.resR ? (S.paar ? S.paar[1] : 'Bearish') : ''; vp.raster.push(rb);
+      const sb = spur(B, 'u', rb.y0 - (rb.h ? 12 : 0) - sbH);
+      S.pB = PH - sb.y0 + 10 - 8;
+    }
+    S.vp = vp;
+  }
+  function markerVariante() {
+    const M = E.M, vp = S.vp; if (!M) return;
+    M.style.right = AX_R + 'px'; M.style.bottom = AX_B + 'px';
+    const e = H.escH, PW = pw(), PH = ph();
+    if (!vp) { M.innerHTML = ''; if (E.NL) E.NL.innerHTML = ''; return; }
+    let svg = '', h = '';
+    const ext = (x, oben) => { let v = oben ? -Infinity : Infinity; for (let i = x.ai; i <= x.bi; i++) { const c = S.kz[i]; if (!c) continue; v = oben ? Math.max(v, c.h != null ? c.h : Math.max(c.o, c.c)) : Math.min(v, c.l != null ? c.l : Math.min(c.o, c.c)); } return yOf(v) + (oben ? -5 : 5); };
+    const tag = n => S.paar ? `<i class="gc-nt-a">${e(n.pm.a)}</i>` : '';
+    const nr = (x, cls) => `<b class="${cls || 'gc-vnr'}" style="--c:${farbeB(x.n.bias)}">${x.nr}</b>`;
+    // Baender (Hintergrund) fuer Raster
+    vp.raster.forEach(r => {
+      if (!r.rows && !r.titel) return;
+      if (r.rows) h += `<div class="gc-vband" style="top:${r.y0 - 6}px;height:${r.h + 12}px">${r.titel ? `<span class="gc-vband-t">${e(r.titel)}</span>` : ''}</div>`;
+      const x0 = c => c * (r.W + GAP), y0 = rr => r.y0 + rr * (r.BH + GAP);
+      if (r.weg) h += `<div class="gc-vmehr" style="left:${x0(0)}px;top:${y0(0)}px;width:${r.W}px;height:${r.BH}px">+${r.weg} earlier · zoom in</div>`;
+      r.zellen.forEach(({ it, c, r: rr }) => {
+        if (it.woche) {
+          const l = it.l, z = l.slice(0, 3).map(x => `<button type="button" class="gc-vw-z" data-vnt="${e(x.n.id)}" title="${e(x.n.title || 'Note')}">${nr(x)}${tag(x.n)}<span>${e(x.n.title || 'Note')}</span></button>`).join('');
+          h += `<div class="gc-vw" style="left:${x0(c)}px;top:${y0(rr)}px;width:${r.W}px;height:${r.BH}px"><b class="gc-vw-k">Week of ${e(tagKurz(it.woche))}<em>${l.length}</em></b>${z}${l.length > 3 ? `<span class="gc-vw-m">+${l.length - 3} more · zoom in</span>` : ''}</div>`;
+        } else {
+          const n = it.n;
+          h += `<button type="button" class="gc-vb gc-vb-z${r.z}" data-vnt="${e(n.id)}" style="left:${x0(c)}px;top:${y0(rr)}px;width:${r.W}px;height:${r.BH}px;--c:${farbeB(n.bias)}" title="${e(n.title || 'Note')} · ${e(tagKurz(n.pm.d))} · tap to open">${nr(it)}${tag(n)}<span>${e(n.title || 'Note')}</span></button>`;
+        }
+      });
+    });
+    // Nummern-Spuren + gestrichelte Linie zur Kerze (Phase: Klammer ueber/unter ihren Kerzen)
+    vp.spuren.forEach(sp => {
+      const unten = sp.seite === 'u';
+      sp.out.forEach(({ it, r, left }) => {
+        const col = farbeB(it.n.bias), y = unten ? sp.y0 + r * 26 : sp.y0 + (sp.rows - 1 - r) * 26, yk = ext(it, !unten);
+        if (it.bi > it.ai) { const t = unten ? -4 : 4; svg += `<path d="M${it.x} ${yk + t}V${yk}H${it.x1}V${yk + t}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
+        const px = left + 11, y1 = unten ? y : y + 22, yb = y1 + (unten ? -8 : 8);
+        svg += px === it.x ? `<line x1="${it.x}" y1="${y1}" x2="${it.x}" y2="${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3"/>` : `<path d="M${px} ${y1}V${yb}L${it.x} ${yb + (unten ? -8 : 8)}V${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3" fill="none"/>`;
+        h += `<span class="gc-dot" style="left:${it.x}px;top:${yk}px;--c:${col}"></span><button type="button" class="gc-vpin" data-vnt="${e(it.n.id)}" style="left:${left}px;top:${y}px;--c:${col}" title="${e(it.n.title || 'Note')}">${it.nr}</button>`;
+      });
+    });
+    if (S.mark && S.mark.d) { const ai = naechster(S.mark.d), c = S.kz[ai]; h += `<span class="gc-dot gc-dot-neu" style="left:${xOf(ai)}px;top:${yOf((c.o + c.c) / 2)}px"></span>`; }
+    M.innerHTML = `<svg class="gc-mk-svg" width="${PW}" height="${PH}">${svg}</svg>${h}${S.mark ? `<span class="gc-hint">${S.mark.d ? 'Tap where the label goes' : 'Tap a candle to mark'} · Esc cancels</span>` : ''}`;
+    // Liste (2 rechts, 3 unten): neueste zuerst, Nummer = dieselbe wie im Chart
+    if (E.NL) {
+      if (vp.art === '2' || vp.art === '3') {
+        const l = vp.it.slice().reverse();
+        E.NL.innerHTML = `<div class="gc-nl-hd"><b>Notes in view</b><span>${l.length}</span></div>` + (l.length ? `<div class="gc-nl-l">${l.map(x => `<button type="button" class="gc-nl-z" data-vnt="${e(x.n.id)}" style="--c:${farbeB(x.n.bias)}">${nr(x, 'gc-nl-n')}<span class="gc-nl-t">${tag(x.n)}<span>${e(x.n.title || 'Note')}</span></span><span class="gc-nl-d">${e(tagKurz(x.n.pm.d))}</span></button>`).join('')}</div>` : '<div class="gc-nl-leer"><i>No notes in this range</i></div>');
+      } else E.NL.innerHTML = '';
+    }
+  }
   function marker() {
     const M = E.M; if (!M) return;
+    if (LAYOUT !== 'now') { markerVariante(); return; }
+    if (E.NL) E.NL.innerHTML = '';
     // Ebene nur ueber der Chartflaeche: Kaesten ragen nie in die Achsen (dort greift sonst das Strecken nicht)
     M.style.right = AX_R + 'px'; M.style.bottom = AX_B + 'px';
     const e = H.escH, PW = pw(), PH = ph();
@@ -480,13 +649,14 @@ function erstellen(root) {
     f.addEventListener('pointerdown', e => {
       AKTIV = api;
       const nt = e.target.closest && e.target.closest('.gc-nt');
+      const vb = e.target.closest && e.target.closest('[data-vnt]');
       const p = lokal(e); zeiger.set(e.pointerId, p);
       try { f.setPointerCapture(e.pointerId); } catch (x) { }
       if (G && G.lang) clearTimeout(G.lang);
       if (zeiger.size === 2) { const [a, b] = [...zeiger.values()]; G = { art: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2 }; return; }
       const art = nt ? 'nt' : p.x > pw() ? 'achse' : (kreuzAn() && !S.mark) ? 'kreuz' : 'pan';
       G = { art, x: p.x, y: p.y, i0: S.i0, i1: S.i1, lo: S.yLo, hi: S.yHi, nid: nt && nt.dataset.nt, fr: !!(nt && nt.classList.contains('gc-nt-fr')), weit: false,
-        kx0: kreuzAn() ? xOf(S.hov) : 0, ky0: S.hy || 0, lang: 0, neu: false };
+        kx0: kreuzAn() ? xOf(S.hov) : 0, ky0: S.hy || 0, lang: 0, neu: false, vnid: vb && vb.dataset.vnt };
       // Langes Druecken auf die Chartflaeche: Kreuz in der Mitte, danach bewegt dieselbe Geste das Kreuz
       if (art === 'pan' && !S.mark && S.kz.length) { const g = G; g.lang = setTimeout(() => { if (G !== g || g.weit) return; kreuzMitte(); g.art = 'kreuz'; g.neu = true; g.x = g.lx || g.x; g.y = g.ly || g.y; g.kx0 = xOf(S.hov); g.ky0 = S.hy; }, LANG_MS); }
     });
@@ -512,6 +682,7 @@ function erstellen(root) {
         else { S.tipp = { id: G.nid, t, vor: S.auf }; S.auf = S.auf === G.nid ? null : G.nid; marker(); }
       } }
       else if (G && G.art === 'kreuz' && !G.weit && !G.neu) kreuzWeg();   // kurz ins Leere = Kreuz weg
+      else if (G && G.art === 'pan' && !G.weit && G.vnid && !S.mark) { try { H.openResNote(G.vnid); } catch (x) { alert('The note could not be opened.'); } }   // Varianten: Tipp = Notiz
       else if (G && G.art === 'pan' && !G.weit) markKlick(p.x, p.y);
       if (!zeiger.size) G = null;
     };
@@ -523,8 +694,10 @@ function erstellen(root) {
       else zoomUm(p.x, Math.exp(e.deltaY * 0.0015));
       zeichnen();
     }, { passive: false });
-    f.addEventListener('dblclick', ev => { if (ev.target && ev.target.closest && ev.target.closest('.gc-nt')) return; if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
+    f.addEventListener('dblclick', ev => { if (ev.target && ev.target.closest && ev.target.closest('.gc-nt,[data-vnt]')) return; if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
     new ResizeObserver(() => { if (offen()) { groesse(); zeichnen(); } }).observe(f);
+    // Liste der Varianten 2/3 (ausserhalb der Flaeche): Tipp = Notizfenster
+    if (E.NL) E.NL.addEventListener('click', ev => { const z = ev.target.closest && ev.target.closest('[data-vnt]'); if (z) { try { H.openResNote(z.dataset.vnt); } catch (x) { alert('The note could not be opened.'); } } });
   }
   // V5: Tastatur (der globale Hoerer ruft die aktive, sichtbare Instanz)
   function taste(e) {
@@ -601,6 +774,10 @@ export function gcMarkPruef(wer) { const i = wer ? inst(document.querySelector(`
 export function gcZustand(wer) { const i = wer ? inst(document.querySelector(`[data-gc="${wer}"]`)) : von(null); return i ? i.zustand() : null; }
 /** Nach Datenwechsel (neue Kurse, Notiz geloescht): jede sichtbare Instanz neu laden. */
 export function gcEma(k, btn) { const i = von(btn); if (i) AKTIV = i; try { H.toggleAbTrendLinie(k); } catch (e) { } gcAlleNeu(); INST.forEach(x => { try { x.knoepfe && x.knoepfe(); } catch (e) { } }); }
+export function gcLayout(v) {
+  LAYOUT = LAYOUTS.some(x => x[0] === v) ? v : 'now';
+  INST.forEach(i => { try { i.knoepfe(); if (i.offen()) i.neu(); } catch (e) { } });
+}
 export function gcAlleNeu() { INST.forEach(i => { if (i.offen()) i.neu(); }); }
 export function gcStart() {
   if (document.body.dataset.gcTaste) return; document.body.dataset.gcTaste = '1';
@@ -614,4 +791,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcLayout, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

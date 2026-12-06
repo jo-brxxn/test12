@@ -24127,3 +24127,17 @@ Hintergrundfoto und aus 1 das starke Icon.“* Screenshots 1–5 → *„Erst al
 - **Wächter `check/notizordner.js` neu (K A F O D Z E)**, Gegenproben `--gegenprobe` (E), `--gegenprobe-f` (F), `--gegenprobe-alt` (O), `--gegenprobe-breit` (K) je rot. `check/eingaben.js`: `mNoName` entfallen, `mNoPunkt` über `punktNeu('b-infl')`
 - **Nicht von dieser Änderung:** `check/kartenlook.js` ist schon vor 861 rot (Price-Karte hat seit 825 zwei Go-to-Knöpfe: *Go to Trends* + *Open chart*)
 
+
+## 2026-12-06 — Chart-Notizen: 5 Layouts zum Umschalten (Prototyp, VERSION-CHECK-862)
+- **Auslöser** (Screenshot Charts-Seite EUR/USD, Nutzer): *„Das ist komplett unordentlich … systematischer untereinander angeordnet werden und nicht irgendwie in den Chart stehen … Ich will 5 Varianten. Achte auf Symmetrie und zum Beispiel gemeinsame Anfänge.“* — Zentralbank-Karte (861) bleibt unverändert.
+- **Schalter „Notes layout: Now | 1–5“** im großen Chart (Charts-Seite + `#mPreisGross`), nur Sitzung (Prototyp, wie Band-Schalter `js/kopfstil.js`). `Now` = bisherige freie Kästen.
+  - **1 Raster oben:** gleich große Kästen in festen Spalten (gemeinsame linke Kanten), Nummer + Währung + Titel, nach Datum; darunter Nummern-Spur, gestrichelte Linie zur Kerze.
+  - **2 Nummern + Liste rechts:** nur Nummern-Kreise im Chart, Liste *Notes in view* (Nummer, Währung, Titel, Datum, neueste oben) rechts.
+  - **3 Nummern + Liste unten:** wie 2, Liste zweispaltig unter dem Chart.
+  - **4 Zwei Bänder:** Paar = Basis oben / Quote unten (Einzel-Asset: bullish+neutral oben, bearish unten), Bandtitel am rechten Rand.
+  - **5 Wochen:** ein Kasten je Kalenderwoche (Montag), bis 3 Notizen + „+N more“, alle gleich hoch.
+- **Platz:** Kerzen rücken zusammen (`S.pT`/`S.pB` in `yOf`/`vOf`), Kästen + Spur höchstens 45 % (4: je Seite 27 %); passt nicht alles → neueste + Kachel „+N earlier · zoom in“. Schmal (< 560 px Fläche): einzeilige Kästen, kein Titelrand in 4.
+- **Nummern-Spur:** Kreis weicht erst seitlich aus (nächste freie Stelle, ≤ 3 Kreise, Linie knickt ab), dann neue Reihe — erste Version stapelte 7 Kreise zu einer Säule (Layout 4 unten), mit Obergrenze 4 Reihen lagen 4 Kreise deckungsgleich (gemessen: 6 Überlappungen bei 964,670).
+- **Gemessen EUR/USD 1Y:** 1180 px — alle 9 Notizen in jedem Layout sichtbar, 0 Überlappungen, 0 außerhalb, kein Querscrollen; 390 px — 0 Überlappungen, Layout 1/4/5 mit „+N earlier“, 2/3 Liste vollständig.
+- **Bedienung in 1–5:** Tipp auf Kasten/Kreis/Listenzeile = Notiz öffnen; Ziehen der Kästen aus (Anordnung ist fest).
+- **Wächter `check/notizlayout.js` neu** (5 Layouts × 3M/1Y × 1180/390 px), Gegenprobe `--gegenprobe` → rot (Kreise verschoben).
