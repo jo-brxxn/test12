@@ -152,6 +152,12 @@ function fmtStamp(ts){try{const d=new Date(ts);if(!isFinite(d.getTime()))return 
 // Oelbestaende (2026-11-01): ein Abbau (Wert unter der Prognose) ist bullish
 // fuer Oel - nur die Rohoel-BESTAENDE, nicht Business/Wholesale Inventories
 // (dort heissen hoehere Lager mehr Wachstum).
+// Nulllinien-Reihen (Modell 50, Nutzer 2026-12-06: "dann macht die Regel ... bei ueber 0 dann einfach bei nur
+// halbem Scoregewicht"): die Zahl ist schon eine Veraenderung (GDT = % gegen die Vorauktion) - es zaehlt ihr
+// VORZEICHEN, nicht der Vergleich mit Vorwert/Prognose. Ueber 0 = bullish, unter 0 = bearish, 0 = neutral.
+// Gewicht halb (js/score.js indIsHalfWeight). Vorher (bis Modell 49): Schritt gegen den Vorwert - +1 % nach +3 %
+// war bearish, obwohl die Milchpreise gestiegen waren.
+const NULLLINIE_RE=/^(gdt price index|global dairy trade( price index)?)$/i;
 const LOWER_IS_BETTER_RE=/unemployment|jobless|claim|deficit|crude oil (stock|inventor)|oil inventor|natural gas (stock|storage)|gas storage|oil rig count/i;   // oil rig count: 766, mehr Bohrtuerme = mehr Angebot = bearish fuer Oel
 // Merker (2026-10-24, Pruefdurchgang Performance): beim Start 381.000 Aufrufe
 // fuer wenige tausend verschiedene Texte (Score-Kette, Chart-Historien) -
@@ -244,6 +250,7 @@ function actualColorRaw(ev){
   if(!ev.actual)return'';
   const a=parseNumLike(ev.actual);
   if(a===null)return'';
+  if(NULLLINIE_RE.test(String(ev.name||'').trim()))return a>0?'act-good':a<0?'act-bad':'';
   const lowerBetter=LOWER_IS_BETTER_RE.test(ev.name||'');
   if(ev.forecast!=null&&ev.forecast!==''){
     const f=parseNumLike(ev.forecast);
@@ -492,7 +499,7 @@ function updCalCcySel(){
 export {
   evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,nowHM,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
   fmtDayShort,fmtMonShort,fmtStamp,
-  LOWER_IS_BETTER_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
+  LOWER_IS_BETTER_RE,NULLLINIE_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
   calTableHtml,calWindowDatesFor,updCalHighBtn,normCompactLevel,COMPACT_TITLES,applyCompactView,
   updCompactSw,toggleCompactView,setCalCcyFilter,updCalCcySel,
 };

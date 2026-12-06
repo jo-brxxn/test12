@@ -725,7 +725,7 @@ import {
 import {
   evtMatchesSym,todayStr,daysUntil,evtTimeValid,isEvtPast,nowHM,dateAddStr,countdownLbl,countdownHtml,fmtDayHdr,
   fmtDayShort,fmtMonShort,fmtStamp,
-  LOWER_IS_BETTER_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
+  LOWER_IS_BETTER_RE,NULLLINIE_RE,parseNumLike,actualColor,evtIsCNY,evtImpact,calToolbarHtml,calRowHtml,
   calTableHtml,calWindowDatesFor,updCalHighBtn,normCompactLevel,COMPACT_TITLES,applyCompactView,
   updCompactSw,toggleCompactView,setCalCcyFilter,updCalCcySel,
 } from './calendar.js';
@@ -3104,6 +3104,18 @@ function indBiasPinned(ind,sig){
 }
 function applyTrendModel(ind,noForecast,allowBiasReplace,sig){
   let changed=false;
+  // Nulllinien-Reihe (GDT, Modell 50): Bias = Vorzeichen des Actual, kein Schritt-/Trend-Modell
+  if(NULLLINIE_RE.test(stripPeriodSuffix(ind.name).base)){
+    if(sig&&indBiasPinned(ind,sig))return false;
+    // valHist ist beim Aufruf schon fortgeschrieben (trackIndValues), research.actual evtl. noch nicht
+    const vh=Array.isArray(ind.valHist)&&ind.valHist.length?Number(ind.valHist[ind.valHist.length-1]):NaN;
+    const a=isFinite(vh)?vh:parseNumLike(ind.research&&ind.research.actual);
+    const nb=a==null?ind.bias:a>0?'bull':a<0?'bear':'neu';
+    if(ind.bias!==nb){ind.bias=nb;changed=true;}
+    if(ind.stepDriven||ind.trendDriven){ind.stepDriven=false;ind.trendDriven=false;changed=true;}
+    if(ind.trendBias&&ind.trendBias!=='neu'){ind.trendBias='neu';changed=true;}
+    return changed;
+  }
   const trend=indTrendBias(ind,ind.name);
   if(noForecast){
     if(ind.trendBias&&ind.trendBias!=='neu'){ind.trendBias='neu';changed=true;}
@@ -3893,7 +3905,7 @@ const IND_INFO_DEFAULTS={
   'Retail Sales':'Change in total retail spending vs. the prior period, in % (month-over-month for most currencies; Switzerland reports year-over-year, since no m/m series exists there). Gauges consumer demand; strong sales = currency-supportive.',
   'Consumer Confidence':'Survey of households\' optimism about the economy (index). Higher readings point to more spending and stronger growth.',
   'Business Confidence':'Survey of firms\' outlook for the next 12 months (net balance or index). Rising confidence points to more hiring and investment.',
-  'GDT Price Index':'Global Dairy Trade auction — % change of the average dairy price vs. the previous auction (every 2 weeks). Dairy is New Zealand\'s largest export.',
+  'GDT Price Index':'Global Dairy Trade auction — % change of the average dairy price vs. the previous auction (every 2 weeks). Dairy is New Zealand\'s largest export. Score: above 0 % = bullish, below 0 % = bearish, half weight.',
   'Terms of Trade':'Export prices relative to import prices, quarter-over-quarter in %. Rising terms of trade lift national income.',
   'Building Permits':'New residential building consents, month-over-month change in %. A leading indicator for construction activity.',
   'Money Supply':'Growth of the broad money supply of the central bank (EUR/CHF/JPY/AUD M3, NZD broad money, GBP M4, USD M2, CAD M2++), in % — year on year, GBP month on month. Faster growth than expected or than last time counts as bullish (more inflation pressure, more hawkish).',
@@ -28245,7 +28257,7 @@ try{ordnerHelfer({FX,isNonFx,effLinkCcy,effDeriveRules,pushU,save,BC,escH,escJH,
   pinEntfernen:id=>{const n=resNotes().find(x=>x.id===id);if(!n)return;n.pin=false;n.up=new Date().toISOString();delete n.hist;notizHistStempel(n,n.up);if(n.seed)setSeedNoteFlag(n.id,'pin',false);}});}catch(e){}
 // Score-Regeln-Fenster (2026-11-22): liest dieselben Konstanten wie die Rechnung.
 try{srHelfer({syms:()=>syms,FX,BC,escH,icn,openM,closeM,openAssetCfg,isNonFx,effLinkCcy,effDeriveRules,MACRO_DERIVE_RUBS,stripPeriodSuffix,indName,indIsCorePaired,
-  SCORE_ZERO,m28NurAnzeige,M28_GEWICHT,M28_DECKEL,DECKEL_ALLE,indRegel,SCORE_NORM_MIN,SCORE_NORM_MAX,IND_STALE_CYCLES,BOND_HALF_PT,BOND_PKT,BOND_SMA_FAST,BOND_SMA_SLOW,BOND_DEAD_BAND,
+  SCORE_ZERO,m28NurAnzeige,M28_GEWICHT,M28_DECKEL,DECKEL_ALLE,NULLLINIE_RE,indRegel,SCORE_NORM_MIN,SCORE_NORM_MAX,IND_STALE_CYCLES,BOND_HALF_PT,BOND_PKT,BOND_SMA_FAST,BOND_SMA_SLOW,BOND_DEAD_BAND,
   KURVE_IND,KURVE_PKT,ZINSDIFF_IND,ZINSDIFF_STUFEN,ZINSDIFF_TAGE,REALZINS_IND,REALZINS_PKT,GLOBAL_YIELDS_IND,GLOBAL_YIELDS_PKT,GLOBAL_YIELDS_EMA,ROHSTOFF_NAME,ROHSTOFF_KORB,ROHSTOFF_STUFEN,ROHSTOFF_KURZ,
   COT_NET_HALF,COT_WOW_BASE,COT_NETZ_AB,COT_NETZ_PKT,COT_MAX,COT_WOW_STUFEN,COT_SERIE_RUHE,RETAIL_IND_NAME,RETAIL_AB,RETAIL_STIMME,RETAIL_WACHS_PKT,RETAIL_WACHS_TAGE,
   SEAS_IND_NAME,SEAS_HIT_HOCH,SEAS_HIT_TIEF,SEAS_GRAU_PKT,TREND_IND,TREND_PKT,TREND_PKT_H,TREND_NEUTRAL_ATR,TREND_EMA_N,TREND_EMA_H,TREND_ATR_N,

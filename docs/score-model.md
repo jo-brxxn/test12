@@ -51,7 +51,7 @@ Nutzer-Entscheid nach Messung (NZD-Korb gegen die sieben anderen, `cal_hist`
 | **Business Confidence** (ANZ, monatlich) | Economic Growth | Step ±0,5 | Release-Tag +11,6 bp (t 2,2), 20 T +39 bp (t 2,5), n 104 | aufgenommen |
 | **Consumer Confidence** = ANZ-Roy Morgan (monatlich) statt Westpac (quartalsweise) | Economic Growth | Step, Deckel ±0,5 wie bisher | ANZ-RM 5 T +15,3 bp (t 2,1), n 110; Westpac Release-Tag −9,6 bp (t −1,3), n 39 | ersetzt |
 | **Core CPI** = Non-tradables CPI (Stats NZ) | Inflation | Step (keine Prognose) | – (vorher ohne Live-Quelle) | live |
-| **GDT Price Index** (2-wöchentlich) | Economic Growth | Step ±0,5 | Release-Tag +6 bp (t 1,7), keine Nachwirkung | **gegen die Messung** aufgenommen |
+| **GDT Price Index** (2-wöchentlich) | Economic Growth | Vorzeichen ±0,5 (seit Modell 50; vorher Step ±0,5) | Release-Tag +6 bp (t 1,7), keine Nachwirkung | **gegen die Messung** aufgenommen |
 | **Terms of Trade** q/q | Economic Growth | Beat/Miss ±1 | t −0,9 | **gegen die Messung** aufgenommen |
 | **Building Permits** m/m (Consents) | Economic Growth | Step ±0,5 | t 0,4 | **gegen die Messung** aufgenommen |
 | **Inflation Expectations** (RBNZ Business, 2 J.) | Inflation | Step ±0,5 | t −1,9 (falsches Vorzeichen) | **gegen die Messung** aufgenommen |
@@ -63,6 +63,7 @@ Nutzer-Entscheid nach Messung (NZD-Korb gegen die sieben anderen, `cal_hist`
   (Milchpreis) und zählen derzeit beide voll.~~ **Modell 49 (2026-12-06):** Dairy (EMA20) entfernt
   (Nutzer: *„entferne ihn und füge den Indikator GDT-Preisindex hinzu“*) — Milch zählt für NZD nur über GDT
   (höher als die Vorauktion = bullish).
+- **Modell 50 (2026-12-06):** GDT zählt das **Vorzeichen** (Nutzer: *„dann macht die Regel … bei über 0 dann einfach bei nur halbem Scoregewicht“*): **> 0 % = bullish, < 0 % = bearish, 0 = neutral**, Grundgewicht **0,5** (× Alter/Marktwirkung wie jede Zeile). Vorher Schritt gegen den Vorwert: +1 % nach +3 % war bearish, obwohl die Preise stiegen. Code: `NULLLINIE_RE` (`js/calendar.js`), `applyTrendModel`, `indIsHalfWeight`; Wächter `check/regeln.js` (GDT), Gegenprobe `--gegenprobe-gdt`.
 - Bei der Messung mitgefallen (nicht umgesetzt, nur Beleg): Reihen **ohne
   Prognose** bewegen den Korb über die **Veränderung** zum Vorwert (27 Reihen,
   8 Währungen: Release-Tag IC +0,048, t 2,2; 5 T t 2,1), **nicht über das

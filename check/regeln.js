@@ -166,10 +166,32 @@ function zinsSoll(bond, ccy) {
   const m = await p.evaluate(() => document.querySelectorAll('#detail .ab-mom').length);
   if (m) fail('MOMENTUM-KARTE', 'entfernt am 2026-09-25, steht aber wieder auf der Seite');
 
+  // GDT = Nulllinie (Modell 50, Nutzer 2026-12-06: "dann macht die Regel ... bei ueber 0 ... nur halbem
+  // Scoregewicht"): Vorzeichen des Actual statt Vorwert-Vergleich, Grundgewicht 0,5, kein Dairy (EMA20) mehr.
+  // --gegenprobe-gdt: Zeile umbenannt (faellt aus der Regel) -> +1 % nach +3 % waere bearish -> rot.
+  const g = await p.evaluate(gp => {
+    gotoSym('NZD'); const c = getSym(); let ind, rub;
+    (c.rubrics || []).forEach(r => (r.indicators || []).forEach(i => { if (/^GDT Price Index/.test(i.name)) { ind = i; rub = r; } }));
+    if (!ind) return { fehlt: true };
+    const t = (vh, act) => { const k = JSON.parse(JSON.stringify(ind)); if (gp) k.name = 'Dairy Index'; k.valHist = vh; k.research = Object.assign({}, k.research, { actual: act, forecast: null }); applyTrendModel(k, true, true, null); return k.bias; };
+    const teil = indScoreParts(Object.assign(JSON.parse(JSON.stringify(ind)), { bias: 'bull', stepDriven: false }), rub, 'NZD');
+    return { hoch: t([3, 1], '1%'), runter: t([-1, -0.5], '-0.5%'), null0: t([2, 0], '0%'), w: teil.w,
+      dairy: [...document.querySelectorAll('#detail *')].some(e => e.children.length === 0 && /^Dairy \(EMA20\)$/.test(e.textContent.trim())) };
+  }, process.argv.includes('--gegenprobe-gdt'));
+  if (g.fehlt) fail('GDT', 'NZD hat keine Zeile GDT Price Index');
+  else {
+    if (g.hoch !== 'bull') fail('GDT', `+1 % nach +3 % ist ${g.hoch} statt bull (Vorzeichen zaehlt, nicht der Vorwert)`);
+    if (g.runter !== 'bear') fail('GDT', `-0,5 % nach -1 % ist ${g.runter} statt bear`);
+    if (g.null0 !== 'neu') fail('GDT', `0 % ist ${g.null0} statt neutral`);
+    if (g.w !== 0.5) fail('GDT', `Grundgewicht ${g.w} statt 0,5`);
+    if (g.dairy) fail('GDT', 'Dairy (EMA20) steht wieder auf der NZD-Seite (seit Modell 49 entfernt)');
+  }
+  if (process.argv.includes('--gegenprobe-gdt')) { const rot = F.some(f => /^GDT/.test(f)); console.log(rot ? 'regeln --gegenprobe-gdt: ok (rot wie erwartet)' : 'regeln --gegenprobe-gdt: FEHLER - Waechter bleibt gruen'); await b.close(); process.exit(rot ? 0 : 1); }
+
   perr.forEach(x => fail('JS-FEHLER', x));
   await b.close();
   if (GEGENPROBE) { if (F.length) { console.log(`regeln --gegenprobe: ok (rot wie erwartet, ${F.length} Befund(e))`); process.exit(0); } console.log('regeln --gegenprobe: FEHLER - Waechter bleibt gruen'); process.exit(1); }
   if (F.length) { console.log(`regeln: ${F.length} Befund(e)`); F.slice(0, 30).forEach(f => console.log('  ' + f)); process.exit(1); }
-  console.log(`regeln: ok (COT-Tabelle + ${a.zeilen.length} Assets, Rendite-Trends 0,75, 2Y-Zinsdifferenz unabhaengig nachgerechnet, ${cy.filter(x => x.c.ok).length} Carry-Paare, Rohstoffe ${com ? 'gegen commodity_data.json' : '(Datei fehlt noch)'}, Score-Fenster ${e.karten} Karten, Momentum-Karte weg)`);
+  console.log(`regeln: ok (COT-Tabelle + ${a.zeilen.length} Assets, Rendite-Trends 0,75, 2Y-Zinsdifferenz unabhaengig nachgerechnet, ${cy.filter(x => x.c.ok).length} Carry-Paare, Rohstoffe ${com ? 'gegen commodity_data.json' : '(Datei fehlt noch)'}, Score-Fenster ${e.karten} Karten, Momentum-Karte weg, GDT Vorzeichen/halbes Gewicht)`);
 })().catch(e => { console.log('regeln: ABBRUCH ' + e.message); process.exit(1); });
 function roundTo(v) { return Math.round((v + (v >= 0 ? 1 : -1) * Number.EPSILON) * 100) / 100; }

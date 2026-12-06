@@ -24205,3 +24205,10 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Fehlerklasse:** alle Reihen in `price_data.json` ausgezählt — Wochenend-/Freitagsmuster nur in den 7 Yahoo-FX-Reihen; Metalle/Indizes nur Wochenendkopien Jul–Sep (von der App ignoriert), Aktien nur US-Feiertage.
 - **Wächter:** `check/sitzungstag.js` F (Wochenendzeilen, Sommer-Freitage 2024/25, Backfill-Datierung), Gegenprobe `--gegenprobe-f` → rot; `check/kerzen.js` 6 (NZD 6M + EUR 1Y ohne leeres Fach), Gegenprobe (Filter aus) → rot (NZD 3, EUR 6 Lücken).
 - **NZD Milchpreis** (*„ob es schon einen Indikator gibt für … Milchpreise. Wenn ja, dann entferne ihn und füge den Indikator GDT-Preisindex hinzu. Ein höherer Wert als der Previous bzw. als der Forecast ist positiv“*): **GDT Price Index existiert seit 2026-10-27** (Economic Growth, Step gegen Vorwert, aktuell −3.6 % gegen 0 % = bearish — entspricht der Vorgabe). Zusätzlich lief **Dairy (EMA20)** (NZX-WMP-Future, Gewicht 1) → entfernt (`ROHSTOFF_KORB` ohne NZD), Modell 48 → 49, `JR_MODELL_NOTIZ` 49; Country Profile zeigt die Milchkurve weiter als *shown only*.
+
+## 2026-12-06 — NZD GDT Price Index: Vorzeichen statt Vorwert, halbes Gewicht (VERSION-CHECK-867, Modell 50)
+- **Auslöser:** Hinweis aus 866 (GDT ist schon eine Veränderung in %, der Vorwert-Vergleich wertet +1 % nach +3 % bearish). Nutzer: *„Okay, dann macht die Regel. Das ist bei über 0 dann einfach bei nur halbem Scoregewicht.“*
+- **Regel:** Actual **> 0 % = bullish, < 0 % = bearish, 0 = neutral**; Grundgewicht **0,5**; kein Schritt-/Trend-Modell (`stepDriven`/`trendDriven` aus). Actual-Farbe in Tabelle/Kalender folgt derselben Regel (`actualColorRaw`).
+- **Gemessen (Playwright):** aktuell −3.6 % → bear, `w` 0,5, Beitrag −0,41 (Faktor 0,82 Alter/Marktwirkung); +1 % nach +3 % → bull (vorher bear); 0 % → neu.
+- **Eingetragen:** `JR_MODELL_NOTIZ` 50, Score-Fenster (`js/scoreregeln.js`: „GDT Price Index: above / below 0 %“ ±0,5), Erklärtext der Zeile, `docs/score-model.md`.
+- **Wächter:** `check/regeln.js` Abschnitt GDT (Vorzeichen, 0 = neutral, Gewicht 0,5, kein Dairy (EMA20)), Gegenprobe `--gegenprobe-gdt` → rot.

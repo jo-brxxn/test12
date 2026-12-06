@@ -153,6 +153,9 @@ export function srFensterHtml(sym) {
       mz.push(zeile('No forecast: better / worse than previous', [0.5, -0.5], '× weight'));
       mz.push(zeile('No forecast: size of the move', '×0.4–1.8', 'vs typical step'));
       mz.push(zeile('Final print of a flash', 'replaces flash', 'not compared'));
+      // Modell 50: Nulllinien-Reihe (GDT) - Vorzeichen statt Vorwert, halbes Gewicht
+      const null0 = [...new Set(rel.map(x => h.stripPeriodSuffix(x.ind.name).base).filter(b => h.NULLLINIE_RE && h.NULLLINIE_RE.test(b)))];
+      if (null0.length) mz.push(zeile(`${null0.join(' · ')}: above / below 0 %`, [0.5, -0.5], 'sign · not vs previous'));
       const halb = [...new Set(rel.map(x => h.stripPeriodSuffix(x.ind.name).base).filter(b => h.M28_GEWICHT[b]))];
       if (halb.length) mz.push(zeile(halb.join(' · '), '×' + h.M28_GEWICHT[halb[0]], 'measured weak'));
       if (rel.some(x => h.indIsCorePaired(x.ind, x.rub))) mz.push(zeile('Headline + core of one release', '×0.5 each'));

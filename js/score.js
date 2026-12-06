@@ -11,6 +11,7 @@
 // bestandenem Regressionstest freigegeben.
 // Bidirektional mit js/main.js verbunden (Muster: docs/module-split.md).
 import {STOCK_IDS} from './aktien.js';
+import {NULLLINIE_RE} from './calendar.js';
 import {BC,FX} from './constants.js';
 import {IND_DATA_FEED,PRICE_DATA_FEED,priceSeriesFor,BOND_DATA_FEED} from './data-feeds.js';
 import {DATA_LIVE_OK,IND_AUTO_RUBS,IND_EVENT_MATCHERS,calEvts,cloudAutoSync,escH,evtMatchesSym,getSym,macroCcyFor,markLsUpdatedSeen,markPrefEdit,openM,parseNumLike,parsePolicyRate,periodLabel,rateInfo,recomputeAuto,indName,resolvePairPriceSeries,SENTIMENT_DATA,rerender,save,scoreHist,selId,setSuppressBiasFlipAlerts,stripPeriodSuffix,syms,todayStr} from './main.js';
@@ -83,6 +84,7 @@ const ASSET_EIGEN_HALB=new Set(['Oil Inventories','Gas Storage']);
 function indIsHalfWeight(ind,rub){
   if(BOND_HALF_PT.has(ind.name))return true;
   if(ASSET_EIGEN_HALB.has(stripPeriodSuffix(ind.name).base))return true;
+  if(NULLLINIE_RE.test(stripPeriodSuffix(ind.name).base))return true;   // GDT: halbes Gewicht (Modell 50)
   if(COT_NET_HALF.has(stripPeriodSuffix(ind.name).base))return true;
   if(SEAS_RETAIL_HALF.has(ind.name))return true;
   if(cotWowIsSmall(ind))return true;
@@ -2090,7 +2092,7 @@ function symScoreCmp(sym){
 // 45 -> 46 (2026-11-30, Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden"): Zeile
 // 10Y Real Yield nimmt die verknuepfte Waehrung - USD wie bisher US-TIPS, sonst 10Y-Rendite minus CPI y/y dieser
 // Waehrung (applyRealzinsFeed/realzinsReihe in js/data-feeds.js). Betroffen ab Werk: DAX (EUR), Nikkei (JPY).
-const SCORE_MODEL_VERSION=49;
+const SCORE_MODEL_VERSION=50;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
