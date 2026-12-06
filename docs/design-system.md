@@ -2208,7 +2208,13 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
   - Vom Nutzer gezogene Kästen bleiben, wo er sie hinlegte.
 - **Bedienung:** Tipp = Stichpunkte auf/zu, **Doppeltipp = Bearbeitungsfenster** (bearbeiten, löschen), Ziehen = verschieben.
 - **EMA 1D / EMA 4H** im Chart-Kopf: zwei Schalter, derselbe gesyncte Zustand wie die Price-Karte (`abTrendLinien`); im Paar-Chart ausgeblendet.
-- Geprüft von `check/chartmarker.js` (Gegenprobe `--gegenprobe`).
+- **Enge Charts (856):** passt nicht jeder Kasten, werden **alle** Marker des Charts zu Punkten (Tipp klappt auf); die Legende sperrt nur Kästen, Striche dürfen unter ihr beginnen.
+- **Phasen statt Marker-Ketten (Dauerregel seit 2026-12-05, 856):** Nutzer: *„Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen, dann lass dir eine Möglichkeit einfallen, wie du das dann nicht noch einen Marker machen musst … dass du nicht extrem viele Marker hast“*
+  - Derselbe Treiber über mehrere Tage = **ein** Eintrag mit `bis` in `chart_events.json` → `pm.bis`.
+  - Im Chart: **eine Klammer** über allen Kerzen der Phase (über dem höchsten Docht, sonst unter dem tiefsten), Kasten an ihrer Mitte. Die Klammer liegt nie auf einer Kerze und ist Hindernis für jeden Kasten.
+  - Text: erster Stichpunkt `Period: 10 Nov – 20 Nov`, danach `Move` / `Basket` / `Yield` aus den Kursen (nicht geschätzt).
+  - Gilt für **alle Assets mit Historie**, Rückblick 45 Tage. Indizes/Aktien: Treiber des eigenen Markts. Ohne Beleg kein Marker.
+- Geprüft von `check/chartmarker.js` (Gegenprobe `--gegenprobe`, G = Phasen).
 
 ## Fenster-Stapel: das zuletzt geöffnete Fenster liegt oben (Dauerregel seit 2026-12-02, 849)
 - **Nutzer:** *„wenn ich ein Fenster öffne, egal wie, es immer ganz oben sein muss … sonst kann ich es ja auch nicht benutzen.“*

@@ -24038,7 +24038,42 @@ Screenshots → *„Setz es um mit Schaltern zum Wechseln ich sag dann welches�
 - Code: `js/kopfstil.js` (Markierung `.pg-kopf`, `data-rubrik`, `.pg-ic`, `.pg-sub-t`), CSS-Block „Kopfzeilen-Varianten“ in `index.html`.
 - **Nach der Wahl:** die gewählte Variante fest ins Basis-CSS übernehmen, `js/kopfstil.js` + Import + Schalter entfernen.
 
-## 2026-12-06 — VERSION-CHECK-856: Seiten-Symbol im Kopf, 5 Varianten zum Umschalten (Prototyp)
+## 2026-12-05 — Marker für alle Assets mit Phasen-Klammern + Kursdaten aller Reihen nach Sitzung (VERSION-CHECK-856)
+- **Nutzer:** *„mach jetzt erstmal, dass du bei die ganzen Marker setzt in den ganzen Assets mit Historie … nur auffällige größere Bewegungen … Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen … nicht noch einen Marker … Mach es sehr genau.“* + *„Korrigiere auch alle Fehler … bei den nicht korrigierten Kursdaten … richtiger Tag.“*
+- **Kursdaten — gemessen** (Werktage seit 14.09. mit der Eröffnung des Vortags): GOLD 13, SILVER 13, OIL 14, COPPER/NATGAS 3, PLATINUM 2, IRONORE 5, NIKKEI 1, SP500/NAS/Aktien 3, NZD-Anleihen 10
+  - **Zweite Ursache, auch nach 850:** Lauf vor Handelsbeginn bekommt den Vortagsbalken, datiert ihn auf heute. SP500 01.12. (o 7368,47) stand nirgends: Zeile 01.12. = Kopie 30.11., die echte Sitzung lag am 02.12. 04:38 UTC unter dem 02.12. und wurde überschrieben
+  - Feiertage als Kopie: NIKKEI 23.11. (Japan), SP500/Aktien 26.11. (Thanksgiving); CME-Futures: Thanksgiving-Handel gehört zum Freitag
+  - **Weg:** `tools/sitzung-rekonstruieren.cjs` baut jede OHLC-Reihe aus 322 Workflow-Commits neu auf (Schnappschuss = neu geschriebene Zeile, Zeit = Commit). Gleiche Eröffnung = gleiche Sitzung, Datum = Börsen-Regel. Rückfall auf einen älteren Balken = Fehllieferung (NIKKEI 23.11.)
+  - Börsen-Regel dauerhaft in `tools/sitzung.cjs` (`{boerse:true}`): vor Handelsbeginn → Vortag, SGX-Abend ab 21:00 → Folgetag, CME-Feiertage, derselbe Balken aktualisiert die vorige Zeile. Workflow-Schritte Preise + Anleihen umgestellt
+  - **Nachher:** 0 Kopien, 0 Feiertagszeilen, verlorene Sitzungen zurück (SP500 01.12., GOLD 24.11. + 30.11. …), Median |Eröffnung − Vortagsschluss| ab 20.11. 0,000 % für FX/Metalle/CME/Krypto (vorher EUR 0,117 %, GOLD 1,605 %, BTC 0,099 %)
+  - Grenzen: Eisenerz 19.11. fehlt (kein Schnappschuss), Eisenerz vor 19.11. alte Nachlade-Zeilen ohne Spanne
+- **Marker:** 150 Einträge in 40 Assets, davon 45 Phasen. Alle Bewegungen aus den korrigierten Kursen gerechnet, Richtung gegen den Bias geprüft
+  - AAPL 1 · AMD 7 · AMZN 4 · AUD 3 · AUYIELD 1 · AVGO 5 · BTC 3 · CAD 10 · CAYIELD 1 · CHF 3 · COPPER 2 · CRWV 6 · DAX 1 · EUR 1 · GBP 2 · GBYIELD 3 · GOLD 4 · GOOGL 4 · INTC 6 · JPY 2 · JPYIELD 1 · META 5 · MSFT 3 · NAS 9 · NATGAS 2 · NIKKEI 2 · NVDA 5 · NZD 3 · NZYIELD 1 · OIL 3 · ORCL 6 · PLATINUM 1 · PLTR 3 · RUSSELL 5 · SILVER 4 · SOL 3 · SP500 9 · TSLA 4 · USD 7 · USYIELD 5
+  - FX neu auf dem **Korb** gewählt (vorher teils USD-Paar-Tage): USD/CHF/JPY/AUD/GBP zu Phasen zusammengefasst, EUR 30.11. und JPY 11.11. entfernt (Korb-Bewegung zu klein)
+  - **Ohne Marker (kein Beleg gefunden):** DEYIELD, CHYIELD, IRONORE, ETH (keine Reihe im Chart); einzelne große Tage ohne belegte Ursache bewusst leer (z. B. NATGAS 24.11. +14,6 %, GOOGL 30.11. +7,3 %)
+- **Phasen:** `bis` in `chart_events.json` → `pm.bis` → eine Klammer im großen Chart (`js/grosschart.js`), Stichpunkt „Period: …“. Klammer = Hindernis in `kaestenAnordnen`
+- **Anordnung schmal (390 px, 1Y) — gemessen:** Chartfläche 206 px, 9 SP500-Marker auf ~40 px. 10 Befunde: Kästen übereinander (SP500, NVDA, RUSSELL, MSFT), Kasten auf Kerzen, Striche unter Kästen
+  - Ursache 1: die letzten Kerzen liegen unter der Legende (x 10–188, y 8–64). Jeder Strich von dort „schnitt“ die Legende → kein Platz, Notlage „Punkt über der Kerze“ legte Punkte aufeinander (MSFT 11-04/11-05: x 168/169, y −1/1)
+  - Fix: Legende sperrt nur Kästen, nicht Striche · passt nicht jeder Kasten, wird der Chart neu angeordnet, alle Marker als Punkte (Tipp klappt auf) · Notlage sucht einen freien Platz nach oben und unten
+- **Wächter:** `check/sitzungstag.js` A+/B+/D (Gegenprobe mit Stand vor 856: 66 Befunde) · `check/chartmarker.js` G (Klammer frei von Kerzen + Kästen, alle Marker-Assets 3M/1Y × 1180/390 px; Gegenprobe: Klammer in die Kerzen → rot)
+
+## 2026-12-06 — Nachrecherche: 22 weitere Marker für große Bewegungen ohne Ursache (VERSION-CHECK-857)
+- **Nutzer:** *„Zu den Sachen, wo du keine Daten jetzt gefunden hast und auch keine Marke hast, recherchiere da nochmal genauer … Es gibt immer Begründungen.“*
+- **Auswahl gemessen:** je Asset Tagesbewegung ≥ 3× Median |Bewegung| seit 01.08., 21.10.–05.12., nicht von einem Marker/einer Phase abgedeckt; Wochenendzeilen der Renditen (App blendet sie aus) nicht mitgezählt → 37 Tage in 19 Assets
+- **Neu belegt (22):** NATGAS 24.11. (Kältewelle + Eindeckungen vor Dez-Verfall) · GOOGL 30.11. (Jefferies) · PLTR 01.12. (Bernstein/Stifel) · GOLD/SILVER/PLATINUM 30.10. (Fed-Zinserhöhungswetten, BIP 3,4 %) · PLATINUM 04.11. · BTC 22.10./29.10./04.11. · SOL 29.10. + Phase 08.–10.11. · COPPER 27.11. · EUR 23.11. (Flash-PMI) · JPY 05.11. (BoJ-Protokoll) · CHF 23.10. · IRONORE Phase 11.–17.11. + 02.12. · AUYIELD 23.10. · DEYIELD 10.11. · JPYIELD 06.11. · CAYIELD 04.12.
+  - Richtung jeder Bewegung gegen den Bias geprüft: alle passend
+- **Weiter ohne Marker (kein datierter Beleg für genau diesen Tag):** CHF 02.11. (Schweizer CPI kam erst am 03.11.) · JPY 24.11./01.12. · CHYIELD 22.10./20.11./01.12. · CAYIELD 22.10./20.11./01.12. · DEYIELD 20.11./04.12. · JPYIELD 23.10./04.11./25.11. · AUYIELD 13.11. · NZYIELD 02.11. · IRONORE 02.–05.11.
+- **Auffällig in den Renditedaten (nicht geändert, Beleg unvollständig):**
+  - JPY 10Y: TradingView-Schluss 24.11. = 2,722 %, ADB „close of Nov 24“ = 2,732 % (−6,8 bp); die Datei (MoF-Reihe) hat 2,781 am 24.11. und 2,713 (−6,8 bp) am 25.11. → MoF-Zeile womöglich einen Handelstag zu spät. Am 06.11. passt sie dagegen zum Tag
+  - CAD 10Y: BoC-Zeile 19.10. 3,93 %, laut Trading Economics war 3,90 % am 23.10. das Zweiwochenhoch
+  - EUR: ECB-AAA-Kurve ≠ Bund (TradingView-Tageswert vs. ECB im Median −2,3 bp 10Y / +3,5 bp 2Y)
+  - mof.go.jp und bankofcanada.ca sind aus der Sitzung gesperrt → Prüfung per Sonden-Workflow nötig
+- **Nachtrag 857 — Reparatur von 856 war überschrieben (gemessen):** Workflow-Lauf `93f947c1` (05.12. 23:46 UTC) startete vor dem Push von 856, kollidierte beim Push und gewann den Konflikt mit seiner alten `price_data.json` (Regel „eigene Fassung gewinnt“) → RUSSELL u. a. wieder mit 26.11. (Feiertag) und Wochenend-Kopien 28./29.11., `sitzungstag` 60 Befunde
+  - Wurzel: Konfliktregel im Commit-Schritt. Neu: stammt die letzte Änderung der Datei auf `main` nicht vom Workflow, gewinnt `main`; die frischen Zeilen holt der nächste Lauf
+  - Daten neu aufgebaut; `tools/sitzung-rekonstruieren.cjs` überspringt Commits, die > 2 Zeilen älter als 6 Tage ändern (Zurückschreiben, kein Schnappschuss). Ergebnis bis 02.12. identisch mit 856, Preise + Anleihen
+  - Wächter `check/sitzungstag.js` E (Gegenprobe: alte Regel → rot)
+
+## 2026-12-06 — VERSION-CHECK-858: Seiten-Symbol im Kopf, 5 Varianten zum Umschalten (Prototyp)
 
 Nutzer zu den Kopf-Varianten A–E (855): *„Ich finde keins von diesen 5 Designs wirklich gut, außer eins, wo dann auch so
 ein … Icon ist … Gib mir mal auch dazu wieder 5 verschiedene Vorschläge, wie man dieses Symbol umsetzen kann … künstlerisch“*.

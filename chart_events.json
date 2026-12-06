@@ -1,222 +1,178 @@
 {
- "v": 1,
- "stand": "2026-12-02",
- "regel": "Jeder Marker nennt Nachrichten der Waehrung SELBST - kein Paar-Vergleich, keine Fremd-Ursachen (Nutzer 2026-12-02)",
+ "v": 2,
+ "stand": "2026-12-06",
+ "regel": "Jeder Marker nennt Nachrichten des Assets SELBST - kein Paar-Vergleich (Nutzer 2026-12-02). Gleicher Treiber ueber mehrere Tage = EIN Marker mit bis (Phase, Nutzer 2026-12-05). Bewegung aus den nach Sitzung korrigierten Kursen (854).",
  "events": [
   {
-   "id": "ce_USD_2026-11-04",
-   "a": "USD",
+   "id": "ce_AAPL_2026-11-04",
+   "a": "AAPL",
    "d": "2026-11-04",
-   "b": "bear",
-   "t": "Democrats win Congress → USD to 1-month low",
+   "b": "bull",
+   "t": "Record Sept-quarter revenue + midterm relief → record high",
    "p": [
-    "Dollar index lowest since Sep 30"
+    "Move +5.3%",
+    "+5.3% on ~2× volume"
    ],
-   "src": "Vantage Markets / EBC, Nov 4"
+   "src": "Gotrade / Stocktwits, Nov 4"
   },
   {
-   "id": "ce_USD_2026-11-06",
-   "a": "USD",
+   "id": "ce_AMD_2026-10-22",
+   "a": "AMD",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -8.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_AMD_2026-10-30",
+   "a": "AMD",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel's weak outlook drags AMD",
+   "p": [
+    "Move -10.9%",
+    "AMD −7%+ after Intel guidance"
+   ],
+   "src": "SiliconAngle / Barchart, Oct 30"
+  },
+  {
+   "id": "ce_AMD_2026-11-05",
+   "a": "AMD",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -17.3%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_AMD_2026-11-06",
+   "a": "AMD",
    "d": "2026-11-06",
+   "bis": "2026-11-12",
    "b": "bull",
-   "t": "Strong payrolls → broad USD rally",
+   "t": "Chip rebound after the rout",
    "p": [
-    "Oct NFP +165k, well above forecast",
-    "Treasury yields up"
+    "Move +44.7%",
+    "Brokers call AI rout overdone"
    ],
-   "src": "CNBC / FXStreet, Nov 6"
+   "src": "Reuters via Univest / AP, Nov 6–12"
   },
   {
-   "id": "ce_USD_2026-11-09",
-   "a": "USD",
-   "d": "2026-11-09",
+   "id": "ce_AMD_2026-11-19",
+   "a": "AMD",
+   "d": "2026-11-19",
+   "bis": "2026-11-20",
    "b": "bear",
-   "t": "Profit-taking after payroll rally → USD dips",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
    "p": [
-    "Dollar index −0.5%"
+    "Move -19.9%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
    ],
-   "src": "FXStreet, Nov 9"
+   "src": "AP / Kotak Neo, Nov 13–20"
   },
   {
-   "id": "ce_USD_2026-11-10",
-   "a": "USD",
-   "d": "2026-11-10",
-   "b": "bull",
-   "t": "Hot CPI + hawkish Fed talk → rally",
-   "p": [
-    "Oct CPI +0.4% m/m vs 0.3% fc",
-    "Goolsbee: CPI \"borderline disturbing\"",
-    "Goldman adds another Fed hike"
-   ],
-   "src": "CBS News / Bloomberg / Yahoo Finance, Nov 10–11"
-  },
-  {
-   "id": "ce_USD_2026-11-23",
-   "a": "USD",
+   "id": "ce_AMD_2026-11-23",
+   "a": "AMD",
    "d": "2026-11-23",
    "b": "bull",
-   "t": "Williams: act \"over time\" on inflation → hike bets",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
    "p": [
-    "Dec 9 hike priced as base case"
+    "Move +6.8%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
    ],
-   "src": "Reuters / Bloomberg, Nov 23"
+   "src": "Crypto Briefing / Trefis, Nov 23"
   },
   {
-   "id": "ce_USD_2026-11-24",
-   "a": "USD",
-   "d": "2026-11-24",
+   "id": "ce_AMD_2026-12-04",
+   "a": "AMD",
+   "d": "2026-12-04",
    "b": "bear",
-   "t": "New tariff threat + stock slide → USD slips",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
    "p": [
-    "Stocks fall as Trump turns to fresh tariffs",
-    "Treasuries rally on cheaper oil"
+    "Move -8.0%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)",
+    "AMD −8%"
    ],
-   "src": "ForexLive / Bloomberg, Nov 24"
+   "src": "Forbes / Yahoo Finance, Dec 4"
   },
   {
-   "id": "ce_USD_2026-11-30",
-   "a": "USD",
-   "d": "2026-11-30",
-   "b": "bull",
-   "t": "Fed hike bets → USD near 21-month high",
-   "p": [
-    "Dec 9 hike expected",
-    "2Y yield ~4.75%"
-   ],
-   "src": "Forbes / TMGM, Nov 30"
-  },
-  {
-   "id": "ce_EUR_2026-11-24",
-   "a": "EUR",
-   "d": "2026-11-24",
-   "b": "bull",
-   "t": "ECB hawks → EUR rebounds",
-   "p": [
-    "Simkus: \"prudent\" to hike as inflation broadens"
-   ],
-   "src": "Bloomberg, Nov 24"
-  },
-  {
-   "id": "ce_EUR_2026-11-30",
-   "a": "EUR",
-   "d": "2026-11-30",
-   "b": "bear",
-   "t": "German inflation slows → ECB hike bets ease",
-   "p": [
-    "German CPI cools in November"
-   ],
-   "src": "Bloomberg / Reuters, Nov 30"
-  },
-  {
-   "id": "ce_GBP_2026-10-20",
-   "a": "GBP",
-   "d": "2026-10-20",
-   "b": "bull",
-   "t": "Strong UK jobs data → BoE hike bets",
-   "p": [
-    "Case for a November BoE hike firms"
-   ],
-   "src": "Exchange Rates UK, Oct 20"
-  },
-  {
-   "id": "ce_GBP_2026-11-18",
-   "a": "GBP",
-   "d": "2026-11-18",
-   "b": "bear",
-   "t": "Softer UK CPI → BoE hike bets cut",
-   "p": [
-    "Dec BoE hike odds down to ~80%"
-   ],
-   "src": "Bloomberg / economies.com, Nov 18"
-  },
-  {
-   "id": "ce_JPY_2026-10-22",
-   "a": "JPY",
+   "id": "ce_AMZN_2026-10-22",
+   "a": "AMZN",
    "d": "2026-10-22",
-   "b": "bull",
-   "t": "AI earnings jitters + Mideast risk → haven yen bid",
-   "p": [
-    "Yen strongest in ~3 weeks",
-    "Risk aversion across markets"
-   ],
-   "src": "Bloomberg / StoneX, Oct 22"
-  },
-  {
-   "id": "ce_JPY_2026-11-11",
-   "a": "JPY",
-   "d": "2026-11-11",
    "b": "bear",
-   "t": "Yen sell-off → Tokyo intervention warnings",
+   "t": "AI spending fears → tech sell-off",
    "p": [
-    "Katayama: will coordinate on one-sided moves",
-    "No intervention confirmed"
+    "Move -4.6%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
    ],
-   "src": "TMGM / forextraders.com, Nov 11–13"
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
   },
   {
-   "id": "ce_JPY_2026-11-20",
-   "a": "JPY",
-   "d": "2026-11-20",
+   "id": "ce_AMZN_2026-11-04",
+   "a": "AMZN",
+   "d": "2026-11-04",
    "b": "bull",
-   "t": "Global equity sell-off → safe-haven yen rally",
+   "t": "Democrats win Congress → relief rally",
    "p": [
-    "Nikkei & Kospi −5%, VIX > 30",
-    "Yen carry trades unwind"
+    "Move +6.1%",
+    "Political uncertainty eases",
+    "Lower oil + Treasury yields",
+    "Amazon named among the biggest winners"
    ],
-   "src": "FXStreet / FinScans, Nov 20"
+   "src": "Stocktwits / IndMoney / Pandaforecast, Nov 4"
   },
   {
-   "id": "ce_CHF_2026-10-22",
-   "a": "CHF",
-   "d": "2026-10-22",
-   "b": "bull",
-   "t": "AI earnings jitters + Mideast risk → haven franc bid",
-   "p": [
-    "Risk aversion across markets"
-   ],
-   "src": "StoneX / Bloomberg, Oct 22"
-  },
-  {
-   "id": "ce_CHF_2026-11-20",
-   "a": "CHF",
-   "d": "2026-11-20",
-   "b": "bull",
-   "t": "Global equity sell-off → haven franc bid",
-   "p": [
-    "Tech rout, VIX > 30"
-   ],
-   "src": "Yahoo Finance / briefs.co, Nov 20"
-  },
-  {
-   "id": "ce_CHF_2026-11-24",
-   "a": "CHF",
-   "d": "2026-11-24",
-   "b": "bull",
-   "t": "AI stock rout → franc surges for days",
-   "p": [
-    "Carry trades unwind, SNB rate bets shift",
-    "Franc strong despite new US tariff list"
-   ],
-   "src": "StoneX / Vantage Markets, Nov 24–26"
-  },
-  {
-   "id": "ce_CHF_2026-11-30",
-   "a": "CHF",
-   "d": "2026-11-30",
+   "id": "ce_AMZN_2026-11-16",
+   "a": "AMZN",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
    "b": "bear",
-   "t": "Swiss Q3 GDP contracts → franc weakens",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
    "p": [
-    "GDP misses estimates"
+    "Move -7.4%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
    ],
-   "src": "FXStreet / ForexLive, Nov 30"
+   "src": "AP / Kotak Neo, Nov 13–20"
   },
   {
-   "id": "ce_AUD_2026-11-03",
+   "id": "ce_AMZN_2026-11-27",
+   "a": "AMZN",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "Black Friday kicks off holiday shopping → Amazon +4%",
+   "p": [
+    "Move +4.0%",
+    "AI-linked stocks rebound"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  },
+  {
+   "id": "ce_AUD_2026-11-02",
    "a": "AUD",
-   "d": "2026-11-03",
+   "d": "2026-11-02",
+   "bis": "2026-11-06",
    "b": "bear",
    "t": "Cautious RBA hike → AUD sell-off for days",
    "p": [
+    "Basket -1.93%",
     "Hike to 4.85%, 6–3 vote",
     "Tightening pledge dropped"
    ],
@@ -226,9 +182,11 @@
    "id": "ce_AUD_2026-11-19",
    "a": "AUD",
    "d": "2026-11-19",
+   "bis": "2026-11-20",
    "b": "bear",
    "t": "Jobs −43.5k → RBA peak-rate fears",
    "p": [
+    "Basket -1.38%",
     "Unemployment 4.9%",
     "Markets see end of RBA hikes"
    ],
@@ -238,47 +196,193 @@
    "id": "ce_AUD_2026-12-01",
    "a": "AUD",
    "d": "2026-12-01",
+   "bis": "2026-12-02",
    "b": "bull",
    "t": "Equities + commodities rebound → AUD bounces",
    "p": [
+    "Basket +0.71%",
     "Relief rally after worst month since 2022"
    ],
    "src": "FXStreet / TMGM, Dec 1"
   },
   {
-   "id": "ce_NZD_2026-10-28",
-   "a": "NZD",
-   "d": "2026-10-28",
+   "id": "ce_AUYIELD_2026-10-23",
+   "a": "AUYIELD",
+   "d": "2026-10-23",
    "b": "bear",
-   "t": "RBNZ surprise hold → NZD slumps",
+   "t": "Global tech sell-off → haven bid for bonds",
    "p": [
-    "OCR kept at 2.75% vs ~90% hike priced",
-    "4–3 vote"
+    "Yield -9 bp",
+    "10Y below 5.2%, 7-week low",
+    "Nov RBA hike odds 64%"
    ],
-   "src": "XTB / FXStreet, Oct 28"
+   "src": "Trading Economics, Oct 23"
   },
   {
-   "id": "ce_NZD_2026-11-09",
-   "a": "NZD",
+   "id": "ce_AUYIELD_2026-11-19",
+   "a": "AUYIELD",
+   "d": "2026-11-19",
+   "b": "bear",
+   "t": "Jobs −43.5k → RBA peak-rate fears",
+   "p": [
+    "Yield -11 bp",
+    "Unemployment 4.9%"
+   ],
+   "src": "Bloomberg / FXStreet / StoneX, Nov 19"
+  },
+  {
+   "id": "ce_AVGO_2026-10-30",
+   "a": "AVGO",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -5.5%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_AVGO_2026-11-05",
+   "a": "AVGO",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -10.4%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%",
+    "Broadcom −10.4%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_AVGO_2026-11-09",
+   "a": "AVGO",
    "d": "2026-11-09",
+   "bis": "2026-11-12",
    "b": "bull",
-   "t": "National leads after election → NZD up",
+   "t": "Chip rebound after the rout → best day in a year",
    "p": [
-    "Political uncertainty eases"
+    "Move +24.1%",
+    "Nov 9: +8.8%, back above $1.5tn",
+    "No company news"
    ],
-   "src": "Bloomberg, Nov 8–9"
+   "src": "Gotrade / 247wallst / Trefis, Nov 9–12"
   },
   {
-   "id": "ce_NZD_2026-11-30",
-   "a": "NZD",
-   "d": "2026-11-30",
+   "id": "ce_AVGO_2026-11-16",
+   "a": "AVGO",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
    "b": "bear",
-   "t": "Low RBNZ rate + tech rout → NZD slides further",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
    "p": [
-    "OCR 2.75%, lowest rate among peers",
-    "Risk-off in equities hits the kiwi"
+    "Move -12.3%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
    ],
-   "src": "TMGM / Trading Economics / 1News, Nov 23–30"
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_AVGO_2026-12-04",
+   "a": "AVGO",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -7.8%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)",
+    "Broadcom −7.8%"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_BTC_2026-10-22",
+   "a": "BTC",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "Tech sell-off spreads → bitcoin below $82k",
+   "p": [
+    "Move -3.2%",
+    "Meta/Tesla earnings revive AI-spending worries",
+    "Spot BTC ETFs: −$635.6m outflows"
+   ],
+   "src": "The Block / economies.com, Oct 22"
+  },
+  {
+   "id": "ce_BTC_2026-10-29",
+   "a": "BTC",
+   "d": "2026-10-29",
+   "b": "bear",
+   "t": "Big Tech earnings + Fed decision → bitcoin below $80k",
+   "p": [
+    "Move -4.3%",
+    "Broad risk-off tape",
+    "On track for worst October since 2014"
+   ],
+   "src": "Mitrade / Cointelegraph / KuCoin, Oct 29"
+  },
+  {
+   "id": "ce_BTC_2026-11-04",
+   "a": "BTC",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → bitcoin back to $80k",
+   "p": [
+    "Move +4.0%",
+    "Less election uncertainty",
+    "US stocks rally on the result"
+   ],
+   "src": "Cointelegraph / Forklog, Nov 4"
+  },
+  {
+   "id": "ce_BTC_2026-11-05",
+   "a": "BTC",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Tech stock sell-off drags crypto lower",
+   "p": [
+    "Move -5.5%",
+    "Bitcoin below $76k",
+    "> $950m of long positions liquidated",
+    "ETH, SOL, DOGE −6%+"
+   ],
+   "src": "Bitcoin.com News / Stocktwits, Nov 5"
+  },
+  {
+   "id": "ce_BTC_2026-11-12",
+   "a": "BTC",
+   "d": "2026-11-12",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "Fed hike bets + ETF outflows + Binance hack → crypto slide",
+   "p": [
+    "Move -20.4%",
+    "Fear & Greed index 13 (extreme fear)",
+    "Bitcoin below $60k by Nov 20"
+   ],
+   "src": "Crypto Briefing / AlphaMaven, Nov 14–20"
+  },
+  {
+   "id": "ce_BTC_2026-12-02",
+   "a": "BTC",
+   "d": "2026-12-02",
+   "bis": "2026-12-05",
+   "b": "bear",
+   "t": "NSA quantum advisory + liquidations → crypto crash",
+   "p": [
+    "Move -26.9%",
+    "Bitcoin lowest since Aug 2024",
+    "≈ $1.8bn liquidated in 24h",
+    "Stronger USD + hike bets"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 3"
   },
   {
    "id": "ce_CAD_2026-10-16",
@@ -287,6 +391,7 @@
    "b": "bull",
    "t": "Oil surge + BoC hike bets → CAD rally begins",
    "p": [
+    "Basket +0.09%",
     "Brent > $110 on Middle East supply fears",
     "WTI +10% in the week",
     "Markets price an October BoC hike"
@@ -300,6 +405,7 @@
    "b": "bull",
    "t": "CPI 3.1% (Sep) → BoC hike bets firm",
    "p": [
+    "Basket +0.08%",
     "Headline up from 3.0%, driven by fuel",
     "Core measures eased"
    ],
@@ -312,6 +418,7 @@
    "b": "bull",
    "t": "BoC hikes to 2.5% (first since 2023) → CAD up",
    "p": [
+    "Basket +0.40%",
     "2027 inflation forecast raised to 3.1%",
     "Economists: not the last hike"
    ],
@@ -324,6 +431,7 @@
    "b": "bear",
    "t": "Weak jobs report → BoC hike bets fade",
    "p": [
+    "Basket -0.15%",
     "Jobs −4.7k vs +15k fc",
     "Unemployment 6.7%, 6-month high",
     "Private sector −53k"
@@ -337,6 +445,7 @@
    "b": "bear",
    "t": "Oil slides from its peak → CAD sell-off",
    "p": [
+    "Basket -0.56%",
     "Crude at lowest since August",
     "Brent from $111 toward $90 in November"
    ],
@@ -349,6 +458,7 @@
    "b": "bull",
    "t": "BoC minutes: more hikes may be needed → CAD recovers",
    "p": [
+    "Basket +0.05%",
     "Governing Council: decisions meeting by meeting"
    ],
    "src": "Bank of Canada / BNN Bloomberg, Nov 10"
@@ -360,6 +470,7 @@
    "b": "bull",
    "t": "Macklem warns on sticky inflation → Dec hike bets",
    "p": [
+    "Basket +0.28%",
     "Dec hike odds ~80% from 65%",
     "CAD best day since August"
    ],
@@ -372,6 +483,7 @@
    "b": "bull",
    "t": "Banks call a December hike → CAD extends rally",
    "p": [
+    "Basket +0.29%",
     "Nomura + all Big Six banks now see a Dec hike"
    ],
    "src": "marketscreener / Bloomberg, Nov 25–26"
@@ -383,6 +495,7 @@
    "b": "bull",
    "t": "Q3 GDP 2.2% beats 1.5% fc → CAD outperforms",
    "p": [
+    "Basket +0.18%",
     "Government + business spending lead",
     "Dec hike priced ~85%"
    ],
@@ -395,10 +508,1808 @@
    "b": "bull",
    "t": "Oil rebounds on Hormuz attacks + hike bets → CAD jumps",
    "p": [
+    "Basket +0.28%",
     "Brent > $95, +10% from last week low",
     "Dec 9 hike priced ~90%"
    ],
    "src": "FXStreet / iux24, Dec 2"
+  },
+  {
+   "id": "ce_CAYIELD_2026-11-10",
+   "a": "CAYIELD",
+   "d": "2026-11-10",
+   "b": "bull",
+   "t": "BoC minutes: more hikes may be needed",
+   "p": [
+    "Yield +9 bp",
+    "Decisions meeting by meeting"
+   ],
+   "src": "Bank of Canada / BNN Bloomberg, Nov 10"
+  },
+  {
+   "id": "ce_CAYIELD_2026-12-04",
+   "a": "CAYIELD",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Yields track Treasuries lower after weak US payrolls",
+   "p": [
+    "Yield -9 bp",
+    "Canada added 23,900 jobs, unemployment 6.4%",
+    "10Y −7.2 bp to 3.775%"
+   ],
+   "src": "Reuters via Kitco, Dec 4"
+  },
+  {
+   "id": "ce_CHF_2026-10-22",
+   "a": "CHF",
+   "d": "2026-10-22",
+   "b": "bull",
+   "t": "AI earnings jitters + Mideast risk → haven franc bid",
+   "p": [
+    "Basket +0.39%",
+    "Risk aversion across markets"
+   ],
+   "src": "StoneX / Bloomberg, Oct 22"
+  },
+  {
+   "id": "ce_CHF_2026-10-23",
+   "a": "CHF",
+   "d": "2026-10-23",
+   "b": "bear",
+   "t": "Haven bid fades → franc retreats",
+   "p": [
+    "Basket -0.57%",
+    "Markets turn to next week's Fed decision",
+    "Wide rate gap: SNB at 0%"
+   ],
+   "src": "FXStreet via Mitrade, Oct 23"
+  },
+  {
+   "id": "ce_CHF_2026-11-19",
+   "a": "CHF",
+   "d": "2026-11-19",
+   "bis": "2026-11-25",
+   "b": "bull",
+   "t": "AI stock rout → haven franc bid for days",
+   "p": [
+    "Basket +1.59%",
+    "Nov 20: tech rout, VIX > 30",
+    "Carry trades unwind",
+    "Franc strong despite new US tariff list"
+   ],
+   "src": "Yahoo Finance / StoneX / Vantage Markets, Nov 20–26"
+  },
+  {
+   "id": "ce_CHF_2026-11-30",
+   "a": "CHF",
+   "d": "2026-11-30",
+   "bis": "2026-12-02",
+   "b": "bear",
+   "t": "Swiss Q3 GDP contracts → franc weakens",
+   "p": [
+    "Basket -1.13%",
+    "GDP misses estimates"
+   ],
+   "src": "FXStreet / ForexLive, Nov 30"
+  },
+  {
+   "id": "ce_COPPER_2026-11-12",
+   "a": "COPPER",
+   "d": "2026-11-12",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI unwind + strong USD → copper to 7-month low",
+   "p": [
+    "Move -12.6%",
+    "Nov 18: LME −4.6%, steepest in 8 months",
+    "Fund selling; China premiums at record"
+   ],
+   "src": "Latin Times / Crux Investor, Nov 12–20"
+  },
+  {
+   "id": "ce_COPPER_2026-11-24",
+   "a": "COPPER",
+   "d": "2026-11-24",
+   "b": "bear",
+   "t": "AI roller coaster → copper slumps again",
+   "p": [
+    "Move -3.9%",
+    "Physical supply still tight"
+   ],
+   "src": "Morningstar / Dow Jones, Nov 25"
+  },
+  {
+   "id": "ce_COPPER_2026-11-27",
+   "a": "COPPER",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "China profits + stock support pledge → best day since January",
+   "p": [
+    "Move +4.2%",
+    "China Oct industrial profits +20.1% y/y",
+    "Beijing pledges stock market support",
+    "LME intraday +6.5%"
+   ],
+   "src": "XTB / Trading Economics / Crux Investor, Nov 27"
+  },
+  {
+   "id": "ce_CRWV_2026-10-22",
+   "a": "CRWV",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -10.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_CRWV_2026-10-29",
+   "a": "CRWV",
+   "d": "2026-10-29",
+   "bis": "2026-11-05",
+   "b": "bear",
+   "t": "AI, rate + debt worries → CoreWeave −42% in a month",
+   "p": [
+    "Move -31.7%",
+    "AI-spending doubts",
+    "Higher rates weigh on a debt-funded build-out"
+   ],
+   "src": "investingLive / IBTimes AU, Nov 10–11"
+  },
+  {
+   "id": "ce_CRWV_2026-11-11",
+   "a": "CRWV",
+   "d": "2026-11-11",
+   "b": "bull",
+   "t": "Q3 beat + guidance raised → +24.7%",
+   "p": [
+    "Move +24.7%",
+    "Revenue $3.66bn, +168%",
+    "FY guide $13.0–13.3bn",
+    "Backlog $132.5bn"
+   ],
+   "src": "247wallst / allinvestview / last10k, Nov 10–11"
+  },
+  {
+   "id": "ce_CRWV_2026-11-12",
+   "a": "CRWV",
+   "d": "2026-11-12",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -35.0%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_CRWV_2026-11-23",
+   "a": "CRWV",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +22.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_CRWV_2026-12-04",
+   "a": "CRWV",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -12.2%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_DAX_2026-11-20",
+   "a": "DAX",
+   "d": "2026-11-20",
+   "b": "bear",
+   "t": "Global tech sell-off → European stocks slide",
+   "p": [
+    "Move -2.6%",
+    "STOXX 600 −2%",
+    "Rising-rate worries add pressure"
+   ],
+   "src": "Kotak Neo, Nov 20"
+  },
+  {
+   "id": "ce_DEYIELD_2026-11-10",
+   "a": "DEYIELD",
+   "d": "2026-11-10",
+   "b": "bull",
+   "t": "Hot US CPI + hawkish Fed → Bund yields jump",
+   "p": [
+    "Yield +6 bp",
+    "Fed Governor Waller hawkish",
+    "10Y near 3.28% next day"
+   ],
+   "src": "Trading Economics, Nov 11"
+  },
+  {
+   "id": "ce_EUR_2026-11-23",
+   "a": "EUR",
+   "d": "2026-11-23",
+   "b": "bear",
+   "t": "Eurozone flash PMI slows → euro slides",
+   "p": [
+    "Basket -0.43%",
+    "Composite PMI 54.6 vs 55.9",
+    "Growth slows in manufacturing + services"
+   ],
+   "src": "FXStreet / TradingKey, Nov 23"
+  },
+  {
+   "id": "ce_EUR_2026-11-24",
+   "a": "EUR",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "ECB hawks → EUR rebounds",
+   "p": [
+    "Basket +0.20%",
+    "Simkus: \"prudent\" to hike as inflation broadens"
+   ],
+   "src": "Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_GBP_2026-10-20",
+   "a": "GBP",
+   "d": "2026-10-20",
+   "b": "bull",
+   "t": "Strong UK jobs data → BoE hike bets",
+   "p": [
+    "Basket +0.30%",
+    "Case for a November BoE hike firms"
+   ],
+   "src": "Exchange Rates UK, Oct 20"
+  },
+  {
+   "id": "ce_GBP_2026-11-18",
+   "a": "GBP",
+   "d": "2026-11-18",
+   "bis": "2026-11-19",
+   "b": "bear",
+   "t": "Softer UK CPI → BoE hike bets cut",
+   "p": [
+    "Basket -0.55%",
+    "Dec BoE hike odds down to ~80%"
+   ],
+   "src": "Bloomberg / economies.com, Nov 18"
+  },
+  {
+   "id": "ce_GBYIELD_2026-10-29",
+   "a": "GBYIELD",
+   "d": "2026-10-29",
+   "bis": "2026-11-04",
+   "b": "bear",
+   "t": "Budget keeps fiscal discipline + Treasury rally → gilts rally",
+   "p": [
+    "Yield -19 bp",
+    "10Y at 5.14% on Nov 4, lowest in 2 months"
+   ],
+   "src": "Trading Economics, Oct 28–Nov 4"
+  },
+  {
+   "id": "ce_GBYIELD_2026-11-10",
+   "a": "GBYIELD",
+   "d": "2026-11-10",
+   "bis": "2026-11-17",
+   "b": "bull",
+   "t": "BoE hike bets → gilt yields climb",
+   "p": [
+    "Yield +25 bp",
+    "BoE hiked to 4% on Nov 5",
+    "2Y above 5%, 3-year high"
+   ],
+   "src": "Trading Economics / Morningstar, Nov 13–16"
+  },
+  {
+   "id": "ce_GBYIELD_2026-11-18",
+   "a": "GBYIELD",
+   "d": "2026-11-18",
+   "b": "bear",
+   "t": "Softer UK CPI → BoE hike bets cut",
+   "p": [
+    "Yield -9 bp",
+    "Dec hike odds down to ~80%"
+   ],
+   "src": "Bloomberg / economies.com, Nov 18"
+  },
+  {
+   "id": "ce_GOLD_2026-10-22",
+   "a": "GOLD",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "Oil surge + higher yields revive hike bets → gold slides",
+   "p": [
+    "Move -2.8%",
+    "Spot gold −2.4% to a 3-month low",
+    "Haven bid fails despite stock sell-off",
+    "Below $4,000 on Oct 23"
+   ],
+   "src": "Mitrade / 247wallst / Nation Thailand, Oct 22–23"
+  },
+  {
+   "id": "ce_GOLD_2026-10-30",
+   "a": "GOLD",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Fed hike bets + strong US data → gold below $3,900",
+   "p": [
+    "Move -3.6%",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout",
+    "Lowest since Oct 2025"
+   ],
+   "src": "USAGold / economies.com / Political.org, Oct 30"
+  },
+  {
+   "id": "ce_GOLD_2026-11-04",
+   "a": "GOLD",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → weaker USD, lower yields",
+   "p": [
+    "Move +3.3%",
+    "Gold back above $4,000"
+   ],
+   "src": "Political.org / investingLive, Nov 4"
+  },
+  {
+   "id": "ce_GOLD_2026-11-10",
+   "a": "GOLD",
+   "d": "2026-11-10",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "Hot US CPI + Fed hike bets + strong USD → gold to 14-month low",
+   "p": [
+    "Move -14.6%",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "Nov 12: −3% to a 1-year low",
+    "Nov 18 minutes: almost all see further hikes"
+   ],
+   "src": "Nation Thailand / Reuters / NST, Nov 10–18"
+  },
+  {
+   "id": "ce_GOLD_2026-12-02",
+   "a": "GOLD",
+   "d": "2026-12-02",
+   "bis": "2026-12-04",
+   "b": "bull",
+   "t": "Soft US labor data → gold rebounds",
+   "p": [
+    "Move +5.2%",
+    "Weak services hiring",
+    "Rally despite Dec hike expectations"
+   ],
+   "src": "Kitco, Dec 2–3"
+  },
+  {
+   "id": "ce_GOOGL_2026-10-22",
+   "a": "GOOGL",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -3.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_GOOGL_2026-10-29",
+   "a": "GOOGL",
+   "d": "2026-10-29",
+   "b": "bear",
+   "t": "Q3 EPS miss + negative free cash flow → worst day ever",
+   "p": [
+    "Move -12.6%",
+    "EPS $2.12 vs $3.02 expected",
+    "FCF −$9.1bn; 2026 capex raised to $195–205bn",
+    "≈ $500bn market value lost"
+   ],
+   "src": "Trefis / political.org / Star-Advertiser, Oct 29"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-16",
+   "a": "GOOGL",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -10.3%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-23",
+   "a": "GOOGL",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +6.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-30",
+   "a": "GOOGL",
+   "d": "2026-11-30",
+   "b": "bull",
+   "t": "Jefferies reiterates Buy + AI rebound → best day since July",
+   "p": [
+    "Move +7.3%",
+    "Jefferies: recent weakness = attractive entry",
+    "S&P 500 only +0.7% that day"
+   ],
+   "src": "Trefis / InsiderFinance / aktiencheck, Nov 30"
+  },
+  {
+   "id": "ce_INTC_2026-10-22",
+   "a": "INTC",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -8.0%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_INTC_2026-10-30",
+   "a": "INTC",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Weak Q4 guidance → worst day since 1974",
+   "p": [
+    "Move -28.6%",
+    "Q4 revenue guide $15–16bn vs $17.1bn",
+    "PC slump may last into 2027",
+    "BofA, Roth, Seaport downgrade"
+   ],
+   "src": "SiliconAngle / Finviz / Reuters, Oct 30"
+  },
+  {
+   "id": "ce_INTC_2026-11-05",
+   "a": "INTC",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -10.3%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_INTC_2026-11-20",
+   "a": "INTC",
+   "d": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -8.0%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_INTC_2026-11-23",
+   "a": "INTC",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +16.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_INTC_2026-12-04",
+   "a": "INTC",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -7.2%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_IRONORE_2026-11-11",
+   "a": "IRONORE",
+   "d": "2026-11-11",
+   "bis": "2026-11-17",
+   "b": "bear",
+   "t": "Weak winter steel outlook → iron ore to 4-year low",
+   "p": [
+    "Move -2.1%",
+    "Nov 16: lowest since Nov 2022",
+    "China Oct steel output −6.9% m/m",
+    "Hot-metal output down 6 weeks"
+   ],
+   "src": "Bloomberg / gmk.center / Wisevoter, Nov 16–25"
+  },
+  {
+   "id": "ce_IRONORE_2026-12-02",
+   "a": "IRONORE",
+   "d": "2026-12-02",
+   "b": "bull",
+   "t": "Hot-metal output stabilises → iron ore firmer",
+   "p": [
+    "Move +1.1%",
+    "Dalian I2701 +1.58%",
+    "Mill output steadies at a yearly low"
+   ],
+   "src": "SMM, Dec 2"
+  },
+  {
+   "id": "ce_JPY_2026-10-22",
+   "a": "JPY",
+   "d": "2026-10-22",
+   "b": "bull",
+   "t": "AI earnings jitters + Mideast risk → haven yen bid",
+   "p": [
+    "Basket +0.85%",
+    "Yen strongest in ~3 weeks",
+    "Risk aversion across markets"
+   ],
+   "src": "Bloomberg / StoneX, Oct 22"
+  },
+  {
+   "id": "ce_JPY_2026-11-05",
+   "a": "JPY",
+   "d": "2026-11-05",
+   "b": "bull",
+   "t": "Hawkish BoJ minutes + tech rout → yen outperforms",
+   "p": [
+    "Basket +0.76%",
+    "BoJ: underlying inflation at 2% target",
+    "December hike in play"
+   ],
+   "src": "FXStreet via Mitrade, Nov 5"
+  },
+  {
+   "id": "ce_JPY_2026-11-12",
+   "a": "JPY",
+   "d": "2026-11-12",
+   "bis": "2026-11-20",
+   "b": "bull",
+   "t": "Global equity rout → haven yen bid for days",
+   "p": [
+    "Basket +2.11%",
+    "Nikkei & Kospi −5% on Nov 20, VIX > 30",
+    "Yen carry trades unwind"
+   ],
+   "src": "FXStreet / FinScans, Nov 12–20"
+  },
+  {
+   "id": "ce_JPYIELD_2026-11-06",
+   "a": "JPYIELD",
+   "d": "2026-11-06",
+   "b": "bear",
+   "t": "Global equity sell-off → haven demand for JGBs",
+   "p": [
+    "Yield -11 bp",
+    "10Y at a 4-month low",
+    "−35 bp in four weeks"
+   ],
+   "src": "Trading Economics, Nov 6"
+  },
+  {
+   "id": "ce_JPYIELD_2026-11-09",
+   "a": "JPYIELD",
+   "d": "2026-11-09",
+   "bis": "2026-11-16",
+   "b": "bull",
+   "t": "Hawkish BoJ signals → 10Y JGB toward 2.8%",
+   "p": [
+    "Yield +29 bp",
+    "Wages rising at fastest pace in ~3 decades",
+    "December hike priced in"
+   ],
+   "src": "Trading Economics / RTTNews, Nov 6–16"
+  },
+  {
+   "id": "ce_META_2026-10-22",
+   "a": "META",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "Higher capex + new share class → −7%",
+   "p": [
+    "Move -7.0%",
+    "2026 capex guide $135–145bn",
+    "Free cash flow turns negative"
+   ],
+   "src": "Trefis / Mitrade / Bloomberg Gov, Oct 22"
+  },
+  {
+   "id": "ce_META_2026-11-05",
+   "a": "META",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -4.0%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_META_2026-11-09",
+   "a": "META",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "Oil slide cools inflation worries → rebound",
+   "p": [
+    "Move +5.1%",
+    "Brent −5.8%",
+    "Brokers call last week's AI rout overdone"
+   ],
+   "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "ce_META_2026-11-16",
+   "a": "META",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -12.6%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_META_2026-11-23",
+   "a": "META",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +6.6%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_MSFT_2026-11-04",
+   "a": "MSFT",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → Big Tech rally",
+   "p": [
+    "Move +6.7%",
+    "+6.7% to a 52-week high"
+   ],
+   "src": "Gotrade / IndMoney, Nov 4"
+  },
+  {
+   "id": "ce_MSFT_2026-11-05",
+   "a": "MSFT",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -3.6%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_MSFT_2026-12-04",
+   "a": "MSFT",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -3.7%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_NAS_2026-10-22",
+   "a": "NAS",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -2.9%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_NAS_2026-10-30",
+   "a": "NAS",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -3.5%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_NAS_2026-11-04",
+   "a": "NAS",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → relief rally",
+   "p": [
+    "Move +0.9%",
+    "Political uncertainty eases",
+    "Lower oil + Treasury yields"
+   ],
+   "src": "Stocktwits / IndMoney / Pandaforecast, Nov 4"
+  },
+  {
+   "id": "ce_NAS_2026-11-05",
+   "a": "NAS",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -6.4%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_NAS_2026-11-09",
+   "a": "NAS",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "Oil slide cools inflation worries → rebound",
+   "p": [
+    "Move +3.4%",
+    "Brent −5.8%",
+    "Brokers call last week's AI rout overdone"
+   ],
+   "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "ce_NAS_2026-11-16",
+   "a": "NAS",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -10.4%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_NAS_2026-11-23",
+   "a": "NAS",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +6.9%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_NAS_2026-11-27",
+   "a": "NAS",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "Black Friday: battered AI stocks rebound",
+   "p": [
+    "Move +2.6%",
+    "Best week in over a year for the S&P 500"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  },
+  {
+   "id": "ce_NAS_2026-12-04",
+   "a": "NAS",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -2.6%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_NATGAS_2026-10-19",
+   "a": "NATGAS",
+   "d": "2026-10-19",
+   "bis": "2026-10-26",
+   "b": "bear",
+   "t": "Mild weather forecasts → gas to $2.60",
+   "p": [
+    "Move -16.5%",
+    "Warmer-than-normal early November seen",
+    "Heating demand delayed"
+   ],
+   "src": "AGA Market Indicators, Oct 29"
+  },
+  {
+   "id": "ce_NATGAS_2026-11-09",
+   "a": "NATGAS",
+   "d": "2026-11-09",
+   "bis": "2026-11-10",
+   "b": "bull",
+   "t": "Cold-spell forecasts → gas jumps",
+   "p": [
+    "Move +9.9%",
+    "Highest since Oct 15",
+    "Lower output, record LNG flows"
+   ],
+   "src": "Trading Economics / Business Recorder, Nov 9–10"
+  },
+  {
+   "id": "ce_NATGAS_2026-11-24",
+   "a": "NATGAS",
+   "d": "2026-11-24",
+   "b": "bull",
+   "t": "Interior cold snap + short covering before Dec expiry",
+   "p": [
+    "Move +14.6%",
+    "Lower-48 gas demand 96.9 bcf/d, 8-month high",
+    "Dec Nymex contract expires Nov 25"
+   ],
+   "src": "Barchart via Yahoo Finance, Nov 24"
+  },
+  {
+   "id": "ce_NIKKEI_2026-11-06",
+   "a": "NIKKEI",
+   "d": "2026-11-06",
+   "b": "bear",
+   "t": "Wall Street's AI reversal hits Japan chipmakers",
+   "p": [
+    "Move -6.0%",
+    "Nikkei −6%, 5th straight fall",
+    "SoftBank −20.8%",
+    "Biggest weekly drop since March 2020"
+   ],
+   "src": "RTTNews / investingLive / Trading Economics, Nov 6"
+  },
+  {
+   "id": "ce_NIKKEI_2026-11-20",
+   "a": "NIKKEI",
+   "d": "2026-11-20",
+   "b": "bear",
+   "t": "Tokyo AI stock rout → 5th-largest point drop ever",
+   "p": [
+    "Move -5.1%",
+    "SoftBank + Advantest lead losses",
+    "Japan + Korea −5%"
+   ],
+   "src": "IBTimes AU / Kotak Neo, Nov 20"
+  },
+  {
+   "id": "ce_NVDA_2026-10-22",
+   "a": "NVDA",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -4.4%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_NVDA_2026-10-30",
+   "a": "NVDA",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -4.2%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_NVDA_2026-11-05",
+   "a": "NVDA",
+   "d": "2026-11-05",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI rout + CEO resignation + SEC inquiry → Nvidia slump",
+   "p": [
+    "Move -37.3%",
+    "Nov 5: −9.3% in post-midterm chip crash",
+    "Nov 12: Jensen Huang resigns",
+    "Nov 20: −14% to a 52-week low after SEC inquiry report"
+   ],
+   "src": "IBTimes / Trefis / FourWeekMBA, Nov 5–23"
+  },
+  {
+   "id": "ce_NVDA_2026-11-23",
+   "a": "NVDA",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Board reinstates Jensen Huang as CEO → +31.5%",
+   "p": [
+    "Move +31.5%",
+    "Biggest gain in over two decades",
+    "Rally fades: −6% on Nov 24"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23–24"
+  },
+  {
+   "id": "ce_NVDA_2026-12-04",
+   "a": "NVDA",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Report: Nvidia to delay its 10-Q → −7.8%",
+   "p": [
+    "Move -7.8%",
+    "Weak jobs data adds pressure"
+   ],
+   "src": "Forbes / Semafor via Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_NZD_2026-10-28",
+   "a": "NZD",
+   "d": "2026-10-28",
+   "b": "bear",
+   "t": "RBNZ surprise hold → NZD slumps",
+   "p": [
+    "Basket -1.18%",
+    "OCR kept at 2.75% vs ~90% hike priced",
+    "4–3 vote"
+   ],
+   "src": "XTB / FXStreet, Oct 28"
+  },
+  {
+   "id": "ce_NZD_2026-11-09",
+   "a": "NZD",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "National leads after election → NZD up",
+   "p": [
+    "Basket +1.17%",
+    "Political uncertainty eases"
+   ],
+   "src": "Bloomberg, Nov 8–9"
+  },
+  {
+   "id": "ce_NZD_2026-11-30",
+   "a": "NZD",
+   "d": "2026-11-30",
+   "b": "bear",
+   "t": "Low RBNZ rate + tech rout → NZD slides further",
+   "p": [
+    "Basket -0.40%",
+    "OCR 2.75%, lowest rate among peers",
+    "Risk-off in equities hits the kiwi"
+   ],
+   "src": "TMGM / Trading Economics / 1News, Nov 23–30"
+  },
+  {
+   "id": "ce_NZYIELD_2026-10-28",
+   "a": "NZYIELD",
+   "d": "2026-10-28",
+   "bis": "2026-10-30",
+   "b": "bear",
+   "t": "RBNZ surprise hold → yields slide",
+   "p": [
+    "Yield -14 bp",
+    "OCR kept at 2.75% vs ~90% hike priced",
+    "4–3 vote"
+   ],
+   "src": "XTB / FXStreet, Oct 28"
+  },
+  {
+   "id": "ce_OIL_2026-11-02",
+   "a": "OIL",
+   "d": "2026-11-02",
+   "bis": "2026-11-09",
+   "b": "bear",
+   "t": "Iran peace hopes + Gulf exports recover → oil plunges",
+   "p": [
+    "Move -17.0%",
+    "Nov 4: WTI −$7.97 as midterms lift bets on end of Iran war",
+    "Gulf exports near pre-war levels",
+    "IEA sees Q4 surplus of 1.7 mb/d"
+   ],
+   "src": "Star-Advertiser / Trading Economics / Oilprice.com, Nov 2–10"
+  },
+  {
+   "id": "ce_OIL_2026-11-16",
+   "a": "OIL",
+   "d": "2026-11-16",
+   "bis": "2026-11-23",
+   "b": "bear",
+   "t": "Supply returns → oil slides further",
+   "p": [
+    "Move -9.3%",
+    "Nov 16: Middle East exports recover",
+    "Nov 18: US crude stocks +3.4m bbl",
+    "Nov 23: Libya Sharara line reopens"
+   ],
+   "src": "Nation Thailand, Nov 16–23"
+  },
+  {
+   "id": "ce_OIL_2026-12-01",
+   "a": "OIL",
+   "d": "2026-12-01",
+   "bis": "2026-12-02",
+   "b": "bull",
+   "t": "Attacks on vessels near Hormuz → oil rebounds",
+   "p": [
+    "Move +5.9%",
+    "Brent > $95, +10% from last week low"
+   ],
+   "src": "FXStreet / iux24, Dec 1–2"
+  },
+  {
+   "id": "ce_ORCL_2026-10-28",
+   "a": "ORCL",
+   "d": "2026-10-28",
+   "b": "bull",
+   "t": "Investor day: $225bn 2030 revenue goal → +10.7%",
+   "p": [
+    "Move +10.7%",
+    "FCF target ≥ $30bn for FY2029",
+    "New funding capped at $20bn"
+   ],
+   "src": "Gotrade / investingLive, Oct 28"
+  },
+  {
+   "id": "ce_ORCL_2026-10-30",
+   "a": "ORCL",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -6.4%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_ORCL_2026-11-05",
+   "a": "ORCL",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -6.9%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_ORCL_2026-11-16",
+   "a": "ORCL",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -19.3%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_ORCL_2026-11-23",
+   "a": "ORCL",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +12.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_ORCL_2026-12-04",
+   "a": "ORCL",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -9.4%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)",
+    "Oracle among the biggest decliners"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_PLATINUM_2026-10-30",
+   "a": "PLATINUM",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Tech rout + Fed hike bets → platinum slides with gold",
+   "p": [
+    "Move -3.8%",
+    "Gold to a 1-year low, silver below $50"
+   ],
+   "src": "Political.org, Oct 31"
+  },
+  {
+   "id": "ce_PLATINUM_2026-11-04",
+   "a": "PLATINUM",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → platinum rebounds from 1-year low",
+   "p": [
+    "Move +4.8%",
+    "Futures back above $1,430"
+   ],
+   "src": "Trading Economics, Nov 4"
+  },
+  {
+   "id": "ce_PLATINUM_2026-11-10",
+   "a": "PLATINUM",
+   "d": "2026-11-10",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "Hot US CPI + Fed hike bets → platinum to lowest since Sep 2025",
+   "p": [
+    "Move -16.9%",
+    "Precious metals sold with gold",
+    "Strong USD"
+   ],
+   "src": "Nation Thailand / Reuters, Nov 10–20"
+  },
+  {
+   "id": "ce_PLTR_2026-11-05",
+   "a": "PLTR",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -9.7%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%",
+    "No company news (Trefis)"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_PLTR_2026-11-20",
+   "a": "PLTR",
+   "d": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -6.6%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_PLTR_2026-11-23",
+   "a": "PLTR",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +11.1%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_PLTR_2026-12-01",
+   "a": "PLTR",
+   "d": "2026-12-01",
+   "b": "bull",
+   "t": "Two Buy initiations → +7.2%",
+   "p": [
+    "Move +7.2%",
+    "Bernstein: Outperform, target $274",
+    "Stifel: Buy, target $205",
+    "Other software stocks barely moved"
+   ],
+   "src": "InsiderFinance / Trefis / Motley Fool, Dec 1"
+  },
+  {
+   "id": "ce_RUSSELL_2026-10-30",
+   "a": "RUSSELL",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -1.7%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-05",
+   "a": "RUSSELL",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -4.4%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-09",
+   "a": "RUSSELL",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "Oil slide cools inflation worries → rebound",
+   "p": [
+    "Move +3.1%",
+    "Brent −5.8%",
+    "Brokers call last week's AI rout overdone"
+   ],
+   "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-16",
+   "a": "RUSSELL",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -7.5%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-23",
+   "a": "RUSSELL",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +3.4%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_SILVER_2026-10-22",
+   "a": "SILVER",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "Oil rally fuels inflation fears → silver slides with gold",
+   "p": [
+    "Move -5.7%",
+    "Gold to a 2-month low"
+   ],
+   "src": "economies.com / Mitrade, Oct 22"
+  },
+  {
+   "id": "ce_SILVER_2026-10-30",
+   "a": "SILVER",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Fed hike bets + strong US data → silver below $50",
+   "p": [
+    "Move -5.9%",
+    "First time below $50 in 11 months",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout"
+   ],
+   "src": "USAGold / GoldSilver / Political.org, Oct 30"
+  },
+  {
+   "id": "ce_SILVER_2026-11-04",
+   "a": "SILVER",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → weaker USD lifts metals",
+   "p": [
+    "Move +4.9%",
+    "Dollar + Treasury yields slide"
+   ],
+   "src": "Political.org / Goldinvest, Nov 4"
+  },
+  {
+   "id": "ce_SILVER_2026-11-10",
+   "a": "SILVER",
+   "d": "2026-11-10",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "Hot US CPI + Fed hike bets → silver to lowest since Sep 2025",
+   "p": [
+    "Move -22.8%",
+    "Nov 18 minutes: almost all see further hikes",
+    "Strong USD"
+   ],
+   "src": "Nation Thailand / Reuters, Nov 10–20"
+  },
+  {
+   "id": "ce_SILVER_2026-12-02",
+   "a": "SILVER",
+   "d": "2026-12-02",
+   "bis": "2026-12-04",
+   "b": "bull",
+   "t": "Soft US labor data → silver rallies",
+   "p": [
+    "Move +7.3%",
+    "Silver +3% on Dec 2 and Dec 3",
+    "Gold-silver ratio compresses toward 80"
+   ],
+   "src": "Kitco / USAGold, Dec 2–3"
+  },
+  {
+   "id": "ce_SOL_2026-10-29",
+   "a": "SOL",
+   "d": "2026-10-29",
+   "b": "bear",
+   "t": "Altcoin sell-off + SOL ETF outflows → SOL near $100",
+   "p": [
+    "Move -6.7%",
+    "Largest daily SOL ETF outflow since Dec 2025",
+    "Breaks below its September channel"
+   ],
+   "src": "CoinMarketCap / CoinCentral, Oct 29"
+  },
+  {
+   "id": "ce_SOL_2026-11-05",
+   "a": "SOL",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Tech stock sell-off drags crypto lower",
+   "p": [
+    "Move -6.6%",
+    "Bitcoin below $76k",
+    "> $950m of long positions liquidated",
+    "ETH, SOL, DOGE −6%+"
+   ],
+   "src": "Bitcoin.com News / Stocktwits, Nov 5"
+  },
+  {
+   "id": "ce_SOL_2026-11-08",
+   "a": "SOL",
+   "d": "2026-11-08",
+   "bis": "2026-11-10",
+   "b": "bear",
+   "t": "ETF outflows + crypto sell-off → SOL to 28-day low",
+   "p": [
+    "Move -7.1%",
+    "SOL ETF outflows Nov 6 + Nov 9",
+    "−22.9% in 28 days, RSI ~27"
+   ],
+   "src": "TechFlow / CoinCentral, Nov 6–10"
+  },
+  {
+   "id": "ce_SOL_2026-11-12",
+   "a": "SOL",
+   "d": "2026-11-12",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "Fed hike bets + ETF outflows + Binance hack → crypto slide",
+   "p": [
+    "Move -17.5%",
+    "Fear & Greed index 13 (extreme fear)",
+    "Bitcoin below $60k by Nov 20"
+   ],
+   "src": "Crypto Briefing / AlphaMaven, Nov 14–20"
+  },
+  {
+   "id": "ce_SOL_2026-12-02",
+   "a": "SOL",
+   "d": "2026-12-02",
+   "bis": "2026-12-05",
+   "b": "bear",
+   "t": "NSA quantum advisory + liquidations → crypto crash",
+   "p": [
+    "Move -21.0%",
+    "Bitcoin lowest since Aug 2024",
+    "≈ $1.8bn liquidated in 24h",
+    "Stronger USD + hike bets"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 3"
+  },
+  {
+   "id": "ce_SP500_2026-10-22",
+   "a": "SP500",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -1.2%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_SP500_2026-10-30",
+   "a": "SP500",
+   "d": "2026-10-30",
+   "b": "bear",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -1.8%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_SP500_2026-11-04",
+   "a": "SP500",
+   "d": "2026-11-04",
+   "b": "bull",
+   "t": "Democrats win Congress → relief rally",
+   "p": [
+    "Move +1.6%",
+    "Political uncertainty eases",
+    "Lower oil + Treasury yields"
+   ],
+   "src": "Stocktwits / IndMoney / Pandaforecast, Nov 4"
+  },
+  {
+   "id": "ce_SP500_2026-11-05",
+   "a": "SP500",
+   "d": "2026-11-05",
+   "b": "bear",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -4.4%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_SP500_2026-11-09",
+   "a": "SP500",
+   "d": "2026-11-09",
+   "b": "bull",
+   "t": "Oil slide cools inflation worries → rebound",
+   "p": [
+    "Move +2.3%",
+    "Brent −5.8%",
+    "Brokers call last week's AI rout overdone"
+   ],
+   "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "ce_SP500_2026-11-16",
+   "a": "SP500",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -8.6%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_SP500_2026-11-23",
+   "a": "SP500",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +4.7%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_SP500_2026-11-27",
+   "a": "SP500",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "Black Friday: battered AI stocks rebound",
+   "p": [
+    "Move +1.6%",
+    "Best week in over a year for the S&P 500"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  },
+  {
+   "id": "ce_SP500_2026-12-04",
+   "a": "SP500",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -1.5%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "ce_TSLA_2026-11-04",
+   "a": "TSLA",
+   "d": "2026-11-04",
+   "bis": "2026-11-05",
+   "b": "bear",
+   "t": "Democrats sweep Congress → Tesla −11% over two days",
+   "p": [
+    "Move -13.8%",
+    "SpaceX merger + data-center plans questioned",
+    "Nov 5: −10.8%, the largest fall since July"
+   ],
+   "src": "Gotrade / Trefis / tech-insider, Nov 4–5"
+  },
+  {
+   "id": "ce_TSLA_2026-11-16",
+   "a": "TSLA",
+   "d": "2026-11-16",
+   "bis": "2026-11-20",
+   "b": "bear",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -11.4%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_TSLA_2026-11-23",
+   "a": "TSLA",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +11.5%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_TSLA_2026-11-27",
+   "a": "TSLA",
+   "d": "2026-11-27",
+   "b": "bull",
+   "t": "Black Friday: battered AI stocks rebound",
+   "p": [
+    "Move +5.2%",
+    "Best week in over a year for the S&P 500"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  },
+  {
+   "id": "ce_USD_2026-11-04",
+   "a": "USD",
+   "d": "2026-11-04",
+   "b": "bear",
+   "t": "Democrats win Congress → USD to 1-month low",
+   "p": [
+    "Basket -0.40%",
+    "Dollar index lowest since Sep 30"
+   ],
+   "src": "Vantage Markets / EBC, Nov 4"
+  },
+  {
+   "id": "ce_USD_2026-11-06",
+   "a": "USD",
+   "d": "2026-11-06",
+   "b": "bull",
+   "t": "Strong payrolls → broad USD rally",
+   "p": [
+    "Basket +0.75%",
+    "Oct NFP +165k, well above forecast",
+    "Treasury yields up"
+   ],
+   "src": "CNBC / FXStreet, Nov 6"
+  },
+  {
+   "id": "ce_USD_2026-11-09",
+   "a": "USD",
+   "d": "2026-11-09",
+   "b": "bear",
+   "t": "Profit-taking after payroll rally → USD dips",
+   "p": [
+    "Basket -0.66%",
+    "Dollar index −0.5%"
+   ],
+   "src": "FXStreet, Nov 9"
+  },
+  {
+   "id": "ce_USD_2026-11-10",
+   "a": "USD",
+   "d": "2026-11-10",
+   "bis": "2026-11-19",
+   "b": "bull",
+   "t": "Hot CPI + hawkish Fed → USD up for days",
+   "p": [
+    "Basket +2.48%",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "Goolsbee: CPI \"borderline disturbing\"",
+    "Goldman adds another Fed hike",
+    "Nov 18 minutes: almost all see further hikes"
+   ],
+   "src": "CBS News / Bloomberg / Nation Thailand, Nov 10–18"
+  },
+  {
+   "id": "ce_USD_2026-11-23",
+   "a": "USD",
+   "d": "2026-11-23",
+   "b": "bull",
+   "t": "Williams: act \"over time\" on inflation → hike bets",
+   "p": [
+    "Basket +0.23%",
+    "Dec 9 hike priced as base case"
+   ],
+   "src": "Reuters / Bloomberg, Nov 23"
+  },
+  {
+   "id": "ce_USD_2026-11-24",
+   "a": "USD",
+   "d": "2026-11-24",
+   "b": "bear",
+   "t": "New tariff threat + stock slide → USD slips",
+   "p": [
+    "Basket -0.45%",
+    "Stocks fall as Trump turns to fresh tariffs",
+    "Treasuries rally on cheaper oil"
+   ],
+   "src": "ForexLive / Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_USD_2026-11-30",
+   "a": "USD",
+   "d": "2026-11-30",
+   "bis": "2026-12-03",
+   "b": "bull",
+   "t": "Dec hike bets → USD near 21-month high",
+   "p": [
+    "Basket +0.94%",
+    "Dec 9 hike fully priced",
+    "10Y Treasury back above 5%"
+   ],
+   "src": "Forbes / TMGM / Trading Economics, Nov 30–Dec 3"
+  },
+  {
+   "id": "ce_USYIELD_2026-10-22",
+   "a": "USYIELD",
+   "d": "2026-10-22",
+   "b": "bear",
+   "t": "AI sell-off → Treasuries rally",
+   "p": [
+    "Yield -17 bp",
+    "Largest daily drop until Nov 20"
+   ],
+   "src": "Mitrade / Kotak Neo, Oct 22"
+  },
+  {
+   "id": "ce_USYIELD_2026-11-10",
+   "a": "USYIELD",
+   "d": "2026-11-10",
+   "bis": "2026-11-13",
+   "b": "bull",
+   "t": "Hot CPI → yields surge on hike bets",
+   "p": [
+    "Yield +27 bp",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "2Y +17 bp on Nov 10",
+    "Waller: 50 bp hike on the table"
+   ],
+   "src": "US Treasury / CNN / Yahoo Finance, Nov 10–13"
+  },
+  {
+   "id": "ce_USYIELD_2026-11-20",
+   "a": "USYIELD",
+   "d": "2026-11-20",
+   "b": "bear",
+   "t": "Tech rout → flight into Treasuries",
+   "p": [
+    "Yield -12 bp",
+    "10Y −10 bp to 4.95%"
+   ],
+   "src": "Kotak Neo, Nov 20"
+  },
+  {
+   "id": "ce_USYIELD_2026-12-01",
+   "a": "USYIELD",
+   "d": "2026-12-01",
+   "b": "bull",
+   "t": "Dec Fed + ECB hike bets → 10Y back above 5%",
+   "p": [
+    "Yield +13 bp",
+    "Highest since Nov 19 on Dec 2"
+   ],
+   "src": "Trading Economics / journalarta, Dec 1–2"
+  },
+  {
+   "id": "ce_USYIELD_2026-12-04",
+   "a": "USYIELD",
+   "d": "2026-12-04",
+   "b": "bear",
+   "t": "Payrolls −6k → yields fall",
+   "p": [
+    "Yield -6 bp",
+    "50 bp Dec hike off the table"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
   }
  ]
 }

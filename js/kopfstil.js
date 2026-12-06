@@ -1,7 +1,7 @@
 'use strict';
-// ══ SEITEN-SYMBOL IM KOPF: VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-855/856) ═════════════════════
+// ══ SEITEN-SYMBOL IM KOPF: VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-855/858) ═════════════════════
 // 855: Nutzer 2026-12-04 "Diese Ecke oben links ... gefaellt mir nicht so gut" -> Kopf-Varianten A-E als Schalter.
-// 856: Nutzer 2026-12-06 "keins von diesen 5 Designs wirklich gut, ausser eins, wo dann auch so ein ... Icon ist
+// 858: Nutzer 2026-12-06 "keins von diesen 5 Designs wirklich gut, ausser eins, wo dann auch so ein ... Icon ist
 // ... 5 verschiedene Vorschlaege, wie man dieses Symbol umsetzen kann ... kuenstlerisch" -> Screenshots 1-5 ->
 // "Setz das um ueberall" + "Erst als Umschalter". A-D sind damit raus, nur das Symbol bleibt.
 // PROTOTYP: Schalter als Zeile ueber dem Seitenkopf, gilt fuer jede Seite mit .pg-titel. Wahl nur fuer die Sitzung

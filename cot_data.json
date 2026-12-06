@@ -1,21 +1,15 @@
 {
- "report_date": "2026-11-24",
- "updated": "2026-12-01T00:03:03.884Z",
+ "report_date": "2026-12-01",
+ "updated": "2026-12-04T22:45:25.839Z",
  "symbols": {
   "EUR": {
-   "long": 233159,
-   "short": 356063,
-   "dLong": 3085,
-   "dShort": -16721,
-   "oi": 926089,
-   "dOi": 60057,
+   "long": 237157,
+   "short": 332251,
+   "dLong": 3998,
+   "dShort": -23812,
+   "oi": 914133,
+   "dOi": -11956,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 235442,
-     "short": 186576,
-     "oi": 842424
-    },
     {
      "date": "2026-06-09",
      "long": 219564,
@@ -165,25 +159,25 @@
      "long": 233159,
      "short": 356063,
      "oi": 926089
+    },
+    {
+     "date": "2026-12-01",
+     "long": 237157,
+     "short": 332251,
+     "oi": 914133
     }
    ],
    "contract": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
    "code": "099741"
   },
   "GBP": {
-   "long": 66393,
-   "short": 103006,
-   "dLong": -4606,
-   "dShort": -297,
-   "oi": 258288,
-   "dOi": 24789,
+   "long": 65930,
+   "short": 101945,
+   "dLong": -463,
+   "dShort": -1061,
+   "oi": 281929,
+   "dOi": 23641,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 53687,
-     "short": 105905,
-     "oi": 271147
-    },
     {
      "date": "2026-06-09",
      "long": 45743,
@@ -333,25 +327,25 @@
      "long": 66393,
      "short": 103006,
      "oi": 258288
+    },
+    {
+     "date": "2026-12-01",
+     "long": 65930,
+     "short": 101945,
+     "oi": 281929
     }
    ],
    "contract": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE",
    "code": "096742"
   },
   "JPY": {
-   "long": 272624,
-   "short": 132906,
-   "dLong": 13868,
-   "dShort": -9533,
-   "oi": 477275,
-   "dOi": 86914,
+   "long": 230603,
+   "short": 139988,
+   "dLong": -42021,
+   "dShort": 7082,
+   "oi": 458509,
+   "dOi": -18766,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 114849,
-     "short": 244416,
-     "oi": 505555
-    },
     {
      "date": "2026-06-09",
      "long": 121520,
@@ -501,25 +495,25 @@
      "long": 272624,
      "short": 132906,
      "oi": 477275
+    },
+    {
+     "date": "2026-12-01",
+     "long": 230603,
+     "short": 139988,
+     "oi": 458509
     }
    ],
    "contract": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
    "code": "097741"
   },
   "CHF": {
-   "long": 36148,
-   "short": 40183,
-   "dLong": 2692,
-   "dShort": -1554,
-   "oi": 145682,
-   "dOi": 19272,
+   "long": 25171,
+   "short": 33423,
+   "dLong": -10977,
+   "dShort": -6760,
+   "oi": 138982,
+   "dOi": -6700,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 6245,
-     "short": 39154,
-     "oi": 111432
-    },
     {
      "date": "2026-06-09",
      "long": 7335,
@@ -669,25 +663,25 @@
      "long": 36148,
      "short": 40183,
      "oi": 145682
+    },
+    {
+     "date": "2026-12-01",
+     "long": 25171,
+     "short": 33423,
+     "oi": 138982
     }
    ],
    "contract": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE",
    "code": "092741"
   },
   "CAD": {
-   "long": 111745,
-   "short": 146716,
-   "dLong": 154,
-   "dShort": -9923,
-   "oi": 395468,
-   "dOi": 37282,
+   "long": 70597,
+   "short": 135692,
+   "dLong": -41148,
+   "dShort": -11024,
+   "oi": 353774,
+   "dOi": -41694,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 37723,
-     "short": 131834,
-     "oi": 305869
-    },
     {
      "date": "2026-06-09",
      "long": 37944,
@@ -837,25 +831,25 @@
      "long": 111745,
      "short": 146716,
      "oi": 395468
+    },
+    {
+     "date": "2026-12-01",
+     "long": 70597,
+     "short": 135692,
+     "oi": 353774
     }
    ],
    "contract": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
    "code": "090741"
   },
   "AUD": {
-   "long": 76529,
-   "short": 261357,
-   "dLong": -4619,
-   "dShort": -1851,
-   "oi": 490923,
-   "dOi": 116642,
+   "long": 61477,
+   "short": 228858,
+   "dLong": -15052,
+   "dShort": -32499,
+   "oi": 492351,
+   "dOi": 1428,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 105176,
-     "short": 63364,
-     "oi": 305391
-    },
     {
      "date": "2026-06-09",
      "long": 92995,
@@ -1005,25 +999,25 @@
      "long": 76529,
      "short": 261357,
      "oi": 490923
+    },
+    {
+     "date": "2026-12-01",
+     "long": 61477,
+     "short": 228858,
+     "oi": 492351
     }
    ],
    "contract": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
    "code": "232741"
   },
   "NZD": {
-   "long": 19266,
-   "short": 82480,
-   "dLong": 1975,
-   "dShort": 1944,
-   "oi": 170016,
-   "dOi": 32867,
+   "long": 17914,
+   "short": 76672,
+   "dLong": -1352,
+   "dShort": -5808,
+   "oi": 168951,
+   "dOi": -1065,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 8460,
-     "short": 36706,
-     "oi": 136648
-    },
     {
      "date": "2026-06-09",
      "long": 11764,
@@ -1173,25 +1167,25 @@
      "long": 19266,
      "short": 82480,
      "oi": 170016
+    },
+    {
+     "date": "2026-12-01",
+     "long": 17914,
+     "short": 76672,
+     "oi": 168951
     }
    ],
    "contract": "NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE",
    "code": "112741"
   },
   "USD": {
-   "long": 35336,
-   "short": 22185,
-   "dLong": -1260,
-   "dShort": -1066,
-   "oi": 53875,
-   "dOi": -1900,
+   "long": 33421,
+   "short": 20919,
+   "dLong": -1915,
+   "dShort": -1266,
+   "oi": 52686,
+   "dOi": -1189,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 24584,
-     "short": 20826,
-     "oi": 43090
-    },
     {
      "date": "2026-06-09",
      "long": 27908,
@@ -1341,25 +1335,25 @@
      "long": 35336,
      "short": 22185,
      "oi": 53875
+    },
+    {
+     "date": "2026-12-01",
+     "long": 33421,
+     "short": 20919,
+     "oi": 52686
     }
    ],
    "contract": "USD INDEX - ICE FUTURES U.S.",
    "code": "098662"
   },
   "BTC": {
-   "long": 12838,
-   "short": 10319,
-   "dLong": -2287,
-   "dShort": -3278,
-   "oi": 16679,
-   "dOi": -2578,
+   "long": 13732,
+   "short": 10776,
+   "dLong": 894,
+   "dShort": 457,
+   "oi": 16424,
+   "dOi": -255,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 17210,
-     "short": 14752,
-     "oi": 19882
-    },
     {
      "date": "2026-06-09",
      "long": 17178,
@@ -1509,25 +1503,25 @@
      "long": 12838,
      "short": 10319,
      "oi": 16679
+    },
+    {
+     "date": "2026-12-01",
+     "long": 13732,
+     "short": 10776,
+     "oi": 16424
     }
    ],
    "contract": "BITCOIN - CHICAGO MERCANTILE EXCHANGE",
    "code": "133741"
   },
   "SOL": {
-   "long": 9533,
-   "short": 8810,
-   "dLong": -475,
-   "dShort": -346,
-   "oi": 10250,
-   "dOi": -210,
+   "long": 9268,
+   "short": 8806,
+   "dLong": -265,
+   "dShort": -4,
+   "oi": 9574,
+   "dOi": -676,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 11858,
-     "short": 10650,
-     "oi": 12156
-    },
     {
      "date": "2026-06-09",
      "long": 11069,
@@ -1677,25 +1671,25 @@
      "long": 9533,
      "short": 8810,
      "oi": 10250
+    },
+    {
+     "date": "2026-12-01",
+     "long": 9268,
+     "short": 8806,
+     "oi": 9574
     }
    ],
    "contract": "SOL - CHICAGO MERCANTILE EXCHANGE",
    "code": "177741"
   },
   "GOLD": {
-   "long": 202707,
-   "short": 45358,
-   "dLong": -7344,
-   "dShort": 1439,
-   "oi": 373563,
-   "dOi": -34271,
+   "long": 205002,
+   "short": 53764,
+   "dLong": 2295,
+   "dShort": 8406,
+   "oi": 349733,
+   "dOi": -23830,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 206096,
-     "short": 30076,
-     "oi": 326052
-    },
     {
      "date": "2026-06-09",
      "long": 207984,
@@ -1845,25 +1839,25 @@
      "long": 202707,
      "short": 45358,
      "oi": 373563
+    },
+    {
+     "date": "2026-12-01",
+     "long": 205002,
+     "short": 53764,
+     "oi": 349733
     }
    ],
    "contract": "GOLD - COMMODITY EXCHANGE INC.",
    "code": "088691"
   },
   "SILVER": {
-   "long": 35059,
-   "short": 19220,
-   "dLong": -936,
-   "dShort": 1516,
-   "oi": 116578,
-   "dOi": -6367,
+   "long": 35221,
+   "short": 20694,
+   "dLong": 162,
+   "dShort": 1474,
+   "oi": 107794,
+   "dOi": -8784,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 33933,
-     "short": 10007,
-     "oi": 102809
-    },
     {
      "date": "2026-06-09",
      "long": 32487,
@@ -2013,25 +2007,25 @@
      "long": 35059,
      "short": 19220,
      "oi": 116578
+    },
+    {
+     "date": "2026-12-01",
+     "long": 35221,
+     "short": 20694,
+     "oi": 107794
     }
    ],
    "contract": "SILVER - COMMODITY EXCHANGE INC.",
    "code": "084691"
   },
   "COPPER": {
-   "long": 66808,
-   "short": 57201,
-   "dLong": -9659,
-   "dShort": -1489,
-   "oi": 293181,
-   "dOi": -21810,
+   "long": 63659,
+   "short": 55460,
+   "dLong": -3149,
+   "dShort": -1741,
+   "oi": 287487,
+   "dOi": -5694,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 111525,
-     "short": 32692,
-     "oi": 276892
-    },
     {
      "date": "2026-06-09",
      "long": 108035,
@@ -2181,25 +2175,25 @@
      "long": 66808,
      "short": 57201,
      "oi": 293181
+    },
+    {
+     "date": "2026-12-01",
+     "long": 63659,
+     "short": 55460,
+     "oi": 287487
     }
    ],
    "contract": "COPPER- #1 - COMMODITY EXCHANGE INC.",
    "code": "085692"
   },
   "PLATINUM": {
-   "long": 32177,
-   "short": 26021,
-   "dLong": 1216,
-   "dShort": 2008,
-   "oi": 103594,
-   "dOi": 6203,
+   "long": 30996,
+   "short": 26603,
+   "dLong": -1181,
+   "dShort": 582,
+   "oi": 108726,
+   "dOi": 5132,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 25527,
-     "short": 8315,
-     "oi": 65697
-    },
     {
      "date": "2026-06-09",
      "long": 24826,
@@ -2349,25 +2343,25 @@
      "long": 32177,
      "short": 26021,
      "oi": 103594
+    },
+    {
+     "date": "2026-12-01",
+     "long": 30996,
+     "short": 26603,
+     "oi": 108726
     }
    ],
    "contract": "PLATINUM - NEW YORK MERCANTILE EXCHANGE",
    "code": "076651"
   },
   "NIKKEI": {
-   "long": 4953,
-   "short": 4858,
-   "dLong": -1260,
-   "dShort": 1277,
-   "oi": 27002,
-   "dOi": -1269,
+   "long": 6015,
+   "short": 5801,
+   "dLong": 1062,
+   "dShort": 943,
+   "oi": 26293,
+   "dOi": -709,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 12840,
-     "short": 1716,
-     "oi": 37503
-    },
     {
      "date": "2026-06-09",
      "long": 10306,
@@ -2517,25 +2511,25 @@
      "long": 4953,
      "short": 4858,
      "oi": 27002
+    },
+    {
+     "date": "2026-12-01",
+     "long": 6015,
+     "short": 5801,
+     "oi": 26293
     }
    ],
    "contract": "NIKKEI STOCK AVERAGE YEN DENOM - CHICAGO MERCANTILE EXCHANGE",
    "code": "240743"
   },
   "RUSSELL": {
-   "long": 119236,
-   "short": 116191,
-   "dLong": 10575,
-   "dShort": -8174,
-   "oi": 466294,
-   "dOi": 6564,
+   "long": 107864,
+   "short": 125545,
+   "dLong": -11372,
+   "dShort": 9354,
+   "oi": 452051,
+   "dOi": -14243,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 78291,
-     "short": 93215,
-     "oi": 413739
-    },
     {
      "date": "2026-06-09",
      "long": 61317,
@@ -2685,25 +2679,25 @@
      "long": 119236,
      "short": 116191,
      "oi": 466294
+    },
+    {
+     "date": "2026-12-01",
+     "long": 107864,
+     "short": 125545,
+     "oi": 452051
     }
    ],
    "contract": "RUSSELL E-MINI - CHICAGO MERCANTILE EXCHANGE",
    "code": "239742"
   },
   "NATGAS": {
-   "long": 253678,
-   "short": 511153,
-   "dLong": 4345,
-   "dShort": -1164,
-   "oi": 1570129,
-   "dOi": -60089,
+   "long": 258369,
+   "short": 515622,
+   "dLong": 4691,
+   "dShort": 4469,
+   "oi": 1596726,
+   "dOi": 26597,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 239308,
-     "short": 425423,
-     "oi": 1664003
-    },
     {
      "date": "2026-06-09",
      "long": 240948,
@@ -2853,25 +2847,25 @@
      "long": 253678,
      "short": 511153,
      "oi": 1570129
+    },
+    {
+     "date": "2026-12-01",
+     "long": 258369,
+     "short": 515622,
+     "oi": 1596726
     }
    ],
    "contract": "NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE",
    "code": "023651"
   },
   "OIL": {
-   "long": 294850,
-   "short": 242415,
-   "dLong": -8619,
-   "dShort": 2082,
-   "oi": 1823549,
-   "dOi": -46240,
+   "long": 287747,
+   "short": 246157,
+   "dLong": -7103,
+   "dShort": 3742,
+   "oi": 1850112,
+   "dOi": 26563,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 383310,
-     "short": 227436,
-     "oi": 2025180
-    },
     {
      "date": "2026-06-09",
      "long": 360524,
@@ -3021,25 +3015,25 @@
      "long": 294850,
      "short": 242415,
      "oi": 1823549
+    },
+    {
+     "date": "2026-12-01",
+     "long": 287747,
+     "short": 246157,
+     "oi": 1850112
     }
    ],
    "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
    "code": "067651"
   },
   "SP500": {
-   "long": 290984,
-   "short": 343230,
-   "dLong": 49317,
-   "dShort": 7597,
-   "oi": 2177354,
-   "dOi": 80396,
+   "long": 284238,
+   "short": 325648,
+   "dLong": -6746,
+   "dShort": -17582,
+   "oi": 2093279,
+   "dOi": -84075,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 269402,
-     "short": 490170,
-     "oi": 2149231
-    },
     {
      "date": "2026-06-09",
      "long": 267483,
@@ -3189,25 +3183,25 @@
      "long": 290984,
      "short": 343230,
      "oi": 2177354
+    },
+    {
+     "date": "2026-12-01",
+     "long": 284238,
+     "short": 325648,
+     "oi": 2093279
     }
    ],
    "contract": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
    "code": "13874A"
   },
   "NAS": {
-   "long": 79903,
-   "short": 55467,
-   "dLong": 8256,
-   "dShort": -7544,
-   "oi": 340451,
-   "dOi": 26133,
+   "long": 77538,
+   "short": 54577,
+   "dLong": -2366,
+   "dShort": -890,
+   "oi": 332018,
+   "dOi": -8433,
    "history": [
-    {
-     "date": "2026-06-02",
-     "long": 68549,
-     "short": 90634,
-     "oi": 345837
-    },
     {
      "date": "2026-06-09",
      "long": 70466,
@@ -3357,6 +3351,12 @@
      "long": 79903,
      "short": 55467,
      "oi": 340451
+    },
+    {
+     "date": "2026-12-01",
+     "long": 77538,
+     "short": 54577,
+     "oi": 332018
     }
    ],
    "contract": "NASDAQ-100 CONSOLIDATED - CHICAGO MERCANTILE EXCHANGE",
@@ -3364,81 +3364,81 @@
   }
  },
  "pct3y": {
-  "report_date": "2026-11-24",
+  "report_date": "2026-12-01",
   "contracts": "EUR=EURO FX - CHICAGO MERCANTILE EXCHANGE|GBP=BRITISH POUND - CHICAGO MERCANTILE EXCHANGE|JPY=JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE|CHF=SWISS FRANC - CHICAGO MERCANTILE EXCHANGE|CAD=CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE|AUD=AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE|NZD=NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE|USD=USD INDEX - ICE FUTURES U.S.|BTC=BITCOIN - CHICAGO MERCANTILE EXCHANGE|SOL=SOL - CHICAGO MERCANTILE EXCHANGE|GOLD=GOLD - COMMODITY EXCHANGE INC.|SILVER=SILVER - COMMODITY EXCHANGE INC.|COPPER=COPPER- #1 - COMMODITY EXCHANGE INC.|PLATINUM=PLATINUM - NEW YORK MERCANTILE EXCHANGE|NIKKEI=NIKKEI STOCK AVERAGE YEN DENOM - CHICAGO MERCANTILE EXCHANGE|RUSSELL=RUSSELL E-MINI - CHICAGO MERCANTILE EXCHANGE|NATGAS=NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE|OIL=WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE|SP500=E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE|NAS=NASDAQ-100 CONSOLIDATED - CHICAGO MERCANTILE EXCHANGE",
-  "updated": "2026-12-01T00:03:09.884Z",
+  "updated": "2026-12-04T22:45:33.640Z",
   "data": {
    "EUR": {
-    "pct": 4,
-    "n": 182
+    "pct": 8,
+    "n": 183
    },
    "GBP": {
     "pct": 26,
-    "n": 182
+    "n": 183
    },
    "JPY": {
-    "pct": 85,
-    "n": 182
+    "pct": 75,
+    "n": 183
    },
    "CHF": {
-    "pct": 100,
-    "n": 182
+    "pct": 97,
+    "n": 183
    },
    "CAD": {
-    "pct": 85,
-    "n": 182
+    "pct": 72,
+    "n": 183
    },
    "AUD": {
-    "pct": 18,
-    "n": 182
+    "pct": 14,
+    "n": 183
    },
    "NZD": {
     "pct": 23,
-    "n": 182
+    "n": 183
    },
    "USD": {
-    "pct": 65,
-    "n": 182
+    "pct": 66,
+    "n": 183
    },
    "BTC": {
-    "pct": 97,
-    "n": 182
+    "pct": 98,
+    "n": 183
    },
    "GOLD": {
-    "pct": 49,
-    "n": 182
+    "pct": 31,
+    "n": 183
    },
    "SILVER": {
-    "pct": 15,
-    "n": 182
+    "pct": 11,
+    "n": 183
    },
    "COPPER": {
-    "pct": 27,
-    "n": 182
+    "pct": 26,
+    "n": 183
    },
    "PLATINUM": {
-    "pct": 16,
-    "n": 182
+    "pct": 10,
+    "n": 183
    },
    "NIKKEI": {
-    "pct": 6,
-    "n": 182
+    "pct": 7,
+    "n": 183
    },
    "RUSSELL": {
-    "pct": 90,
-    "n": 182
+    "pct": 70,
+    "n": 183
    },
    "NATGAS": {
     "pct": 2,
-    "n": 182
+    "n": 183
    },
    "OIL": {
     "pct": 1,
-    "n": 182
+    "n": 183
    },
    "SP500": {
-    "pct": 74,
-    "n": 182
+    "pct": 78,
+    "n": 183
    }
   }
  }

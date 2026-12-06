@@ -5537,6 +5537,7 @@ function setSeedNoteFlag(id,feld,wert){
 // den Seed), loeschen -> seedNoteFlags[id].del bzw. Loesch-Marker n:<id>. Gemessen vorher:
 // Stand ~924 KB; ~1 MB/Jahr zusaetzlich waere jeder Cloud-Push und Undo-Schritt gewesen.
 let CHART_EVENTS=[];
+function chartEvTag(d){const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return (+d.slice(8,10))+' '+m[+d.slice(5,7)-1];}
 function chartEventsEinsetzen(){
   if(!research||!Array.isArray(research.notes))return;
   const g=(research.geloescht&&typeof research.geloescht==='object')?research.geloescht:{};
@@ -5546,10 +5547,14 @@ function chartEventsEinsetzen(){
     if(!ev||!ev.id||!ev.a||!ev.d||!ev.t)return;
     if(eigen.has(ev.id)||g['n:'+ev.id])return;
     const f=seedNoteFlags&&seedNoteFlags[ev.id];if(f&&f.del)return;
-    const punkte=Array.isArray(ev.p)?ev.p:[];
+    const punkte=Array.isArray(ev.p)?ev.p.slice():[];
+    // 854: Phase (ev.bis = letzter Tag desselben Treibers) -> eine Klammer im Chart statt eines Markers je Tag
+    const phase=typeof ev.bis==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ev.bis)&&ev.bis>ev.d;
+    if(phase)punkte.unshift('Period: '+chartEvTag(ev.d)+' – '+chartEvTag(ev.bis));
     const body=punkte.map(x=>'• '+x).join('\n')+(ev.src?(punkte.length?'\n':'')+'Source: '+ev.src:'');
+    const pm={a:ev.a,d:ev.d,bd:ev.d,bo:0};if(phase)pm.bis=ev.bis;
     research.notes.push({id:ev.id,seed:'ce',fids:[],title:String(ev.t),body,tags:['chart','driver'],fav:false,pin:false,arch:false,
-      ts:ev.ts||ev.d+'T12:00:00.000Z',up:ev.ts||ev.d+'T12:00:00.000Z',bias:['bull','bear','neu'].includes(ev.b)?ev.b:'neu',evt:null,asset:'',pm:{a:ev.a,d:ev.d,bd:ev.d,bo:0}});
+      ts:ev.ts||ev.d+'T12:00:00.000Z',up:ev.ts||ev.d+'T12:00:00.000Z',bias:['bull','bear','neu'].includes(ev.b)?ev.b:'neu',evt:null,asset:'',pm});
   });
 }
 async function chartEventsLaden(){
