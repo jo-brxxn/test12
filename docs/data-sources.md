@@ -163,6 +163,10 @@ vorigen) — auch gegen einen zeitgleichen Lauf mit altem Stand. Wächter:
   dort für die Reihe aber nicht führt, fällt weg (umdatierte Releases,
   Scheinpunkte, Fremdreihen). Wer RULES so ändert, dass gespeicherte Historie
   falsch ist, hebt `HIST_REGELN` → einmaliger Neuabruf bis 2013.
+- **TradingView-Fenster nur über `tools/tv-fenster.mjs`** (2026-12-06): die API liefert je Abfrage höchstens
+  **2000 Events, die frühesten zuerst** — der Rest fehlt ohne Fehlermeldung. Das Skript holt Folgeseiten ab dem
+  letzten gelieferten Zeitpunkt; bleibt ein Fenster trotzdem voll, steht `abgeschnitten` in der Datei und die
+  Bereinigung oben zählt es nur bis dort als gesehen. Nie wieder `curl …/events` direkt (`check/tvfenster.js`).
 - **Trading-Economics-Datum:** Kalenderzeile der Seite (gleicher Actual +
   Referenzperiode) → jüngste Nachricht ab Beginn der Referenzperiode →
   gespeicherter Stand (gleiche Referenz) → *erstmals gesehen*. Nie mehr „irgendein

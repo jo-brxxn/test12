@@ -24254,3 +24254,17 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `check/hierarchie.js`: Seitenkopf-Karte `.pg-band` (seit 869 mit Rahmen + Ecken) zählt nicht als Inhaltskarte — sonst
   meldete er „Trash“ (Seitentitel) als Kartentitel 24 px.
 
+
+## 2026-12-06 — Feed: TradingView-Fenster waren auf 2000 Events gekappt, Bereinigung löschte 327 echte Punkte (falsche „Revisionen“)
+- **Nutzer** (Foto NZD *RBNZ Official Cash Rate*): *„der Previous-Wert ist ja so in der biasfarbe bullished, also wurde der revised, aber das wurde gar nicht und in der History steht ja auch was anderes. Find den Fehler, beheb das und schau, ob das bei den restlichen revised Werten genauso falsch ist.“*
+- **Gemessen:** Feed hat genau 2 Revisionen, **beide falsch**
+  - NZD Cash Rate 28.10.: Previous 2,75 %, *revised from* 2,5 % — im Verlauf fehlte die Sitzung **02.09. (2,5 → 2,75 %)**, damit galt der 08.07. (2,5 %) als voriger Release
+  - AUD GDP QoQ 02.12.: Previous 0,5 %, *revised from* 0,3 % — BIP-Release **02.09. (0,5 %)** fehlte, voriger Release wurde der 03.06. (0,3 %)
+  - Beide Punkte verschwanden im selben Lauf (06.12. 03:26 UTC, `2126a909`); bis 05.12. 23:46 waren sie da und `revisedFrom` leer
+- **Ursache (Log Lauf 47601996208):** `2000 TV events in 95d window … hist windows: 2000/2000/2000/2000/2000` — die API liefert höchstens 2000 Events, **die frühesten zuerst**; jedem Fenster fehlte das Ende. 02.09. 01:30/02:00 UTC lag im fehlenden Ende von Fenster 0 (bis 02.09. ~03:12 UTC). Die Merge-Bereinigung („Punkt im gesehenen Zeitraum, TV führt ihn nicht → weg“) hielt das ganze Fenster für gesehen und löschte ihn
+  - **Fehlerklasse:** seit 20.10. **327 echte Punkte** gelöscht, immer am Ende eines Fensters (01./02.09., 02.07., 04./05.05., 04.–06.03., 05.01. …), z. B. USD NFP 06.03., AUD Zins 05.05., CAD Zins 02.09., EUR CPI 01.09.
+  - Kalender-Abruf (heute −3 … +35 Tage, 13 Länder) ebenso gekappt: *„TradingView/FF reach 2027-01-08T10:00“* statt bis 10.01.
+  - Kalender-Archiv `cal_hist/` (30-Tage-Fenster) nicht betroffen: ~950 Events je Fenster, kein Werktag ohne Events 2024–2026
+- **Fix an der Wurzel:** `tools/tv-fenster.mjs` holt Folgeseiten ab dem letzten Zeitpunkt (bis 8 Seiten, Entdopplung über die Event-Id); alle fünf Abrufstellen (Kalender, 95/45 Tage, 5 Fenster, Tiefen-Historie) nutzen es. Bleibt ein Fenster voll → `abgeschnitten`, der Merge zählt es nur bis dort als gesehen
+  - `HIST_REGELN=2026-12-06` → der nächste Lauf holt die Tiefen-Historie einmal vollständig neu: die gelöschten Punkte kommen aus der Quelle zurück, nicht von Hand. Damit wird der 02.09. wieder voriger Release → `revisedFrom` entfällt bei NZD und AUD
+- **Wächter `check/tvfenster.js`** (statisch): Skript gegen nachgebaute API (4500 Events → alle da; Wand → `abgeschnitten`), kein `curl …/events` mehr, jedes `fenster(…)` mit Datei. Gegenprobe (eine Seite + alter curl) → 4 Befunde
