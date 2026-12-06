@@ -114,6 +114,12 @@ if (rules && excore) {
       ['Michigan Inflation Expectations Prel', 'USD', 'Inflation Expectations', true],
       ['Business Inflation Expectations', 'USD', 'Inflation Expectations', false],
       // 2026-11-07: Fassungen derselben Veroeffentlichung am selben Tag (A2)
+      // 2026-12-06: AUD-Kernrate heisst bei TradingView "RBA Trimmed Mean CPI YoY" (traf bis 863 nie -> OUT OF DATE)
+      ['RBA Trimmed Mean CPI YoY', 'AUD', 'Core CPI', true],
+      ['Quarterly RBA Trimmed Mean CPI YoY', 'AUD', 'Core CPI', false],
+      ['RBA Weighted Median CPI YoY', 'AUD', 'Core CPI', false],
+      ['RBA Trimmed Mean CPI YoY', 'AUD', 'CPI (Headline)', false],
+      ['CPI Trimmed-Mean YoY', 'CAD', 'Core CPI', false],
       ['Inflation Rate MoM', 'USD', 'CPI', true],
       ['Inflation Rate MoM NSA', 'USD', 'CPI', false],
       ['Inflation Rate YoY', 'CAD', 'CPI (Headline)', true],

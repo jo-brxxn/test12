@@ -1542,6 +1542,12 @@ jobs:
               {ind:"CPI (Headline)",period:"y/y",test:t=>/\binflation rate\b/.test(t)&&!EXCORE.test(t)&&!/wage|expectation|harmoni/.test(t)&&!/\bs\.a\b|\bnsa\b/.test(t)},
               {ind:"CPI",period:"m/m",test:t=>/\binflation rate\b/.test(t)&&!EXCORE.test(t)&&!/wage|expectation|harmoni/.test(t)&&!/\bs\.a\b|\bnsa\b/.test(t)},
               {ind:"Core CPI",period:"y/y",test:t=>/core inflation rate/.test(t)},
+              // ⚠ AUD (2026-12-06, Nutzer-Screenshot "Da steht out of date aber der kam doch erst am 30. raus"):
+              // TradingView fuehrt Australiens Kernrate als "RBA Trimmed Mean CPI YoY" - das Muster oben traf sie nie,
+              // die Reihe lief nur ueber die Trading-Economics-Seite (ein Punkt, Release 30.09.) und fiel nach den
+              // verpassten Releases 28.10. (3.6 %) + 25.11. (3.8 %) auf OUT OF DATE. Nur die MONATLICHE Reihe
+              // ("Quarterly RBA Trimmed Mean ..." am selben Tag ist eine andere Veroeffentlichung; MoM eigene Periode).
+              {ind:"Core CPI",period:"y/y",test:(t,c)=>c==="AUD"&&/^rba trimmed mean cpi\b/.test(t)},
               // ⚠ 2026-10-27: ohne Dienstleistungs-PPI. Japans "Services
               // Producer Price Index YoY" (CSPI, eigene Reihe "Services
               // Inflation") stand am 26.10. als JPY-PPI im Score (3,7 % statt

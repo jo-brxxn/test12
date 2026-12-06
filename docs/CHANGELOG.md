@@ -24158,3 +24158,11 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Gemessen EUR/USD 1Y:** 1180 px — alle 9 Notizen in jedem Layout sichtbar, 0 Überlappungen, 0 außerhalb, kein Querscrollen; 390 px — 0 Überlappungen, Layout 1/4/5 mit „+N earlier“, 2/3 Liste vollständig.
 - **Bedienung in 1–5:** Tipp auf Kasten/Kreis/Listenzeile = Notiz öffnen; Ziehen der Kästen aus (Anordnung ist fest).
 - **Wächter `check/notizlayout.js` neu** (5 Layouts × 3M/1Y × 1180/390 px), Gegenprobe `--gegenprobe` → rot (Kreise verschoben).
+
+## 2026-12-06 — AUD Core CPI fälschlich ohne neue Releases (OUT OF DATE)
+- **Auslöser** (iPad-Screenshot, AUD Inflation): *„Da steht out of date aber der kam doch erst am 30. raus beheb das“*.
+- **Gemessen:** `ind_data.json` AUD `Core CPI` = 3.6 %, Quelle `tepage` (Trading-Economics-Seite), Release **2026-09-30** (ref August), 1 Historienpunkt · Alter 67 Tage / Zyklus 30 = **2.23 Zyklen > 2** → OUT OF DATE. Die Marke selbst war richtig, der Wert war veraltet.
+- **Ursache:** TradingView führt die Reihe als **„RBA Trimmed Mean CPI YoY“**; die Regel `Core CPI` im Workflow traf nur `core inflation rate`. In `cal_hist/2026.json` stehen die verpassten Releases: **28.10. 3.6 %** (fc 3.6, prev 3.5) und **25.11. 3.8 %** (fc 3.6) — plus die ganze Reihe seit Januar.
+- **Fix:** eigene AUD-Regel `^rba trimmed mean cpi` (y/y), ohne „Quarterly RBA Trimmed Mean …“ (andere Veröffentlichung am selben Tag), ohne Weighted Median.
+- **Fehlerklasse:** alle Reihen in `ind_data.json` mit Quelle `tepage` oder > 65 Tage alt geprüft — nur AUD Core CPI hing fest (NZD GDP / CHF Leitzins sind Quartalsreihen im Zyklus).
+- **Wächter:** `check/feedregeln.js` +5 Fälle (AUD-Titel trifft Core CPI; Quarterly / Weighted Median / CAD Trimmed-Mean / Headline treffen nicht). Gegenprobe (Regel entfernt) → rot „EIGENER RELEASE FEHLT“.
