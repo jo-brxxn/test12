@@ -104,8 +104,8 @@ jobs:
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
           TV_FROM=$(node -e 'console.log(new Date(Date.now()-3*86400e3).toISOString())')
           TV_TO=$(node -e 'console.log(new Date(Date.now()+35*86400e3).toISOString())')
-          # Folgeseiten (tools/tv-fenster.mjs, 2026-12-06): die Antwort war bei 2000 Events gekappt - gemessen im Lauf
-          # 47601996208 "TradingView/FF reach 2027-01-08T10:00" statt bis heute+35 (10.01.).
+          # Ueber tools/tv-fenster.mjs (2026-12-06, Folgeseiten ab 2000 Events): dieses Fenster lag gemessen bei 1152
+          # Events (Lauf 47713816007), die uebrigen TV-Fenster waren gekappt - eine Abrufart fuer alle.
           node tools/tv-fenster.mjs "$TV_FROM" "$TV_TO" tv.json "US,EU,DE,FR,IT,ES,GB,JP,CA,AU,NZ,CH,CN" || true
           FX_FROM=$(node -e 'console.log(new Date().toISOString())')
           FX_TO=$(node -e 'console.log(new Date(Date.now()+93*86400e3).toISOString())')
