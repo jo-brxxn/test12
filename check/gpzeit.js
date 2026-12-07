@@ -1,0 +1,96 @@
+// ── GAMEPLAN-ZEITLEISTE (seit 2026-12-06, VERSION-CHECK-868) ─────────────────────────────────
+// Nutzer 2026-12-06: Zeitleiste der kommenden Wochen, Notiz je Tag mit Asset + Event des Assets (vorgefiltert),
+// Uhrzeit aus dem Kalender, Telegram zur Veroeffentlichung (Asset, Event, Notiz, Forex-Factory-Link), alles auch im
+// Gameplan des Assets; Ueberschreiben -> alter Text in die History; Gameplan in die History = Felder leer;
+// Telegram-Schalter in fuenf aufgeteilt.
+//  A) Notiz ueber das Fenster -> gameplans[A].n, in jeder der 5 Varianten sichtbar, im Gameplan "Timeline notes"
+//  B) Telegram: Alarm kind 'gp' zur Event-Zeit mit ffDay; ohne Haken kein Alarm
+//  C) zweite Notiz zum selben Event: eine lebende Notiz, alter Text als History-Eintrag (nz)
+//  D) Loeschen: Grabstein + Papierkorb + Alarm weg; Abgleich mit Geraet ohne Grabstein bleibt geloescht
+//  E) "Save to history" leert These/Entry/Break/Bias
+//  F) Workflows lesen die fuenf Schalter (event-alerts own/price/flip, morning, weekly); Einstellungen haben 5 Schalter
+//  G) 390 px: kein Seitenueberlauf in den 5 Varianten
+// --gegenprobe: Ueberschreiben ohne History -> C rot.
+const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
+const { chromium } = require(PW); const fs = require('fs'); const path = require('path');
+const { wartenBisDatenDa } = require('./warten.js');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
+const ROOT = path.join(__dirname, '..');
+(async () => {
+  const F = [];
+  // F (statisch)
+  const wf = n => fs.readFileSync(path.join(ROOT, '.github', 'workflows', n), 'utf8');
+  const ea = wf('event-alerts.yml');
+  if (!/artAn\(artVon\(a\)\)/.test(ea) || !/artAn\('price'\)/.test(ea)) F.push('F: event-alerts.yml prueft die Schalter own/flip/price nicht je Alarm');
+  if (!/a\.kind === 'gp'/.test(ea) || !/\?day=/.test(ea)) F.push('F: event-alerts.yml ohne Gameplan-Notiz (Actual/Forex-Factory-Tag)');
+  if (!/tgArten.*get\('morning'\)/.test(wf('morning-report.yml'))) F.push('F: morning-report.yml liest tgArten.morning nicht');
+  if (!/tgArten.*get\('weekly'\)/.test(wf('weekly-report.yml'))) F.push('F: weekly-report.yml liest tgArten.weekly nicht');
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  ['morning', 'weekly', 'own', 'price', 'flip'].forEach(k => { if (!html.includes(`id="tgArt_${k}"`)) F.push('F: Einstellungen ohne Schalter ' + k); });
+  const b = await chromium.launch();
+  for (const [W, H] of [[1280, 900], [390, 844]]) {
+    const o = W + 'px';
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, serviceWorkers: 'block' });
+    if (GP) await ctx.route(/\/js\/gameplan\.js/, async r => { const res = await r.fetch(); let t = await res.text(); t = t.replace("if(x.tx.trim()&&x.tx.trim()!==kern.tx.trim()){", "if(false){"); r.fulfill({ response: res, body: t }); });
+    const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message)); p.on('dialog', d => { err.push('dialog: ' + d.message()); d.accept(); });
+    await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
+    await p.goto('http://127.0.0.1:' + PORT + '/index.html'); await wartenBisDatenDa(p);
+    await p.evaluate(() => { ['lockScreen', 'introOv'].forEach(x => { const e = document.getElementById(x); if (e) e.remove(); }); document.querySelectorAll('.ov').forEach(m => { m.style.display = 'none'; }); showTab('gameplan'); });
+    await p.waitForTimeout(500);
+    // Event mit Uhrzeit in der Zukunft fuer USD
+    const E = await p.evaluate(() => { const ev = calEvts.filter(e => e.currencies === 'USD' && e.date > todayStr() && /^\d{1,2}:\d{2}$/.test(e.time || '')).sort((a, b) => a.date.localeCompare(b.date))[0]; return ev ? { k: evtDismissKey(ev), d: ev.date, t: ev.time, n: ev.name } : null; });
+    if (!E) { F.push(o + ' A: kein kuenftiges USD-Event mit Uhrzeit im Kalender'); await ctx.close(); continue; }
+    // A
+    await p.evaluate(e => { gpzNeu(e.d, 'USD', e.k); document.getElementById('gpzTx').value = 'WZ eins'; gpzSpeichern(); }, E);
+    await p.waitForTimeout(300);
+    const A = await p.evaluate(() => (JSON.parse(snap()).gameplans.USD || {}).n || []);
+    const lebend = A.filter(x => !x.del);
+    if (lebend.length !== 1 || lebend[0].tx !== 'WZ eins' || lebend[0].tm !== E.t || lebend[0].ev !== E.n) F.push(o + ' A: Notiz nicht im Gameplan gespeichert ' + JSON.stringify(lebend));
+    for (const v of ['1', '2', '3', '4', '5']) {
+      const n = await p.evaluate(([v, d]) => { gpzVariante(v); if (v === '5') gpzTag(d);
+        // Woche des Events ansteuern
+        const st = gpzStand(); return null; }, [v, E.d]);
+      // bis zur Woche des Events blaettern (hoechstens 12)
+      for (let i = 0; i < 13; i++) { const da = await p.evaluate(d => !!document.querySelector(`#gpZeit [data-tag="${d}"]`) || [...document.querySelectorAll('#gpZeit .gpz5-d')].some(x => x.getAttribute('onclick').includes(d)), E.d); if (da) break; await p.evaluate(() => gpzWoche(1)); }
+      if (v === '5') await p.evaluate(d => gpzTag(d), E.d);
+      const sicht = await p.evaluate(() => /WZ eins/.test(document.getElementById('gpZeit').innerHTML) || [...document.querySelectorAll('#gpZeit .gpz-p,#gpZeit .gpz4-pin')].length > 0);
+      if (!sicht) F.push(o + ' A: Notiz in Variante ' + v + ' nicht sichtbar');
+      if (W < 500) { const ue = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ue > 1) F.push(o + ' G: Variante ' + v + ' laeuft ' + ue + ' px ueber die Seite'); }
+      await p.evaluate(() => gpzWoche(0));
+    }
+    await p.evaluate(() => { gpzVariante('1'); gpWaehle('USD'); }); await p.waitForTimeout(200);
+    if (!(await p.evaluate(() => /WZ eins/.test((document.querySelector('#gpDetail .gp-box-n') || {}).textContent || '')))) F.push(o + ' A: Notiz fehlt unter "Timeline notes" im Gameplan');
+    // B
+    const B = await p.evaluate(() => eventAlerts.filter(a => a.kind === 'gp').map(a => ({ f: a.fireAt, d: a.ffDay, m: a.msg })));
+    const soll = await p.evaluate(e => new Date(e.d + 'T' + e.t + ':00').toISOString(), E);
+    if (B.length !== 1 || B[0].f !== soll || !/^[a-z]{3}\d{1,2}\.\d{4}$/.test(B[0].d) || !/WZ eins/.test(B[0].m)) F.push(o + ' B: Telegram-Alarm falsch ' + JSON.stringify(B));
+    // C
+    await p.evaluate(e => { gpzNeu(e.d, 'USD', e.k); document.getElementById('gpzTx').value = 'WZ zwei'; gpzSpeichern(); }, E);
+    await p.waitForTimeout(200);
+    const C = await p.evaluate(() => { const g = JSON.parse(snap()).gameplans.USD; return { n: (g.n || []).filter(x => !x.del).map(x => x.tx), h: (g.h || []).filter(x => x.nz).map(x => x.nz.tx), al: eventAlerts.filter(a => a.kind === 'gp').length }; });
+    if (C.n.join('|') !== 'WZ zwei') F.push(o + ' C: lebende Notizen ' + JSON.stringify(C.n) + ' statt ["WZ zwei"]');
+    if (!C.h.includes('WZ eins')) F.push('C: alter Text "WZ eins" nicht in der History (' + JSON.stringify(C.h) + ')');
+    if (C.al !== 1) F.push(o + ' C: ' + C.al + ' Telegram-Alarme statt 1');
+    // B2: ohne Haken kein Alarm
+    await p.evaluate(() => { const n = gpNotizenAlle()[0]; gpzNotizAuf(n.a, n.id); document.getElementById('gpzTg').checked = false; gpzSpeichern(); });
+    if (await p.evaluate(() => eventAlerts.some(a => a.kind === 'gp'))) F.push(o + ' B: Telegram aus, Alarm bleibt');
+    // D
+    const D = await p.evaluate(async () => {
+      const n = gpNotizenAlle()[0]; const fremd = JSON.parse(snap()).gameplans;
+      gpzNotizAuf(n.a, n.id); gpzLoeschen();
+      const lok = JSON.parse(snap()).gameplans; const m = await import('/js/gameplan.js');
+      const z = m.gpVereinen(lok, fremd);
+      return { lebend: gpNotizenAlle().length, trash: (research.trash || []).filter(t => t.kind === 'gpnotiz').length, nachAbgleich: (z.USD.n || []).filter(x => !x.del).length };
+    });
+    if (D.lebend !== 0 || D.trash !== 1 || D.nachAbgleich !== 0) F.push(o + ' D: Loeschen ' + JSON.stringify(D));
+    // E
+    const Ee = await p.evaluate(() => { gpText('EUR', 'th', 'WZ These'); gpBias('EUR', 'bull'); gpHistAblegen('EUR'); const g = JSON.parse(snap()).gameplans.EUR; return { th: g.th, b: g.b, h: (g.h || []).filter(x => !x.del).map(x => x.th) }; });
+    if (Ee.th !== '' || Ee.b !== '' || !Ee.h.includes('WZ These')) F.push(o + ' E: nach "Save to history" ' + JSON.stringify(Ee));
+    if (err.length) F.push(o + ' Fehler: ' + err.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await b.close();
+  if (GP) { const ok = F.some(f => /^C: alter Text/.test(f)); console.log(ok ? 'gpzeit --gegenprobe: ok (Ueberschreiben ohne History gemeldet)' : 'gpzeit --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
+  if (F.length) { console.log('gpzeit: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
+  console.log('gpzeit: ok (Notiz ueber das Fenster in 5 Varianten + Gameplan, Telegram zur Event-Zeit, Ueberschreiben -> History, Loeschen mit Grabstein, Ablegen leert Felder, 5 Schalter in App + Workflows, 390 px)');
+})().catch(e => { console.log('gpzeit: ABBRUCH ' + e.message); process.exit(1); });

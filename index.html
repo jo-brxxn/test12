@@ -8480,6 +8480,134 @@ html:not([data-fx-theme]) :is(.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.abc-cal,.r
 .gp-box.e,.gp-box.x{background:color-mix(in srgb,var(--k) 7%,var(--card))}
 .gp-d-f{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
 @media (max-width:760px){.gp2{grid-template-columns:1fr}.gp2-l{position:static;max-height:300px}.gp-d-g{grid-template-columns:1fr}}
+/* ══ Gameplan 868: Kacheln statt Liste, Zeitleiste mit 5 Layouts (Prototyp, js/gpzeit.js) ══ */
+.gp3-k{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 2px 6px}
+.gp3-kt{font:700 var(--fs-kt)/1.2 var(--ff-text);color:var(--t0)}.gp3-ks{font-size:var(--fs-sm);color:var(--t3)}
+.gp3{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;align-items:stretch}
+.gp3>.gp-grp{grid-column:1/-1;margin:8px 2px 0}
+.gp3>.gp-li{background:var(--card);border:1px solid var(--bd);min-height:var(--h-l);padding:5px 10px 5px 16px;box-shadow:var(--shadow-card)}
+.gp3>.gp-li.on{box-shadow:inset 0 0 0 2px var(--ui-act)}
+.gp3-d{grid-column:1/-1;margin:4px 0 6px}
+.gp-lab-z{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gp-nz-neu{min-height:var(--h-s);height:var(--h-s);padding:0 10px;text-transform:none;letter-spacing:0}
+button.gp-nz{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+button.gp-nz:hover{border-color:var(--bd2)}
+.gp-nz-tg{font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--blue);flex:0 0 auto}
+.gpz{background:var(--card);border:1px solid var(--bd2);border-radius:var(--r);box-shadow:var(--shadow-card);padding:12px 14px 14px;min-width:0}
+.gpz-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gpz-kt{font:700 var(--fs-kt)/1.2 var(--ff-text);color:var(--t0);margin-right:auto}
+.gpz-nav{display:inline-flex;gap:4px}.gpz-nav .btn{height:var(--h-m);min-height:var(--h-m)}.gpz-pf{width:var(--h-m);padding:0;justify-content:center}
+.gpz-lay{display:inline-flex;align-items:center;gap:6px}.gpz-lay-l{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t3);text-transform:uppercase;letter-spacing:.06em}
+.gpz-neu{height:var(--h-m);min-height:var(--h-m)}
+.gpz-fuss{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--t3);margin-top:8px}
+.gpz-fuss span{display:inline-flex;align-items:center;gap:6px}
+.gpz-gl{vertical-align:-1px;color:var(--blue)}
+.gpz-ccy{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg4);font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--t2);flex:0 0 auto}
+.gpz-imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:1px;background:var(--t3)}
+.gpz-imp.i3{background:var(--due)}.gpz-imp.i2{background:var(--cotl)}
+.gpz-plus{white-space:nowrap;border:1.5px dashed var(--bd2);background:transparent;border-radius:var(--rss);min-height:var(--h-s);color:var(--t3);font:700 var(--fs-sm)/1 var(--ff-text);cursor:pointer;width:100%}
+.gpz-plus:hover{color:var(--t1);border-color:var(--t3)}
+.gpz-n{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:var(--rss);padding:6px 8px;cursor:pointer;color:var(--t1);font:inherit;min-width:0}
+.gpz-n-k{display:flex;align-items:center;gap:6px;min-width:0}.gpz-n-k b{font-size:var(--fs-sm);color:var(--t0);overflow-wrap:anywhere}
+.gpz-n-t{font-size:var(--fs-2xs);color:var(--t3);display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.gpz-n-x{font-size:var(--fs-sm);color:var(--t1);overflow-wrap:anywhere}
+.vorbei{opacity:.6}
+/* 1 */
+.gpz1{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:6px}
+.gpz1-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--bd);padding:4px 2px;font-size:var(--fs-sm);color:var(--t2)}
+.gpz1-h b{color:var(--t1)}.gpz1-h.heute{border-color:var(--ui-act)}.gpz1-h.heute b,.gpz1-h.heute span{color:var(--ui-act)}
+.gpz1-kw{font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--t3);padding-top:10px}
+.gpz1-z{display:flex;flex-direction:column;gap:5px;padding-top:6px;min-height:72px;min-width:0}
+.gpz1-m{display:none}
+/* 2 */
+.gpz2{display:flex;flex-direction:column}
+.gpz2-t{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--bd)}
+.gpz2-t.neu-w{border-top:2px solid var(--bd2)}
+.gpz2-d{display:flex;flex-direction:column;font-size:var(--fs-2xs);color:var(--t3);font-weight:700;text-transform:uppercase}
+.gpz2-d b{font-size:var(--fs-xl);line-height:1.1;color:var(--t0);text-transform:none}
+.gpz2-t.heute .gpz2-d,.gpz2-t.heute .gpz2-d b{color:var(--ui-act)}
+.gpz2-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gpz2-r{display:grid;grid-template-columns:44px 30px minmax(110px,200px) minmax(0,1fr) auto;align-items:center;gap:8px;min-height:var(--h-l);background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:var(--rss);padding:4px 10px;text-align:left;cursor:pointer;color:var(--t1);font:inherit}
+.gpz2-zt{font-size:var(--fs-sm);color:var(--t3);font-variant-numeric:tabular-nums}
+.gpz2-ev{font-size:var(--fs-sm);color:var(--t0);overflow-wrap:anywhere}.gpz2-x{font-size:var(--fs-sm);overflow-wrap:anywhere}
+.gpz2-tg{font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+.gpz2-leer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:var(--fs-sm);color:var(--t3);min-height:var(--h-l)}
+.gpz2-leer .gpz-plus,.gpz2-mehr .gpz-plus{width:auto;padding:0 12px}
+/* 3 */
+.gpz3{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gpz3-h{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:2px 4px}
+.gpz3-c{border:1px solid var(--bd);border-radius:var(--rs);min-height:96px;padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--card);cursor:pointer;min-width:0}
+.gpz3-c:hover{border-color:var(--bd2)}.gpz3-c.heute{box-shadow:inset 0 0 0 2px var(--ui-act)}
+.gpz3-k{display:flex;align-items:center;gap:5px}.gpz3-k b{font-size:var(--fs-md);color:var(--t0)}.gpz3-k span{font-size:var(--fs-2xs);color:var(--t3);font-weight:700}
+.gpz3-c.heute .gpz3-k b{color:var(--ui-act)}
+.gpz3-dots{display:inline-flex;gap:3px;margin-left:auto;font-style:normal}.gpz3-dots em{width:7px;height:7px;border-radius:50%;background:var(--due);display:block}
+.gpz-fuss .gpz3-dots{margin-left:0}
+.gpz-p{display:flex;align-items:center;gap:5px;font:600 var(--fs-2xs)/1.25 var(--ff-text);color:var(--t0);border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:6px;padding:4px 6px;text-align:left;cursor:pointer;min-width:0;min-height:var(--h-s)}
+.gpz-p .gpz-p-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+/* 4 */
+.gpz4-w{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--rs)}
+.gpz4{display:grid;grid-template-columns:minmax(170px,220px) repeat(var(--n),minmax(70px,1fr));min-width:820px}
+.gpz4>*{border-right:1px solid var(--bg4);border-bottom:1px solid var(--bg4);min-width:0}
+.gpz4-h{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t3);background:var(--bg2);text-align:center;padding:9px 4px;min-height:var(--h-m)}
+.gpz4-h0{text-align:left;padding-left:10px}.gpz4-h.heute{background:var(--ui-act);color:var(--ui-act-fg)}
+.neu-w.gpz4-h,.neu-w.gpz4-c{border-left:3px solid var(--bd2)}
+.gpz4-a{display:flex;align-items:center;gap:8px;border:0;border-left:4px solid var(--c);background:var(--card);padding:6px 8px;text-align:left;cursor:pointer;font:inherit;color:var(--t1);min-height:52px}
+.gpz4-a span{display:flex;flex-direction:column;min-width:0}.gpz4-a b{font-size:var(--fs-sm);color:var(--t0)}
+.gpz4-a i{font-size:var(--fs-2xs);color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpz4-c{position:relative;min-height:52px;cursor:pointer;padding:4px}
+.gpz4-c:hover{background:var(--bg2)}
+.gpz4-pin{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;border:1px solid color-mix(in srgb,var(--c) 45%,var(--card));background:color-mix(in srgb,var(--c) 13%,var(--card));border-radius:6px;padding:3px 5px;cursor:pointer;font:inherit;color:var(--t0);min-height:var(--h-l)}
+.gpz4-pin b{font-size:var(--fs-2xs);line-height:1.25;overflow-wrap:anywhere}.gpz4-pin span{font-size:var(--fs-2xs);color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpz4-pin i{font-size:var(--fs-2xs);color:var(--t3);font-style:normal}
+.gpz4-ev{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bd2)}
+.gpz4-c>.gpz4-ev{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)}
+/* 5 */
+.gpz5-l{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.gpz5-d{flex:0 0 auto;width:62px;min-height:58px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font:inherit;color:var(--t0)}
+.gpz5-d span{font:700 var(--fs-2xs)/1 var(--ff-text);color:var(--t3)}.gpz5-d b{font-size:var(--fs-lg)}
+.gpz5-d i{display:flex;gap:2px;height:5px}.gpz5-d em{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.gpz5-d.on{background:var(--ui-act);border-color:var(--ui-act);color:var(--ui-act-fg)}.gpz5-d.on span{color:var(--ui-act-fg)}.gpz5-d.on em{background:var(--ui-act-fg)}
+.gpz5-d.neu-w{margin-left:12px}
+.gpz5-k{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.gpz5-t{font:700 var(--fs-md)/1.2 var(--ff-text);color:var(--t0)}
+.gpz5-r{display:grid;grid-template-columns:52px 30px minmax(150px,260px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 2px;border-top:1px solid var(--bd);min-height:var(--h-l)}
+.gpz5-zt{font-size:var(--fs-sm);color:var(--t3);font-variant-numeric:tabular-nums}
+.gpz5-ev{font-size:var(--fs-sm);color:var(--t1);overflow-wrap:anywhere}.gpz5-r.hat .gpz5-ev{font-weight:700;color:var(--t0)}
+.gpz5-nz{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gpz5-n{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--card);border-radius:var(--rss);padding:4px 8px;font:inherit;font-size:var(--fs-sm);color:var(--t1);text-align:left;cursor:pointer;min-height:var(--h-s)}
+.gpz5-n span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-align:left}
+.gpz5-leer{color:var(--t3)}
+.gpz5-add{height:var(--h-s);min-height:var(--h-s)}
+.gpz5-keine{font-size:var(--fs-sm);color:var(--t3);padding:10px 2px;border-top:1px solid var(--bd)}
+.gpz5-sub{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.gpz5-list>.gpz-n{margin-bottom:5px}
+/* Fenster */
+.gpz-modal{max-width:520px}
+.gpz-m2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gpz-zeit{min-height:var(--h-l);display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bg2);font-size:var(--fs-base);color:var(--t1)}
+.gpz-zeit i{color:var(--t3)}
+.gpz-ta{min-height:80px;resize:vertical}
+.gpz-tg{display:flex;align-items:flex-start;gap:10px;margin-top:10px;cursor:pointer;min-height:var(--h-l)}
+.gpz-tg input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.gpz-tg span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-base);color:var(--t0)}.gpz-tg i{font-size:var(--fs-sm);color:var(--t3)}
+.gpz-tg.aus{opacity:.55;cursor:default}
+.gpz-hin{font-size:var(--fs-sm);color:var(--t3);margin-top:6px}
+@media (max-width:760px){
+  .gpz1{grid-template-columns:minmax(0,1fr)}.gpz1>div:first-child,.gpz1-h,.gpz1-kw{display:none}
+  .gpz1-z{min-height:0;padding:6px 0;border-top:1px solid var(--bd)}.gpz1-m{display:block;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t3);text-transform:uppercase}
+  .gpz1-z.heute .gpz1-m{color:var(--ui-act)}
+  .gpz2-t{grid-template-columns:52px minmax(0,1fr);gap:8px}
+  .gpz2-r{grid-template-columns:40px 30px minmax(0,1fr);row-gap:2px}.gpz2-x{grid-column:3}.gpz2-tg{grid-column:3}
+  .gpz3{gap:3px}.gpz3-c{min-height:70px;padding:4px}.gpz-p .gpz-p-t{display:none}.gpz-p{justify-content:center;padding:3px}
+  .gpz3-k{flex-wrap:wrap;row-gap:2px}.gpz3-k span{display:none}.gpz3-c .gpz3-dots{margin-left:0;flex-basis:100%}.gpz3-c .gpz3-dots em:nth-child(n+5){display:none}
+  .gpz4{grid-template-columns:minmax(118px,130px) repeat(var(--n),minmax(64px,1fr));min-width:760px}.gpz4-a i{display:none}
+  .gpz3-dots em{width:5px;height:5px}
+  .gpz5-r{grid-template-columns:44px 30px minmax(0,1fr);row-gap:4px}.gpz5-nz{grid-column:1/-1}.gpz5-add{grid-column:1/-1;justify-self:start}
+  .gpz-kopf .gpz-lay-l{display:none}
+  .gpz-m2{grid-template-columns:1fr}
+  .gp3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+
 /* Preislinien der Price-Karte (gpNiveaus) */
 .gp-niv{position:absolute;right:4px;transform:translateY(-50%);font:700 var(--fs-2xs)/1 var(--ff-text);color:#fff;background:var(--c);border-radius:5px;padding:3px 6px;pointer-events:none;z-index:6;box-shadow:0 0 0 2px var(--card);white-space:nowrap}
 .gp-niv-rand.oben{top:4px;transform:none}.gp-niv-rand.unten{bottom:4px;top:auto;transform:none}
@@ -8702,11 +8830,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-867 - NZD GDT Price Index: sign counts (above 0 = bullish), half weight"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-868 - Gameplan: timeline with notes (5 layouts), Telegram per note, 5 Telegram switches"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-867</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-868</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -8858,7 +8986,7 @@ window.fxLogoSvg=function(art){
      Aufbau in renderGameplan(), js/gameplan.js) -->
 <div class="pc" id="pgGameplan" style="display:none">
   <div class="pg-band pg-kopf" data-kopf="gameplan">
-    <div class="pg-titel">Gameplan</div><div class="pg-sub">One plan per asset &middot; <b>bias</b>, thesis, <b>entry</b> and <b>break</b> &middot; next high-impact events &middot; watchlist pinned on top</div>
+    <div class="pg-titel">Gameplan</div><div class="pg-sub"><b>Timeline</b> of your notes per day &middot; one plan per asset &middot; <b>bias</b>, thesis, <b>entry</b>, <b>break</b> &middot; watchlist pinned on top</div>
   </div>
   <div id="gameplanBody"></div>
 </div>
@@ -9089,6 +9217,24 @@ window.fxLogoSvg=function(art){
     <h3><span class="h-ic" data-ic="clock"></span><span id="gpHistTitel">Gameplan history</span></h3>
     <div id="gpHistBody" class="ph-liste"></div>
     <div class="m-btns"><button class="btn" onclick="closeM('mGpHist')">Close</button></div>
+  </div>
+</div>
+<!-- MODAL: Notiz der Gameplan-Zeitleiste (868, js/gpzeit.js): Tag, Asset, Event des Assets (vorgefiltert),
+     Uhrzeit aus dem Kalender, Notiz, Telegram zur Veroeffentlichung. Landet auch im Gameplan des Assets. -->
+<div class="ov" id="mGpNotiz" style="display:none">
+  <div class="modal gpz-modal">
+    <h3><span class="h-ic" data-ic="calendar"></span><span id="gpzTitel">Add note</span></h3>
+    <div class="gpz-m2"><div><label class="dm-lbl" for="gpzD">Day</label><input class="m-inp" id="gpzD" type="date" onchange="gpzDatumWahl()"></div>
+      <div><label class="dm-lbl" for="gpzA">Asset</label><select class="m-inp" id="gpzA" onchange="gpzAssetWahl()"></select></div></div>
+    <label class="dm-lbl" for="gpzE">Event <i>· only this asset</i></label>
+    <select class="m-inp" id="gpzE" onchange="gpzEventWahl()"></select>
+    <span class="dm-lbl">Release time</span>
+    <div class="gpz-zeit" id="gpzT"></div>
+    <label class="dm-lbl" for="gpzTx">Note</label>
+    <textarea class="m-inp gpz-ta" id="gpzTx" maxlength="1000" placeholder="e.g. Dots below 3 cuts = USD bid"></textarea>
+    <label class="gpz-tg" id="gpzTgL"><input type="checkbox" id="gpzTg"><span><b>Telegram at release</b><i>Asset · event · note · Forex Factory link · needs <b>My alerts</b> on</i></span></label>
+    <div class="gpz-hin"><i>Also listed in the asset's gameplan · a note on the same event replaces the old one (old text → history)</i></div>
+    <div class="m-btns"><button class="btn" id="gpzDel" style="margin-right:auto;display:none" onclick="gpzLoeschen()">Delete</button><button class="btn" onclick="closeMGuarded('mGpNotiz')">Cancel</button><button class="btn g" onclick="gpzSpeichern()">Save</button></div>
   </div>
 </div>
 <!-- History der Pinned notes (755): entpinnte Notizen eines Assets, Pin again / Delete (-> Trash) -->
@@ -9595,9 +9741,28 @@ window.fxLogoSvg=function(art){
           <div class="seg3 zp" id="denseSeg" role="group" aria-label="Density"><button data-v="auto" onclick="setDenseMode('auto')">Auto</button><button data-v="compact" onclick="setDenseMode('compact')">Compact</button><button data-v="comfy" onclick="setDenseMode('comfy')">Comfortable</button></div>
         </div>
         <div class="set-sec">Notifications</div>
+        <!-- 868 (Nutzer 2026-12-06): der eine Telegram-Schalter in fuenf aufgeteilt - "einmal fuer Wochenbericht
+             ... jeden Tag um 7 Uhr eine Nachricht ... Mitteilungen, welche man selber erstellt hat". Gelesen
+             SERVERSEITIG (data.tgArten) von event-alerts/morning-report/weekly-report. -->
         <div class="set-row">
-          <span class="set-row-txt">Telegram messages<span class="set-row-sub">event &amp; price alerts, score flips, morning and weekly report</span></span>
-          <label class="tgl"><input type="checkbox" id="telegramToggleBtn" onchange="toggleTelegramEnabled()"><span class="tgl-track"></span></label>
+          <span class="set-row-txt">Morning report<span class="set-row-sub">Telegram · <b>07:00</b> · today's events</span></span>
+          <label class="tgl"><input type="checkbox" id="tgArt_morning" onchange="toggleTgArt('morning')"><span class="tgl-track"></span></label>
+        </div>
+        <div class="set-row">
+          <span class="set-row-txt">Weekly outlook<span class="set-row-sub">Telegram · <b>Sunday 08:00</b> · the week ahead</span></span>
+          <label class="tgl"><input type="checkbox" id="tgArt_weekly" onchange="toggleTgArt('weekly')"><span class="tgl-track"></span></label>
+        </div>
+        <div class="set-row">
+          <span class="set-row-txt">My alerts<span class="set-row-sub">Telegram · <b>gameplan notes</b> · event alerts · custom alerts</span></span>
+          <label class="tgl"><input type="checkbox" id="tgArt_own" onchange="toggleTgArt('own')"><span class="tgl-track"></span></label>
+        </div>
+        <div class="set-row">
+          <span class="set-row-txt">Price alerts<span class="set-row-sub">Telegram · level crossed</span></span>
+          <label class="tgl"><input type="checkbox" id="tgArt_price" onchange="toggleTgArt('price')"><span class="tgl-track"></span></label>
+        </div>
+        <div class="set-row">
+          <span class="set-row-txt">Bias flips<span class="set-row-sub">Telegram · <i>automatic</i> · asset turns bullish / neutral / bearish</span></span>
+          <label class="tgl"><input type="checkbox" id="tgArt_flip" onchange="toggleTgArt('flip')"><span class="tgl-track"></span></label>
         </div>
       </div>
     </div>

@@ -21,7 +21,9 @@ import {tjWiederherstellen,trades,mergeTrades,tjUebernehmen,renderJournal,tjDash
 // Country Profile der acht Waehrungen (Nutzer 2026-10-25, siehe Kopf von profil.js).
 import {zentralbankKarteHtml,zbFensterKontext} from './zentralbank.js';
 import {econThesen,econSetzeAlle,econVereinen,renderEcon,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecThZurueck,ecThLabel,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom} from './wirtschaft.js';
-import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe} from './gameplan.js';
+import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe,gpNotizZurueck,gpNotizText,gpNotizenAlle} from './gameplan.js';
+// Gameplan-Zeitleiste (868): 5 Layouts zum Umschalten (Prototyp) + Notiz-Fenster mGpNotiz.
+import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzTag,gpzImp,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzZustand,gpzStand} from './gpzeit.js';
 // Hero-Zeichnung des Dashboards (Nutzer 2026-11-06, siehe Kopf von heroart.js).
 import {heroArtSvg} from './heroart.js';
 import './kopfband.js';   // Prototyp Kopf-Band-Varianten (864), nach der Wahl wieder entfernen
@@ -6476,6 +6478,7 @@ setInterval(()=>{if(document.visibilityState!=='hidden')saveLocalBackup('Automat
 function trashEntryLabel(t){
   if(!t||!t.data)return t&&t.kind==='folder'?'Folder':'Note';
   if(t.kind==='gphist'){const e=t.data.e||{};return(t.data.asset||'')+' · '+(e.th||'Gameplan').slice(0,80);}
+  if(t.kind==='gpnotiz')return gpNotizText(t.data);
   if(t.kind==='econth')return ecThLabel(t.data);
   if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq')return chkLabel(t.kind,t.data);
   if(t.kind==='thema')return thLabel(t.data);
@@ -6547,6 +6550,7 @@ function restoreTrashItem(id){
   if(!t)return;
   pushU();
   if(t.kind==='gphist'){gpHistZurueck(t.data);}
+  if(t.kind==='gpnotiz'){gpNotizZurueck(t.data);}
   else if(t.kind==='econth'){ecThZurueck(t.data);}
   else if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq'){chkZurueck(t.kind,t.data);}
   else if(t.kind==='thema'){thZurueck(t.data);}
@@ -7131,7 +7135,7 @@ function saveSoon(){
 // passieren) plus die Nicht-Snap-Felder, exakt wie cloudPush() es macht.
 function exportData(){
   const data=JSON.parse(snap());
-  data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();data.scoreMode=scoreMode;
+  data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();data.scoreMode=scoreMode;
   data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
   const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(data,null,2));
   a.download='fx-analyst-'+todayStr()+'.json';a.click();
@@ -7139,7 +7143,7 @@ function exportData(){
 function importData(input){
   const f=input.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
+  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}{const t=tgArtenAus(_imp);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
   r.readAsText(f);input.value='';
 }
 
@@ -7650,7 +7654,7 @@ async function cloudPushRoh(manual){
     // zuruecksetzen - siehe cloudPull-Kommentar).
     const z0=_userEditZaehler;
     const gesendet=snap();
-    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
+    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;
     if(APP_VER)data.appVer=APP_VER;
     // Kompakter Score-Schnappschuss fuer serverseitige Reports (weekly-report.yml)
     // UND fuer die serverseitige Score-Historie (update-ff-calendar.yml,
@@ -7851,6 +7855,7 @@ async function cloudPullRoh(manual,forceOverwrite){
       if(!prefPending&&cd.uiAnimEnabled!==undefined){uiAnimEnabled=cd.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}
       if(!prefPending&&cd.dataAnimEnabled!==undefined){dataAnimEnabled=cd.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}
       if(!prefPending&&cd.telegramEnabled!==undefined){telegramEnabled=cd.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}
+      if(!prefPending){const t=tgArtenAus(cd);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}
       updAllAnimToggleBtn();
       // scoreHist: mergen statt ueberschreiben - die beiden Geraete haben
       // typischerweise disjunkte Tage angesammelt (jedes schreibt nur an
@@ -8085,6 +8090,8 @@ function unsavedKeepEditing(){_unsavedFor=null;closeM('mUnsaved');}
 //   mEvtAlertPicker  - nur eine Auswahl, "Next" fuehrt erst zum Formular
 //   mAssetCfg/mCcyCfg und die Schalter in mCloud - wirken sofort beim Klick
 const MODAL_GUARD_TABELLE={
+  // Gameplan-Zeitleiste (868): Tag, Asset, Event, Notiz, Telegram (+ welche Notiz als Zustand).
+  mGpNotiz:{felder:['gpzD','gpzA','gpzE','gpzTx','gpzTg'],extra:()=>gpzZustand(),save:()=>gpzSpeichern(),was:'This note'},
   // Grosser Preischart (825): Text des neuen Markers + Bias.
   mGcMark:{felder:['gcMarkTi'],extra:()=>gcMarkZustand(),save:()=>gcMarkSpeichern(),was:'This mark'},
   // Checklists (822): Liste (Name + Farbe), Ordnername, Frage (Titel, Erklaerung + Ordner als Zustand).
@@ -16045,8 +16052,10 @@ function saveCustomEvtAlert(){
   const ffLink=document.getElementById('evtAlertCustomFFLink').checked;
   const fireAt=new Date(date+'T'+time+':00').toISOString();
   pushU();
+  // Bearbeiten behaelt Zusatzfelder (z. B. kind/ffDay einer Gameplan-Notiz, 868)
+  const _alt=_evtAlertCustomEditId?eventAlerts.find(a=>a.id===_evtAlertCustomEditId):null;
   if(_evtAlertCustomEditId)eventAlerts=eventAlerts.filter(a=>a.id!==_evtAlertCustomEditId);
-  eventAlerts.push({id:_evtAlertCustomEditId||uid(),name,msg,fireAt,ffLink});
+  eventAlerts.push(Object.assign({},_alt||{},{id:_evtAlertCustomEditId||uid(),name,msg,fireAt,ffLink}));
   save();closeM('mEvtAlertCustom');rerender();
 }
 function removeCustomEvtAlert(){
@@ -16935,7 +16944,7 @@ function rerenderNotesHostRoh(){
 // (gespeicherte Tab-Stapel halten). 30 Tage, je Eintrag Restore / Delete forever.
 function datumKurz(iso){const d=new Date(iso);return isNaN(d)?'':fmtDayShort(d.toISOString().slice(0,10));}   // 768: zweistelliges Jahr wie ueberall (check/datum.js));}
 function trashArt(t){return t.kind==='note'?(t.data&&t.data.cb?'Bank note':notizIstChart(t.data)?'Chart note':'Note'):t.kind==='folder'?'Folder':(TRASH_ARTEN[t.kind]||t.kind);}
-const TRASH_ARTEN={gphist:'Gameplan',econth:'Thesis',chkl:'Checklist',chkf:'Checklist folder',chkq:'Checklist question',dslot:'Saved view',trade:'Trade',calev:'Calendar event',pair:'Pair',watch:'Watchlist',palert:'Price alert',ealert:'Event alert',sym:'Asset',rub:'Card',ind:'Indicator',widget:'Dashboard card'};
+const TRASH_ARTEN={gphist:'Gameplan',gpnotiz:'Gameplan note',econth:'Thesis',chkl:'Checklist',chkf:'Checklist folder',chkq:'Checklist question',dslot:'Saved view',trade:'Trade',calev:'Calendar event',pair:'Pair',watch:'Watchlist',palert:'Price alert',ealert:'Event alert',sym:'Asset',rub:'Card',ind:'Indicator',widget:'Dashboard card'};
 function renderResearch(){
   const wrap=document.getElementById('resWrap');if(!wrap)return;
   const l=(research.trash||[]).filter(t=>t&&t.kind!=='folder').slice().sort((a,b)=>String(b.delAt).localeCompare(String(a.delAt)));
@@ -28083,7 +28092,37 @@ function toggleAllAnim(){
 // wenn dieses gerade geschlossen ist. Ein rein clientseitiges Unterdruecken
 // waere wirkungslos, sobald ein anderes Geraet Alarme einreiht.
 let telegramEnabled=localStorage.getItem('fxpro_telegram_enabled')!=='0';
-function updTelegramToggleBtn(){const b=document.getElementById('telegramToggleBtn');if(b)b.checked=telegramEnabled;}
+function updTelegramToggleBtn(){const b=document.getElementById('telegramToggleBtn');if(b)b.checked=telegramEnabled;try{updTgArtenBtns();}catch(e){}}
+// ── Fuenf Telegram-Schalter (868) ──────────────────────────────────────────
+// Nutzer 2026-12-06: "In den Einstellungen gibt es ja Telegram ... an oder aus. Ich moechte, dass du diesen
+// Schalter in mehrere unterteilst. Einmal fuer Wochenbericht ... jeden Tag ... um 7 Uhr ... Mitteilungen,
+// welche man selber erstellt hat". Dazu Preis-Alarme und Bias-Wechsel, die sonst keinen Schalter haetten.
+// Wirkt SERVERSEITIG wie telegramEnabled: data.tgArten reist im Sync-Stand, die Workflows lesen je Art
+// (event-alerts: own/price/flip, morning-report: morning, weekly-report: weekly). telegramEnabled bleibt als
+// "irgendeiner an" fuer alte Clients/Workflows stehen. Bestand: Hauptschalter aus -> alle fuenf aus.
+const TG_ARTEN=['morning','weekly','own','price','flip'];
+function tgArtenRein(v,fb){const o={};TG_ARTEN.forEach(k=>{o[k]=v&&typeof v==='object'&&typeof v[k]==='boolean'?v[k]:fb;});return o;}
+let tgArten=(()=>{try{const r=JSON.parse(localStorage.getItem('fxpro_tg_arten')||'null');if(r&&typeof r==='object')return tgArtenRein(r,true);}catch(e){}return tgArtenRein(null,telegramEnabled);})();
+function tgArtenLokal(){try{localStorage.setItem('fxpro_tg_arten',JSON.stringify(tgArten));}catch(e){}
+  telegramEnabled=TG_ARTEN.some(k=>tgArten[k]);try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}}
+function updTgArtenBtns(){TG_ARTEN.forEach(k=>{const b=document.getElementById('tgArt_'+k);if(b)b.checked=!!tgArten[k];});}
+// Stand von Cloud/Import: fehlt tgArten (alter Client), folgt alles dem alten Hauptschalter
+function tgArtenAus(d){
+  if(!d||typeof d!=='object')return null;
+  if(d.tgArten&&typeof d.tgArten==='object')return tgArtenRein(d.tgArten,true);
+  if(typeof d.telegramEnabled==='boolean')return tgArtenRein(null,d.telegramEnabled);
+  return null;
+}
+function toggleTgArt(k){
+  if(!TG_ARTEN.includes(k))return;
+  try{
+    tgArten[k]=!tgArten[k];tgArtenLokal();
+    localStorage.setItem('fxpro_updated',new Date().toISOString());
+    _lsUpdatedSeen=localStorage.getItem('fxpro_updated');
+    markPrefEdit();cloudAutoSync();
+  }catch(e){alert('Could not change the Telegram setting: '+(e&&e.message||e));}
+  updTgArtenBtns();
+}
 function toggleTelegramEnabled(){
   telegramEnabled=!telegramEnabled;
   try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}
@@ -29121,7 +29160,7 @@ brushReg('hist',{apply(von,bis){histZoom={von,bis};histAktivTag=null;histNeuZeic
 // Asset-Seite: EINE Spanne fuer alle Charts der Seite (abFenster).
 brushReg('ab',{apply(von,bis){abZoom={von,bis};renderDetail();},reset(){abZoom=null;renderDetail();},
   setze(von,bis){abZoom={von,bis};},loesche(){abZoom=null;}});
-Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
+Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzTag,gpzImp,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
   // Feste-Punkte-Regeln (2026-09-24) - das Score-Fenster in js/score.js liest sie ueber window.
   retailBiasFor,retailRegelText,cotRegelText,cotPunkte,zinsdiffRegelText,kurveRegelText,kurveFuer,applyKurveFeed,KURVE_IND,ROHSTOFF_NUR_FX,trendRegelText,trendWerte,trendTagesReihe,applyTrendFeed,korbReihe,preisReiheAnzeige,preisReiheRechnung,KORB_NAME,retailGoTo,openRetailPartnerPicker,closeRetailPartnerPicker,retailPartnerWaehlen,ladeLogoHtml,ladePreisArchiv,preisReiheLang,preisArchivNoetig,preisAnfang,fetchPriceHistMeta,TREND_PKT_H,tvEconReihe,fetchTvEconData,TVECON_MAP,seasProfilHtml,abgeleiteteReihe,setDataRange,setDataRangeCustom,rangesFuerTiefe,MINI_RANGES,toggleAbTrendLinie,setAbTrendLinienVal,abTrendOverlayDaten,fetchTrendData,nachPreisFeed,TREND_IND,TREND_PKT,TREND_NEUTRAL_ATR,zinsdiffFuer,rohstoffRegelText,rohstoffWert,rohstoffTrend,applyNiveauFeed,nivAlle,nivWerte,nivRegelText,NIV,INFL_ZIEL,rohstoffReihe,ROHSTOFF_NAME,ROHSTOFF_KORB,applyZinsDiffFeed,applyRohstoffFeed,macroCcyFor,
   // Backtester: sechs Handler an inline onclick=/onchange= (Waehrungs-
@@ -29570,6 +29609,7 @@ Object.defineProperty(window,'uiAnimEnabled',{get:()=>uiAnimEnabled,set:v=>{uiAn
 Object.defineProperty(window,'dataAnimEnabled',{get:()=>dataAnimEnabled,set:v=>{dataAnimEnabled=v;},configurable:true});
 Object.defineProperty(window,'denseMode',{get:()=>denseMode,set:v=>{denseMode=v;},configurable:true});
 Object.defineProperty(window,'telegramEnabled',{get:()=>telegramEnabled,set:v=>{telegramEnabled=v;},configurable:true});
+Object.defineProperty(window,'tgArten',{get:()=>tgArten,configurable:true});
 Object.defineProperty(window,'lockBuf',{get:()=>lockBuf,set:v=>{lockBuf=v;},configurable:true});
 Object.defineProperty(window,'_syncNowBusy',{get:()=>_syncNowBusy,set:v=>{_syncNowBusy=v;},configurable:true});
 Object.defineProperty(window,'_hiddenAt',{get:()=>_hiddenAt,set:v=>{_hiddenAt=v;},configurable:true});

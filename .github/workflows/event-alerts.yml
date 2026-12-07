@@ -66,20 +66,21 @@ jobs:
             const syncRes = await fetch(`${SUPABASE_URL}/rest/v1/fx_sync?id=eq.${encodeURIComponent(SUPABASE_SYNC_ID)}&select=data`, { headers });
             if (!syncRes.ok) throw new Error('fx_sync fetch failed: ' + syncRes.status);
             const syncRows = await syncRes.json();
-            // Globaler Telegram-Schalter aus den App-Einstellungen. Nur ein
-            // ausdrueckliches false schaltet ab - fehlt das Feld (aelterer
-            // Client), wird wie bisher gesendet.
-            if (syncRows[0] && syncRows[0].data && syncRows[0].data.telegramEnabled === false) {
-              console.log('Telegram in den App-Einstellungen deaktiviert - kein Versand.');
-              return;
-            }
+            // Telegram-Schalter aus den App-Einstellungen, seit 868 je Art (data.tgArten:
+            // own = eigene Alarme + Gameplan-Notizen, price, flip). Fehlt tgArten (aelterer
+            // Client), gilt der alte Hauptschalter telegramEnabled. Nur ein ausdrueckliches
+            // false schaltet ab.
+            const D = (syncRows[0] && syncRows[0].data) || {};
+            const artAn = k => (D.tgArten && typeof D.tgArten === 'object' && typeof D.tgArten[k] === 'boolean') ? D.tgArten[k] : D.telegramEnabled !== false;
+            const artVon = a => String(a.id || '').startsWith('flip_') ? 'flip' : 'own';
+            console.log('Telegram: own=' + artAn('own') + ' price=' + artAn('price') + ' flip=' + artAn('flip'));
             const alerts = (syncRows[0] && syncRows[0].data && syncRows[0].data.eventAlerts) || [];
             const priceAlerts = (syncRows[0] && syncRows[0].data && syncRows[0].data.priceAlerts) || [];
 
             const now = Date.now();
             const due = alerts.filter(a => {
               const t = new Date(a.fireAt).getTime();
-              return !isNaN(t) && t <= now && t >= now - DUE_WINDOW_MS;
+              return !isNaN(t) && t <= now && t >= now - DUE_WINDOW_MS && artAn(artVon(a));
             });
 
             // ── Preis-Alerts (Level ueber-/unterschritten) ──────────────
@@ -90,7 +91,7 @@ jobs:
             // (alert_id) - genau wie Event-Alarme; die App markiert sie
             // zusaetzlich clientseitig als "fired" fuer die Inbox.
             const priceDue = [];
-            if (priceAlerts.length) {
+            if (priceAlerts.length && artAn('price')) {
               try {
                 const pdRes = await fetch('https://raw.githubusercontent.com/jo-brxxn/test12/main/price_data.json');
                 if (pdRes.ok) {
@@ -146,12 +147,29 @@ jobs:
               console.log('Warning: fx_alert_log fetch threw (' + e.message + ') - sending without dedup-check this run.');
             }
 
+            // Gameplan-Notizen (868, kind 'gp'): Actual/Forecast/Previous aus dem Kalender-Feed
+            // anhaengen, sobald vorhanden (der Feed laeuft halbstuendlich - zur Veroeffentlichung
+            // steht meist erst Forecast/Previous drin). Link = Forex Factory, Tag des Events.
+            let FFC = null;
+            const zahlen = async a => {
+              try {
+                if (FFC === null) { const r = await fetch('https://raw.githubusercontent.com/jo-brxxn/test12/main/ff_calendar.json'); FFC = r.ok ? await r.json() : []; }
+                const soll = new Date((a.evDate || '') + 'T12:00:00Z').getTime();
+                const ev = (FFC || []).find(e => e && e.title === a.evName && e.country === a.evCcy && Math.abs(new Date(e.date).getTime() - soll) < 36 * 3600e3);
+                if (!ev) return '';
+                const t = [ev.actual ? 'Actual ' + ev.actual : 'Actual not out yet', ev.forecast ? 'Forecast ' + ev.forecast : '', ev.previous ? 'Previous ' + ev.previous : ''].filter(Boolean);
+                return '\n' + t.join(' · ');
+              } catch (e) { console.log('ff_calendar lookup failed: ' + e.message); return ''; }
+            };
             for (const a of due) {
               if (!a.id || sentIds.has(a.id)) continue;
               // Der Nutzer waehlt beim Anlegen des Alarms per Checkbox selbst,
               // ob der FF-Link angehaengt wird (ffLink-Feld) - kein impliziter
               // Automatismus mehr ueber den Alarm-Typ.
-              const text = a.ffLink ? (a.msg || '').trim() + '\n\nView here: ' + FF_LINK : (a.msg || '').trim();
+              const link = a.ffDay && /^[a-z]{3}\d{1,2}\.\d{4}$/.test(a.ffDay) ? FF_LINK + '?day=' + a.ffDay : FF_LINK;
+              let body = (a.msg || '').trim();
+              if (a.kind === 'gp') { const z = await zahlen(a); if (z) { const i = body.indexOf('\n\nNote:'); body = i > 0 ? body.slice(0, i) + z + body.slice(i) : body + z; } }
+              const text = a.ffLink ? body + '\n\nForex Factory: ' + link : body;
               const sendRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

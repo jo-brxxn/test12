@@ -192,6 +192,7 @@ const PRUEFUNGEN = [
   { n: 'speichervoll', s: 40, d: 'Voller Speicher (iPad 5 MB): Abgleich-Basis bleibt, Neuladen mit offener Eingabe ueberschreibt nichts', f: 'check/speichervoll.js', args: [], browser: true },
   { n: 'speicherplatz', s: 40, d: 'iPad mit Sync: Abgleich-Basis nur als Unterschied zum Stand (kein 1-MB-Doppel), offene Eingaben ueberleben Neuladen exakt', f: 'check/speicherplatz.js', args: [], browser: true },
   { n: 'gphistory', s: 20, d: 'Gameplan-History: ablegen, Fenster, Loeschen -> Trash, Vereinigung mit Grabstein, Wiederherstellen, Neuladen', f: 'check/gphistory.js', args: [], browser: true },
+  { n: 'gpzeit', s: 30, d: 'Gameplan-Zeitleiste: Notiz in 5 Varianten + Gameplan, Telegram zur Event-Zeit, Ueberschreiben -> History, Loeschen mit Grabstein, Ablegen leert Felder, 5 Telegram-Schalter', f: 'check/gpzeit.js', args: [], browser: true },
   { n: 'papierkorb', s: 25, d: 'Papierkorb fuer alles Geloeschte: 12 Arten ueber die echten Loeschwege, Restore, Trash-Seite', f: 'check/papierkorb.js', args: [], browser: true },
   { n: 'notiztitel', s: 30, d: 'Notiz-Ueberschrift nie abgeschnitten (Pinned, Bank, Watchlist, History, Trash) + Entpinnen per Knopf/Haken -> History, auch nach Neuladen', f: 'check/notiztitel.js', args: [], browser: true },
   { n: 'kartenauf', s: 40, d: 'History- und Kalender-Karte: kein inneres Scrollen, Tipp irgendwo oeffnet das Fenster, Knoepfe wirken allein', f: 'check/kartenauf.js', args: [], browser: true },

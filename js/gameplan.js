@@ -21,7 +21,8 @@
 // Geprueft von check/gameplan.js.
 import {BC} from './constants.js';
 import {escH,escJH,syms,pushU,saveSoon,save,todayStr,getSymEventsAll,assetIconHtml,watchlistedAssetIds,
-  watchlistPairs,watchInvolvedAssets,SB_CATS,YIELD_CCY,renderDetail,curPage,ar,abInfoBtn,openM,trashAblegen,newsNoteHinweis} from './main.js';
+  watchlistPairs,watchInvolvedAssets,SB_CATS,YIELD_CCY,renderDetail,curPage,ar,abInfoBtn,openM,trashAblegen,newsNoteHinweis,eventAlerts} from './main.js';
+import {gpzHtml} from './gpzeit.js';
 import {isEvtPast,evtImpact,countdownHtml,fmtDayHdr} from './calendar.js';
 import {priceSeriesFor} from './data-feeds.js';
 import {FX} from './constants.js';
@@ -30,6 +31,7 @@ export let gameplans={};
 const GP_STALE_TAGE=14;
 const GP_KAT_TAGE=21, GP_KAT_N=5;
 let gpSel=null;                 // gewaehltes Asset auf der Gameplan-Seite (Sitzung)
+let gpSelAuf=false;             // Detail offen (868: Gameplans erst klein, Detail per Tipp)
 const gpOffen=new Set();        // aufgeklappte Leisten auf der Asset-Seite (Sitzung)
 
 // ── Zustand ──────────────────────────────────────────────────────────────
@@ -44,7 +46,31 @@ function histRein(h){
   if(!Array.isArray(h))return[];
   return h.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x.id)).map(x=>x.del
     ?{id:x.id,at:+x.at||0,u:+x.u||+x.at||0,del:1}
-    :{id:x.id,at:+x.at||0,u:+x.u||+x.at||0,b:x.b==='bull'||x.b==='bear'?x.b:'',th:typeof x.th==='string'?x.th.slice(0,2000):'',en:kritRein(x.en),br:kritRein(x.br)});
+    :Object.assign({id:x.id,at:+x.at||0,u:+x.u||+x.at||0,b:x.b==='bull'||x.b==='bear'?x.b:'',th:typeof x.th==='string'?x.th.slice(0,2000):'',en:kritRein(x.en),br:kritRein(x.br)},
+      x.nz&&typeof x.nz==='object'?{nz:notizKern(x.nz)}:{}));
+}
+// ── Zeitleisten-Notizen (868) ──────────────────────────────────────────────
+// Nutzer 2026-12-06: "eine Art Zeitleiste ... Wochentage der kommenden Wochen ... bei den Wochentagen einen
+// Punkt hinzufuegen ... ein Asset ... und ein passendes Event dazu ... vorgefiltert ... Uhrzeit uebernommen ...
+// ueber Telegram benachrichtigt ... alles, was ich in der Zeitleiste eintrage, wird auch automatisch im Asset,
+// im Gameplan dort eingetragen. Wenn dann da schon was steht ... das alte wird in die Historie getan".
+// n = [{id, d:'YYYY-MM-DD', tm:'HH:MM'|'', ev, ek (evtDismissKey), ccy, tx, tg:0|1, u}] je Asset; geloescht =
+// Grabstein {id,u,del:1} (Liste wird beim Abgleich VEREINIGT -> Loesch-Marker, Regel 1). Ueberschrieben wird
+// nur dieselbe Notiz oder eine Notiz zum selben Event - der alte Text geht als History-Eintrag (nz) ab.
+const sx=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function notizKern(x){return{d:/^\d{4}-\d{2}-\d{2}$/.test(x.d)?x.d:'',tm:/^\d{2}:\d{2}$/.test(x.tm)?x.tm:'',ev:sx(x.ev,160),ek:sx(x.ek,240),ccy:sx(x.ccy,12),tx:sx(x.tx,1000),tg:x.tg?1:0};}
+const GP_N_GRAB_TAGE=120;
+function notizRein(n){
+  if(!Array.isArray(n))return[];
+  const alt=Date.now()-GP_N_GRAB_TAGE*864e5;
+  return n.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x.id))
+    .map(x=>x.del?{id:x.id,u:+x.u||0,del:1}:Object.assign({id:x.id,u:+x.u||0},notizKern(x)))
+    .filter(x=>x.del?x.u>alt:!!x.d);
+}
+function notizVereinen(a,b){
+  const m=new Map();
+  [...notizRein(a),...notizRein(b)].forEach(x=>{const v=m.get(x.id);if(!v||x.u>v.u||(x.u===v.u&&x.del))m.set(x.id,x);});
+  return[...m.values()].sort((x,y)=>(x.d||'').localeCompare(y.d||'')||(x.tm||'').localeCompare(y.tm||''));
 }
 // je Eintrag gewinnt die juengere Aenderung u (Loeschen ODER Wiederherstellen); gleich alt -> geloescht
 function histVereinen(a,b){
@@ -56,6 +82,7 @@ function eintragRein(e){
   if(!e||typeof e!=='object')return null;
   const o={b:e.b==='bull'||e.b==='bear'?e.b:'',th:typeof e.th==='string'?e.th.slice(0,2000):'',en:kritRein(e.en),br:kritRein(e.br),t:+e.t||0};
   const h=histRein(e.h);if(h.length)o.h=h;
+  const n=notizRein(e.n);if(n.length)o.n=n;
   return o;
 }
 export function gpRein(v){
@@ -68,9 +95,10 @@ export function gpSetzeAlle(v){gameplans=gpRein(v);}
 export function gpVereinen(lokal,fremd){
   const a=gpRein(lokal),b=gpRein(fremd),o=Object.assign({},a);
   Object.keys(b).forEach(id=>{
-    const h=histVereinen(a[id]&&a[id].h,b[id].h);
+    const h=histVereinen(a[id]&&a[id].h,b[id].h),n=notizVereinen(a[id]&&a[id].n,b[id].n);
     if(!o[id]||(b[id].t||0)>=(o[id].t||0))o[id]=b[id];
     if(h.length)o[id]=Object.assign({},o[id],{h});
+    o[id]=Object.assign({},o[id]);if(n.length)o[id].n=n;else delete o[id].n;
   });
   return o;
 }
@@ -149,6 +177,7 @@ export function gpLeisteHtml(c){
          dadrueber kommt weg") - Bias-Schalter und Link zur Seite stehen unten */''}
     ${offen?`<div class="gp-k1-a">
       <div class="gp-zwei">${kritHtml(id,'en','Entry','e')}${kritHtml(id,'br','Break','x')}</div>
+      ${notizenHtml(id)}
       <div class="gp-lab">Upcoming catalysts</div>${katHtml(id)}
       <div class="gp-k1-fuss">${biasSchalter(id)}<div class="gp-hk"><button type="button" class="btn" onclick="gpHistAblegen('${escJH(id)}')" title="Store the current gameplan with today's date">Save to history</button><button type="button" class="btn" onclick="gpHistAuf('${escJH(id)}')">History${gpHist(id).length?' · '+gpHist(id).length:''}</button></div></div>
       <div class="ab-goto"><button class="ab-goto-b" onclick="showTab('gameplan');gpWaehle('${escJH(id)}')" title="Open the Gameplan page with this asset selected">Go to Gameplan →</button></div>
@@ -173,7 +202,7 @@ function angeheftet(){
 }
 function listeZeile(id){
   const g=gp(id),th=g.th.trim();
-  return`<button type="button" class="gp-li${gpSel===id?' on':''}" style="--c:${farbe(g.b)}" onclick="gpWaehle('${escJH(id)}')" data-gp-li="${escH(id)}">
+  return`<button type="button" class="gp-li${gpSel===id&&gpSelAuf?' on':''}" style="--c:${farbe(g.b)}" onclick="gpWaehle('${escJH(id)}')" aria-expanded="${gpSel===id&&gpSelAuf}" data-gp-li="${escH(id)}">
     <i class="gp-li-s" aria-hidden="true"></i>${assetIconHtml(id,22)}<span class="gp-li-tx"><b>${escH(name(id))}</b><span data-gp-th="${escH(id)}">${th?escH(th):'<i>No gameplan yet</i>'}</span></span>${veraltet(g)?'<span class="gp-li-st" title="Not reviewed for 14 days">14d+</span>':''}</button>`;
 }
 function detailHtml(id){
@@ -183,6 +212,7 @@ function detailHtml(id){
     <div class="gp-d-g">
       <div class="gp-box"><div class="gp-lab">Thesis</div><textarea class="gp-ta gp-ta-th" rows="3" placeholder="Why should this asset move, and which way?" oninput="ar(this);gpText('${escJH(id)}','th',this.value)">${escH(g.th)}</textarea></div>
       <div class="gp-box"><div class="gp-lab">Upcoming catalysts</div>${katHtml(id)}</div>
+      <div class="gp-box gp-box-n">${notizenHtml(id)}</div>
       ${kritHtml(id,'en','Entry','e gp-box')}
       ${kritHtml(id,'br','Break','x gp-box')}
     </div>
@@ -192,13 +222,19 @@ function detailHtml(id){
 export function renderGameplan(){
   const el=document.getElementById('gameplanBody');if(!el)return;
   const pin=angeheftet(),pinS=new Set(pin);
-  if(!gpSel||!syms.some(s=>s.id===gpSel))gpSel=pin[0]||(syms[0]&&syms[0].id)||null;
+  if(gpSel&&!syms.some(s=>s.id===gpSel)){gpSel=null;gpSelAuf=false;}
   const gruppen=SB_CATS.map(c=>({l:c.l,ids:c.ids.filter(x=>syms.some(s=>s.id===x)&&!pinS.has(x))})).filter(c=>c.ids.length);
-  el.innerHTML=`<div class="gp2">
-    <div class="gp2-l">${pin.length?`<div class="gp-grp">Pinned · Watchlist</div>${pin.map(listeZeile).join('')}`:''}
-      ${gruppen.map(c=>`<div class="gp-grp">${escH(c.l)}</div>${c.ids.map(listeZeile).join('')}`).join('')}</div>
-    <div class="gp2-r" id="gpDetail">${gpSel?detailHtml(gpSel):''}</div>
-  </div>`;
+  // 868: oben die Zeitleiste (js/gpzeit.js), darunter die Gameplans als kleine Kacheln; Detail erst per Tipp
+  // (Nutzer: "Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden")
+  const offen=gpSel&&gpSelAuf;
+  // Detail steht direkt unter der Gruppe der gewaehlten Kachel (volle Breite), nicht erst am Seitenende
+  const det=ids=>offen&&ids.includes(gpSel)?`<div class="gp3-d" id="gpDetail">${detailHtml(gpSel)}</div>`:'';
+  const alle=[...(pin.length?[{l:'Pinned · Watchlist',ids:pin}]:[]),...gruppen];
+  let detDa=false;
+  const gr=alle.map(c=>{const d=detDa?'':det(c.ids);if(d)detDa=true;return`<div class="gp-grp">${escH(c.l)}</div>${c.ids.map(listeZeile).join('')}${d}`;}).join('');
+  el.innerHTML=`${gpzHtml()}
+  <div class="gp3-k"><b class="gp3-kt">Gameplans</b><span class="gp3-ks">Tap an asset | <b>thesis</b>, <b>entry</b>, <b>break</b>, notes</span></div>
+  <div class="gp3" id="gpKacheln">${gr}</div>`;
   el.querySelectorAll('.gp-ta').forEach(ar);
 }
 
@@ -209,7 +245,10 @@ function neuZeichnen(id){
   const pc=document.querySelector('#detail .ab-ptile.pk .pk-col');if(pc&&l&&l.dataset.gp===id)pc.style.setProperty('--gpc',farbe(gp(id).b));
   if(l&&l.dataset.gp===id){const t=document.createElement('div');t.innerHTML=gpLeisteHtml({id});l.replaceWith(t.firstElementChild);document.querySelectorAll('#gpLeiste .gp-ta,#gpLeiste .gp-th-in').forEach(ar);}
 }
-export function gpWaehle(id){gpSel=id;if(curPage==='gameplan'){renderGameplan();const d=document.getElementById('gpDetail');if(d&&innerWidth<760)d.scrollIntoView({block:'start',behavior:'smooth'});}}
+export function gpWaehle(id){
+  // Tipp auf die offene Kachel klappt zu; jede andere oeffnet ihr Detail unter den Kacheln
+  if(gpSel===id&&gpSelAuf&&curPage==='gameplan'&&document.querySelector('#gpDetail .gp-d')){gpSelAuf=false;}else{gpSel=id;gpSelAuf=true;}
+  if(curPage==='gameplan'){renderGameplan();const d=document.getElementById('gpDetail');if(d&&gpSelAuf)d.scrollIntoView({block:'nearest',behavior:'smooth'});}}
 export function gpAuf(id){if(gpOffen.has(id))gpOffen.delete(id);else gpOffen.add(id);neuZeichnen(id);}
 export function gpBias(id,b){pushU();veraendert(id,g=>{g.b=g.b===b?'':b;});neuZeichnen(id);}
 export function gpText(id,feld,v){
@@ -237,10 +276,14 @@ export function gpHistAblegen(id){
   try{
     pushU();
     veraendert(id,x=>{x.h=histRein(x.h);x.h.push({id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),u:Date.now(),b:x.b,th:x.th,en:{...x.en},br:{...x.br}});
-      const lebend=x.h.filter(e=>!e.del);if(lebend.length>GP_HIST_MAX){const weg=lebend[0].id;x.h=x.h.map(e=>e.id===weg?{id:e.id,at:e.at,u:Date.now(),del:1}:e);}});
-    save();neuZeichnen(id);gpHinweis('Gameplan stored in the history');
+      histKappen(x);
+      // Nutzer 2026-12-06 (868): "sobald man einen Gameplan in die Historie tut, loeschen sich alle Felder
+      // daraus, sodass man dann direkt den neuen eintragen kann" - Notizen der Zeitleiste bleiben (eigene Termine).
+      x.b='';x.th='';x.en={t:'',k:'',v:''};x.br={t:'',k:'',v:''};});
+    save();neuZeichnen(id);gpHinweis('Gameplan stored in the history · fields cleared');
   }catch(e){alert('Could not store the gameplan: '+(e&&e.message||e));}
 }
+function histKappen(x){const lebend=x.h.filter(e=>!e.del);if(lebend.length>GP_HIST_MAX){const weg=lebend[0].id;x.h=x.h.map(e=>e.id===weg?{id:e.id,at:e.at,u:Date.now(),del:1}:e);}}
 let _gpHistId=null;
 export function gpHistAuf(id){
   _gpHistId=id;
@@ -248,7 +291,10 @@ export function gpHistAuf(id){
   document.getElementById('gpHistTitel').textContent='Gameplan history · '+name(id);
   const kz=(k,t)=>k.t||k.v?`<span><b>${t}</b> ${escH(k.t||'')}${k.v?` <i>${escH(k.k==='p'?'@ '+k.v:k.v)}</i>`:''}</span>`:'';
   const L=gpHist(id);
-  el.innerHTML=L.length?L.map(x=>`<div class="ph-z" style="--nb:${farbe(x.b)}">
+  el.innerHTML=L.length?L.map(x=>x.nz?`<div class="ph-z" style="--nb:${farbe('')}">
+      <div class="ph-tx"><i>${escH(new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))} · Timeline note replaced</i><b>${escH(x.nz.tx||'')}</b><span><b>${escH(x.nz.ev||'No event')}</b> <i>${escH(x.nz.d?fmtDayHdr(x.nz.d):'')}${x.nz.tm?' · '+escH(x.nz.tm):''}</i></span></div>
+      <div class="ph-kn"><button class="btn" onclick="gpHistLoeschen('${escJH(id)}','${escJH(x.id)}')">Delete</button></div>
+    </div>`:`<div class="ph-z" style="--nb:${farbe(x.b)}">
       <div class="ph-tx"><i>${escH(new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))} · ${x.b==='bull'?'Bullish':x.b==='bear'?'Bearish':'No bias'}</i><b>${x.th?escH(x.th):'<i>No thesis</i>'}</b>${kz(x.en,'Entry')}${kz(x.br,'Break')}</div>
       <div class="ph-kn"><button class="btn" onclick="gpHistLoeschen('${escJH(id)}','${escJH(x.id)}')">Delete</button></div>
     </div>`).join(''):'<div class="ph-leer"><i>Nothing stored yet</i> · "Save to history" keeps the current gameplan with its date</div>';
@@ -303,3 +349,80 @@ export function gpTradeHtml(k,id,titel,kurz){
 // These immer ganz sichtbar (Nutzer 2026-11-17): das aufgeklappte Feld waechst mit dem Text -
 // auch wenn die Leiste mit der Asset-Seite neu aufgebaut wird (nicht nur ueber neuZeichnen).
 try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&n.querySelector&&n.querySelector('.gp-th-in'))))requestAnimationFrame(()=>document.querySelectorAll('.gp-th-in').forEach(ar));}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+
+// ── Zeitleisten-Notizen: Lesen, Speichern, Loeschen, Telegram (868) ────────────
+export function gpNotizenAlle(){
+  const o=[];
+  Object.keys(gameplans).forEach(a=>(gameplans[a].n||[]).forEach(n=>{if(!n.del)o.push(Object.assign({a},n));}));
+  return o.sort((x,y)=>x.d.localeCompare(y.d)||(x.tm||'99').localeCompare(y.tm||'99')||x.a.localeCompare(y.a));
+}
+export function gpNotiz(a,nid){const g=gameplans[a];const n=g&&(g.n||[]).find(x=>x.id===nid&&!x.del);return n?Object.assign({a},n):null;}
+// Notizen aendern NICHT g.t: der Abgleich vereinigt n getrennt, eine Notiz soll keine fremde These ueberstimmen
+function notizAendern(a,fn){const g=gameplans[a]?gameplans[a]:(gameplans[a]=leer());g.n=notizRein(g.n);fn(g);if(!g.n.length)delete g.n;}
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+export function gpFfTag(d){const x=new Date(d+'T12:00:00Z');return MON[x.getUTCMonth()]+x.getUTCDate()+'.'+x.getUTCFullYear();}
+const alarmId=n=>'gpn_'+n.id+'_'+n.d.replace(/-/g,'')+(n.tm||'').replace(':','');
+function alarmWeg(nid){for(let i=eventAlerts.length-1;i>=0;i--){const x=eventAlerts[i];if(x&&typeof x.id==='string'&&x.id.indexOf('gpn_'+nid+'_')===0)eventAlerts.splice(i,1);}}
+// Telegram zur Veroeffentlichung: Asset, Event, Zeit, Notiz; der Workflow haengt Actual (falls schon im Feed)
+// und den Forex-Factory-Link des Tages an (event-alerts.yml, kind 'gp', ffDay).
+function alarmSetzen(a,n){
+  alarmWeg(n.id);
+  if(!n.tg||!n.tm)return;
+  const f=new Date(n.d+'T'+n.tm+':00');if(isNaN(f.getTime())||f.getTime()<Date.now()-60000)return;
+  const tag=new Date(n.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  eventAlerts.push({id:alarmId(n),kind:'gp',name:'Gameplan · '+name(a)+' · '+(n.ev||'Note'),
+    msg:name(a)+' · '+(n.ev||'Note')+'\n'+tag+' · '+n.tm+(n.tx.trim()?'\n\nNote: '+n.tx.trim():''),
+    fireAt:f.toISOString(),ffLink:true,ffDay:gpFfTag(n.d),evName:n.ev||'',evCcy:n.ccy||'',evDate:n.d});
+}
+export function gpNotizHatAlarm(a,nid){const n=gpNotiz(a,nid);return!!(n&&eventAlerts.some(x=>x&&x.id===alarmId(n)));}
+// v = {nid, alt, a, d, tm, ev, ek, ccy, tx, tg}. Gibt die Notiz-ID zurueck.
+export function gpNotizSpeichern(v){
+  const kern=notizKern(v);
+  if(!kern.d)throw new Error('No date');
+  if(!syms.some(s=>s.id===v.a))throw new Error('Unknown asset '+v.a);
+  const jetzt=Date.now();
+  const nid=v.nid||('n'+jetzt.toString(36)+Math.random().toString(36).slice(2,6));
+  pushU();
+  // Asset gewechselt: beim alten Asset als geloescht markieren
+  if(v.nid&&v.alt&&v.alt!==v.a)notizAendern(v.alt,g=>{g.n=g.n.map(x=>x.id===v.nid?{id:x.id,u:jetzt,del:1}:x);});
+  notizAendern(v.a,g=>{
+    const alte=g.n.filter(x=>!x.del&&(x.id===nid||(kern.ek&&x.ek===kern.ek)));
+    alte.forEach(x=>{
+      // Ueberschreiben = der alte Text geht in die History (Nutzer: "das alte wird in die Historie getan")
+      if(x.tx.trim()&&x.tx.trim()!==kern.tx.trim()){g.h=histRein(g.h);g.h.push({id:'h'+jetzt.toString(36)+Math.random().toString(36).slice(2,6),at:jetzt,u:jetzt,b:'',th:'',en:{t:'',k:'',v:''},br:{t:'',k:'',v:''},nz:notizKern(x)});histKappen(g);}
+      if(x.id!==nid)alarmWeg(x.id);
+    });
+    const weg=new Set(alte.map(x=>x.id));
+    g.n=g.n.map(x=>weg.has(x.id)&&x.id!==nid?{id:x.id,u:jetzt,del:1}:x).filter(x=>x.id!==nid);
+    g.n.push(Object.assign({id:nid,u:jetzt},kern));
+  });
+  if(v.nid&&v.alt&&v.alt!==v.a)alarmWeg(v.nid);
+  alarmSetzen(v.a,Object.assign({id:nid},kern));
+  save();neuZeichnen(v.a);if(v.alt&&v.alt!==v.a)neuZeichnen(v.alt);
+  return nid;
+}
+export function gpNotizLoeschen(a,nid){
+  const n=gpNotiz(a,nid);if(!n)return;
+  pushU();
+  trashAblegen('gpnotiz',{asset:a,n:JSON.parse(JSON.stringify(n))});
+  notizAendern(a,g=>{g.n=g.n.map(x=>x.id===nid?{id:x.id,u:Date.now(),del:1}:x);});
+  alarmWeg(nid);
+  save();neuZeichnen(a);
+}
+// Papierkorb -> zurueck (aus main.js restoreTrashItem)
+export function gpNotizZurueck(d){
+  if(!d||!d.asset||!d.n||!d.n.id)return;
+  const kern=notizKern(d.n);if(!kern.d)return;
+  notizAendern(d.asset,g=>{g.n=g.n.filter(x=>x.id!==d.n.id);g.n.push(Object.assign({id:d.n.id,u:Date.now()},kern));});
+  alarmSetzen(d.asset,Object.assign({id:d.n.id},kern));
+  neuZeichnen(d.asset);
+}
+export function gpNotizText(d){const n=d&&d.n||{};return(d&&d.asset||'')+' · '+(n.ev||'Note')+' · '+(n.tx||'').slice(0,60);}
+// Liste "Timeline notes" im Gameplan (Seite + Asset-Leiste): kommende Notizen dieses Assets
+function notizenHtml(id){
+  const heute=todayStr();
+  const L=((gameplans[id]&&gameplans[id].n)||[]).filter(x=>!x.del&&x.d>=heute);
+  const zeilen=L.map(n=>{const d=new Date(n.d+'T12:00:00Z');
+    return`<button type="button" class="gp-ke gp-nz" onclick="event.stopPropagation();gpzNotizAuf('${escJH(id)}','${escJH(n.id)}')"><div class="gp-kd"><b>${d.getUTCDate()}</b><i>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]}</i></div><div class="gp-kn">${escH(n.tx||n.ev||'Note')}<i>${escH(n.ev||'No event')}${n.tm?' · '+escH(n.tm):''}</i></div>${n.tg&&n.tm?'<span class="gp-nz-tg" title="Telegram at release">Telegram</span>':''}</button>`;}).join('');
+  return`<div class="gp-lab gp-lab-z"><span>Timeline notes</span><button type="button" class="btn gp-nz-neu" onclick="event.stopPropagation();gpzNeu('','${escJH(id)}')">+ Note</button></div>${L.length?`<div class="gp-kat">${zeilen}</div>`:'<div class="gp-leer">No notes yet · add one here or on the timeline</div>'}`;
+}

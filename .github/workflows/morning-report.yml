@@ -231,9 +231,9 @@ jobs:
           fi
           rm -f morning-report-voice.mp3 bgmusic.mp3
 
-      # Globaler Telegram-Schalter aus den App-Einstellungen (fx_sync-Feld
-      # telegramEnabled). Nur ein ausdrueckliches false schaltet ab - fehlen
-      # Secrets oder Feld, wird wie bisher gesendet.
+      # Telegram-Schalter aus den App-Einstellungen: seit 868 je Art (fx_sync-Feld
+      # tgArten.morning), aeltere Staende nur telegramEnabled. Nur ein ausdrueckliches
+      # false schaltet ab - fehlen Secrets oder Feld, wird wie bisher gesendet.
       - name: Telegram-Schalter aus den App-Einstellungen lesen
         id: tg
         env:
@@ -244,7 +244,7 @@ jobs:
           ON=true
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ] && [ -n "$SUPABASE_SYNC_ID" ]; then
             BODY="$(curl -sS --max-time 20 -H "apikey: $SUPABASE_ANON_KEY" "$SUPABASE_URL/rest/v1/fx_sync?id=eq.$SUPABASE_SYNC_ID&select=data" || true)"
-            ON="$(printf '%s' "$BODY" | python3 -c "import sys,json;r=json.load(sys.stdin);d=(r[0].get('data') or {}) if r else {};print('false' if d.get('telegramEnabled') is False else 'true')" 2>/dev/null || echo true)"
+            ON="$(printf '%s' "$BODY" | python3 -c "import sys,json;r=json.load(sys.stdin);d=(r[0].get('data') or {}) if r else {};t=d.get('tgArten') if isinstance(d.get('tgArten'),dict) else {};v=t.get('morning');print(('true' if v else 'false') if isinstance(v,bool) else ('false' if d.get('telegramEnabled') is False else 'true'))" 2>/dev/null || echo true)"
           fi
           [ "$ON" = "false" ] && echo "Telegram in den App-Einstellungen deaktiviert - kein Versand." || echo "Telegram aktiv."
           echo "on=$ON" >> "$GITHUB_OUTPUT"
