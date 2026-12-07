@@ -1,5 +1,5 @@
 'use strict';
-// ══ GAMEPLAN-ZEITLEISTE: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-868) ═══════════════════════════
+// ══ GAMEPLAN-ZEITLEISTE: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-871) ═══════════════════════════
 // Nutzer 2026-12-06: "Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden. Ich moechte viel
 // eher so eine Art Zeitleiste haben, wo die ganzen Wochentage stehen, der kommenden naechsten Wochen. Und dann
 // moechte ich bei den Wochentagen einen Punkt hinzufuegen koennen, eine Art Notiz ... ein Asset, also auswaehlen

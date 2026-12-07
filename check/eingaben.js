@@ -87,7 +87,7 @@ const OEFFNER = {
   mInfo: [`openInfoM(0,0)`],
   mEvtAlert: [`openEvtAlertM(evtDismissKey(calEvts.find(ev=>ev&&ev.name&&findCalEvtByKey(evtDismissKey(ev)))))`],
   mEvtAlertCustom: [`openEvtAlertCustom()`],
-  // Gameplan-Zeitleiste (868): neue Notiz an einem Tag
+  // Gameplan-Zeitleiste (871): neue Notiz an einem Tag
   mGpNotiz: [`gpzNeu(todayStr(),'USD')`],
   mRateWatch: [`openRateWatchEdit('USD')`],
   mIndLink: [`openIndLinkEdit('USD|CPI','https://example.org/cpi')`],

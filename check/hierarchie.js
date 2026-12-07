@@ -63,9 +63,9 @@ const GP_LAGE = process.argv.includes('--gegenprobe-lage');
       // keine Knoepfe/Eingaben, nicht in einer anderen Karte.
       const istKarte = e => { const cs = getComputedStyle(e); return cs.boxShadow !== 'none' && parseFloat(cs.borderTopLeftRadius) >= 8 && e.getBoundingClientRect().width >= 160 && !/^(BUTTON|INPUT|SELECT|A|LABEL)$/.test(e.tagName); };
       const alle = [...wurzel.querySelectorAll('div,section,article')].filter(e => vis(e) && istKarte(e));
-      // Asset-Kopf (.ahead, Titel = Seitentitel der Asset-Seite) und Hinweis-
+      // Seitenkopf-Karte (.pg-band, seit 869 mit Rahmen + Ecken = Kartenform), Asset-Kopf (.ahead, Titel = Seitentitel der Asset-Seite) und Hinweis-
       // Banner (.cot-notify) sind keine Karten mit Titel.
-      const karten = alle.filter(k => !alle.some(o => o !== k && o.contains(k)) && !k.matches('.ahead,.cot-notify') && !k.closest('.ahead'));
+      const karten = alle.filter(k => !alle.some(o => o !== k && o.contains(k)) && !k.matches('.ahead,.pg-band,.cot-notify') && !k.closest('.ahead,.pg-band'));
       karten.forEach(k => {
         const kr = k.getBoundingClientRect();
         const blaetter = [...k.querySelectorAll('*')].filter(e => vis(e) && [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1) && !e.closest('button,select,option,svg,.rinfo,.info-b,.cmp-chip,.bbadge,.gp-bd,.score-badge,.ab-tile-s,input,textarea'));

@@ -439,10 +439,11 @@ function pkMoveWaehle(k){
   }
   pkWaehle(k);
 }
-// Tag ohne Events: Satz + stilles Logo (Nutzer 2026-12-06: "No Events this day oder irgendwas
-// aehnliches und dann das FX-Logo"). Stilles Logo, NICHT lg-loop: das animierte heisst "laedt".
+// Tag ohne Events: Satz + Logo als PLATZHALTER der freien Flaeche, waechst mit ihr (Nutzer 2026-12-06: "No Events
+// this day ... und dann das FX-Logo" + "man benutzt es sonst immer als Platzhalter ... der auch groesser wird, desto
+// mehr Platz da ist"). Stilles Logo, NICHT lg-loop: das animierte heisst "laedt".
 function pkLeerTagHtml(){
-  return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-logo" aria-hidden="true">${window.fxLogoSvg?window.fxLogoSvg(''):''}</div><div class="pk-leer-t">No events this day</div></div>`;
+  return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-t">No events this day</div><div class="pk-leer-logo" aria-hidden="true">${window.fxLogoSvg?window.fxLogoSvg(''):''}</div></div>`;
 }
 function pkSpalteHtml(id){
   if(pkForm&&pkForm.a===id&&pkForm.spalte)return'';

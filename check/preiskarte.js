@@ -39,7 +39,8 @@
 //   D3 (865): Tipp + Safaris Maus-Nachereignisse (mousemove OHNE pointermove vom Typ Maus) -> Box steht,
 //      Spalte zeigt denselben Tag (iPad-Foto 2026-12-06: Box "Thu, Nov 5", Spalte "Next up")
 //   W  (865, 390 px = Wochen-Raster): ueber jedem Tag Spaltentitel = Tag der Box (nie "Week of"),
-//      Karten nur dieses Tages; Tag ohne Events -> "No events this day" + stilles FX-Logo
+//      Karten nur dieses Tages; Tag ohne Events -> "No events this day" + stilles FX-Logo, das die freie Flaeche
+//      fuellt (>= 80 %, Dauerregel 2026-12-06: Logo sonst nur als mitwachsender Platzhalter)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
 const fs = require('fs');
@@ -303,7 +304,11 @@ const gruen = m => console.log('  ✓ ' + m);
         const evs = [...document.querySelectorAll('.pk-col .pk-ev:not(.pk-ev-eig)')];
         const lt = document.querySelector('.pk-col .pk-leer-tag');
         return { k: h.k, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: f ? (f.querySelector('.chv-tip-d') || f).textContent.split('·').pop().trim() : '',
-          n: evs.length, leer: lt ? { t: (lt.querySelector('.pk-leer-t') || {}).textContent || '', logo: !!lt.querySelector('.fxlogo'), loop: !!lt.querySelector('.fxlogo.lg-loop') } : null };
+          n: evs.length, leer: lt ? { t: (lt.querySelector('.pk-leer-t') || {}).textContent || '', logo: !!lt.querySelector('.fxlogo'), loop: !!lt.querySelector('.fxlogo.lg-loop'),
+          // Platzhalter fuellt die freie Flaeche: Logo >= 80 % dessen, was in die Liste unter dem Satz passt
+          fuell: (() => { const g = lt.querySelector('.fxlogo'), li = lt.closest('.pk-list'), t = lt.querySelector('.pk-leer-t'); if (!g || !li) return 0;
+            const L = li.getBoundingClientRect(), T = t.getBoundingClientRect(), frei = Math.min(L.width - 16, (L.bottom - T.bottom - 20) * 300 / 190);
+            return +(g.getBoundingClientRect().width / frei).toFixed(2); })() } : null };
       });
       if (!z) continue; wn++;
       if (/Week of/.test(z.t) || z.t !== z.box) wf.push(`${z.k}: Spalte "${z.t}", Box "${z.box}"`);
@@ -317,8 +322,8 @@ const gruen = m => console.log('  ✓ ' + m);
     else if (wn < 20) rot(`W: nur ${wn} Tage getroffen`);
     else if (wf.length) rot('W: ' + wf.slice(0, 4).join(' · '));
     else if (!wMehr) rot('W: kein Tag mit weniger Karten als seine Woche - Wochen-Eimer statt Tag?');
-    else if (!leer || !/^No events this day$/.test(leer.t) || !leer.logo || leer.loop) rot(`W: leerer Tag ohne "No events this day" + stilles Logo (${JSON.stringify(leer)})`);
-    else gruen(`W: Wochen-Raster, ${wn} Tage: Titel = Tag der Box, ${wMehr}x nur die Karten des Tages statt der Woche, leerer Tag -> "No events this day" + Logo`);
+    else if (!leer || !/^No events this day$/.test(leer.t) || !leer.logo || leer.loop || leer.fuell < 0.8) rot(`W: leerer Tag ohne "No events this day" + stilles Logo (${JSON.stringify(leer)})`);
+    else gruen(`W: Wochen-Raster, ${wn} Tage: Titel = Tag der Box, ${wMehr}x nur die Karten des Tages statt der Woche, leerer Tag -> "No events this day" + Logo fuellt ${Math.round(leer.fuell * 100)} % der freien Flaeche`);
     await ctx.close();
   }
   {

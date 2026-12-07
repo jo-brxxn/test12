@@ -24213,7 +24213,65 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Eingetragen:** `JR_MODELL_NOTIZ` 50, Score-Fenster (`js/scoreregeln.js`: „GDT Price Index: above / below 0 %“ ±0,5), Erklärtext der Zeile, `docs/score-model.md`.
 - **Wächter:** `check/regeln.js` Abschnitt GDT (Vorzeichen, 0 = neutral, Gewicht 0,5, kein Dairy (EMA20)), Gegenprobe `--gegenprobe-gdt` → rot.
 
-## 2026-12-06/07 — VERSION-CHECK-868: Gameplan-Zeitleiste (5 Layouts, Prototyp), Notizen mit Telegram, 5 Telegram-Schalter
+## 2026-12-06 — VERSION-CHECK-868: Seitenkopf wieder als Karte (5 Varianten, Prototyp) + Logo-Platzhalter wächst mit
+
+- **Logo** (Nutzer: *„das FX-Analyst Pro Logo ist einmalig als Logo oben links gedacht und man benutzt es sonst immer als
+  Platzhalter … wenn ich dort No Events stehen habe, dann ist hier extrem viel freie Fläche … Da soll dann einfach dieser
+  Platzhalter rein, der auch größer wird, desto mehr Platz da ist“*):
+  - Vorher (865): Logo fest 110 px, mittig, Fläche darunter leer.
+  - Jetzt: Satz oben, Logo füllt den Rest der Liste (Container-Einheiten, Breite UND Höhe, 300:190), Ausblend-Verlauf der
+    Liste bei leerem Tag aus. Gemessen: 168 / 208 / 254 px bei 390 / 1366 / 1920; Wächter W: 84 % der freien Fläche.
+  - Gegenprobe (Logo fest 110 px) → W rot (55 %). Dauerregel in `docs/design-system.md` (FX-Logo).
+- **Seitenkopf** (Nutzer zu den Bändern aus 864: *„alle schlecht … wieder zurück, dass der Header in diesem Kartendesign war,
+  wie vorher. Aber dass diese Karte sich irgendwie mehr abhebt. Durch Farbe, Form oder … prägnanter, dominanter“*):
+  - Schalter **Header: Now | 1–5** bleibt (`js/kopfband.js`), Varianten neu; Now = Pastell-Band 862 zum Vergleich.
+  - Alle 5 = Karte (Abstand zum Rand, 18 px Ecken), Symbol-Kachel + Wasserzeichen + Rubrik-Zeile bleiben.
+  - **1** Navy-Karte · **2** Verlaufs-Rahmen Blau→Violett + Leuchten · **3** dicke Farbkante links + Tönung ·
+    **4** Verlaufs-Karte Blau→Violett · **5** Mappe: Navy-Oberkante, Rubrik als Reiter.
+  - Gemessen + behoben: 5 auf der Asset-Seite — Reiter lag über „USD“ (hing am Titelblock `.ahead-l`), jetzt an der Karte.
+
+## 2026-12-06 — VERSION-CHECK-869: Seitenkopf = Variante 2 als flache Karte, Umschalter entfernt
+
+- **Nutzer** zu den Karten-Varianten 868: *„setz die zweite Option um. Aber vorher war die Karte deutlich weniger hoch.
+  Kannst du die wieder flacher machen, also normale Breite?“*
+- **Fest eingebaut:** weiße Karte, 2 px Verlaufsrahmen Blau → Violett, Leuchten; Asset-Kopf `.ahead` ebenso.
+- **Flacher, gemessen (1366 / 390):** COT 114 → **77** / 147 → **111** px · Journal 102 → **77** · Trends 114 → **77** /
+  222 → **186** · USD 144 → **109** / 230 → **195**. Breite = Inhaltsbreite wie die Karten darunter (x 84–1358).
+  - Polsterung 22/24 → 13/18 px (Asset 14/20), Symbol-Kachel 54 → 44 px, Wasserzeichen 190 → 130 px.
+  - Rubrik-Zeile (864/868) entfernt — kostete eine Zeile Höhe.
+- **Rückbau:** `js/kopfband.js`, Import, Schalter-Aufruf in `seitenkopfSymbole`, Prototyp-CSS, Pastell-Band + Akzentlinie (862).
+- **Wächter** `check/seitenkopf.js` umgestellt: B normale Breite + Verlaufsrahmen, neu E (flach: ≤ 90 / ≤ 125 px). Gegenprobe
+  (randlos + Polsterung 30 px) → B und E rot.
+
+## 2026-12-06 — VERSION-CHECK-870: Asset-Kopf-Rahmen in der Bias-Farbe des Gameplans
+
+- **Nutzer:** *„bei den Assets, die Umrandung um die Header-Karte darf nicht blau sein … dass die sich einfach dem Gameplan
+  anpasst. Also mit der Bias-Farbe.“*
+- `.ahead` trägt `--gpc` (`gpFarbe(id)`, wie `.pk-col` seit 791); Rahmen + Leuchten aus `--gpc`, ohne Bias `BC.neu` grau.
+  Live: `neuZeichnen()` (js/gameplan.js) setzt `--gpc` auch am Asset-Kopf. ⚠ Bullish ist in der App Blau (`BC.bull`) — der
+  Rahmen ist dann blau, aber einfarbig in der Bias-Farbe, nicht der Verlauf der Seitenköpfe.
+- **Wächter** `check/seitenkopf.js` D2: bear → rot, bull → blau, je beide Rahmenfarben; kein Dreifarb-Verlauf am Asset-Kopf.
+- `check/hierarchie.js`: Seitenkopf-Karte `.pg-band` (seit 869 mit Rahmen + Ecken) zählt nicht als Inhaltskarte — sonst
+  meldete er „Trash“ (Seitentitel) als Kartentitel 24 px.
+
+
+## 2026-12-06 — Feed: TradingView-Fenster waren auf 2000 Events gekappt, Bereinigung löschte 327 echte Punkte (falsche „Revisionen“)
+- **Nutzer** (Foto NZD *RBNZ Official Cash Rate*): *„der Previous-Wert ist ja so in der biasfarbe bullished, also wurde der revised, aber das wurde gar nicht und in der History steht ja auch was anderes. Find den Fehler, beheb das und schau, ob das bei den restlichen revised Werten genauso falsch ist.“*
+- **Gemessen:** Feed hat genau 2 Revisionen, **beide falsch**
+  - NZD Cash Rate 28.10.: Previous 2,75 %, *revised from* 2,5 % — im Verlauf fehlte die Sitzung **02.09. (2,5 → 2,75 %)**, damit galt der 08.07. (2,5 %) als voriger Release
+  - AUD GDP QoQ 02.12.: Previous 0,5 %, *revised from* 0,3 % — BIP-Release **02.09. (0,5 %)** fehlte, voriger Release wurde der 03.06. (0,3 %)
+  - Beide Punkte verschwanden im selben Lauf (06.12. 03:26 UTC, `2126a909`); bis 05.12. 23:46 waren sie da und `revisedFrom` leer
+- **Ursache (Log Lauf 47601996208):** `2000 TV events in 95d window … hist windows: 2000/2000/2000/2000/2000` — die API liefert höchstens 2000 Events, **die frühesten zuerst**; jedem Fenster fehlte das Ende. 02.09. 01:30/02:00 UTC lag im fehlenden Ende von Fenster 0 (bis 02.09. ~03:12 UTC). Die Merge-Bereinigung („Punkt im gesehenen Zeitraum, TV führt ihn nicht → weg“) hielt das ganze Fenster für gesehen und löschte ihn
+  - **Fehlerklasse:** seit 20.10. **327 echte Punkte** gelöscht, immer am Ende eines Fensters (01./02.09., 02.07., 04./05.05., 04.–06.03., 05.01. …), z. B. USD NFP 06.03., AUD Zins 05.05., CAD Zins 02.09., EUR CPI 01.09.
+  - Kalender-Abruf (heute −3 … +35 Tage, 13 Länder): vermutet gekappt (*„reach 2027-01-08“*), im Lauf danach gemessen **1152 Events, 1 Seite** → nicht gekappt, „reach“ ist das Ende von TVs eigenem Terminplan. Läuft trotzdem über das Skript (schadet nicht)
+  - Kalender-Archiv `cal_hist/` (30-Tage-Fenster) nicht betroffen: ~950 Events je Fenster, kein Werktag ohne Events 2024–2026
+- **Fix an der Wurzel:** `tools/tv-fenster.mjs` holt Folgeseiten ab dem letzten Zeitpunkt (bis 8 Seiten, Entdopplung über die Event-Id); alle fünf Abrufstellen (Kalender, 95/45 Tage, 5 Fenster, Tiefen-Historie) nutzen es. Bleibt ein Fenster voll → `abgeschnitten`, der Merge zählt es nur bis dort als gesehen
+  - `HIST_REGELN=2026-12-06` → der nächste Lauf holt die Tiefen-Historie einmal vollständig neu: die gelöschten Punkte kommen aus der Quelle zurück, nicht von Hand. Damit wird der 02.09. wieder voriger Release → `revisedFrom` entfällt bei NZD und AUD
+- **Ergebnis (Lauf 47713816007, 06.12. 23:21 UTC):** 95 Tage **3421** Events (2 Seiten, vorher 2000), Fenster 2096/2156/2072/2320/2037, Tiefen-Historie bis 2013 je 1–2 Seiten, nirgends `abgeschnitten`
+  - NZD Cash Rate + AUD GDP: `revisedFrom` leer, 02.09. wieder in Historie + Verlauf; **0 Revisionen** im Feed
+  - Alle 122 seit 04.12. gelöschten Fenster-Enden zurück (z. B. CAD/AUD/EUR-Zins, USD NFP 06.03., EUR CPI 01.09.). Die übrigen 205 Verluste seit 20.10. fallen auf Tage bewusster Regeländerungen (24.10.–27.11.: Reihen umbenannt, TE-Scheinpunkte, Vorwert-Regel) → gewollt
+- **Wächter `check/tvfenster.js`** (statisch): Skript gegen nachgebaute API (4500 Events → alle da; Wand → `abgeschnitten`), kein `curl …/events` mehr, jedes `fenster(…)` mit Datei. Gegenprobe (eine Seite + alter curl) → 4 Befunde
+## 2026-12-06/07 — VERSION-CHECK-871: Gameplan-Zeitleiste (5 Layouts, Prototyp), Notizen mit Telegram, 5 Telegram-Schalter
 - **Nutzer:** *„Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden … eine Art Zeitleiste … Wochentage … der kommenden nächsten Wochen … einen Punkt hinzufügen … ein Asset … und dann auch ein passendes Event dazu … automatisch vorgefiltert … Uhrzeit der Veröffentlichung übernommen … benachrichtigt über Telegram … welches Asset, welcher Indikator … die Notiz … Forex Factory Link … Telegram-Notizen an oder aus … in mehrere unterteilst … Wochenbericht … jeden Tag um 7 Uhr … Mitteilungen, welche man selber erstellt hat … alles, was ich in der Zeitleiste eintrage, wird auch automatisch im Asset, im Gameplan dort eingetragen … das alte wird in die Historie getan … sobald man einen Gameplan in die Historie tut, löschen sich alle Felder“*; danach *„Setz das in der App um und dann sage ich es dir“* (Variante). Entwürfe vorher als Bilder (Chat).
 - **Offene Entscheidungen, mit Empfehlung umgesetzt** (Nutzer antwortete nicht einzeln): Notiz → eigene Liste *Timeline notes* im Gameplan statt These überschreiben; überschrieben wird nur dieselbe Notiz bzw. eine Notiz zum selben Event (alter Text → History). Telegram **zur Veröffentlichung**, Actual nur falls schon im Feed (sonst Forecast/Previous). **Fünf** Schalter statt drei: Morning report · Weekly outlook · My alerts · Price alerts · Bias flips (sonst hätten Preis-Alarme und Bias-Wechsel keinen).
 - **Seite:** Zeitleiste oben (`js/gpzeit.js`, Layout 1–5 nur Sitzung), Gameplans als Kacheln (`.gp3`), Detail erst per Tipp unter der Gruppe. Fenster `mGpNotiz` mit fester Knopfleiste + Nachfrage (`MODAL_GUARD_TABELLE`, `check/eingaben.js`).

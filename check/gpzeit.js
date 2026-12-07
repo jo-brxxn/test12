@@ -1,4 +1,4 @@
-// ── GAMEPLAN-ZEITLEISTE (seit 2026-12-06, VERSION-CHECK-868) ─────────────────────────────────
+// ── GAMEPLAN-ZEITLEISTE (seit 2026-12-06, VERSION-CHECK-871) ─────────────────────────────────
 // Nutzer 2026-12-06: Zeitleiste der kommenden Wochen, Notiz je Tag mit Asset + Event des Assets (vorgefiltert),
 // Uhrzeit aus dem Kalender, Telegram zur Veroeffentlichung (Asset, Event, Notiz, Forex-Factory-Link), alles auch im
 // Gameplan des Assets; Ueberschreiben -> alter Text in die History; Gameplan in die History = Felder leer;

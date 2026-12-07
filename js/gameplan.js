@@ -31,7 +31,7 @@ export let gameplans={};
 const GP_STALE_TAGE=14;
 const GP_KAT_TAGE=21, GP_KAT_N=5;
 let gpSel=null;                 // gewaehltes Asset auf der Gameplan-Seite (Sitzung)
-let gpSelAuf=false;             // Detail offen (868: Gameplans erst klein, Detail per Tipp)
+let gpSelAuf=false;             // Detail offen (871: Gameplans erst klein, Detail per Tipp)
 const gpOffen=new Set();        // aufgeklappte Leisten auf der Asset-Seite (Sitzung)
 
 // ── Zustand ──────────────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ function histRein(h){
     :Object.assign({id:x.id,at:+x.at||0,u:+x.u||+x.at||0,b:x.b==='bull'||x.b==='bear'?x.b:'',th:typeof x.th==='string'?x.th.slice(0,2000):'',en:kritRein(x.en),br:kritRein(x.br)},
       x.nz&&typeof x.nz==='object'?{nz:notizKern(x.nz)}:{}));
 }
-// ── Zeitleisten-Notizen (868) ──────────────────────────────────────────────
+// ── Zeitleisten-Notizen (871) ──────────────────────────────────────────────
 // Nutzer 2026-12-06: "eine Art Zeitleiste ... Wochentage der kommenden Wochen ... bei den Wochentagen einen
 // Punkt hinzufuegen ... ein Asset ... und ein passendes Event dazu ... vorgefiltert ... Uhrzeit uebernommen ...
 // ueber Telegram benachrichtigt ... alles, was ich in der Zeitleiste eintrage, wird auch automatisch im Asset,
@@ -224,7 +224,7 @@ export function renderGameplan(){
   const pin=angeheftet(),pinS=new Set(pin);
   if(gpSel&&!syms.some(s=>s.id===gpSel)){gpSel=null;gpSelAuf=false;}
   const gruppen=SB_CATS.map(c=>({l:c.l,ids:c.ids.filter(x=>syms.some(s=>s.id===x)&&!pinS.has(x))})).filter(c=>c.ids.length);
-  // 868: oben die Zeitleiste (js/gpzeit.js), darunter die Gameplans als kleine Kacheln; Detail erst per Tipp
+  // 871: oben die Zeitleiste (js/gpzeit.js), darunter die Gameplans als kleine Kacheln; Detail erst per Tipp
   // (Nutzer: "Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden")
   const offen=gpSel&&gpSelAuf;
   // Detail steht direkt unter der Gruppe der gewaehlten Kachel (volle Breite), nicht erst am Seitenende
@@ -243,6 +243,7 @@ function neuZeichnen(id){
   if(curPage==='gameplan')renderGameplan();
   const l=document.getElementById('gpLeiste');
   const pc=document.querySelector('#detail .ab-ptile.pk .pk-col');if(pc&&l&&l.dataset.gp===id)pc.style.setProperty('--gpc',farbe(gp(id).b));
+  const ah=document.querySelector('#detail .ahead');if(ah&&l&&l.dataset.gp===id)ah.style.setProperty('--gpc',farbe(gp(id).b));   // Asset-Kopf-Rahmen (870)
   if(l&&l.dataset.gp===id){const t=document.createElement('div');t.innerHTML=gpLeisteHtml({id});l.replaceWith(t.firstElementChild);document.querySelectorAll('#gpLeiste .gp-ta,#gpLeiste .gp-th-in').forEach(ar);}
 }
 // gpWaehle oeffnet immer (auch "Go to Gameplan" von der Asset-Seite); nur der Tipp auf die offene Kachel klappt zu
@@ -277,7 +278,7 @@ export function gpHistAblegen(id){
     pushU();
     veraendert(id,x=>{x.h=histRein(x.h);x.h.push({id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),u:Date.now(),b:x.b,th:x.th,en:{...x.en},br:{...x.br}});
       histKappen(x);
-      // Nutzer 2026-12-06 (868): "sobald man einen Gameplan in die Historie tut, loeschen sich alle Felder
+      // Nutzer 2026-12-06 (871): "sobald man einen Gameplan in die Historie tut, loeschen sich alle Felder
       // daraus, sodass man dann direkt den neuen eintragen kann" - Notizen der Zeitleiste bleiben (eigene Termine).
       x.b='';x.th='';x.en={t:'',k:'',v:''};x.br={t:'',k:'',v:''};});
     save();neuZeichnen(id);gpHinweis('Gameplan stored in the history · fields cleared');
@@ -350,7 +351,7 @@ export function gpTradeHtml(k,id,titel,kurz){
 // auch wenn die Leiste mit der Asset-Seite neu aufgebaut wird (nicht nur ueber neuZeichnen).
 try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&n.querySelector&&n.querySelector('.gp-th-in'))))requestAnimationFrame(()=>document.querySelectorAll('.gp-th-in').forEach(ar));}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 
-// ── Zeitleisten-Notizen: Lesen, Speichern, Loeschen, Telegram (868) ────────────
+// ── Zeitleisten-Notizen: Lesen, Speichern, Loeschen, Telegram (871) ────────────
 export function gpNotizenAlle(){
   const o=[];
   Object.keys(gameplans).forEach(a=>(gameplans[a].n||[]).forEach(n=>{if(!n.del)o.push(Object.assign({a},n));}));

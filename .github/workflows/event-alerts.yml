@@ -66,7 +66,7 @@ jobs:
             const syncRes = await fetch(`${SUPABASE_URL}/rest/v1/fx_sync?id=eq.${encodeURIComponent(SUPABASE_SYNC_ID)}&select=data`, { headers });
             if (!syncRes.ok) throw new Error('fx_sync fetch failed: ' + syncRes.status);
             const syncRows = await syncRes.json();
-            // Telegram-Schalter aus den App-Einstellungen, seit 868 je Art (data.tgArten:
+            // Telegram-Schalter aus den App-Einstellungen, seit 871 je Art (data.tgArten:
             // own = eigene Alarme + Gameplan-Notizen, price, flip). Fehlt tgArten (aelterer
             // Client), gilt der alte Hauptschalter telegramEnabled. Nur ein ausdrueckliches
             // false schaltet ab.
@@ -147,7 +147,7 @@ jobs:
               console.log('Warning: fx_alert_log fetch threw (' + e.message + ') - sending without dedup-check this run.');
             }
 
-            // Gameplan-Notizen (868, kind 'gp'): Actual/Forecast/Previous aus dem Kalender-Feed
+            // Gameplan-Notizen (871, kind 'gp'): Actual/Forecast/Previous aus dem Kalender-Feed
             // anhaengen, sobald vorhanden (der Feed laeuft halbstuendlich - zur Veroeffentlichung
             // steht meist erst Forecast/Previous drin). Link = Forex Factory, Tag des Events.
             let FFC = null;

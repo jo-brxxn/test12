@@ -22,11 +22,10 @@ import {tjWiederherstellen,trades,mergeTrades,tjUebernehmen,renderJournal,tjDash
 import {zentralbankKarteHtml,zbFensterKontext} from './zentralbank.js';
 import {econThesen,econSetzeAlle,econVereinen,renderEcon,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecThZurueck,ecThLabel,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom} from './wirtschaft.js';
 import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpKachel,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe,gpNotizZurueck,gpNotizText,gpNotizenAlle} from './gameplan.js';
-// Gameplan-Zeitleiste (868): 5 Layouts zum Umschalten (Prototyp) + Notiz-Fenster mGpNotiz.
+// Gameplan-Zeitleiste (871): 5 Layouts zum Umschalten (Prototyp) + Notiz-Fenster mGpNotiz.
 import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzTag,gpzImp,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzZustand,gpzStand} from './gpzeit.js';
 // Hero-Zeichnung des Dashboards (Nutzer 2026-11-06, siehe Kopf von heroart.js).
 import {heroArtSvg} from './heroart.js';
-import './kopfband.js';   // Prototyp Kopf-Band-Varianten (864), nach der Wahl wieder entfernen
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';
@@ -8090,7 +8089,7 @@ function unsavedKeepEditing(){_unsavedFor=null;closeM('mUnsaved');}
 //   mEvtAlertPicker  - nur eine Auswahl, "Next" fuehrt erst zum Formular
 //   mAssetCfg/mCcyCfg und die Schalter in mCloud - wirken sofort beim Klick
 const MODAL_GUARD_TABELLE={
-  // Gameplan-Zeitleiste (868): Tag, Asset, Event, Notiz, Telegram (+ welche Notiz als Zustand).
+  // Gameplan-Zeitleiste (871): Tag, Asset, Event, Notiz, Telegram (+ welche Notiz als Zustand).
   mGpNotiz:{felder:['gpzD','gpzA','gpzE','gpzTx','gpzTg'],extra:()=>gpzZustand(),save:()=>gpzSpeichern(),was:'This note'},
   // Grosser Preischart (825): Text des neuen Markers + Bias.
   mGcMark:{felder:['gcMarkTi'],extra:()=>gcMarkZustand(),save:()=>gcMarkSpeichern(),was:'This mark'},
@@ -8548,7 +8547,7 @@ function renderDetail(){sprungLog('renderDetail');
          518er Umbau (Nutzer 2026-09-14: "mach das wie vorher"). Der Titel
          war in die Kopfleiste gewandert; ohne ihn hier haette die
          Asset-Seite ueberhaupt keine Ueberschrift mehr. */''}
-    <div class="ahead">${assetMotivHtml(c.id)}
+    <div class="ahead" style="--gpc:${gpFarbe(c.id)}">${assetMotivHtml(c.id)}
       <div class="ahead-l"><div class="atitle">${assetIconHtml(c.id,34)?`<span class="atitle-flag">${assetIconHtml(c.id,34)}</span>`:''}${escH(c.name)}${scoreBadge(symScoreCmp(c),'Displayed score = raw sum of all indicators × fairness factor (Ø FX indicator count / own tracked count), so assets tracking fewer indicators can reach the same heights - tap for the full breakdown incl. the factor.','det-'+c.id,`openScoreInfoSym('${c.id}')`,c.bias)}</div><div class="afull">${escH(c.full)}</div></div>
       ${detailMetaHtml(c,dmetaControls)}
     </div>
@@ -16052,7 +16051,7 @@ function saveCustomEvtAlert(){
   const ffLink=document.getElementById('evtAlertCustomFFLink').checked;
   const fireAt=new Date(date+'T'+time+':00').toISOString();
   pushU();
-  // Bearbeiten behaelt Zusatzfelder (z. B. kind/ffDay einer Gameplan-Notiz, 868)
+  // Bearbeiten behaelt Zusatzfelder (z. B. kind/ffDay einer Gameplan-Notiz, 871)
   const _alt=_evtAlertCustomEditId?eventAlerts.find(a=>a.id===_evtAlertCustomEditId):null;
   if(_evtAlertCustomEditId)eventAlerts=eventAlerts.filter(a=>a.id!==_evtAlertCustomEditId);
   eventAlerts.push(Object.assign({},_alt||{},{id:_evtAlertCustomEditId||uid(),name,msg,fireAt,ffLink}));
@@ -27225,7 +27224,6 @@ function seitenkopfSymbole(root){
     if(kopf)kopf.insertAdjacentHTML('afterbegin',`<span class="pg-ic" aria-hidden="true">${svg}</span>`);
     band.insertAdjacentHTML('beforeend',`<span class="pg-wm" aria-hidden="true">${svg}</span>`);
   });
-  try{if(window.kopfBandSchalter)window.kopfBandSchalter(root);}catch(e){}   // Prototyp 864
 }
 function tabBtnHtml(id,sub){
   const d=TABS[id];if(!d)return'';
@@ -28093,7 +28091,7 @@ function toggleAllAnim(){
 // waere wirkungslos, sobald ein anderes Geraet Alarme einreiht.
 let telegramEnabled=localStorage.getItem('fxpro_telegram_enabled')!=='0';
 function updTelegramToggleBtn(){const b=document.getElementById('telegramToggleBtn');if(b)b.checked=telegramEnabled;try{updTgArtenBtns();}catch(e){}}
-// ── Fuenf Telegram-Schalter (868) ──────────────────────────────────────────
+// ── Fuenf Telegram-Schalter (871) ──────────────────────────────────────────
 // Nutzer 2026-12-06: "In den Einstellungen gibt es ja Telegram ... an oder aus. Ich moechte, dass du diesen
 // Schalter in mehrere unterteilst. Einmal fuer Wochenbericht ... jeden Tag ... um 7 Uhr ... Mitteilungen,
 // welche man selber erstellt hat". Dazu Preis-Alarme und Bias-Wechsel, die sonst keinen Schalter haetten.

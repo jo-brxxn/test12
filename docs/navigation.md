@@ -1689,11 +1689,11 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Entry/Break:** freier Text + optional *Date* (Countdown) oder *Price* (Abstand zum letzten Schluss, Linie in der Price-Karte; nicht bei FX-Korb/Renditen)
 - **Hinweis:** *Not reviewed for Nd* nach 14 Tagen ohne Änderung
 - Code: `js/gameplan.js`, Wächter `check/gameplan.js`
-- **Seit 868 (2026-12-06):** Seite = **Zeitleiste oben** (`js/gpzeit.js`), darunter Gameplans als **kleine Kacheln** (Raster, Gruppen wie vorher); Tipp auf Kachel → Detail direkt unter ihrer Gruppe (volle Breite), nochmal Tipp → zu
+- **Seit 871 (2026-12-06):** Seite = **Zeitleiste oben** (`js/gpzeit.js`), darunter Gameplans als **kleine Kacheln** (Raster, Gruppen wie vorher); Tipp auf Kachel → Detail direkt unter ihrer Gruppe (volle Breite), nochmal Tipp → zu
   - **Zeitleiste, 5 Layouts zum Umschalten (Prototyp, nur Sitzung):** 1 Wochen-Brett (Mo–Fr × 2 Wochen) · 2 Agenda · 3 Kalender-Raster 3 Wochen (Punkte = High-Impact) · 4 Asset-Spuren (Asset × 10 Werktage) · 5 Tagesleiste + Event-Liste (Notiz direkt am Event). Wochenende → „This week“ = kommende Woche; ‹ › bis +12 Wochen
   - **Notiz-Fenster `mGpNotiz`:** Day · Asset (2-Spalten-Liste) · Event **nur des Assets** (erst der Tag, dann die nächsten 21 Tage — Wahl stellt den Tag um) · Uhrzeit aus dem Kalender · Note · *Telegram at release*
   - **Gameplan:** Liste *Timeline notes* (kommende Notizen) im Detail und in der aufgeklappten Asset-Leiste
-  - **Save to history** leert seit 868 Bias, These, Entry, Break (Nutzer: *„sobald man einen Gameplan in die Historie tut, löschen sich alle Felder“*)
+  - **Save to history** leert seit 871 Bias, These, Entry, Break (Nutzer: *„sobald man einen Gameplan in die Historie tut, löschen sich alle Felder“*)
   - Wächter `check/gpzeit.js`
 
 ## Economy Map (seit 2026-11-21, 784; zoombare Karte seit 787)
