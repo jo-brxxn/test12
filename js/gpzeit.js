@@ -1,29 +1,26 @@
 'use strict';
-// ══ GAMEPLAN-ZEITLEISTE: 5 VARIANTEN ZUM UMSCHALTEN (Prototyp, VERSION-CHECK-871) ═══════════════════════════
-// Nutzer 2026-12-06: "Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden. Ich moechte viel
-// eher so eine Art Zeitleiste haben, wo die ganzen Wochentage stehen, der kommenden naechsten Wochen. Und dann
-// moechte ich bei den Wochentagen einen Punkt hinzufuegen koennen, eine Art Notiz ... ein Asset, also auswaehlen
-// und dann auch ein passendes Event dazu. Das ist dann automatisch vorgefiltert ... Und dann wird die Uhrzeit der
-// Veroeffentlichung uebernommen. Und dann soll es so sein, dass ich benachrichtigt werde ueber Telegram ...
-// Gib mir wieder 5 verschiedene [Designs] dieser Zeitachse ... Es kann auch keine Zeitleiste sein."
-// Danach: "Setz das in der App um und dann sage ich es dir" (welche Variante).
-//   1 = Wochen-Brett: Mo-Fr als Spalten, 2 Wochen als Zeilen, Notiz-Karten
-//   2 = Agenda: Tag fuer Tag untereinander, Zeit | Asset | Event | Notiz | Telegram
-//   3 = Kalender-Raster 3 Wochen: Punkte = High-Impact-Events, Notizen als Pillen
-//   4 = Asset-Spuren: Zeile je Asset (Gameplan kompakt) x 10 Werktage, Punkt = High-Impact-Event des Assets
-//   5 = Tagesleiste + Event-Liste: Tag waehlen, Notiz direkt am Event
-// PROTOTYP: Wahl nur fuer die Sitzung (kein Sync), wie js/kopfband.js. Nach der Wahl: Variante fest, Rest weg.
+// ══ GAMEPLAN-ZEITSTRAHL: 5 DESIGNS ZUM UMSCHALTEN (Prototyp, Runde 2, VERSION-CHECK-872) ════════════════════
+// Nutzer 2026-12-06: "eine Art Zeitleiste ... Wochentage ... der kommenden naechsten Wochen ... einen Punkt
+// hinzufuegen ... ein Asset ... ein passendes Event ... vorgefiltert ... Uhrzeit uebernommen ... Telegram".
+// Runde 1 (871: Brett, Agenda, Raster, Spuren, Tagesleiste) - Nutzer 2026-12-07: "Ich finde die alle haesslich.
+// Streng dich mal mehr an und mach wirklich ein richtiges Design fuer diesen Zeitstrahl." Runde 2:
+//   1 = Rail: horizontaler Zeitstrahl, Fortschritt bis jetzt, Notizen haengen am Tagesknoten
+//   2 = Spine: vertikale Achse, Tagesknoten, breite Notizkarten mit Countdown, leere Tage als schmale Zeile
+//   3 = Week planner: Wochenansicht mit Uhrzeit-Achse, Notiz an ihrer Uhrzeit, High-Impact-Striche, Now-Linie
+//   4 = Up next: Countdown-Hero der naechsten Notiz, darunter Tickets nach Today / In 1d / This week / ...
+//   5 = Horizon map: 13 Wochen als Karte der High-Impact-Dichte (Notiz = Punkt), darunter die gewaehlte Woche
+// PROTOTYP: Wahl nur fuer die Sitzung (kein Sync), wie js/kopfband.js. Nach der Wahl: Design fest, Rest weg.
 // Daten: gameplans[Asset].n (js/gameplan.js) - Cross-Device ueber snap()/gpVereinen, Telegram ueber eventAlerts.
 import {escH,escJH,syms,todayStr,getSymEventsAll,assetIconHtml,watchlistedAssetIds,watchlistPairs,watchInvolvedAssets,
   SB_CATS,curPage,openM,calEvts,evtDismissKey,closeM} from './main.js';
 import {evtImpact,evtTimeValid,dateAddStr,fmtDayHdr} from './calendar.js';
-import {gameplans,gpNotizenAlle,gpNotiz,gpNotizSpeichern,gpNotizLoeschen,gpFarbe,gpName,renderGameplan} from './gameplan.js';
+import {gpNotizenAlle,gpNotiz,gpNotizSpeichern,gpNotizLoeschen,gpFarbe,gpName,renderGameplan} from './gameplan.js';
 
 const VARIANTEN = ['1', '2', '3', '4', '5'];
+const NAMEN = { '1': 'Rail', '2': 'Spine', '3': 'Week planner', '4': 'Up next', '5': 'Horizon map' };
 let _var = '1';
 let _woche = 0;               // Wochen-Versatz ab dieser Woche (Sitzung)
-let _tag5 = null;             // gewaehlter Tag in Variante 5
-let _imp5 = 'high';           // Variante 5: high | med | all
+let _w5 = 0;                  // Design 5: gewaehlte Woche in der Karte (Index ab dieser Woche)
 const WOCHE_MIN = -4, WOCHE_MAX = 12;   // Kalender reicht 3 Monate (docs/data-sources.md)
 const WT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -37,11 +34,20 @@ const kw = d => { const x = new Date(d + 'T12:00:00Z'); const t = new Date(Date.
 // Am Wochenende ist "diese Woche" die kommende (Nutzer: "der kommenden naechsten Wochen")
 function basisMontag() { const h = todayStr(), w = wtag(h); return w === 0 || w === 6 ? montag(dateAddStr(h, 2)) : montag(h); }
 function startTag() { return dateAddStr(basisMontag(), _woche * 7); }
+const spanne = (a, b) => `${monKurz(a)} ${tagZahl(a)} – ${monKurz(b) !== monKurz(a) ? monKurz(b) + ' ' : ''}${tagZahl(b)}`;
+const zeitpunkt = n => new Date(n.d + 'T' + (n.tm || '23:59') + ':00').getTime();
+// Restzeit bis zur Veroeffentlichung: "2d 4h", "3h 20m", "12m"; vorbei -> ''
+function rest(n) {
+  const ms = zeitpunkt(n) - Date.now(); if (ms < 0) return '';
+  const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  return d ? `${d}d ${h % 24}h` : h ? `${h}h ${m % 60}m` : `${m}m`;
+}
 
 // ── Daten ──────────────────────────────────────────────────────────────────
 function notizenNachTag() { const m = {}; gpNotizenAlle().forEach(n => { (m[n.d] = m[n.d] || []).push(n); }); return m; }
 const impStufe = ev => { const i = String(evtImpact(ev) || '').toLowerCase(); return i === 'high' ? 3 : i === 'medium' ? 2 : 1; };
 function eventsAm(d, min) { return (calEvts || []).filter(e => e && e.date === d && impStufe(e) >= min).sort((a, b) => (a.time || '').localeCompare(b.time || '')); }
+function hiZahl() { const m = {}; (calEvts || []).forEach(e => { if (e && impStufe(e) >= 3) m[e.date] = (m[e.date] || 0) + 1; }); return m; }
 function angeheftet() {
   const ids = syms.map(s => s.id), s = new Set();
   try { watchlistedAssetIds(ids).forEach(x => s.add(x)); } catch (e) { }
@@ -49,120 +55,185 @@ function angeheftet() {
   return ids.filter(x => s.has(x));
 }
 const istAsset = id => syms.some(s => s.id === id);
-const ccyIcon = (c, n) => istAsset(c) ? assetIconHtml(c, n) : `<span class="gpz-ccy">${escH(String(c || '').slice(0, 3))}</span>`;
 const zeit = t => t && evtTimeValid(t) ? escH(t) : '';
-const glocke = '<svg class="gpz-gl" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+const glocke = (n = 11) => `<svg class="gz-gl" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+const auf = n => `gpzNotizAuf('${escJH(n.a)}','${escJH(n.id)}')`;
+const neuAm = (d, a) => `gpzNeu('${escJH(d)}','${escJH(a || '')}')`;
+const tgAn = n => n.tg && n.tm;
 
-// Eine Notiz als Karte (1), Pille (3), Kachel (4)
-function karte(n) {
-  return `<button type="button" class="gpz-n" style="--c:${gpFarbe(n.a)}" onclick="gpzNotizAuf('${escJH(n.a)}','${escJH(n.id)}')">
-    <span class="gpz-n-k">${assetIconHtml(n.a, 18)}<b>${escH(n.ev || gpName(n.a))}</b></span>
-    <span class="gpz-n-t">${n.tm ? escH(n.tm) : '<i>No time</i>'}${n.tg && n.tm ? ' · ' + glocke : ''} · ${escH(gpName(n.a))}</span>
-    ${n.tx.trim() ? `<span class="gpz-n-x">${escH(n.tx.trim())}</span>` : ''}</button>`;
+// Notizkarte (Design 1, 5): Asset-Zeile mit Uhrzeit, Event fett, Notiz, Telegram
+function karte(n, cls) {
+  return `<button type="button" class="gz-k${cls ? ' ' + cls : ''}" style="--c:${gpFarbe(n.a)}" onclick="event.stopPropagation();${auf(n)}">
+    <span class="gz-k-a">${assetIconHtml(n.a, 18)}<b>${escH(gpName(n.a))}</b><span class="gz-k-tm">${n.tm ? escH(n.tm) : 'Any time'}</span></span>
+    ${n.ev ? `<span class="gz-k-ev">${escH(n.ev)}</span>` : ''}
+    ${n.tx.trim() ? `<span class="gz-k-tx">${escH(n.tx.trim())}</span>` : ''}
+    ${tgAn(n) ? `<span class="gz-k-tg">${glocke()}Telegram</span>` : ''}</button>`;
 }
-function pille(n) {
-  return `<button type="button" class="gpz-p" style="--c:${gpFarbe(n.a)}" onclick="event.stopPropagation();gpzNotizAuf('${escJH(n.a)}','${escJH(n.id)}')" title="${escH(gpName(n.a) + ' · ' + (n.ev || '') + (n.tx ? ' · ' + n.tx : ''))}">${assetIconHtml(n.a, 16)}<span class="gpz-p-t">${n.tm ? escH(n.tm) + ' ' : ''}${escH(n.ev || n.tx || 'Note')}</span></button>`;
-}
-const plus = (d, a, txt) => `<button type="button" class="gpz-plus" onclick="event.stopPropagation();gpzNeu('${escJH(d)}','${escJH(a || '')}')" aria-label="Add a note on ${escH(fmtDayHdr(d))}">${txt || '+'}</button>`;
+const plusKnopf = (d, txt, cls) => `<button type="button" class="gz-plus${cls ? ' ' + cls : ''}" onclick="event.stopPropagation();${neuAm(d)}" aria-label="Add a note on ${escH(fmtDayHdr(d))}">${txt || '+'}</button>`;
 
-// ── Kopf mit Woche + Layout-Schalter ────────────────────────────────────────
-function kopf(titel) {
-  const sch = VARIANTEN.map(k => `<button type="button" class="ind-hist-range-btn${k === _var ? ' on' : ''}" aria-pressed="${k === _var}" onclick="gpzVariante('${k}')">${k}</button>`).join('');
-  return `<div class="gpz-kopf"><b class="gpz-kt">${titel}</b>
-    <span class="gpz-nav"><button type="button" class="btn gpz-pf" onclick="gpzWoche(-1)" aria-label="Previous week"${_woche <= WOCHE_MIN ? ' disabled' : ''}>&#8249;</button><button type="button" class="btn" onclick="gpzWoche(0)"${_woche === 0 ? ' disabled' : ''}>This week</button><button type="button" class="btn gpz-pf" onclick="gpzWoche(1)" aria-label="Next week"${_woche >= WOCHE_MAX ? ' disabled' : ''}>&#8250;</button></span>
-    <span class="gpz-lay"><span class="gpz-lay-l">Layout</span><span class="zp" role="group" aria-label="Timeline layout">${sch}</span></span>
-    <button type="button" class="btn g gpz-neu" onclick="gpzNeu('','')">+ Add note</button></div>`;
+// ── Kopf ───────────────────────────────────────────────────────────────────
+function kopf(sub, mitNav) {
+  const sch = VARIANTEN.map(k => `<button type="button" class="ind-hist-range-btn${k === _var ? ' on' : ''}" aria-pressed="${k === _var}" onclick="gpzVariante('${k}')" title="${NAMEN[k]}">${k}</button>`).join('');
+  const nav = mitNav ? `<span class="gz-nav"><button type="button" class="btn gz-pf" onclick="gpzWoche(-1)" aria-label="Previous week"${_woche <= WOCHE_MIN ? ' disabled' : ''}>&#8249;</button><button type="button" class="btn" onclick="gpzWoche(0)"${_woche === 0 ? ' disabled' : ''}>This week</button><button type="button" class="btn gz-pf" onclick="gpzWoche(1)" aria-label="Next week"${_woche >= WOCHE_MAX ? ' disabled' : ''}>&#8250;</button></span>` : '';
+  return `<div class="gz-kopf">
+    <div class="gz-kt-w"><b class="gz-kt">Timeline</b><span class="gz-ks">${sub}</span></div>
+    ${nav}
+    <span class="gz-lay"><span class="gz-lay-l">Design · <b>${NAMEN[_var]}</b></span><span class="zp" role="group" aria-label="Timeline design">${sch}</span></span>
+    <span class="gz-akt"><button type="button" class="btn gz-gpb" onclick="gpListeAuf()" title="All gameplans in a window">Gameplans</button><button type="button" class="btn g" onclick="gpzNeu('','')">+ Add note</button></span>
+  </div>`;
 }
+function zaehler(L) { const t = L.filter(tgAn).length; return `<b>${L.length}</b> note${L.length === 1 ? '' : 's'}${t ? ` · <b>${t}</b> with Telegram` : ''}`; }
 
-// ── 1: Wochen-Brett ─────────────────────────────────────────────────────────
+// ── 1: Rail ────────────────────────────────────────────────────────────────
 function v1() {
-  const st = startTag(), heute = todayStr(), N = notizenNachTag();
-  const kopfZ = [0, 1, 2, 3, 4].map(i => { const d = dateAddStr(st, i); return `<div class="gpz1-h${d === heute ? ' heute' : ''}"><b>${WT[wtag(d)]}</b><span>${monKurz(d)} ${tagZahl(d)}</span></div>`; }).join('');
-  const zeilen = [0, 1].map(w => { const s = dateAddStr(st, w * 7);
-    return `<div class="gpz1-kw">WK ${kw(s)}</div>` + [0, 1, 2, 3, 4].map(i => { const d = dateAddStr(s, i), L = N[d] || [];
-      return `<div class="gpz1-z${d < heute ? ' vorbei' : ''}${d === heute ? ' heute' : ''}" data-tag="${d}"><span class="gpz1-m">${WT[wtag(d)]} ${tagZahl(d)}</span>${L.map(karte).join('')}${plus(d)}</div>`; }).join(''); }).join('');
-  return `<div class="gpz1"><div></div>${kopfZ}${zeilen}</div>`;
-}
-// ── 2: Agenda ───────────────────────────────────────────────────────────────
-function v2() {
-  const st = startTag(), heute = todayStr(), N = notizenNachTag();
-  return `<div class="gpz2">${werktage(st, 2).map((d, i) => { const L = N[d] || [], hi = eventsAm(d, 3).length;
-    return `<div class="gpz2-t${i === 5 ? ' neu-w' : ''}${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}">
-      <div class="gpz2-d"><span>${d === heute ? 'Today · ' : ''}${WT[wtag(d)]}</span><b>${tagZahl(d)}</b><span>${monKurz(d)}${i === 0 || i === 5 ? ' · WK ' + kw(d) : ''}</span></div>
-      <div class="gpz2-l">${L.length ? L.map(n => `<button type="button" class="gpz2-r" style="--c:${gpFarbe(n.a)}" onclick="gpzNotizAuf('${escJH(n.a)}','${escJH(n.id)}')">
-          <span class="gpz2-zt">${n.tm ? escH(n.tm) : '–'}</span>${assetIconHtml(n.a, 20)}<b class="gpz2-ev">${escH(n.ev || 'Note')}</b><span class="gpz2-x">${escH(n.tx.trim() || '–')}</span><span class="gpz2-tg">${n.tg && n.tm ? glocke + ' Telegram' : ''}</span></button>`).join('') + `<div class="gpz2-mehr">${plus(d, '', '+ Note')}</div>`
-        : `<div class="gpz2-leer"><i>No notes${hi ? ` · ${hi} high-impact event${hi > 1 ? 's' : ''}` : ''}</i>${plus(d, '', '+ Note')}</div>`}</div></div>`; }).join('')}</div>`;
-}
-// ── 3: Kalender-Raster 3 Wochen ─────────────────────────────────────────────
-function v3() {
-  const st = startTag(), heute = todayStr(), N = notizenNachTag();
-  return `<div class="gpz3">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(t => `<div class="gpz3-h">${t}</div>`).join('')}
-    ${werktage(st, 3).map(d => { const L = N[d] || [], hi = Math.min(6, eventsAm(d, 3).length);
-      return `<div class="gpz3-c${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}" role="button" tabindex="0" onclick="gpzNeu('${d}','')" aria-label="${escH(fmtDayHdr(d))}">
-        <div class="gpz3-k"><b>${tagZahl(d)}</b>${tagZahl(d) === 1 || d === st ? `<span>${monKurz(d)}</span>` : ''}<i class="gpz3-dots" title="${hi} high-impact event${hi === 1 ? '' : 's'}">${'<em></em>'.repeat(hi)}</i></div>
-        ${L.map(pille).join('')}</div>`; }).join('')}</div>
-    <div class="gpz-fuss"><span><i class="gpz3-dots"><em></em></i> high-impact event</span><span>Tap a day | <b>add note</b></span></div>`;
-}
-// ── 4: Asset-Spuren ─────────────────────────────────────────────────────────
-function spurAssets(tage) {
-  const pin = angeheftet(), s = new Set(pin);
-  gpNotizenAlle().forEach(n => { if (tage.includes(n.d)) s.add(n.a); });
-  Object.keys(gameplans).forEach(id => { const g = gameplans[id]; if (g && (g.b || (g.th || '').trim()) && istAsset(id)) s.add(id); });
-  const reihe = syms.map(x => x.id);
-  let L = reihe.filter(x => s.has(x));
-  if (!L.length) L = ['EUR', 'USD', 'GBP', 'JPY', 'GOLD'].filter(istAsset);
-  return L.slice(0, 14);
-}
-function v4() {
-  const st = startTag(), heute = todayStr(), tage = werktage(st, 2), N = notizenNachTag();
-  const ids = spurAssets(tage);
-  const kopfZ = tage.map((d, i) => `<div class="gpz4-h${d === heute ? ' heute' : ''}${i === 5 ? ' neu-w' : ''}">${WT[wtag(d)].slice(0, 2)} ${tagZahl(d)}</div>`).join('');
-  const zeilen = ids.map(id => {
-    let ev = []; try { ev = getSymEventsAll(id) || []; } catch (e) { }
-    const hiTage = new Set(ev.filter(e => impStufe(e) >= 3).map(e => e.date));
-    const g = gameplans[id] || {}, th = (g.th || '').trim();
-    return `<button type="button" class="gpz4-a" style="--c:${gpFarbe(id)}" onclick="gpWaehle('${escJH(id)}')">${assetIconHtml(id, 22)}<span><b>${escH(gpName(id))}</b><i>${th ? escH(th) : 'No thesis yet'}</i></span></button>`
-      + tage.map((d, i) => { const L = (N[d] || []).filter(n => n.a === id);
-        return `<div class="gpz4-c${i === 5 ? ' neu-w' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}" role="button" tabindex="0" onclick="gpzNeu('${d}','${escJH(id)}')" aria-label="Add a note for ${escH(gpName(id))} on ${escH(fmtDayHdr(d))}">
-          ${L.length ? `<button type="button" class="gpz4-pin" style="--c:${gpFarbe(id)}" onclick="event.stopPropagation();gpzNotizAuf('${escJH(id)}','${escJH(L[0].id)}')"><b>${L[0].tm ? escH(L[0].tm) + ' ' : ''}${escH(L[0].ev || 'Note')}</b>${L[0].tx.trim() ? `<span>${escH(L[0].tx.trim())}</span>` : ''}${L.length > 1 ? `<i>+${L.length - 1}</i>` : ''}</button>` : hiTage.has(d) ? '<em class="gpz4-ev" title="High-impact event"></em>' : ''}</div>`; }).join('');
+  const st = startTag(), tage = werktage(st, 2), heute = todayStr(), N = notizenNachTag(), H = hiZahl(), jetzt = Date.now();
+  const L = tage.flatMap(d => N[d] || []);
+  const spalten = tage.map((d, i) => {
+    const nz = N[d] || [], hi = H[d] || 0;
+    // Fortschritt auf der Schiene: vergangene Tage voll, heute bis zur Uhrzeit
+    const t0 = new Date(d + 'T00:00:00').getTime(), anteil = Math.max(0, Math.min(1, (jetzt - t0) / 864e5));
+    return `<div class="gz1-tag${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}${i === 0 || i === 5 ? ' wstart' : ''}${nz.length ? ' hat' : ''}" data-tag="${d}" style="--f:${(anteil * 100).toFixed(1)}%">
+      <div class="gz1-oben">${nz.length ? nz.map(n => karte(n, 'gz1-k')).join('') : plusKnopf(d, '+', 'gz1-plus')}</div>
+      <div class="gz1-achse">${i === 5 ? `<span class="gz1-kw">WK ${kw(d)}</span>` : i === 0 ? `<span class="gz1-kw">WK ${kw(d)}</span>` : ''}<span class="gz1-knoten">${nz.length > 1 ? nz.length : ''}</span>${d === heute ? '<i class="gz1-jetzt" title="Now"></i>' : ''}</div>
+      <div class="gz1-unten"><span class="gz1-wt">${WT[wtag(d)]}</span><b>${tagZahl(d)}</b><span class="gz1-mo">${monKurz(d)}</span>
+        <span class="gz1-hi" title="${hi} high-impact event${hi === 1 ? '' : 's'}">${hi ? `<i class="gz-pips">${'<em></em>'.repeat(Math.min(5, hi))}</i>${hi} high` : '<i>quiet</i>'}</span></div>
+    </div>`;
   }).join('');
-  return `<div class="gpz4-w"><div class="gpz4" style="--n:${tage.length}"><div class="gpz4-h gpz4-h0">Asset · thesis</div>${kopfZ}${zeilen}</div></div>
-    <div class="gpz-fuss"><span><em class="gpz4-ev"></em> high-impact event, no note</span><span>Tap a cell | <b>add note</b> · tap an asset | <b>gameplan</b></span></div>`;
-}
-// ── 5: Tagesleiste + Event-Liste ────────────────────────────────────────────
-function v5() {
-  const st = startTag(), heute = todayStr(), tage = werktage(st, 3), N = notizenNachTag();
-  if (!_tag5 || !tage.includes(_tag5)) _tag5 = tage.includes(heute) ? heute : tage.find(d => d >= heute) || tage[0];
-  const leiste = tage.map((d, i) => { const n = (N[d] || []).length;
-    return `<button type="button" class="gpz5-d${d === _tag5 ? ' on' : ''}${i % 5 === 0 && i ? ' neu-w' : ''}${d < heute ? ' vorbei' : ''}" aria-pressed="${d === _tag5}" onclick="gpzTag('${d}')"><span>${WT[wtag(d)]}</span><b>${tagZahl(d)}</b><i>${'<em></em>'.repeat(Math.min(3, n))}</i></button>`; }).join('');
-  const min = _imp5 === 'high' ? 3 : _imp5 === 'med' ? 2 : 1;
-  const L = N[_tag5] || [];
-  const ev = eventsAm(_tag5, min);
-  const ekNotiz = {}; L.forEach(n => { if (n.ek) (ekNotiz[n.ek] = ekNotiz[n.ek] || []).push(n); });
-  const zeilen = ev.map(e => { const k = evtDismissKey(e), nz = ekNotiz[k] || [];
-    return `<div class="gpz5-r${nz.length ? ' hat' : ''}" style="--c:${nz.length ? gpFarbe(nz[0].a) : 'var(--bd2)'}"><span class="gpz5-zt">${zeit(e.time) || escH(e.time || '–')}</span>${ccyIcon(e.currencies, 20)}<span class="gpz5-ev"><i class="gpz-imp i${impStufe(e)}"></i>${escH(e.name || '')}</span>
-      <span class="gpz5-nz">${nz.length ? nz.map(n => `<button type="button" class="gpz5-n" onclick="gpzNotizAuf('${escJH(n.a)}','${escJH(n.id)}')">${assetIconHtml(n.a, 16)}<span>${escH(n.tx.trim() || 'Note')}</span>${n.tg && n.tm ? glocke : ''}</button>`).join('') : '<span class="gpz5-leer">–</span>'}</span>
-      <button type="button" class="btn gpz5-add" onclick="gpzNeu('${_tag5}','',${escH(JSON.stringify(k))})">+ Note</button></div>`; }).join('');
-  const ohne = L.filter(n => !n.ek || !ev.some(e => evtDismissKey(e) === n.ek));
-  const seg = [['high', 'High only'], ['med', 'Medium +'], ['all', 'All events']].map(([k, l]) => `<button type="button" class="ind-hist-range-btn${k === _imp5 ? ' on' : ''}" aria-pressed="${k === _imp5}" onclick="gpzImp('${k}')">${l}</button>`).join('');
-  return `<div class="gpz5-l">${leiste}</div>
-    <div class="gpz5-k"><b class="gpz5-t">${escH(fmtDayHdr(_tag5))}</b><span class="zp" role="group" aria-label="Impact">${seg}</span></div>
-    <div class="gpz5-list">${zeilen || `<div class="gpz5-keine"><i>No ${_imp5 === 'all' ? '' : _imp5 === 'high' ? 'high-impact ' : 'medium or high '}events this day</i></div>`}
-    ${ohne.length ? `<div class="gpz5-sub">Other notes this day</div>${ohne.map(karte).join('')}` : ''}</div>`;
+  return kopf(`${spanne(tage[0], tage[9])} · ${zaehler(L)}`, true) + `<div class="gz1-scroll"><div class="gz1">${spalten}</div></div>`;
 }
 
-const TITEL = { '1': 'Week plan', '2': 'Agenda', '3': 'Calendar', '4': 'Plan by asset', '5': 'Day by day' };
+// ── 2: Spine ───────────────────────────────────────────────────────────────
+function v2() {
+  const st = startTag(), tage = werktage(st, 2), heute = todayStr(), N = notizenNachTag(), H = hiZahl();
+  const L = tage.flatMap(d => N[d] || []);
+  let html = '';
+  tage.forEach((d, i) => {
+    if (i % 5 === 0) html += `<div class="gz2-wo"><b>Week ${kw(d)}</b><span>${spanne(d, tage[i + 4])}</span></div>`;
+    const nz = N[d] || [], hi = H[d] || 0;
+    const kn = `<div class="gz2-spur"><i class="gz2-kn"></i></div>`;
+    if (nz.length) html += `<div class="gz2-tag hat${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}">
+        <div class="gz2-dat"><span>${d === heute ? 'Today' : WT[wtag(d)]}</span><b>${tagZahl(d)}</b><span>${monKurz(d)}</span></div>${kn}
+        <div class="gz2-li">${nz.map(n => { const r = rest(n);
+          return `<button type="button" class="gz2-k" style="--c:${gpFarbe(n.a)}" onclick="${auf(n)}">
+            <span class="gz2-tm"><b>${n.tm ? escH(n.tm) : '–'}</b>${r ? `<i>in ${r}</i>` : '<i>released</i>'}</span>
+            <span class="gz2-m"><span class="gz2-a">${assetIconHtml(n.a, 20)}<b>${escH(gpName(n.a))}</b>${n.ev ? `<span>${escH(n.ev)}</span>` : ''}</span>${n.tx.trim() ? `<span class="gz2-tx">${escH(n.tx.trim())}</span>` : ''}</span>
+            <span class="gz2-r">${tgAn(n) ? `<span class="gz-tg">${glocke()}Telegram</span>` : ''}</span></button>`; }).join('')}
+          ${plusKnopf(d, '+ Note', 'gz2-plus')}</div></div>`;
+    else html += `<div class="gz2-tag leer${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}">
+        <div class="gz2-dat klein"><span>${d === heute ? 'Today' : WT[wtag(d)]}</span><b>${tagZahl(d)}</b></div>${kn}
+        <div class="gz2-leer"><span>${hi ? `<i class="gz-pips">${'<em></em>'.repeat(Math.min(5, hi))}</i><b>${hi}</b> high-impact` : '<i>Quiet day</i>'}</span>${plusKnopf(d, '+ Note', 'gz2-plus')}</div></div>`;
+  });
+  return kopf(`${spanne(tage[0], tage[9])} · ${zaehler(L)}`, true) + `<div class="gz2">${html}</div>`;
+}
+
+// ── 3: Week planner ────────────────────────────────────────────────────────
+const PX_H = 22;   // Pixel je Stunde
+function spuren(nz) {   // Notizen derselben Zeitspanne nebeneinander (Bahnen)
+  const ende = [], o = [];
+  nz.filter(n => n.tm).sort((a, b) => a.tm.localeCompare(b.tm)).forEach(n => {
+    const [h, m] = n.tm.split(':').map(Number), y = (h + m / 60) * PX_H;
+    let b = ende.findIndex(e => e <= y); if (b < 0) { b = ende.length; ende.push(0); }
+    ende[b] = y + 64; o.push({ n, y, b });
+  });
+  return { o, bahnen: Math.max(1, ende.length) };
+}
+function v3() {
+  const st = startTag(), tage = werktage(st, 1), heute = todayStr(), N = notizenNachTag(), jetzt = new Date();
+  const L = tage.flatMap(d => N[d] || []);
+  const achse = [3, 6, 9, 12, 15, 18, 21].map(h => `<span style="top:${h * PX_H}px">${String(h).padStart(2, '0')}:00</span>`).join('');
+  // Zeile 1 = Koepfe (gleich hoch, Rasterzeile), Zeile 2 = Felder mit Uhrzeit-Achse
+  const koepfe = tage.map(d => { const ohne = (N[d] || []).filter(n => !n.tm);
+    return `<div class="gz3-kopf${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}"><span>${d === heute ? 'Today' : WT[wtag(d)]}</span><b>${tagZahl(d)}</b>${ohne.length ? `<span class="gz3-ganz">${ohne.map(n => `<button type="button" class="gz3-gz" style="--c:${gpFarbe(n.a)}" onclick="${auf(n)}">${assetIconHtml(n.a, 14)}<span>${escH(n.ev || n.tx || 'Note')}</span></button>`).join('')}</span>` : ''}</div>`; }).join('');
+  const felder = tage.map(d => {
+    const nz = N[d] || [], { o, bahnen } = spuren(nz);
+    const ev = eventsAm(d, 3).filter(e => evtTimeValid(e.time));
+    const striche = ev.map(e => { const [h, m] = e.time.split(':').map(Number); return `<i class="gz3-ev" style="top:${((h + m / 60) * PX_H).toFixed(1)}px" title="${escH(e.time + ' · ' + (e.currencies || '') + ' ' + (e.name || ''))}"></i>`; }).join('');
+    const jetztL = d === heute ? `<i class="gz3-now" style="top:${((jetzt.getHours() + jetzt.getMinutes() / 60) * PX_H).toFixed(1)}px"></i>` : '';
+    const bloecke = o.map(({ n, y, b }) => `<button type="button" class="gz3-b" style="--c:${gpFarbe(n.a)};top:${y.toFixed(1)}px;left:calc(${(b / bahnen * 100).toFixed(2)}% + 4px);width:calc(${(100 / bahnen).toFixed(2)}% - 8px)" onclick="event.stopPropagation();${auf(n)}">
+        <span class="gz3-bt">${assetIconHtml(n.a, 14)}<b>${escH(n.tm)}</b>${tgAn(n) ? glocke(10) : ''}</span><span class="gz3-be">${escH(n.ev || gpName(n.a))}</span></button>`).join('');
+    return `<div class="gz3-feld${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}" role="button" tabindex="0" onclick="${neuAm(d)}" aria-label="Add a note on ${escH(fmtDayHdr(d))}" style="height:${24 * PX_H}px">${striche}${jetztL}${bloecke}</div>`;
+  }).join('');
+  return kopf(`Week ${kw(st)} · ${spanne(tage[0], tage[4])} · ${zaehler(L)}`, true) + `<div class="gz3-w"><div class="gz3">
+    <div class="gz3-kopf gz3-ak"></div>${koepfe}<div class="gz3-zahlen" style="height:${24 * PX_H}px">${achse}</div>${felder}</div></div>
+    <div class="gz-fuss"><span><i class="gz3-ev-l"></i>high-impact release</span><span><i class="gz3-now-l"></i>now</span><span>Tap a day | <b>add note</b></span></div>`;
+}
+
+// ── 4: Up next ─────────────────────────────────────────────────────────────
+function v4() {
+  const heute = todayStr(), morgen = dateAddStr(heute, 1), mo = basisMontag(), naechsterMo = dateAddStr(mo, 7), uebern = dateAddStr(mo, 14);
+  const alle = gpNotizenAlle(), jetzt = Date.now();
+  const kommend = alle.filter(n => zeitpunkt(n) >= jetzt || n.d >= heute && !n.tm);
+  const vorbei = alle.filter(n => !kommend.includes(n) && n.d >= dateAddStr(heute, -7)).length;
+  const next = kommend[0];
+  let hero;
+  if (next) {
+    const ms = zeitpunkt(next) - jetzt, m = Math.max(0, Math.floor(ms / 6e4)), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    const teile = d ? [[d, 'days'], [h % 24, 'hours'], [m % 60, 'min']] : [[h, 'hours'], [m % 60, 'min']];
+    hero = `<button type="button" class="gz4-hero" style="--c:${gpFarbe(next.a)}" onclick="${auf(next)}">
+      <span class="gz4-cd"><span class="gz4-cd-l">Next release in</span><span class="gz4-cd-z">${teile.map(([z, l]) => `<span><b>${z}</b><i>${l}</i></span>`).join('')}</span></span>
+      <span class="gz4-hm"><span class="gz4-ha">${assetIconHtml(next.a, 34)}<span><b>${escH(gpName(next.a))}</b><span>${escH(fmtDayHdr(next.d))}${next.tm ? ' · <b>' + escH(next.tm) + '</b>' : ''}</span></span></span>
+        <span class="gz4-hev">${escH(next.ev || 'Note')}</span>${next.tx.trim() ? `<span class="gz4-htx">${escH(next.tx.trim())}</span>` : ''}</span>
+      <span class="gz4-hr">${tgAn(next) ? `<span class="gz-tg">${glocke(13)}Telegram at release</span>` : '<span class="gz4-notg">No Telegram</span>'}</span></button>`;
+  } else hero = `<div class="gz4-hero leer"><span class="gz4-cd"><span class="gz4-cd-l">Next release</span><span class="gz4-leer-t">No notes planned</span></span><span class="gz4-hm"><span class="gz4-htx">Add a note to an event | the countdown starts here</span></span><span class="gz4-hr"><button type="button" class="btn g" onclick="gpzNeu('','')">+ Add note</button></span></div>`;
+  const gruppen = [['Today', n => n.d === heute], ['In 1d', n => n.d === morgen], ['This week', n => n.d > morgen && n.d < naechsterMo], ['Next week', n => n.d >= naechsterMo && n.d < uebern], ['Later', n => n.d >= uebern]];
+  const rest4 = kommend.slice(1);
+  const liste = gruppen.map(([t, f]) => { const g = rest4.filter(f); if (!g.length) return '';
+    return `<div class="gz4-g"><div class="gz4-gt">${t}<span>${g.length}</span></div>${g.map(n => { const r = rest(n);
+      return `<button type="button" class="gz4-t" style="--c:${gpFarbe(n.a)}" onclick="${auf(n)}">
+        <span class="gz4-stub"><i>${WT[wtag(n.d)]}</i><b>${tagZahl(n.d)}</b><i>${monKurz(n.d)}</i></span>
+        <span class="gz4-tb"><span class="gz4-l1"><b class="gz4-tm">${n.tm ? escH(n.tm) : 'Any time'}</b>${assetIconHtml(n.a, 18)}<b>${escH(gpName(n.a))}</b>${n.ev ? `<span class="gz4-ev">${escH(n.ev)}</span>` : ''}</span>${n.tx.trim() ? `<span class="gz4-tx">${escH(n.tx.trim())}</span>` : ''}</span>
+        <span class="gz4-tr">${r ? `<span class="gz4-in">in <b>${r}</b></span>` : ''}${tgAn(n) ? `<span class="gz-tg">${glocke()}Telegram</span>` : ''}</span></button>`; }).join('')}</div>`; }).join('');
+  return kopf(`Upcoming · ${zaehler(kommend)}${vorbei ? ` · <i>${vorbei} released last 7 days</i>` : ''}`, false)
+    + `<div class="gz4">${hero}${liste || (next ? '<div class="gz4-nur"><i>Nothing else planned</i></div>' : '')}</div>`;
+}
+
+// ── 5: Horizon map ─────────────────────────────────────────────────────────
+const WOCHEN5 = 13;
+function v5() {
+  const mo = basisMontag(), heute = todayStr(), N = notizenNachTag(), H = hiZahl();
+  if (_w5 < 0 || _w5 >= WOCHEN5) _w5 = 0;
+  const stufe = n => n >= 7 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : n >= 1 ? 1 : 0;
+  let monate = '', zellen = '';
+  for (let w = 0; w < WOCHEN5; w++) {
+    const s = dateAddStr(mo, w * 7);
+    const neuM = w === 0 || monKurz(s) !== monKurz(dateAddStr(s, -7));
+    monate += `<span class="gz5-m" style="grid-column:${w + 2}">${neuM ? monKurz(s) : ''}</span>`;
+  }
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((t, r) => {
+    zellen += `<span class="gz5-wt" style="grid-row:${r + 2}">${t}</span>`;
+    for (let w = 0; w < WOCHEN5; w++) {
+      const d = dateAddStr(mo, w * 7 + r), hi = H[d] || 0, nz = (N[d] || []).length;
+      zellen += `<button type="button" class="gz5-z s${stufe(hi)}${w === _w5 ? ' gew' : ''}${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" style="grid-row:${r + 2};grid-column:${w + 2}" onclick="gpzW5(${w})" title="${escH(fmtDayHdr(d))} · ${hi} high-impact${nz ? ' · ' + nz + ' note' + (nz > 1 ? 's' : '') : ''}" data-tag="${d}">${nz ? `<i>${nz > 1 ? nz : ''}</i>` : ''}</button>`;
+    }
+  });
+  const ws = dateAddStr(mo, _w5 * 7), tage = werktage(ws, 1);
+  const L = gpNotizenAlle().filter(n => n.d >= mo && n.d < dateAddStr(mo, WOCHEN5 * 7));
+  const woche = tage.map(d => { const nz = N[d] || [], hi = H[d] || 0;
+    return `<div class="gz5-tag${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}">
+      <div class="gz5-tk"><span>${WT[wtag(d)]}</span><b>${tagZahl(d)}</b>${hi ? `<span class="gz5-hi"><i class="gz-pips">${'<em></em>'.repeat(Math.min(5, hi))}</i>${hi}</span>` : ''}</div>
+      ${nz.map(n => karte(n, 'gz5-k')).join('')}${plusKnopf(d, '+ Note', 'gz5-plus')}</div>`; }).join('');
+  return kopf(`Next ${WOCHEN5} weeks · ${zaehler(L)}`, false) + `<div class="gz5">
+    <div class="gz5-karte" style="--w:${WOCHEN5}">${monate}${zellen}</div>
+    <div class="gz5-leg"><span>Fewer</span>${[0, 1, 2, 3, 4].map(s => `<i class="gz5-z s${s}"></i>`).join('')}<span>More high-impact releases</span><span class="gz5-leg-n"><i class="gz5-z s0 n"><i></i></i>your note</span></div>
+    <div class="gz5-wk"><b>Week ${kw(ws)}</b><span>${spanne(tage[0], tage[4])}</span><span class="gz5-wnav"><button type="button" class="btn gz-pf" onclick="gpzW5(${_w5 - 1})"${_w5 <= 0 ? ' disabled' : ''} aria-label="Previous week">&#8249;</button><button type="button" class="btn gz-pf" onclick="gpzW5(${_w5 + 1})"${_w5 >= WOCHEN5 - 1 ? ' disabled' : ''} aria-label="Next week">&#8250;</button></span></div>
+    <div class="gz5-woche">${woche}</div></div>`;
+}
+
 export function gpzHtml() {
   let inner = '';
   try { inner = ({ '1': v1, '2': v2, '3': v3, '4': v4, '5': v5 })[_var](); } catch (e) { inner = `<div class="gp-leer">Timeline could not be built: ${escH(e && e.message || String(e))}</div>`; }
-  return `<div class="gpz gpz-v${_var}" id="gpZeit">${kopf(TITEL[_var])}${inner}</div>`;
+  return `<div class="gz gz-v${_var}" id="gpZeit">${inner}</div>`;
 }
 function neu() { if (curPage === 'gameplan') renderGameplan(); }
 export function gpzVariante(v) { if (VARIANTEN.includes(v)) { _var = v; neu(); } }
 export function gpzWoche(n) { _woche = n === 0 ? 0 : Math.max(WOCHE_MIN, Math.min(WOCHE_MAX, _woche + n)); neu(); }
-export function gpzTag(d) { _tag5 = d; neu(); }
-export function gpzImp(k) { _imp5 = k; neu(); }
-export function gpzStand() { return { v: _var, woche: _woche, tag: _tag5 }; }
+export function gpzW5(w) { _w5 = Math.max(0, Math.min(WOCHEN5 - 1, +w || 0)); neu(); }
+export function gpzStand() { return { v: _var, woche: _woche, w5: _w5 }; }
+// Woche, in der ein Tag liegt, ansteuern (Test + "Note gespeichert" springt hin)
+export function gpzZeigeTag(d) {
+  const w = Math.round((new Date(montag(d) + 'T12:00:00Z') - new Date(basisMontag() + 'T12:00:00Z')) / (7 * 864e5));
+  _woche = Math.max(WOCHE_MIN, Math.min(WOCHE_MAX, w)); _w5 = Math.max(0, Math.min(WOCHEN5 - 1, w)); neu();
+}
 
 // ══ FENSTER: Notiz anlegen / bearbeiten (mGpNotiz) ══════════════════════════════════════════════════════
 let _nid = '', _alt = '';

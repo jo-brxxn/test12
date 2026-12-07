@@ -58,6 +58,7 @@ const AUSNAHMEN = {
   mEvtAlertPicker: 'nur eine Auswahl; "Next" fuehrt erst zum Formular (mEvtAlert, geschuetzt)',
   mAssetCfg: 'jede Einstellung wirkt sofort beim Aendern (onchange -> save)',
   mCcyCfg: 'jede Auswahl wirkt sofort beim Klick (toggleCcyAsset -> save)',
+  mGpListe: 'Gameplan-Felder speichern sofort beim Tippen (oninput -> gpText -> save), wie die Seite bis 871',
 };
 
 // Die ECHTEN Oeffnungswege je Fenster. Ein neu eingetragenes Fenster ohne

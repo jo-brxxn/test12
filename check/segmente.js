@@ -26,7 +26,6 @@ const AUSNAHMEN = [
   '.km-tabs',             // Seitenreiter Assets|Pair (Nutzer-Rueckfrage 845: abgeraten, nicht gewaehlt)
   '.tr-legend',           // Trends-Legende, 30+ Eintraege, Fokus-Auswahl
   '.gp2-l',               // Gameplan-Liste, keine Knopfgruppe
-  '.gp3',                 // Gameplan-Kacheln (871): Asset-Kacheln, Tipp oeffnet das Detail - keine Knopfgruppe
   '.acfg-chips',          // Linked currency: 9 Chips mit Umbruch im Fenster (845 nicht gefragt)
   '.ec-filter',           // Economy-Tags = Mehrfachauswahl
 ];
@@ -80,7 +79,7 @@ const GRUPPEN = ['.db-kat', '.rs-zeit', '.cmp-filter-grp.zp', '.rg-ccys', '.calp
   await schritt('Regime', () => p.evaluate(() => showTab('regime')));
   await schritt('Sentiment AAII', async () => { await p.evaluate(() => showTab('sent')); await p.waitForTimeout(600);
     await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /AAII/i.test(b.textContent) && b.offsetParent); x && x.click(); }); });
-  await schritt('Gameplan', async () => { await p.evaluate(() => showTab('gameplan')); await p.waitForTimeout(600); await p.evaluate(() => { const x = document.querySelector('.gp-li'); x && x.click(); }); });
+  await schritt('Gameplan', async () => { await p.evaluate(() => showTab('gameplan')); await p.waitForTimeout(600); await p.evaluate(() => { gpListeAuf(); const x = document.querySelector('#gpListeBody .gp-li'); x && x.click(); }); });
   await schritt('EUR', () => p.evaluate(() => gotoSym('EUR')));
   await schritt('Gold-Einstellungen', async () => { await p.evaluate(() => gotoSym('GOLD')); await p.waitForTimeout(900); await p.evaluate(() => openAssetCfg()); });
   await p.evaluate(() => closeM('mAssetCfg'));

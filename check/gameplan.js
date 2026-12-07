@@ -37,8 +37,8 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
     await weg();
     // A
     if (W > 1000) { const nav = await p.evaluate(() => document.getElementById('navSidebar') ? document.getElementById('navSidebar').textContent : ''); if (!/Gameplan/.test(nav)) F.push(o + ' A: kein Eintrag "Gameplan" in der Seitenleiste'); }
-    await p.evaluate(() => { try { if (typeof setWatched === 'function') setWatched('XAU/USD', true); } catch (e) { } showTab('gameplan'); }); await p.waitForTimeout(800);
-    const A = await p.evaluate(() => ({ titel: (document.querySelector('#pgGameplan .pg-titel') || {}).textContent, li: [...document.querySelectorAll('#gameplanBody .gp-li')].map(x => x.dataset.gpLi), grp: [...document.querySelectorAll('#gameplanBody .gp-grp')].map(x => x.textContent), ids: syms.map(s => s.id), wl: typeof setWatched === 'function' }));
+    await p.evaluate(() => { try { if (typeof setWatched === 'function') setWatched('XAU/USD', true); } catch (e) { } showTab('gameplan'); gpListeAuf(); }); await p.waitForTimeout(800);
+    const A = await p.evaluate(() => ({ titel: (document.querySelector('#pgGameplan .pg-titel') || {}).textContent, li: [...document.querySelectorAll('#gpListeBody .gp-li')].map(x => x.dataset.gpLi), grp: [...document.querySelectorAll('#gpListeBody .gp-grp')].map(x => x.textContent), ids: syms.map(s => s.id), wl: typeof setWatched === 'function' }));
     if (A.titel !== 'Gameplan') F.push(o + ' A: Seitentitel fehlt');
     const fehlt = A.ids.filter(x => !A.li.includes(x)); if (fehlt.length) F.push(o + ' A: in der Liste fehlen ' + fehlt.slice(0, 6).join(', '));
     if (A.wl && (!/Pinned/.test(A.grp[0] || '') || A.li[0] !== 'GOLD')) F.push(o + ` A: Watchlist-Asset GOLD nicht oben angeheftet (Gruppen ${A.grp.slice(0, 2).join('|')}, erstes ${A.li[0]})`);

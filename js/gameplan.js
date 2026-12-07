@@ -31,7 +31,6 @@ export let gameplans={};
 const GP_STALE_TAGE=14;
 const GP_KAT_TAGE=21, GP_KAT_N=5;
 let gpSel=null;                 // gewaehltes Asset auf der Gameplan-Seite (Sitzung)
-let gpSelAuf=false;             // Detail offen (871: Gameplans erst klein, Detail per Tipp)
 const gpOffen=new Set();        // aufgeklappte Leisten auf der Asset-Seite (Sitzung)
 
 // ── Zustand ──────────────────────────────────────────────────────────────
@@ -202,7 +201,7 @@ function angeheftet(){
 }
 function listeZeile(id){
   const g=gp(id),th=g.th.trim();
-  return`<button type="button" class="gp-li${gpSel===id&&gpSelAuf?' on':''}" style="--c:${farbe(g.b)}" onclick="gpKachel('${escJH(id)}')" aria-expanded="${gpSel===id&&gpSelAuf}" data-gp-li="${escH(id)}">
+  return`<button type="button" class="gp-li${gpSel===id?' on':''}" style="--c:${farbe(g.b)}" onclick="gpWaehle('${escJH(id)}')" data-gp-li="${escH(id)}">
     <i class="gp-li-s" aria-hidden="true"></i>${assetIconHtml(id,22)}<span class="gp-li-tx"><b>${escH(name(id))}</b><span data-gp-th="${escH(id)}">${th?escH(th):'<i>No gameplan yet</i>'}</span></span>${veraltet(g)?'<span class="gp-li-st" title="Not reviewed for 14 days">14d+</span>':''}</button>`;
 }
 function detailHtml(id){
@@ -221,35 +220,46 @@ function detailHtml(id){
 }
 export function renderGameplan(){
   const el=document.getElementById('gameplanBody');if(!el)return;
+  // 872 (Nutzer 2026-12-07): Seite = nur der Zeitstrahl (js/gpzeit.js); die Gameplans "muessen auch nicht alle
+  // Assets da stehen ... einen kleinen Button ... oeffnet sich ein Fenster ... genau wieder die Auswahl wie vorher"
+  // -> Fenster mGpListe (G2: Liste links, Detail rechts), Knopf "Gameplans" im Kopf des Zeitstrahls.
+  el.innerHTML=gpzHtml();
+  gpListeRender();
+}
+// Fenster "Gameplans": Liste (Watchlist oben, dann je Kategorie) + Detail - wie die Seite bis 870
+function gpListeRender(){
+  const ov=document.getElementById('mGpListe'),el=document.getElementById('gpListeBody');
+  if(!ov||!el||ov.style.display==='none')return;
   const pin=angeheftet(),pinS=new Set(pin);
-  if(gpSel&&!syms.some(s=>s.id===gpSel)){gpSel=null;gpSelAuf=false;}
+  if(!gpSel||!syms.some(s=>s.id===gpSel))gpSel=pin[0]||(syms[0]&&syms[0].id)||null;
   const gruppen=SB_CATS.map(c=>({l:c.l,ids:c.ids.filter(x=>syms.some(s=>s.id===x)&&!pinS.has(x))})).filter(c=>c.ids.length);
-  // 871: oben die Zeitleiste (js/gpzeit.js), darunter die Gameplans als kleine Kacheln; Detail erst per Tipp
-  // (Nutzer: "Die ganzen Gameplans der Assets sollen erstmal kleiner angezeigt werden")
-  const offen=gpSel&&gpSelAuf;
-  // Detail steht direkt unter der Gruppe der gewaehlten Kachel (volle Breite), nicht erst am Seitenende
-  const det=ids=>offen&&ids.includes(gpSel)?`<div class="gp3-d" id="gpDetail">${detailHtml(gpSel)}</div>`:'';
-  const alle=[...(pin.length?[{l:'Pinned · Watchlist',ids:pin}]:[]),...gruppen];
-  let detDa=false;
-  const gr=alle.map(c=>{const d=detDa?'':det(c.ids);if(d)detDa=true;return`<div class="gp-grp">${escH(c.l)}</div>${c.ids.map(listeZeile).join('')}${d}`;}).join('');
-  el.innerHTML=`${gpzHtml()}
-  <div class="gp3-k"><b class="gp3-kt">Gameplans</b><span class="gp3-ks">Tap an asset | <b>thesis</b>, <b>entry</b>, <b>break</b>, notes</span></div>
-  <div class="gp3" id="gpKacheln">${gr}</div>`;
+  const alt=el.querySelector('.gp2-l'),st=alt?alt.scrollTop:0;
+  el.innerHTML=`<div class="gp2">
+    <div class="gp2-l">${pin.length?`<div class="gp-grp">Pinned · Watchlist</div>${pin.map(listeZeile).join('')}`:''}
+      ${gruppen.map(c=>`<div class="gp-grp">${escH(c.l)}</div>${c.ids.map(listeZeile).join('')}`).join('')}</div>
+    <div class="gp2-r" id="gpDetail">${gpSel?detailHtml(gpSel):''}</div>
+  </div>`;
+  const neuL=el.querySelector('.gp2-l');if(neuL)neuL.scrollTop=st;
   el.querySelectorAll('.gp-ta').forEach(ar);
+}
+export function gpListeAuf(id){
+  if(id)gpSel=id;
+  const ov=document.getElementById('mGpListe');if(!ov)return;
+  if(ov.style.display==='none'||!ov.style.display)openM('mGpListe');
+  gpListeRender();
 }
 
 // ── Bedienung ────────────────────────────────────────────────────────────
 function neuZeichnen(id){
-  if(curPage==='gameplan')renderGameplan();
+  if(curPage==='gameplan')renderGameplan();else gpListeRender();
   const l=document.getElementById('gpLeiste');
   const pc=document.querySelector('#detail .ab-ptile.pk .pk-col');if(pc&&l&&l.dataset.gp===id)pc.style.setProperty('--gpc',farbe(gp(id).b));
   const ah=document.querySelector('#detail .ahead');if(ah&&l&&l.dataset.gp===id)ah.style.setProperty('--gpc',farbe(gp(id).b));   // Asset-Kopf-Rahmen (870)
   if(l&&l.dataset.gp===id){const t=document.createElement('div');t.innerHTML=gpLeisteHtml({id});l.replaceWith(t.firstElementChild);document.querySelectorAll('#gpLeiste .gp-ta,#gpLeiste .gp-th-in').forEach(ar);}
 }
-// gpWaehle oeffnet immer (auch "Go to Gameplan" von der Asset-Seite); nur der Tipp auf die offene Kachel klappt zu
-export function gpWaehle(id){gpSel=id;gpSelAuf=true;
-  if(curPage==='gameplan'){renderGameplan();const d=document.getElementById('gpDetail');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'});}}
-export function gpKachel(id){if(gpSel===id&&gpSelAuf){gpSelAuf=false;if(curPage==='gameplan')renderGameplan();}else gpWaehle(id);}
+// Gameplan eines Assets im Fenster oeffnen (Liste + Detail), auch "Go to Gameplan" von der Asset-Seite
+export function gpWaehle(id){gpSel=id;gpListeAuf();
+  const d=document.getElementById('gpDetail');if(d&&innerWidth<760)d.scrollIntoView({block:'start',behavior:'smooth'});}
 export function gpAuf(id){if(gpOffen.has(id))gpOffen.delete(id);else gpOffen.add(id);neuZeichnen(id);}
 export function gpBias(id,b){pushU();veraendert(id,g=>{g.b=g.b===b?'':b;});neuZeichnen(id);}
 export function gpText(id,feld,v){

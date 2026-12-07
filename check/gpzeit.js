@@ -9,7 +9,8 @@
 //  D) Loeschen: Grabstein + Papierkorb + Alarm weg; Abgleich mit Geraet ohne Grabstein bleibt geloescht
 //  E) "Save to history" leert These/Entry/Break/Bias
 //  F) Workflows lesen die fuenf Schalter (event-alerts own/price/flip, morning, weekly); Einstellungen haben 5 Schalter
-//  G) 390 px: kein Seitenueberlauf in den 5 Varianten
+//  G) 390 px: kein Seitenueberlauf in den 5 Designs
+//  H) Gameplans nicht mehr auf der Seite, sondern ueber den Knopf "Gameplans" im Fenster (Liste + Detail, 872)
 // --gegenprobe: Ueberschreiben ohne History -> C rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW); const fs = require('fs'); const path = require('path');
@@ -22,7 +23,8 @@ const ROOT = path.join(__dirname, '..');
   const wf = n => fs.readFileSync(path.join(ROOT, '.github', 'workflows', n), 'utf8');
   const ea = wf('event-alerts.yml');
   if (!/artAn\(artVon\(a\)\)/.test(ea) || !/artAn\('price'\)/.test(ea)) F.push('F: event-alerts.yml prueft die Schalter own/flip/price nicht je Alarm');
-  if (!/a\.kind === 'gp'/.test(ea) || !/\?day=/.test(ea)) F.push('F: event-alerts.yml ohne Gameplan-Notiz (Actual/Forex-Factory-Tag)');
+  if (!/\?day=' \+ a\.ffDay/.test(ea)) F.push('F: event-alerts.yml ohne Forex-Factory-Link auf den Tag (ffDay)');
+  if (/ff_calendar\.json|Actual not out/.test(ea)) F.push('F: event-alerts.yml schlaegt wieder Actual nach (872: nur der FF-Link)');
   if (!/tgArten.*get\('morning'\)/.test(wf('morning-report.yml'))) F.push('F: morning-report.yml liest tgArten.morning nicht');
   if (!/tgArten.*get\('weekly'\)/.test(wf('weekly-report.yml'))) F.push('F: weekly-report.yml liest tgArten.weekly nicht');
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -47,19 +49,19 @@ const ROOT = path.join(__dirname, '..');
     const lebend = A.filter(x => !x.del);
     if (lebend.length !== 1 || lebend[0].tx !== 'WZ eins' || lebend[0].tm !== E.t || lebend[0].ev !== E.n) F.push(o + ' A: Notiz nicht im Gameplan gespeichert ' + JSON.stringify(lebend));
     for (const v of ['1', '2', '3', '4', '5']) {
-      const n = await p.evaluate(([v, d]) => { gpzVariante(v); if (v === '5') gpzTag(d);
-        // Woche des Events ansteuern
-        const st = gpzStand(); return null; }, [v, E.d]);
-      // bis zur Woche des Events blaettern (hoechstens 12)
-      for (let i = 0; i < 13; i++) { const da = await p.evaluate(d => !!document.querySelector(`#gpZeit [data-tag="${d}"]`) || [...document.querySelectorAll('#gpZeit .gpz5-d')].some(x => x.getAttribute('onclick').includes(d)), E.d); if (da) break; await p.evaluate(() => gpzWoche(1)); }
-      if (v === '5') await p.evaluate(d => gpzTag(d), E.d);
-      const sicht = await p.evaluate(() => /WZ eins/.test(document.getElementById('gpZeit').innerHTML) || [...document.querySelectorAll('#gpZeit .gpz-p,#gpZeit .gpz4-pin')].length > 0);
-      if (!sicht) F.push(o + ' A: Notiz in Variante ' + v + ' nicht sichtbar');
-      if (W < 500) { const ue = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ue > 1) F.push(o + ' G: Variante ' + v + ' laeuft ' + ue + ' px ueber die Seite'); }
-      await p.evaluate(() => gpzWoche(0));
+      await p.evaluate(([v, d]) => { gpzVariante(v); gpzZeigeTag(d); }, [v, E.d]); await p.waitForTimeout(80);
+      const sicht = await p.evaluate(() => { const z = document.getElementById('gpZeit'); return !!z && (/WZ eins/.test(z.textContent) || !!z.querySelector('.gz3-b,.gz5-z i')); });
+      if (!sicht) F.push(o + ' A: Notiz in Design ' + v + ' nicht sichtbar');
+      if (W < 500) { const ue = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ue > 1) F.push(o + ' G: Design ' + v + ' laeuft ' + ue + ' px ueber die Seite'); }
     }
-    await p.evaluate(() => { gpzVariante('1'); gpWaehle('USD'); }); await p.waitForTimeout(200);
-    if (!(await p.evaluate(() => /WZ eins/.test((document.querySelector('#gpDetail .gp-box-n') || {}).textContent || '')))) F.push(o + ' A: Notiz fehlt unter "Timeline notes" im Gameplan');
+    // Gameplans nur noch ueber den Knopf -> Fenster mit Liste + Detail
+    if (await p.evaluate(() => !!document.querySelector('#gameplanBody .gp-li'))) F.push(o + ' H: Gameplan-Liste steht wieder auf der Seite (872: nur im Fenster)');
+    await p.evaluate(() => { gpzVariante('1'); document.querySelector('#gpZeit .gz-gpb').click(); }); await p.waitForTimeout(200);
+    const Hh = await p.evaluate(() => ({ auf: getComputedStyle(document.getElementById('mGpListe')).display !== 'none', li: document.querySelectorAll('#gpListeBody .gp-li').length }));
+    if (!Hh.auf || Hh.li < 5) F.push(o + ' H: Knopf "Gameplans" oeffnet das Fenster nicht ' + JSON.stringify(Hh));
+    await p.evaluate(() => gpWaehle('USD')); await p.waitForTimeout(200);
+    if (!(await p.evaluate(() => /WZ eins/.test((document.querySelector('#gpListeBody #gpDetail .gp-box-n') || {}).textContent || '')))) F.push(o + ' A: Notiz fehlt unter "Timeline notes" im Gameplan');
+    await p.evaluate(() => closeM('mGpListe'));
     // B
     const B = await p.evaluate(() => eventAlerts.filter(a => a.kind === 'gp').map(a => ({ f: a.fireAt, d: a.ffDay, m: a.msg })));
     const soll = await p.evaluate(e => new Date(e.d + 'T' + e.t + ':00').toISOString(), E);
@@ -92,5 +94,5 @@ const ROOT = path.join(__dirname, '..');
   await b.close();
   if (GP) { const ok = F.some(f => /^C: alter Text/.test(f)); console.log(ok ? 'gpzeit --gegenprobe: ok (Ueberschreiben ohne History gemeldet)' : 'gpzeit --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('gpzeit: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log('gpzeit: ok (Notiz ueber das Fenster in 5 Varianten + Gameplan, Telegram zur Event-Zeit, Ueberschreiben -> History, Loeschen mit Grabstein, Ablegen leert Felder, 5 Schalter in App + Workflows, 390 px)');
+  console.log('gpzeit: ok (Notiz ueber das Fenster in 5 Varianten + Gameplan, Fenster Gameplans, Telegram zur Event-Zeit, Ueberschreiben -> History, Loeschen mit Grabstein, Ablegen leert Felder, 5 Schalter in App + Workflows, 390 px)');
 })().catch(e => { console.log('gpzeit: ABBRUCH ' + e.message); process.exit(1); });

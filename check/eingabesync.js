@@ -59,10 +59,10 @@ const FAKE = 'https://waechter-cloud.invalid', HIER = 'http://127.0.0.1:' + PORT
   const ct = cloud.data.gameplans && cloud.data.gameplans.USD && cloud.data.gameplans.USD.th;
   if (!ct || ct !== B.th) F.push(`B: Cloud hat nicht den eigenen Text ("${(ct || '').slice(-12)}")`);
   // C
-  const c0 = await p.evaluate(() => { const l = window.__gpScroller = (() => { let e = document.getElementById('gpKacheln'); while (e && !(e.scrollHeight > e.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; return e || document.scrollingElement; })(); l.scrollTop = 300; return l.scrollTop; });
+  const c0 = await p.evaluate(() => { gpListeAuf(); const l = document.querySelector('#gpListeBody .gp2-l'); l.scrollTop = 300; return l.scrollTop; });
   await p.mouse.move(3, 3); await p.waitForTimeout(2300);
   fremd(); await p.evaluate(() => cloudSyncNow()); await p.waitForTimeout(3500);
-  const c1 = await p.evaluate(() => ({ s: window.__gpScroller.scrollTop, w: JSON.parse(snap()).widgets[0].title }));
+  const c1 = await p.evaluate(() => ({ s: document.querySelector('#gpListeBody .gp2-l').scrollTop, w: JSON.parse(snap()).widgets[0].title }));
   if (c1.w !== 'FREMD ' + fz) F.push(`C: fremder Upload nicht uebernommen (${c1.w})`);
   else if (Math.abs(c1.s - c0) > 2) F.push(`C: Gameplan-Liste nach dem Abgleich bei ${c1.s} statt ${c0} px`);
   err.forEach(e => F.push('JS-Fehler: ' + e));

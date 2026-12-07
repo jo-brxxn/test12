@@ -147,28 +147,15 @@ jobs:
               console.log('Warning: fx_alert_log fetch threw (' + e.message + ') - sending without dedup-check this run.');
             }
 
-            // Gameplan-Notizen (871, kind 'gp'): Actual/Forecast/Previous aus dem Kalender-Feed
-            // anhaengen, sobald vorhanden (der Feed laeuft halbstuendlich - zur Veroeffentlichung
-            // steht meist erst Forecast/Previous drin). Link = Forex Factory, Tag des Events.
-            let FFC = null;
-            const zahlen = async a => {
-              try {
-                if (FFC === null) { const r = await fetch('https://raw.githubusercontent.com/jo-brxxn/test12/main/ff_calendar.json'); FFC = r.ok ? await r.json() : []; }
-                const soll = new Date((a.evDate || '') + 'T12:00:00Z').getTime();
-                const ev = (FFC || []).find(e => e && e.title === a.evName && e.country === a.evCcy && Math.abs(new Date(e.date).getTime() - soll) < 36 * 3600e3);
-                if (!ev) return '';
-                const t = [ev.actual ? 'Actual ' + ev.actual : 'Actual not out yet', ev.forecast ? 'Forecast ' + ev.forecast : '', ev.previous ? 'Previous ' + ev.previous : ''].filter(Boolean);
-                return '\n' + t.join(' · ');
-              } catch (e) { console.log('ff_calendar lookup failed: ' + e.message); return ''; }
-            };
+            // Gameplan-Notizen (kind 'gp'): seit 872 NUR der Forex-Factory-Link auf den Tag des Events
+            // (Nutzer 2026-12-07: "mach einfach nur den Forex Factory Link dahin") - kein Actual-Nachschlagen.
             for (const a of due) {
               if (!a.id || sentIds.has(a.id)) continue;
               // Der Nutzer waehlt beim Anlegen des Alarms per Checkbox selbst,
               // ob der FF-Link angehaengt wird (ffLink-Feld) - kein impliziter
               // Automatismus mehr ueber den Alarm-Typ.
               const link = a.ffDay && /^[a-z]{3}\d{1,2}\.\d{4}$/.test(a.ffDay) ? FF_LINK + '?day=' + a.ffDay : FF_LINK;
-              let body = (a.msg || '').trim();
-              if (a.kind === 'gp') { const z = await zahlen(a); if (z) { const i = body.indexOf('\n\nNote:'); body = i > 0 ? body.slice(0, i) + z + body.slice(i) : body + z; } }
+              const body = (a.msg || '').trim();
               const text = a.ffLink ? body + '\n\nForex Factory: ' + link : body;
               const sendRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
