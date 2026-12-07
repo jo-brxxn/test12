@@ -58,7 +58,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
   await p.reload(); await wartenBisDatenDa(p); await p.waitForTimeout(800);
   if (await H() !== vor) F.push('E: nach Neuladen ' + await H() + ' statt ' + vor);
   // F
-  const Fk = await p.evaluate(async () => { const m = await import('/js/gameplan.js'); const k = m.gpKopie('EUR'); return k ? ('h' in k) : 'keine Kopie'; });
+  const Fk = await p.evaluate(async () => { const m = await import('/js/gameplan.js'); gpText('EUR', 'th', 'GH F'); const k = m.gpKopie('EUR');   /* seit 868 leert Ablegen die Felder -> neue These */ return k ? ('h' in k) : 'keine Kopie'; });
   if (Fk !== false) F.push('F: Gameplan-Kopie fuer Trades traegt History (' + Fk + ')');
   err.forEach(e => F.push('JS-Fehler: ' + e));
   await b.close();

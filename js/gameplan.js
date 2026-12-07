@@ -202,7 +202,7 @@ function angeheftet(){
 }
 function listeZeile(id){
   const g=gp(id),th=g.th.trim();
-  return`<button type="button" class="gp-li${gpSel===id&&gpSelAuf?' on':''}" style="--c:${farbe(g.b)}" onclick="gpWaehle('${escJH(id)}')" aria-expanded="${gpSel===id&&gpSelAuf}" data-gp-li="${escH(id)}">
+  return`<button type="button" class="gp-li${gpSel===id&&gpSelAuf?' on':''}" style="--c:${farbe(g.b)}" onclick="gpKachel('${escJH(id)}')" aria-expanded="${gpSel===id&&gpSelAuf}" data-gp-li="${escH(id)}">
     <i class="gp-li-s" aria-hidden="true"></i>${assetIconHtml(id,22)}<span class="gp-li-tx"><b>${escH(name(id))}</b><span data-gp-th="${escH(id)}">${th?escH(th):'<i>No gameplan yet</i>'}</span></span>${veraltet(g)?'<span class="gp-li-st" title="Not reviewed for 14 days">14d+</span>':''}</button>`;
 }
 function detailHtml(id){
@@ -245,10 +245,10 @@ function neuZeichnen(id){
   const pc=document.querySelector('#detail .ab-ptile.pk .pk-col');if(pc&&l&&l.dataset.gp===id)pc.style.setProperty('--gpc',farbe(gp(id).b));
   if(l&&l.dataset.gp===id){const t=document.createElement('div');t.innerHTML=gpLeisteHtml({id});l.replaceWith(t.firstElementChild);document.querySelectorAll('#gpLeiste .gp-ta,#gpLeiste .gp-th-in').forEach(ar);}
 }
-export function gpWaehle(id){
-  // Tipp auf die offene Kachel klappt zu; jede andere oeffnet ihr Detail unter den Kacheln
-  if(gpSel===id&&gpSelAuf&&curPage==='gameplan'&&document.querySelector('#gpDetail .gp-d')){gpSelAuf=false;}else{gpSel=id;gpSelAuf=true;}
-  if(curPage==='gameplan'){renderGameplan();const d=document.getElementById('gpDetail');if(d&&gpSelAuf)d.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+// gpWaehle oeffnet immer (auch "Go to Gameplan" von der Asset-Seite); nur der Tipp auf die offene Kachel klappt zu
+export function gpWaehle(id){gpSel=id;gpSelAuf=true;
+  if(curPage==='gameplan'){renderGameplan();const d=document.getElementById('gpDetail');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+export function gpKachel(id){if(gpSel===id&&gpSelAuf){gpSelAuf=false;if(curPage==='gameplan')renderGameplan();}else gpWaehle(id);}
 export function gpAuf(id){if(gpOffen.has(id))gpOffen.delete(id);else gpOffen.add(id);neuZeichnen(id);}
 export function gpBias(id,b){pushU();veraendert(id,g=>{g.b=g.b===b?'':b;});neuZeichnen(id);}
 export function gpText(id,feld,v){

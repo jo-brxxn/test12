@@ -26,6 +26,7 @@ const AUSNAHMEN = [
   '.km-tabs',             // Seitenreiter Assets|Pair (Nutzer-Rueckfrage 845: abgeraten, nicht gewaehlt)
   '.tr-legend',           // Trends-Legende, 30+ Eintraege, Fokus-Auswahl
   '.gp2-l',               // Gameplan-Liste, keine Knopfgruppe
+  '.gp3',                 // Gameplan-Kacheln (868): Asset-Kacheln, Tipp oeffnet das Detail - keine Knopfgruppe
   '.acfg-chips',          // Linked currency: 9 Chips mit Umbruch im Fenster (845 nicht gefragt)
   '.ec-filter',           // Economy-Tags = Mehrfachauswahl
 ];
