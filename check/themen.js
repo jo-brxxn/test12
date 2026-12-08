@@ -2,7 +2,8 @@
 // Nutzer 2026-12-03: neue Kategorie Notes (Oberthema + beliebig viele Unterthemen, Titel/Beschreibung/Bias,
 // "muss ... Geraet uebertragen und alles gespeichert werden", 5 Designs umschaltbar) + "Pack die Kategorien
 // Gameplan und Economy in Insights".
-//   A) Leiste: Notes eigener Eintrag; Gameplan + Economy im Insights-Stapel (Neu-Stand UND Bestands-Stapel)
+//   A) Leiste: Notes eigener Eintrag; Economy im Insights-Stapel (Neu-Stand UND Bestands-Stapel); Gameplan seit
+//      2026-12-08 wieder eigener Eintrag, nie in einem Stapel (auch alter Stand per Sync wird bereinigt)
 //   B) Fenster: Thema + Unterthema anlegen, bearbeiten (Bias, Assets, Eltern), Werte stehen im snap()
 //   C) Abgleich je Knoten: zwei Geraete aendern verschiedene Knoten -> beide bleiben; geloescht + aelterer
 //      Stand vom anderen Geraet -> bleibt geloescht (Marker); gleich alt -> Loeschen gewinnt
@@ -28,7 +29,11 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPL=p
     const F=[];const M=await import('/js/themen.js');
     // A
     const ins=(tabStacks||[]).find(s=>s.members.includes('charts'));
-    if(!ins||!ins.members.includes('gameplan')||!ins.members.includes('econ'))F.push('A: Gameplan/Economy nicht im Insights-Stapel des Bestands-Geraets ('+(ins?ins.members.join(','):'-')+')');
+    if(!ins||!ins.members.includes('econ'))F.push('A: Economy nicht im Insights-Stapel des Bestands-Geraets ('+(ins?ins.members.join(','):'-')+')');
+    // Gameplan seit 2026-12-08 wieder eigener Eintrag (Nutzer: "raus aus dem Stapel") - auch ein Stand MIT Gameplan im Stapel wird bereinigt
+    if((tabStacks||[]).some(s=>s.members.includes('gameplan')))F.push('A: Gameplan steht in einem Stapel ('+tabStacks.map(s=>s.members.join(',')).join(' | ')+')');
+    {const alt=[{id:'x',name:'Insights',members:['cot','gameplan','econ']}];tabStacksOhneEntfernte(alt);if(alt[0].members.includes('gameplan'))F.push('A: Stand eines alten Geraets mit Gameplan im Stapel wird nicht bereinigt');}
+    {const nav=document.getElementById('navSidebar');const eig=nav&&[...nav.querySelectorAll('[onclick*="gameplan"]')].some(x=>!x.closest('.np-stack-list,.np-stack-panel'));if(!eig)F.push('A: Gameplan nicht als eigener Eintrag in der Leiste');}
     if(!TAB_ORDER.includes('notiz')||(tabStacks||[]).some(s=>s.members.includes('notiz')))F.push('A: Notes ist kein eigener Eintrag der Leiste');
     showTab('notiz');
     if(document.getElementById('pgNotiz').style.display==='none')F.push('A: Seite Notes oeffnet nicht');

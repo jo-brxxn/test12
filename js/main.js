@@ -23,7 +23,7 @@ import {zentralbankKarteHtml,zbFensterKontext} from './zentralbank.js';
 import {econThesen,econSetzeAlle,econVereinen,renderEcon,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecThZurueck,ecThLabel,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom} from './wirtschaft.js';
 import {gameplans,gpRein,gpSetzeAlle,gpVereinen,gpLeisteHtml,gpNiveaus,renderGameplan,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpHistZurueck,gpFarbe,gpNotizZurueck,gpNotizText,gpNotizenAlle} from './gameplan.js';
 // Gameplan-Zeitleiste (871): 5 Layouts zum Umschalten (Prototyp) + Notiz-Fenster mGpNotiz.
-import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzW5,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzZustand,gpzStand} from './gpzeit.js';
+import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzZustand,gpzStand} from './gpzeit.js';
 // Hero-Zeichnung des Dashboards (Nutzer 2026-11-06, siehe Kopf von heroart.js).
 import {heroArtSvg} from './heroart.js';
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
@@ -27013,7 +27013,8 @@ function renderRateProbRoh(){
 // Tabs, die es nicht mehr gibt ('cmp' 2026-08, 'edge' 2026-09-24). Aus jedem
 // Stapel entfernen - beim Laden, beim Import und beim Cloud-Abgleich.
 // Liefert true, wenn etwas entfernt wurde.
-const ENTFERNTE_TABS=new Set(['cmp','edge','notes']);   // 'notes' = Trash: nur noch ueber die Settings (2026-11-25)
+const ENTFERNTE_TABS=new Set(['cmp','edge','notes']);
+const NIE_IM_STAPEL=new Set(['gameplan']);   // eigener Eintrag der Leiste (2026-12-08)   // 'notes' = Trash: nur noch ueber die Settings (2026-11-25)
 function tabStacksOhneEntfernte(ts){
   let weg=false;
   (ts||[]).forEach(st=>{if(st&&Array.isArray(st.members)&&st.members.some(m=>ENTFERNTE_TABS.has(m))){st.members=st.members.filter(m=>!ENTFERNTE_TABS.has(m));weg=true;}});
@@ -27025,9 +27026,13 @@ function tabStacksOhneEntfernte(ts){
       ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
     if(ziel){const i=ziel.members.indexOf('regime');i>=0?ziel.members.splice(i+1,0,'charts'):ziel.members.push('charts');weg=true;}
   }
-  // Gameplan + Economy (2026-12-03, Nutzer: "Pack die Kategorien Gameplan und Economy in Insights") ans Ende
+  // Gameplan (2026-12-08, Nutzer: "Fueg die Kategorie auch wieder links ein in die Leiste also raus aus dem Stapel")
+  // steht NIE in einem Stapel - eigener Eintrag der Leiste. Hier, weil diese Funktion beim Laden, Cloud-Pull und
+  // Import laeuft: ein Geraet mit altem Stand (Gameplan im Insights-Stapel, 2026-12-03) schleppt ihn sonst zurueck.
+  (ts||[]).forEach(st=>{if(st&&Array.isArray(st.members)&&st.members.some(m=>NIE_IM_STAPEL.has(m))){st.members=st.members.filter(m=>!NIE_IM_STAPEL.has(m));weg=true;}});
+  // Economy (2026-12-03, Nutzer: "Pack die Kategorien Gameplan und Economy in Insights") ans Ende
   // des Stapels mit Charts (sonst News/Analyse-Stapel) - beim Laden, Cloud-Pull und Import.
-  ['gameplan','econ'].forEach(tid=>{
+  ['econ'].forEach(tid=>{
     if(!Array.isArray(ts)||!ts.length||ts.some(st=>st&&Array.isArray(st.members)&&st.members.includes(tid)))return;
     const ziel=ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('charts'))||ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('news'))
       ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
@@ -27157,7 +27162,7 @@ function loadTabStacks(){
     }
     return;}}catch(e){}
   // Standard: die Analyse-Kategorien im Stapel "Insights" buendeln.
-  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts','gameplan','econ']}];
+  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts','econ']}];
   try{localStorage.setItem(TABSTACKS_KEY,JSON.stringify(tabStacks));}catch(e){} // Default nur lokal, kein Sync-Anstoss
 }
 function saveTabStacks(){
@@ -27359,6 +27364,7 @@ function onStackClick(e,id){
 }
 function createStack(name){const id=uid();tabStacks.push({id,name,members:[]});saveTabStacks();return id;}
 function addTabToStack(tabId,stackId){
+  if(NIE_IM_STAPEL.has(tabId)){alert('Gameplan stays a separate entry in the sidebar.');return;}
   tabStacks.forEach(s=>{s.members=s.members.filter(m=>m!==tabId);});
   const s=tabStacks.find(x=>x.id===stackId);if(s&&!s.members.includes(tabId))s.members.push(tabId);
   tabStacks=tabStacks.filter(s=>s.members.length);
@@ -29158,7 +29164,7 @@ brushReg('hist',{apply(von,bis){histZoom={von,bis};histAktivTag=null;histNeuZeic
 // Asset-Seite: EINE Spanne fuer alle Charts der Seite (abFenster).
 brushReg('ab',{apply(von,bis){abZoom={von,bis};renderDetail();},reset(){abZoom=null;renderDetail();},
   setze(von,bis){abZoom={von,bis};},loesche(){abZoom=null;}});
-Object.assign(window,{dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzW5,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
+Object.assign(window,{tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
   // Feste-Punkte-Regeln (2026-09-24) - das Score-Fenster in js/score.js liest sie ueber window.
   retailBiasFor,retailRegelText,cotRegelText,cotPunkte,zinsdiffRegelText,kurveRegelText,kurveFuer,applyKurveFeed,KURVE_IND,ROHSTOFF_NUR_FX,trendRegelText,trendWerte,trendTagesReihe,applyTrendFeed,korbReihe,preisReiheAnzeige,preisReiheRechnung,KORB_NAME,retailGoTo,openRetailPartnerPicker,closeRetailPartnerPicker,retailPartnerWaehlen,ladeLogoHtml,ladePreisArchiv,preisReiheLang,preisArchivNoetig,preisAnfang,fetchPriceHistMeta,TREND_PKT_H,tvEconReihe,fetchTvEconData,TVECON_MAP,seasProfilHtml,abgeleiteteReihe,setDataRange,setDataRangeCustom,rangesFuerTiefe,MINI_RANGES,toggleAbTrendLinie,setAbTrendLinienVal,abTrendOverlayDaten,fetchTrendData,nachPreisFeed,TREND_IND,TREND_PKT,TREND_NEUTRAL_ATR,zinsdiffFuer,rohstoffRegelText,rohstoffWert,rohstoffTrend,applyNiveauFeed,nivAlle,nivWerte,nivRegelText,NIV,INFL_ZIEL,rohstoffReihe,ROHSTOFF_NAME,ROHSTOFF_KORB,applyZinsDiffFeed,applyRohstoffFeed,macroCcyFor,
   // Backtester: sechs Handler an inline onclick=/onchange= (Waehrungs-

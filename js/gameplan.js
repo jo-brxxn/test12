@@ -22,7 +22,7 @@
 import {BC} from './constants.js';
 import {escH,escJH,syms,pushU,saveSoon,save,todayStr,getSymEventsAll,assetIconHtml,watchlistedAssetIds,
   watchlistPairs,watchInvolvedAssets,SB_CATS,YIELD_CCY,renderDetail,curPage,ar,abInfoBtn,openM,trashAblegen,newsNoteHinweis,eventAlerts} from './main.js';
-import {gpzHtml} from './gpzeit.js';
+import {gpzHtml,gpzNachAufbau} from './gpzeit.js';
 import {isEvtPast,evtImpact,countdownHtml,fmtDayHdr} from './calendar.js';
 import {priceSeriesFor} from './data-feeds.js';
 import {FX} from './constants.js';
@@ -223,7 +223,7 @@ export function renderGameplan(){
   // 872 (Nutzer 2026-12-07): Seite = nur der Zeitstrahl (js/gpzeit.js); die Gameplans "muessen auch nicht alle
   // Assets da stehen ... einen kleinen Button ... oeffnet sich ein Fenster ... genau wieder die Auswahl wie vorher"
   // -> Fenster mGpListe (G2: Liste links, Detail rechts), Knopf "Gameplans" im Kopf des Zeitstrahls.
-  el.innerHTML=gpzHtml();
+  el.innerHTML=gpzHtml();try{gpzNachAufbau();}catch(e){}
   gpListeRender();
 }
 // Fenster "Gameplans": Liste (Watchlist oben, dann je Kategorie) + Detail - wie die Seite bis 870
@@ -330,6 +330,7 @@ export function gpHistZurueck(d){
 function gpHinweis(t){try{newsNoteHinweis(t);}catch(e){}}
 // Rahmen der Event-Spalte der Price-Karte in der Bias-Farbe des Gameplans (790)
 export function gpFarbe(id){return farbe(gp(id).b);}
+export function gpBiasVon(id){return gp(id).b||'';}
 export function gpHatThese(id){return!!gp(id).th.trim();}
 export function gpKopie(id){const g=gameplans[id];if(!(g&&hatInhalt(g)))return null;const k=JSON.parse(JSON.stringify(g));delete k.h;return k;}   // ohne History
 export function gpName(id){return name(id);}
