@@ -1836,3 +1836,11 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Leiste der Seite:** New topic · Suche (Titel/Text/Assets) · Bias-Filter · Asset-Filter (Chip antippen).
 - **Darstellung (seit 853, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte, tiefere als „+N“); Tipp auf einen Stichpunkt = bearbeiten. Mindmap (852) zurückgenommen. Keine Zähl-Leisten (`docs/design-system.md`).
 - **Economy** liegt seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*); **Gameplan seit 873 wieder eigener Eintrag** (Nutzer 2026-12-08: *„raus aus dem Stapel“*), `NIE_IM_STAPEL`. Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).
+
+## Seite Notes — Market map (seit 879, Nutzer 2026-12-09)
+
+- **Reihenfolge:** Market map (Baum) → ihre Karten je Ast → Leiste + bisherige Themenkarten ganz unten.
+- **Am iPad beim Öffnen komplett sichtbar** (Nutzer: *„am iPad direkt die komplette Market Map sehen … darf nicht zu groß sein“*): Baum in der gemessenen Kartenbreite, Zeilenhöhe 27 px, gemessen unterer Rand 652 px bei 1024×768 / 1180×820 / 820×1180. Neue Zeilen nur, wenn das weiter passt.
+- **Tipp auf einen Titel** → scrollt zur Karte und hebt sie 1,8 s hervor.
+- **Ranking = feste Reihenfolge** (Platz 1, 2, 3 … je Ast), kein „% priced in“.
+- **Stand:** Vorschau mit Beispielinhalt, Umschalter Terms 1–5 + Ranking 1–5 (`js/notizgrafik.js`); Anbindung an echte Karten mit Sync erst nach Wahl des Nutzers.

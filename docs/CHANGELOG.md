@@ -24352,3 +24352,13 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Lokal vor dem Lauf: C 49 Befunde (Termine nur im Feed, noch nicht im Kalender)
 - **Lauf 48350395697:** 140 Indikator-Releases im Fenster → **42 angehängt**, 108 vorhandene markiert, 2 Actuals nachgetragen. Danach C: **0 Befunde** (jeder exakte Countdown ≤ 35 Tage liegt auf einem roten Kalendertag)
 - Mitbehoben: `check/kalender.js` G nahm den echten Feed-Termin (874) statt der nachgebauten Zeilen (GBP PPI rot auf main) → Feed-Termine in der Probe kurz aus; Gameplan-Einpassen zählt notfalls auch die letzte Notiz / den letzten Chip statt abzuschneiden (820×1180 Design 6/8, langer Name „SNB Monetary Policy Assessment“ jetzt High)
+
+### 2026-12-09 — Notes: Market map oben, Begriffe 1–5, Ranking 1–5 (VERSION-CHECK-879)
+
+- **Nutzer:** *„Version 7 ist am besten aber mach bitte die Market Map oben und darunter die ganzen Karten dazu … wenn man auf einen Stichpunkt … klickt, es runter scrollt zu der Karte … 5 Stück … immer neue Begriffe … 5 neue Varianten … nicht mit diesem Preis-In … Ranking nach Wichtigkeit“* + *„am iPad direkt die komplette Market Map sehen“*. Rückfragen: weiter Platzhalter; alte Themenkarten ganz unten; Ranking = feste Reihenfolge.
+- **Umgebaut:** `js/notizgrafik.js` nur noch Baum (frühere Variante 7), die anderen 9 gelöscht. Karte oben auf der Seite, darunter Karten je Ast mit Platz-Nummer.
+- **Terms 1–5:** Driving · Worries · Hopes | Tailwinds · Headwinds · Wildcards | Drivers · Risks · Catalysts | Fuel · Brakes · Upside bets | Carrying it · Weighing on it · Waiting for.
+- **Ranking 1–5:** Numbered (Badge) | Fading (Farbe je Platz heller) | Weight bars (Balken nach Platz) | Top 3 (groß, Rest leise Liste) | Line weight (Astlinie nach Platz).
+- **Maße:** Baum in gemessener Kartenbreite statt fest 960 px (echte Schriftgröße, mittig), < 640 px senkrecht; ResizeObserver zeichnet neu. Gemessen: unterer Rand der Map 652 px bei iPad 1024×768, 1180×820, 820×1180; Desktop 648/900; Handy 850/844 (6 px darunter). Kleinste SVG-Schrift 11 px, 0 überlappende Titel.
+- **Sprung:** Tipp auf „Cybersecurity risk“ → Karte bei top 395 / bottom 479 von 820, hervorgehoben.
+- **Handy:** Weight bars passen bei 276 px Kartenbreite nicht neben die Titel → dort Badge-Darstellung.
