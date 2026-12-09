@@ -24325,7 +24325,17 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - Nicht belegt → bleibt „~“: CHF/NZD M3 (0/17, 1/17), JPY Stellen (0/3); ohne TV-Titel: USD M2 (Fed), CAD M2++ (BoC), CHF Core CPI + Services PMI (TE); NZD Building Permits (TV führt den nächsten Termin noch nicht)
 - **Nachtrag Spät-Reihen:** AUD *Money Supply* bekam trotz Beleg keinen Termin — der Eintrag entsteht erst im späteren Schritt `tools/geldmenge.mjs`. Termine für noch fehlende Einträge werden jetzt in `ind_next_tmp.json` geparkt; neuer Schritt *Attach next release dates* (nach dem letzten Schreiber) hängt sie an und löscht die Datei. Lokal nachgestellt: 1 Reihe angehängt, Datei weg
 
-## 2026-12-09 — VERSION-CHECK-877: Impact = Score, jeder Indikator im Kalender
+### 2026-12-09 — Notes: Vorschau Market map, 10 Varianten (VERSION-CHECK-877)
+
+- **Wunsch** (Nutzer): unter der Notes-Kategorie eine *„Wirtschaftsgrafik bzw. Mindmap“* — worauf die Wirtschaft baut, was die Märkte treibt, Sorgen, Wetten, **was eingepreist ist und was nicht**; in der Grafik nur die Überschriften, zu jeder eine Karte. *„5 verschiedene Grafiken und 5 verschiedene Mindmaps … minimalistisch … 2 bis 3 Farbtöne … Blau, Grau, Weiß“*.
+- **Ablauf:** erst 10 Mockups + Verbindungs-Karte als Bilder → Nutzer: *„Ich will nur alle in der App mal sehen … eine Leiste mit 1 bis 10 … nicht angebunden … ein paar Platzhalter … ich sag dir dann, was ich haben will.“*
+- **Gebaut:** `js/notizgrafik.js` (`ngHtml`, `ngWahl`), Karte **Market map** unter den Notes-Karten (`renderThemen`, auch im Leerzustand). Leiste `.zp` 1–10 (1–5 Grafiken, 6–10 Mindmaps), darunter Legende + 4 Beispiel-Notizkarten.
+- **Bewusst ohne Daten/Sync:** reiner Beispielinhalt, sichtbar als *example content, preview only* markiert (Regel 4); Auswahl nur Sitzung, kein Nutzer-Zustand → kein Sync nötig (Regel 1 greift nicht).
+- **Feldbedarf für den späteren Einbau** (vom Nutzer gewählt: alle vier): Typ Driving/Worry/Bet, % priced in, Impact 1–5, Verknüpfungen — eigene Notiz-Karten, nicht die Notes-Themen.
+- **Maße:** SVG in echter Größe 960 px (Regel „Diagramme in echter Größe“), mittig; bei 390 px waagerecht scrollbar in der Karte (gemessen: scrollWidth 960, clientWidth 276, Seite 390 = kein Seiten-Überlauf). Leiste 1–10 auf 390 px einzeilig. Alle SVG-Texte ≥ 11 px (Mockup hatte 9–10,5 px → angehoben; Blasen in Mindmap 4 wachsen mit der Wortlänge statt die Schrift zu verkleinern).
+- **Wächter:** static, hierarchie, segmente, kartentitel, infoi, symmetrie, themen, ueberlappung, fliesstext, typo grün.
+- **Nach der Wahl:** gewählte Variante anbinden (eigene Karten + Sync mit Lösch-Markern), Rest + `js/notizgrafik.js`-Beispiele löschen.
+## 2026-12-09 — VERSION-CHECK-878: Impact = Score, jeder Indikator im Kalender
 - **Nutzer:** *„im Minikalender soll bitte jeder Indikator drin stehen. Aber alle Indikatoren, die in den Score mit einfließen, die sollen als High Impact News gekennzeichnet sein. Alle Indikatoren, die es nicht sind, sollen als Medium … Sind an einem Tag nur Medium Impact News, dann bekommt die Hintergrundfarbe Medium … Und checken wirklich nochmal überall, dass die Countdowns stimmen und richtig verbunden sind“*
   - Rückfragen: Nicht-Score-High (FOMC usw.) → *„fed Meeting und alles was dazu gehört ist immer wichtig bei zinsentscheid die anderen Indikatoren weniger“*; China → *„Je Asset“*
 - **Gemessen (alle Assets, Termine ≤ 30 Tage):**
@@ -24339,4 +24349,6 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - `getSymEventsAll`: eigene Feed-Währungen (China bei AUD/Copper/Silver) mit ihren Score-Terminen
   - Archiv-Rauschen (Quell-Impact Low) bleibt aus der Past-Liste, außer Score-Termin
 - **Wächter `check/impactscore.js`** (S/A/B/C, C = jeder exakte Countdown ≤ 35 Tage liegt auf einem roten Kalendertag). Gegenprobe (altes Muster-Impact): CPI-W/Fed-Rede/China-USD high, Medium-Tag rot → rot
-- Lokal vor dem Lauf: C 49 Befunde (Termine nur im Feed, noch nicht im Kalender) — erwartet, wird nach dem Workflow-Lauf nachgemessen
+- Lokal vor dem Lauf: C 49 Befunde (Termine nur im Feed, noch nicht im Kalender)
+- **Lauf 48350395697:** 140 Indikator-Releases im Fenster → **42 angehängt**, 108 vorhandene markiert, 2 Actuals nachgetragen. Danach C: **0 Befunde** (jeder exakte Countdown ≤ 35 Tage liegt auf einem roten Kalendertag)
+- Mitbehoben: `check/kalender.js` G nahm den echten Feed-Termin (874) statt der nachgebauten Zeilen (GBP PPI rot auf main) → Feed-Termine in der Probe kurz aus; Gameplan-Einpassen zählt notfalls auch die letzte Notiz / den letzten Chip statt abzuschneiden (820×1180 Design 6/8, langer Name „SNB Monetary Policy Assessment“ jetzt High)

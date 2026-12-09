@@ -108,7 +108,7 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
   if (farben.length > 1) fail('ZUKUNFT UNGLEICH', `kommende Tage in ${farben.length} Farben (${farben.join(' / ')}) - Wochenende grau?`);
   // B) + C): Soll aus ind_data.json - letzter Release-Tag vor dem Feed-Beginn
   //    (monatsunabhaengig, sonst waere der Waechter am Monatsanfang grundlos rot)
-  // Seit 877 (Impact = Score): mit "High-impact only" zeigt der Kalender nur Reihen, die im Score des Assets
+  // Seit 878 (Impact = Score): mit "High-impact only" zeigt der Kalender nur Reihen, die im Score des Assets
   // zaehlen - Oil Rig Count (nur OIL) steht im USD-Kalender als Medium und ist dann ausgeblendet.
   const matcher = await p.evaluate(() => { const g = (impRegeln('USD') || {}).USD; return Object.keys(CAL_RESEARCH_MATCHERS).filter(k => !calHighOnly || (g && g.keys.has(k))); });
   const soll = {};

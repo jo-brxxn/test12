@@ -336,7 +336,7 @@ function einpassen(root) {
       if (cc.length === 1) { const w = cc[0].parentElement; cc[0].remove(); mehrZaehlen(w, 'c', 1, 'more'); continue; }
       const oben = z.classList.contains('gzt5-o'), sp5 = oben || z.classList.contains('gzt5-u');
       if (nn.length > 1 || (nn.length === 1 && sp5)) { const n = oben ? nn.shift() : nn.pop(); n.remove(); mehrZaehlen(z, 'n', 1, 'notes', oben ? null : nn[nn.length - 1]); continue; }
-      // Letzter Ausweg (877): passt auch die eine Notiz nicht (langer Terminname, gemessen 820x1180 Design 6
+      // Letzter Ausweg (878): passt auch die eine Notiz nicht (langer Terminname, gemessen 820x1180 Design 6
       // "SNB Monetary Policy Assessment" 4 px ueber dem Rand), wird sie gezaehlt statt abgeschnitten.
       if (nn.length === 1) { const n = nn.pop(); n.remove(); mehrZaehlen(z, 'n', 1, 'notes'); continue; }
       break;
