@@ -115,7 +115,7 @@ export function renderThemen() {
       <div class="th-vorlagen"><button type="button" class="th-vl" onclick="thBeispiel()"><b>Example map</b><span>Cyber attack → Bitcoin · Banks · Safe havens</span></button><button type="button" class="th-vl leer" onclick="thNeu(null)"><b>Blank topic</b><span>start from scratch</span></button></div></div>` + ngHtml(H.abInfoBtn('Market map', NG_INFO));
     return;
   }
-  // 876: Vorschau Markt-Grafik/Mindmap unter den Karten (js/notizgrafik.js, nur Beispielinhalt)
+  // 877: Vorschau Markt-Grafik/Mindmap unter den Karten (js/notizgrafik.js, nur Beispielinhalt)
   el.innerHTML = leiste + kartenHtml() + ngHtml(H.abInfoBtn('Market map', NG_INFO));
 }
 const NG_INFO = ['<b>Preview</b> | example content, not your data', '<b>1–5</b> | charts: what is priced in, what drives, what worries', '<b>6–10</b> | mind maps of the same notes', '<b>Cards</b> | the graphic shows titles only, each title = one note card'];

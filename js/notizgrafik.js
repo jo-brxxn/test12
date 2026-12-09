@@ -1,5 +1,5 @@
 'use strict';
-// ══ NOTES: VORSCHAU MARKT-GRAFIK / MINDMAP (Nutzer 2026-12-09, VERSION-CHECK-876) ══════════════════════
+// ══ NOTES: VORSCHAU MARKT-GRAFIK / MINDMAP (Nutzer 2026-12-09, VERSION-CHECK-877) ══════════════════════
 // Nutzer: "bei der Notes-Kategorie nochmal unten drunter so eine ... Wirtschaftsgrafik bzw. Mindmap ...
 // worauf aktuell die Wirtschaft baut ... was aktuell die Maerkte antreibt, was Sorgen sind und worauf gesetzt
 // wird ... was wird eingepreist, was nicht ... auf der Grafik ... nur die Ueberschrift ... zu jeder Notiz eine
