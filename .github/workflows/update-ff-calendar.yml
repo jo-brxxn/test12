@@ -2271,6 +2271,46 @@ jobs:
               });
               console.log("ind_data <- TE country pages: "+tepN+" written, "+tepSkip+" skipped (no release date), "+tepKeep+" kept from previous run");
             }catch(err){console.log("ind_data <- TE country pages: nicht nutzbar ("+err.message+")");}
+            // ── NAECHSTER TERMIN je Reihe (2026-12-09) ────────────────────────
+            // Nutzer (Foto NZD Economic Growth, "~1d"/"~4d"/"~2d"/"~6d"): "das muesste da jetzt festgelegt sein ...
+            // irgendwann rauskommen und sich ... auf den exakten Tag ... updaten, ohne Ungefaehrzeichen".
+            // Gemessen 09.12.: 135 Zeilen ueber alle Assets nur geschaetzt. Zwei Ursachen: (A) der Termin steht im
+            // Kalender, das App-Muster kennt den Titel nicht (NZD "Business NZ PMI" am 10.12. - die RULES hier
+            // kennen ihn); (B) der Termin ist ein TV-Low-Termin, den der Kalender bewusst nicht zeigt (2026-10-06).
+            // Deshalb hier mit DENSELBEN RULES wie die Historie (eine Quelle fuer Wert und Termin): fruehester
+            // kuenftiger TV-Termin ohne Actual, jede Wichtigkeit, aus tv.json (heute-3 .. +35) + den Fenstern.
+            // Nur der Termin wandert in ind_data (next/nextEvent), der Kalender bleibt ohne Low-Termine.
+            try{
+              const kuenftig=[];
+              const tvk=readEvts("tv.json")||[];
+              [...tvk,...(recent||[]),...(wide||[])].forEach(ev=>{
+                const t=new Date(ev.date).getTime();
+                if(isNaN(t)||t<Date.now()-2*3600e3)return;
+                if(ev.actual!=null&&ev.actual!=="")return;
+                kuenftig.push(ev);
+              });
+              let nN=0;
+              kuenftig.forEach(ev=>{
+                const ccy=TV2CCY[ev.country];if(!ccy)return;
+                if(ccy==="EUR"&&ev.country!=="EU")return;          // EUR nur Eurozone (docs/data-sources.md)
+                const title=norm(ev.title||ev.indicator||"");if(!title)return;
+                const per=period(ev.title||ev.indicator||"");
+                const iso=new Date(ev.date).toISOString();
+                RULES.forEach(r=>{
+                  if(ccy==="CNY"&&!/^China /.test(r.ind))return;
+                  if(!r.test(title,ccy))return;
+                  if(r.period&&per&&r.period!==per)return;
+                  if(r.period&&!per)return;
+                  // keinRelease: US-ISM liegt auf Tag 1-7, S&P-Flash (Tag 20-27) ist nicht die Reihe
+                  if(ccy==="USD"&&(r.ind==="Manufacturing PMI"||r.ind==="Services PMI")&&+iso.slice(8,10)>=15)return;
+                  const v=out[ccy]&&out[ccy][r.ind];if(!v||typeof v!=="object")return;
+                  if(v.date&&iso.slice(0,10)<=String(v.date).slice(0,10))return;   // derselbe/aeltere Release
+                  if(!v.next||iso<v.next){v.next=iso;v.nextEvent=ev.title||ev.indicator||"";}
+                });
+              });
+              Object.keys(out).forEach(c=>{const g=out[c];if(g&&typeof g==="object")Object.keys(g).forEach(i=>{if(g[i]&&g[i].next)nN++;});});
+              console.log("ind_data: next release date from TradingView for "+nN+" series ("+kuenftig.length+" upcoming TV events)");
+            }catch(err){console.log("ind_data: next release dates failed ("+err.message+")");}
             fs.writeFileSync("ind_data.json",JSON.stringify(out));
             // Report: welche (ccy|ind) der RULES KEINEN Wert bekamen.
             const ALLCCY=["USD","EUR","GBP","CHF","JPY","CAD","AUD","NZD"];

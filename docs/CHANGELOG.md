@@ -24295,3 +24295,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - ⚠ **Bekannt:** GitHub-Zeitpläne starten hier teils Stunden verspätet (Morning Report Juli) — Notiz-Nachrichten können zu spät kommen. Zuverlässig nur mit Zeitplan im Cloudflare Worker (eigener Umbau).
 - **Wächter `check/gpzeit.js` neu**, Gegenprobe `--gegenprobe` (Überschreiben ohne History) → rot.
 - **Nach der Wahl:** gewähltes Layout fest, übrige Renderer + Schalter aus `js/gpzeit.js` entfernen, Wächter A auf ein Layout.
+
+## 2026-12-09 — VERSION-CHECK-874: Nächster Termin exakt aus dem Feed statt „~“-Schätzung
+- **Nutzer** (iPad-Foto NZD Economic Growth: Manufacturing PMI *~1d*, Services PMI *~4d*, Retail Sales *~2d*, GDT *~6d*): *„der Countdown … steht da immer noch mit einem Ungefährzeichen … das müsste da jetzt festgelegt sein … irgendwann rauskommen und sich das Ganze auf den exakten Tag … updaten, ohne Ungefährzeichen. Schau, wo das noch überall so ist“*
+- **Gemessen (alle Assets, Playwright):** **135** Zeilen nur geschätzt (`indNextExpected`). Zwei Ursachen:
+  - **A** Termin steht im Kalender, das App-Muster kennt den Titel nicht: NZD *Business NZ PMI* 10.12. 21:30 UTC (Medium, TV) — die Feed-RULES kennen ihn seit 2026-07, `js/event-matchers.js` nicht (zwei Quellen)
+  - **B** Termin ist ein TV-Low-Termin; der Kalender nimmt seit 2026-10-06 bewusst keine Low-Termine (z. B. NZD Services PSI, Electronic Card Spending, GDT)
+- **Fix an der Wurzel (eine Quelle für Wert und Termin):** Workflow sucht je Reihe mit denselben RULES den frühesten künftigen TV-Termin ohne Actual (jede Wichtigkeit, heute−3 … +35 Tage) → `next` (UTC) + `nextEvent` in `ind_data.json`. Der Kalender bleibt ohne Low-Termine
+  - App: `indFeedNaechster()` → `indNextTermin` nimmt den früheren von Kalender und Feed → Tabellenzeile + „As of · Next“ zeigen den exakten Countdown, Tooltip mit Datum/Uhrzeit
+  - „~“ bleibt nur, solange TradingView den Release noch nicht führt (> ~5 Wochen, kein High-Termin) — wie vereinbart
+  - Scope geprüft per eslint `no-undef` über das herausgezogene Workflow-Skript
+- **Wächter `check/naechstertermin.js`**: Workflow-Block (RULES, next/nextEvent) + App (Feed-Termin → keine Tilde). Gegenprobe: ohne Feed-Termin → „~1d“/„~4d“ rot

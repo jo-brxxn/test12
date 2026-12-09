@@ -163,6 +163,10 @@ vorigen) — auch gegen einen zeitgleichen Lauf mit altem Stand. Wächter:
   dort für die Reihe aber nicht führt, fällt weg (umdatierte Releases,
   Scheinpunkte, Fremdreihen). Wer RULES so ändert, dass gespeicherte Historie
   falsch ist, hebt `HIST_REGELN` → einmaliger Neuabruf bis 2013.
+- **Nächster Termin je Reihe = `next`/`nextEvent` im Feed** (2026-12-09): frühester künftiger TV-Termin ohne Actual,
+  **jede Wichtigkeit**, mit **denselben RULES** wie der Wert (tv.json heute−3 … +35 Tage + Fenster). Der Kalender
+  bleibt ohne Low-Termine — nur das Datum reist im Feed. App: `indNextTermin` nimmt den früheren von Kalender und
+  Feed; „~“ (Rhythmus-Schätzung) nur noch, wenn TradingView den Termin noch gar nicht führt (`check/naechstertermin.js`).
 - **TradingView-Fenster nur über `tools/tv-fenster.mjs`** (2026-12-06): die API liefert je Abfrage höchstens
   **2000 Events, die frühesten zuerst** — der Rest fehlt ohne Fehlermeldung. Das Skript holt Folgeseiten ab dem
   letzten gelieferten Zeitpunkt; bleibt ein Fenster trotzdem voll, steht `abgeschnitten` in der Datei und die
