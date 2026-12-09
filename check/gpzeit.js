@@ -10,7 +10,7 @@
 //  E) "Save to history" leert These/Entry/Break/Bias
 //  F) Workflows lesen die fuenf Schalter (event-alerts own/price/flip, morning, weekly); Einstellungen haben 5 Schalter
 //  G) 390 px: kein Seitenueberlauf in den 5 Designs
-//  I) (873) jedes Design zeigt Kalender-Termine, keins legt ein Termin-Etikett auf einen Notiz-Block
+//  I) (873/874) jedes Design zeigt Kalender-Termine, keins legt ein Termin-Etikett auf einen Notiz-Block
 //  H) Gameplans nicht mehr auf der Seite, sondern ueber den Knopf "Gameplans" im Fenster (Liste + Detail, 872)
 // --gegenprobe: Ueberschreiben ohne History -> C rot.  --gegenprobe-i: Notiz-Spur ueber die Termin-Spur -> I rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
@@ -35,7 +35,7 @@ const ROOT = path.join(__dirname, '..');
     const o = W + 'px';
     const ctx = await b.newContext({ viewport: { width: W, height: H }, serviceWorkers: 'block' });
     if (GP) await ctx.route(/\/js\/gameplan\.js/, async r => { const res = await r.fetch(); let t = await res.text(); t = t.replace("if(x.tx.trim()&&x.tx.trim()!==kern.tx.trim()){", "if(false){"); r.fulfill({ response: res, body: t }); });
-    if (GPI) await ctx.route(/\/index\.html/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('.gz-v4 .gzp-ln2{right:100px}', '.gz-v4 .gzp-ln2{right:0}') }); });
+    if (GPI) await ctx.route(/\/index\.html/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('.gzk-ln{left:0;right:96px}', '.gzk-ln{left:0;right:0}') }); });
     const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message)); p.on('dialog', d => { err.push('dialog: ' + d.message()); d.accept(); });
     await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
     await p.goto('http://127.0.0.1:' + PORT + '/index.html'); await wartenBisDatenDa(p);
@@ -52,7 +52,7 @@ const ROOT = path.join(__dirname, '..');
     if (lebend.length !== 1 || lebend[0].tx !== 'WZ eins' || lebend[0].tm !== E.t || lebend[0].ev !== E.n) F.push(o + ' A: Notiz nicht im Gameplan gespeichert ' + JSON.stringify(lebend));
     for (const v of ['1', '2', '3', '4', '5']) {
       await p.evaluate(([v, d]) => { gpzVariante(v); gpzZeigeTag(d); }, [v, E.d]); await p.waitForTimeout(80);
-      const sicht = await p.evaluate(() => { const z = document.getElementById('gpZeit'); return !!z && (/WZ eins/.test(z.textContent) || !!z.querySelector('.gzp-b')); });
+      const sicht = await p.evaluate(() => { const z = document.getElementById('gpZeit'); return !!z && (/WZ eins/.test(z.textContent) || !!z.querySelector('.gzk-n')); });
       if (!sicht) F.push(o + ' A: Notiz in Design ' + v + ' nicht sichtbar');
       if (W < 500) { const ue = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ue > 1) F.push(o + ' G: Design ' + v + ' laeuft ' + ue + ' px ueber die Seite'); }
     }
@@ -98,7 +98,7 @@ const ROOT = path.join(__dirname, '..');
     else for (const v of ['1', '2', '3', '4', '5']) {
       await p.evaluate(([v, d]) => { gpzVariante(v); gpzZeigeTag(d); }, [v, HI]); await p.waitForTimeout(60);
       const I = await p.evaluate(() => { const z = document.getElementById('gpZeit'), r = e => e.getBoundingClientRect();
-        const rel = [...z.querySelectorAll('.gzp-r,.gzp-st,.gzp-krz,.gzp-kz')], bl = [...z.querySelectorAll('.gzp-b')];
+        const rel = [...z.querySelectorAll('.gzk-r,.gzk-chip,.gzk-z4:not(.note):not(.leer)')], bl = [...z.querySelectorAll('.gzk-n,.gzk-z4.note')];
         let ueber = 0; rel.forEach(a => { const A = r(a); if (!A.width) return; bl.forEach(b => { const B = r(b); if (A.left < B.right - 1 && A.right > B.left + 1 && A.top < B.bottom - 1 && A.bottom > B.top + 1) ueber++; }); });
         return { rel: rel.length, bl: bl.length, ueber }; });
       if (!I.rel || !I.bl) F.push(o + ' I: Design ' + v + ' zeigt Termine/Notizen nicht ' + JSON.stringify(I));

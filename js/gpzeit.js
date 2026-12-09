@@ -1,20 +1,20 @@
 'use strict';
-// ══ GAMEPLAN-ZEITSTRAHL: 5 DESIGNS ZUM UMSCHALTEN (Prototyp, Runde 3, VERSION-CHECK-873) ════════════════════
+// ══ GAMEPLAN-ZEITSTRAHL: 5 DESIGNS ZUM UMSCHALTEN (Prototyp, Runde 4, VERSION-CHECK-874) ════════════════════
 // Nutzer 2026-12-06: "eine Art Zeitleiste ... Wochentage ... der kommenden naechsten Wochen ... einen Punkt
 // hinzufuegen ... ein Asset ... ein passendes Event ... vorgefiltert ... Uhrzeit uebernommen ... Telegram".
 // Runde 1 (871) + Runde 2 (872: Rail, Spine, Week planner, Up next, Horizon map) - Nutzer 2026-12-08: "Ich finde
 // Variante 3 gut aber auch die kann man besser machen benutz mehr Kontraste und Farben und mach klar erkennbar was
 // unterschiedlich ist und nicht zusammengehoert gib mir wieder 5 Varianten". Runde 3 = 5 Auspraegungen des Week
-// planner (Beschreibung bei planer()).
+// planner. Runde 4 (874) = Arbeitskalender in Navy-Stufen (Beschreibung unten bei "Arbeitskalender").
 // PROTOTYP: Wahl nur fuer die Sitzung (kein Sync), wie js/kopfband.js. Nach der Wahl: Design fest, Rest weg.
 // Daten: gameplans[Asset].n (js/gameplan.js) - Cross-Device ueber snap()/gpVereinen, Telegram ueber eventAlerts.
 import {escH,escJH,syms,todayStr,getSymEventsAll,assetIconHtml,watchlistedAssetIds,watchlistPairs,watchInvolvedAssets,
   SB_CATS,curPage,openM,calEvts,evtDismissKey,closeM} from './main.js';
 import {evtImpact,evtTimeValid,dateAddStr,fmtDayHdr} from './calendar.js';
-import {gpNotizenAlle,gpNotiz,gpNotizSpeichern,gpNotizLoeschen,gpFarbe,gpBiasVon,gpName,renderGameplan} from './gameplan.js';
+import {gpNotizenAlle,gpNotiz,gpNotizSpeichern,gpNotizLoeschen,gpName,renderGameplan} from './gameplan.js';
 
 const VARIANTEN = ['1', '2', '3', '4', '5'];
-const NAMEN = { '1': 'Sessions', '2': 'Two lanes', '3': 'Asset colors', '4': 'Dark board', '5': 'Focus hours' };
+const NAMEN = { '1': 'Sessions', '2': 'Hour rows', '3': 'Agenda', '4': 'List', '5': 'Session rows' };
 let _var = '1';
 let _woche = 0;               // Wochen-Versatz ab dieser Woche (Sitzung)
 const WOCHE_MIN = -4, WOCHE_MAX = 12;   // Kalender reicht 3 Monate (docs/data-sources.md)
@@ -61,124 +61,155 @@ function kopf(sub, mitNav) {
 }
 function zaehler(L) { const t = L.filter(tgAn).length; return `<b>${L.length}</b> note${L.length === 1 ? '' : 's'}${t ? ` · <b>${t}</b> with Telegram` : ''}`; }
 
-// ── Week planner: gemeinsames Raster, 5 Auspraegungen (Runde 3) ───────────
-// Nutzer 2026-12-08: "Variante 3 gut ... mehr Kontraste und Farben und mach klar erkennbar was unterschiedlich ist
-// und nicht zusammengehoert". Drei Dinge werden ueberall getrennt gezeigt: EIGENE Notizen (farbige Bloecke),
-// KALENDER-Termine (Amber, nie wie eine Notiz) und ZEIT-Zustand (vorbei schraffiert, heute Navy, jetzt-Linie).
-//   1 Sessions     - Hintergrund = Handelssitzung (Asia / London / Overlap / New York), Notiz in Bias-Farbe voll
-//   2 Two lanes    - jeder Tag in zwei Spuren: links Releases (Amber), rechts My notes (Asset-Farbe)
-//   3 Asset colors - jedes Asset eine eigene Farbe + Legende, Bias als Etikett, Termine als Striche am Rand
-//   4 Dark board   - dunkle Tafel, leuchtende Asset-Farben, Termine als Amber-Linien quer, jetzt = Cyan
-//   5 Focus hours  - nur die Stunden mit Inhalt (gross), Termine als Liste im Tageskopf statt im Raster
-const PAL = ['#2563EB', '#0D9488', '#7C3AED', '#0891B2', '#C026D3', '#4D7C0F', '#4F46E5', '#0284C7', '#9333EA', '#059669'];
-function assetFarben() { const m = {}; [...new Set(gpNotizenAlle().map(n => n.a))].sort().forEach((a, i) => { m[a] = PAL[i % PAL.length]; }); return m; }
+// ── Arbeitskalender: 5 Auspraegungen (Runde 4) ──────────────────────────
+// Nutzer 2026-12-09: "Variante 1 am besten, aber das ist auch zu bunt. Nutzt lieber 2, 3 Farben, die aehnlich sind
+// ... nur die wichtigen Sachen eingefaerbt ... relativ symmetrisch und clean ... wie so ein Arbeitskalender, wo halt
+// einfach die ganzen Termine so drin stehen". Farben: EINE Familie (Navy) in drei Stufen -
+//   Notiz = Navy voll (wichtigste), High-Impact-Termin = Navy-Hauch mit Navy-Kante, Sitzungen = kaum sichtbare Toene;
+//   alles andere grau. Keine Flaggen, keine Asset-Farben. Termine stehen ausgeschrieben drin (Uhrzeit, Waehrung, Name),
+//   Tipp auf einen Termin = Notiz dazu anlegen. Der eigene Termin einer Notiz steht nur einmal (als Notiz).
+//   1 Sessions      - Zeitraster 00-24 wie Runde 3 / Design 1 (Sitzungs-Hintergrund), Termine in der Randspur
+//   2 Hour rows     - Zeilen = Stunden mit Eintraegen, leere Strecken als "quiet", Zellen gleich breit
+//   3 Agenda        - je Tag eine Spalte mit allen Eintraegen der Reihe nach, Sitzung als Zwischenzeile
+//   4 List          - Liste der Woche wie die Listenansicht eines Kalenders: Tag | Uhrzeit | Waehrung | Eintrag | Notiz
+//   5 Session rows  - Zeilen = Asia / London / London + New York / New York (Ortszeit), Spalten = Tage
+const pad = h => String(Math.floor(h)).padStart(2, '0');
+const hm = x => { const h = ((Math.floor(x) % 24) + 24) % 24, m = Math.round((x - Math.floor(x)) * 60); return pad(h) + ':' + String(m).padStart(2, '0'); };
 const stunde = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
-// Ueberlappungsfrei untereinander (Abstand 2 px), Reihenfolge nach Uhrzeit
-function stapeln(items, h) { let ende = -1e9; return items.sort((a, b) => a.y - b.y).map(x => { const y = Math.max(x.y, ende + 2); ende = y + h; return Object.assign({}, x, { y }); }); }
-function evGruppen(d) {
-  const g = {};
-  eventsAm(d, 3).filter(e => evtTimeValid(e.time)).forEach(e => { const k = e.time; g[k] = g[k] || { t: e.time, c: [], n: [] }; if (e.currencies && !g[k].c.includes(e.currencies)) g[k].c.push(e.currencies); g[k].n.push((e.currencies || '') + ' ' + (e.name || '')); });
-  return Object.values(g).sort((a, b) => a.t.localeCompare(b.t));
+const zeitOk = t => !!t && /^\d{1,2}:\d{2}$/.test(t) && evtTimeValid(t);
+// Sitzungen in UTC, luecken- und ueberschneidungsfrei (Zeilen von Design 5, Toene von 1/2/3)
+const SITZ4 = [['asia', 'Asia', 22, 7], ['ldn', 'London', 7, 12], ['ov', 'London + New York', 12, 16], ['ny', 'New York', 16, 22]];
+const offH = d => -new Date(d + 'T12:00:00').getTimezoneOffset() / 60;
+function sitzVon(h, d) { const u = ((h - offH(d)) % 24 + 24) % 24; const s = SITZ4.find(([, , a, b]) => a < b ? u >= a && u < b : u >= a || u < b); return s ? s[0] : 'asia'; }
+const SITZ_N = Object.fromEntries(SITZ4.map(x => [x[0], x[1]]));
+const sitzSpanne = (k, d) => { const s = SITZ4.find(x => x[0] === k), o = offH(d); return hm(s[2] + o) + '–' + hm(s[3] + o); };
+
+function wocheDaten() {
+  const st = startTag(), tage = werktage(st, 1), heute = todayStr(), N = notizenNachTag(), jetzt = new Date(), E = {};
+  tage.forEach(d => { const nk = new Set((N[d] || []).map(n => n.ek).filter(Boolean)); E[d] = eventsAm(d, 3).filter(e => !nk.has(evtDismissKey(e))); });
+  return { st, tage, heute, N, E, jetztH: jetzt.getHours() + jetzt.getMinutes() / 60, L: tage.flatMap(d => N[d] || []) };
 }
+const vb = (W, d) => d < W.heute ? ' vorbei' : '';
+function notizHtml(n, v, mitText) {
+  return `<button type="button" class="gzk-n${v}" onclick="event.stopPropagation();${auf(n)}">
+    <span class="gzk-z"><b>${zeitOk(n.tm) ? escH(n.tm) : 'All day'}</b><span>${escH(gpName(n.a))}</span>${tgAn(n) ? glocke(10) : ''}</span>
+    <span class="gzk-t">${escH(n.ev || 'Note')}</span>${mitText && n.tx.trim() ? `<span class="gzk-x">${escH(n.tx.trim())}</span>` : ''}</button>`;
+}
+const termKlick = (e, d) => { const c = String(e.currencies || ''); return `gpzNeu('${escJH(d)}','${escJH(istAsset(c) ? c : '')}','${escJH(evtDismissKey(e))}')`; };
+function termHtml(e, d, v) {
+  return `<button type="button" class="gzk-r${v}" onclick="event.stopPropagation();${termKlick(e, d)}" title="Add a note for this release">
+    <span class="gzk-z"><b>${zeitOk(e.time) ? escH(e.time) : 'All day'}</b><span>${escH(e.currencies || '')}</span></span><span class="gzk-t">${escH(e.name || '')}</span></button>`;
+}
+// Eintraege eines Tages: Notizen + Termine, der Reihe nach (ganztaegig zuerst, bei gleicher Zeit Notiz zuerst)
+function eintraege(W, d, mitText) {
+  const v = vb(W, d);
+  return (W.N[d] || []).map(n => ({ h: zeitOk(n.tm) ? stunde(n.tm) : -1, n: 1, html: notizHtml(n, v, mitText) }))
+    .concat(W.E[d].map(e => ({ h: zeitOk(e.time) ? stunde(e.time) : -1, n: 0, html: termHtml(e, d, v) })))
+    .sort((a, b) => a.h - b.h || b.n - a.n);
+}
+function tagKopf(W, d, mehr) {
+  const n = (W.N[d] || []).length, r = W.E[d].length;
+  return `<div class="gzp-kopf${d === W.heute ? ' heute' : ''}${d < W.heute ? ' vorbei' : ''}"><span class="gzp-kw">${d === W.heute ? 'Today' : WT[wtag(d)]}</span><b>${tagZahl(d)}</b>
+    <span class="gzk-kz">${n ? `<b>${n}</b> note${n === 1 ? '' : 's'} · ` : ''}${r} release${r === 1 ? '' : 's'}</span>${mehr || ''}</div>`;
+}
+const fuss = extra => `<div class="gz-fuss">${extra || ''}<span><i class="gzk-lg n"></i>my note</span><span><i class="gzk-lg r"></i>high-impact release | <i>tap to add a note</i></span><span>Tap a day | <b>add note</b></span></div>`;
+const sitzLegende = () => SITZ4.map(([k, l]) => `<span><i class="gzk-lg s-${k}"></i>${l}</span>`).join('');
+const wochenKopf = W => kopf(`Week ${kw(W.st)} · ${spanne(W.tage[0], W.tage[4])} · ${zaehler(W.L)}`, true);
+
+// ── 1: Sessions (Zeitraster) ────────────────────────────────────────────────
+const PX1 = 24, BH1 = 46;
 function spuren(nz, Y, hoehe) {   // Notizen derselben Zeitspanne nebeneinander (Bahnen)
   const ende = [], o = [];
-  nz.filter(n => n.tm).sort((a, b) => a.tm.localeCompare(b.tm)).forEach(n => {
-    const y = Y(stunde(n.tm)); let b = ende.findIndex(e => e <= y); if (b < 0) { b = ende.length; ende.push(0); }
-    ende[b] = y + hoehe + 4; o.push({ n, y, b });
-  });
+  nz.forEach(n => { const y = Y(stunde(n.tm)); let b = ende.findIndex(e => e <= y); if (b < 0) { b = ende.length; ende.push(0); } ende[b] = y + hoehe + 4; o.push({ n, y, b }); });
   return { o, bahnen: Math.max(1, ende.length) };
 }
-// Handelssitzungen (UTC, Winterzeit) -> lokale Abschnitte fuer Design 1
-const SITZ = [['asia', 0, 9], ['ldn', 8, 17], ['ny', 13, 22]];
-const SITZ_N = { asia: 'Asia', ldn: 'London', ov: 'London + New York', ny: 'New York', zu: 'Quiet' };
-function sitzungen(d) {
-  const off = -new Date(d + 'T12:00:00').getTimezoneOffset() / 60, seg = [];
-  for (let h = 0; h < 24; h += 0.5) {
-    const u = ((h - off) % 24 + 24) % 24, an = SITZ.filter(([, a, b]) => u >= a && u < b).map(x => x[0]);
-    const k = an.includes('ldn') && an.includes('ny') ? 'ov' : an.includes('ldn') ? 'ldn' : an.includes('ny') ? 'ny' : an.includes('asia') ? 'asia' : 'zu';
-    const l = seg[seg.length - 1]; if (l && l.k === k) l.b = h + 0.5; else seg.push({ k, a: h, b: h + 0.5 });
-  }
-  return seg;
+function stapeln(items, h) { let ende = -1e9; return items.sort((a, b) => a.y - b.y).map(x => { const y = Math.max(x.y, ende + 2); ende = y + h; return Object.assign({}, x, { y }); }); }
+function v1() {
+  const W = wocheDaten(), Y = h => h * PX1, H = 24 * PX1;
+  const achse = [3, 6, 9, 12, 15, 18, 21].map(h => `<span style="top:${Y(h)}px">${pad(h)}:00</span>`).join('');
+  // Sitzungs-Abschnitte (halbe Stunden zusammengefasst)
+  const seg = []; for (let h = 0; h < 24; h += 0.5) { const k = sitzVon(h, W.tage[0]), l = seg[seg.length - 1]; if (l && l.k === k) l.b = h + 0.5; else seg.push({ k, a: h, b: h + 0.5 }); }
+  const band = cls => seg.map(x => `<i class="${cls} s-${x.k}" style="top:${Y(x.a)}px;height:${(x.b - x.a) * PX1}px"${cls === 'gzk-sb' ? ` title="${SITZ_N[x.k]}"` : ''}></i>`).join('');
+  const koepfe = W.tage.map(d => { const ganz = (W.N[d] || []).filter(n => !zeitOk(n.tm)); return tagKopf(W, d, ganz.length ? `<span class="gzk-ganz">${ganz.map(n => notizHtml(n, vb(W, d))).join('')}</span>` : ''); }).join('');
+  const felder = W.tage.map(d => {
+    const v = vb(W, d), nz = (W.N[d] || []).filter(n => zeitOk(n.tm)).sort((a, b) => a.tm.localeCompare(b.tm)), { o, bahnen } = spuren(nz, Y, BH1);
+    const g = {}; W.E[d].filter(e => zeitOk(e.time)).forEach(e => { (g[e.time] = g[e.time] || []).push(e); });
+    const rel = stapeln(Object.keys(g).map(t => ({ t, y: Math.max(0, Y(stunde(t)) - 10) })), 20).map(x => { const es = g[x.t], c = [...new Set(es.map(e => e.currencies))].join(' ');
+      return `<button type="button" class="gzk-chip${v}" style="top:${x.y.toFixed(1)}px" onclick="event.stopPropagation();${termKlick(es[0], d)}" title="${escH(x.t + ' · ' + es.map(e => (e.currencies || '') + ' ' + (e.name || '')).join(' · '))}"><b>${escH(x.t)}</b>${escH(c)}${es.length > 1 ? `<em>${es.length}</em>` : ''}</button>`; }).join('');
+    const bl = o.map(({ n, y, b }) => `<div class="gzk-pos" style="top:${y.toFixed(1)}px;left:calc(${(b / bahnen * 100).toFixed(2)}% + 3px);width:calc(${(100 / bahnen).toFixed(2)}% - 6px)">${notizHtml(n, v)}</div>`).join('');
+    const jl = d === W.heute ? `<i class="gzk-now" style="top:${Y(W.jetztH).toFixed(1)}px"></i>` : '';
+    return `<div class="gzk-feld${d === W.heute ? ' heute' : ''}${v}" data-tag="${d}" role="button" tabindex="0" onclick="${neuAm(d)}" aria-label="Add a note on ${escH(fmtDayHdr(d))}" style="height:${H}px">${band('gzk-ses')}<div class="gzk-lr">${rel}</div><div class="gzk-ln">${bl}</div>${jl}</div>`;
+  }).join('');
+  return wochenKopf(W) + `<div class="gzk-w"><div class="gzk gzk-zr" style="--px:${PX1}px"><div class="gzp-kopf gzp-ak"></div>${koepfe}
+    <div class="gzk-zahlen" style="height:${H}px">${band('gzk-sb')}${achse}</div>${felder}</div></div>` + fuss(sitzLegende());
 }
-const BIAS_T = { bull: 'Bull', bear: 'Bear' };
-const CFG = {
-  '1': { px: 22, farbe: 'asset', rel: 'rand', sitz: true, bias: true },
-  '2': { px: 22, farbe: 'asset', rel: 'spur' },
-  '3': { px: 22, farbe: 'asset', rel: 'strich', legende: true, bias: true },
-  '4': { px: 22, farbe: 'asset', rel: 'linie' },
-  '5': { px: 76, farbe: 'asset', rel: 'kopf', fokus: true, bias: true },
-};
-function planer() {
-  const cfg = CFG[_var], st = startTag(), tage = werktage(st, 1), heute = todayStr(), N = notizenNachTag(), jetzt = new Date(), FA = assetFarben();
-  const L = tage.flatMap(d => N[d] || []), jetztH = jetzt.getHours() + jetzt.getMinutes() / 60;
-  let h0 = 0, h1 = 24, PX = cfg.px, H = 24 * PX, Y = h => h * PX, BH = 50, achse = [], luecken = [], zl = '';
-  if (cfg.fokus) {
-    // Nur Stunden mit Inhalt (Notiz-Stunden + jetzt) als volle Zeile, dazwischen eine schmale "quiet"-Zeile
-    const LUECKE = 22, BH5 = 66, hs = [...new Set(L.filter(n => n.tm).map(n => Math.floor(stunde(n.tm))).concat(tage.includes(heute) ? [Math.floor(jetztH)] : []))].sort((a, b) => a - b);
-    const zeilen = []; let y = 0;
-    (hs.length ? hs : [9]).forEach((h, i, a) => { if (i && h > a[i - 1] + 1) { luecken.push({ a: a[i - 1] + 1, b: h, y }); y += LUECKE; } zeilen.push({ h, y }); y += PX; });
-    H = y; BH = BH5; h0 = zeilen[0].h; h1 = zeilen[zeilen.length - 1].h + 1;
-    Y = h => { const z = zeilen.find(r => Math.floor(h) === r.h); if (z) return z.y + (h - z.h) * PX; const l = luecken.find(x => h >= x.a && h < x.b); return l ? l.y : 0; };
-    zl = zeilen.filter(r => r.y > 0).map(r => `<i class="gzp-zl" style="top:${r.y}px"></i>`).join('');
-    achse = zeilen.map(r => `<span class="gzp-fh" style="top:${r.y}px">${String(r.h).padStart(2, '0')}:00</span>`).concat(luecken.map(l => `<span class="gzp-fl" style="top:${l.y}px">quiet</span>`));
-  } else {
-    const schritt = 3; for (let h = schritt; h < 24; h += schritt) achse.push(`<span style="top:${Y(h)}px">${String(h).padStart(2, '0')}:00</span>`);
-  }
-  const farbe = n => cfg.farbe === 'asset' ? FA[n.a] : gpFarbe(n.a);
-  const seg = cfg.sitz ? sitzungen(tage[0]).filter(x => x.b > h0 && x.a < h1) : [];
-  const rand = seg.map(x => `<i class="gzp-sb s-${x.k}" style="top:${Y(Math.max(h0, x.a))}px;height:${(Math.min(h1, x.b) - Math.max(h0, x.a)) * PX}px" title="${SITZ_N[x.k]}"></i>`).join('');
-  const block = (n, y, b, bahnen) => {
-    const bi = cfg.bias ? gpBiasVon(n.a) : '';
-    return `<button type="button" class="gzp-b" style="--c:${farbe(n)};top:${y.toFixed(1)}px;left:calc(${(b / bahnen * 100).toFixed(2)}% + 3px);width:calc(${(100 / bahnen).toFixed(2)}% - 6px);min-height:${BH}px" onclick="event.stopPropagation();${auf(n)}">
-      <span class="gzp-bt">${assetIconHtml(n.a, 14)}<b>${escH(n.tm)}</b><span class="gzp-ba">${escH(gpName(n.a))}</span>${tgAn(n) ? glocke(10) : ''}</span>
-      <span class="gzp-be">${escH(n.ev || 'Note')}</span>${bi ? `<span class="gzp-bi ${bi}">${BIAS_T[bi]}</span>` : ''}${cfg.fokus && n.tx.trim() ? `<span class="gzp-bx">${escH(n.tx.trim())}</span>` : ''}</button>`;
-  };
-  const relHtml = (g, y) => `<span class="gzp-r" style="top:${y.toFixed(1)}px" title="${escH(g.t + ' · ' + g.n.join(' · '))}"><b>${escH(g.t)}</b>${escH(g.c.join(' '))}${g.n.length > 1 ? `<em>${g.n.length}</em>` : ''}</span>`;
-  const koepfe = tage.map(d => {
-    const ohne = (N[d] || []).filter(n => !n.tm), eg = evGruppen(d), anz = eg.reduce((s, g) => s + g.n.length, 0);
-    const relKopf = cfg.rel === 'kopf' ? `<span class="gzp-kr">${eg.length ? eg.map(g => `<span class="gzp-krz" title="${escH(g.n.join(' · '))}"><b>${escH(g.t)}</b>${escH(g.c.join(' '))}${g.n.length > 1 ? `<em>${g.n.length}</em>` : ''}</span>`).join('') : '<span class="gzp-krl">No high-impact releases</span>'}</span>`
-      : cfg.rel === 'strich' && anz ? `<span class="gzp-kz">${anz} release${anz === 1 ? '' : 's'}</span>` : '';
-    return `<div class="gzp-kopf${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}"><span class="gzp-kw">${d === heute ? 'Today' : WT[wtag(d)]}</span><b>${tagZahl(d)}</b>${relKopf}
-      ${cfg.rel === 'spur' ? '<span class="gzp-sk"><span>Releases</span><span>My notes</span></span>' : ''}
-      ${ohne.length ? `<span class="gzp-ganz">${ohne.map(n => `<button type="button" class="gzp-gz" style="--c:${farbe(n)}" onclick="${auf(n)}">${assetIconHtml(n.a, 14)}<span>${escH(n.ev || n.tx || 'Note')}</span></button>`).join('')}</span>` : ''}</div>`;
+
+// ── 2: Hour rows ────────────────────────────────────────────────────────────
+function v2() {
+  const W = wocheDaten(), E = {}; W.tage.forEach(d => { E[d] = eintraege(W, d); });
+  const hs = new Set(); W.tage.forEach(d => E[d].forEach(x => { if (x.h >= 0) hs.add(Math.floor(x.h)); }));
+  const jetztIn = W.tage.includes(W.heute); if (jetztIn) hs.add(Math.floor(W.jetztH));
+  const std = [...hs].sort((a, b) => a - b);
+  const zelle = (d, f) => `<div class="gzk-c${d === W.heute ? ' heute' : ''}${vb(W, d)}" data-tag="${d}" onclick="${neuAm(d)}">${E[d].filter(f).map(x => x.html).join('')}</div>`;
+  let z = '', alt = '';
+  if (W.tage.some(d => E[d].some(x => x.h < 0))) z += `<div class="gzk-h"><b>All day</b></div>` + W.tage.map(d => zelle(d, x => x.h < 0)).join('');
+  std.forEach((h, i) => {
+    if (i && h > std[i - 1] + 1) z += `<div class="gzk-q">quiet | ${pad(std[i - 1] + 1)}:00 – ${pad(h)}:00</div>`;
+    const k = sitzVon(h + 0.5, W.tage[0]), jetzt = jetztIn && Math.floor(W.jetztH) === h;
+    z += `<div class="gzk-h s-${k}${jetzt ? ' jetzt' : ''}"><b>${pad(h)}:00</b>${k !== alt ? `<span>${SITZ_N[k]}</span>` : ''}${jetzt ? '<em>Now</em>' : ''}</div>` + W.tage.map(d => zelle(d, x => x.h >= h && x.h < h + 1)).join('');
+    alt = k;
+  });
+  if (!z) z = `<div class="gzk-q">No notes or high-impact releases this week</div>`;
+  return wochenKopf(W) + `<div class="gzk-w"><div class="gzk gzk-raster"><div class="gzp-kopf gzp-ak"></div>${W.tage.map(d => tagKopf(W, d)).join('')}${z}</div></div>` + fuss(sitzLegende());
+}
+
+// ── 3: Agenda ───────────────────────────────────────────────────────────────
+function v3() {
+  const W = wocheDaten();
+  const spalten = W.tage.map(d => {
+    let alt = '', liste = '';
+    eintraege(W, d, true).forEach(x => { const k = x.h < 0 ? 'ganz' : sitzVon(x.h, d); if (k !== alt) liste += `<div class="gzk-sd${k === 'ganz' ? '' : ' s-' + k}">${k === 'ganz' ? 'All day' : SITZ_N[k]}</div>`; alt = k; liste += x.html; });
+    return `<div class="gzk-sp${d === W.heute ? ' heute' : ''}${vb(W, d)}">${tagKopf(W, d)}<div class="gzk-li" data-tag="${d}" onclick="${neuAm(d)}">${liste || '<span class="gzk-leer">Free day</span>'}<span class="gzk-plus">+ Note</span></div></div>`;
   }).join('');
-  const felder = tage.map(d => {
-    const nz = (N[d] || []).filter(n => n.tm), { o, bahnen } = spuren(nz, Y, BH);
-    const eg = cfg.rel === 'kopf' ? [] : evGruppen(d).filter(g => stunde(g.t) >= h0 && stunde(g.t) < h1);
-    // quer = ueber die ganze Spalte (Striche/Linien), rel = Etiketten in der eigenen Termin-Spur (nie unter einem Block)
-    const quer = cfg.rel === 'strich' ? eg.map(g => `<i class="gzp-st" style="top:${Y(stunde(g.t)).toFixed(1)}px" title="${escH(g.t + ' · ' + g.n.join(' · '))}"></i>`).join('')
-      : cfg.rel === 'linie' ? eg.map(g => `<i class="gzp-ln" style="top:${Y(stunde(g.t)).toFixed(1)}px"></i>`).join('') : '';
-    const rel = ['rand', 'spur', 'linie'].includes(cfg.rel) ? stapeln(eg.map(g => ({ g, y: Math.max(0, Y(stunde(g.t)) - 9) })), 18).map(x => relHtml(x.g, x.y)).join('') : '';
-    const lk = luecken.map(l => `<i class="gzp-lk" style="top:${l.y}px"></i>`).join('');
-    const ses = seg.map(x => `<i class="gzp-ses s-${x.k}" style="top:${Y(Math.max(h0, x.a))}px;height:${(Math.min(h1, x.b) - Math.max(h0, x.a)) * PX}px"></i>`).join('');
-    const jl = d === heute && jetztH >= h0 && jetztH < h1 ? `<i class="gzp-now" style="top:${Y(jetztH).toFixed(1)}px"></i>` : '';
-    const bl = o.map(({ n, y, b }) => block(n, y, b, bahnen)).join('');
-    const innen = `${zl}${lk}${ses}${quer}${rel ? `<div class="gzp-lr">${rel}</div>` : ''}<div class="gzp-ln2">${bl}</div>`;
-    return `<div class="gzp-feld${d === heute ? ' heute' : ''}${d < heute ? ' vorbei' : ''}" data-tag="${d}" role="button" tabindex="0" onclick="${neuAm(d)}" aria-label="Add a note on ${escH(fmtDayHdr(d))}" style="height:${H}px">${innen}${jl}</div>`;
+  return wochenKopf(W) + `<div class="gzk-w"><div class="gzk gzk-ag">${spalten}</div></div>` + fuss(sitzLegende());
+}
+
+// ── 4: List ─────────────────────────────────────────────────────────────────
+function v4() {
+  const W = wocheDaten();
+  const zeilen = W.tage.map(d => {
+    const v = vb(W, d), xs = [];
+    (W.N[d] || []).forEach(n => xs.push({ h: zeitOk(n.tm) ? stunde(n.tm) : -1, n: 1, html: `<button type="button" class="gzk-z4 note${v}" onclick="${auf(n)}"><b>${zeitOk(n.tm) ? escH(n.tm) : 'All day'}</b><span class="gzk-c4">${escH(gpName(n.a))}</span><span class="gzk-e4">${escH(n.ev || 'Note')}${tgAn(n) ? ` ${glocke(10)}` : ''}</span><span class="gzk-x4">${escH(n.tx.trim())}</span></button>` }));
+    W.E[d].forEach(e => xs.push({ h: zeitOk(e.time) ? stunde(e.time) : -1, n: 0, html: `<button type="button" class="gzk-z4${v}" onclick="${termKlick(e, d)}" title="Add a note for this release"><b>${zeitOk(e.time) ? escH(e.time) : 'All day'}</b><span class="gzk-c4">${escH(e.currencies || '')}</span><span class="gzk-e4">${escH(e.name || '')}</span><span class="gzk-x4"></span></button>` }));
+    xs.sort((a, b) => a.h - b.h || b.n - a.n);
+    return `<div class="gzk-t4${d === W.heute ? ' heute' : ''}${v}"><span class="gzk-tk4"><b>${d === W.heute ? 'Today' : WT[wtag(d)]} ${tagZahl(d)}</b><span>${escH(monKurz(d))}</span></span><button type="button" class="btn gzk-p4" onclick="${neuAm(d)}">+ Note</button></div>`
+      + (xs.length ? xs.map(x => x.html).join('') : '<div class="gzk-z4 leer"><span>No entries</span></div>');
   }).join('');
-  const leg = cfg.legende ? (() => { const ids = [...new Set(L.map(n => n.a))]; return ids.length ? `<div class="gzp-leg">${ids.map(a => `<span class="gzp-lc" style="--c:${FA[a]}">${assetIconHtml(a, 14)}<b>${escH(gpName(a))}</b><em>${L.filter(n => n.a === a).length}</em></span>`).join('')}</div>` : ''; })() : '';
-  const fuss = {
-    '1': ['asia', 'ldn', 'ov', 'ny'].map(k => `<span><i class="gzp-lg s-${k}"></i>${SITZ_N[k]}</span>`).join('') + '<span><i class="gzp-lg rel"></i>high-impact release</span><span><i class="gzp-lg note"></i>colour = asset</span>',
-    '2': '<span><i class="gzp-lg rel"></i>left lane | <b>releases</b></span><span><i class="gzp-lg note"></i>right lane | <b>my notes</b> (colour = asset)</span>',
-    '3': '<span><i class="gzp-lg rel"></i>high-impact release</span><span><i class="gzp-lg note"></i>colour = asset</span><span><i class="gzp-lg hatch"></i>past</span>',
-    '4': '<span><i class="gzp-lg rel"></i>high-impact release</span><span><i class="gzp-lg now"></i>now</span><span><i class="gzp-lg note"></i>colour = asset</span>',
-    '5': `<span>Rows | <b>only hours with a note</b></span><span><i class="gzp-lg hatch"></i><i>quiet</i> | no note</span><span><i class="gzp-lg rel"></i>releases in the day header</span>`,
-  }[_var];
-  return kopf(`Week ${kw(st)} · ${spanne(tage[0], tage[4])} · ${zaehler(L)}`, true) + leg + `<div class="gzp-w"><div class="gzp" style="--px:${PX}px">
-    <div class="gzp-kopf gzp-ak"></div>${koepfe}<div class="gzp-zahlen" style="height:${H}px">${rand}${achse.join('')}</div>${felder}</div></div>
-    <div class="gz-fuss">${fuss}<span>Tap a day | <b>add note</b></span></div>`;
+  return wochenKopf(W) + `<div class="gzk-w"><div class="gzk-l4"><div class="gzk-k4"><span>Time</span><span>Asset</span><span>Entry</span><span>My note</span></div>${zeilen}</div></div>` + fuss();
+}
+
+// ── 5: Session rows ─────────────────────────────────────────────────────────
+function v5() {
+  const W = wocheDaten(), E = {}; W.tage.forEach(d => { E[d] = eintraege(W, d); });
+  const zelle = (d, f) => `<div class="gzk-c${d === W.heute ? ' heute' : ''}${vb(W, d)}" data-tag="${d}" onclick="${neuAm(d)}">${E[d].filter(f).map(x => x.html).join('')}</div>`;
+  // Reihenfolge nach Ortszeit des Sitzungsbeginns
+  const reihen = SITZ4.map(s => s[0]).sort((a, b) => ((SITZ4.find(x => x[0] === a)[2] + offH(W.tage[0]) + 24) % 24) - ((SITZ4.find(x => x[0] === b)[2] + offH(W.tage[0]) + 24) % 24));
+  let z = '';
+  if (W.tage.some(d => E[d].some(x => x.h < 0))) z += `<div class="gzk-h"><b>All day</b></div>` + W.tage.map(d => zelle(d, x => x.h < 0)).join('');
+  reihen.forEach(k => { z += `<div class="gzk-h s-${k}"><b>${SITZ_N[k]}</b><span>${sitzSpanne(k, W.tage[0])}</span></div>` + W.tage.map(d => zelle(d, x => x.h >= 0 && sitzVon(x.h, d) === k)).join(''); });
+  return wochenKopf(W) + `<div class="gzk-w"><div class="gzk gzk-raster gzk-s5"><div class="gzp-kopf gzp-ak"></div>${W.tage.map(d => tagKopf(W, d)).join('')}${z}</div></div>` + fuss(sitzLegende());
 }
 
 export function gpzHtml() {
   let inner = '';
-  try { inner = planer(); } catch (e) { inner = `<div class="gp-leer">Timeline could not be built: ${escH(e && e.message || String(e))}</div>`; }
+  try { inner = ({ '1': v1, '2': v2, '3': v3, '4': v4, '5': v5 })[_var](); } catch (e) { inner = `<div class="gp-leer">Timeline could not be built: ${escH(e && e.message || String(e))}</div>`; }
   return `<div class="gz gz-v${_var}" id="gpZeit">${inner}</div>`;
 }
 function neu() { if (curPage === 'gameplan') renderGameplan(); }
 // Handy: Raster scrollt quer - heute an den Anfang holen (sonst steht dort der vergangene Montag)
 export function gpzNachAufbau() {
-  const w = document.querySelector('#gpZeit .gzp-w'), k = w && w.querySelector('.gzp-kopf.heute'), a = w && w.querySelector('.gzp-ak');
-  if (w && k && a && w.scrollWidth > w.clientWidth + 2) w.scrollLeft = k.offsetLeft - a.offsetWidth;
+  const w = document.querySelector('#gpZeit .gzk-w'), k = w && w.querySelector('.gzp-kopf.heute'), a = w && w.querySelector('.gzp-ak');
+  if (w && k && w.scrollWidth > w.clientWidth + 2) w.scrollLeft = (k.closest('.gzk-sp') || k).offsetLeft - (a ? a.offsetWidth : 0);
 }
 export function gpzVariante(v) { if (VARIANTEN.includes(v)) { _var = v; neu(); } }
 export function gpzWoche(n) { _woche = n === 0 ? 0 : Math.max(WOCHE_MIN, Math.min(WOCHE_MAX, _woche + n)); neu(); }

@@ -330,7 +330,6 @@ export function gpHistZurueck(d){
 function gpHinweis(t){try{newsNoteHinweis(t);}catch(e){}}
 // Rahmen der Event-Spalte der Price-Karte in der Bias-Farbe des Gameplans (790)
 export function gpFarbe(id){return farbe(gp(id).b);}
-export function gpBiasVon(id){return gp(id).b||'';}
 export function gpHatThese(id){return!!gp(id).th.trim();}
 export function gpKopie(id){const g=gameplans[id];if(!(g&&hatInhalt(g)))return null;const k=JSON.parse(JSON.stringify(g));delete k.h;return k;}   // ohne History
 export function gpName(id){return name(id);}
