@@ -24271,7 +24271,7 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - NZD Cash Rate + AUD GDP: `revisedFrom` leer, 02.09. wieder in Historie + Verlauf; **0 Revisionen** im Feed
   - Alle 122 seit 04.12. gelöschten Fenster-Enden zurück (z. B. CAD/AUD/EUR-Zins, USD NFP 06.03., EUR CPI 01.09.). Die übrigen 205 Verluste seit 20.10. fallen auf Tage bewusster Regeländerungen (24.10.–27.11.: Reihen umbenannt, TE-Scheinpunkte, Vorwert-Regel) → gewollt
 - **Wächter `check/tvfenster.js`** (statisch): Skript gegen nachgebaute API (4500 Events → alle da; Wand → `abgeschnitten`), kein `curl …/events` mehr, jedes `fenster(…)` mit Datei. Gegenprobe (eine Seite + alter curl) → 4 Befunde
-## 2026-12-09 — VERSION-CHECK-874: Zeitleiste als Arbeitskalender (5 Varianten, eine Farbfamilie)
+## 2026-12-09 — VERSION-CHECK-875: Zeitleiste als Arbeitskalender (5 Varianten, eine Farbfamilie)
 - **Nutzer:** *„Also ich finde Variante 1 am besten, aber das ist auch zu bunt. Nutzt lieber 2, 3 Farben, die ähnlich sind … Und dann müssen nur die wichtigen Sachen eingefärbt werden. Und bitte es soll relativ symmetrisch und clean sein … mach's wie so ein Arbeitskalender, wo halt einfach die ganzen Termine so drin stehen.“*
 - **Neu (js/gpzeit.js):** v1 Sessions, v2 Hour rows, v3 Agenda, v4 List, v5 Session rows; Farben nur `--ui-act` in drei Stufen (`--k1/--k2/--k3`); Termine ausgeschrieben + anklickbar (`gpzNeu` mit Event); Sitzungen UTC lückenlos (Asia 22–07, London 07–12, Overlap 12–16, New York 16–22), Anzeige in Ortszeit. Runde-3-Code + CSS (Asset-Palette, Dark board, Two lanes) entfernt, `gpBiasVon` wieder raus
 - **Messung 390 px:** Raster scrollte auf heute, Uhrzeit-Spalte verschwand mit (sticky ohne Wirkung: Raster nur 390 px breit, Spalten liefen über → `min-width` = Spaltensumme; danach Spalte bei x=86 = Rahmen 85); Session-Spalte 64 px brach „London + New York“ dreizeilig → 104/92 px; Jetzt-Linie strich ein Termin-Etikett durch → Linie unter die Etiketten
@@ -24301,3 +24301,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - ⚠ **Bekannt:** GitHub-Zeitpläne starten hier teils Stunden verspätet (Morning Report Juli) — Notiz-Nachrichten können zu spät kommen. Zuverlässig nur mit Zeitplan im Cloudflare Worker (eigener Umbau).
 - **Wächter `check/gpzeit.js` neu**, Gegenprobe `--gegenprobe` (Überschreiben ohne History) → rot.
 - **Nach der Wahl:** gewähltes Layout fest, übrige Renderer + Schalter aus `js/gpzeit.js` entfernen, Wächter A auf ein Layout.
+
+## 2026-12-09 — VERSION-CHECK-874: Nächster Termin exakt aus dem Feed statt „~“-Schätzung
+- **Nutzer** (iPad-Foto NZD Economic Growth: Manufacturing PMI *~1d*, Services PMI *~4d*, Retail Sales *~2d*, GDT *~6d*): *„der Countdown … steht da immer noch mit einem Ungefährzeichen … das müsste da jetzt festgelegt sein … irgendwann rauskommen und sich das Ganze auf den exakten Tag … updaten, ohne Ungefährzeichen. Schau, wo das noch überall so ist“*
+- **Gemessen (alle Assets, Playwright):** **135** Zeilen nur geschätzt (`indNextExpected`). Zwei Ursachen:
+  - **A** Termin steht im Kalender, das App-Muster kennt den Titel nicht: NZD *Business NZ PMI* 10.12. 21:30 UTC (Medium, TV) — die Feed-RULES kennen ihn seit 2026-07, `js/event-matchers.js` nicht (zwei Quellen)
+  - **B** Termin ist ein TV-Low-Termin; der Kalender nimmt seit 2026-10-06 bewusst keine Low-Termine (z. B. NZD Services PSI, Electronic Card Spending, GDT)
+- **Fix an der Wurzel (eine Quelle für Wert und Termin):** Workflow sucht je Reihe mit denselben RULES den frühesten künftigen TV-Termin ohne Actual (jede Wichtigkeit, heute−3 … +35 Tage) → `next` (UTC) + `nextEvent` in `ind_data.json`. Der Kalender bleibt ohne Low-Termine
+  - App: `indFeedNaechster()` → `indNextTermin` nimmt den früheren von Kalender und Feed → Tabellenzeile + „As of · Next“ zeigen den exakten Countdown, Tooltip mit Datum/Uhrzeit
+  - „~“ bleibt nur, solange TradingView den Release noch nicht führt (> ~5 Wochen, kein High-Termin) — wie vereinbart
+  - Scope geprüft per eslint `no-undef` über das herausgezogene Workflow-Skript
+- **Wächter `check/naechstertermin.js`**: Workflow-Block (RULES, next/nextEvent) + App (Feed-Termin → keine Tilde). Gegenprobe: ohne Feed-Termin → „~1d“/„~4d“ rot

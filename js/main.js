@@ -2606,7 +2606,28 @@ function indNextTermin(symId,ind){
     if(!ev||(letzter&&ev.date<=letzter))return;
     if(!best||ev.date<best.date){best=ev;via=g;}
   });
+  // Termin aus dem Indikator-Feed (2026-12-09, Nutzer-Foto NZD "~1d/~4d/~2d/~6d": "das muesste da jetzt festgelegt
+  // sein"): der Workflow sucht mit DENSELBEN Regeln wie fuer den Wert den naechsten TradingView-Termin, auch
+  // Low-Termine, die der Kalender bewusst nicht zeigt. Gemessen: 135 Zeilen nur geschaetzt, z. B. NZD Manufacturing
+  // PMI ("Business NZ PMI" am 10.12. stand im Kalender, das App-Muster kennt den Titel nicht).
+  const fe=indFeedNaechster(symId,ind);
+  if(fe&&(!letzter||fe.date>letzter)&&(!best||fe.date<best.date||(fe.date===best.date&&!best.time))){best=fe;via=null;}
   return best?{ev:best,via}:null;
+}
+// Naechster Termin der Reihe laut Indikator-Feed (ind_data.json next/nextEvent, UTC) -> Kalender-Form (lokal)
+function indFeedNaechster(symId,ind){
+  try{
+    const feed=(typeof IND_DATA_FEED!=='undefined')?IND_DATA_FEED:null;   // nur lesen - kein Score-Eingriff
+    if(!feed||!ind)return null;
+    const ccy=assetEigenFeed(symId,ind.name)||macroCcyFor(symId);
+    const f=ccy&&feed[ccy]?feedEntryFor(feed[ccy],ind.name):null;
+    if(!f||!f.next)return null;
+    const t=new Date(f.next);if(isNaN(t.getTime()))return null;
+    const p=n=>String(n).padStart(2,'0');
+    const date=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+    if(date<todayStr())return null;
+    return{name:f.nextEvent||indName(ind),date,time:`${p(t.getHours())}:${p(t.getMinutes())}`,feed:true};
+  }catch(e){return null;}
 }
 // Tooltip-Satz fuer einen Termin aus der Partner-Reihe.
 function indNextViaText(ind,via){
@@ -2684,7 +2705,7 @@ function indNextReleaseCell(symId,ind){
   // bestaetigter Termin. Die Schreibweise der Restzeit folgt trotzdem
   // derselben Regel: "~1d" statt "~tomorrow".
   const lbl=d<=0?'due':'~'+d+'d';
-  return`<span class="ir-next ir-next-est${soon?' soon':''}" title="Expected around ${escH(fmtDayHdr(exp))} — NOT a confirmed date. Derived from this indicator's own measured rhythm (every ~${Math.round(indCycleDays(ind))} days, the median of its actual gaps) counted from its last release on ${escH(fmtDayHdr((ind.research||{}).date||''))}. The calendar carries high- and medium-impact releases about a month ahead and high-impact releases up to three months ahead; as soon as this release is in it, the exact date replaces this.">${escH(lbl)}</span>`;
+  return`<span class="ir-next ir-next-est${soon?' soon':''}" title="Expected around ${escH(fmtDayHdr(exp))} — NOT a confirmed date. Derived from this indicator's own measured rhythm (every ~${Math.round(indCycleDays(ind))} days, the median of its actual gaps) counted from its last release on ${escH(fmtDayHdr((ind.research||{}).date||''))}. Exact dates come from TradingView's calendar (every release about five weeks ahead, high-impact up to three months); as soon as this release is listed there, the exact date replaces this.">${escH(lbl)}</span>`;
 }
 // Lange Form fuer den Vergleich: von wann der Wert ist UND wann der naechste
 // kommt (Nutzer-Wunsch 2026-09-05).
@@ -2707,7 +2728,7 @@ function indAsOfNextHtml(symId,ind,kurz){
   // der Restzeit ("~1d", nicht "~tomorrow").
   const nxHtml=datum==null?null:nx?countdownHtml(datum):escH(d<=0?'due':'~'+d+'d');
   const nxTitle=nx?`${escH(nx.name)} — ${escH(fmtDayHdr(nx.date))}${nx.time?' '+escH(nx.time):''} (confirmed date from the calendar).${escH(indNextViaText(ind,nt.via))}`
-    :`Expected around ${escH(fmtDayHdr(exp||''))} — NOT a confirmed date. Derived from this indicator's own measured rhythm (every ~${Math.round(indCycleDays(ind))} days, the median of its actual gaps). As soon as the calendar carries the release (high and medium about a month ahead, high-impact up to three months), the exact date replaces this.`;
+    :`Expected around ${escH(fmtDayHdr(exp||''))} — NOT a confirmed date. Derived from this indicator's own measured rhythm (every ~${Math.round(indCycleDays(ind))} days, the median of its actual gaps). As soon as TradingView's calendar lists the release (every release about five weeks ahead, high-impact up to three months), the exact date replaces this.`;
   return`<div class="px-asof"><span class="px-asof-lbl">As of</span> <b>${asOf?escH(kurz?fmtDayHdr(asOf).replace(/^[A-Z][a-z]{2}, /,''):fmtDayHdr(asOf)):'–'}</b><span class="px-asof-sep">·</span><span class="px-asof-lbl">Next</span> ${datum?`<b class="px-next${nx?'':' px-next-est'}${soon?' soon':''}" title="${nxTitle}">${nxHtml}</b>`:`<b class="px-next-none" title="No scheduled release inside the calendar window, and no measured release rhythm to expect one from — so nothing is claimed here.">not scheduled yet</b>`}</div>`;
 }
 // Eigene, rollierende Werte-Historie je Indikator (unabhaengig vom kurzen

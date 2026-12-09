@@ -1,11 +1,11 @@
 'use strict';
-// ══ GAMEPLAN-ZEITSTRAHL: 5 DESIGNS ZUM UMSCHALTEN (Prototyp, Runde 4, VERSION-CHECK-874) ════════════════════
+// ══ GAMEPLAN-ZEITSTRAHL: 5 DESIGNS ZUM UMSCHALTEN (Prototyp, Runde 4, VERSION-CHECK-875) ════════════════════
 // Nutzer 2026-12-06: "eine Art Zeitleiste ... Wochentage ... der kommenden naechsten Wochen ... einen Punkt
 // hinzufuegen ... ein Asset ... ein passendes Event ... vorgefiltert ... Uhrzeit uebernommen ... Telegram".
 // Runde 1 (871) + Runde 2 (872: Rail, Spine, Week planner, Up next, Horizon map) - Nutzer 2026-12-08: "Ich finde
 // Variante 3 gut aber auch die kann man besser machen benutz mehr Kontraste und Farben und mach klar erkennbar was
 // unterschiedlich ist und nicht zusammengehoert gib mir wieder 5 Varianten". Runde 3 = 5 Auspraegungen des Week
-// planner. Runde 4 (874) = Arbeitskalender in Navy-Stufen (Beschreibung unten bei "Arbeitskalender").
+// planner. Runde 4 (875) = Arbeitskalender in Navy-Stufen (Beschreibung unten bei "Arbeitskalender").
 // PROTOTYP: Wahl nur fuer die Sitzung (kein Sync), wie js/kopfband.js. Nach der Wahl: Design fest, Rest weg.
 // Daten: gameplans[Asset].n (js/gameplan.js) - Cross-Device ueber snap()/gpVereinen, Telegram ueber eventAlerts.
 import {escH,escJH,syms,todayStr,getSymEventsAll,assetIconHtml,watchlistedAssetIds,watchlistPairs,watchInvolvedAssets,

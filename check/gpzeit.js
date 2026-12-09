@@ -10,7 +10,7 @@
 //  E) "Save to history" leert These/Entry/Break/Bias
 //  F) Workflows lesen die fuenf Schalter (event-alerts own/price/flip, morning, weekly); Einstellungen haben 5 Schalter
 //  G) 390 px: kein Seitenueberlauf in den 5 Designs
-//  I) (873/874) jedes Design zeigt Kalender-Termine, keins legt ein Termin-Etikett auf einen Notiz-Block
+//  I) (873/875) jedes Design zeigt Kalender-Termine, keins legt ein Termin-Etikett auf einen Notiz-Block
 //  H) Gameplans nicht mehr auf der Seite, sondern ueber den Knopf "Gameplans" im Fenster (Liste + Detail, 872)
 // --gegenprobe: Ueberschreiben ohne History -> C rot.  --gegenprobe-i: Notiz-Spur ueber die Termin-Spur -> I rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
