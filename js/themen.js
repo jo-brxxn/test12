@@ -13,6 +13,8 @@
 // sonst kaeme es vom anderen Geraet zurueck (Prinzip check/geloescht.js). Papierkorb-Art 'thema'.
 // Ansicht (Design 1-5, Suche, Filter, Fokus, Zugeklapptes) ist nur Sitzung.
 
+import { ngHtml } from './notizgrafik.js';
+
 let H = null;
 export function themenHelfer(h) { H = h; }
 export let themen = {};
@@ -110,11 +112,13 @@ export function renderThemen() {
   if (!alle.length) {
     el.innerHTML = leiste + `<div class="ab-tile th-start"><div class="ab-tile-hd"><span class="ab-tile-t">Start your news map</span>${H.abInfoBtn('Notes', INFO)}</div>
       <ul class="th-pk"><li><b>Topic</b> | the big theme — e.g. <i>Cyber attacks</i></li><li><b>Subtopics</b> | what it touches — <i>Bitcoin</i>, <i>Banks</i>, as deep as you like</li><li><b>Each entry</b> | title, description, bias, linked assets, date, source</li></ul>
-      <div class="th-vorlagen"><button type="button" class="th-vl" onclick="thBeispiel()"><b>Example map</b><span>Cyber attack → Bitcoin · Banks · Safe havens</span></button><button type="button" class="th-vl leer" onclick="thNeu(null)"><b>Blank topic</b><span>start from scratch</span></button></div></div>`;
+      <div class="th-vorlagen"><button type="button" class="th-vl" onclick="thBeispiel()"><b>Example map</b><span>Cyber attack → Bitcoin · Banks · Safe havens</span></button><button type="button" class="th-vl leer" onclick="thNeu(null)"><b>Blank topic</b><span>start from scratch</span></button></div></div>` + ngHtml(H.abInfoBtn('Market map', NG_INFO));
     return;
   }
-  el.innerHTML = leiste + kartenHtml();
+  // 876: Vorschau Markt-Grafik/Mindmap unter den Karten (js/notizgrafik.js, nur Beispielinhalt)
+  el.innerHTML = leiste + kartenHtml() + ngHtml(H.abInfoBtn('Market map', NG_INFO));
 }
+const NG_INFO = ['<b>Preview</b> | example content, not your data', '<b>1–5</b> | charts: what is priced in, what drives, what worries', '<b>6–10</b> | mind maps of the same notes', '<b>Cards</b> | the graphic shows titles only, each title = one note card'];
 const INFO = ['<b>Topic</b> | a big theme of the day — e.g. a cyber attack, a tariff wave', '<b>Subtopic</b> | what it affects — assets, sectors, central banks; any depth',
   '<b>Tap a point</b> | opens it to edit — the description shows in full there', '<b>Bias</b> | bullish / neutral / bearish for what the entry is about',
   '<b>Assets</b> | tap a chip to filter everything linked to it', '<b>Saved</b> | on every device, deleted entries go to the Trash'];

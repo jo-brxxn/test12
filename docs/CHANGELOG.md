@@ -24316,3 +24316,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Rest geprüft (Zeilen mit fremder Wert-Quelle):** Termin-only-Regeln nur mit Archiv-Beleg (`cal_hist`, TV-Termin ±1 Tag an den Werte-Tagen): CHF PPI 2/2, JPY Beschäftigte = *Unemployment Rate* 2/3, AUD M3 / Private Sector Credit 13/17, AUD Household Spending 3/3 → übernommen (`NUR_TERMIN`)
   - Nicht belegt → bleibt „~“: CHF/NZD M3 (0/17, 1/17), JPY Stellen (0/3); ohne TV-Titel: USD M2 (Fed), CAD M2++ (BoC), CHF Core CPI + Services PMI (TE); NZD Building Permits (TV führt den nächsten Termin noch nicht)
 - **Nachtrag Spät-Reihen:** AUD *Money Supply* bekam trotz Beleg keinen Termin — der Eintrag entsteht erst im späteren Schritt `tools/geldmenge.mjs`. Termine für noch fehlende Einträge werden jetzt in `ind_next_tmp.json` geparkt; neuer Schritt *Attach next release dates* (nach dem letzten Schreiber) hängt sie an und löscht die Datei. Lokal nachgestellt: 1 Reihe angehängt, Datei weg
+
+### 2026-12-09 — Notes: Vorschau Market map, 10 Varianten (VERSION-CHECK-876)
+
+- **Wunsch** (Nutzer): unter der Notes-Kategorie eine *„Wirtschaftsgrafik bzw. Mindmap“* — worauf die Wirtschaft baut, was die Märkte treibt, Sorgen, Wetten, **was eingepreist ist und was nicht**; in der Grafik nur die Überschriften, zu jeder eine Karte. *„5 verschiedene Grafiken und 5 verschiedene Mindmaps … minimalistisch … 2 bis 3 Farbtöne … Blau, Grau, Weiß“*.
+- **Ablauf:** erst 10 Mockups + Verbindungs-Karte als Bilder → Nutzer: *„Ich will nur alle in der App mal sehen … eine Leiste mit 1 bis 10 … nicht angebunden … ein paar Platzhalter … ich sag dir dann, was ich haben will.“*
+- **Gebaut:** `js/notizgrafik.js` (`ngHtml`, `ngWahl`), Karte **Market map** unter den Notes-Karten (`renderThemen`, auch im Leerzustand). Leiste `.zp` 1–10 (1–5 Grafiken, 6–10 Mindmaps), darunter Legende + 4 Beispiel-Notizkarten.
+- **Bewusst ohne Daten/Sync:** reiner Beispielinhalt, sichtbar als *example content, preview only* markiert (Regel 4); Auswahl nur Sitzung, kein Nutzer-Zustand → kein Sync nötig (Regel 1 greift nicht).
+- **Feldbedarf für den späteren Einbau** (vom Nutzer gewählt: alle vier): Typ Driving/Worry/Bet, % priced in, Impact 1–5, Verknüpfungen — eigene Notiz-Karten, nicht die Notes-Themen.
+- **Maße:** SVG in echter Größe 960 px (Regel „Diagramme in echter Größe“), mittig; bei 390 px waagerecht scrollbar in der Karte (gemessen: scrollWidth 960, clientWidth 276, Seite 390 = kein Seiten-Überlauf). Leiste 1–10 auf 390 px einzeilig. Alle SVG-Texte ≥ 11 px (Mockup hatte 9–10,5 px → angehoben; Blasen in Mindmap 4 wachsen mit der Wortlänge statt die Schrift zu verkleinern).
+- **Wächter:** static, hierarchie, segmente, kartentitel, infoi, symmetrie, themen, ueberlappung, fliesstext, typo grün.
+- **Nach der Wahl:** gewählte Variante anbinden (eigene Karten + Sync mit Lösch-Markern), Rest + `js/notizgrafik.js`-Beispiele löschen.

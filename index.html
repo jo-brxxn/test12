@@ -8701,6 +8701,30 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .th-karte-neu{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:var(--r);border:2px dashed var(--bd);background:none;color:var(--t2);font:700 var(--fs-sm)/1 var(--ff-text);cursor:pointer}
 .th-1z{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .th-k-z{cursor:pointer}
+/* ── NOTES: Vorschau Markt-Grafik / Mindmap 1-10 (Nutzer 2026-12-09, 876, js/notizgrafik.js) ──
+   Reine Vorschau mit Beispielinhalt. SVG in echter Groesse (960), schmal -> waagerecht scrollbar in der Karte. */
+.ng-karte{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ng-karte .ab-tile-hd{margin-bottom:0}
+.ng-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ng-gr{font-size:var(--fs-xs);color:var(--t2)}
+@media(max-width:520px){.ng-seg.zp{flex-wrap:nowrap;width:100%}.ng-seg.zp>button{flex:1 1 0!important;min-width:0;padding:0!important}}
+.ng-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ng-tag{font:800 var(--fs-2xs)/1 var(--ff-text);letter-spacing:.12em;text-transform:uppercase;color:#0B5FCC;background:#EEF3FA;border-radius:99px;padding:5px 9px}
+.ng-ti{font:700 var(--fs-base)/1.2 var(--ff-text);color:var(--t0)}
+.ng-sub{font-size:var(--fs-sm);color:var(--t2);line-height:1.45}.ng-sub b{color:var(--t0)}
+.ng-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.ng-svg{display:block;max-width:none;margin:0 auto}.ng-svg text{font-family:var(--ff-text)}
+.ng-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-xs);color:var(--t2)}
+.ng-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ng-leg i.ng-leg-bet{background:#fff;border:1.4px solid #2C64C8;box-sizing:border-box}
+.ng-nc-hd{font-size:var(--fs-xs);color:var(--t2);margin-top:6px}.ng-nc-hd b{color:var(--t0)}
+.ng-ncs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ng-nc{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card)}
+.ng-nc.on{border-color:var(--ui-act);box-shadow:0 0 0 1px var(--ui-act)}
+.ng-nc-t{display:flex;align-items:center;gap:7px;font-size:var(--fs-base);color:var(--t0)}
+.ng-nc-t i{width:9px;height:9px;border-radius:50%;border:1.4px solid;box-sizing:border-box;flex:none}
+.ng-nc ul{margin:6px 0 0;padding-left:16px;font-size:var(--fs-sm);color:var(--t1);line-height:1.5}
+.ng-nc-m{font-size:var(--fs-2xs);color:var(--t2);margin-top:6px}
 /* Fenster */
 .th-ta{min-height:120px;resize:vertical}
 .th-ed-as{display:flex;flex-direction:column;gap:6px}.th-ed-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;align-items:center;font-size:var(--fs-xs)}
@@ -8793,11 +8817,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-875 - Gameplan: timeline as a work calendar in 5 variants, one colour family (874: next release exact date)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-876 - Notes: preview of 10 market map variants (5 charts, 5 mind maps), example content only"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-875</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-876</span>
     </span>
   </div>
   <div class="hdr-r">
