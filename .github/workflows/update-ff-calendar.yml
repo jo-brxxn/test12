@@ -1303,78 +1303,8 @@ jobs:
       # zu einem Eintrag zusammengefuehrt (der vollstaendigere/FF-Eintrag
       # gewinnt, fehlende Felder werden aus dem Duplikat ergaenzt).
       - name: Deduplicate ff_calendar.json
-        run: |
-          node -e '
-            const fs=require("fs");
-            function canonKey(s){
-              s=String(s||"").toLowerCase().trim().replace(/\s+/g," ");
-              s=s.replace(/\(mom\)|\bmom\b/g,"m/m").replace(/\(yoy\)|\byoy\b/g,"y/y").replace(/\(qoq\)|\bqoq\b/g,"q/q");
-              s=s.replace(/growth rate/g,"");
-              s=s.replace(/ex food (?:&|and) energy/g,"core");
-              s=s.replace(/producer price index|producer prices/g,"ppi");
-              s=s.replace(/consumer price index|inflation rate/g,"cpi");
-              s=s.replace(/, final demand|final demand/g,"");
-              s=s.replace(/initial jobless claims/g,"unemployment claims");
-              s=s.replace(/non.?farm (?:payrolls|employment change)/g,"nfp");
-              // Land-Adjektive (FF: "French Flash Manufacturing PMI", "German
-              // Flash Services PMI" fuer Eurozone-Einzelstaaten) auf das
-              // Substantiv normalisieren und das Fuellwort "Flash" entfernen,
-              // sonst matcht das kanonische CPI dieser Releases nie gegen die
-              // landesspezifischen Namen von TradingView/FXStreet/Trading
-              // Economics ("France Manufacturing PMI" etc.) und das "actual"
-              // bleibt trotz vorhandenem Forecast/Previous dauerhaft leer.
-              s=s.replace(/\bflash\b/g,"");
-              // Weitere Fuellwoerter/Release-Stufen-Marker entfernen, die je
-              // Quelle mal im Titel stehen und mal nicht ("Retail Sales MoM
-              // Prel" vs "Retail Sales (MoM)", "National CPI" vs "CPI",
-              // "Westpac Consumer Confidence Index" vs "... Sentiment") -
-              // noetig, damit Investing.com-Titel gegen TV/FF-Titel matchen.
-              s=s.replace(/\b(?:final|prel|prelim|preliminary|advance|adv|second estimate|2nd estimate)\b/g," ");
-              s=s.replace(/\bindex\b/g," ").replace(/\bnational\b/g," ");
-              s=s.replace(/consumer sentiment/g,"consumer confidence");
-              s=s.replace(/\bfrench\b/g,"france").replace(/\bgerman\b/g,"germany").replace(/\bspanish\b/g,"spain").replace(/\bitalian\b/g,"italy").replace(/\bdutch\b/g,"netherlands");
-              // PMI-Anbieter-Marke ("S&P Global"/"HCOB"/"Markit") entfernen -
-              // verschiedene Quellen nennen denselben Release mit/ohne Marke.
-              s=s.replace(/\bs ?& ?p global\b|\bhcob\b|\bihs markit\b|\bmarkit\b/g,"");
-              s=s.replace(/[^a-z0-9\/ ]/g," ").replace(/\s+/g," ").trim();
-              return s.split(" ").sort().join(" ");
-            }
-            function etDay(iso){const t=new Date(iso).getTime();if(isNaN(t))return null;return new Date(t-4*3600e3).toISOString().slice(0,10);}
-            let combined;
-            try{combined=JSON.parse(fs.readFileSync("ff_calendar.json","utf8"));}catch(e){process.exit(0);}
-            if(!Array.isArray(combined))process.exit(0);
-            const groups=new Map();
-            combined.forEach(ev=>{
-              const k=ev.country+"|"+canonKey(ev.title)+"|"+etDay(ev.date);
-              if(!groups.has(k))groups.set(k,[]);
-              groups.get(k).push(ev);
-            });
-            let removed=0;
-            const out=[];
-            groups.forEach(list=>{
-              if(list.length===1){out.push(list[0]);return;}
-              // Gleichquellen-Regel (Nutzer-Wunsch 2026-07-23): Duplikate NICHT
-              // feldweise zusammenmischen (koennten aus verschiedenen Quellen
-              // stammen) - stattdessen das EINE vollstaendigste Event behalten,
-              // sein Actual/Forecast/Previous-Trio bleibt aus seiner Quelle.
-              // Bei Gleichstand FF-nativ (kein src-Tag) bevorzugen.
-              list.sort((a,b)=>{
-                const af=["actual","forecast","previous"].filter(k=>a[k]).length;
-                const bf=["actual","forecast","previous"].filter(k=>b[k]).length;
-                if(bf!==af)return bf-af;
-                return (a.src?1:0)-(b.src?1:0);
-              });
-              out.push(list[0]);
-              removed+=list.length-1;
-            });
-            if(removed){
-              out.sort((x,y)=>new Date(x.date)-new Date(y.date));
-              fs.writeFileSync("ff_calendar.json", JSON.stringify(out));
-              console.log("Dedup: removed "+removed+" duplicate calendar event(s)");
-            } else {
-              console.log("Dedup: no duplicates found");
-            }
-          '
+        # Logik in tools/kalender-dedup.mjs (seit 2026-12-09, teilt sie mit tools/kalender-ind.mjs)
+        run: node tools/kalender-dedup.mjs ff_calendar.json
 
       # ── INDIKATOR-WERTE (ind_data.json) ───────────────────────────────
       # Zieht ein BREITES Zeitfenster (letzte ~95 Tage) von TradingViews
@@ -2282,10 +2212,17 @@ jobs:
             // Nur der Termin wandert in ind_data (next/nextEvent), der Kalender bleibt ohne Low-Termine.
             try{
               const kuenftig=[];
+              // Kalender (2026-12-09, Nutzer: "im Minikalender soll bitte jeder Indikator drin stehen"): JEDER
+              // Release einer Reihe im Kalenderfenster (heute-3 .. +35, mit und ohne Actual), auch TV-Low.
+              // Er geht ueber ind_kal_tmp.json an tools/kalender-ind.mjs (fehlende Zeilen + Tag "ind").
+              const kalFenster=[];const kalGesehen=new Set();
               const tvk=readEvts("tv.json")||[];
               [...tvk,...(recent||[]),...(wide||[])].forEach(ev=>{
                 const t=new Date(ev.date).getTime();
-                if(isNaN(t)||t<Date.now()-2*3600e3)return;
+                if(isNaN(t))return;
+                if(t>=Date.now()-3*86400e3&&t<=Date.now()+35*86400e3){const k=ev.id||((ev.country||"")+"|"+(ev.title||ev.indicator||"")+"|"+ev.date);
+                  if(!kalGesehen.has(k)){kalGesehen.add(k);kalFenster.push(ev);}}
+                if(t<Date.now()-2*3600e3)return;
                 if(ev.actual!=null&&ev.actual!=="")return;
                 kuenftig.push(ev);
               });
@@ -2327,6 +2264,25 @@ jobs:
                   setzen(ccy,r.ind,iso,ev);   // nur kuenftiger als der letzte Release, fruehester gewinnt
                 });
               });
+              // Welche Reihen ein TV-Termin traegt - dieselbe Zuordnung wie oben (RULES + NUR_TERMIN).
+              const reihenVon=ev=>{const ccy=TV2CCY[ev.country];if(!ccy)return null;
+                const title=norm(ev.title||ev.indicator||"");if(!title)return null;
+                const iso=new Date(ev.date).toISOString();const per=period(ev.title||ev.indicator||"");const r=new Set();
+                NUR_TERMIN.forEach(z=>{if(z.ccy===ccy&&z.test(title))r.add(z.ind);});
+                if(!(ccy==="EUR"&&ev.country!=="EU"))RULES.forEach(x=>{
+                  if(ccy==="CNY"&&!/^China /.test(x.ind))return;
+                  if(!x.test(title,ccy))return;
+                  if(x.period&&(!per||x.period!==per))return;
+                  if(ccy==="USD"&&(x.ind==="Manufacturing PMI"||x.ind==="Services PMI")&&+iso.slice(8,10)>=15)return;
+                  r.add(x.ind);});
+                return r.size?{ccy,iso,ind:[...r]}:null;};
+              const kal=[];
+              kalFenster.forEach(ev=>{const z=reihenVon(ev);if(!z)return;
+                kal.push({title:String(ev.title||ev.indicator||"").trim(),country:z.ccy,date:z.iso,
+                  forecast:fmt(ev.forecast,ev.unit,ev.scale)||"",previous:fmt(ev.previous,ev.unit,ev.scale)||"",
+                  actual:fmt(ev.actual,ev.unit,ev.scale)||"",ind:z.ind});});
+              fs.writeFileSync("ind_kal_tmp.json",JSON.stringify(kal));
+              console.log("ind_data: "+kal.length+" indicator release(s) in the calendar window handed to tools/kalender-ind.mjs");
               Object.keys(out).forEach(c=>{const g=out[c];if(g&&typeof g==="object")Object.keys(g).forEach(i=>{if(g[i]&&g[i].next)nN++;});});
               console.log("ind_data: next release date from TradingView for "+nN+" series ("+kuenftig.length+" upcoming TV events)");
               fs.writeFileSync("ind_next_tmp.json",JSON.stringify(P));
@@ -2494,6 +2450,12 @@ jobs:
             if(n)fs.writeFileSync("ind_data.json",JSON.stringify(out));
             console.log("ind_data: next release date attached to "+n+" late series");
           '
+
+      # Jeder Indikator-Release in den Kalender (2026-12-09): ind_kal_tmp.json aus dem ind_data-Schritt
+      # (dieselben RULES wie Wert/naechster Termin) -> fehlende Zeilen anhaengen, vorhandene mit "ind" taggen.
+      - name: Add indicator releases -> ff_calendar.json
+        continue-on-error: true
+        run: node tools/kalender-ind.mjs
 
       # ── BOND-HISTORIE BACKFILL (offizielle Gratis-Quellen, ohne Key) ──
       # Fuellt die Zeitreihe fuer Waehrungen, deren Tageshistorie frei und ohne
@@ -6634,7 +6596,7 @@ jobs:
           rm -f cp_build.js cpwb_*.json cp_tv.json cp_snb.csv cp_irs.csv cp_imf.json cp_esta.json
 
       - name: Cleanup temp files
-        run: rm -f thisweek.json nextweek.json fxstreet.json te.json te_pages.json tepage_*.html invcal.json tv.json tv_wide.json tv_recent.json tv_hist_*.json alt_actuals.json ffhtml_*.html cot_raw.json cot_pct_url.txt cot_pct_raw.json stooq_*.csv stooq_meta.txt news_marketaux.json ind_next_tmp.json
+        run: rm -f thisweek.json nextweek.json fxstreet.json te.json te_pages.json tepage_*.html invcal.json tv.json tv_wide.json tv_recent.json tv_hist_*.json alt_actuals.json ffhtml_*.html cot_raw.json cot_pct_url.txt cot_pct_raw.json stooq_*.csv stooq_meta.txt news_marketaux.json ind_next_tmp.json ind_kal_tmp.json
 
       - name: Commit and push if changed
         run: |
