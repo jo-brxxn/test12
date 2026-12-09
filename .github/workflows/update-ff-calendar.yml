@@ -2301,7 +2301,12 @@ jobs:
                 {ccy:"AUD",ind:"Money Supply",test:t=>/^money supply m3$|^private sector credit (mom|yoy)$/.test(t)},
                 {ccy:"AUD",ind:"Retail Sales",test:t=>/^household spending (mom|yoy|qoq)$/.test(t)}
               ];
-              const setzen=(ccy,ind,iso,ev)=>{const v=out[ccy]&&out[ccy][ind];if(!v||typeof v!=="object")return;
+              // Eintrag fehlt hier noch (spaeterer Schritt schreibt ihn, z. B. AUD M3 aus tools/geldmenge.mjs):
+              // Termin in ind_next_tmp.json parken (nicht in ind_data: App + Schritte lesen jeden Schluessel als
+              // Waehrung) - der Schritt "Attach next release dates" haengt ihn danach an und loescht die Datei.
+              const P={};
+              const setzen=(ccy,ind,iso,ev)=>{const v=out[ccy]&&out[ccy][ind];
+                if(!v||typeof v!=="object"){const k=ccy+"|"+ind;if(!P[k]||iso<P[k].next)P[k]={next:iso,nextEvent:ev.title||ev.indicator||""};return;}
                 if(v.date&&iso.slice(0,10)<=String(v.date).slice(0,10))return;
                 if(!v.next||iso<v.next){v.next=iso;v.nextEvent=ev.title||ev.indicator||"";}};
               kuenftig.forEach(ev=>{const ccy=TV2CCY[ev.country];const title=norm(ev.title||ev.indicator||"");
@@ -2324,6 +2329,7 @@ jobs:
               });
               Object.keys(out).forEach(c=>{const g=out[c];if(g&&typeof g==="object")Object.keys(g).forEach(i=>{if(g[i]&&g[i].next)nN++;});});
               console.log("ind_data: next release date from TradingView for "+nN+" series ("+kuenftig.length+" upcoming TV events)");
+              fs.writeFileSync("ind_next_tmp.json",JSON.stringify(P));
             }catch(err){console.log("ind_data: next release dates failed ("+err.message+")");}
             fs.writeFileSync("ind_data.json",JSON.stringify(out));
             // Report: welche (ccy|ind) der RULES KEINEN Wert bekamen.
@@ -2471,6 +2477,23 @@ jobs:
       - name: Add estimated values (feed_zusatz.json) -> ind_data.json
         continue-on-error: true
         run: node tools/feed-zusatz.mjs
+
+      # Naechster Termin fuer Eintraege, die erst NACH dem ind_data-Schritt entstehen (2026-12-09, AUD M3 aus
+      # tools/geldmenge.mjs): geparkte Termine (ind_next_tmp.json) aus der Terminsuche anhaengen, wenn der Termin nach dem letzten Release liegt.
+      - name: Attach next release dates -> ind_data.json
+        continue-on-error: true
+        run: |
+          node -e '
+            const fs=require("fs");const out=JSON.parse(fs.readFileSync("ind_data.json","utf8"));
+            let P={};try{P=JSON.parse(fs.readFileSync("ind_next_tmp.json","utf8"));}catch(e){}
+            try{fs.unlinkSync("ind_next_tmp.json");}catch(e){}
+            let n=0;
+            Object.keys(P).forEach(k=>{const [c,i]=k.split("|");const v=out[c]&&out[c][i];
+              if(!v||typeof v!=="object"||(v.date&&P[k].next.slice(0,10)<=String(v.date).slice(0,10)))return;
+              v.next=P[k].next;v.nextEvent=P[k].nextEvent;n++;});
+            if(n)fs.writeFileSync("ind_data.json",JSON.stringify(out));
+            console.log("ind_data: next release date attached to "+n+" late series");
+          '
 
       # ── BOND-HISTORIE BACKFILL (offizielle Gratis-Quellen, ohne Key) ──
       # Fuellt die Zeitreihe fuer Waehrungen, deren Tageshistorie frei und ohne
@@ -6611,7 +6634,7 @@ jobs:
           rm -f cp_build.js cpwb_*.json cp_tv.json cp_snb.csv cp_irs.csv cp_imf.json cp_esta.json
 
       - name: Cleanup temp files
-        run: rm -f thisweek.json nextweek.json fxstreet.json te.json te_pages.json tepage_*.html invcal.json tv.json tv_wide.json tv_recent.json tv_hist_*.json alt_actuals.json ffhtml_*.html cot_raw.json cot_pct_url.txt cot_pct_raw.json stooq_*.csv stooq_meta.txt news_marketaux.json
+        run: rm -f thisweek.json nextweek.json fxstreet.json te.json te_pages.json tepage_*.html invcal.json tv.json tv_wide.json tv_recent.json tv_hist_*.json alt_actuals.json ffhtml_*.html cot_raw.json cot_pct_url.txt cot_pct_raw.json stooq_*.csv stooq_meta.txt news_marketaux.json ind_next_tmp.json
 
       - name: Commit and push if changed
         run: |
