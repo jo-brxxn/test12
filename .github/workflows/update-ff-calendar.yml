@@ -2290,6 +2290,22 @@ jobs:
                 kuenftig.push(ev);
               });
               let nN=0;
+              // Reihen, deren WERT aus einer anderen Quelle kommt (TE-Seite, Zentralbank), deren Veroeffentlichung
+              // TV aber unter eigenem Titel fuehrt - NUR fuer den Termin. Jede Zeile am Archiv belegt (cal_hist
+              // 2025-26, TV-Termin +-1 Tag an den Werte-Tagen der Reihe, gemessen 09.12.): CHF PPI 2/2, JPY
+              // Beschaeftigte 2/3 (Arbeitskraefteerhebung = Unemployment Rate), AUD M3 13/17, AUD Household
+              // Spending 3/3. NICHT belegt und deshalb weggelassen: CHF/NZD M3 (0/17, 1/17), JPY Stellen (0/3).
+              const NUR_TERMIN=[
+                {ccy:"CHF",ind:"PPI",test:t=>/^producer (&|and) import prices yoy$/.test(t)},
+                {ccy:"JPY",ind:"NFP / Employment Change",test:t=>/^unemployment rate$/.test(t)},
+                {ccy:"AUD",ind:"Money Supply",test:t=>/^money supply m3$|^private sector credit (mom|yoy)$/.test(t)},
+                {ccy:"AUD",ind:"Retail Sales",test:t=>/^household spending (mom|yoy|qoq)$/.test(t)}
+              ];
+              const setzen=(ccy,ind,iso,ev)=>{const v=out[ccy]&&out[ccy][ind];if(!v||typeof v!=="object")return;
+                if(v.date&&iso.slice(0,10)<=String(v.date).slice(0,10))return;
+                if(!v.next||iso<v.next){v.next=iso;v.nextEvent=ev.title||ev.indicator||"";}};
+              kuenftig.forEach(ev=>{const ccy=TV2CCY[ev.country];const title=norm(ev.title||ev.indicator||"");
+                if(ccy&&title)NUR_TERMIN.forEach(z=>{if(z.ccy===ccy&&z.test(title))setzen(ccy,z.ind,new Date(ev.date).toISOString(),ev);});});
               kuenftig.forEach(ev=>{
                 const ccy=TV2CCY[ev.country];if(!ccy)return;
                 if(ccy==="EUR"&&ev.country!=="EU")return;          // EUR nur Eurozone (docs/data-sources.md)
@@ -2303,9 +2319,7 @@ jobs:
                   if(r.period&&!per)return;
                   // keinRelease: US-ISM liegt auf Tag 1-7, S&P-Flash (Tag 20-27) ist nicht die Reihe
                   if(ccy==="USD"&&(r.ind==="Manufacturing PMI"||r.ind==="Services PMI")&&+iso.slice(8,10)>=15)return;
-                  const v=out[ccy]&&out[ccy][r.ind];if(!v||typeof v!=="object")return;
-                  if(v.date&&iso.slice(0,10)<=String(v.date).slice(0,10))return;   // derselbe/aeltere Release
-                  if(!v.next||iso<v.next){v.next=iso;v.nextEvent=ev.title||ev.indicator||"";}
+                  setzen(ccy,r.ind,iso,ev);   // nur kuenftiger als der letzte Release, fruehester gewinnt
                 });
               });
               Object.keys(out).forEach(c=>{const g=out[c];if(g&&typeof g==="object")Object.keys(g).forEach(i=>{if(g[i]&&g[i].next)nN++;});});

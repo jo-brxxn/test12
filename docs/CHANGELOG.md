@@ -24312,3 +24312,6 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - „~“ bleibt nur, solange TradingView den Release noch nicht führt (> ~5 Wochen, kein High-Termin) — wie vereinbart
   - Scope geprüft per eslint `no-undef` über das herausgezogene Workflow-Skript
 - **Wächter `check/naechstertermin.js`**: Workflow-Block (RULES, next/nextEvent) + App (Feed-Termin → keine Tilde). Gegenprobe: ohne Feed-Termin → „~1d“/„~4d“ rot
+- **Ergebnis Lauf 48327863601:** Termin für **99 Reihen**, NZD aus dem Foto alle exakt (Business NZ PMI 10.12., Services NZ PSI 13.12., Electronic Card Spending 13.12., GDT 15.12.). Geschätzte Zeilen **135 → 78**
+- **Rest geprüft (Zeilen mit fremder Wert-Quelle):** Termin-only-Regeln nur mit Archiv-Beleg (`cal_hist`, TV-Termin ±1 Tag an den Werte-Tagen): CHF PPI 2/2, JPY Beschäftigte = *Unemployment Rate* 2/3, AUD M3 / Private Sector Credit 13/17, AUD Household Spending 3/3 → übernommen (`NUR_TERMIN`)
+  - Nicht belegt → bleibt „~“: CHF/NZD M3 (0/17, 1/17), JPY Stellen (0/3); ohne TV-Titel: USD M2 (Fed), CAD M2++ (BoC), CHF Core CPI + Services PMI (TE); NZD Building Permits (TV führt den nächsten Termin noch nicht)
