@@ -2221,7 +2221,8 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 
 ## Kalender-Karte: Heatmap + Past als Agenda (Nutzerwahl 2026-12-01, 847)
 
-- **Monat = Heatmap:** Die Zelle trägt die Farbe des höchsten Impacts (rot High, gelb Medium, grau Low). Die Zahl steht allein in der Mitte und ist überall gleich hoch (`check/kalender.js` H, ±0,5 px). Vergangene Tage: Zahl blass, Farbe voll.
+- **Impact = Score (Dauerregel 2026-12-09, 877):** *High* = der eigene Release einer Zeile, die im Score des Assets **zählt** (nicht SCORE_ZERO/„Nur Anzeige“), oder die Zinsentscheid-Sitzung am selben Tag (Statement, Pressekonferenz, Projektionen — Reden nicht). Alles andere *Medium*, kein Low. Je Asset (`evtImpact(ev,symId)`, China-Daten bei AUD/Copper/Silver High und im Asset-Kalender); ohne Asset = Score irgendeines Assets. Jeder Indikator-Release steht im Kalender (`tools/kalender-ind.mjs`). Selbst angelegte Termine behalten ihre Wahl. `check/impactscore.js`.
+- **Monat = Heatmap:** Die Zelle trägt die Farbe des höchsten Impacts (rot High, gelb/orange Medium; Low gibt es seit 877 nicht mehr). Die Zahl steht allein in der Mitte und ist überall gleich hoch (`check/kalender.js` H, ±0,5 px). Vergangene Tage: Zahl blass, Farbe voll.
 - **Past = Agenda-Liste** (nur Karte): Wochenkopf, Tageskopf, je Release zwei Zeilen. Oben Uhrzeit + voller Name, darunter **Actual** fett in Beat/Miss-Farbe | *Fc* | *Prev*, Impact als Streifen links. Das Fenster behält die breite Tabelle.
 - **High impact** sitzt in der Past-Karte rechts in der Werkzeugzeile, nicht mehr in der Titelzeile (dort lag er gemessen über dem ⓘ).
 

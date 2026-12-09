@@ -44,7 +44,7 @@ import {SEKTOREN,SEKTOR_FRISCH_TAGE,sektorTitelBasis} from './sektoren-katalog.j
 import {kachelBildHtml,kachelLaender,kachelFormenLaden,kachelFormenDa} from './kachelbild.js';
 // Namen, die js/globe.js (zirkulaerer Import, siehe dort) von hier zurueck
 // braucht - reine Export-Liste, keine erneute Deklaration.
-export {scoreAssets,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
+export {scoreAssets,evtIstScoreHigh,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
   // Was js/undo.js von hier braucht (2026-11-17).
   snap,undoSnapSetzen,renderSidebar,flushAndSave,tippenOffen,tippenJetztSpeichern,
   // Was js/trades.js fuer die Asset-Auswahl braucht (2026-11-17).
@@ -1053,9 +1053,104 @@ function processCalEvts(){
 // Asset-Mini-Kalender und Dashboard-Kalender GARANTIERT exakt dieselben Events
 // mit identischem Impact/Actual/Forecast/Previous - es gibt keine zweite,
 // abweichende Postfach-Kopie mehr, die ein Phantom-Event einschleusen könnte.
+// ── IMPACT = SCORE (2026-12-09) ────────────────────────────────────────
+// Nutzer: "alle Indikatoren, die in den Score mit einfliessen, die sollen als High Impact News
+// gekennzeichnet sein. Alle Indikatoren, die es nicht sind, sollen als Medium Impact News
+// gekennzeichnet sein." Rueckfragen: Zinsentscheid-Sitzung ("fed Meeting und alles was dazu gehoert
+// ist immer wichtig bei zinsentscheid") = High; China-Daten "Je Asset".
+// Vorher: High = grobes Namensmuster ueber ALLE Waehrungen (isScoreDrivingEvent ohne Waehrung) -
+// gemessen 09.12. High u. a. USD "CPI-W", "PPI Machinery Manufacturing", S&P-Flash-PMIs.
+// Jetzt: High genau dann, wenn der Termin der eigene Release einer Zeile ist, die im Score des
+// Assets ZAEHLT (nicht SCORE_ZERO / "Nur Anzeige"), oder zur Zinsentscheid-Sitzung am selben Tag
+// gehoert. Ohne Asset (grosser Kalender, Dashboard): Score irgendeines Assets. Sonst Medium.
+// Zuordnung: zuerst der Tag "ind" aus dem Workflow (dieselben RULES wie Wert + Termin der Reihe,
+// tools/kalender-ind.mjs), sonst das Muster der Zeile mit gleicher Periode (IND_EVENT_MATCHERS).
+const CB_SITZUNG_RE=/statement|press conference|projection|monetary policy|policy report|outlook report|rate votes?|reserve balances|dot plot/i;
+const CB_KEINE_RE=/speak|speech|testif|hearing|minutes|member/i;
+let _impStand=null,_impSym=new Map(),_impAlle=null,_impZinsTage=null,_impTagTage=null,_impPruefZeit=0;
+function _impIndZahl(){let n=0;(syms||[]).forEach(s=>(s.rubrics||[]).forEach(r=>{n+=((r&&r.indicators)||[]).length;}));return n;}
+function _impFrisch(){
+  const feed=(typeof IND_DATA_FEED!=='undefined')?IND_DATA_FEED:null;
+  const jetzt=Date.now();
+  if(_impStand&&_impStand.cal===calEvts&&_impStand.feed===feed&&_impStand.syms===syms&&_impStand.n===calEvts.length&&jetzt-_impPruefZeit<500)return;
+  const n=_impIndZahl();_impPruefZeit=jetzt;
+  if(_impStand&&_impStand.cal===calEvts&&_impStand.feed===feed&&_impStand.syms===syms&&_impStand.n===calEvts.length&&_impStand.inds===n)return;
+  _impStand={cal:calEvts,feed,syms,n:calEvts.length,inds:n};_impSym=new Map();_impAlle=null;_impZinsTage=null;_impTagTage=null;
+}
+function impRegelnSym(s){
+  const feed=(typeof IND_DATA_FEED!=='undefined')?IND_DATA_FEED:null;
+  const r={},sid=FX.includes(s.id)?s.id:null;
+  (s.rubrics||[]).forEach(rub=>((rub&&rub.indicators)||[]).forEach(ind=>{
+    if(!ind||!ind.name)return;
+    const {base,period}=stripPeriodSuffix(ind.name);
+    if(SCORE_ZERO.has(base)||m28NurAnzeige(base,sid))return;
+    const ccy=assetEigenFeed(s.id,ind.name)||macroCcyFor(s.id);if(!ccy)return;
+    const g=r[ccy]=r[ccy]||{keys:new Set(),m:[],zins:false};
+    const fc=feed&&feed[ccy],f=fc?feedEntryFor(fc,ind.name):null;
+    const eigene=new Set([base]);
+    if(f)Object.keys(fc).forEach(k=>{if(fc[k]===f)eigene.add(k);});
+    eigene.forEach(k=>g.keys.add(k));
+    const mt=IND_EVENT_MATCHERS[base];if(mt&&!mt.nurTermin)g.m.push([mt,period,eigene]);
+    if(base==='Central Bank Rate')g.zins=true;
+  }));
+  return r;
+}
+function impRegeln(symId){
+  _impFrisch();
+  if(symId){
+    if(!_impSym.has(symId)){const s=(syms||[]).find(x=>x.id===symId);_impSym.set(symId,s?impRegelnSym(s):{});}
+    return _impSym.get(symId);
+  }
+  if(!_impAlle){
+    const a={};
+    (syms||[]).forEach(s=>{const r=impRegelnSym(s);Object.keys(r).forEach(c=>{
+      const g=a[c]=a[c]||{keys:new Set(),m:[],zins:false};
+      r[c].keys.forEach(k=>g.keys.add(k));r[c].m.forEach(x=>{if(!g.m.some(y=>y[0]===x[0]&&y[1]===x[1]&&y[2].size===x[2].size&&[...x[2]].every(k=>y[2].has(k))))g.m.push(x);});
+      if(r[c].zins)g.zins=true;});});
+    _impAlle=a;
+  }
+  return _impAlle;
+}
+function impZinsTag(ccy,date){
+  _impFrisch();
+  if(!_impZinsTage){
+    _impZinsTage=new Set();const m=IND_EVENT_MATCHERS['Central Bank Rate'];
+    (calEvts||[]).forEach(ev=>{if(!ev||!ev.name||!ev.date)return;
+      String(ev.currencies||'').toUpperCase().split(/[,/&\s]+/).filter(Boolean).forEach(c=>{if(m(ev.name,c))_impZinsTage.add(c+'|'+ev.date);});});
+  }
+  return _impZinsTage.has(ccy+'|'+date);
+}
+// Muster-Ersatz nur, wenn der Workflow den Release dieser Reihe an dem Tag NICHT schon markiert hat:
+// sonst ist eine weitere Muster-Zeile desselben Tages eine Nebenreihe (USD "CPI-W", "CPI seasonally
+// adjusted", "PPI Machinery Manufacturing" - gemessen 09.12. als High).
+function impTagGesetzt(ccy,date,keys){
+  _impFrisch();
+  if(!_impTagTage){
+    _impTagTage=new Set();
+    (calEvts||[]).forEach(ev=>{if(!ev||!Array.isArray(ev.ind)||!ev.date)return;
+      String(ev.currencies||'').toUpperCase().split(/[,/&\s]+/).filter(Boolean).forEach(c=>ev.ind.forEach(k=>_impTagTage.add(c+'|'+ev.date+'|'+k)));});
+  }
+  for(const k of keys)if(_impTagTage.has(ccy+'|'+date+'|'+k))return true;
+  return false;
+}
+function evtIstScoreHigh(ev,symId){
+  if(!ev||!ev.name)return false;
+  const regeln=impRegeln(symId);
+  const evp=periodLabel(ev.name);
+  return String(ev.currencies||'').toUpperCase().split(/[,/&\s]+/).filter(Boolean).some(c=>{
+    const g=regeln[c];if(!g)return false;
+    if(Array.isArray(ev.ind)&&ev.ind.some(k=>g.keys.has(k)))return true;
+    if(ev.rekonstruiert&&g.keys.has(ev.name))return true;
+    if(g.m.some(([mt,per,keys])=>{try{return mt(ev.name,c)&&!(per&&evp&&evp!==per)&&!(Array.isArray(ev.ind)&&ev.ind.length)&&!impTagGesetzt(c,ev.date,keys);}catch(e){return false;}}))return true;
+    return g.zins&&CB_SITZUNG_RE.test(ev.name)&&!CB_KEINE_RE.test(ev.name)&&impZinsTag(c,ev.date);
+  });
+}
 function getSymEventsAll(id){
   const ids=eventSrcIds(id);
-  const match=ev=>ids.some(x=>evtMatchesSym(ev,x));
+  // Eigene Feed-Waehrungen des Assets (AUD/Copper/Silver: China-Zeilen, 2026-12-09): davon nur die
+  // Termine, die in SEINEN Score zaehlen - nicht jede CNY-Nachricht.
+  const eigen=Object.keys(impRegeln(id)).filter(c=>!ids.includes(c));
+  const match=ev=>ids.some(x=>evtMatchesSym(ev,x))||(eigen.length&&eigen.some(x=>evtMatchesSym(ev,x))&&evtIstScoreHigh(ev,id));
   return calEvts.filter(match).sort((a,b)=>a.date===b.date?(a.time||'').localeCompare(b.time||''):a.date.localeCompare(b.date));
 }
 // Kompakte Sicht für die Detailseite: vergangene Events fallen nach
@@ -1069,7 +1164,7 @@ function getSymEventsCompact(id){
   const nextDate=future.length?future[0].date:null;
   // "Next Event"-Label zeigt ausschliesslich das naechste HIGH-Impact-Event
   // (konsistent zur roten Flagge), nicht Medium/Low.
-  const nextHigh=future.find(ev=>evtImpact(ev)==='high');
+  const nextHigh=future.find(ev=>evtImpact(ev,id)==='high');
   const nextHighDate=nextHigh?nextHigh.date:null;
   // Mini-Kalender der Symbole zeigen alle Events der naechsten 7 Tage (plus die
   // letzten CAL_PAST_DAYS Tage), nicht nur das naechste Veroeffentlichungsdatum.
@@ -8597,7 +8692,7 @@ function renderDetail(){sprungLog('renderDetail');
         // vorliegt - jetzt steht die Sektion immer da und sagt, was Sache
         // ist.
         if(!symEvts.length)return`<div class="cal-empty-day">Nothing scheduled in the next 7 days${nextHighDate?` — the next high-impact release for this asset is on <b>${escH(fmtDayHdr(nextHighDate))}</b>.`:'. The calendar reaches about three months ahead (beyond the first month high-impact releases only); nothing beyond it is estimated.'}</div>`;
-        const me=calHighOnly?symEvts.filter(ev=>evtImpact(ev)==='high'):symEvts;
+        const me=calHighOnly?symEvts.filter(ev=>evtImpact(ev,c.id)==='high'):symEvts;
         return me.length?calTableHtml(me,{collapsePast:true,allDates:calWindowDatesFor(me),idPrefix:'mini-',showNowLine:true,symId:getSym().id}):`<div class="cal-empty-day">No high-impact events</div>`;
       })()}</div>`:''}
     </div>`}
@@ -8975,7 +9070,7 @@ function assetMonthCalHtml(c,gross){
   const calErkl=[von&&bis
       ?`Past days are dimmed but keep their colour: before the feed window they show the recorded releases of this asset's indicators with their actual values. The calendar reaches about three months ahead — high- and medium-impact releases for roughly the next month, beyond that <b>high-impact releases only</b> (no reachable source publishes medium ones that far ahead). A day past the window is <b>not published yet</b>, which is not the same as "nothing scheduled".`
       :'No calendar data has loaded for this asset yet.',
-    'The <b>day colour</b> marks the highest impact level on that day — red high, amber medium, grey low. Click a day to open it.',
+    '<b>Day colour</b>: <b>red</b> = a release that counts in this asset\'s score, or the rate decision with its statement and press conference · <b>amber</b> = other releases only. Click a day to open it.',
     '<b>Past</b> lists every high- and medium-impact release of this asset with its actual value, newest day first — this week from Monday, <b>Show previous week</b> adds one more (up to 4 weeks). Actual in green or red: better or worse than the forecast for this asset.']
     .concat(calHighOnly?['The card is currently filtered to <b>high-impact</b> releases only.']:[]);
   const infoSlot=abInfoBtn('Calendar',calErkl);
@@ -8984,7 +9079,7 @@ function assetMonthCalHtml(c,gross){
   for(let i=0;i<ersterWochentag;i++)zellen+='<span class="abc-d leer"></span>';
   for(let t=1;t<=tageImMonat;t++){
     const datum=abTagStr(new Date(jahr,monat,t));
-    const evs=(proTag[datum]||[]).filter(ev=>!calHighOnly||evtImpact(ev)==='high');
+    const evs=(proTag[datum]||[]).filter(ev=>!calHighOnly||evtImpact(ev,c.id)==='high');
     const wochenende=[5,6].includes((ersterWochentag+t-1)%7);
     const vorbei=datum<heuteStr;
     // Vergangene Tage sind bekannt (Feed oder Historie) - "not published yet"
@@ -9071,7 +9166,7 @@ function renderAssetCalBody(){
   const c=getSym();if(!c)return;
   const proTag=abCalNachTag(c.id);
   const heuteStr=todayStr();
-  const sicht=ev=>!calHighOnly||evtImpact(ev)==='high';
+  const sicht=ev=>!calHighOnly||evtImpact(ev,c.id)==='high';
   const tage=Object.keys(proTag).sort();
   // Vorauswahl wie im Widget: heute, sonst der naechste Tag mit Terminen.
   let gewaehlt=abCalTag;
@@ -9081,7 +9176,7 @@ function renderAssetCalBody(){
     .slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
   const wert=(v,cls)=>`<span class="abc-v${cls?' '+cls:''}">${v?escH(v):'–'}</span>`;
   const zeilen=liste.length?liste.map(ev=>{
-    const imp=evtImpact(ev);
+    const imp=evtImpact(ev,c.id);
     return`<div class="abc-e ${imp==='high'?'ih':imp==='medium'?'im':'il'}${isEvtPast(ev)?' vorbei':''}">
       <div class="abc-e-top"><span class="abc-e-t">${escH(ev.time||'—')}</span>
         <span class="abc-e-c">${escH(ev.currencies||'')}</span>
@@ -9092,7 +9187,7 @@ function renderAssetCalBody(){
         <span class="abc-l">Previous</span>${wert(ev.previous)}</div>
     </div>`;}).join('')
     :`<div class="abc-empty">${proTag[gewaehlt]&&proTag[gewaehlt].length
-        ?'Only medium/low-impact events on this day — switch the filter above to see them.'
+        ?'Only medium-impact events on this day — switch the filter above to see them.'
         :gewaehlt<heuteStr?'No tracked release for this asset on this day.'
         :'Nothing scheduled for this asset on this day. Days the feed does not reach are dimmed in the grid.'}</div>`;
   // Was als Naechstes ansteht.
@@ -9102,7 +9197,7 @@ function renderAssetCalBody(){
       .forEach(ev=>{if(kommend.length<8&&!isEvtPast(ev))kommend.push([d,ev]);});
   });
   const naechste=kommend.length?kommend.map(([d,ev])=>{
-    const imp=evtImpact(ev);
+    const imp=evtImpact(ev,c.id);
     return`<button class="abc-u ${imp==='high'?'ih':imp==='medium'?'im':'il'}${d===gewaehlt?' gew':''}" onclick="abCalPick('${d}')" title="${escH(ev.name)} — jump to this day">
       <span class="abc-u-w">${countdownHtml(d)}</span>
       <span class="abc-u-n">${escH(ev.name)}</span>
@@ -9250,7 +9345,8 @@ function calVergangen(assetId,ab){
       CAL_ARCHIV.jahre[y].forEach(ev=>{if(ev.date>=ab&&(window.__calpOhneTagesregel||!liveTage.has(ev.date))&&passt(ev)&&isEvtPast(ev))arch.push(ev);});
     });
   }
-  const roh=live.concat(arch).filter(ev=>evtImpact(ev)!=='low');
+  // Archiv-Zeilen mit Quell-Impact Low (Rauschen) bleiben draussen, ausser sie sind ein Score-Termin.
+  const roh=live.concat(arch).filter(ev=>String(ev.impact||'').toLowerCase()!=='low'||evtImpact(ev,assetId)==='high');
   // Indikator-Historie nach Datum, damit der Abgleich bei 10 Jahren nicht
   // quadratisch wird.
   const rek=window.__calpOhneHistorie?[]:abCalRekonstruiert(assetId,null).filter(r=>!ab||r.date>=dateAddStr(ab,-1));
@@ -9275,7 +9371,7 @@ function calVergangen(assetId,ab){
 // neuester Tag zuerst, im Tag nach Uhrzeit.
 function calpDaten(assetId){
   const ab=calpAb();
-  const sicht=ev=>{const i=evtImpact(ev);return calHighOnly?i==='high':(i==='high'||i==='medium');};
+  const sicht=ev=>{const i=evtImpact(ev,assetId);return calHighOnly?i==='high':(i==='high'||i==='medium');};
   const v=calVergangen(assetId,ab);
   const evts=v.evts.filter(sicht)
     .sort((a,b)=>a.date===b.date?String(a.time||'').localeCompare(String(b.time||'')):b.date.localeCompare(a.date));
@@ -9302,7 +9398,7 @@ function calpListeHtml(c,gross){
   // schmalen Karte unlesbar (Eventname gemessen ein Buchstabe je Zeile). Je Release zwei Zeilen:
   // Uhrzeit + voller Name, darunter Actual fett in Beat/Miss-Farbe | Fc | Prev. Impact = Streifen.
   // Das grosse Fenster behaelt die breite Tabelle - dort ist Platz.
-  const zeile=ev=>{const i=evtImpact(ev),ic=i==='high'?'ih':i==='medium'?'im':'il',ac=actualColor(ev,c.id);
+  const zeile=ev=>{const i=evtImpact(ev,c.id),ic=i==='high'?'ih':i==='medium'?'im':'il',ac=actualColor(ev,c.id);
     return`<div class="calp-ev ${ic}"><div class="calp-z1"><span class="calp-t">${escH(ev.time||'—')}</span><span class="calp-name">${escH(ev.name)}</span></div>
       <div class="calp-z2"><b class="calp-a${ac?' '+ac:''}">${ev.actual?escH(ev.actual):'–'}</b><span class="calp-w"><i>Fc</i> ${ev.forecast?escH(ev.forecast):'–'}</span><span class="calp-w"><i>Prev</i> ${ev.previous?escH(ev.previous):'–'}</span></div></div>`;};
   let html='';
@@ -16322,6 +16418,7 @@ async function fetchFF(silent,btnEl){
         // selbst dedupliziert processCalEvts() über name+date.
         if(!calEvts.find(e=>e.name===ev.title&&e.date===dateStr&&(e.currencies||'')===(ev.country||''))){
           const newEvt={id:uid(),name:ev.title||'',date:dateStr,time:timeStr,currencies:ev.country||'',impact:isCNY?'medium':((ev.impact==='High'||isInd)?'high':'medium'),forecast:ev.forecast||'',previous:ev.previous||'',actual:ev.actual||'',notes:'',src:'ff'};
+          if(Array.isArray(ev.ind)&&ev.ind.length)newEvt.ind=ev.ind.slice();
           // Wurde der "Previous"-Wert seit dem letzten Abruf revidiert
           // (z.B. Vormonats-NFP beim Folgemonats-Release korrigiert)?
           const oldPrev=oldPrevMap[(newEvt.currencies||'')+'|'+newEvt.name+'|'+newEvt.date];
@@ -29252,7 +29349,7 @@ Object.assign(window,{tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,
   RATE_WATCH,rateWatchUrl,rwPressStart,rwPressEnd,rwClick,openRateWatchEdit,saveRateWatch,resetRateWatch,indLinkKey,
   ilPressStart,ilPressEnd,ilClick,openIndLinkEdit,saveIndLink,resetIndLink,biasPressStart,biasPressEnd,eventSrcIds,
   setCompactViewVal,evtDismissKey,isEvtJustReleased,CAL_PAST_DAYS,INBOX_NOTIF_DAYS,setCalHighOnlyVal,
-  setCalCcyFilterVal,calOpenDays,processCalEvts,getSymEventsAll,getSymEventsCompact,evtSectionOpen,toggleEvtSection,
+  setCalCcyFilterVal,calOpenDays,processCalEvts,getSymEventsAll,evtIstScoreHigh,impRegeln,getSymEventsCompact,evtSectionOpen,toggleEvtSection,
   indDetailsOpen,HIST_DAYS,HIST_RANGES,HIST_MAX_RANGE,setHistRange,toggleHistAge,histJumpDay,histScoreLineChart,
   histAlterungsWechsel,histIndAltAm,histLetztesRelease,
   histWeekStart,symScoreDrivingEventsByDate,

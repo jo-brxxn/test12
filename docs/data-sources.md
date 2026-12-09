@@ -82,6 +82,7 @@ Gastzugang eingestellt. Daraus, im Schritt „Add upcoming events …“ von
 
 - TradingView High + Medium bis zu seinem Ende (ist für seine Zukunft
   maßgeblich, alte TV-Termine werden je Lauf ersetzt).
+- **Ausnahme seit 2026-12-09: jeder Indikator-Release.** Der ind_data-Schritt gibt jeden TV-Release im Fenster (heute−3 … +35), den die RULES (+ `NUR_TERMIN`) einer Reihe zuordnen, über `ind_kal_tmp.json` an `tools/kalender-ind.mjs`: fehlt er, wird er angehängt (auch Low), sonst nur mit `ind` = [Feed-Reihen] markiert. Die App stuft über `ind` ein (Impact = Score). Dedup liegt in `tools/kalender-dedup.mjs`.
 - **Keine TradingView-Low-Termine** — auch nicht die, die ein Score-Muster
   trifft (133 in 33 Tagen, u. a. Landes-CPIs und „Jobless Claims 4-week
   Average“; dieselben Muster speisen die Score-Werte).

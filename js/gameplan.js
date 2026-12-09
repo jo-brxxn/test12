@@ -116,7 +116,7 @@ const veraltet=g=>hatInhalt(g)&&g.t&&Date.now()-g.t>GP_STALE_TAGE*864e5;
 function katalysatoren(id){
   const heute=todayStr(),bis=new Date(Date.now()+GP_KAT_TAGE*864e5).toISOString().slice(0,10);
   let ev=[];try{ev=getSymEventsAll(id)||[];}catch(e){ev=[];}
-  return ev.filter(e=>e&&e.date>=heute&&e.date<=bis&&!isEvtPast(e)&&evtImpact(e)==='high').slice(0,GP_KAT_N);
+  return ev.filter(e=>e&&e.date>=heute&&e.date<=bis&&!isEvtPast(e)&&evtImpact(e,id)==='high').slice(0,GP_KAT_N);
 }
 function katHtml(id){
   const L=katalysatoren(id);

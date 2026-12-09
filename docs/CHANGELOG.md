@@ -24324,3 +24324,19 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Rest geprüft (Zeilen mit fremder Wert-Quelle):** Termin-only-Regeln nur mit Archiv-Beleg (`cal_hist`, TV-Termin ±1 Tag an den Werte-Tagen): CHF PPI 2/2, JPY Beschäftigte = *Unemployment Rate* 2/3, AUD M3 / Private Sector Credit 13/17, AUD Household Spending 3/3 → übernommen (`NUR_TERMIN`)
   - Nicht belegt → bleibt „~“: CHF/NZD M3 (0/17, 1/17), JPY Stellen (0/3); ohne TV-Titel: USD M2 (Fed), CAD M2++ (BoC), CHF Core CPI + Services PMI (TE); NZD Building Permits (TV führt den nächsten Termin noch nicht)
 - **Nachtrag Spät-Reihen:** AUD *Money Supply* bekam trotz Beleg keinen Termin — der Eintrag entsteht erst im späteren Schritt `tools/geldmenge.mjs`. Termine für noch fehlende Einträge werden jetzt in `ind_next_tmp.json` geparkt; neuer Schritt *Attach next release dates* (nach dem letzten Schreiber) hängt sie an und löscht die Datei. Lokal nachgestellt: 1 Reihe angehängt, Datei weg
+
+## 2026-12-09 — VERSION-CHECK-877: Impact = Score, jeder Indikator im Kalender
+- **Nutzer:** *„im Minikalender soll bitte jeder Indikator drin stehen. Aber alle Indikatoren, die in den Score mit einfließen, die sollen als High Impact News gekennzeichnet sein. Alle Indikatoren, die es nicht sind, sollen als Medium … Sind an einem Tag nur Medium Impact News, dann bekommt die Hintergrundfarbe Medium … Und checken wirklich nochmal überall, dass die Countdowns stimmen und richtig verbunden sind“*
+  - Rückfragen: Nicht-Score-High (FOMC usw.) → *„fed Meeting und alles was dazu gehört ist immer wichtig bei zinsentscheid die anderen Indikatoren weniger“*; China → *„Je Asset“*
+- **Gemessen (alle Assets, Termine ≤ 30 Tage):**
+  - Tagesfarbe war schon richtig (rot = High dabei, orange = nur Medium)
+  - **Falsche High:** `isScoreDrivingEvent` = grobes Muster ohne Währung/Asset → USD *CPI-W*, *CPI seasonally adjusted*, *PPI Machinery Manufacturing*, S&P-Flash u. a. High
+  - **63 Indikator-Termine fehlten** im Kalender (~20 Reihen, TV führt sie nur als Low): USD Michigan Inflation Expectations, EUR CPI/Core Final, CHF PPI, CAD PPI/Consumer Confidence, NZD PSI/Card Spending/GDT, AUD China Retail Sales/New Loans …
+  - China-Termine standen gar nicht im AUD-Kalender (nur Währung AUD)
+- **Fix:**
+  - Workflow: jeder RULES-Release im Fenster → `tools/kalender-ind.mjs` (anhängen bzw. `ind` markieren); Dedup nach `tools/kalender-dedup.mjs`
+  - App: `evtImpact(ev,symId)` → `evtIstScoreHigh`: High = `ind` ∩ zählende Reihen des Assets, sonst Muster mit gleicher Periode (nur wenn der Tag die Reihe nicht schon markiert trägt), oder Zinssitzung (Statement/Pressekonferenz/Projektionen am Zinstag, ohne Reden). Sonst Medium, kein Low. „CNY immer Medium“ entfällt
+  - `getSymEventsAll`: eigene Feed-Währungen (China bei AUD/Copper/Silver) mit ihren Score-Terminen
+  - Archiv-Rauschen (Quell-Impact Low) bleibt aus der Past-Liste, außer Score-Termin
+- **Wächter `check/impactscore.js`** (S/A/B/C, C = jeder exakte Countdown ≤ 35 Tage liegt auf einem roten Kalendertag). Gegenprobe (altes Muster-Impact): CPI-W/Fed-Rede/China-USD high, Medium-Tag rot → rot
+- Lokal vor dem Lauf: C 49 Befunde (Termine nur im Feed, noch nicht im Kalender) — erwartet, wird nach dem Workflow-Lauf nachgemessen

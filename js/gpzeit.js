@@ -316,7 +316,7 @@ export function gpzHtml() {
 function neu() { if (curPage === 'gameplan') renderGameplan(); }
 // Einpassen nach dem MESSEN (876): feste Zellhoehen + frei langer Text -> was nicht passt, wird
 // nicht abgeschnitten, sondern herausgenommen und als "+N" gezaehlt. Reihenfolge: erst Waehrungs-Chips,
-// dann Notizen (die eigene Notiz ist wichtiger als ein weiterer Termin). Eine Notiz bleibt immer.
+// dann Notizen (die eigene Notiz ist wichtiger als ein weiterer Termin). Eine Notiz bleibt, solange sie passt.
 function mehrZaehlen(z, art, plus, txt, nach) {
   const wo = z.classList.contains('gzt5-o') || z.classList.contains('gzt5-u') ? z.parentElement.querySelector('.gzt5-m') : z;
   let s = wo.querySelector(`.gzt-mehr[data-k="${art}"]`);
@@ -333,9 +333,12 @@ function einpassen(root) {
     for (let i = 0; i < 40 && ueber(); i++) {
       const cc = [...z.querySelectorAll('.gzt-cc')], nn = [...z.querySelectorAll('.gzt-cn,.gzt5-k')];
       if (cc.length > 1) { const c = cc.pop(), w = c.parentElement; c.remove(); mehrZaehlen(w, 'c', 1, 'more'); continue; }
-      if (cc.length === 1 && nn.length) { const w = cc[0].parentElement; cc[0].remove(); mehrZaehlen(w, 'c', 1, 'more'); continue; }
+      if (cc.length === 1) { const w = cc[0].parentElement; cc[0].remove(); mehrZaehlen(w, 'c', 1, 'more'); continue; }
       const oben = z.classList.contains('gzt5-o'), sp5 = oben || z.classList.contains('gzt5-u');
       if (nn.length > 1 || (nn.length === 1 && sp5)) { const n = oben ? nn.shift() : nn.pop(); n.remove(); mehrZaehlen(z, 'n', 1, 'notes', oben ? null : nn[nn.length - 1]); continue; }
+      // Letzter Ausweg (877): passt auch die eine Notiz nicht (langer Terminname, gemessen 820x1180 Design 6
+      // "SNB Monetary Policy Assessment" 4 px ueber dem Rand), wird sie gezaehlt statt abgeschnitten.
+      if (nn.length === 1) { const n = nn.pop(); n.remove(); mehrZaehlen(z, 'n', 1, 'notes'); continue; }
       break;
     }
   });

@@ -2,8 +2,8 @@
 import {
   MACRO_DERIVE_RUBS,calCcyFilter,calHighOnly,calOpenDays,cloudAutoSync,compactView,curPage,
   effDeriveRules,escH,escJH,eventAlerts,evtDismissKey,evtNewsCount,evtNewsIds,icn,isNonFx,
-  isScoreDrivingEvent,macroCcyFor,markLsUpdatedSeen,markPrefEdit,renderCalendar,renderDash,
-  renderDetail,setCalCcyFilterVal,setCalHighOnlyVal,setCompactViewVal,stripPeriodSuffix,syms,
+  macroCcyFor,markLsUpdatedSeen,markPrefEdit,renderCalendar,renderDash,
+  renderDetail,evtIstScoreHigh,setCalCcyFilterVal,setCalHighOnlyVal,setCompactViewVal,stripPeriodSuffix,syms,
 } from './main.js';
 
 // ── CALENDAR ↔ SYMBOL MATCHING ──
@@ -275,7 +275,17 @@ function evtIsCNY(ev){return(ev.currencies||'').toUpperCase().split(/[,/&\s]+/).
 // Effektiver Impact eines Events (einzige Wahrheit fuer Anzeige UND Filter):
 // CNY-News sind immer nur Medium, score-treibende Events (CPI, NFP, Zins,
 // PMI, GDP ...) immer High - unabhaengig davon, was die rohe ev.impact sagt.
-function evtImpact(ev){if(evtIsCNY(ev))return'medium';if(isScoreDrivingEvent(ev))return'high';return ev.impact;}
+// Seit 2026-12-09 (Nutzer: "alle Indikatoren, die in den Score mit einfliessen ... High Impact ...
+// die es nicht sind ... Medium"): High = eigener Release einer Score-Zeile oder Zinsentscheid-Sitzung
+// (evtIstScoreHigh in js/main.js), je Asset wenn symId da ist, sonst Score irgendeines Assets.
+// Alles andere Medium - Low gibt es nicht mehr. Die alte Regel "CNY immer Medium" ist damit weg
+// (Rueckfrage: "Je Asset" - China-Daten sind bei AUD/Copper/Silver High). Selbst angelegte Termine
+// (ohne src) behalten die Wichtigkeit, die der Nutzer gewaehlt hat.
+function evtImpact(ev,symId){
+  if(!ev)return'medium';
+  if(!ev.src&&!ev.rekonstruiert&&ev.impact)return ev.impact;
+  return evtIstScoreHigh(ev,symId)?'high':'medium';
+}
 // Gemeinsame Kalender-Bedienleiste (Forex-Factory-Link, High-Impact-Filter,
 // Refresh) - damit Haupt- und Asset-Kalender identische Buttons an gleicher
 // Stelle haben. Ein Waehrungsfilter ist hier nicht enthalten: der Hauptkalender
@@ -285,7 +295,7 @@ function evtImpact(ev){if(evtIsCNY(ev))return'medium';if(isScoreDrivingEvent(ev)
 // Inhalt links in DERSELBEN Zeile (Month|Past im Kalenderfenster) - vorher eine zweite, halb leere Zeile darunter.
 function calToolbarHtml(links){
   const ff=`<a class="btn" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" title="Open the calendar on Forex Factory" style="text-decoration:none">${icn('external')} Forex Factory</a>`;
-  const high=`<button class="btn${calHighOnly?' active':''}" onclick="toggleCalHighOnly()" title="${calHighOnly?'Show all impacts':'Hides medium-/low-impact events and shows only high-impact news'}"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> ${calHighOnly?'High-impact only':'All impacts'}</button>`;
+  const high=`<button class="btn${calHighOnly?' active':''}" onclick="toggleCalHighOnly()" title="${calHighOnly?'Show all impacts':'Hides medium-impact events and shows only high-impact news: releases that count in a score and the rate decisions'}"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> ${calHighOnly?'High-impact only':'All impacts'}</button>`;
   const alertBtn=`<button class="btn evt-alert-lp" onmousedown="evtAlertPressStart()" onmouseup="evtAlertPressEnd()" onmouseleave="evtAlertPressEnd()" ontouchstart="evtAlertPressStart()" ontouchend="evtAlertPressEnd()" ontouchcancel="evtAlertPressEnd()" onclick="onEvtAlertBtnClick()" oncontextmenu="return false" title="Tap: create a new Telegram alert · Press and hold: see all your alerts"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> New Alert</button>`;
   const refresh=`<button class="btn" style="border-color:rgba(var(--amber-rgb),.27);color:var(--amber)" onclick="fetchFF(false,this)" title="Reloads the calendar: high- and medium-impact releases about a month ahead, high-impact releases up to three months ahead, and checks the live feed for new actual values"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Refresh</button>`;
   const l=links?`<div class="cal-toolbar-l" style="margin-right:auto;display:flex;align-items:center">${links}</div>`:'';
@@ -293,7 +303,7 @@ function calToolbarHtml(links){
 }
 function calRowHtml(ev,opts){
   opts=opts||{};
-  const imp=evtImpact(ev);
+  const imp=evtImpact(ev,opts&&opts.symId);
   const ic=imp==='high'?'ih':imp==='medium'?'im':'il';
   const impLbl=imp==='high'?'High':imp==='medium'?'Medium':'Low';
   const ac=actualColor(ev,opts.symId);

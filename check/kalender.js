@@ -108,7 +108,9 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
   if (farben.length > 1) fail('ZUKUNFT UNGLEICH', `kommende Tage in ${farben.length} Farben (${farben.join(' / ')}) - Wochenende grau?`);
   // B) + C): Soll aus ind_data.json - letzter Release-Tag vor dem Feed-Beginn
   //    (monatsunabhaengig, sonst waere der Waechter am Monatsanfang grundlos rot)
-  const matcher = await p.evaluate(() => Object.keys(CAL_RESEARCH_MATCHERS));
+  // Seit 877 (Impact = Score): mit "High-impact only" zeigt der Kalender nur Reihen, die im Score des Assets
+  // zaehlen - Oil Rig Count (nur OIL) steht im USD-Kalender als Medium und ist dann ausgeblendet.
+  const matcher = await p.evaluate(() => { const g = (impRegeln('USD') || {}).USD; return Object.keys(CAL_RESEARCH_MATCHERS).filter(k => !calHighOnly || (g && g.keys.has(k))); });
   const soll = {};
   Object.entries(IND.USD || {}).forEach(([base, e]) => {
     if (!matcher.includes(base) || !e || !Array.isArray(e.historyFull)) return;
@@ -177,6 +179,10 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
       e('Inflation Rate QoQ', 14, 'NZD'),
       e('CPI q/q', 2, 'AUD'), e('CPI y/y', 10, 'AUD'),
       e('Inflation Rate MoM', 14, 'GBP')];
+    // Seit 874 traegt der Feed den echten naechsten Termin (next) - der waere frueher als die nachgebauten
+    // Zeilen und gewinnt. Diese Probe misst die Geschwister-Regel des KALENDERS: Feed-Termine kurz aus.
+    const feed = window.IND_DATA_FEED || {}, nx = [];
+    Object.keys(feed).forEach(c => { const g = feed[c]; if (g && typeof g === 'object') Object.keys(g).forEach(k => { if (g[k] && g[k].next) { nx.push([g[k], g[k].next]); delete g[k].next; } }); });
     const out = [
       ['USD', ind('USD', /^NFP/), tag(30), 'NFP erscheint mit der Arbeitslosenquote (gleiche Veroeffentlichung), nicht erst am FXStreet-Termin'],
       ['EUR', ind('EUR', /^NFP/), null, 'EUR-Beschaeftigung kommt NICHT mit dem 30-Tage-GDP-Flash'],
@@ -184,6 +190,7 @@ const IND = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ind_data.json
       ['AUD', ind('AUD', /^CPI \(Headline\)/), tag(10), 'monatliche CPI: die Quartals-Zeile q/q ist ein anderer Termin'],
       ['GBP', ind('GBP', /^PPI/), tag(14), 'GBP-PPI erscheint mit der CPI'],
     ].map(([c, i, soll, warum]) => ({ c, i: i ? i.name : '?', soll, ist: such(c, i), warum }));
+    nx.forEach(([o, v]) => { o.next = v; });
     calEvts = vorher;
     return out;
   }, GP_GESCHW);

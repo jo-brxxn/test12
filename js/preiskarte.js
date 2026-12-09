@@ -317,7 +317,7 @@ function pkBreiteSetzen(){
 // ── Spalte ───────────────────────────────────────────────────────────────
 function pkKommend(id){
   const proTag=abCalNachTag(id),heute=todayStr(),out=[];
-  const sicht=ev=>!calHighOnly||evtImpact(ev)==='high';
+  const sicht=ev=>!calHighOnly||evtImpact(ev,id)==='high';
   Object.keys(proTag).sort().filter(d=>d>=heute).forEach(d=>{
     (proTag[d]||[]).filter(sicht).slice().sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).forEach(ev=>{if(out.length<8&&!isEvtPast(ev))out.push(Object.assign({d},ev));});
   });
