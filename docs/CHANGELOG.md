@@ -24362,3 +24362,13 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Maße:** Baum in gemessener Kartenbreite statt fest 960 px (echte Schriftgröße, mittig), < 640 px senkrecht; ResizeObserver zeichnet neu. Gemessen: unterer Rand der Map 652 px bei iPad 1024×768, 1180×820, 820×1180; Desktop 648/900; Handy 850/844 (6 px darunter). Kleinste SVG-Schrift 11 px, 0 überlappende Titel.
 - **Sprung:** Tipp auf „Cybersecurity risk“ → Karte bei top 395 / bottom 479 von 820, hervorgehoben.
 - **Handy:** Weight bars passen bei 276 px Kartenbreite nicht neben die Titel → dort Badge-Darstellung.
+
+### 2026-12-10 — Notes: Market map angebunden, bearbeitbar, Events, Assets (VERSION-CHECK-880)
+
+- **Nutzer:** *„bei terms die 1 und bei Ranking die 3 … nachträglich bearbeiten … 5 Optionen wie das Bearbeitungsfenster aussehen könnte … statt dem dritten Ast hopes will ich das der weg ist … rechts … Zukunftsevents … in einem Ranking aber leicht anders designt … driving in bias bullish Farbe … die von den negativen Kerzen“* + *„Lass die ganzen Platzhalter auch einfach da und binde alles an … Assets hinzuzufügen hinter den Punkt … 5 Varianten“*.
+- **Daten:** `marktMap` (Driving/Worries/Events) im Snapshot, Abgleich je Punkt mit Lösch-Markern, Papierkorb `mmap`, Undo-Stempel, `neueFelderBehalten`. 14 Platzhalter mit `t:0` als Startinhalt (keine erfundenen Zahlen/Termine).
+- **Oberfläche:** Hopes weg; Driving = `--bias-bull`, Worries = `--cndl-dn`; Upcoming events rechts (Kachel + 5-Stufen-Balken + Datum); Karten mit *+ Driver/+ Worry*, Tipp = Fenster `#mMarkt` mit Nachfrage bei Ungespeichertem (`MODAL_GUARDS.mMarkt`).
+- **Varianten (nur Sitzung, Wahl offen):** Assets 1–5 Chips · Count · Text · Column · Capsule; Fenster 1–5 Form · Bullet list · Live preview · Rank ladder · Compact.
+- **Gemessen:** iPad 1024×768 Baum unten 566 / Events 524; 1180×820 566/524; 820×1180 566 (Events darunter 854); Desktop 1366×900 562; Handy 390 px 693 (senkrecht, ohne Balken). Kleinste SVG-Schrift 11 px, 0 überlappende Titel in allen 5 Asset-Varianten, kein waagerechtes Überlaufen, keine JS-Fehler.
+- **Ablauf geprüft:** Titel ändern + Platz 1 + GOLD → gespeichert, Reihenfolge neu; neues Event; Löschen → Marker + Papierkorb; Nachfrage bei ungespeicherter Eingabe.
+- **Wächter `check/marktmap.js`** (A–G). Gegenprobe Marker wirkungslos → 4× rot (A neuerer Marker, A gleich alt, B Platzhalter, B frisches Gerät).

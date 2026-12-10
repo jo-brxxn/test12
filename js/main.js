@@ -34,6 +34,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
+import {mmHelfer,marktMap,mmSetzeAlle,mmVereinen,MM_WINDOW,mmZustand,mmLabel,mmZurueck} from './notizgrafik.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
 import {AI_MARKEN,aiMarkeMono} from './marken-icons.js';
@@ -6152,7 +6153,7 @@ function researchForSnap(){
 // (VERSION-CHECK-484): was ohnehin im Code oder im Feed steht, gehoert nicht
 // zusaetzlich auf das Geraet.
 const SNAP_REPLACER=(k,v)=>k==='chartHist'?undefined:v;
-function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen},SNAP_REPLACER);}
+function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen,marktMap},SNAP_REPLACER);}
 // Banner-Quittungen der Zentralbank-Karte: nur Waehrung -> Datum, alles andere faellt raus.
 function zbEntscheidRein(v){
   const o={};
@@ -6396,7 +6397,7 @@ function applySnapRoh(s){const d=sanitizeSnapIds(JSON.parse(s));
   // haette die veralteten Indikatoren ueber Cloud-Sync/Undo-Redo/Import daher
   // nie bereinigt bekommen - dieselbe Bug-Klasse wie ensureBuiltinSyms() oben.
   (syms||[]).forEach(sy=>migrateRubInds(sy.rubrics,sy));
-  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));noAltNachLaden();chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));thSetzeAlle(_mergeSync?thVereinen(themen,d.themen):('themen' in d?d.themen:themen));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
+  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));noAltNachLaden();chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));thSetzeAlle(_mergeSync?thVereinen(themen,d.themen):('themen' in d?d.themen:themen));mmSetzeAlle(_mergeSync?mmVereinen(marktMap,d.marktMap):('marktMap' in d?d.marktMap:marktMap));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
 // Markiert "der Nutzer hat gerade selbst editiert" OHNE pushU()s Stack-
 // Mutation (uStack.push+Cap+rStack-Reset) - fuer Undo/Redo selbst, die die
 // Stacks bereits direkt verwalten. Ohne diese Markierung erkannte weder
@@ -6597,6 +6598,7 @@ function trashEntryLabel(t){
   if(t.kind==='econth')return ecThLabel(t.data);
   if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq')return chkLabel(t.kind,t.data);
   if(t.kind==='thema')return thLabel(t.data);
+  if(t.kind==='mmap')return mmLabel(t.data);
   if(t.kind==='nopunkt')return noLabel(t.data);
   if(t.kind==='dslot')return dsLabel(t.data);
   const d=t.data;
@@ -6669,6 +6671,7 @@ function restoreTrashItem(id){
   else if(t.kind==='econth'){ecThZurueck(t.data);}
   else if(t.kind==='chkl'||t.kind==='chkf'||t.kind==='chkq'){chkZurueck(t.kind,t.data);}
   else if(t.kind==='thema'){thZurueck(t.data);}
+  else if(t.kind==='mmap'){mmZurueck(t.data);}
   else if(t.kind==='nopunkt'){if(!noZurueck(t.data)){alert('Could not restore this point - its card no longer exists.');return;}}
   else if(t.kind==='dslot'){dsZurueck(t.data);}
   else if(['trade','calev','pair','watch','palert','ealert','sym','rub','ind','widget'].includes(t.kind)){
@@ -6998,7 +7001,7 @@ function loadState(){
       // Wert ist gespeichert, kommt aber nie an. Genau so ging der Test
       // 2026-09-07 aus (angepinnte Seed-Notiz nach dem Neuladen ohne Pin).
       btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};
-      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);noAltNachLaden();chkSetzeAlle(d.checklisten);thSetzeAlle(d.themen);
+      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);noAltNachLaden();chkSetzeAlle(d.checklisten);thSetzeAlle(d.themen);mmSetzeAlle(d.marktMap);
       seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};
       eventAlerts=pruneEventAlerts(d.eventAlerts||[]);
       priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];
@@ -7579,7 +7582,8 @@ function neueFelderBehalten(fremd,lokal){
   // notizOrdner: Notes-Ordner mit Mindmap (seit 2026-11-23, 813).
   // checklisten: Kategorie Checklists (seit 2026-11-25, 822).
   // dataSlots: Speicherplaetze der Data-Seite (seit 2026-11-22, 805).
-  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten','themen'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
+  // marktMap: Market map der Seite Notes (seit 2026-12-10, 880).
+  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten','themen','marktMap'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
   // Makro-Einstufungen und ihr Verlauf (614-619; seit 620 ohne Oberflaeche, die
   // gespeicherten bleiben erhalten): researchAnalysis[ccy][karte].tags/.hist
   const fa=fremd.researchAnalysis,la=lokal.researchAnalysis;
@@ -8215,6 +8219,7 @@ const MODAL_GUARD_TABELLE={
   mChkFrage:{felder:['chkQTi','chkQTx'],extra:()=>chkFrageZustand(),save:()=>CHK_WINDOW.chkFrageSpeichern(),was:'This question'},
   // Notes (851): Eintrag (Titel, Beschreibung, Datum, Quelle, Pin + Bias/Assets/Eltern/Wichtig als Zustand).
   mThema:{felder:['thTi','thTx','thD','thSrc','thPin'],extra:()=>thZustand(),save:()=>TH_WINDOW.thSpeichern(),was:'This note'},
+  mMarkt:{felder:[],extra:()=>mmZustand(),save:()=>MM_WINDOW.mmSpeichern(),was:'This point'},
   // Notes-Ordner (813): Punkt (Titel, Inhalt + Bias/Ast/Ordner als Zustand) und Ordnername.
   mNoPunkt:{felder:['noPtTi','noPtTx'],extra:()=>punktZustand(),save:()=>ORDNER_WINDOW.punktSpeichern(),was:'This point'},
   mResNote:{felder:['resNTitle','resNBody','resNTags','resNFav','resNPin','resNEvt'],
@@ -17061,7 +17066,7 @@ function rerenderNotesHostRoh(){
 // (gespeicherte Tab-Stapel halten). 30 Tage, je Eintrag Restore / Delete forever.
 function datumKurz(iso){const d=new Date(iso);return isNaN(d)?'':fmtDayShort(d.toISOString().slice(0,10));}   // 768: zweistelliges Jahr wie ueberall (check/datum.js));}
 function trashArt(t){return t.kind==='note'?(t.data&&t.data.cb?'Bank note':notizIstChart(t.data)?'Chart note':'Note'):t.kind==='folder'?'Folder':(TRASH_ARTEN[t.kind]||t.kind);}
-const TRASH_ARTEN={gphist:'Gameplan',gpnotiz:'Gameplan note',econth:'Thesis',chkl:'Checklist',chkf:'Checklist folder',chkq:'Checklist question',dslot:'Saved view',trade:'Trade',calev:'Calendar event',pair:'Pair',watch:'Watchlist',palert:'Price alert',ealert:'Event alert',sym:'Asset',rub:'Card',ind:'Indicator',widget:'Dashboard card'};
+const TRASH_ARTEN={mmap:'Market map point',gphist:'Gameplan',gpnotiz:'Gameplan note',econth:'Thesis',chkl:'Checklist',chkf:'Checklist folder',chkq:'Checklist question',dslot:'Saved view',trade:'Trade',calev:'Calendar event',pair:'Pair',watch:'Watchlist',palert:'Price alert',ealert:'Event alert',sym:'Asset',rub:'Card',ind:'Indicator',widget:'Dashboard card'};
 function renderResearch(){
   const wrap=document.getElementById('resWrap');if(!wrap)return;
   const l=(research.trash||[]).filter(t=>t&&t.kind!=='folder').slice().sort((a,b)=>String(b.delAt).localeCompare(String(a.delAt)));
@@ -28406,6 +28411,7 @@ try{sprungtestStart();}catch(e){}
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
+try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
   preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,

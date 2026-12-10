@@ -8767,30 +8767,72 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .th-karte-neu{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:var(--r);border:2px dashed var(--bd);background:none;color:var(--t2);font:700 var(--fs-sm)/1 var(--ff-text);cursor:pointer}
 .th-1z{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .th-k-z{cursor:pointer}
-/* ── NOTES: Market map (Nutzer 2026-12-09, 877 Vorschau 1-10 -> 879 Baum oben, Begriffe 1-5, Ranking 1-5, js/notizgrafik.js) ──
-   Reine Vorschau mit Beispielinhalt. Baum in der GEMESSENEN Kartenbreite (echte Schriftgroesse), muss am iPad
-   beim Oeffnen von Notes komplett sichtbar sein (Nutzer: "darf nicht zu gross sein"). Darunter die Karten je Ast. */
-.ng-karte{margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+/* ── NOTES: Market map (Nutzer 2026-12-09/10, 877 Vorschau -> 879 Baum oben -> 880 angebunden, js/notizgrafik.js) ──
+   Baum in der GEMESSENEN Breite (echte Schrift), am iPad beim Oeffnen komplett sichtbar. Rechts Upcoming events
+   (eigenes Ranking: Platz-Kachel + Stufen-Meter). Farben: Driving = Bias-bullish, Worries = negative Kerze. */
+.ng-karte{--ng-drv:var(--bias-bull);--ng-drv-ink:#fff;--ng-wor:var(--cndl-dn);--ng-wor-ink:#fff;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;container-type:inline-size}
+:root[data-fx-theme="midnight"] .ng-karte,:root[data-fx-theme="midnight"] .mm-modal{--ng-wor-ink:#111A2B}
+.mm-modal{--ng-drv:var(--bias-bull);--ng-drv-ink:#fff;--ng-wor:var(--cndl-dn);--ng-wor-ink:#fff}
 .ng-karte .ab-tile-hd{margin-bottom:0}
-.ng-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.ng-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .ng-gw{display:inline-flex;align-items:center;gap:8px}
 .ng-gl{font:700 var(--fs-2xs)/1 var(--ff-text);letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
-.ng-sub{font-size:var(--fs-sm);color:var(--t2);line-height:1.45}.ng-sub b{color:var(--t0)}
-.ng-map{width:100%;min-height:40px}
+.ng-sub{font-size:var(--fs-xs);color:var(--t2)}.ng-sub b{color:var(--t0)}
+.ng-oben{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:18px;align-items:start}
+@container (max-width:820px){.ng-oben{grid-template-columns:minmax(0,1fr)}}
+.ng-map{width:100%;min-width:0;min-height:40px}
 .ng-svg{display:block}.ng-svg text{font-family:var(--ff-text)}
 .ng-leaf{cursor:pointer;outline:none}
 @media(hover:hover){.ng-leaf:hover rect{filter:brightness(1.12)}}
-.ng-leaf:focus-visible rect{stroke:#0B5FCC;stroke-width:2.4}
-.ng-gruppen{display:flex;flex-direction:column;gap:12px;margin-top:6px;padding-top:12px;border-top:1px solid var(--bd)}
+.ng-leaf:focus-visible rect{stroke:var(--accent);stroke-width:2}
+.ng-leer{padding:6px 2px;color:var(--t3);font-size:var(--fs-sm)}.ng-leer b{color:var(--t1)}
+/* Upcoming events */
+.ng-evt{border:1px solid var(--bd);border-radius:12px;background:var(--bg2);padding:10px}
+.ng-evt-hd{display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--t0);margin-bottom:8px}
+.ng-add{margin-left:auto;height:28px;display:inline-flex;align-items:center;gap:4px;padding:0 10px;font-size:var(--fs-xs)}
+.ng-evt-l{display:flex;flex-direction:column;gap:6px}
+.ng-ev{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;text-align:left;padding:7px 9px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--t0);cursor:pointer;font:inherit}
+.ng-ev-r{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:var(--t0);color:var(--card);font:800 var(--fs-sm)/1 var(--ff-num)}
+.ng-ev-x{display:flex;flex-direction:column;gap:2px;min-width:0}.ng-ev-x b{font:700 var(--fs-sm)/1.25 var(--ff-text);overflow-wrap:anywhere}
+.ng-ev-d{font-size:var(--fs-2xs);color:var(--t2)}.ng-ev-d em{font-style:normal;font-weight:700;color:var(--t1)}
+.ng-ev-m{display:inline-flex;gap:2px}.ng-ev-m i{width:5px;height:14px;border-radius:2px;background:var(--bg3)}.ng-ev-m i.an{background:var(--t0)}
+.ng-ev.alt{opacity:.6}
+/* Karten je Ast */
+.ng-gruppen{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--bd)}
 .ng-gr-hd{display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--t0);margin-bottom:8px}
-.ng-gr-dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}.ng-gr-dot.leer{background:#fff;border:2px solid var(--c);box-sizing:border-box}
+.ng-gr-dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .ng-gr-n{font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t3)}
 .ng-ncs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.ng-nc{border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--card);transition:box-shadow .25s,border-color .25s}
+.ng-nc{border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--card);transition:box-shadow .25s,border-color .25s;cursor:pointer;text-align:left}
 .ng-nc.ng-hl{border-color:var(--ui-act);box-shadow:0 0 0 2px var(--ui-act)}
-.ng-nc-t{display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--t0)}
+.ng-nc-t{display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--t0)}.ng-nc-t b{flex:1;min-width:0;overflow-wrap:anywhere}
+.ng-nc-ed{color:var(--t3);display:inline-flex}
 .ng-rang{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:99px;background:var(--bg2);color:var(--t1);font:800 var(--fs-2xs)/1 var(--ff-num);flex:none}
 .ng-nc ul{margin:6px 0 0;padding-left:16px;font-size:var(--fs-sm);color:var(--t1);line-height:1.5}
+.ng-nc-as{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ng-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);font:700 var(--fs-2xs)/1 var(--ff-num)}
+/* Fenster mMarkt (Layout 1-5) */
+.mm-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.mm-hd h3{margin:0}
+.mm-lay-w{display:inline-flex;align-items:center;gap:8px}.mm-lay-w i{font-size:var(--fs-xs);color:var(--t2)}
+#mmBody{display:flex;flex-direction:column}
+.mm-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mm-ta{min-height:84px;resize:vertical}
+.mm-bl{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.mm-bl-z{display:flex;align-items:center;gap:8px}.mm-bl-z .m-inp{margin:0;flex:1}
+.mm-bl-p{width:6px;height:6px;border-radius:50%;background:var(--t2);flex:none}
+.mm-x{width:28px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);cursor:pointer;flex:none}
+.mm-bl-neu{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:28px;font-size:var(--fs-xs)}
+.mm-as{display:flex;flex-direction:column;gap:6px}.mm-as-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;align-items:center;font-size:var(--fs-xs)}
+.mm-as-raster{display:flex;flex-wrap:wrap;gap:4px}
+.mm-split{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}@media(max-width:620px){.mm-split{grid-template-columns:1fr}}
+.mm-prev-w .ng-nc{cursor:default}
+.mm-ti-gross{font-size:var(--fs-lg)!important;font-weight:700;height:40px}
+.mm-leiter{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.mm-lt{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);font-size:var(--fs-sm);color:var(--t1)}
+.mm-lt.on{border-color:var(--ui-act);background:var(--bg2);color:var(--t0)}.mm-lt.on b{flex:1}
+.mm-pf{width:28px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--t1);cursor:pointer}.mm-pf:disabled{opacity:.35;cursor:default}
+.mm-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}.mm-kopf .m-inp,.mm-kopf .no-seg{margin:0}
+.mm-step{display:inline-flex;align-items:center;gap:8px;height:34px}.mm-step b{font:800 var(--fs-md)/1 var(--ff-num);min-width:18px;text-align:center}.mm-step span{font-size:var(--fs-xs);color:var(--t2)}.mm-step .btn{width:34px;height:34px;padding:0}
 /* Fenster */
 .th-ta{min-height:120px;resize:vertical}
 .th-ed-as{display:flex;flex-direction:column;gap:6px}.th-ed-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;align-items:center;font-size:var(--fs-xs)}
@@ -8883,11 +8925,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-879 - Notes: market map on top (tree), 5 term sets + 5 ranking views, tap a title to jump to its card (878: calendar impact levels)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-880 - Notes: market map live - Driving/Worries with weight bars, upcoming events ranking, edit any point (5 window layouts), linked assets (5 views), synced"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-879</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-880</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9580,6 +9622,14 @@ window.fxLogoSvg=function(art){
     <label class="dm-lbl" for="chkQOrd">Folder</label>
     <select class="m-inp" id="chkQOrd" data-nativ></select>
     <div class="m-btns"><button class="btn" id="chkQDel" style="margin-right:auto" onclick="chkFrageLoeschen()" hidden>Delete</button><button class="btn" onclick="closeMGuarded('mChkFrage')">Cancel</button><button class="btn g" onclick="chkFrageSpeichern()">Save</button></div>
+  </div>
+</div>
+<!-- Market map: Punkt/Event anlegen + bearbeiten (Nutzer 2026-12-10, 880, js/notizgrafik.js; Layout 1-5 bis zur Wahl) -->
+<div class="ov" id="mMarkt" style="display:none">
+  <div class="modal mm-modal" style="max-width:640px">
+    <div class="mm-hd"><h3 id="mmTitel">New point</h3><span class="mm-lay-w"><span class="ng-gl">Layout</span><span class="zp" role="group" aria-label="Window layout" id="mmLay"></span><i id="mmLayName"></i></span></div>
+    <div id="mmBody"></div>
+    <div class="m-btns"><button class="btn" id="mmDel" style="margin-right:auto" onclick="mmLoeschen()" hidden>Delete</button><button class="btn" onclick="closeMGuarded('mMarkt')">Cancel</button><button class="btn g" onclick="mmSpeichern()">Save</button></div>
   </div>
 </div>
 <div class="ov" id="mThema" style="display:none">

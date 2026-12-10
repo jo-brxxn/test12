@@ -116,11 +116,11 @@ export function renderThemen() {
     ngZeichnen();
     return;
   }
-  // 879: Market map OBEN, darunter ihre Karten, dann die Themenkarten (js/notizgrafik.js, nur Beispielinhalt)
+  // 879/880: Market map OBEN, darunter ihre Karten, dann die Themenkarten (js/notizgrafik.js, nur Beispielinhalt)
   el.innerHTML = ngHtml(H.abInfoBtn('Market map', NG_INFO)) + leiste + kartenHtml();
   ngZeichnen();
 }
-const NG_INFO = ['<b>Preview</b> | example content, not your data', '<b>Terms 1–5</b> | names of the three branches', '<b>Ranking 1–5</b> | how the order of importance is shown', '<b>Tap a title</b> | jumps to its card below'];
+const NG_INFO = ['<b>Driving</b> | what carries the market, place 1 = most important', '<b>Worries</b> | what weighs on it, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
 const INFO = ['<b>Topic</b> | a big theme of the day — e.g. a cyber attack, a tariff wave', '<b>Subtopic</b> | what it affects — assets, sectors, central banks; any depth',
   '<b>Tap a point</b> | opens it to edit — the description shows in full there', '<b>Bias</b> | bullish / neutral / bearish for what the entry is about',
   '<b>Assets</b> | tap a chip to filter everything linked to it', '<b>Saved</b> | on every device, deleted entries go to the Trash'];

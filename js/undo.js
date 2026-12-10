@@ -267,6 +267,13 @@ function zeitstempelFrisch(stand,patches){
       if(!istObj(S.gameplans[x.p[2]]))S.gameplans[x.p[2]]={b:'',th:'',en:{t:'',k:'',v:''},br:{t:'',k:'',v:''},t:0};
       S.gameplans[x.p[2]].t=jetzt;
     }
+    if(x.p[1]==='marktMap'&&x.p[2]){
+      // Market map je Eintrag vereint (juengeres t gewinnt): Rueckgaengig braucht ein frisches t, ein
+      // ENTFERNTER Eintrag einen Loesch-Marker - sonst holt ihn der Abgleich vom anderen Geraet zurueck (880).
+      if(!istObj(S.marktMap))S.marktMap={};
+      const m=S.marktMap[x.p[2]];
+      if(!istObj(m))S.marktMap[x.p[2]]={id:x.p[2],del:jetzt,t:jetzt};else m.t=jetzt;
+    }
     let c=S;
     for(let i=1;i<x.p.length;i++){
       const prev=c;c=hole(c,x.p[i]);

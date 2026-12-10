@@ -433,3 +433,13 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Papierkorb-Art `thema` (Knoten samt Unterthemen); in `neueFelderBehalten` geschützt.
 - Nur Sitzung: Design 1–5, Suche, Filter, gewähltes Thema, Zugeklapptes.
 - Wächter `check/themen.js`.
+
+## Market map (seit 2026-12-10, 880)
+- `marktMap` im Snapshot: `{id:{id,k,ti,l[],a[],d,o,c,t,del?}}` (`js/notizgrafik.js`, `mmRein`)
+  - `k` = `drv` Driving | `wor` Worries | `evt` Event; `o` = Platz im Ast; `l` = Stichpunkte; `a` = Assets; `d` = Datum (nur Events)
+- Abgleich `mmVereinen` **je Punkt** nach neuerem `t`; gleich alt → Löschen gewinnt; Marker `{id,del,t}`.
+- Verschieben stempelt **jeden** Punkt neu, dessen Platz sich ändert — sonst gewinnt beim Abgleich die alte Reihenfolge.
+- **Platzhalter** (`SAAT`, feste Ids `mm-*`) mit `t:0`: nur ergänzt, wenn die Id gar nicht existiert — auch nicht als Marker. Jede echte Änderung/Löschung (`t>0`) schlägt sie.
+- Papierkorb-Art `mmap`; in `neueFelderBehalten`; Undo stempelt über `zeitstempelFrisch` (`js/undo.js`).
+- Nur Sitzung: Asset-Darstellung 1–5, Fenster-Layout 1–5.
+- Wächter `check/marktmap.js`.

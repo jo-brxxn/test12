@@ -1837,10 +1837,14 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Darstellung (seit 853, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte, tiefere als „+N“); Tipp auf einen Stichpunkt = bearbeiten. Mindmap (852) zurückgenommen. Keine Zähl-Leisten (`docs/design-system.md`).
 - **Economy** liegt seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*); **Gameplan seit 873 wieder eigener Eintrag** (Nutzer 2026-12-08: *„raus aus dem Stapel“*), `NIE_IM_STAPEL`. Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).
 
-## Seite Notes — Market map (seit 879, Nutzer 2026-12-09)
+## Seite Notes — Market map (seit 879, angebunden seit 880, Nutzer 2026-12-09/10)
 
-- **Reihenfolge:** Market map (Baum) → ihre Karten je Ast → Leiste + bisherige Themenkarten ganz unten.
-- **Am iPad beim Öffnen komplett sichtbar** (Nutzer: *„am iPad direkt die komplette Market Map sehen … darf nicht zu groß sein“*): Baum in der gemessenen Kartenbreite, Zeilenhöhe 27 px, gemessen unterer Rand 652 px bei 1024×768 / 1180×820 / 820×1180. Neue Zeilen nur, wenn das weiter passt.
-- **Tipp auf einen Titel** → scrollt zur Karte und hebt sie 1,8 s hervor.
-- **Ranking = feste Reihenfolge** (Platz 1, 2, 3 … je Ast), kein „% priced in“.
-- **Stand:** Vorschau mit Beispielinhalt, Umschalter Terms 1–5 + Ranking 1–5 (`js/notizgrafik.js`); Anbindung an echte Karten mit Sync erst nach Wahl des Nutzers.
+- **Reihenfolge:** Market map (Baum links + **Upcoming events** rechts) → Karten je Ast mit *+ Driver* / *+ Worry* → Leiste + bisherige Themenkarten ganz unten.
+- **Zwei Äste:** **Driving** (Farbe `--bias-bull`) · **Worries** (Farbe der negativen Kerze `--cndl-dn`, dunkle Vorlage: Text dunkel). „Hopes“ entfernt (880), Baum dafür leicht nach rechts.
+- **Ranking:** Gewichtsbalken nach Platz (Terms-Wahl 1, Ranking-Wahl 3 — Umschalter Terms/Ranking entfernt).
+- **Upcoming events:** eigene Liste rechts, Platz-Kachel + 5-Stufen-Balken, Datum (*Add a date* / *Today* / *Past ·* gedimmt), Tipp = bearbeiten, *+ Event*. Unter 820 px Kartenbreite unter dem Baum.
+- **Am iPad beim Öffnen komplett sichtbar** (Nutzer: *„darf nicht zu groß sein“*): gemessen Baum unten 566 px, Events 524 px bei 1024×768. Neue Zeilen nur, wenn das weiter passt (`check/marktmap.js` C).
+- **Tipp auf einen Titel** → scrollt zur Karte, hebt sie 1,8 s hervor. **Tipp auf eine Karte** → Bearbeiten-Fenster `#mMarkt` (Typ, Titel, Platz, Stichpunkte, Assets, bei Events Datum; Delete → Papierkorb).
+- **Assets je Punkt** hinter dem Titel; 5 Darstellungen zur Wahl (Chips · Count · Text · Column · Capsule), **nur Sitzung**, Standard 1, bis der Nutzer wählt.
+- **Fenster-Layout** 1–5 (Form · Bullet list · Live preview · Rank ladder · Compact), **nur Sitzung**, Standard 1, bis der Nutzer wählt.
+- **Startinhalt:** die 14 Platzhalter bleiben als bearbeitbarer Inhalt (Nutzer: *„Lass die ganzen Platzhalter auch einfach da“*), ohne Datum, ohne Zahlen. Daten/Sync: `docs/state-sync.md` „Market map“.
