@@ -24479,3 +24479,6 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Watchlist in Insights**: Default-Stapel + Nachzug beim Laden/Pull/Import wie `econ`. *Gameplan* bleibt in Notes (Widerspruch zur Anweisung von 2026-12-11 früher am Tag — gemeldet).
 - **Neue Arbeitsregel** (CLAUDE.md Regel 2/5, `docs/workflow.md`): umsetzen → kurzer Funktionstest → pushen → Wächter → beheben.
 - Neuer Wächter `check/notesplan.js` (A–H), Gegenprobe (Gruppe ersetzt) rot.
+
+### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-893)
+- Wächterlauf nach dem Push (neue Regel): 22/23 grün. Rot: `klickscroll` A — alte Gameplan-Seite, `.gzk-w` scrollte senkrecht (gemessen **643/663 px**, 1920 + 390 px). Ursache: `overflow-x:auto` setzt `overflow-y` implizit auf `auto`, überstehende Chips → 20 px Überhang. Nicht durch 890 verursacht (`js/gpzeit.js` seit 878 unverändert, mehr Termine in den Daten). Behoben: `.gzk-w{overflow-y:hidden}`.

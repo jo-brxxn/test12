@@ -8605,7 +8605,9 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .gzk-lg.s-asia,.gzk-lg.s-ldn,.gzk-lg.s-ov,.gzk-lg.s-ny{background:var(--s);box-shadow:inset 0 0 0 1px var(--bd2)}
 /* Rahmen + Tageskopf */
 .gzk .gzp-ak,.gzk-zahlen,.gzk-h{position:sticky;left:0;z-index:4}
-.gzk-w{position:relative;overflow-x:auto;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
+/* 892: overflow-x:auto macht overflow-y implizit auto - 20 px ueberstehende Chips liessen das Raster senkrecht
+   scrollen (check/klickscroll A, gemessen 643/663). Senkrecht nie. */
+.gzk-w{position:relative;overflow-x:auto;overflow-y:hidden;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
 .gzk{display:grid;grid-template-columns:64px repeat(5,minmax(150px,1fr));min-width:max(100%,814px)}   /* Mindestbreite = Spalten, sonst haelt sticky die Uhrzeit-Spalte nicht */
 .gzp-kopf{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;background:var(--bg2);border-bottom:1px solid var(--bd2);border-left:1px solid var(--bd);min-width:0}
 .gzp-kopf.gzp-ak{border-left:0}
@@ -9074,11 +9076,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-892 - Notes Gameplan live (layout 1): ranking of all currencies + added assets in Bullish/Neutral/Bearish, market recap per day with asset columns Forex/Commodities/Indices &amp; stocks/Crypto and chart markers, editable groups Risk-on/Risk-off; calendar impact colours High red, Medium orange; sidebar: the selection box now glides to the new category, Watchlist moved into Insights"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-893 - Notes Gameplan live (layout 1): ranking of all currencies + added assets in Bullish/Neutral/Bearish, market recap per day with asset columns Forex/Commodities/Indices &amp; stocks/Crypto and chart markers, editable groups Risk-on/Risk-off; calendar impact colours High red, Medium orange; sidebar: the selection box now glides to the new category, Watchlist moved into Insights; old gameplan grid no longer scrolls vertically"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-892</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-893</span>
     </span>
   </div>
   <div class="hdr-r">
