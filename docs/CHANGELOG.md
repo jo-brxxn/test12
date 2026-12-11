@@ -24581,3 +24581,9 @@ Nutzer (iPad-Foto USD): *„Das USD Basket steht komplett allein in einer Zeile.
 - **Gemessen:** Titel und Korb mit gleicher Mitte (1194 px: 260/260, 390 px: 386/386), kein Seitenüberlauf. Die Karte ist eine Zeile kürzer.
 - `check/designregeln.js` K4 erwartet den Korb jetzt neben dem Titel.
 
+
+### 2026-12-11 — Farbpaare neutral: Weiß-, Grau-, Steintöne mit wenig Blau (VERSION-CHECK-906)
+- **Nutzer:** *„ich finde die Nummer 30 gut … mehr neutrale Farben … Rot, Grün, Blau … gehen leider nicht so gut wegen den Biasfarben, weil das zu stark abblinkt … verschiedene Weiß- und Grautöne, aber es muss auch irgendwie lebendig wirken … ein bisschen Blau beimixen“*.
+- Je 30 Paare Light + Dark neu, alle neutral: **Nr. 1 = bisherige Nr. 30 *Slate*** (gewählt), dazu Blue grey, Steel, Cloud, Silver, Pewter, Fog, Mist, Ash, Graphite, Stone, Greige, Arctic, Glacier, Denim grey, Storm, Smoke, Pearl, Chalk, Concrete, Periwinkle grey, Lavender grey, Sage grey, Moonlight, Platinum, Haze, Nickel, Iron, Ice grey, Navy grey. Sättigung 0–35 %, Grund Luminanz 0,34–0,75, Karte bis zum Sprung 2,0:1.
+- Gemessen: *Navy grey* mit Grund 0,30 → Karte gekappt auf 0,62 → `--t3` 4,29:1 → Grund 0,34/Karte 0,72. Danach alles grün (`hintergrund` B/C/D).
+- Aufgeräumt: zwei Test-Screenshots `a.png`/`b.png` waren versehentlich im Repo (Prüfskript lief im Projektordner) → entfernt.
