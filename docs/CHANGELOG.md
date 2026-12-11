@@ -24466,3 +24466,10 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
 - Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
 - Wächter `hintergrund` A um den Tausch erweitert.
+
+### 2026-12-11 — Farbpaare statt Hintergründe: einfarbiger Grund + Karte mit kleinem Helligkeitssprung (VERSION-CHECK-892)
+- **Nutzer:** *„Such mal … wie andere professionelle Webseiten dieses Problem lösen … Zweifarbenoptik … Hintergrundfarbe ohne Verlauf … zwischen Hintergrundfarbe der Karten und der richtigen Hintergrundfarbe … ein kleiner Farbsprung in der Helligkeit … Farbenpaare … Rottöne, Blautöne und weitere Töne“*.
+- **Recherche:** Material 3 (Surface → Surface container, Tonabstufung statt Schatten; Dark: höher = heller), Radix Colors (Stufe 1 App-Grund, Stufe 2 Fläche/Karte), Dark-Beispiele #121212/#1E1E1E (≈ 4–6 % Helligkeit je Ebene), Dashboards: viele Karten → Grund leicht dunkler als die Karte.
+- **Umbau:** Die 30 kräftigen Verlaufs-Hintergründe (889, `appHg`) sind entfernt. Neu: je 30 Paare `[Name, Seitengrund, Karte]` für Light und Dark (10 Rot, 10 Blau, 10 andere: Graphite, Sand, Sage, Mint, Lavender, Gold, Teal …). Grund einfarbig (`--bg0`, kein `background-image`), Karte `--card`/`--bg2`, Innenflächen `--bg1/3/4` aus beiden gemischt. Leiste: eine Zeile *Pairs · Light/Dark*, Punkt = halb Grund, halb Karte; *Swap rows* entfällt (nur noch eine Zeile).
+- **Messung:** 8 helle Gründe waren zu dunkel für Text direkt auf der Seite (z. B. *Deep red tint* #D9A9B2: COT-Countdown 3,28:1) → angehoben, alle 60 Gründe ≥ 4,5:1. Sprung Karte/Grund Light 1,16–1,6:1, Dark 1,09–1,18:1.
+- Wächter `hintergrund` neu (S/A/B/C/D), Gegenprobe: Verlauf bleibt am Grund → A rot.
