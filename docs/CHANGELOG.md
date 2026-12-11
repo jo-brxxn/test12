@@ -24509,3 +24509,10 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nutzer:** *„Die Farben müssen deutlich kräftiger“* (zur Leiste aus 894).
 - `--leiste-bg` Textfarbe 9 % → **Akzentfarbe 30 %**, `--leiste-bd` Textfarbe 20 % → **Akzentfarbe 80 %** (Midnight Cyan, hell Petrol). Zwischenstufe 20/60 % per Bild geprüft — zu schwach.
 - Aktive Zeit-/EMA-Pillen bleiben unterscheidbar (gefüllt vs. Band).
+
+### 2026-12-11 — Leisten-Markierung hakte beim Wechsel von/zum Dashboard (VERSION-CHECK-898)
+**Nutzer:** *„Das geht überall flüssig nur wenn man von Dashboard weg oder dahin wechselt dann springt das mehr da hakt es“*.
+- **Reproduziert** (Playwright, CPU 4× gedrosselt ≈ iPad, Long-Task-Beobachter + Markerlage je Bild): Markierung und Seitenaufbau im selben Schritt → das erste Bild kam erst nach dem Aufbau. → Dashboard **316–404 ms** Blockade, Bewegung ab ~330–430 ms; Dashboard → Calendar **166 + 218 ms**; → Journal nur 53–82 ms (deshalb „überall flüssig“).
+- **Wurzel**: Reihenfolge im Klickweg. `onTabClick` setzt jetzt Hervorhebung + Markierung sofort, lässt ein Bild zeichnen (`requestAnimationFrame` → `setTimeout 0`) und baut erst dann die Seite; die `transform`-Bewegung läuft auf dem Compositor weiter. Mehrfachklicks: nur der letzte baut. `showTab()` selbst bleibt synchron (Suche, Tasten, Prüfskripte).
+- **Gemessen danach**: Bewegung startet im ersten Bild (9–16 ms), nach der 281-ms-Blockade steht der Marker bei 347 ms schon fast am Ziel (Zeitbasis ab Klick, nicht ab Aufbau-Ende).
+- Klasse: einziger Weg mit Animation + schwerem Aufbau im selben Schritt ist der Leisten-Klick; Stapel-Panels (`onStackClick`) bauen keine Seite.
