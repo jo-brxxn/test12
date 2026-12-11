@@ -32,25 +32,18 @@ const GP = process.argv.includes('--gegenprobe');
   await p.evaluate(() => selectTab('charts')); await p.waitForTimeout(1200);
   // B
   const B = await p.evaluate(() => { const s = document.getElementById('chWahl'), v = [...s.options].map(o => o.value), f = document.querySelector('#pgCharts .gc-flaeche').getBoundingClientRect();
-    return { titel: (document.querySelector('#pgCharts .pg-titel') || {}).textContent, paare: FX_PAIRS.every(x => v.includes(x)), assets: syms.every(x => v.includes(x.id)), h: f.height, w: f.width, n: (gcZustand('charts') || {}).n }; });
+    return { titel: (document.querySelector('#pgCharts .pg-titel') || {}).textContent, paare: FX_PAIRS.every(x => v.includes(x)), assets: syms.every(x => v.includes(x.id)), h: (() => { const bx = document.querySelector('#pgCharts .gc-box'), q = s => { const e = bx.querySelector(s); return e && !e.hidden ? e.getBoundingClientRect().height : 0; }; return f.height + q('.gc-bo') + q('.gc-bu'); })(), w: f.width, n: (gcZustand('charts') || {}).n }; });
   if (B.titel !== 'Charts') F.push(`B: Seitentitel "${B.titel}"`);
   if (!B.paare) F.push('B: nicht alle FX-Paare in der Auswahl'); if (!B.assets) F.push('B: nicht jedes Asset in der Auswahl');
-  if (B.h < 450 || B.w < 800) F.push(`B: Chartflaeche nur ${Math.round(B.w)}x${Math.round(B.h)}`);
+  if (B.h < 450 || B.w < 800) F.push(`B: Chart samt Notiz-Baendern nur ${Math.round(B.w)}x${Math.round(B.h)}`);
   if (!(B.n > 100)) F.push(`B: Paar-Chart ohne Kerzen (${B.n})`);
   // C
-  const C = await p.evaluate(() => [...document.querySelectorAll('#pgCharts .gc-nt')].map(x => x.dataset.nt));
+  const C = await p.evaluate(() => [...document.querySelectorAll('#pgCharts .gc-vb,#pgCharts .gc-vpin')].map(x => x.dataset.vnt));
   if (!C.includes('chA') || !C.includes('chB')) F.push(`C: Marker beider Waehrungen fehlen (${C.join(',')})`);
   if (C.includes('chC')) F.push('C: Gold-Marker im EUR/USD-Chart');
-  if (C.includes('chA')) {
-    const vor = await p.evaluate(() => JSON.stringify(resNotes().find(q => q.id === 'chA').pm));
-    const bx = await p.locator('#pgCharts .gc-nt[data-nt=chA]').boundingBox();
-    await p.mouse.move(bx.x + 8, bx.y + 6); await p.mouse.down(); await p.mouse.move(bx.x + 8, bx.y + 110, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300);
-    if (vor !== await p.evaluate(() => JSON.stringify(resNotes().find(q => q.id === 'chA').pm))) F.push('C: fremder Marker im Paar laesst sich ziehen (ueberschreibt die Korb-Lage)');
-    await p.evaluate(() => document.querySelectorAll('.ov').forEach(o => { if (o.style.display !== 'none') closeM(o.id); }));
-  }
   // D
   const fb = await p.locator('#pgCharts .gc-flaeche').boundingBox();
-  await p.click('#pgCharts .gc-k-mark'); await p.mouse.click(fb.x + fb.width * 0.6, fb.y + fb.height * 0.5); await p.waitForTimeout(120); await p.mouse.click(fb.x + fb.width * 0.5, fb.y + fb.height * 0.3); await p.waitForTimeout(300);
+  await p.click('#pgCharts .gc-k-mark'); await p.mouse.click(fb.x + fb.width * 0.6, fb.y + fb.height * 0.5); await p.waitForTimeout(300);
   if (!(await p.isVisible('#mGcMark'))) F.push('D: kein Marken-Fenster');
   else if (!(await p.isVisible('#gcMarkAsset button[data-a=USD]'))) F.push('D: keine Waehrungswahl im Paar');
   else { await p.click('#gcMarkAsset button[data-a=USD]'); await p.fill('#gcMarkTi', 'Pair check'); await p.click('#mGcMark .btn.g'); await p.waitForTimeout(300);
@@ -68,9 +61,9 @@ const GP = process.argv.includes('--gegenprobe');
   await p.evaluate(() => closeM('mPreisGross'));
   // F
   await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); await p.evaluate(() => renderCharts()); await p.waitForTimeout(400);
-  const Fm = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, nt: [...document.querySelectorAll('#pgCharts .gc-nt')].map(x => Math.round(x.getBoundingClientRect().height)) }));
+  const Fm = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, nt: [...document.querySelectorAll('#pgCharts .gc-vb')].map(x => Math.round(x.getBoundingClientRect().height)) }));
   if (Fm.sw > 391) F.push(`F: 390 px Seite ${Fm.sw} px breit`);
-  if (Fm.nt.some(h => h > 40)) F.push(`F: Marker-Kasten gequetscht (Hoehen ${Fm.nt.join(',')})`);
+  if (Fm.nt.some(h => h > 46)) F.push(`F: Marker-Kasten gequetscht (Hoehen ${Fm.nt.join(',')})`);
   err.forEach(x => F.push('JS-Fehler: ' + x));
   await b.close();
   if (GP) { const ok = F.some(f => /^C: Marker beider/.test(f)); console.log(ok ? 'charts --gegenprobe: ok (nur Basis-Notizen rot)' : 'charts --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }

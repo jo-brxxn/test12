@@ -3,7 +3,8 @@
 // Optionen und mach eine rote und eine dunkelblaue Option".
 //  S  statisch: Sync wie fxTheme - Push + Export (data.appHg), Import (_imp.appHg), Pull mit prefPending (cd.appHg);
 //     Frueh-Weiche im <head> kennt dieselben Ids wie HG_LISTE; jede Id hat eine CSS-Regel
-//  A  Settings: Knopfgruppe #hgWahl = .zp mit allen Optionen, Tipp setzt data-hg + localStorage, genau eine "on"
+//  A  (888) Umschalter in der Kopfzeile #hgKnopf: Tipp = naechster, reihum alle Optionen, setzt data-hg + localStorage,
+//     Name im Knopf; jede Option hat auch eine dunkle Regel ([data-fx-theme])
 //  B  Rot + Dunkelblau: jeder Text, der direkt auf dem Hintergrund steht (kein eigener Grund dazwischen), hat
 //     >= 4,5:1 gegen die Grundfarbe - alle Seiten der Leiste + eine Asset-Seite, 1180 px
 //  node check/hintergrund.js [--gegenprobe]   (ohne die hellen Texte fuer Rot/Navy -> B rot)
@@ -30,10 +31,13 @@ const ROOT = path.join(__dirname, '..');
   await p.goto('http://127.0.0.1:' + PORT + '/index.html'); await wartenBisDatenDa(p);
   await p.evaluate(() => { ['lockScreen', 'introOv'].forEach(x => { const e = document.getElementById(x); if (e) e.remove(); }); document.querySelectorAll('.ov').forEach(m => { m.style.display = 'none'; }); });
   // A
-  const A = await p.evaluate(() => { const g = document.getElementById('hgWahl'); if (!g) return { fehlt: 1 };
-    const kn = [...g.querySelectorAll('button')]; const navy = kn.find(k => k.dataset.hg === 'navy'); if (navy) navy.click();
-    return { zp: g.classList.contains('zp'), n: kn.length, soll: HG_LISTE.length, attr: document.documentElement.getAttribute('data-hg'), ls: localStorage.getItem('fxpro_hg'), on: kn.filter(k => k.classList.contains('on')).map(k => k.dataset.hg) }; });
-  if (A.fehlt || !A.zp || A.n !== A.soll || A.attr !== 'navy' || A.ls !== 'navy' || A.on.join() !== 'navy') F.push('A: Auswahl ' + JSON.stringify(A));
+  const A = await p.evaluate(() => { const k = document.getElementById('hgKnopf'); if (!k) return { fehlt: 1 };
+    const ids = []; for (let i = 0; i < HG_LISTE.length; i++) { k.click(); ids.push(document.documentElement.getAttribute('data-hg') || ''); }
+    while ((document.documentElement.getAttribute('data-hg') || '') !== 'navy') k.click();
+    return { ids, alle: HG_LISTE.map(h => h.id).every(id => ids.includes(id)), attr: document.documentElement.getAttribute('data-hg'), ls: localStorage.getItem('fxpro_hg'), lbl: (document.getElementById('hgKnopfL') || {}).textContent }; });
+  if (A.fehlt || !A.alle || A.attr !== 'navy' || A.ls !== 'navy' || !/Navy/.test(A.lbl || '')) F.push('A: Kopf-Umschalter ' + JSON.stringify(A));
+  // A2 (888): jede Option auch im dunklen Modus mit eigener Regel
+  liste.forEach(id => { if (!html.includes(`html[data-hg="${id}"][data-fx-theme]`)) F.push('A2: keine dunkle Regel fuer ' + id); });
   // B
   const tabs = await p.evaluate(() => [...new Set([...document.querySelectorAll('#navSidebar [data-tab]')].map(e => e.dataset.tab))]);
   const asset = await p.evaluate(() => (syms.find(s => s.id === 'EUR') || syms[0]).id);
@@ -61,5 +65,5 @@ const ROOT = path.join(__dirname, '..');
   await b.close();
   if (GP) { const ok = F.some(f => /^B: navy/.test(f)); console.log(ok ? 'hintergrund --gegenprobe: ok (dunkler Text auf Navy gemeldet)' : 'hintergrund --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('hintergrund: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log('hintergrund: ok (Auswahl in Settings, Sync wie Dark mode, Rot/Navy: Text direkt auf dem Grund >= 4,5:1 auf allen Seiten + Asset)');
+  console.log('hintergrund: ok (Umschalter in der Kopfzeile, hell + dunkel, Sync wie Dark mode, Rot/Navy: Text direkt auf dem Grund >= 4,5:1 auf allen Seiten + Asset)');
 })().catch(e => { console.log('hintergrund: ABBRUCH ' + e.message); process.exit(1); });

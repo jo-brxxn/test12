@@ -281,6 +281,8 @@ body.no-ui-anim::before{animation-play-state:paused!important}
 :is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab.on,.cot-cd b,.cot-meta b,.tj-monat){color:#fff}
 :is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .km-tab.on{border-bottom-color:#fff}
 .hg-knopf .btn-lbl{white-space:nowrap}
+/* 888 gemessen 1194 px: mit Namen rueckte der Kopf so eng, dass der Suchtext unter "Saved" lief (check/ueberlappung C) - schmaler nur das Symbol */
+@media(max-width:1299px){.hg-knopf .btn-lbl{display:none}}
 /* Frueherer Nutzer-Wunsch war "ueberall Arial" - umgesetzt als globales
    !important. Das hat allerdings ALLE 200 Monospace-Deklarationen der App
    mit ueberschrieben, die Zahlen waren dadurch nie dicktengleich.

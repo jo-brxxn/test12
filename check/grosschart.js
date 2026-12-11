@@ -55,25 +55,24 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
   const z4 = await p.evaluate(() => gcZustand());
   if (Math.abs(z4.i0 - z0.i0) > 0.5) F.push('C: Doppeltipp setzt nicht zurueck');
   // D
-  if (!(await p.locator('.gc-nt[data-nt="gcchk1"]').count())) F.push('D: vorhandene Notiz mit pm erscheint nicht als Kasten');
+  if (!(await p.locator('#mPreisGross .gc-vb[data-vnt="gcchk1"]').count())) F.push('D: vorhandene Notiz mit pm erscheint nicht als Kasten (Band ueber/unter dem Chart)');
   // 856: mit 150 Analyse-Markern kann an einer festen Stelle ein Kasten/Punkt liegen -> Klick traf ihn statt der
   // Flaeche. Deshalb je Klick die naechste freie Stelle (elementFromPoint = Flaeche/Canvas, kein Marker).
   const freiePos = (fx, fy) => p.evaluate(([fx, fy]) => { const f = document.getElementById('gcFlaeche').getBoundingClientRect();
     for (let d = 0; d < 0.3; d += 0.02) for (const [a, b] of [[fx, fy - d], [fx, fy + d], [fx - d, fy], [fx + d, fy]]) {
       const x = f.left + f.width * a, y = f.top + f.height * b, e = document.elementFromPoint(x, y);
-      if (e && !e.closest('.gc-nt') && (e.id === 'gcCanvas' || e.id === 'gcFlaeche' || e.closest('#gcFlaeche') && !e.closest('path,line'))) return { x, y }; }
+      if (e && !e.closest('[data-vnt]') && (e.id === 'gcCanvas' || e.id === 'gcFlaeche' || e.closest('#gcFlaeche') && !e.closest('path,line'))) return { x, y }; }
     return { x: f.left + f.width * fx, y: f.top + f.height * fy }; }, [fx, fy]);
-  await p.click('#gcMarkBtn'); { const q = await freiePos(0.7, 0.5); await p.mouse.click(q.x, q.y); } await p.waitForTimeout(100); { const q = await freiePos(0.5, 0.3); await p.mouse.click(q.x, q.y); } await p.waitForTimeout(300);
+  await p.click('#gcMarkBtn'); { const q = await freiePos(0.7, 0.5); await p.mouse.click(q.x, q.y); } await p.waitForTimeout(300);
   if (!(await p.isVisible('#mGcMark'))) F.push('D: "+ Mark" -> kein Fenster');
   else { await p.fill('#gcMarkTi', 'GC neu'); await p.click('#mGcMark [data-b=bull]'); await p.click('#mGcMark .btn.g'); await p.waitForTimeout(300); }
   const n = await p.evaluate(() => { const x = resNotes().find(q => q.title === 'GC neu'); return x && { pm: x.pm, b: x.bias }; });
   if (!n || n.pm.a !== 'GOLD' || !n.pm.d || !n.pm.bd || n.pm.bp == null || n.b !== 'bull') F.push(`D: neue Marke falsch gespeichert (${JSON.stringify(n)})`);
-  if (!(await p.locator('.gc-nt:has-text("GC neu")').count())) F.push('D: neue Marke nicht im Chart');
-  const vor = await p.evaluate(() => JSON.stringify(resNotes().find(q => q.id === 'gcchk1').pm));
-  const bx = await p.locator('.gc-nt[data-nt="gcchk1"]').boundingBox();
-  await p.mouse.move(bx.x + 8, bx.y + 6); await p.mouse.down(); await p.mouse.move(bx.x + 8, bx.y + 120, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300);
-  const nach = await p.evaluate(() => resNotes().find(q => q.id === 'gcchk1').pm), v = JSON.parse(vor);
-  if (nach.bp === v.bp || nach.d !== v.d) F.push(`D: Kasten ziehen speichert die neue Lage nicht (${vor} -> ${JSON.stringify(nach)})`);
+  if (!(await p.locator('#mPreisGross .gc-vb:has-text("GC neu")').count())) F.push('D: neue Marke nicht im Band');
+  // 888: Kaesten liegen ausserhalb der Flaeche, Tipp = Notizfenster (kein Ziehen mehr)
+  await p.locator('#mPreisGross .gc-vb[data-vnt="gcchk1"]').click(); await p.waitForTimeout(300);
+  if (await p.evaluate(() => document.getElementById('mResNote').style.display) !== 'flex') F.push('D: Tipp auf den Kasten oeffnet die Notiz nicht');
+  await p.evaluate(() => closeM('mResNote')); await p.waitForTimeout(150);
   // E
   await p.evaluate(() => { document.getElementById('gcFlaeche').dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' })); });
   await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(100);
@@ -116,5 +115,5 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
   if (GPF) { const ok = F.some(f => /^F: kurzes Tippen/.test(f)); console.log(ok ? 'grosschart --gegenprobe-f: ok (Kreuz bleibt nach Tipp -> rot)' : 'grosschart --gegenprobe-f: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => /^D: Kasten ziehen/.test(f)); console.log(ok ? 'grosschart --gegenprobe: ok (Verschieben ohne Speichern rot)' : 'grosschart --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log(`grosschart: ${F.length} Befund(e)\n  ` + F.join('\n  ')); process.exit(1); }
-  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker anzeigen/setzen/verschieben; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand; keine Release-Striche)');
+  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker in Baendern anzeigen/setzen, Tipp = Notiz; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand; keine Release-Striche)');
 })().catch(e => { console.log('grosschart: ABBRUCH ' + e.message); process.exit(1); });

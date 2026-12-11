@@ -391,7 +391,7 @@ function erstellen(root) {
       const unten = sp.seite === 'u';
       sp.out.forEach(({ it, r, left }) => {
         const col = farbeB(it.n.bias), y = unten ? sp.y0 + r * 26 : sp.y0 + (sp.rows - 1 - r) * 26, yk = ext(it, !unten);
-        if (it.bi > it.ai) { const t = unten ? -4 : 4; svg += `<path class="gc-ph" d="M${it.x} ${yk + t}V${yk}H${it.x1}V${yk + t}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
+        if (it.bi > it.ai) { const t = unten ? -4 : 4; svg += `<path class="gc-ph" data-nt="${e(it.n.id)}" data-s="${it.x},${yk},${it.x1}" d="M${it.x} ${yk + t}V${yk}H${it.x1}V${yk + t}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
         const px = left + 11, y1 = unten ? y : y + 22, yb = y1 + (unten ? -8 : 8);
         svg += px === it.x ? `<line x1="${it.x}" y1="${y1}" x2="${it.x}" y2="${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3"/>` : `<path d="M${px} ${y1}V${yb}L${it.x} ${yb + (unten ? -8 : 8)}V${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3" fill="none"/>`;
         h += `<span class="gc-dot" style="left:${it.x}px;top:${yk}px;--c:${col}"></span><button type="button" class="gc-vpin" data-vnt="${e(it.n.id)}" style="left:${left}px;top:${y}px;--c:${col}" title="${e(it.n.title || 'Note')}">${it.nr}</button>`;
