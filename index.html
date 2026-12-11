@@ -3485,7 +3485,9 @@ body.res-return-active #resBackBar{display:flex}
    grossen Charts (.gc-hd): eigener Grund (Textfarbe als Hauch ueber JEDER Kartenfarbe, auch den 30 Hintergruenden 889)
    + Trennlinie unten. In der Karte oben gerundet (sitzt auf dem Chart), im Chart-Fenster randlos ueber die volle Breite.
    Geprueft von check/leiste.js. */
-:root{--leiste-bg:color-mix(in srgb,var(--t0) 9%,transparent);--leiste-bd:color-mix(in srgb,var(--t0) 20%,transparent)}
+/* 895 (Nutzer 2026-12-11: "Die Farben muessen deutlich kraeftiger"): statt grauem Hauch (Textfarbe 9 %) die
+   Akzentfarbe der Vorlage - Band 30 %, Linie 80 % */
+:root{--leiste-bg:color-mix(in srgb,var(--accent) 30%,transparent);--leiste-bd:color-mix(in srgb,var(--accent) 80%,transparent)}
 .chart-leiste,.gc-hd{background:var(--leiste-bg);border-bottom:1px solid var(--leiste-bd);border-radius:10px 10px 0 0;padding:6px 8px}
 .modal.gc-win>.gc-hd{margin:calc(-1 * var(--m-px)) calc(-1 * var(--m-px)) 12px;padding:12px var(--m-px);border-radius:var(--r) var(--r) 0 0}
 .chart-leiste-r .ab-rgs,.chart-leiste-r .ind-hist-toolbar,.chart-leiste-r .histp-range,.chart-leiste-r .pc-inchart-range{margin:0}
@@ -9067,11 +9069,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-894 - Chart toolbars set apart: own background band + line (chart window full width); Colors: two-tone pairs (solid page background + slightly lighter card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-895 - Chart toolbar band stronger (accent colour); Chart toolbars set apart: own background band + line (chart window full width); Colors: two-tone pairs (solid page background + slightly lighter card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-894</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-895</span>
     </span>
   </div>
   <div class="hdr-r">
