@@ -5,6 +5,7 @@
 //     window.HG_PAL nur in der Frueh-Weiche (EINE Liste), je 30 Eintraege
 //  A  Knopf "Colors" (#hgKnopf) oeffnet die Zahlenleiste: Zeile Background + Zeile Cards (0-30); Tipp setzt data-*,
 //     --card und localStorage; Wechsel auf Dark -> Zeile "Cards · Dark" mit eigener Wahl, zurueck -> Light-Wahl wieder da
+//     (890) Schalter .hg-tausch: Cards-Zeile oben, ihre Zahlen steuern weiter die Karten; nochmal = zurueck
 //  B  Text, der direkt auf dem Hintergrund steht (kein eigener Grund dazwischen), hat >= 4,5:1 gegen JEDEN der
 //     30 Hintergruende - gerechnet gegen Grundfarbe UND die beiden Akzente (schlechtester Fall), alle Seiten + Asset
 //  C  Textstufen --t1..--t3 auf jeder Kartenfarbe >= 4,5:1 (Light gegen kl, Dark gegen kd)
@@ -52,12 +53,16 @@ const mische = (a, b, t) => [0, 1, 2].map(i => a[i] * t + b[i] * (1 - t));
     L.querySelector('.hg-zeile:nth-child(2) .zp>button:nth-child(11)').click(); await z(50);
     r.kd = d.dataset.hgkd; r.cardD = getComputedStyle(d).getPropertyValue('--card').trim(); r.lsd = localStorage.getItem('fxpro_hgkd');
     toggleFxTheme(); await z(80); r.cardL2 = getComputedStyle(d).getPropertyValue('--card').trim(); r.z3 = zeilen();
+    L.querySelector('.hg-tausch').click(); await z(30); r.t1 = zeilen()[0] + (L.querySelector('.hg-tausch.on') ? '+on' : '');
+    L.querySelector('.hg-zeile:nth-child(1) .zp>button:nth-child(3)').click(); await z(30); r.tkl = d.dataset.hgkl; r.thg = d.dataset.hg;
+    L.querySelector('.hg-tausch').click(); await z(30); r.t2 = zeilen()[0];
     hgLeiste(false); r.zu = L.hidden;
     return r; });
   const kl7 = PAL.kl[6][1], kd10 = PAL.kd[9][1];
   if (!A.offen || A.z1.join() !== 'Background:31,Cards · Light:31' || A.hg !== '3' || A.kl !== '7' || A.cardL.toUpperCase() !== kl7 || A.ls !== '3/7'
     || A.z2.join() !== 'Background:31,Cards · Dark:31' || A.kd !== '10' || A.cardD.toUpperCase() !== kd10 || A.lsd !== '10'
-    || A.cardL2.toUpperCase() !== kl7 || A.z3[1] !== 'Cards · Light:31' || !A.zu) F.push('A: Zahlenleiste ' + JSON.stringify(A));
+    || A.cardL2.toUpperCase() !== kl7 || A.z3[1] !== 'Cards · Light:31' || !A.zu
+    || A.t1 !== 'Cards · Light:31+on' || A.tkl !== '2' || A.thg !== '3' || A.t2 !== 'Background:31') F.push('A: Zahlenleiste ' + JSON.stringify(A));
   // B: Textfarben direkt auf dem Grund einsammeln (gleich fuer alle 30, nur der Grund wechselt) und rechnen
   const tabs = await p.evaluate(() => [...new Set([...document.querySelectorAll('#navSidebar [data-tab]')].map(e => e.dataset.tab))]);
   const asset = await p.evaluate(() => (syms.find(s => s.id === 'EUR') || syms[0]).id);

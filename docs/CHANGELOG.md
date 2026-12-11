@@ -24460,3 +24460,9 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Messung Kontrast (alle Seiten + Asset, Grund + Akzente schlechtester Fall):** mit Weiß 78 % fielen 19 von 30 durch (Crimson 4,25:1, Teal 3,29:1) → Text direkt auf dem Grund Weiß 92 %, Warn-Amber `#FFE6BA`, die hellsten Akzente (Teal, Aurora, Lagoon, Emerald, Jungle, Burnt orange, Sunset, Copper, Black gold) abgedunkelt → alle 30 ≥ 4,5:1 (nachgereicht als VERSION-CHECK-890). Textstufen auf allen 60 Kartenfarben ≥ 4,5:1.
 - ⚠ Kräftiges Rot als Seitengrund widerspricht „Rot nur bearish/Warnung“ — bewusst nur Ausprobier-Auswahl; nach der Wahl die Leiste wieder entfernen.
 - Wächter `check/hintergrund.js` neu (S/A/B/C), Gegenprobe ohne helle Texte → B rot.
+
+### 2026-12-11 — Farben: neue Light-Kartenpalette + Schalter „Swap rows“ (VERSION-CHECK-891)
+- **Nutzer:** *„bei dem Cards-Light-Hintergrund dachte ich … hellgrün oder ein hellblau … auch ruhig ein paar Farben, die kräftiger sind … mehr Abwechslung“* + *„erst die obere Leiste den Hintergrund … die untere die Kartenhintergründe und dann ein Schalter, dass man das switchen kann“*.
+- `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
+- Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
+- Wächter `hintergrund` A um den Tausch erweitert.
