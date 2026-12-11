@@ -126,6 +126,7 @@ const PRUEFUNGEN = [
   { n: 'tradegameplan', s: 40, d: 'Neuer Trade: Gameplan im Formular, Kopie am Trade, leerer Plan -> Pflicht-Fenster, Eingabe auch im Gameplan', f: 'check/tradegameplan.js', args: [], browser: true },
   { n: 'fensterrahmen', s: 30, d: 'Fenster zwischen Kopfzeile und Seitenleiste (Handy: unter der Kopfzeile), Pfeil-Tipp schliesst nur, Ungespeichertes fragt nach', f: 'check/fensterrahmen.js', args: [], browser: true },
   { n: 'danebenzu', s: 25, d: 'Klick daneben schliesst nur: jeder Daneben-Schliesser schluckt den Klick (statisch), Fenster + Auswahl zu ohne Seitenwechsel, naechster Tipp wirkt', f: 'check/danebenzu.js', args: [], browser: true },
+  { n: 'raster', s: 25, d: 'Chart-Raster laeuft rechts vom Preis gleichmaessig weiter (Chart-Fenster, leere Zukunft), kein Prototyp-Umschalter', f: 'check/raster.js', args: [], browser: true },
   { n: 'leiste', s: 30, d: 'Bedienleiste abgegrenzt: jede Chart-Werkzeugleiste mit eigenem Grund + Trennlinie, Chart-Fenster-Kopf randlos, hell/Midnight/390 px', f: 'check/leiste.js', args: [], browser: true },
   { n: 'ueberlappung', s: 90, d: 'Nichts ueberlappt: Preisleisten (24 Trades), Gameplan-Linien im Chart, Rundgang ueber 8 Seiten (Text auf Text), 1194/390 px', f: 'check/ueberlappung.js', args: [], browser: true },
   { n: 'risiko', s: 40, d: 'Risk sentiment: Datei plausibel (8 Reihen), Wert + Einstufung gegen p5/p95 je Reihe, Extremzonen im Diagramm, Stale, Karte im frei gewordenen Platz unter Your insights, 390 px', f: 'check/risiko.js', args: [], browser: true },

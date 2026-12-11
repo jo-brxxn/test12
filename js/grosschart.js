@@ -228,6 +228,7 @@ function erstellen(root) {
       if (t && x - letztX > 64) { zeit.push([x, t, neuJ]); letztX = x; }
     }
     zeit.forEach(([x]) => { ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, PH); ctx.stroke(); });
+    root.__gcRaster = { x: zeit.map(z => Math.round(z[0])), preis: Math.round(xOf(nK - 1)), pw: PW };   // 904, check/raster.js
     ctx.globalAlpha = 1;
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
     // EMA-Band + Schattierung (wie die Karte: Bias-Ton 11 %)
