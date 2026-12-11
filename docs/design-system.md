@@ -2260,6 +2260,10 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Bedienung:** Tipp = Stichpunkte auf/zu, **Doppeltipp = Bearbeitungsfenster** (bearbeiten, löschen), Ziehen = verschieben.
 - **EMA 1D / EMA 4H** im Chart-Kopf: zwei Schalter, derselbe gesyncte Zustand wie die Price-Karte (`abTrendLinien`); im Paar-Chart ausgeblendet.
 - **Eine Zeile statt zwei halb leerer (Dauerregel seit 2026-12-06, 859):** passen zwei Bedienzeilen nebeneinander (eine links, eine rechts), stehen sie in EINER Zeile; umgebrochene Knopfzeilen füllen auf dem Handy ihre Breite. Nutzer: *„Ich möchte generell wenig Weißflächen auf der Webseite haben.“* Wächter `check/zeilenpaar.js`.
+- **Notiz-Kästen IN der Chartfläche, oben + unten (Dauerregel seit 2026-12-11, 901):** Nutzer: *„die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie gerade aber oben und unten im Chart“*.
+  - Großer Chart: Kasten-Raster `.gc-bo` (bullish, oben) / `.gc-bu` (bearish, unten) liegt **in** `.gc-flaeche`, volle Plotbreite; Kerzen rücken per `S.pT`/`S.pB` zwischen die Bänder.
+  - Nummern-Pins an den Kerzen bleiben, Kästen hängen nicht an den Strichen. Kein Pin, keine Legende liegt auf einem Band (`check/notizlayout.js`).
+  - **Raster läuft rechts vom Preis weiter:** senkrechte Linien + Datums-Etiketten auch in der leeren Zukunft (`datumAb()`: Handelstage, Krypto mit Wochenende).
 - **Enge Charts (856):** passt nicht jeder Kasten, werden **alle** Marker des Charts zu Punkten (Tipp klappt auf); die Legende sperrt nur Kästen, Striche dürfen unter ihr beginnen.
 - **Phasen statt Marker-Ketten (Dauerregel seit 2026-12-05, 856):** Nutzer: *„Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen, dann lass dir eine Möglichkeit einfallen, wie du das dann nicht noch einen Marker machen musst … dass du nicht extrem viele Marker hast“*
   - Derselbe Treiber über mehrere Tage = **ein** Eintrag mit `bis` in `chart_events.json` → `pm.bis`.

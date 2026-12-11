@@ -24533,3 +24533,11 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - **5 Verlauf:** Farbe läuft zum Chart hin aus, durchgezogene Linie an der Chartseite, Kästen mit Farbkopf.
 - Geprüft: 0 JS-Fehler, in keiner Variante überlappt der Titel einen Kasten. ⚠ Im Paar-Modus (Basis oben / Quote unten) gelten dieselben Bull/Bear-Farben — bei der Wahl klären.
 - **Nach der Wahl:** Variante fest ins CSS, Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen` und CSS-Block „Prototyp 899“ entfernen.
+
+### 901 — 2026-12-11 — Notiz-Kästen zurück in den Chart (oben/unten), Raster rechts vom Preis
+
+- **Nutzer** (Foto EUR-Chartfenster, 897): *„Ich will das du die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie gerade aber oben und unten im Chart und im Chart Hintergrund fehlen diese Linien die von oben runter gehen rechts vom Preis“*.
+- **Kästen:** `.gc-bo`/`.gc-bu` hängen jetzt in `E.f` (`.gc-flaeche`), absolut, volle Plotbreite. `plan()` reserviert oben Band + Pin-Spur (`S.pT`), unten Pin-Spur + Band (`S.pB`); Bild-Export zeichnet die Kästen an ihrer Lage im Chart.
+- **Raster:** Zeitachsen-Schleife lief nur bis zur letzten Kerze. Neu `datumAb(k)` (k-ter Handelstag nach der letzten Kerze, Wochenende nur bei Krypto) → Linien + Etiketten bis zum rechten Rand.
+- **Umschalter** „Note fields“ (900) sitzt über der Chartfläche, nicht mehr auf der Legende.
+- **Gemessen** (1180×820, 6M, EUR hell / USD Midnight): Fläche 605 px, Band oben 51–111, unten 508–568, Legende 9–47 → kein Überlapp; Pins auf Kästen 0, Pins im Band 0; Umschalter-Unterkante 174 < Fläche oben 182; JS-Fehler 0. Zukunft zeigt „Feb“/„2027“-Etiketten mit Linien.

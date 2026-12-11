@@ -2439,6 +2439,8 @@ body.compact-view .rub-summary{display:block}
 /* ══ Notiz-Anordnung 1-5 (Prototyp 862, js/grosschart.js): Baender, gleiche Kaesten, Linie an der Kastenkante ══ */
 .gc-band{position:relative;flex:none;padding:6px 0;background:color-mix(in srgb,var(--bg3) 55%,transparent);border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd)}
 .gc-bo{margin:0 0 8px}.gc-bu{margin:8px 0 0}
+/* 901: Baender IN der Chartflaeche (oben unter der Legende, unten ueber der Zeitachse), Lage/Breite setzt grosschart.js */
+.gc-flaeche>.gc-band{position:absolute;left:0;margin:0;z-index:1;box-sizing:border-box}
 .gc-band-in{position:relative}
 .gc-band-t{position:absolute;right:8px;top:2px;width:88px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);text-align:right}
 /* ══ Prototyp 899: Felder bullish (oben, .gc-bo) / bearish (unten, .gc-bu) - 5 Varianten, Umschalter .gc-vsw im
@@ -9095,11 +9097,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-900 - Chart window: 5 designs for the bullish/bearish note fields (switch "Note fields", prototype); Chart toolbar band stronger (accent colour), own background band + line; Notes Gameplan live (layout 1): ranking of all currencies + added assets in Bullish/Neutral/Bearish, market recap per day with asset columns Forex/Commodities/Indices &amp; stocks/Crypto and chart markers, editable groups Risk-on/Risk-off; calendar impact colours High red, Medium orange; sidebar: the selection box now glides to the new category, Watchlist moved into Insights; old gameplan grid no longer scrolls vertically; sidebar selection glides a bit slower (0.5 s); sidebar: the selection starts gliding at once, the page builds one frame later (no stall to/from the Dashboard)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-901 - Chart window: note boxes back inside the chart (top/bottom), grid lines continue right of the price; Chart window: 5 designs for the bullish/bearish note fields (switch "Note fields", prototype); Chart toolbar band stronger (accent colour), own background band + line; Notes Gameplan live (layout 1): ranking of all currencies + added assets in Bullish/Neutral/Bearish, market recap per day with asset columns Forex/Commodities/Indices &amp; stocks/Crypto and chart markers, editable groups Risk-on/Risk-off; calendar impact colours High red, Medium orange; sidebar: the selection box now glides to the new category, Watchlist moved into Insights; old gameplan grid no longer scrolls vertically; sidebar selection glides a bit slower (0.5 s); sidebar: the selection starts gliding at once, the page builds one frame later (no stall to/from the Dashboard)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-900</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-901</span>
     </span>
   </div>
   <div class="hdr-r">

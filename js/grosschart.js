@@ -82,8 +82,11 @@ function erstellen(root) {
     L: root.querySelector('.gc-leg'), leiste: root.querySelector('.gc-leiste'), titel: root.querySelector('.gc-titel'),
     auto: root.querySelector('.gc-k-auto'), mark: root.querySelector('.gc-k-mark') };
   // Notiz-Baender ueber und unter der Chartflaeche (888) - in Fenster und Seite gleich
-  if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.parentNode.insertBefore(d, E.f); }
-  if (E.f && !root.querySelector('.gc-bu')) { const d = document.createElement('div'); d.className = 'gc-band gc-bu'; d.hidden = true; E.f.after(d); }
+  // 901 (Nutzer 2026-12-11: "die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie
+  // gerade aber oben und unten im Chart"): die Baender liegen IN der Chartflaeche - oben unter der Legende, unten ueber
+  // der Zeitachse; plan() reserviert ihren Platz (S.pT/S.pB), die Kerzen stehen nur dazwischen.
+  if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.appendChild(d); }
+  if (E.f && !root.querySelector('.gc-bu')) { const d = document.createElement('div'); d.className = 'gc-band gc-bu'; d.hidden = true; E.f.appendChild(d); }
   E.BO = root.querySelector('.gc-bo'); E.BU = root.querySelector('.gc-bu');
   // PROTOTYP 899 (Nutzer 2026-12-11: "Design das anders die Felder fuer bullish und das Feld fuer die bearish Marker gib
   // 5 Varianten"): Umschalter nur im Chart-Fenster, nur Sitzung (kein Sync). Nach der Wahl: Variante fest ins CSS,
@@ -91,7 +94,7 @@ function erstellen(root) {
   if (E.BO && root.closest('#mPreisGross') && !root.querySelector('.gc-vsw')) {
     const d = document.createElement('div'); d.className = 'gc-vsw';
     d.innerHTML = `<span class="gc-vsw-l">Note fields</span><span class="zp" role="group" aria-label="Note fields design">${['Now', '1', '2', '3', '4', '5'].map((t, i) => `<button type="button" class="ind-hist-range-btn" data-gcf="${i}" onclick="gcFeldVar(${i})">${t}</button>`).join('')}</span>`;
-    E.BO.parentNode.insertBefore(d, E.BO); feldVarZeigen();
+    E.f.parentNode.insertBefore(d, E.f); feldVarZeigen();   // 901: ueber der Chartflaeche (Baender liegen jetzt darin)
   }
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
@@ -193,6 +196,14 @@ function erstellen(root) {
 
   // ── Zeichnen ───────────────────────────────────────────────────────────────
   let _raf = 0;
+  // 901: k-ter Handelstag nach der letzten Kerze (Wochenende nur, wenn die Reihe selbst Wochenend-Kerzen hat, z. B. Krypto)
+  function datumAb(k) {
+    const n = S.kz.length, d0 = S.kz[n - 1].d;
+    if (!S._fut || S._fut.d0 !== d0) S._fut = { d0, l: [], we: S.kz.slice(-40).some(c => { const w = new Date(c.d + 'T12:00:00Z').getUTCDay(); return w === 0 || w === 6; }) };
+    const F = S._fut, l = F.l; const d = new Date((l.length ? l[l.length - 1] : d0) + 'T12:00:00Z');
+    while (l.length < k) { do { d.setUTCDate(d.getUTCDate() + 1); } while (!F.we && (d.getUTCDay() === 0 || d.getUTCDay() === 6)); l.push(d.toISOString().slice(0, 10)); }
+    return l[k - 1];
+  }
   function zeichnen() { if (_raf) return; _raf = requestAnimationFrame(() => { _raf = 0; zeichnenJetzt(); }); }
   function zeichnenJetzt(ctxFremd) {
     const cv = E.cv; if (!cv) return;
@@ -212,8 +223,11 @@ function erstellen(root) {
     // Zeitachse: Monats-/Jahreswechsel, bei engem Zoom Tage
     const a = Math.max(0, Math.floor(S.i0)), b = Math.min(S.kz.length - 1, Math.ceil(S.i1)), sl = slot();
     const zeit = []; let letztX = -1e9;
-    for (let i = a; i <= b; i++) {
-      const d = S.kz[i].d, p = i > 0 ? S.kz[i - 1].d : '';
+    // 901 (Nutzer 2026-12-11: "im Chart Hintergrund fehlen diese Linien die von oben runter gehen rechts vom Preis"):
+    // Raster + Zeitachse laufen rechts der letzten Kerze weiter - Daten in Handelstagen fortgeschrieben
+    const nK = S.kz.length, bz = Math.min(Math.ceil(S.i1), nK - 1 + 4000), dt = i => i < nK ? S.kz[i].d : datumAb(i - nK + 1);
+    for (let i = a; i <= Math.max(b, bz); i++) {
+      const d = dt(i), p = i > 0 ? dt(i - 1) : '';
       const neuJ = d.slice(0, 4) !== p.slice(0, 4), neuM = d.slice(0, 7) !== p.slice(0, 7);
       const x = xOf(i); if (x < 0 || x > PW) continue;
       let t = null;
@@ -363,14 +377,18 @@ function erstellen(root) {
     // Paar: Basis oben, Quote unten. Einzelnes Asset: bullish + neutral oben, bearish unten.
     const ob = x => S.paar ? x.n.pm.a === S.paar[0] : x.n.bias !== 'bear';
     const A = it.filter(ob), B = it.filter(x => !ob(x));
-    const tb = eng() ? 0 : 104, BW = Math.max(140, S.w - tb), maxH = (eng() ? 28 : 46) * 2 + GAP;
+    const tb = eng() ? 0 : 104, BW = Math.max(140, pw() - tb), maxH = (eng() ? 28 : 46) * 2 + GAP;
     const ra = raster(A, maxH, minBreite(), BW), rb = raster(B, maxH, minBreite(), BW);
     ra.titel = S.paar ? S.paar[0] : 'Bullish · neutral'; rb.titel = S.paar ? S.paar[1] : 'Bearish'; ra.tb = rb.tb = tb;
     const sa = pinSpur(A, 12), sb = pinSpur(B, 12);
-    sa.seite = 'o'; sa.h = spurH(sa.rows); sa.y0 = oben;
-    sb.seite = 'u'; sb.h = spurH(sb.rows); sb.y0 = PH - sb.h - 4;
-    S.pT = oben + (sa.rows ? sa.h + 10 : 0) - 8;
-    S.pB = sb.rows ? sb.h + 14 - 8 : 0;
+    // 901: Band (Kaesten) ganz oben/unten in der Flaeche, dazwischen die Nummern-Spuren, dann die Kerzen
+    const BP = 16;   // Innenabstand + Rahmen des Bandes (Varianten 899 bis 8 px je Seite)
+    ra.top = oben; const obenSp = ra.rows ? oben + ra.h + BP + 6 : oben;
+    rb.top = rb.rows ? PH - 4 - (rb.h + BP) : PH;
+    sa.seite = 'o'; sa.h = spurH(sa.rows); sa.y0 = obenSp;
+    sb.seite = 'u'; sb.h = spurH(sb.rows); sb.y0 = rb.top - sb.h - (rb.rows ? 6 : 4);
+    S.pT = obenSp + (sa.rows ? sa.h + 10 : 0) - 8;
+    S.pB = sb.rows ? PH - sb.y0 + 2 : (rb.rows ? PH - rb.top + 6 : 0);
     S.vp = { it, oben: ra, unten: rb, spuren: [sa, sb] };
   }
   // Band ausserhalb der Flaeche: Kaesten absolut im Raster, Titel in der rechten Spalte
@@ -384,6 +402,7 @@ function erstellen(root) {
     r.zellen.forEach(({ it, c, r: rr }) => { const n = it.n;
       h += `<button type="button" class="gc-vb gc-vb-z${r.z}" data-vnt="${e(n.id)}" style="left:${x0(c)}px;top:${y0(rr)}px;width:${r.W}px;height:${r.BH}px;--c:${farbeB(n.bias)}" title="${e(n.title || 'Note')} · ${e(tagKurz(n.pm.d))} · tap to open">${nr(it)}${tag(n)}<span>${e(n.title || 'Note')}</span></button>`; });
     const html = `<div class="gc-band-in" style="height:${r.h}px">${h}</div>`;
+    el.style.top = r.top + 'px'; el.style.width = pw() + 'px';
     el.hidden = false; if (el.__h !== html) { el.innerHTML = html; el.__h = html; }
   }
   function marker() {
@@ -500,7 +519,7 @@ function erstellen(root) {
     f.addEventListener('dblclick', ev => { if (ev.target && ev.target.closest && ev.target.closest('[data-vnt]')) return; if (S.start) { S.i0 = S.start.i0; S.i1 = S.start.i1; } S.manY = false; knoepfe(); zeichnen(); });
     new ResizeObserver(() => { if (offen()) { groesse(); zeichnen(); } }).observe(f);
     // Baender ueber/unter der Flaeche: Tipp auf einen Kasten = Notizfenster
-    [E.BO, E.BU].forEach(b => b && b.addEventListener('click', ev => { const z = ev.target.closest && ev.target.closest('[data-vnt]'); if (z) { AKTIV = api; try { H.openResNote(z.dataset.vnt); } catch (x) { alert('The note could not be opened.'); } } }));
+    [E.BO, E.BU].forEach(b => b && b.addEventListener('click', ev => { if (ev.detail) return; /* 901: Zeiger-Tipp oeffnet ueber pointerup der Flaeche, hier nur Tastatur */ const z = ev.target.closest && ev.target.closest('[data-vnt]'); if (z) { AKTIV = api; try { H.openResNote(z.dataset.vnt); } catch (x) { alert('The note could not be opened.'); } } }));
   }
   // V5: Tastatur (der globale Hoerer ruft die aktive, sichtbare Instanz)
   function taste(e) {
@@ -516,7 +535,7 @@ function erstellen(root) {
   function bild() {
     try {
       if (!S.kz.length) { alert('There is no chart to save yet.'); return; }
-      const hb = el => el && !el.hidden ? el.offsetHeight + 8 : 0, oT = hb(E.BO), oU = hb(E.BU), d = S.dpr;
+      const oT = 0, oU = 0, d = S.dpr;   // 901: Baender liegen in der Flaeche
       const out = document.createElement('canvas'); out.width = Math.round(S.w * d); out.height = Math.round((S.h + oT + oU) * d);
       const ctx = out.getContext('2d'), ff = getComputedStyle(document.body).fontFamily;
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = css('--bg2'); ctx.fillRect(0, 0, S.w, S.h + oT + oU);
@@ -525,14 +544,13 @@ function erstellen(root) {
           ctx.fillStyle = css('--bg2'); ctx.fillRect(x, y, q.width, q.height); ctx.strokeStyle = css('--bd'); ctx.strokeRect(x + .5, y + .5, q.width - 1, q.height - 1);
           ctx.fillStyle = getComputedStyle(b).getPropertyValue('--c') || css('--t3'); ctx.fillRect(x, y, 3, q.height);
           ctx.fillStyle = css('--t0'); ctx.font = `600 12px ${ff}`; ctx.textBaseline = 'middle'; ctx.fillText(b.textContent.trim(), x + 10, y + q.height / 2, q.width - 16); }); };
-      kaesten(E.BO, 0);
       { const t = document.createElement('canvas'); t.width = E.cv.width; t.height = E.cv.height; zeichnenJetzt(t.getContext('2d')); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(t, 0, Math.round(oT * d)); }
       ctx.save(); ctx.setTransform(d, 0, 0, d, 0, oT * d);
       E.M.querySelectorAll('.gc-vpin').forEach(b => { const x = parseFloat(b.style.left) + 11, y = parseFloat(b.style.top) + 11;
         ctx.fillStyle = getComputedStyle(b).getPropertyValue('--c'); ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = `700 11px ${ff}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.textContent, x, y); });
       ctx.restore(); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.textAlign = 'left';
-      kaesten(E.BU, oT + S.h + 8);
+      kaesten(E.BO, E.BO ? E.BO.offsetTop : 0); kaesten(E.BU, E.BU ? E.BU.offsetTop : 0);
       const a = document.createElement('a'); a.href = out.toDataURL('image/png'); a.download = `${String(S.q).replace('/', '')}-${S.kz[S.kz.length - 1].d}.png`; document.body.appendChild(a); a.click(); a.remove();
     } catch (e) { alert('The image could not be saved: ' + (e && e.message || e)); }
   }
