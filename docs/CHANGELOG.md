@@ -24515,3 +24515,15 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nutzer:** *„Ne mach das rückgängig“* (zur kräftigeren Akzentfarbe aus 897).
 - `--leiste-bg`/`--leiste-bd` wieder Textfarbe 9 %/20 % (Stand 894). Band + Linie + randloser Fenster-Kopf bleiben.
 
+### 2026-12-11 — Chart-Fenster: 5 Varianten für die Felder bullish/bearish (Prototyp, VERSION-CHECK-899)
+
+- **Nutzer:** *„Und Design das anders die Felder für bullish und das Feld für die bearish Marker gib 5 Varianten“*.
+- Umschalter **Note fields: Now | 1–5** über dem oberen Feld, nur im Chart-Fenster, nur Sitzung (`sessionStorage fxpro_gc_feld`, kein Sync — Prototyp). Farbe je Feld `--fc` = `--bias-bull` oben / `--bias-bear` unten.
+  - **1 Getönt:** Feld in Bias-Farbe 12 %, 3-px-Farbkante zur Chartseite, Titel in Bias-Farbe.
+  - **2 Rahmen:** Feld mit Rahmen in Bias-Farbe, Titel als gefüllte Marke (max. 92 px — erste Fassung rutschte unter den letzten Kasten, gemessen + behoben).
+  - **3 Titelspalte:** rechte Spalte als gefüllter Block in Bias-Farbe, Feld neutral.
+  - **4 Kästen getönt:** Feld ohne Grund/Linien, jeder Kasten in Bias-Farbe gefüllt + umrandet.
+  - **5 Verlauf:** Farbe läuft zum Chart hin aus, durchgezogene Linie an der Chartseite, Kästen mit Farbkopf.
+- Geprüft: 0 JS-Fehler, in keiner Variante überlappt der Titel einen Kasten. ⚠ Im Paar-Modus (Basis oben / Quote unten) gelten dieselben Bull/Bear-Farben — bei der Wahl klären.
+- **Nach der Wahl:** Variante fest ins CSS, Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen` und CSS-Block „Prototyp 899“ entfernen.
+
