@@ -12,8 +12,8 @@
 // => VORSCHAU: nur Anordnung. Wahl gilt nur fuer die Sitzung (kein Sync, nichts gespeichert). Ereignisse und
 // Stichpunkte sind echt (Kalender, Zeitleisten-Notizen der Gameplans), das Ranking und der Recap sind BEISPIELE
 // (ausdruecklich so beschriftet) - sie bekommen erst nach dem Ja eigene, synchronisierte Daten.
-import {escH,syms,todayStr,calEvts,calHighOnly,assetIconHtml,SB_CATS,openM,closeM} from './main.js';
-import {evtImpact,isEvtPast,evtTimeValid,dateAddStr} from './calendar.js';
+import {escH,syms,todayStr,calEvts,calHighOnly,calCcyFilter,assetIconHtml,SB_CATS,openM,closeM} from './main.js';
+import {evtImpact,evtMatchesSym,dateAddStr,fmtDayHdr,calTableHtml,setCalCcyFilter} from './calendar.js';
 import {gpNotizenAlle} from './gameplan.js';
 import {renderThemen} from './themen.js';
 import {BC} from './constants.js';
@@ -28,7 +28,6 @@ const tagZahl = d => new Date(d + 'T12:00:00Z').getUTCDate();
 const monKurz = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
 function montag(d) { const w = wtag(d); return dateAddStr(d, w === 0 ? -6 : 1 - w); }
 const kw = d => { const x = new Date(d + 'T12:00:00Z'); const t = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate() + 4 - (x.getUTCDay() || 7))); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
-const nowHM = () => { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); };
 
 // ── Seite ────────────────────────────────────────────────────────────────
 export function renderNotesSeite() {
@@ -64,26 +63,18 @@ function zeitleisteHtml() {
   const heute = todayStr(), w = wtag(heute);
   const basis = (w === 0 || w === 6) ? montag(dateAddStr(heute, 2)) : montag(heute);
   const start = dateAddStr(basis, _woche * 7), tage = [0, 1, 2, 3, 4, 5, 6].map(i => dateAddStr(start, i));
-  const ids = new Set(syms.map(s => s.id));
-  const evAm = d => (calEvts || []).filter(e => e && e.date === d && String(e.currencies || '').split(/[,/&\s]+/).some(c => ids.has(c) || c === 'CNY'))
-    .filter(e => !calHighOnly || evtImpact(e) === 'high')
-    .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+  // 886 (Nutzer 2026-12-11): "die ganzen News ueber dem Zeitstrahl ... einfach einen Button hin und dann oeffnet sich
+  // ein Fenster zu den jeweiligen Tagen ... der ganz normale Kalender ... Mini-Fenster fuer den Tag ... alle Optionen
+  // mit Filter". Der Knopf zaehlt mit denselben Filtern wie das Fenster (tagEvts).
   const notiz = {}; try { gpNotizenAlle().forEach(n => { (notiz[n.d] = notiz[n.d] || []).push(n); }); } catch (e) { }
   const spalte = (d, i) => {
     // Wochenende (884): Sonntagabend-UTC-Releases (NZD/AUD/JPY = Montagmorgen dort) nicht verschlucken - als Zaehler
-    const we = i >= 5, ist = d === heute, vorbei = d < heute, evs = evAm(d);
-    let evHtml = '', jetztGesetzt = false;
-    evs.forEach(e => {
-      const weg = vorbei || (ist && isEvtPast(e));
-      if (ist && !jetztGesetzt && !weg) { evHtml += jetztHtml(); jetztGesetzt = true; }
-      const imp = evtImpact(e) === 'high' ? 'ih' : 'im';
-      evHtml += `<div class="ngp-ev ${imp}${weg ? ' weg' : ''}"><span class="ngp-ev-t">${escH(evtTimeValid(e.time) ? e.time : '—')}</span><span class="ngp-ev-c">${escH(String(e.currencies || ''))}</span><span class="ngp-ev-n">${escH(e.name)}</span></div>`;
-    });
-    if (ist && !jetztGesetzt) evHtml += jetztHtml();
+    const we = i >= 5, ist = d === heute, vorbei = d < heute, n = tagEvts(d).length;
+    const knopf = `<button class="ngp-kal${we ? ' we' : ''}${ist ? ' heute' : ''}${vorbei ? ' vorbei' : ''}" onclick="npTagAuf('${d}')" title="Open the calendar for ${WT[wtag(d)]} ${tagZahl(d)} ${monKurz(d)}"><b>${n}</b>${we ? '' : ` release${n === 1 ? '' : 's'}`}</button>`;
     const nn = notiz[d] || [];
     const punkte = nn.map(n => `<li>${n.a ? `<b>${escH(n.a)}</b> ` : ''}${escH(n.tx || n.ev || '')}</li>`).join('');
     return {
-      ev: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-ev${we ? ' we' : ''}">${we ? (evs.length ? `<span class="ngp-we-n" title="${escH(evs.map(e => (e.time || '') + ' ' + (e.currencies || '') + ' ' + (e.name || '')).join(' · '))}">${evs.length} release${evs.length === 1 ? '' : 's'}</span>` : '') : (evHtml || '<span class="ngp-leer">No high-impact release</span>')}</div>`,
+      ev: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-ev${we ? ' we' : ''}">${knopf}</div>`,
       pt: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-pt${we ? ' we' : ''}${ist ? ' heute' : ''}${vorbei ? ' vorbei' : ''}"><span class="ngp-dot"></span><span class="ngp-tag"><b>${WT[wtag(d)]}</b> ${tagZahl(d)}${ist ? ' · Today' : ''}</span></div>`,
       bl: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-bl${we ? ' we' : ''}">${we ? (nn.length ? `<span class="ngp-we-n">${nn.length}</span>` : '') : `${punkte ? `<ul class="ngp-pk">${punkte}</ul>` : ''}<button class="ngp-add" onclick="gpzNeu('${d}')">+ Point</button>`}</div>`,
       rc: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-rc${we ? ' we' : ''}">${we ? '' : `<button class="ngp-recap" onclick="npRecapAuf('${d}')">Market recap</button>`}</div>`
@@ -98,7 +89,37 @@ function zeitleisteHtml() {
     <div class="ngp-gr">${reihe('ev')}<div class="ngp-linie"></div>${reihe('pt')}${reihe('bl')}${reihe('rc')}</div>
   </div>`;
 }
-const jetztHtml = () => `<div class="ngp-jetzt"><span class="ngp-jetzt-t">${nowHM()}</span><span class="ngp-jetzt-l"></span></div>`;
+
+// ── Tagesfenster: der normale Kalender fuer einen Tag (886) ─────────────────
+// Ein Muster (Regel 11): Zeilen = calTableHtml wie auf der Kalenderseite (Jetzt-Linie, Vergangenes blass, Glocke,
+// Countdown), Filter = DIESELBEN Einstellungen wie dort (calCcyFilter/calHighOnly, synchronisiert) - wer hier
+// filtert, filtert auch die Kalenderseite und umgekehrt.
+let _tag = '';
+function tagEvts(d) {
+  return (calEvts || []).filter(e => e && e.date === d)
+    .filter(e => !calHighOnly || evtImpact(e) === 'high')
+    .filter(e => calCcyFilter === 'ALL' || evtMatchesSym(e, calCcyFilter))
+    .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+}
+function tagFenster() {
+  const el = document.getElementById('npTagBody'), t = document.getElementById('npTagTitel'); if (!el || !_tag) return;
+  const d = _tag;
+  if (t) t.textContent = fmtDayHdr(d);
+  const opt = (document.getElementById('calCcySel') || {}).innerHTML || '<option value="ALL">All currencies</option>';
+  const evs = tagEvts(d);
+  const leer = calCcyFilter !== 'ALL' ? `No events for ${escH(calCcyFilter)} on this day.` : (calHighOnly ? 'No high-impact events on this day.' : 'No events on this day.');
+  el.innerHTML = `<div class="ngp-tg-leiste">
+      <span class="ngp-tg-nav"><button class="btn" onclick="npTagSchritt(-1)" aria-label="Previous day">‹</button><button class="btn" onclick="npTagSchritt(1)" aria-label="Next day">›</button></span>
+      <span class="ngp-tg-f">${calCcyFilter !== 'ALL' ? `<button class="btn flt-x" onclick="npTagCcy('ALL')" title="Reset filter — back to All currencies" aria-label="Reset filter — back to All currencies">✕</button>` : ''}<select class="btn" id="npTagCcy" onchange="npTagCcy(this.value)" title="Filter the calendar by a single currency">${opt}</select><button class="btn${calHighOnly ? ' active' : ''}" onclick="npTagHigh()" title="Hides medium-/low-impact events and shows only high-impact news">${calHighOnly ? 'High-impact only' : 'All impacts'}</button></span>
+    </div>
+    <div class="ngp-tg-liste">${evs.length ? calTableHtml(evs, { collapsePast: false, allDates: [d], showNowLine: true }) : `<div class="cal-empty-day">${leer}</div>`}</div>`;
+  const s = document.getElementById('npTagCcy'); if (s) s.value = calCcyFilter;
+}
+export function npTagAuf(d) { _tag = d; tagFenster(); openM('mNpTag'); }
+export function npTagZu() { closeM('mNpTag'); _tag = ''; }
+export function npTagSchritt(n) { if (!_tag) return; _tag = dateAddStr(_tag, n); tagFenster(); }
+export function npTagCcy(v) { setCalCcyFilter(v); tagFenster(); renderNotesSeite(); }
+export function npTagHigh() { window.toggleCalHighOnly(); tagFenster(); renderNotesSeite(); }
 
 // ── Ranking (BEISPIEL-Verteilung, bis der Nutzer selbst einordnet) ─────────
 const BEISPIEL = { bull: ['USD', 'JPY'], neu: ['EUR', 'GBP', 'CHF', 'CAD'], bear: ['AUD', 'NZD'] };

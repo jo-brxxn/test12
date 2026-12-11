@@ -24431,3 +24431,9 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Wurzel *What moves markets now* → **What drives markets** (kürzer, ohne „the“ idiomatisch); Äste *Driving/Worries* → **Tailwinds/Headwinds**; Typ-Segment im Fenster **Tailwind | Headwind | Event** (ein Punkt = Einzahl); *Move to Tailwinds | Headwinds*; ⓘ-Text.
 - Nur Beschriftung: Schlüssel `drv`/`wor` bleiben → kein Daten-Umzug, Abgleich unverändert. Farben unverändert (bull/bear/neutral).
 - Stichpunkte und Assets-Vorwahl S&P 500/Nasdaq: noch nicht beauftragt.
+
+### 2026-12-11 — Notes-Zeitleiste: Kalender-Knopf je Tag (VERSION-CHECK-886)
+**Nutzer:** *„die ganzen News über dem Zeitstrahl. Macht da einfach einen Button hin und dann öffnet sich ein Fenster zu den jeweiligen Tagen … der ganz normale Kalender … Mini-Fenster für den Tag … alle Optionen mit Filter“*.
+- Terminliste über den Punkten → ein Knopf je Tag (**N releases**; Sa/So schmal, nur Zahl). Zählt mit denselben Filtern wie das Fenster.
+- Fenster `mNpTag`: `calTableHtml` wie die Kalenderseite (Jetzt-Linie, Vergangenes blass, Glocke), ‹ › Tag vor/zurück, Filter **Währung** + **High-impact only** = dieselben synchronisierten Einstellungen wie die Kalenderseite (Regel 11).
+- Auf Nutzer-Ansage erst gepusht, Wächter danach.
