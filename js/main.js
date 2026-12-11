@@ -27516,7 +27516,7 @@ function tabPressStart(e,kind,id){
   _tabPressTimer=setTimeout(()=>{_tabPressed=true;openTabMenu(kind,id,x,y);},500);
 }
 function tabPressEnd(){if(_tabPressTimer){clearTimeout(_tabPressTimer);_tabPressTimer=null;}}
-// Klick in der Leiste (898, Nutzer 2026-12-11: "nur wenn man von Dashboard weg oder dahin wechselt dann springt das
+// Klick in der Leiste (899, Nutzer 2026-12-11: "nur wenn man von Dashboard weg oder dahin wechselt dann springt das
 // mehr da hakt es"). GEMESSEN (CPU 4x gedrosselt ~ iPad): Markierung und Seitenaufbau liefen im selben Schritt, das
 // Bild kam erst nach dem Aufbau -> Start der Bewegung nach 330-430 ms (Dashboard-Aufbau 316-404 ms am Stueck,
 // Dashboard -> Calendar 166 + 218 ms). Jetzt: Markierung + Hervorhebung SOFORT, ein Bild zeichnen lassen, DANN

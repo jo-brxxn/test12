@@ -24510,7 +24510,12 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `--leiste-bg` Textfarbe 9 % → **Akzentfarbe 30 %**, `--leiste-bd` Textfarbe 20 % → **Akzentfarbe 80 %** (Midnight Cyan, hell Petrol). Zwischenstufe 20/60 % per Bild geprüft — zu schwach.
 - Aktive Zeit-/EMA-Pillen bleiben unterscheidbar (gefüllt vs. Band).
 
-### 2026-12-11 — Leisten-Markierung hakte beim Wechsel von/zum Dashboard (VERSION-CHECK-898)
+### 2026-12-11 — Bedienleiste wieder grau: 897 rückgängig (VERSION-CHECK-898)
+
+- **Nutzer:** *„Ne mach das rückgängig“* (zur kräftigeren Akzentfarbe aus 897).
+- `--leiste-bg`/`--leiste-bd` wieder Textfarbe 9 %/20 % (Stand 894). Band + Linie + randloser Fenster-Kopf bleiben.
+
+### 2026-12-11 — Leisten-Markierung hakte beim Wechsel von/zum Dashboard (VERSION-CHECK-899)
 **Nutzer:** *„Das geht überall flüssig nur wenn man von Dashboard weg oder dahin wechselt dann springt das mehr da hakt es“*.
 - **Reproduziert** (Playwright, CPU 4× gedrosselt ≈ iPad, Long-Task-Beobachter + Markerlage je Bild): Markierung und Seitenaufbau im selben Schritt → das erste Bild kam erst nach dem Aufbau. → Dashboard **316–404 ms** Blockade, Bewegung ab ~330–430 ms; Dashboard → Calendar **166 + 218 ms**; → Journal nur 53–82 ms (deshalb „überall flüssig“).
 - **Wurzel**: Reihenfolge im Klickweg. `onTabClick` setzt jetzt Hervorhebung + Markierung sofort, lässt ein Bild zeichnen (`requestAnimationFrame` → `setTimeout 0`) und baut erst dann die Seite; die `transform`-Bewegung läuft auf dem Compositor weiter. Mehrfachklicks: nur der letzte baut. `showTab()` selbst bleibt synchron (Suche, Tasten, Prüfskripte).
