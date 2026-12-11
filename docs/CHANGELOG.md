@@ -24466,6 +24466,7 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
 - Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
 - Wächter `hintergrund` A um den Tausch erweitert.
+
 ### 2026-12-11 — Notes | Gameplan live (Layout 1), Impact-Farben, gleitende Leisten-Markierung, Watchlist in Insights, neue Arbeitsregel (VERSION-CHECK-892)
 **Nutzer:** *„Nimm Layout 1 und mach metals zu commodeties und die Kalender Farben so wie du gesagt hast“* · *„Links in der Leiste … mit diesem 4 Eck markiert das soll jetzt animiert sein … das es sich dann dahin bewegt“* · *„Mach Watchlist und den gameplan in die insights. Und mach eine neue Regel … umsetzen und direkt pushen danach erst die Checks“*.
 - **Notes | Gameplan** (`js/notesplan.js`): Varianten-Leiste weg, Layout 1 fest (Ranking oben, Zeitleiste darunter). Neues Sync-Feld **`gplan`** `{r,p,g}` je Eintrag mit Stempel + Lösch-Marker (`gplVereinen`), in `snap()`, Laden, Import-Pfad, `neueFelderBehalten`.
@@ -24480,5 +24481,22 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Neue Arbeitsregel** (CLAUDE.md Regel 2/5, `docs/workflow.md`): umsetzen → kurzer Funktionstest → pushen → Wächter → beheben.
 - Neuer Wächter `check/notesplan.js` (A–H), Gegenprobe (Gruppe ersetzt) rot.
 
-### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-893)
+### 2026-12-11 — Farbpaare statt Hintergründe: einfarbiger Grund + Karte mit kleinem Helligkeitssprung (VERSION-CHECK-893)
+- **Nutzer:** *„Such mal … wie andere professionelle Webseiten dieses Problem lösen … Zweifarbenoptik … Hintergrundfarbe ohne Verlauf … zwischen Hintergrundfarbe der Karten und der richtigen Hintergrundfarbe … ein kleiner Farbsprung in der Helligkeit … Farbenpaare … Rottöne, Blautöne und weitere Töne“*.
+- **Recherche:** Material 3 (Surface → Surface container, Tonabstufung statt Schatten; Dark: höher = heller), Radix Colors (Stufe 1 App-Grund, Stufe 2 Fläche/Karte), Dark-Beispiele #121212/#1E1E1E (≈ 4–6 % Helligkeit je Ebene), Dashboards: viele Karten → Grund leicht dunkler als die Karte.
+- **Umbau:** Die 30 kräftigen Verlaufs-Hintergründe (889, `appHg`) sind entfernt. Neu: je 30 Paare `[Name, Seitengrund, Karte]` für Light und Dark (10 Rot, 10 Blau, 10 andere: Graphite, Sand, Sage, Mint, Lavender, Gold, Teal …). Grund einfarbig (`--bg0`, kein `background-image`), Karte `--card`/`--bg2`, Innenflächen `--bg1/3/4` aus beiden gemischt. Leiste: eine Zeile *Pairs · Light/Dark*, Punkt = halb Grund, halb Karte; *Swap rows* entfällt (nur noch eine Zeile).
+- **Messung:** 8 helle Gründe waren zu dunkel für Text direkt auf der Seite (z. B. *Deep red tint* #D9A9B2: COT-Countdown 3,28:1) → angehoben, alle 60 Gründe ≥ 4,5:1. Sprung Karte/Grund Light 1,16–1,6:1, Dark 1,09–1,18:1.
+- Wächter `hintergrund` neu (S/A/B/C/D), Gegenprobe: Verlauf bleibt am Grund → A rot.
+- Beim Push lag auf `main` schon die 892 einer parallelen Sitzung (Notes Gameplan) → gemergt, Nummer 893.
+
+### 2026-12-11 — Bedienleisten abgegrenzt: eigener Grund + Trennlinie (VERSION-CHECK-894)
+
+- **Nutzer** (Foto Chart-Fenster, Kopfleiste umkreist): *„Mach die Leiste abgegrenzt mehr deutlich … Da steht kein Inhalt drin … Finde, wo das überall auch noch so ist … berichte mir von den Stellen“* → Vorschau mit 3 Varianten → *„Option 1 weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“*.
+- **Gemessen vorher:** Kopf im Chart-Fenster = Fenstergrund, kein Rand, keine Linie. Das vorhandene Leistenmuster (`.m-btns`) grenzt auch nur mit 1 px Linie ab (gleicher Grund wie das Fenster).
+- **Suche (Messskript, 24 Seiten + USD/GOLD + Chart-Fenster, 1180 px):** 22 Bedienzeilen ohne eigenen Grund/Rand/Linie — A Chart-Werkzeugleisten (Chart-Fenster, Price-Karte, Context-Chart, Trends, Data), B Filterzeilen oben auf Seiten (News, Calendar, Pairs, Economy Map, Sentiment-Reiter), C kleine Kopf-Bedienelemente in Karten (Market overview, Bias scores, Risk sentiment, Asset-Kalender, Journal, Asset-Kopf).
+- **Umgesetzt (A):** ein Baustein — `.chart-leiste` (alle `chartLeisteHtml`-Leisten) + `.gc-hd`: Grund `--leiste-bg` = `--t0` 9 % über der Karte, Linie `--leiste-bd`; im Chart-Fenster randlos über die volle Breite.
+- **Nachher gemessen (Pixel):** Midnight Leiste rgb(36,45,62) auf Karte rgb(17,26,43) = **+19** je Kanal; hell Fenster-Kopf +21; Fenster-Kopf randlos (1 px = Fensterrahmen).
+- **Wächter** `check/leiste.js` (Gegenprobe → rot). Erster Lauf meldete Midnight fälschlich „ohne Grund (4)“: `color-mix` liefert `color(srgb … / a)` mit Kanälen 0–1 → Parser korrigiert, Gegenprobe weiter rot.
+- **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
+### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-895)
 - Wächterlauf nach dem Push (neue Regel): 22/23 grün. Rot: `klickscroll` A — alte Gameplan-Seite, `.gzk-w` scrollte senkrecht (gemessen **643/663 px**, 1920 + 390 px). Ursache: `overflow-x:auto` setzt `overflow-y` implizit auf `auto`, überstehende Chips → 20 px Überhang. Nicht durch 890 verursacht (`js/gpzeit.js` seit 878 unverändert, mehr Termine in den Daten). Behoben: `.gzk-w{overflow-y:hidden}`.
