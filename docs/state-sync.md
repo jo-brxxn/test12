@@ -441,5 +441,5 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Verschieben stempelt **jeden** Punkt neu, dessen Platz sich ändert — sonst gewinnt beim Abgleich die alte Reihenfolge.
 - **Platzhalter** (`SAAT`, feste Ids `mm-*`) mit `t:0`: nur ergänzt, wenn die Id gar nicht existiert — auch nicht als Marker. Jede echte Änderung/Löschung (`t>0`) schlägt sie.
 - Papierkorb-Art `mmap`; in `neueFelderBehalten`; Undo stempelt über `zeitstempelFrisch` (`js/undo.js`).
-- Nur Sitzung: Asset-Darstellung 1–5, Fenster-Layout 1–5.
+- Alte Notes-Themen (`themen`) werden per *Move to* einmalig zu `marktMap`-Punkten; das Thema geht als Papierkorb-Art `thema` weg (Marker in `themen`) — beide Seiten synchron (881).
 - Wächter `check/marktmap.js`.

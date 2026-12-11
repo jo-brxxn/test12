@@ -9,6 +9,10 @@
 // designt ... driving in bias bullish Farbe und die andere in bearish Farbe ... die von den negativen Kerzen" +
 // "Lass die ganzen Platzhalter auch einfach da und binde alles an ... Assets hinzufuegen hinter den Punkt
 // daneben ... 5 Varianten".
+// 881, Nutzer 2026-12-11: Assets fest als eigene Spalte (Variante 4), Fenster fest "Bullet list" (Layout 2), keine
+// Platz-Zahlen hinter den Balken, Worries = Bias-bearish (Rot), Wurzel neutral, Kartentitel in Astfarbe, Events-
+// Kasten so hoch wie der Baum mit dem FX-Logo als Platzhalter der freien Flaeche, alte Themenkarten nur noch zum
+// einmaligen Uebernehmen (mmAusThema).
 //
 // DATEN (Regel 1, docs/state-sync.md): marktMap = {id:{id,k,ti,l[],a[],d,o,c,t,del?}} im snap().
 //   k = 'drv' (Driving) | 'wor' (Worries) | 'evt' (Upcoming event), ti = Titel, l = Stichpunkte, a = Assets,
@@ -17,7 +21,6 @@
 // sonst kaeme es vom anderen Geraet zurueck. Papierkorb-Art 'mmap'.
 // Startinhalt (Nutzer: "Platzhalter ... einfach da"): feste Ids 'mm-*' mit t:0 -> jede echte Aenderung gewinnt,
 // zwei Geraete legen ihn nicht doppelt an, ein geloeschter kommt nicht zurueck (Marker). Ohne erfundene Zahlen.
-// Nur Sitzung: Asset-Darstellung 1-5, Fenster-Layout 1-5 (Wahl des Nutzers steht noch aus).
 
 let H = null;
 export function mmHelfer(h) { H = h; }
@@ -98,35 +101,12 @@ const FILL = { drv: 'var(--ng-drv)', wor: 'var(--ng-wor)' }, INK = { drv: 'var(-
 const tw = (t, fs = 12) => t.length * fs * 0.56 + 22;
 const cw = t => t.length * 6.9 + 12;   // Asset-Chip 11px/700
 
-// Asset-Darstellung 1-5 (Nutzer: "Assets hinzufuegen hinter den Punkt daneben ... 5 Varianten")
-const ASSET_ARTEN = [
-  { n: 'Chips', s: '<b>Chips</b> right after the title' },
-  { n: 'Count', s: '<b>Count badge</b> after the title, the assets on the card' },
-  { n: 'Text', s: '<b>Quiet text</b> after the title' },
-  { n: 'Column', s: '<b>Own column</b> on the right, after the bars' },
-  { n: 'Capsule', s: '<b>One capsule</b> attached to the title' },
-];
-let _aArt = 0, _lay = 0, _info = '', _ro = null;
-
-function assetBreite(n, art) {
-  const a = n.a || []; if (!a.length) return 0;
-  const zeig = a.slice(0, 2), mehr = a.length - zeig.length;
-  if (art === 0) return zeig.reduce((s, x) => s + cw(x) + 4, 0) + (mehr ? 26 : 0) + 6;
-  if (art === 1) return 30;
-  if (art === 2) return (zeig.join(' · ') + (mehr ? ` +${mehr}` : '')).length * 6.2 + 10;
-  if (art === 4) return zeig.reduce((s, x) => s + cw(x) - 4, 0) + (mehr ? 24 : 0) + 4;
-  return 0;
-}
-function assetSvg(x, y, n, art, k) {
+// Assets je Punkt: eigene Spalte rechts hinter den Balken (Nutzer 2026-12-11 aus 5 Varianten: "4 · Eigene Spalte").
+// Schmal (senkrechter Baum): Anzahl als Kreis hinter dem Titel.
+let _info = '', _ro = null;
+function assetZahlSvg(x, y, n, k) {
   const a = n.a || []; if (!a.length) return '';
-  const zeig = a.slice(0, 2), mehr = a.length - zeig.length; let s = '';
-  if (art === 0) { let xx = x + 6; zeig.forEach(t => { const w = cw(t); s += `<rect x="${xx}" y="${y - 9}" width="${w}" height="18" rx="9" style="fill:var(--bg2);stroke:var(--bd)"/><text x="${xx + w / 2}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--t1)">${e(t)}</text>`; xx += w + 4; }); if (mehr) s += `<text x="${xx + 2}" y="${y + 4}" font-size="11" font-weight="700" style="fill:var(--t3)">+${mehr}</text>`; }
-  else if (art === 1) s = `<circle cx="${x + 15}" cy="${y}" r="10" style="fill:var(--card);stroke:${FILL[k]}" stroke-width="1.6"/><text x="${x + 15}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${FILL[k]}">${a.length}</text><title>${e(a.join(', '))}</title>`;
-  else if (art === 2) s = `<text x="${x + 8}" y="${y + 4}" font-size="11" font-weight="600" style="fill:var(--t2)">${e(zeig.join(' · '))}${mehr ? ` +${mehr}` : ''}</text>`;
-  else if (art === 4) { let xx = x - 10; const w0 = zeig.reduce((q, t) => q + cw(t) - 4, 0) + (mehr ? 24 : 0) + 14; s += `<rect x="${xx}" y="${y - 10}" width="${w0}" height="20" rx="10" style="fill:var(--card);stroke:${FILL[k]}" stroke-width="1.3"/>`; xx += 12;
-    zeig.forEach((t, i) => { const w = cw(t) - 4; if (i) s += `<line x1="${xx - 2}" y1="${y - 6}" x2="${xx - 2}" y2="${y + 6}" style="stroke:var(--bd)"/>`; s += `<text x="${xx + w / 2 - 2}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:${FILL[k]}">${e(t)}</text>`; xx += w; });
-    if (mehr) s += `<text x="${xx + 2}" y="${y + 4}" font-size="11" font-weight="700" style="fill:var(--t3)">+${mehr}</text>`; }
-  return s;
+  return `<circle cx="${x + 15}" cy="${y}" r="10" style="fill:var(--card);stroke:${FILL[k]}" stroke-width="1.6"/><text x="${x + 15}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${FILL[k]}">${a.length}</text><title>${e(a.join(', '))}</title>`;
 }
 function pille(x, y, n) {
   const w = tw(n.ti, 12);
@@ -135,19 +115,19 @@ function pille(x, y, n) {
 
 // ── Baum (Ranking 3 = Gewichtsbalken) in gemessener Breite W ──
 function baumSvg(W) {
-  const AE = ['drv', 'wor'].filter(k => ast(k).length), rh = 27, gap = 14, art = _aArt;
+  const AE = ['drv', 'wor'].filter(k => ast(k).length), rh = 27, gap = 14;
   if (!AE.length) return `<div class="ng-leer"><i>No points yet</i> · add a <b>driver</b> or a <b>worry</b> below</div>`;
   const alle = AE.flatMap(ast), maxP = Math.max(...alle.map(n => tw(n.ti, 12)));
-  const slot = art === 3 ? 0 : Math.max(0, ...alle.map(n => assetBreite(n, art)));
-  const colW = art === 3 ? Math.max(0, ...alle.map(n => (n.a || []).slice(0, 2).join(' · ').length * 6.6 + ((n.a || []).length > 2 ? 24 : 0))) + 12 : 0;
+  const colW = Math.max(0, ...alle.map(n => (n.a || []).slice(0, 2).join(' · ').length * 6.6 + ((n.a || []).length > 2 ? 24 : 0)));
+  const col = colW ? colW + 14 : 0;
   const bw = 104, rw = 118;
-  const ohneWurzel = bw + 36 + maxP + slot + 10 + 60 + 22 + colW;
+  const ohneWurzel = bw + 36 + maxP + 10 + 60 + col;
   let g = '', y = 14; const reihen = {};
   if (W >= ohneWurzel) {
     const mitW = W >= ohneWurzel + rw + 28;
-    const x1 = mitW ? rw + 28 : 0, x2 = x1 + bw + 36, barX = x2 + maxP + slot + 10;
-    const barMax = Math.max(60, Math.min(140, W - barX - 22 - colW - 20));
-    const inhalt = barX + barMax + 22 + colW, dx = Math.max(0, Math.round((W - inhalt) / 2));
+    const x1 = mitW ? rw + 28 : 0, x2 = x1 + bw + 36, barX = x2 + maxP + 10;
+    const barMax = Math.max(60, Math.min(140, W - barX - col - 20));
+    const inhalt = barX + barMax + col, dx = Math.max(0, Math.round((W - inhalt) / 2));
     AE.forEach(k => { const l = ast(k); reihen[k] = l.map((n, j) => ({ n, y: y + j * rh })); y += l.length * rh + gap; });
     const HH = y - gap + 14, rootY = HH / 2;
     AE.forEach(k => {
@@ -156,14 +136,14 @@ function baumSvg(W) {
       r.forEach(({ n, y }, j) => {
         g += `<path d="M${x1 + bw} ${hy} C ${x1 + bw + 20} ${hy}, ${x2 - 20} ${y}, ${x2} ${y}" fill="none" style="stroke:var(--t3)" stroke-width="1.2" opacity=".7"/>`;
         const p = pille(x2, y, n), len = Math.max(8, barMax * (anz - j) / anz);
-        let s = p.svg + assetSvg(x2 + p.w, y, n, art, k);
-        s += `<rect x="${barX}" y="${y - 4}" width="${barMax}" height="8" rx="4" style="fill:var(--bg3)"/><rect x="${barX}" y="${y - 4}" width="${len}" height="8" rx="4" style="fill:${FILL[k]}"/><text x="${barX + barMax + 8}" y="${y + 4}" font-size="11" font-weight="700" style="fill:var(--t2)">${j + 1}</text>`;
-        if (art === 3 && (n.a || []).length) { const zeig = n.a.slice(0, 2).join(' · '), mehr = n.a.length - 2; s += `<text x="${barX + barMax + 30}" y="${y + 4}" font-size="11" font-weight="700" style="fill:${FILL[k]}">${e(zeig)}${mehr > 0 ? ` +${mehr}` : ''}</text>`; }
+        // 881: keine Platz-Zahl mehr hinter dem Balken (Nutzer: "stoert mich ... diese Zahlen 1, 2, 3") - der Balken zeigt den Rang
+        let s = p.svg + `<rect x="${barX}" y="${y - 4}" width="${barMax}" height="8" rx="4" style="fill:var(--bg3)"/><rect x="${barX}" y="${y - 4}" width="${len}" height="8" rx="4" style="fill:${FILL[k]}"/>`;
+        if ((n.a || []).length) { const zeig = n.a.slice(0, 2).join(' · '), mehr = n.a.length - 2; s += `<text x="${barX + barMax + 14}" y="${y + 4}" font-size="11" font-weight="700" style="fill:${FILL[k]}">${e(zeig)}${mehr > 0 ? ` +${mehr}` : ''}</text>`; }
         g += `<g class="ng-leaf" data-id="${n.id}" onclick="ngGeh('${n.id}')" role="button" tabindex="0" aria-label="${e(n.ti)}, place ${j + 1}">${s}</g>`;
       });
       g += `<rect x="${x1}" y="${hy - 15}" width="${bw}" height="30" rx="8" style="fill:${FILL[k]}"/><text x="${x1 + bw / 2}" y="${hy + 4.5}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:${INK[k]}">${NAME[k]}</text>`;
     });
-    if (mitW) g += `<rect x="0" y="${rootY - 24}" width="${rw}" height="48" rx="12" style="fill:var(--t0)"/><text x="${rw / 2}" y="${rootY - 3}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--card)">What moves</text><text x="${rw / 2}" y="${rootY + 13}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--card)">markets now</text>`;
+    if (mitW) g += `<rect x="0" y="${rootY - 24}" width="${rw}" height="48" rx="12" style="fill:var(--ng-root)"/><text x="${rw / 2}" y="${rootY - 3}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">What moves</text><text x="${rw / 2}" y="${rootY + 13}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">markets now</text>`;
     return `<svg class="ng-svg" width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}" role="img" aria-label="Market map"><g transform="translate(${dx} 0)">${g}</g></svg>`;
   }
   // Schmal: senkrecht, Platz als Zahl vorn, Assets als Zahl hinten
@@ -175,7 +155,7 @@ function baumSvg(W) {
       const yy = y + j * rh + rh / 2; g += `<path d="M14 ${y0} L14 ${yy - 6} Q14 ${yy} 20 ${yy} L28 ${yy}" fill="none" style="stroke:var(--t3)" stroke-width="1.2" opacity=".7"/>`;
       const b = `<circle cx="38" cy="${yy}" r="10" style="fill:var(--bg2);stroke:${FILL[k]}" stroke-width="1.2"/><text x="38" y="${yy + 4}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${FILL[k]}">${j + 1}</text>`;
       const p = pille(54, yy, n);
-      g += `<g class="ng-leaf" data-id="${n.id}" onclick="ngGeh('${n.id}')" role="button" tabindex="0" aria-label="${e(n.ti)}, place ${j + 1}">${b + p.svg + assetSvg(54 + p.w, yy, n, 1, k)}</g>`;
+      g += `<g class="ng-leaf" data-id="${n.id}" onclick="ngGeh('${n.id}')" role="button" tabindex="0" aria-label="${e(n.ti)}, place ${j + 1}">${b + p.svg + assetZahlSvg(54 + p.w, yy, n, k)}</g>`;
     });
     y += l.length * rh + gap;
   });
@@ -197,6 +177,7 @@ function eventsHtml() {
   return `<div class="ng-evt">
     <div class="ng-evt-hd"><b>Upcoming events</b><span class="ng-gr-n">${n}</span><button type="button" class="btn ng-add" onclick="mmNeu('evt')">${H.icn('plus', 13)}<span>Event</span></button></div>
     <div class="ng-evt-l">${l.map(zeile).join('') || '<div class="ng-leer"><i>No events yet</i></div>'}</div>
+    <div class="ng-evt-logo" aria-hidden="true">${window.fxLogoSvg ? window.fxLogoSvg('') : ''}</div>
   </div>`;
 }
 function chipsHtml(a) { return (a || []).length ? `<div class="ng-nc-as">${a.map(x => `<span class="ng-chip">${e(x)}</span>`).join('')}</div>` : ''; }
@@ -212,10 +193,8 @@ function kartenHtml() {
 }
 export function ngHtml(info) {
   _info = info || _info;
-  const seg = ASSET_ARTEN.map((x, i) => `<button type="button" class="ind-hist-range-btn${i === _aArt ? ' on' : ''}" onclick="ngAssets(${i})" title="${x.n}">${i + 1}</button>`).join('');
   return `<div class="ab-tile ng-karte" id="ngBox">
     <div class="ab-tile-hd"><span class="ab-tile-t">Market map</span>${_info}</div>
-    <div class="ng-leiste"><span class="ng-gw"><span class="ng-gl">Assets</span><span class="zp ng-seg" role="group" aria-label="Asset view">${seg}</span></span><span class="ng-sub">${ASSET_ARTEN[_aArt].s} · <b>tap a title</b> → its card</span></div>
     <div class="ng-oben"><div class="ng-map" id="ngMap"></div>${eventsHtml()}</div>
     ${kartenHtml()}
   </div>`;
@@ -234,7 +213,6 @@ function neu() {
   const alt = document.getElementById('ngBox'); if (!alt) return;
   const t = document.createElement('div'); t.innerHTML = ngHtml(_info); alt.replaceWith(t.firstElementChild); ngZeichnen();
 }
-function ngAssets(i) { _aArt = Math.max(0, Math.min(ASSET_ARTEN.length - 1, +i || 0)); neu(); }
 // Tipp auf einen Titel der Map -> zur Karte scrollen + kurz hervorheben
 function scrollVorfahr(el) { let p = el.parentElement; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p; p = p.parentElement; } return null; }
 function ngGeh(id) {
@@ -246,10 +224,9 @@ function ngGeh(id) {
   k.classList.add('ng-hl'); clearTimeout(k._hl); k._hl = setTimeout(() => k.classList.remove('ng-hl'), 1800);
 }
 
-// ── Fenster: Punkt / Event anlegen und bearbeiten (Layout 1-5) ─────────────────
-// Ein Bearbeitungsstand _E; jedes Layout liest/schreibt nur ihn -> Layout-Wechsel verliert nichts, und die
-// Nachfrage bei ungespeicherten Eingaben (mmZustand) haengt nicht am Layout.
-const LAYOUTS = ['Form', 'Bullet list', 'Live preview', 'Rank ladder', 'Compact'];
+// ── Fenster: Punkt / Event anlegen und bearbeiten ─────────────────────────────
+// Layout "Bullet list" (Nutzer 2026-12-11 aus 5 Varianten: "Ok Layout 2"). Ein Bearbeitungsstand _E; die Nachfrage
+// bei ungespeicherten Eingaben (mmZustand) liest nur ihn.
 let _E = null;
 const g = id => document.getElementById(id);
 function anzahlIm(k) { return ast(k).filter(x => x.id !== _E.id).length + 1; }
@@ -271,56 +248,33 @@ const segArt = () => `<span class="no-seg zp mm-art" role="group" aria-label="Ty
 const fTi = cls => `<input class="m-inp ${cls || ''}" id="mmTi" maxlength="120" value="${e(_E.ti)}" placeholder="${_E.k === 'evt' ? 'e.g. FOMC rate decision' : 'e.g. Sticky inflation'}" oninput="mmF('ti',this.value)" onkeydown="if(event.key==='Enter')mmSpeichern()">`;
 const fPlatz = () => `<select class="m-inp" id="mmPlatz" data-nativ onchange="mmPlatz(this.value)">${Array.from({ length: anzahlIm(_E.k) }, (_, i) => `<option value="${i + 1}"${i + 1 === _E.p ? ' selected' : ''}>${i + 1}${i === 0 ? ' · most important' : ''}</option>`).join('')}</select>`;
 const fDatum = () => _E.k === 'evt' ? `<div><label class="dm-lbl" for="mmD">Date</label><input class="m-inp" id="mmD" type="date" value="${e(_E.d)}" oninput="mmF('d',this.value)"></div>` : '';
-const fBulTa = rows => `<textarea class="m-inp mm-ta" id="mmL" rows="${rows || 4}" maxlength="2400" placeholder="One bullet per line" oninput="mmF('lt',this.value)">${e(_E.l.join('\n'))}</textarea>`;
 const fBulListe = () => `<div class="mm-bl">${_E.l.map((t, i) => `<div class="mm-bl-z"><span class="mm-bl-p"></span><input class="m-inp" value="${e(t)}" maxlength="200" oninput="mmBul(${i},this.value)" aria-label="Bullet ${i + 1}"><button type="button" class="mm-x" onclick="mmBulWeg(${i})" title="Remove bullet" aria-label="Remove bullet">×</button></div>`).join('')}<button type="button" class="btn mm-bl-neu" onclick="mmBulNeu()">${H.icn('plus', 13)}<span>Bullet</span></button></div>`;
 const asOpt = () => '<option value="">Add an asset…</option>' + (H.syms() || []).map(s => s.id).filter(id => !_E.a.includes(id)).map(id => `<option value="${e(id)}">${e(id)}</option>`).join('');
 const fAssets = () => `<div class="mm-as"><div class="mm-as-chips">${_E.a.map(x => `<button type="button" class="th-as on" onclick="mmAsWeg('${x}')" title="Remove ${e(x)}">${e(x)} ×</button>`).join('') || '<i class="th-leise">No asset linked</i>'}</div><select class="m-inp mm-as-sel" data-nativ onchange="mmAsDazu(this)" aria-label="Add an asset">${asOpt()}</select></div>`;
-const fAssetsRaster = () => `<div class="mm-as-raster">${(H.syms() || []).map(s => s.id).map(id => `<button type="button" class="th-as${_E.a.includes(id) ? ' on' : ''}" onclick="mmAsTog('${id}')">${e(id)}</button>`).join('')}</div>`;
-function vorschau() {
-  const k = _E.k === 'evt' ? 'drv' : _E.k;
-  return `<div class="ng-nc mm-prev" style="--c:${FILL[k]}"><div class="ng-nc-t"><span class="ng-rang">${_E.p}</span><b>${e(_E.ti || 'Title')}</b></div>${_E.l.length ? `<ul>${_E.l.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : '<div class="ng-leer"><i>No bullets yet</i></div>'}${chipsHtml(_E.a)}</div>`;
-}
-function leiter() {
-  const l = ast(_E.k).filter(x => x.id !== _E.id).map(x => x.ti); l.splice(_E.p - 1, 0, null);
-  return `<div class="mm-leiter">${l.map((t, i) => t === null ? `<div class="mm-lt on"><span class="ng-rang">${i + 1}</span><b>${e(_E.ti || 'This point')}</b><button type="button" class="mm-pf" onclick="mmPlatz(${i})" ${i === 0 ? 'disabled' : ''} aria-label="Move up">▲</button><button type="button" class="mm-pf" onclick="mmPlatz(${i + 2})" ${i === l.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button></div>` : `<div class="mm-lt"><span class="ng-rang">${i + 1}</span><span>${e(t)}</span></div>`).join('')}</div>`;
-}
 const L = (t, f) => `<label class="dm-lbl"${f ? ` for="${f}"` : ''}>${t}</label>`;
 function koerper() {
-  const lay = _lay;
-  if (lay === 0) return `${L('Type')}${segArt()}${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets', 'mmL')}${fBulTa(4)}${L('Linked assets')}${fAssets()}`;
-  if (lay === 1) return `${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Type')}${segArt()}</div><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets')}${fBulListe()}${L('Linked assets')}${fAssets()}`;
-  if (lay === 2) return `<div class="mm-split"><div>${L('Type')}${segArt()}${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets', 'mmL')}${fBulTa(4)}${L('Linked assets')}${fAssets()}</div><div class="mm-prev-w">${L('Preview')}<div id="mmPrev">${vorschau()}</div></div></div>`;
-  if (lay === 3) return `${fTi('mm-ti-gross')}${segArt()}${L('Rank in ' + NAME[_E.k])}${leiter()}${_E.k === 'evt' ? fDatum() : ''}${L('Bullets')}${fBulListe()}${L('Linked assets')}${fAssets()}`;
-  return `<div class="mm-kopf">${fTi()}${segArt()}</div><div class="mm-2"><div>${L('Place')}<span class="mm-step"><button type="button" class="btn" onclick="mmPlatz(${_E.p - 1})" ${_E.p <= 1 ? 'disabled' : ''} aria-label="More important">−</button><b>${_E.p}</b><span>of ${anzahlIm(_E.k)}</span><button type="button" class="btn" onclick="mmPlatz(${_E.p + 1})" ${_E.p >= anzahlIm(_E.k) ? 'disabled' : ''} aria-label="Less important">+</button></span></div>${fDatum()}</div>${L('Bullets', 'mmL')}${fBulTa(3)}${L('Assets · tap to link')}${fAssetsRaster()}`;
+  return `${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Type')}${segArt()}</div><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets')}${fBulListe()}${L('Linked assets')}${fAssets()}`;
 }
-function zeichneFenster() {
-  const s = g('mmLay'); if (s) s.innerHTML = LAYOUTS.map((t, i) => `<button type="button" class="ind-hist-range-btn${i === _lay ? ' on' : ''}" onclick="mmLayout(${i})" title="${t}">${i + 1}</button>`).join('');
-  const n = g('mmLayName'); if (n) n.textContent = LAYOUTS[_lay];
-  const b = g('mmBody'); if (b) b.innerHTML = koerper();
-}
-function mmLayout(i) { _lay = Math.max(0, Math.min(4, +i || 0)); zeichneFenster(); }
+function zeichneFenster() { const b = g('mmBody'); if (b) b.innerHTML = koerper(); }
 function mmF(f, v) {
   if (!_E) return;
-  if (f === 'lt') _E.l = String(v || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12);
-  else if (f === 'ti') _E.ti = String(v || '').slice(0, 120);
+  if (f === 'ti') _E.ti = String(v || '').slice(0, 120);
   else if (f === 'd') _E.d = datOk(v);
-  const p = g('mmPrev'); if (p) p.innerHTML = vorschau();
 }
 function mmArt(k) { if (!_E || !ARTEN.includes(k)) return; _E.k = k; _E.p = k === _E.k0 && !_E.neu ? Math.min(_E.p, anzahlIm(k)) : anzahlIm(k); if (k === 'evt' && !_E.d) _E.d = heute(); g('mmTitel').textContent = (_E.neu ? 'New ' : 'Edit ') + (k === 'evt' ? 'event' : k === 'drv' ? 'driver' : 'worry'); zeichneFenster(); }
 function mmPlatz(p) { if (!_E) return; _E.p = Math.max(1, Math.min(anzahlIm(_E.k), +p || 1)); zeichneFenster(); }
-function mmBul(i, v) { if (_E && _E.l[i] != null) { _E.l[i] = String(v || '').slice(0, 200); mmF(); } }
+function mmBul(i, v) { if (_E && _E.l[i] != null) _E.l[i] = String(v || '').slice(0, 200); }
 function mmBulNeu() { if (!_E || _E.l.length >= 12) return; _E.l.push(''); zeichneFenster(); const z = document.querySelectorAll('.mm-bl-z input'); if (z.length) z[z.length - 1].focus(); }
 function mmBulWeg(i) { if (!_E) return; _E.l.splice(i, 1); zeichneFenster(); }
 function mmAsDazu(sel) { const v = sel.value; if (v && !_E.a.includes(v) && _E.a.length < 12) _E.a.push(v); zeichneFenster(); }
 function mmAsWeg(a) { _E.a = _E.a.filter(x => x !== a); zeichneFenster(); }
-function mmAsTog(a) { if (_E.a.includes(a)) _E.a = _E.a.filter(x => x !== a); else if (_E.a.length < 12) _E.a.push(a); zeichneFenster(); }
 function mmSpeichern() {
   if (!_E) return;
   const ti = String(_E.ti || '').trim(); if (!ti) { alert('Please enter a title.'); return; }
   try {
     H.pushU();
     const jetzt = Date.now(), alt = marktMap[_E.id] && !marktMap[_E.id].del ? marktMap[_E.id] : null;
-    const r = eintragRein({ id: _E.id, k: _E.k, ti, l: _E.l, a: _E.a, d: _E.d, o: 0, c: alt ? alt.c : jetzt, t: jetzt });
+    const r = eintragRein({ id: _E.id, k: _E.k, ti, l: _E.l.map(x => String(x || '').trim()).filter(Boolean), a: _E.a, d: _E.d, o: 0, c: alt ? alt.c : jetzt, t: jetzt });
     // Platz: in die Reihe des Astes einsortieren, geaenderte Plaetze neu stempeln (sonst gewinnt beim Abgleich der alte)
     const reihe = ast(r.k).filter(x => x.id !== r.id); reihe.splice(Math.max(0, Math.min(reihe.length, _E.p - 1)), 0, r);
     reihe.forEach((x, i) => { if (x.id === r.id) { r.o = i + 1; marktMap[r.id] = r; } else if (x.o !== i + 1) marktMap[x.id] = Object.assign({}, x, { o: i + 1, t: jetzt }); });
@@ -342,4 +296,15 @@ function mmLoeschen() {
 }
 
 export const MM_WINDOW = { mmSpeichern };
-Object.assign(window, { ngAssets, ngGeh, mmNeu, mmBearbeiten, mmLayout, mmF, mmArt, mmPlatz, mmBul, mmBulNeu, mmBulWeg, mmAsDazu, mmAsWeg, mmAsTog, mmSpeichern, mmLoeschen });
+// Alte Notes-Themenkarte EINMALIG in die Market map uebernehmen (Nutzer 2026-12-11: "die 3 bestehenden Karten ...
+// schnell einmalig einfuegen in Worries oder in das andere"). Haengt hinten an den Ast an; gibt die neue Id zurueck.
+export function mmAusThema(k, x) {
+  if (!['drv', 'wor'].includes(k) || !x) return null;
+  const jetzt = Date.now(), id = neuId(), o = ast(k).reduce((m, y) => Math.max(m, y.o || 0), 0) + 1;
+  const r = eintragRein({ id, k, ti: x.ti, l: x.l, a: x.a, o, c: jetzt, t: jetzt });
+  if (r) marktMap[id] = r;
+  return r ? id : null;
+}
+export function mmNeuZeichnen() { neu(); }
+export { ngGeh };
+Object.assign(window, { ngGeh, mmNeu, mmBearbeiten, mmF, mmArt, mmPlatz, mmBul, mmBulNeu, mmBulWeg, mmAsDazu, mmAsWeg, mmSpeichern, mmLoeschen });

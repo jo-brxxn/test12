@@ -8,18 +8,22 @@
 //   C) iPad 1024x768: Baum UND Events-Liste ganz im Bild
 //   D) Tipp auf einen Titel im Baum -> seine Karte im Bild + markiert
 //   E) Fenster: Titel aendern + speichern -> snap().marktMap neu mit Stempel; Loeschen -> Marker + Papierkorb
-//   F) Farben: Driving = --bias-bull, Worries = --cndl-dn (negative Kerze)
+//   F) Farben (881): Driving = --bias-bull, Worries = --bias-bear, Wurzel neutral (--bias-neu), Kartentitel in Astfarbe
+//   H) 881: keine Platz-Zahlen hinter den Balken; Events-Kasten unten = Baum unten; Logo nur bei freier Flaeche
+//   I) 881: alte Themenkarte -> "Move to Worries" legt einen Punkt an, Thema in den Papierkorb, keine Leiste/New topic
 //   G) window-Bruecke: jeder onclick-Handler existiert
 // --gegenprobe: Loesch-Marker wirkungslos (Route) -> A und B rot.
+// --gegenprobe-zahl: Platz-Zahl hinter dem Balken zurueck (Route) -> H rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW); const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPZ = process.argv.includes('--gegenprobe-zahl');
 const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html');
 (async () => {
   const F = []; const ok = m => console.log('  ✓ ' + m), rot = m => { console.log('  ✗ ' + m); F.push(m); };
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, serviceWorkers: 'block' });
   if (GP) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('if (x.del) return { id: x.id, del: zeit(x.del) || 1, t: zeit(x.t) };', 'if (x.del) return null;') }); });
+  if (GPZ) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('style="fill:${FILL[k]}"/>`;', 'style="fill:${FILL[k]}"/><text x="${barX + barMax + 4}" y="${y + 4}" font-size="11">${j + 1}</text>`;') }); });
   const p = await ctx.newPage(); const E = []; p.on('pageerror', e => E.push(e.message)); p.on('dialog', d => d.accept());
   await p.addInitScript(() => { try { sessionStorage.setItem('fxpro_unlocked', '1'); localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
   await p.goto(URL); await wartenBisDatenDa(p);
@@ -71,10 +75,25 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   // F: Farben
   const f = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement), norm = v => { const d = document.createElement('div'); d.style.color = v; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; };
     const fill = k => { const g = [...document.querySelectorAll('#ngMap .ng-leaf')].find(x => x.dataset.id === (k === 'drv' ? 'mm-fed' : 'mm-inf')) || null; const rc = g && g.querySelector('rect'); return rc ? getComputedStyle(rc).fill : ''; };
-    return { drv: fill('drv'), wor: fill('wor'), bull: norm(cs.getPropertyValue('--bias-bull').trim()), dn: norm(cs.getPropertyValue('--cndl-dn').trim()) }; });
+    const root = [...document.querySelectorAll('#ngMap svg rect')].find(r => (r.getAttribute('style') || '').includes('--ng-root'));
+    const titel = k => { const b = document.querySelector('#ngc-' + (k === 'drv' ? 'mm-fed' : 'mm-inf') + ' .ng-nc-t b'); return b ? getComputedStyle(b).color : ''; };
+    return { drv: fill('drv'), wor: fill('wor'), root: root ? getComputedStyle(root).fill : '', tDrv: titel('drv'), tWor: titel('wor'), bull: norm(cs.getPropertyValue('--bias-bull').trim()), bear: norm(cs.getPropertyValue('--bias-bear').trim()), neu: norm(cs.getPropertyValue('--bias-neu').trim()) }; });
   console.log('F) Farben');
   (f.drv && f.drv === f.bull) ? ok('Driving = --bias-bull') : rot('Driving-Farbe ' + f.drv + ' statt ' + f.bull);
-  (f.wor && f.wor === f.dn) ? ok('Worries = --cndl-dn') : rot('Worries-Farbe ' + f.wor + ' statt ' + f.dn);
+  (f.wor && f.wor === f.bear) ? ok('Worries = --bias-bear') : rot('Worries-Farbe ' + f.wor + ' statt ' + f.bear);
+  (!f.root || f.root === f.neu) ? ok('Wurzel neutral' + (f.root ? '' : ' (bei 1024 ohne Wurzel)')) : rot('Wurzel-Farbe ' + f.root + ' statt ' + f.neu);
+  (f.tDrv === f.bull && f.tWor === f.bear) ? ok('Kartentitel in Astfarbe') : rot('Kartentitel ' + f.tDrv + ' / ' + f.tWor);
+
+  // H: keine Zahlen hinter den Balken, Kasten gleich hoch, Logo
+  const h = await p.evaluate(() => { const s = document.querySelector('#ngMap svg').getBoundingClientRect(), ev = document.querySelector('.ng-evt').getBoundingClientRect();
+    const z = [...document.querySelectorAll('#ngMap svg text')].filter(t => /^\d+$/.test(t.textContent.trim())).length;
+    const lg = document.querySelector('.ng-evt-logo .fxlogo'), frei = document.querySelector('.ng-evt-logo').getBoundingClientRect().height;
+    return { z, sB: Math.round(s.bottom), eB: Math.round(ev.bottom), eT: Math.round(ev.top), sT: Math.round(s.top), lg: !!lg, an: lg ? getComputedStyle(lg).display !== 'none' : false, frei: Math.round(frei) }; });
+  console.log('H) Ranking-Zahlen, Events-Kasten, Logo');
+  h.z === 0 ? ok('keine Zahlen im Baum') : rot(h.z + ' Zahlen im Baum (Platz-Zahlen sollen weg)');
+  (Math.abs(h.eB - h.sB) <= 2 && Math.abs(h.eT - h.sT) <= 2) ? ok('Events-Kasten so hoch wie der Baum (' + h.eT + '-' + h.eB + ')') : rot('Events-Kasten ' + h.eT + '-' + h.eB + ', Baum ' + h.sT + '-' + h.sB);
+  h.lg ? ok('Logo-Platzhalter da') : rot('kein Logo-Platzhalter');
+  (h.frei > 64) === h.an ? ok('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei') : rot('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei');
 
   // D: Tipp -> Karte
   await p.evaluate(() => { const g = [...document.querySelectorAll('#ngMap .ng-leaf')].find(x => x.dataset.id === 'mm-oil'); g && g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
@@ -96,8 +115,23 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   !e2.karte ? ok('Karte weg') : rot('Karte nach Loeschen noch da');
   e2.trash ? ok('im Papierkorb') : rot('nicht im Papierkorb');
 
+  // I: alte Themenkarte uebernehmen
+  console.log('I) Alte Themenkarten');
+  const i0 = await p.evaluate(async () => { const T = await import('/js/themen.js'), t = Date.now();
+    Object.assign(T.themen, { xa: { id: 'xa', par: null, ti: 'Fed old', tx: 'Old text', b: 'bear', a: ['USD'], c: t, t }, xb: { id: 'xb', par: 'xa', ti: 'Inflation hot', b: 'bear', a: ['EUR'], c: t + 1, t: t + 1 } });
+    showTab('dash'); showTab('notiz'); await new Promise(r => setTimeout(r, 400));
+    return { karten: document.querySelectorAll('.th-alt .th-karte').length, leiste: !!document.querySelector('.th-leiste,.th-suche,.th-karte-neu') }; });
+  i0.karten === 1 ? ok('alte Karte steht unten') : rot('alte Karten: ' + i0.karten);
+  !i0.leiste ? ok('keine Leiste / kein New topic') : rot('Leiste oder New topic noch da');
+  await p.click('.th-alt .th-mv-b:nth-of-type(2)'); await p.waitForTimeout(500);
+  const i1 = await p.evaluate(() => { const s = JSON.parse(snap()), p = Object.values(s.marktMap).find(x => x.ti === 'Fed old' && !x.del);
+    return { p: p ? { k: p.k, l: p.l, a: p.a } : null, weg: !!(s.themen.xa && s.themen.xa.del && s.themen.xb && s.themen.xb.del), trash: ((s.research || {}).trash || []).some(t => t.kind === 'thema' && t.data && t.data.wurzel === 'Fed old'), alt: !!document.querySelector('.th-alt') }; });
+  (i1.p && i1.p.k === 'wor' && JSON.stringify(i1.p.l) === JSON.stringify(['Old text', 'Inflation hot']) && JSON.stringify(i1.p.a) === JSON.stringify(['USD', 'EUR'])) ? ok('Punkt in Worries (Text + Unterthema als Stichpunkte, Assets)') : rot('Uebernahme: ' + JSON.stringify(i1.p));
+  i1.weg && i1.trash ? ok('Thema weg + im Papierkorb') : rot('Thema nicht sauber entfernt: ' + JSON.stringify(i1));
+  !i1.alt ? ok('nichts mehr uebrig -> Bereich weg') : rot('Bereich Older notes bleibt leer stehen');
+
   // G: Bruecke
-  const g = await p.evaluate(() => { const n = new Set(); document.querySelectorAll('.ng-karte [onclick], #mMarkt [onclick], #mMarkt [onchange], #mMarkt [oninput], .ng-karte [onchange]').forEach(el => ['onclick', 'onchange', 'oninput'].forEach(a => { const v = el.getAttribute(a); if (v) (v.match(/\b([A-Za-z_$][\w$]*)\s*\(/g) || []).forEach(m => n.add(m.replace(/\s*\($/, ''))); })); const fehlt = [...n].filter(x => !['if', 'return', 'function', 'event', 'stopPropagation', 'preventDefault'].includes(x) && typeof window[x] !== 'function' && !/^(this|parseInt|Number|String)$/.test(x)); return { n: n.size, fehlt }; });
+  const g = await p.evaluate(() => { const n = new Set(); document.querySelectorAll('.ng-karte [onclick], #mMarkt [onclick], #mMarkt [onchange], #mMarkt [oninput], .ng-karte [onchange], .th-alt [onclick]').forEach(el => ['onclick', 'onchange', 'oninput'].forEach(a => { const v = el.getAttribute(a); if (v) (v.match(/\b([A-Za-z_$][\w$]*)\s*\(/g) || []).forEach(m => n.add(m.replace(/\s*\($/, ''))); })); const fehlt = [...n].filter(x => !['if', 'return', 'function', 'event', 'stopPropagation', 'preventDefault'].includes(x) && typeof window[x] !== 'function' && !/^(this|parseInt|Number|String)$/.test(x)); return { n: n.size, fehlt }; });
   console.log('G) window-Bruecke');
   g.fehlt.length ? rot('Handler ohne Funktion: ' + g.fehlt.join(', ')) : ok(g.n + ' Handler, alle vorhanden');
 

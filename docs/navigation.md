@@ -1837,14 +1837,15 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Darstellung (seit 853, Nutzerwahl):** Karte je Thema (Titel, Bias, Beschreibung **eine Zeile**, Stichpunkte, tiefere als „+N“); Tipp auf einen Stichpunkt = bearbeiten. Mindmap (852) zurückgenommen. Keine Zähl-Leisten (`docs/design-system.md`).
 - **Economy** liegt seit 851 im Stapel **Insights** (Nutzer: *„Pack die Kategorien Gameplan und Economy in Insights“*); **Gameplan seit 873 wieder eigener Eintrag** (Nutzer 2026-12-08: *„raus aus dem Stapel“*), `NIE_IM_STAPEL`. Bestandsgeräte werden in `tabStacksOhneEntfernte` migriert (Laden, Cloud-Pull, Import).
 
-## Seite Notes — Market map (seit 879, angebunden seit 880, Nutzer 2026-12-09/10)
+## Seite Notes — Market map (seit 879, angebunden 880, final 881, Nutzer 2026-12-09/11)
 
-- **Reihenfolge:** Market map (Baum links + **Upcoming events** rechts) → Karten je Ast mit *+ Driver* / *+ Worry* → Leiste + bisherige Themenkarten ganz unten.
-- **Zwei Äste:** **Driving** (Farbe `--bias-bull`) · **Worries** (Farbe der negativen Kerze `--cndl-dn`, dunkle Vorlage: Text dunkel). „Hopes“ entfernt (880), Baum dafür leicht nach rechts.
-- **Ranking:** Gewichtsbalken nach Platz (Terms-Wahl 1, Ranking-Wahl 3 — Umschalter Terms/Ranking entfernt).
-- **Upcoming events:** eigene Liste rechts, Platz-Kachel + 5-Stufen-Balken, Datum (*Add a date* / *Today* / *Past ·* gedimmt), Tipp = bearbeiten, *+ Event*. Unter 820 px Kartenbreite unter dem Baum.
-- **Am iPad beim Öffnen komplett sichtbar** (Nutzer: *„darf nicht zu groß sein“*): gemessen Baum unten 566 px, Events 524 px bei 1024×768. Neue Zeilen nur, wenn das weiter passt (`check/marktmap.js` C).
-- **Tipp auf einen Titel** → scrollt zur Karte, hebt sie 1,8 s hervor. **Tipp auf eine Karte** → Bearbeiten-Fenster `#mMarkt` (Typ, Titel, Platz, Stichpunkte, Assets, bei Events Datum; Delete → Papierkorb).
-- **Assets je Punkt** hinter dem Titel; 5 Darstellungen zur Wahl (Chips · Count · Text · Column · Capsule), **nur Sitzung**, Standard 1, bis der Nutzer wählt.
-- **Fenster-Layout** 1–5 (Form · Bullet list · Live preview · Rank ladder · Compact), **nur Sitzung**, Standard 1, bis der Nutzer wählt.
-- **Startinhalt:** die 14 Platzhalter bleiben als bearbeitbarer Inhalt (Nutzer: *„Lass die ganzen Platzhalter auch einfach da“*), ohne Datum, ohne Zahlen. Daten/Sync: `docs/state-sync.md` „Market map“.
+- **Seite = nur die Market map.** Keine Themen-Leiste, kein *New topic*, keine Suche/Filter mehr (881).
+- **Alte Themenkarten** (vor 880 angelegt) stehen nur noch darunter als *Older notes* mit **Move to Driving | Worries**: Titel bleibt, Beschreibung + Unterthemen → Stichpunkte, Assets aller Knoten; das Thema geht in den Papierkorb. Ist keins mehr da, verschwindet der Bereich.
+- **Zwei Äste:** **Driving** = `--bias-bull` · **Worries** = `--bias-bear` (881, vorher negative Kerze) · Wurzel *What moves markets now* = `--bias-neu` (neutral, Nutzer: *„weder bullish noch bearish“*). Wurzel nur, wenn sie in die Breite passt.
+- **Ranking:** Gewichtsbalken nach Platz, **ohne Platz-Zahl dahinter** (881). Auf den Karten bleibt die Platz-Nummer.
+- **Assets je Punkt:** eigene Spalte rechts hinter den Balken, in Astfarbe (Variante 4, fest). Handy (senkrechter Baum): Anzahl als Kreis.
+- **Kartentitel** in Astfarbe (Driving blau, Worries rot).
+- **Upcoming events:** rechts, Kasten **so hoch wie der Baum**; freie Fläche = **FX-Logo als Platzhalter** (wächst mit, unter 64 px aus). Platz-Kachel + 5-Stufen-Balken, Datum (*Add a date* / *Today* / *Past ·*), Tipp = bearbeiten. Unter 820 px Kartenbreite unter dem Baum.
+- **Am iPad beim Öffnen komplett sichtbar:** gemessen Baum + Events unten 522 px bei 1024×768 und 1180×820.
+- **Tipp auf einen Titel** → Karte, 1,8 s hervorgehoben. **Tipp auf Karte/Event** → Fenster `#mMarkt`, Layout *Bullet list* (fest): Titel · Type + Place · Stichpunkte je Feld · Assets; Delete → Papierkorb.
+- **Startinhalt:** 14 Platzhalter als bearbeitbarer Inhalt, ohne Datum/Zahlen. Daten/Sync: `docs/state-sync.md` „Market map“. Wächter `check/marktmap.js`.

@@ -13,7 +13,7 @@
 // sonst kaeme es vom anderen Geraet zurueck (Prinzip check/geloescht.js). Papierkorb-Art 'thema'.
 // Ansicht (Design 1-5, Suche, Filter, Fokus, Zugeklapptes) ist nur Sitzung.
 
-import { ngHtml, ngZeichnen } from './notizgrafik.js';
+import { ngHtml, ngZeichnen, mmAusThema, ngGeh } from './notizgrafik.js';
 
 let H = null;
 export function themenHelfer(h) { H = h; }
@@ -67,17 +67,7 @@ const wurzelVon = id => { const p = pfad(id); return p.length ? p[0] : themen[id
 // Nutzer 2026-12-03/04: Karten (Design 4). Die aufklappbare Mindmap (852) auf Wunsch zurueckgenommen ("Ne mach das
 // rueckgaengig zu der Karten Design wieder"). KEINE Zaehl-Leisten bull/neutral/bear (Dauerregel, docs/design-system.md).
 // Beschreibung eingeklappt hoechstens EINE Zeile, dann "…"; der Titel steht immer ganz.
-const V = { suche: '', bias: 'all', asset: null };
-function passt(k) {
-  if (V.bias !== 'all' && k.b !== V.bias) return false;
-  if (V.asset && !(k.a || []).includes(V.asset)) return false;
-  const q = V.suche.trim().toLowerCase();
-  if (q && !((k.ti + ' ' + (k.tx || '') + ' ' + (k.a || []).join(' ')).toLowerCase().includes(q))) return false;
-  return true;
-}
-const filterAktiv = () => V.bias !== 'all' || !!V.asset || !!V.suche.trim();
-// sichtbar = passt selbst oder ein Nachkomme passt (Pfad bleibt stehen)
-function sichtbar(k) { return !filterAktiv() || passt(k) || nachkommen(k.id).some(passt); }
+// 881: Suche/Filter entfernt (nur noch alte Karten zum Uebernehmen).
 
 // ── Kleine Bausteine ─────────────────────────────────────────────────────────
 const e = v => H.escH(v == null ? '' : String(v));
@@ -92,7 +82,7 @@ function datumKurz(d) {
   return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 const tagVon = k => k.d || (k.c ? new Date(k.c).toISOString().slice(0, 10) : '');
-const assetChips = (a, max) => (a || []).slice(0, max || 99).map(x => `<button type="button" class="th-as${V.asset === x ? ' on' : ''}" onclick="event.stopPropagation();thAsset('${j(x)}')" title="Show only entries linked to ${e(x)}">${e(x)}</button>`).join('') + ((a || []).length > (max || 99) ? `<span class="th-as-mehr">+${a.length - max}</span>` : '');
+const assetChips = (a, max) => (a || []).slice(0, max || 99).map(x => `<span class="th-as">${e(x)}</span>`).join('') + ((a || []).length > (max || 99) ? `<span class="th-as-mehr">+${a.length - max}</span>` : '');
 const biasPille = b => `<span class="th-bp" style="--c:${farbe(b)}">${BL[b]}</span>`;
 const quelleLink = k => k.src ? `<a class="th-src" href="${e(k.src)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${e(k.src)}">${H.icn('link', 12)}<span>Source</span></a>` : '';
 const plusKnopf = (id, titel) => `<button type="button" class="th-plus" onclick="event.stopPropagation();thNeu('${j(id)}')" title="${e(titel || 'Add a subtopic')}" aria-label="${e(titel || 'Add a subtopic')}">${H.icn('plus', 13)}</button>`;
@@ -101,60 +91,57 @@ const eineZeile = (t, cls) => t ? `<div class="th-1z ${cls || ''}" title="${e(t)
 // ── Seite ────────────────────────────────────────────────────────────────────
 export function renderThemen() {
   const el = document.getElementById('notizBody'); if (!el) return;
-  const alle = lebend();
-  const seg = (arr, akt, fn) => arr.map(([v, l]) => `<button type="button" class="ind-hist-range-btn${akt === v ? ' on' : ''}" onclick="${fn}('${v}')">${l}</button>`).join('');
-  const leiste = `<div class="th-leiste">
-    <button type="button" class="btn g th-neu" onclick="thNeu(null)">${H.icn('plus', 14)}<span>New topic</span></button>
-    <input class="th-suche" type="search" placeholder="Search titles, text, assets…" value="${e(V.suche)}" oninput="thSuche(this.value)" aria-label="Search notes">
-    <span class="zp th-seg" role="group" aria-label="Bias filter">${seg([['all', 'All'], ['bull', 'Bullish'], ['neu', 'Neutral'], ['bear', 'Bearish']], V.bias, 'thBias')}</span>
-    ${V.asset ? `<button type="button" class="th-as on th-as-filter" onclick="thAsset('${j(V.asset)}')" title="Remove the asset filter">${e(V.asset)} ×</button>` : ''}
-  </div>`;
-  if (!alle.length) {
-    el.innerHTML = ngHtml(H.abInfoBtn('Market map', NG_INFO)) + leiste + `<div class="ab-tile th-start"><div class="ab-tile-hd"><span class="ab-tile-t">Start your news map</span>${H.abInfoBtn('Notes', INFO)}</div>
-      <ul class="th-pk"><li><b>Topic</b> | the big theme — e.g. <i>Cyber attacks</i></li><li><b>Subtopics</b> | what it touches — <i>Bitcoin</i>, <i>Banks</i>, as deep as you like</li><li><b>Each entry</b> | title, description, bias, linked assets, date, source</li></ul>
-      <div class="th-vorlagen"><button type="button" class="th-vl" onclick="thBeispiel()"><b>Example map</b><span>Cyber attack → Bitcoin · Banks · Safe havens</span></button><button type="button" class="th-vl leer" onclick="thNeu(null)"><b>Blank topic</b><span>start from scratch</span></button></div></div>`;
-    ngZeichnen();
-    return;
-  }
-  // 879/880: Market map OBEN, darunter ihre Karten, dann die Themenkarten (js/notizgrafik.js, nur Beispielinhalt)
-  el.innerHTML = ngHtml(H.abInfoBtn('Market map', NG_INFO)) + leiste + kartenHtml();
+  // 881 (Nutzer 2026-12-11: "unter den Karten die Karten, die sollen entfernt werden, und die 3 bestehenden Karten
+  // von mir laesst du erstmal da ... einmalig einfuegen in Worries oder in das andere ... danach ist alles vorbei"):
+  // keine Leiste, kein New topic, kein Start-Block mehr. Bestehende Themen nur noch zum einmaligen Uebernehmen -
+  // ist keins mehr da, steht auf der Seite nur die Market map.
+  const w = wurzeln();
+  el.innerHTML = ngHtml(H.abInfoBtn('Market map', NG_INFO)) + (w.length ? altHtml(w) : '');
   ngZeichnen();
 }
-const NG_INFO = ['<b>Driving</b> | what carries the market, place 1 = most important', '<b>Worries</b> | what weighs on it, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
-const INFO = ['<b>Topic</b> | a big theme of the day — e.g. a cyber attack, a tariff wave', '<b>Subtopic</b> | what it affects — assets, sectors, central banks; any depth',
-  '<b>Tap a point</b> | opens it to edit — the description shows in full there', '<b>Bias</b> | bullish / neutral / bearish for what the entry is about',
-  '<b>Assets</b> | tap a chip to filter everything linked to it', '<b>Saved</b> | on every device, deleted entries go to the Trash'];
-
-// ── Karten (eingeklappt: Thema + Stichpunkte) ─────────────────────────────────
-function kartenHtml() {
-  const w = wurzeln().filter(sichtbar);
-  return `<div class="th-karten">${w.map(karteHtml).join('') || '<div class="th-leer"><i>Nothing matches the filter</i></div>'}<button type="button" class="th-karte-neu" onclick="thNeu(null)">${H.icn('plus', 18)}<span>New topic</span></button></div>`;
+const NG_INFO = ['<b>Driving</b> | what carries the market, place 1 = most important', '<b>Worries</b> | what weighs on it, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Assets</b> | own column after the bars', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
+// ── Alte Themenkarten: nur noch einmalig in die Market map uebernehmen (881) ─────────────────────────
+function altHtml(w) {
+  return `<div class="th-alt"><div class="th-alt-hd"><b>Older notes</b><span class="ng-gr-n">${w.length}</span><span class="th-alt-s"><i>move each once</i> · then it is gone here</span></div>
+    <div class="th-karten">${w.map(karteHtml).join('')}</div></div>`;
 }
 function kartenKopf(k) {
-  return `<div class="ab-tile-hd"><span class="ab-tile-t">${k.pin ? H.icn('pin', 12) : ''}${e(k.ti)}</span>${biasPille(k.b)}${k.hi ? '<span class="th-hi">Important</span>' : ''}
-    <button type="button" class="th-mini" onclick="thBearbeiten('${j(k.id)}')" title="Edit topic" aria-label="Edit topic">${H.icn('edit', 13)}</button></div>`;
+  return `<div class="ab-tile-hd"><span class="ab-tile-t">${e(k.ti)}</span>${biasPille(k.b)}
+    <button type="button" class="th-mini" onclick="thBearbeiten('${j(k.id)}')" title="Edit or delete" aria-label="Edit or delete">${H.icn('edit', 13)}</button></div>`;
 }
 function karteHtml(k) {
-  const ks = kinder(k.id).filter(sichtbar), as = [...new Set([k, ...nachkommen(k.id)].flatMap(x => x.a || []))];
-  const letzt = Math.max(k.t || 0, ...nachkommen(k.id).map(x => x.t || 0));
+  const ks = kinder(k.id), as = [...new Set([k, ...nachkommen(k.id)].flatMap(x => x.a || []))];
   return `<div class="ab-tile th-karte" style="--c:${farbe(k.b)}">
     ${kartenKopf(k)}
     ${eineZeile(k.tx, 'th-k-x')}
     <div class="th-k-l">${ks.map(c => {
       const gs = nachkommen(c.id).length;
       return `<button type="button" class="th-k-z" style="--c:${farbe(c.b)}" onclick="thBearbeiten('${j(c.id)}')"><span class="th-k-dot"></span><span class="th-k-zt"><b>${e(c.ti)}</b>${eineZeile(c.tx)}</span><span class="th-k-zr">${gs ? `<em>+${gs}</em>` : ''}${e(datumKurz(tagVon(c)))}</span></button>`;
-    }).join('') || '<div class="th-leer"><i>No subtopics yet</i></div>'}</div>
-    <div class="th-k-f"><span class="th-k-as">${assetChips(as, 6)}</span><button type="button" class="btn th-k-add" onclick="thNeu('${j(k.id)}')">${H.icn('plus', 13)}<span>Subtopic</span></button></div>
-    <div class="th-k-u"><span>Updated ${e(datumKurz(new Date(letzt).toISOString().slice(0, 10)))}</span></div>
+    }).join('') || '<div class="th-leer"><i>No subtopics</i></div>'}</div>
+    <div class="th-k-f"><span class="th-k-as">${assetChips(as, 6)}</span></div>
+    <div class="th-mv"><span class="th-mv-l">Move to</span><button type="button" class="btn th-mv-b" style="--c:var(--bias-bull)" onclick="thUebernehmen('${j(k.id)}','drv')">Driving</button><button type="button" class="btn th-mv-b" style="--c:var(--bias-bear)" onclick="thUebernehmen('${j(k.id)}','wor')">Worries</button></div>
   </div>`;
+}
+// Thema -> Market-map-Punkt: Titel bleibt, Beschreibung + Unterthemen werden Stichpunkte, Assets aller Knoten.
+// Danach liegt das Thema samt Unterthemen im Papierkorb (wiederherstellbar), die neue Karte wird angesprungen.
+function thUebernehmen(id, k) {
+  const t = istLebend(id) && themen[id]; if (!t || !['drv', 'wor'].includes(k)) return;
+  try {
+    H.pushU();
+    const ns = nachkommen(t.id), jetzt = Date.now();
+    const l = [t.tx, ...ns.map(x => x.ti + (x.tx ? ' · ' + x.tx : ''))].map(x => String(x || '').trim()).filter(Boolean).slice(0, 12);
+    const nid = mmAusThema(k, { ti: t.ti, l, a: [...new Set([t, ...ns].flatMap(x => x.a || []))] });
+    if (!nid) throw new Error('no point created');
+    const alle = [t, ...ns].map(x => Object.assign({}, x));
+    H.trashAblegen('thema', { wurzel: t.ti, knoten: alle });
+    alle.forEach(x => { themen[x.id] = { id: x.id, del: jetzt, t: jetzt }; });
+    H.save();
+    neu(); setTimeout(() => ngGeh(nid), 60);
+  } catch (x) { alert('The note could not be moved: ' + (x && x.message || x)); }
 }
 
 // ── Bedienung ─────────────────────────────────────────────────────────────────
 function neu() { renderThemen(); }
-let _sT = 0;
-function thSuche(v) { V.suche = String(v || ''); clearTimeout(_sT); _sT = setTimeout(() => { const f = document.activeElement && document.activeElement.classList.contains('th-suche'); neu(); if (f) { const i = document.querySelector('.th-suche'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } }, 180); }
-function thBias(b) { V.bias = ['all', 'bull', 'neu', 'bear'].includes(b) ? b : 'all'; neu(); }
-function thAsset(a) { V.asset = V.asset === a ? null : a; neu(); }
 
 // ── Fenster: Eintrag anlegen / bearbeiten ─────────────────────────────────────
 let _ed = null, _edBias = 'neu', _edAs = [];
@@ -228,21 +215,5 @@ export function thZurueck(d) {
   ((d && d.knoten) || []).forEach(x => { const k = knotenRein(Object.assign({}, x, { t: jetzt })); if (k && !k.del) themen[k.id] = k; });
   if (H.curPage() === 'notiz') neu();
 }
-// Beispiel-Mindmap (Nutzer-Beispiel: Cyberattacke -> Bitcoin, Banken)
-function thBeispiel() {
-  try {
-    H.pushU();
-    const t = Date.now(), d = heute(), id = n => 'thx' + t.toString(36) + n;
-    const add = (n, par, ti, tx, b, a) => { themen[id(n)] = knotenRein({ id: id(n), par: par ? id(par) : null, ti, tx, b, a, d, c: t + n, t: t + n }); };
-    add(1, null, 'Cyber attack on payment networks', 'Large attack reported today — watch who is exposed and where money hides.', 'bear', []);
-    add(2, 1, 'Bitcoin', 'Exchanges / custody in focus; security fears can weigh on crypto.', 'bear', ['BTC']);
-    add(3, 1, 'Banks', 'Outages + liability risk for affected banks.', 'bear', ['SP500']);
-    add(4, 1, 'Safe havens', 'Risk-off flows can lift the franc, yen and gold.', 'bull', ['CHF', 'JPY', 'GOLD']);
-    add(5, 3, 'Regulator response', 'Emergency guidance expected this week.', 'neu', []);
-    H.save();
-  } catch (x) { alert('The example could not be saved: ' + (x && x.message || x)); return; }
-  neu();
-}
-
-export const TH_WINDOW = { thSuche, thBias, thAsset, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel };
-Object.assign(window, { thSuche, thBias, thAsset, thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thBeispiel });
+export const TH_WINDOW = { thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thUebernehmen };
+Object.assign(window, { thNeu, thBearbeiten, thEdBias, thEdAsset, thEdAssetDazu, thParWechsel, thSpeichern, thLoeschen, thUebernehmen });
