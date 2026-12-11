@@ -24509,3 +24509,9 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nutzer:** *„Die Farben müssen deutlich kräftiger“* (zur Leiste aus 894).
 - `--leiste-bg` Textfarbe 9 % → **Akzentfarbe 30 %**, `--leiste-bd` Textfarbe 20 % → **Akzentfarbe 80 %** (Midnight Cyan, hell Petrol). Zwischenstufe 20/60 % per Bild geprüft — zu schwach.
 - Aktive Zeit-/EMA-Pillen bleiben unterscheidbar (gefüllt vs. Band).
+
+### 2026-12-11 — Bedienleiste wieder grau: 897 rückgängig (VERSION-CHECK-898)
+
+- **Nutzer:** *„Ne mach das rückgängig“* (zur kräftigeren Akzentfarbe aus 897).
+- `--leiste-bg`/`--leiste-bd` wieder Textfarbe 9 %/20 % (Stand 894). Band + Linie + randloser Fenster-Kopf bleiben.
+
