@@ -304,15 +304,17 @@ const gruen = m => console.log('  ✓ ' + m);
         const evs = [...document.querySelectorAll('.pk-col .pk-ev:not(.pk-ev-eig)')];
         const lt = document.querySelector('.pk-col .pk-leer-tag');
         return { k: h.k, t: (document.querySelector('.pk-col-t') || {}).textContent || '', box: f ? (f.querySelector('.chv-tip-d') || f).textContent.split('·').pop().trim() : '',
-          n: evs.length, leer: lt ? { t: (lt.querySelector('.pk-leer-t') || {}).textContent || '', logo: !!lt.querySelector('.fxlogo'), loop: !!lt.querySelector('.fxlogo.lg-loop'),
-          // Platzhalter fuellt die freie Flaeche: Logo >= 80 % dessen, was in die Liste unter dem Satz passt
-          fuell: (() => { const g = lt.querySelector('.fxlogo'), li = lt.closest('.pk-list'), t = lt.querySelector('.pk-leer-t'); if (!g || !li) return 0;
-            const L = li.getBoundingClientRect(), T = t.getBoundingClientRect(), frei = Math.min(L.width - 16, (L.bottom - T.bottom - 20) * 300 / 190);
-            return +(g.getBoundingClientRect().width / frei).toFixed(2); })() } : null };
+          n: evs.length, leer: lt ? { t: (lt.querySelector('.pk-leer-t') || {}).textContent || '' } : null };
       });
       if (!z) continue; wn++;
       if (/Week of/.test(z.t) || z.t !== z.box) wf.push(`${z.k}: Spalte "${z.t}", Box "${z.box}"`);
-      if (!z.n && !leer) leer = z.leer;
+      // 883 (Nutzer 2026-12-11: "Logo unten auf der Karte ... es soll ein Muster vorhanden sein"): Logo des leeren Tags =
+      // Standard-Platzhalter (lgKarte, .lg-frei) unten mittig im Kasten, kein eigener Baustein mehr (865: 88 % mittig)
+      if (!z.n && !leer && z.leer) { await p.waitForTimeout(250); leer = await p.evaluate(() => { const lt = document.querySelector('.pk-col .pk-leer-tag'); if (!lt) return null;
+        const lg = lt.querySelector(':scope > .lg-frei'), g = lg && lg.querySelector('.fxlogo'), kr = lt.getBoundingClientRect(), cs = getComputedStyle(lt), innen = kr.bottom - parseFloat(cs.paddingBottom), t = lt.querySelector('.pk-leer-t').getBoundingClientRect();
+        const r = lg ? lg.getBoundingClientRect() : null;
+        return { t: lt.querySelector('.pk-leer-t').textContent, logo: !!(r && r.height > 20 && getComputedStyle(lg).display !== 'none'), loop: !!(g && g.classList.contains('lg-loop')), alt: !!lt.querySelector('.pk-leer-logo'),
+          luft: r ? Math.round(innen - r.bottom) : null, ueber: r ? Math.round(r.top - t.bottom) : null, mitte: r ? Math.round((r.left + r.right) / 2 - (kr.left + kr.right) / 2) : null, w: r ? Math.round(r.width) : 0 }; }); }
       if (z.n) { const wk = await p.evaluate(k => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); const mo = d.toISOString().slice(0, 10);
           const rel = pkReleases('USD') || {}; let n = 0; Object.keys(rel).forEach(x => { const t = new Date(x + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); if (t.toISOString().slice(0, 10) === mo) n += rel[x].length; }); return n; }, z.k);
         if (wk > z.n) wMehr++; else if (z.n > wk) wf.push(`${z.k}: ${z.n} Karten, die ganze Woche hat nur ${wk}`); }
@@ -322,8 +324,8 @@ const gruen = m => console.log('  ✓ ' + m);
     else if (wn < 20) rot(`W: nur ${wn} Tage getroffen`);
     else if (wf.length) rot('W: ' + wf.slice(0, 4).join(' · '));
     else if (!wMehr) rot('W: kein Tag mit weniger Karten als seine Woche - Wochen-Eimer statt Tag?');
-    else if (!leer || !/^No events this day$/.test(leer.t) || !leer.logo || leer.loop || leer.fuell < 0.8) rot(`W: leerer Tag ohne "No events this day" + stilles Logo (${JSON.stringify(leer)})`);
-    else gruen(`W: Wochen-Raster, ${wn} Tage: Titel = Tag der Box, ${wMehr}x nur die Karten des Tages statt der Woche, leerer Tag -> "No events this day" + Logo fuellt ${Math.round(leer.fuell * 100)} % der freien Flaeche`);
+    else if (!leer || !/^No events this day$/.test(leer.t) || !leer.logo || leer.loop || leer.alt || leer.luft > 40 || leer.luft < 0 || leer.ueber < 0 || Math.abs(leer.mitte) > 2) rot(`W: leerer Tag ohne "No events this day" + stilles Standard-Logo unten mittig (${JSON.stringify(leer)})`);
+    else gruen(`W: Wochen-Raster, ${wn} Tage: Titel = Tag der Box, ${wMehr}x nur die Karten des Tages statt der Woche, leerer Tag -> "No events this day" + Standard-Logo unten mittig (${leer.w} px, ${leer.luft} px ueber dem Rand)`);
     await ctx.close();
   }
   {

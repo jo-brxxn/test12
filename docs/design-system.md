@@ -1112,6 +1112,11 @@ Geprüft in `check/logo.js`.
     → **füllt die freie Fläche und wächst mit ihr** (nie feste kleine Größe). Still; animiert nur beim Warten (`lg-loop`).
   - Abgrenzung zu Regel 3 vom 2026-11-15: ein schlechtes Layout wird nicht mit dem Logo zugedeckt — der Platzhalter
     gilt für echte Leerzustände (keine Daten/Events an dieser Stelle).
+- ⚠ **Ein Weg für jedes Platzhalter-Logo** (883, Nutzer 2026-12-11: *„So wie bei allen anderen Karten soll es auch so
+  sein, dass das Logo unten auf der Karte steht“*): auch **Kästen in Karten** (*Upcoming events* `.ng-evt`, leerer Tag
+  der Price-Karte `.pk-leer-tag`) laufen über `lgKarte` — Selektor in `LG_KARTEN` (`js/main.js`), **kein eigener
+  Baustein**. Ein Logo-Kasten zählt in der umgebenden Karte ganz als Inhalt (kein zweites Logo darunter).
+  `fxLogoSvg(` nur an 4 Stellen (Ladebildschirm, Lade-Platzhalter, Dashboard-Hero, `lgKarte`) — `check/logo.js` S.
 
 ## Score-Fenster (seit 2026-09-24, `openScoreInfoSym`/`openScoreInfoRub` in js/score.js)
 

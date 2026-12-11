@@ -958,19 +958,14 @@ html:not([data-fx-theme]) .pk-main .ab-pk-chart{background:#F1F4F9;border-radius
 .pk-del{flex:0 0 auto;width:28px;height:28px;margin:-6px -6px -6px 0;border:0;background:transparent;color:var(--t2);cursor:pointer;font:700 13px/1 var(--ff-text)}
 .pk-neu{flex:0 0 auto;height:34px;border:1px dashed var(--bd2);border-radius:9px;background:transparent;color:var(--t1);font:700 var(--fs-xs)/1 var(--ff-text);cursor:pointer}
 .pk-leer{padding:12px 8px;color:var(--t2);font-size:var(--fs-xs)}
-/* Tag ohne Events (865): stilles FX-Logo + Satz, mittig in der Spalte */
+/* Tag ohne Events (865): Satz oben, Standard-Logo unten (883) */
 /* ⚠ Logo = PLATZHALTER fuer freie Flaeche (Nutzer 2026-12-06: "das FX-Analyst Pro Logo ist einmalig als Logo oben
    links gedacht und man benutzt es sonst immer als Platzhalter ... der auch groesser wird, desto mehr Platz da ist").
-   Der leere Tag fuellt die ganze Liste, das Logo waechst mit der freien Flaeche (Container-Einheiten: Breite UND
-   Hoehe, Seitenverhaeltnis 300:190). Kein Ausblend-Verlauf der Liste, der wuerde das Logo unten abschneiden. */
+   Der leere Tag fuellt die ganze Liste; 883: das Logo setzt der Standard-Weg (lgKarte, .lg-frei) unten mittig wie in
+   jeder Karte - kein eigener Baustein mehr (Nutzer 2026-12-11: "es soll ein Muster vorhanden sein"). Kein Ausblend-Verlauf der Liste, der wuerde das Logo unten abschneiden. */
 .pk-leer-tag{flex:1 1 auto;min-height:170px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 14px;text-align:center}
 .pk-list:has(> .pk-leer-tag){-webkit-mask-image:none!important;mask-image:none!important}
-/* Farben wie das Logo in freier Kartenflaeche (.lg-frei): die Standard-Toene sind fuer den dunklen Ladebildschirm, "ANALYST" waere auf der Karte fast weiss */
-.pk-leer-logo{flex:1 1 auto;min-height:0;width:100%;container-type:size;display:flex;align-items:center;justify-content:center;opacity:.85;
-  --lg-f1:color-mix(in srgb,var(--t0) 62%,#2F6FF0);--lg-f1:color-mix(in srgb,var(--t0) 62%,#2F6FF0);--lg-f2:var(--t0);--lg-x1:#6FB6FF;--lg-x2:#2F6FF0;
-  --lg-kb:#3E8BFF;--lg-kw:color-mix(in srgb,#3E8BFF 38%,var(--card));--lg-t:var(--t2);--lg-p:#2F7BFF}
 .pk-leer-t{font-size:var(--fs-sm);font-weight:600;color:var(--t2)}
-.pk-leer-logo>.fxlogo{width:min(88cqw,calc(88cqh * 300 / 190))}
 .pk-knopf{height:28px;display:inline-flex;align-items:center;gap:5px;padding:0 9px;white-space:nowrap}
 .pk-knopf em{font-style:normal;font-weight:800;color:var(--t1)}
 .pk-knopf.an{border-color:var(--ui-act);color:var(--t0)}
@@ -8774,14 +8769,7 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .ng-leer{padding:6px 2px;color:var(--t3);font-size:var(--fs-sm)}.ng-leer b{color:var(--t1)}
 /* Upcoming events */
 .ng-evt{border:1px solid var(--bd);border-radius:12px;background:var(--bg2);padding:10px;display:flex;flex-direction:column;min-height:0}
-/* 881: Kasten so hoch wie der Baum (Raster streckt die Zeile); freie Flaeche = FX-Logo als Platzhalter (wie .pk-leer-logo),
-   waechst mit ihr; unter 64 px Hoehe oder untereinander (kein Platz) unsichtbar */
-.ng-evt-logo{flex:1 1 0;min-height:0;width:100%;container-type:size;display:flex;align-items:center;justify-content:center;opacity:.85;margin-top:6px;
-  --lg-f1:color-mix(in srgb,var(--t0) 62%,#2F6FF0);--lg-f2:var(--t0);--lg-x1:#6FB6FF;--lg-x2:#2F6FF0;
-  --lg-kb:#3E8BFF;--lg-kw:color-mix(in srgb,#3E8BFF 38%,var(--card));--lg-t:var(--t2);--lg-p:#2F7BFF}
-.ng-evt-logo>.fxlogo{width:min(46cqw,calc(46cqh * 300 / 190),132px)}
-/* 882: Logo kleiner (Nutzer 2026-12-11: "das Logo rechts im Newsfeld kleiner") - hoechstens 132 px breit */
-@container (max-height:64px){.ng-evt-logo>.fxlogo{display:none}}
+/* 881: Kasten so hoch wie der Baum (Raster streckt die Zeile). 883: freie Flaeche = Standard-Logo (.lg-frei, lgKarte) unten mittig wie jede Karte */
 .ng-evt-hd{display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--t0);margin-bottom:8px}
 .ng-add{margin-left:auto;height:28px;display:inline-flex;align-items:center;gap:4px;padding:0 10px;font-size:var(--fs-xs)}
 .ng-evt-l{display:flex;flex-direction:column;gap:6px}
@@ -8924,11 +8912,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-882 - Notes: market map live - Driving/Worries with weight bars, upcoming events ranking, edit any point (5 window layouts), linked assets (5 views), synced"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-883 - Notes: market map live - Driving/Worries with weight bars, upcoming events ranking, edit any point (5 window layouts), linked assets (5 views), synced"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-882</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-883</span>
     </span>
   </div>
   <div class="hdr-r">

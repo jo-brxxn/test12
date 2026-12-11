@@ -28907,7 +28907,11 @@ try{new MutationObserver(ms=>{if(!nurTextMutation(ms))kartenIconsNachtragen();})
 // Die Karte wird dafuer (nur dann) Bezugsrahmen (.lg-host) - gemessen
 // 2026-09-24: kein absolut platziertes Kind richtet sich an etwas ausserhalb
 // seiner Karte aus, es verschiebt sich also nichts.
-const LG_KARTEN='.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.ab-ktile,.abc-cal,.rub-card,.dw,.cot-card,.sk-card';
+// 883 (Nutzer 2026-12-11: "So wie bei allen anderen Karten soll es auch so sein, dass das Logo unten auf der
+// Karte steht ... es soll ein Muster vorhanden sein"): auch Kaesten IN Karten mit freier Flaeche nehmen DIESEN
+// Weg - Upcoming events (.ng-evt) und leerer Tag der Price-Karte (.pk-leer-tag) hatten eigene, mittige Logos.
+// ⚠ Kein eigener Logo-Platzhalter mehr: neue Stelle = Selektor hier ergaenzen (check/logo.js S).
+const LG_KARTEN='.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.ab-ktile,.abc-cal,.rub-card,.dw,.cot-card,.sk-card,.ng-evt,.pk-leer-tag';
 const LG_MIN_FREI=84;
 const LG_MEDIEN=/^(svg|canvas|img|textarea|input|button|select|video)$/i;
 function lgFreiraum(card){
@@ -28923,6 +28927,9 @@ function lgFreiraum(card){
   let inhalt=cr.top+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop);
   for(const e of card.querySelectorAll('*')){
     if(e.ownerSVGElement||e.closest('.lg-frei')||(fuss&&fuss.contains(e)))continue;
+    // 883: ein Kasten IN der Karte, der selbst Logo-Traeger ist (.ng-evt, .pk-leer-tag), zaehlt ganz als
+    // Inhalt - sein eigenes Logo wird oben uebersprungen, die Karte saehe sonst darunter "leer" und bekaeme ein zweites
+    if(e.matches(LG_KARTEN)){const r=e.getBoundingClientRect();if(r.height&&r.bottom>inhalt)inhalt=r.bottom;continue;}
     // nur sichtbare "Blaetter": Container ueberspringen (ein gestreckter
     // Kartenkoerper reicht bis unten), leere Platzhalter ebenso
     if(e.children.length&&!LG_MEDIEN.test(e.tagName))continue;

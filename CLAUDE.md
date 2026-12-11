@@ -141,6 +141,13 @@ passenden Datei (oder `docs/CHANGELOG.md`) nachschlagen, nicht raten.
     `faktenFenster()`, `hwZeile()`. Geprüft von `check/fliesstext.js`.
     Details: `docs/design-system.md` „Kein Fließtext".
 
+11. **Ein Muster — was es schon gibt, sieht überall gleich aus** (Nutzer-Regel 2026-12-11: *„Alles auf der
+    Webseite, das schon einmal da ist, soll am besten, wenn man es das nächste Mal sieht, immer gleich sein. Also es
+    soll ein Muster vorhanden sein“*). Vor jedem neuen Baustein den vorhandenen suchen und **wiederverwenden** (Logo-
+    Platzhalter = `lgKarte`/`LG_KARTEN`, Segmente = `.zp`, Countdown = `countdownHtml`, Fenster = `openM` …), keinen
+    Nachbau mit eigener Lage/Größe. Abweichungen, die man findet, auf den Standard zurückführen. Beispiel 883: eigene
+    mittige Logos in *Upcoming events* und leerem Price-Tag → Standard unten mittig (`check/logo.js` S).
+
 ## ⏰ Fristen — bei JEDER Sitzung prüfen (Nutzer 2026-11-23: *„Erinner dich selber in einer Datei die du immer liest“*)
 
 Ist das Datum erreicht oder überschritten: **von dir aus ansprechen**, erledigen (mit OK), dann die Zeile löschen.

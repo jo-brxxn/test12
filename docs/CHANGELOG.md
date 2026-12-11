@@ -24390,3 +24390,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Countdown + Logo:** `countdownHtml` am Event (≤ 7 Tage `--due`), Logo höchstens 132 px (vorher 183 px).
 - **From calendar:** USD vorgewählt, 8 Währungen, High (Standard) | All — gemessen USD 246 Termine gesamt, davon 48 High.
 
+### 2026-12-11 — Logo unten wie jede Karte; Dauerregel „ein Muster“ (VERSION-CHECK-883)
+
+- **Nutzer:** *„So wie bei allen anderen Karten soll es auch so sein, dass das Logo unten auf der Karte steht. Alles auf der Webseite, das schon einmal da ist, soll am besten, wenn man es das nächste Mal sieht, immer gleich sein. Also es soll ein Muster vorhanden sein.“*
+- **Gemessen (Chromium, ein Event im Kasten):** *Upcoming events* 1180 px: Logo 115 px, **69 px unter der Liste / 74 px über dem Rand = mittig**; 1920 px: 85/91 px. Standard-Karten (`.dw`, `lgKarte`): **25–34 px über dem Rand = unten**.
+- **Ursache:** zwei eigene Logo-Bausteine neben dem Standard — `.ng-evt-logo` (881, mittig, ≤ 132 px) und `.pk-leer-logo` (865, leerer Price-Tag, mittig, 88 %).
+- **Fix an der Wurzel:** beide Bausteine + CSS entfernt, `.ng-evt` und `.pk-leer-tag` in `LG_KARTEN` → `lgKarte` setzt das Logo (unten mittig, 60 % der freien Höhe, ≤ 42 % Breite/170 px, ab 84 px frei). `lgFreiraum` zählt einen Logo-Kasten in der Karte ganz als Inhalt (sonst zweites Logo in der Price-Karte).
+- **Nachher:** *Upcoming events* 1180 px: 114 px, 16 px über dem Rand, mittig ±0; leerer Price-Tag 390 px: 108 px (vorher 110), 10 px über dem Rand; kein zweites Logo in der Price-Karte (1366/390 px).
+- **Fehlerklasse:** alle `fxLogoSvg(`-Aufrufe geprüft — übrig nur Ladebildschirm, Lade-Platzhalter (animiert beim Laden), Dashboard-Hero, `lgKarte`.
+- **Wächter:** `check/logo.js` **S** (statisch, `--gegenprobe-s` → rot); **C** prüfte nur die leere „Pinned notes“ — seit 861 trägt sie die drei Notiz-Karten (166 px) und ist nie leer → C war seitdem **rot ohne App-Fehler** (auch auf 881 nachgemessen); jetzt jedes sichtbare Logo der USD-Seite. `check/marktmap.js` H (`--gegenprobe-logo` → rot), `check/preiskarte.js` W.
+- **Dauerregel** als Regel 11 in `CLAUDE.md`.
+

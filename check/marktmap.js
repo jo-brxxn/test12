@@ -20,7 +20,7 @@
 // --gegenprobe-pille: geschaetzte Pillenbreite (alte Formel) -> J rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW); const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPZ = process.argv.includes('--gegenprobe-zahl'), GPP = process.argv.includes('--gegenprobe-pille');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPZ = process.argv.includes('--gegenprobe-zahl'), GPP = process.argv.includes('--gegenprobe-pille'), GPL = process.argv.includes('--gegenprobe-logo');
 const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html');
 (async () => {
   const F = []; const ok = m => console.log('  ✓ ' + m), rot = m => { console.log('  ✗ ' + m); F.push(m); };
@@ -29,6 +29,7 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   if (GP) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('if (x.del) return { id: x.id, del: zeit(x.del) || 1, t: zeit(x.t) };', 'if (x.del) return null;') }); });
   if (GPZ) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('style="fill:${FILL[k]}"/>`;', 'style="fill:${FILL[k]}"/><text x="${barX + barMax + 4}" y="${y + 4}" font-size="11">${j + 1}</text>`;') }); });
   if (GPP) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('const tw = (t, fs = 12, fw = 600) => Math.ceil(textB(t, fs, fw)) + 24;', 'const tw = (t, fs = 12) => t.length * fs * 0.56 + 22;') }); });
+  if (GPL) await ctx.route(/\/js\/main\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(",.ng-evt,.pk-leer-tag'", "'") }); });
   const p = await ctx.newPage(); const E = []; p.on('pageerror', e => E.push(e.message)); p.on('dialog', d => d.accept());
   await p.addInitScript(() => { try { sessionStorage.setItem('fxpro_unlocked', '1'); localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
   await p.goto(URL); await wartenBisDatenDa(p);
@@ -92,13 +93,20 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   // H: keine Zahlen hinter den Balken, Kasten gleich hoch, Logo
   const h = await p.evaluate(() => { const s = document.querySelector('#ngMap svg').getBoundingClientRect(), ev = document.querySelector('.ng-evt').getBoundingClientRect();
     const z = [...document.querySelectorAll('#ngMap svg text')].filter(t => /^\d+$/.test(t.textContent.trim())).length;
-    const lg = document.querySelector('.ng-evt-logo .fxlogo'), frei = document.querySelector('.ng-evt-logo').getBoundingClientRect().height;
-    return { z, sB: Math.round(s.bottom), eB: Math.round(ev.bottom), eT: Math.round(ev.top), sT: Math.round(s.top), lg: !!lg, an: lg ? getComputedStyle(lg).display !== 'none' : false, frei: Math.round(frei) }; });
+    return { z, sB: Math.round(s.bottom), eB: Math.round(ev.bottom), eT: Math.round(ev.top), sT: Math.round(s.top) }; });
+  // 883: Logo = Standard-Platzhalter (.lg-frei via lgKarte) unten mittig wie jede Karte (Nutzer 2026-12-11) -
+  // mit nur einem Event (freie Flaeche) messen; die uebrigen Zeilen werden dafuer aus dem DOM genommen.
+  await p.evaluate(() => document.querySelectorAll('.ng-evt-l > *').forEach((x, i) => { if (i) x.remove(); })); await p.waitForTimeout(400);
+  const lgm = await p.evaluate(() => { const box = document.querySelector('.ng-evt'), lg = box.querySelector(':scope > .lg-frei'), alt = box.querySelector('.ng-evt-logo');
+    const br = box.getBoundingClientRect(), cs = getComputedStyle(box), innen = br.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom), li = box.querySelector('.ng-evt-l').getBoundingClientRect();
+    if (!lg || getComputedStyle(lg).display === 'none') return { da: false, alt: !!alt, frei: Math.round(innen - li.bottom) };
+    const r = lg.getBoundingClientRect(); return { da: true, alt: !!alt, frei: Math.round(innen - li.bottom), luft: Math.round(innen - r.bottom), ueber: Math.round(r.top - li.bottom), mitte: Math.round((r.left + r.right) / 2 - (br.left + br.right) / 2), w: Math.round(r.width) }; });
+  h.lg = lgm.da && !lgm.alt && lgm.luft <= 40 && lgm.luft >= 0 && lgm.ueber >= 0 && Math.abs(lgm.mitte) <= 2;
   console.log('H) Ranking-Zahlen, Events-Kasten, Logo');
   h.z === 0 ? ok('keine Zahlen im Baum') : rot(h.z + ' Zahlen im Baum (Platz-Zahlen sollen weg)');
   (Math.abs(h.eB - h.sB) <= 2 && Math.abs(h.eT - h.sT) <= 2) ? ok('Events-Kasten so hoch wie der Baum (' + h.eT + '-' + h.eB + ')') : rot('Events-Kasten ' + h.eT + '-' + h.eB + ', Baum ' + h.sT + '-' + h.sB);
-  h.lg ? ok('Logo-Platzhalter da') : rot('kein Logo-Platzhalter');
-  (h.frei > 64) === h.an ? ok('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei') : rot('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei');
+  h.lg ? ok('Logo unten mittig wie jede Karte (' + lgm.w + ' px, ' + lgm.luft + ' px ueber dem Rand, ' + lgm.frei + ' px frei)') : rot('Logo nicht als Standard-Platzhalter unten mittig: ' + JSON.stringify(lgm));
+  await p.evaluate(() => showTab('dash')); await p.waitForTimeout(300); await p.evaluate(() => showTab('notiz')); await p.waitForTimeout(700);
 
   // D: Tipp -> Karte
   await p.evaluate(() => { const g = [...document.querySelectorAll('#ngMap .ng-leaf')].find(x => x.dataset.id === 'mm-oil'); g && g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });

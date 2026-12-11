@@ -443,7 +443,7 @@ function pkMoveWaehle(k){
 // this day ... und dann das FX-Logo" + "man benutzt es sonst immer als Platzhalter ... der auch groesser wird, desto
 // mehr Platz da ist"). Stilles Logo, NICHT lg-loop: das animierte heisst "laedt".
 function pkLeerTagHtml(){
-  return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-t">No events this day</div><div class="pk-leer-logo" aria-hidden="true">${window.fxLogoSvg?window.fxLogoSvg(''):''}</div></div>`;
+  return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-t">No events this day</div></div>`;
 }
 function pkSpalteHtml(id){
   if(pkForm&&pkForm.a===id&&pkForm.spalte)return'';

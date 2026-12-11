@@ -9,9 +9,10 @@
 //   A) kein #introOv, kein Intro-Schalter, kein Gleiter-Feld;
 //   B) Ladebildschirm steht mit Logo und vier Kerzen, blendet aus, sobald
 //      die Feeds da sind (spaetestens 12 s + Ausblenden) und ist dann weg;
-//   C) leere "Pinned notes" (USD): Logo sichtbar, unten mittig, innerhalb
-//      der Karte, UEBER dem Fuss und UNTER dem letzten Inhalt (verdeckt
-//      nichts); eine Karte ohne freie Flaeche (Price) hat keins;
+//   C) jedes sichtbare Platzhalter-Logo der USD-Seite (bis 882 nur die
+//      leere "Pinned notes", die seit 861 nie mehr leer ist): unten mittig,
+//      UEBER dem Fuss und UNTER dem letzten Inhalt (verdeckt nichts); eine
+//      Karte ohne freie Flaeche (Price) hat keins;
 //   D) Indikator-Chart aufgeklappt -> Nachbarkarte bekommt ein Logo.
 //   F) Ladebildschirm: genau EIN Kerzen-Durchlauf; beim Ausblenden bleibt
 //      jede Kerze voll stehen (Nutzer 2026-09-24 "beim Verschwinden der
@@ -24,6 +25,12 @@
 //      die Kerzen des Ladebildschirms sind HTML-Ebenen mit transform-
 //      Animation (Grafikprozessor) statt SVG-Kinder (Hauptthread - stand
 //      beim Laden in jeder Pause still).
+//   S) (883, Nutzer 2026-12-11: "So wie bei allen anderen Karten soll es auch so sein, dass das Logo unten auf
+//      der Karte steht ... es soll ein Muster vorhanden sein") statisch: fxLogoSvg( nur an den bekannten
+//      Stellen (Ladebildschirm, Lade-Platzhalter, Dashboard-Hero, lgKarte). Jeder weitere Aufruf = eigener
+//      Logo-Platzhalter neben dem Standard - Upcoming events und der leere Price-Tag hatten so je ein mittiges
+//      Logo. Neue Stelle mit freier Flaeche -> Selektor in LG_KARTEN (js/main.js) statt eigenem Baustein.
+//      node check/logo.js --gegenprobe-s  (simuliert einen eigenen Aufruf -> S rot)
 //   node check/logo.js [--gegenprobe]   (Logo per CSS versteckt -> muss rot werden)
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
@@ -31,6 +38,21 @@ const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
 const GEGENPROBE = process.argv.includes('--gegenprobe');
 const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
+
+// S) statisch: kein eigener Logo-Platzhalter neben lgKarte
+{
+  const fs = require('fs'), path = require('path'), W = path.join(__dirname, '..');
+  const erlaubt = [/lade-logo/, /lade-platz-logo/, /dx-hero-logo/, /lg\.innerHTML=window\.fxLogoSvg/];
+  const dateien = ['index.html', ...fs.readdirSync(path.join(W, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
+  const fremd = [];
+  for (const f of dateien) fs.readFileSync(path.join(W, f), 'utf8').split('\n').forEach((z, i) => {
+    if (/^\s*(\/\/|\*|\/\*)/.test(z) || !/fxLogoSvg\(/.test(z) || /window\.fxLogoSvg\s*=\s*function/.test(z)) return;
+    if (!erlaubt.some(r => r.test(z))) fremd.push(`${f}:${i + 1}`);
+  });
+  if (process.argv.includes('--gegenprobe-s')) fremd.push('js/notizgrafik.js:192 (simuliert: <div class="ng-evt-logo">${window.fxLogoSvg(\'\')}</div>)');
+  if (fremd.length) fail('EIGENER LOGO-PLATZHALTER', `${fremd.join(', ')} - Logo in freier Flaeche nur ueber lgKarte (Selektor in LG_KARTEN), unten mittig wie jede Karte`);
+  else console.log('  S) fxLogoSvg nur an den 4 bekannten Stellen');
+}
 
 (async () => {
   const b = await chromium.launch();
@@ -72,32 +94,29 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
   // C)
   await p.evaluate(() => { const e = document.getElementById('lockScreen'); if (e) e.remove(); gotoSym('USD'); });
   await p.waitForTimeout(700);
+  // ⚠ 883: bis 882 pruefte C nur die leere "Pinned notes"-Karte - seit 861 traegt sie die drei Notiz-Karten
+  //   und ist nie mehr leer (C war seitdem rot, ohne App-Fehler). Jetzt: JEDES sichtbare Logo der Asset-Seite.
   const c = await p.evaluate(() => {
-    const karte = [...document.querySelectorAll('#detail .ab-ntile')].find(k => /Pinned notes/.test(k.textContent));
     const preis = document.querySelector('#detail .ab-ptile');
-    if (!karte) return null;
-    const lg = karte.querySelector(':scope > .lg-frei');
-    const sichtbar = lg && getComputedStyle(lg).display !== 'none' && lg.getBoundingClientRect().height > 20;
-    const kr = karte.getBoundingClientRect(), r = lg ? lg.getBoundingClientRect() : null, fuss = karte.querySelector(':scope > .ab-goto');
-    // letzter Inhalt ueber dem Logo
-    let inhalt = kr.top; karte.querySelectorAll('*').forEach(e => { if (e.ownerSVGElement || e.closest('.lg-frei') || (fuss && fuss.contains(e)) || e.children.length || !e.textContent.trim()) return; const b = e.getBoundingClientRect(); if (b.height) inhalt = Math.max(inhalt, b.bottom); });
-    return { leer: /Nothing pinned/.test(karte.textContent), sichtbar, r: r && [r.left, r.top, r.right, r.bottom].map(Math.round), kr: [kr.left, kr.top, kr.right, kr.bottom].map(Math.round),
-      fussTop: fuss ? Math.round(fuss.getBoundingClientRect().top) : null, inhalt: Math.round(inhalt), mitte: r ? Math.round((r.left + r.right) / 2 - (kr.left + kr.right) / 2) : null,
-      preisLogo: !!(preis && preis.querySelector(':scope > .lg-frei')), laeuft: lg ? lg.getAnimations({ subtree: true }).filter(an => an.playState === 'running').length : 0 };
+    const l = [...document.querySelectorAll('#detail .lg-frei')].filter(lg => getComputedStyle(lg).display !== 'none' && lg.getBoundingClientRect().height > 20).map(lg => {
+      const karte = lg.parentElement, cs = getComputedStyle(karte), kr = karte.getBoundingClientRect(), r = lg.getBoundingClientRect(), fuss = karte.querySelector(':scope > .ab-goto');
+      const unten = fuss && fuss.offsetParent ? fuss.getBoundingClientRect().top : kr.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom);
+      let inhalt = kr.top; karte.querySelectorAll('*').forEach(e => { if (e.ownerSVGElement || e.closest('.lg-frei') || (fuss && fuss.contains(e)) || e.children.length || !e.textContent.trim()) return; const b = e.getBoundingClientRect(); if (b.height) inhalt = Math.max(inhalt, b.bottom); });
+      return { k: karte.className.split(' ')[0] + ' "' + ((karte.querySelector('b,h3,.ab-tile-hd') || {}).textContent || '').trim().slice(0, 24) + '"', top: Math.round(r.top), bot: Math.round(r.bottom), unten: Math.round(unten), inhalt: Math.round(inhalt),
+        mitte: Math.round((r.left + r.right) / 2 - (kr.left + kr.right) / 2), laeuft: lg.getAnimations({ subtree: true }).filter(an => an.playState === 'running').length };
+    });
+    return { l, preisLogo: !!(preis && preis.querySelector(':scope > .lg-frei')) };
   });
-  if (!c) fail('KARTE FEHLT', 'keine "Pinned notes"-Karte auf USD');
-  else if (!c.leer) fail('VORAUSSETZUNG', '"Pinned notes" auf USD ist nicht leer - Pruefung braucht die leere Karte');
-  else {
-    if (!c.sichtbar) fail('LOGO FEHLT IN LEERER KARTE', `"Pinned notes" ohne Eintrag zeigt kein Logo (Karte ${c.kr.join(',')})`);
-    else {
-      if (c.r[1] < c.inhalt) fail('LOGO UEBERDECKT INHALT', `Logo-Oberkante ${c.r[1]} liegt ueber dem letzten Inhalt ${c.inhalt}`);
-      if (c.fussTop !== null && c.r[3] > c.fussTop) fail('LOGO UEBER DEM FUSS', `Logo-Unterkante ${c.r[3]} unter der "Go to"-Zeile ${c.fussTop}`);
-      if (Math.abs(c.mitte) > 2) fail('LOGO NICHT MITTIG', `${c.mitte} px neben der Kartenmitte`);
-      if (c.fussTop !== null && c.fussTop - c.r[3] > 40) fail('LOGO NICHT UNTEN', `${c.fussTop - c.r[3]} px Luft bis zum Fuss - verlangt "unten mittig"`);
-    }
-    if (c.preisLogo) fail('LOGO OHNE FREIRAUM', 'die volle Price-Karte traegt ein Logo');
-    if (c.laeuft) fail('PLATZHALTER ANIMIERT', `${c.laeuft} laufende Animation(en) im Platzhalter der leeren Karte nach dem Laden - verlangt: still, animiert nur beim Laden (2026-09-24)`);
-  }
+  if (!c.l.length) fail('LOGO FEHLT', 'kein sichtbares Platzhalter-Logo auf der USD-Seite (1000x695)');
+  c.l.forEach(x => {
+    if (x.top < x.inhalt) fail('LOGO UEBERDECKT INHALT', `${x.k}: Logo-Oberkante ${x.top} liegt ueber dem letzten Inhalt ${x.inhalt}`);
+    if (x.bot > x.unten) fail('LOGO UEBER DEM FUSS', `${x.k}: Logo-Unterkante ${x.bot} unter dem Fuss ${x.unten}`);
+    if (Math.abs(x.mitte) > 2) fail('LOGO NICHT MITTIG', `${x.k}: ${x.mitte} px neben der Kartenmitte`);
+    if (x.unten - x.bot > 40) fail('LOGO NICHT UNTEN', `${x.k}: ${x.unten - x.bot} px Luft bis zum Fuss - verlangt "unten mittig"`);
+    if (x.laeuft) fail('PLATZHALTER ANIMIERT', `${x.k}: ${x.laeuft} laufende Animation(en) nach dem Laden - verlangt: still, animiert nur beim Laden (2026-09-24)`);
+  });
+  if (c.preisLogo) fail('LOGO OHNE FREIRAUM', 'die volle Price-Karte traegt ein Logo');
+  if (c.l.length) console.log('  C) ' + c.l.length + ' Logo(s) unten mittig: ' + c.l.map(x => x.k).join(', '));
   // D)
   const d = await p.evaluate(async () => {
     const zaehl = () => [...document.querySelectorAll('#detail .rub-card')].filter(k => k.querySelector(':scope > .lg-frei') && getComputedStyle(k.querySelector(':scope > .lg-frei')).display !== 'none').length;
@@ -120,9 +139,9 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
   perr.forEach(e => fail('PAGEERROR', e));
   await b.close();
   if (GEGENPROBE) {
-    const ok = F.some(x => x.startsWith('LOGO FEHLT IN LEERER KARTE'));
+    const ok = F.some(x => x.startsWith('LOGO FEHLT'));
     console.log(ok ? 'logo --gegenprobe: ok (verstecktes Logo wird gemeldet)' : 'logo --gegenprobe: FEHLER - nicht gemeldet'); process.exit(ok ? 0 : 1);
   }
   if (F.length) { console.log(`logo: ${F.length} Befund(e)\n  ` + F.join('\n  ')); process.exit(1); }
-  console.log('logo: ok (Intro weg, Ladebildschirm mit 4 Kerzen blendet aus, leere Karte mit Logo unten mittig ohne Ueberdeckung, Nachbarkarten nach Aufklappen mit Logo)');
+  console.log('logo: ok (Intro weg, Ladebildschirm mit 4 Kerzen blendet aus, jedes Logo unten mittig ohne Ueberdeckung, kein eigener Logo-Platzhalter, Nachbarkarten nach Aufklappen mit Logo)');
 })();

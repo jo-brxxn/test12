@@ -189,7 +189,6 @@ function eventsHtml() {
   return `<div class="ng-evt">
     <div class="ng-evt-hd"><b>Upcoming events</b><span class="ng-gr-n">${n}</span><button type="button" class="btn ng-add" onclick="mmNeu('evt')">${H.icn('plus', 13)}<span>Event</span></button></div>
     <div class="ng-evt-l">${l.map(zeile).join('') || '<div class="ng-leer"><i>No events yet</i></div>'}</div>
-    <div class="ng-evt-logo" aria-hidden="true">${window.fxLogoSvg ? window.fxLogoSvg('') : ''}</div>
   </div>`;
 }
 function chipsHtml(a) { return (a || []).length ? `<div class="ng-nc-as">${a.map(x => `<span class="ng-chip">${e(x)}</span>`).join('')}</div>` : ''; }
