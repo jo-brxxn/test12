@@ -3,10 +3,11 @@
 // und linken Leiste sein damit man auch die Pfeiltaste da benutzen kann. Klickt man was anderes
 // schliesst es sich wenn der Inhalt nicht gespeichert ist wird wie normal gefragt".
 // Rueckfrage: Pfeil-Tipp = Fenster zu + Pfeil wirkt; Handy volle Breite unter der Kopfzeile.
+// ⚠ Seit 2026-12-11 (Dauerregel, check/danebenzu.js): der Tipp daneben SCHLIESST NUR - der Pfeil wirkt nicht mehr.
 //  A) 1194 px: Overlay beginnt an der Unterkante der Kopfzeile und rechts der Seitenleiste,
 //     das Fenster liegt ganz darin (Settings, New trade)
 //  B) 390 px: Overlay unter der Kopfzeile, volle Breite
-//  C) New trade ohne Eingabe, Tipp auf den Undo-Pfeil: Fenster zu UND Undo ausgefuehrt
+//  C) New trade ohne Eingabe, Tipp auf den Undo-Pfeil: Fenster zu, Undo NICHT ausgefuehrt (seit 2026-12-11)
 //  D) New trade mit Eingabe, Tipp auf "Dashboard" in der Seitenleiste (Handy: Undo-Pfeil): Nachfrage,
 //     Seite und Fenster bleiben, der Tipp wirkt nicht
 //  E) statisch: keine Fenster-Regel rechnet mit inset:0 + 100vw/100dvh (Vollbild-Varianten)
@@ -56,7 +57,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
       await p.mouse.click(ub[0], ub[1]); await p.waitForTimeout(700);
       const C = await p.evaluate(() => ({ zu: getComputedStyle(document.getElementById('mTrade')).display === 'none', b: (JSON.parse(snap()).gameplans.CHF || {}).b || '' }));
       if (!C.zu) F.push(`${o} C: Tipp auf den Pfeil schliesst New trade nicht`);
-      if (C.b !== '') F.push(`${o} C: Tipp auf den Pfeil bei offenem Fenster macht nichts rueckgaengig (CHF ${C.b})`);
+      if (C.b !== 'bull') F.push(`${o} C: Tipp auf den Pfeil bei offenem Fenster hat trotzdem rueckgaengig gemacht (CHF '${C.b}' statt bull) - Klick daneben darf nur schliessen`);
     }
     // D: Ungespeichertes + Tipp auf die Seitenleiste
     await p.evaluate(() => { showTab('journal'); tjNeu(); }); await p.waitForTimeout(500);
@@ -73,5 +74,5 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
   await b.close();
   if (GP) { const ok = F.some(f => / A: /.test(f)); console.log(ok ? 'fensterrahmen --gegenprobe: ok (Fenster ueber den Leisten gemeldet)' : 'fensterrahmen --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('fensterrahmen: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log('fensterrahmen: ok (Fenster unter der Kopfzeile + rechts der Leiste, Handy volle Breite, Pfeil schliesst + macht rueckgaengig, Ungespeichertes fragt nach, 1194/390 px)');
+  console.log('fensterrahmen: ok (Fenster unter der Kopfzeile + rechts der Leiste, Handy volle Breite, Pfeil schliesst nur, Ungespeichertes fragt nach, 1194/390 px)');
 })().catch(e => { console.log('fensterrahmen: ABBRUCH ' + e.message); process.exit(1); });

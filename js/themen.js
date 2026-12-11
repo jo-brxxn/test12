@@ -13,7 +13,7 @@
 // sonst kaeme es vom anderen Geraet zurueck (Prinzip check/geloescht.js). Papierkorb-Art 'thema'.
 // Ansicht (Design 1-5, Suche, Filter, Fokus, Zugeklapptes) ist nur Sitzung.
 
-import { ngHtml, ngZeichnen, mmAusThema, ngGeh } from './notizgrafik.js';
+import { ngHtml, ngZeichnen, mmAusThema, ngGeh, ngScrollBox } from './notizgrafik.js';
 
 let H = null;
 export function themenHelfer(h) { H = h; }
@@ -96,8 +96,11 @@ export function renderThemen() {
   // keine Leiste, kein New topic, kein Start-Block mehr. Bestehende Themen nur noch zum einmaligen Uebernehmen -
   // ist keins mehr da, steht auf der Seite nur die Market map.
   const w = wurzeln();
+  // 882: Scroll-Lage halten (Nutzer: "immer wenn man irgendwas hinzugefuegt hat ... scrollt das ... ganz nach oben")
+  const sc = el.firstElementChild ? ngScrollBox(el.firstElementChild) : null, top = sc ? sc.scrollTop : 0;
   el.innerHTML = ngHtml(H.abInfoBtn('Market map', NG_INFO)) + (w.length ? altHtml(w) : '');
   ngZeichnen();
+  if (sc && Math.abs(sc.scrollTop - top) > 1) sc.scrollTop = top;
 }
 const NG_INFO = ['<b>Driving</b> | what carries the market, place 1 = most important', '<b>Worries</b> | what weighs on it, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Assets</b> | own column after the bars', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
 // ── Alte Themenkarten: nur noch einmalig in die Market map uebernehmen (881) ─────────────────────────

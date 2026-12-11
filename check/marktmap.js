@@ -10,13 +10,17 @@
 //   E) Fenster: Titel aendern + speichern -> snap().marktMap neu mit Stempel; Loeschen -> Marker + Papierkorb
 //   F) Farben (881): Driving = --bias-bull, Worries = --bias-bear, Wurzel neutral (--bias-neu), Kartentitel in Astfarbe
 //   H) 881: keine Platz-Zahlen hinter den Balken; Events-Kasten unten = Baum unten; Logo nur bei freier Flaeche
+//   J) 882: Pillen-Innenabstand links = rechts = 12 px (gemessene Textbreite statt Schaetzung, Nutzer: "komische
+//      Einrueckungen"); Event mit Datum zeigt Countdown (.ir-next, <= 7 Tage .soon); "From calendar": USD vorgewaehlt,
+//      nur die 8 Waehrungen, Tipp uebernimmt Titel/Datum/Waehrung; Speichern + Neu halten die Scroll-Lage
 //   I) 881: alte Themenkarte -> "Move to Worries" legt einen Punkt an, Thema in den Papierkorb, keine Leiste/New topic
 //   G) window-Bruecke: jeder onclick-Handler existiert
 // --gegenprobe: Loesch-Marker wirkungslos (Route) -> A und B rot.
 // --gegenprobe-zahl: Platz-Zahl hinter dem Balken zurueck (Route) -> H rot.
+// --gegenprobe-pille: geschaetzte Pillenbreite (alte Formel) -> J rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW); const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPZ = process.argv.includes('--gegenprobe-zahl');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPZ = process.argv.includes('--gegenprobe-zahl'), GPP = process.argv.includes('--gegenprobe-pille'), GPL = process.argv.includes('--gegenprobe-logo');
 const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html');
 (async () => {
   const F = []; const ok = m => console.log('  ✓ ' + m), rot = m => { console.log('  ✗ ' + m); F.push(m); };
@@ -24,6 +28,8 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   const ctx = await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, serviceWorkers: 'block' });
   if (GP) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('if (x.del) return { id: x.id, del: zeit(x.del) || 1, t: zeit(x.t) };', 'if (x.del) return null;') }); });
   if (GPZ) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('style="fill:${FILL[k]}"/>`;', 'style="fill:${FILL[k]}"/><text x="${barX + barMax + 4}" y="${y + 4}" font-size="11">${j + 1}</text>`;') }); });
+  if (GPP) await ctx.route(/\/js\/notizgrafik\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('const tw = (t, fs = 12, fw = 600) => Math.ceil(textB(t, fs, fw)) + 24;', 'const tw = (t, fs = 12) => t.length * fs * 0.56 + 22;') }); });
+  if (GPL) await ctx.route(/\/js\/main\.js(\?|$)/, async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(",.ng-evt,.pk-leer-tag'", "'") }); });
   const p = await ctx.newPage(); const E = []; p.on('pageerror', e => E.push(e.message)); p.on('dialog', d => d.accept());
   await p.addInitScript(() => { try { sessionStorage.setItem('fxpro_unlocked', '1'); localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
   await p.goto(URL); await wartenBisDatenDa(p);
@@ -87,13 +93,20 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   // H: keine Zahlen hinter den Balken, Kasten gleich hoch, Logo
   const h = await p.evaluate(() => { const s = document.querySelector('#ngMap svg').getBoundingClientRect(), ev = document.querySelector('.ng-evt').getBoundingClientRect();
     const z = [...document.querySelectorAll('#ngMap svg text')].filter(t => /^\d+$/.test(t.textContent.trim())).length;
-    const lg = document.querySelector('.ng-evt-logo .fxlogo'), frei = document.querySelector('.ng-evt-logo').getBoundingClientRect().height;
-    return { z, sB: Math.round(s.bottom), eB: Math.round(ev.bottom), eT: Math.round(ev.top), sT: Math.round(s.top), lg: !!lg, an: lg ? getComputedStyle(lg).display !== 'none' : false, frei: Math.round(frei) }; });
+    return { z, sB: Math.round(s.bottom), eB: Math.round(ev.bottom), eT: Math.round(ev.top), sT: Math.round(s.top) }; });
+  // 883: Logo = Standard-Platzhalter (.lg-frei via lgKarte) unten mittig wie jede Karte (Nutzer 2026-12-11) -
+  // mit nur einem Event (freie Flaeche) messen; die uebrigen Zeilen werden dafuer aus dem DOM genommen.
+  await p.evaluate(() => document.querySelectorAll('.ng-evt-l > *').forEach((x, i) => { if (i) x.remove(); })); await p.waitForTimeout(400);
+  const lgm = await p.evaluate(() => { const box = document.querySelector('.ng-evt'), lg = box.querySelector(':scope > .lg-frei'), alt = box.querySelector('.ng-evt-logo');
+    const br = box.getBoundingClientRect(), cs = getComputedStyle(box), innen = br.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom), li = box.querySelector('.ng-evt-l').getBoundingClientRect();
+    if (!lg || getComputedStyle(lg).display === 'none') return { da: false, alt: !!alt, frei: Math.round(innen - li.bottom) };
+    const r = lg.getBoundingClientRect(); return { da: true, alt: !!alt, frei: Math.round(innen - li.bottom), luft: Math.round(innen - r.bottom), ueber: Math.round(r.top - li.bottom), mitte: Math.round((r.left + r.right) / 2 - (br.left + br.right) / 2), w: Math.round(r.width) }; });
+  h.lg = lgm.da && !lgm.alt && lgm.luft <= 40 && lgm.luft >= 0 && lgm.ueber >= 0 && Math.abs(lgm.mitte) <= 2;
   console.log('H) Ranking-Zahlen, Events-Kasten, Logo');
   h.z === 0 ? ok('keine Zahlen im Baum') : rot(h.z + ' Zahlen im Baum (Platz-Zahlen sollen weg)');
   (Math.abs(h.eB - h.sB) <= 2 && Math.abs(h.eT - h.sT) <= 2) ? ok('Events-Kasten so hoch wie der Baum (' + h.eT + '-' + h.eB + ')') : rot('Events-Kasten ' + h.eT + '-' + h.eB + ', Baum ' + h.sT + '-' + h.sB);
-  h.lg ? ok('Logo-Platzhalter da') : rot('kein Logo-Platzhalter');
-  (h.frei > 64) === h.an ? ok('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei') : rot('Logo ' + (h.an ? 'sichtbar' : 'aus') + ' bei ' + h.frei + ' px frei');
+  h.lg ? ok('Logo unten mittig wie jede Karte (' + lgm.w + ' px, ' + lgm.luft + ' px ueber dem Rand, ' + lgm.frei + ' px frei)') : rot('Logo nicht als Standard-Platzhalter unten mittig: ' + JSON.stringify(lgm));
+  await p.evaluate(() => showTab('dash')); await p.waitForTimeout(300); await p.evaluate(() => showTab('notiz')); await p.waitForTimeout(700);
 
   // D: Tipp -> Karte
   await p.evaluate(() => { const g = [...document.querySelectorAll('#ngMap .ng-leaf')].find(x => x.dataset.id === 'mm-oil'); g && g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
@@ -114,6 +127,38 @@ const URL = process.env.CHECK_URL || ('http://127.0.0.1:' + PORT + '/index.html'
   e2.marker ? ok('Loeschen setzt Marker mit Stempel') : rot('Loeschen ohne Marker');
   !e2.karte ? ok('Karte weg') : rot('Karte nach Loeschen noch da');
   e2.trash ? ok('im Papierkorb') : rot('nicht im Papierkorb');
+
+  // J: 882
+  console.log('J) Pillen, Countdown, Kalender, Scroll');
+  const j1 = await p.evaluate(async () => { const M = await import('/js/notizgrafik.js'), t = Date.now();
+    M.marktMap['mm-def'] = Object.assign({}, M.marktMap['mm-def'], { ti: 'Yields pricing in a recession', t });
+    M.marktMap['mm-ev1'] = Object.assign({}, M.marktMap['mm-ev1'], { d: new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10), t });
+    showTab('dash'); showTab('notiz'); await new Promise(r => setTimeout(r, 500));
+    const pad = [...document.querySelectorAll('#ngMap .ng-leaf')].map(g => { const a = g.querySelector('rect').getBBox(), x = g.querySelector('text').getBBox(); return [x.x - a.x, a.x + a.width - x.x - x.width]; });
+    const ev = [...document.querySelectorAll('.ng-ev')].find(x => x.textContent.includes('FOMC')), cd = ev && ev.querySelector('.ng-ev-cd');
+    return { pad: pad.filter(([l, r]) => Math.abs(l - 12) > 1.5 || Math.abs(r - 12) > 1.5).map(x => x.map(Math.round).join('/')), cd: cd ? cd.textContent + (cd.classList.contains('soon') ? ' soon' : '') : '' }; });
+  j1.pad.length ? rot('Pillen ungleich eingerueckt: ' + j1.pad.join(' ')) : ok('alle Pillen 12 px links/rechts');
+  j1.cd === '3d soon' ? ok('Countdown 3d (hervorgehoben)') : rot('Countdown "' + j1.cd + '" statt "3d soon"');
+  await p.evaluate(() => mmNeu('evt')); await p.waitForTimeout(200); await p.click('.mm-kal-btn'); await p.waitForTimeout(300);
+  const j2 = await p.evaluate(() => ({ on: (document.querySelector('.mm-kal-seg .on') || {}).textContent, ccy: [...document.querySelectorAll('.mm-kal-seg button')].map(b => b.textContent).join(','), n: document.querySelectorAll('.mm-kal-z').length }));
+  j2.on === 'USD' ? ok('Kalender: USD vorgewaehlt') : rot('Kalender: vorgewaehlt ' + j2.on);
+  j2.ccy === 'USD,EUR,GBP,JPY,CHF,CAD,AUD,NZD' ? ok('nur die 8 Waehrungen') : rot('Auswahl: ' + j2.ccy);
+  if (j2.n) {
+    await p.evaluate(() => mmKalCcy('EUR')); await p.waitForTimeout(150);
+    const name = await p.evaluate(() => { const z = document.querySelector('.mm-kal-z'); return z ? z.querySelector('.gp-kn').firstChild.textContent : ''; });
+    await p.click('.mm-kal-z'); await p.waitForTimeout(150);
+    const j3 = await p.evaluate(() => ({ ti: document.getElementById('mmTi').value, d: document.getElementById('mmD').value, a: document.querySelector('.mm-as-chips').textContent }));
+    (name && j3.ti === name && /^\d{4}-\d\d-\d\d$/.test(j3.d) && j3.a.includes('EUR')) ? ok('Termin uebernommen (' + name + ', ' + j3.d + ', EUR)') : rot('Uebernahme: ' + JSON.stringify(j3) + ' / ' + name);
+  } else console.log('  · Kalender ohne USD-Termine (Testdaten) - Uebernahme nicht geprueft');
+  await p.evaluate(() => closeM('mMarkt'));
+  await p.evaluate(() => document.getElementById('ngc-mm-cyb').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+  const st = () => p.evaluate(() => { const k = document.getElementById('ngc-mm-cyb'); let q = k.parentElement; while (q && q !== document.body) { const o = getComputedStyle(q).overflowY; if ((o === 'auto' || o === 'scroll') && q.scrollHeight > q.clientHeight + 1) return q.scrollTop; q = q.parentElement; } return scrollY; });
+  const s0 = await st();
+  await p.evaluate(() => mmBearbeiten('mm-lab')); await p.waitForTimeout(200); await p.fill('#mmTi', 'Labour market cooling'); await p.click('#mMarkt .m-btns .btn.g'); await p.waitForTimeout(400);
+  const s1 = await st();
+  await p.evaluate(() => mmNeu('wor')); await p.waitForTimeout(200); await p.fill('#mmTi', 'Scroll test'); await p.click('#mMarkt .m-btns .btn.g'); await p.waitForTimeout(400);
+  const s2 = await st();
+  (s0 > 50 && Math.abs(s1 - s0) <= 2 && Math.abs(s2 - s0) <= 2) ? ok('Scroll-Lage bleibt (' + s0 + ' / ' + s1 + ' / ' + s2 + ')') : rot('Scroll springt: ' + s0 + ' -> ' + s1 + ' -> ' + s2);
 
   // I: alte Themenkarte uebernehmen
   console.log('I) Alte Themenkarten');

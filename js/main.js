@@ -8291,19 +8291,29 @@ function ovRahmen(){
 addEventListener('resize',ovRahmen);
 try{const ro=new ResizeObserver(ovRahmen);['.hdr','#navSidebar'].forEach(q=>{const e=document.querySelector(q);if(e)ro.observe(e);});}catch(e){}
 ovRahmen();
-// Tipp auf Kopfzeile/Seitenleiste bei offenem Fenster: Fenster zu, der Tipp wirkt danach
-// (Pfeil, Seitenwechsel, Profil ...). Steht Ungespeichertes drin: Nachfrage, der Tipp wirkt NICHT.
+// Tipp auf Kopfzeile/Seitenleiste bei offenem Fenster: Fenster zu, der Tipp wirkt NICHT (Dauerregel 2026-12-11,
+// ersetzt 743 "der Tipp wirkt danach"). Steht Ungespeichertes drin: Nachfrage.
+// ══ DAUERREGEL 2026-12-11: KLICK NEBEN EIN FENSTER/MENUE SCHLIESST NUR ══
+// Nutzer: "Wenn man Fenster oeffnet und dann schliesst, indem man ... ausserhalb des Fensters [klickt], dann soll
+// dieser Klick nur dazu fuehren, dass sich das Fenster schliesst. Nicht dazu, dass das ausgefuehrt wird, wenn zum
+// Beispiel unter dem Klick ein Button liegt." Jeder Schliesser "daneben" (pointerdown) ruft klickSchlucken(): der
+// click DERSELBEN Geste wird verschluckt. Jede neue Geste beginnt mit pointerdown und setzt zurueck - ein
+// liegengebliebenes Flag (Wischen ohne click) kann also nie den naechsten Tipp fressen.
+// ⚠ Muss VOR allen Daneben-Schliessern registriert sein (Capture-Listener laufen in Reihenfolge) - die werden erst
+// beim Oeffnen per setTimeout angemeldet. Geprueft von check/danebenzu.js.
 let _ovSchluck=false;
+document.addEventListener('pointerdown',()=>{_ovSchluck=false;},true);
+function klickSchlucken(){_ovSchluck=true;}
 function ovOffen(){return[...document.querySelectorAll('.ov')].filter(o=>getComputedStyle(o).display!=='none');}
 document.addEventListener('pointerdown',ev=>{
   const t=ev.target;if(!t||!t.closest||!t.closest('.hdr,#navSidebar'))return;
   const offen=ovOffen();if(!offen.length)return;
-  _ovSchluck=false;
   // offene Nachfrage zuerst (steht im HTML vor anderen Fenstern): wie Klick daneben = zurueck ins Fenster
   if(offen.some(o=>o.id==='mUnsaved')){_ovSchluck=true;unsavedKeepEditing();return;}
+  _ovSchluck=true;
   for(let i=offen.length-1;i>=0;i--){
     const id=offen[i].id;
-    if(modalIsDirty(id)){_ovSchluck=true;closeMGuarded(id);return;}
+    if(modalIsDirty(id)){closeMGuarded(id);return;}
     closeM(id);
   }
 },true);
@@ -9512,7 +9522,7 @@ function closeRetailPartnerPicker(){
   const m=document.getElementById('retailPartnerPicker');if(m)m.remove();
   document.removeEventListener('pointerdown',retailPartnerAussen,true);
 }
-function retailPartnerAussen(e){const m=document.getElementById('retailPartnerPicker');if(m&&!m.contains(e.target))closeRetailPartnerPicker();}
+function retailPartnerAussen(e){const m=document.getElementById('retailPartnerPicker');if(m&&!m.contains(e.target)){klickSchlucken();closeRetailPartnerPicker();}}
 function retailPartnerWaehlen(sym){
   closeRetailPartnerPicker();
   const c=getSym();if(!c)return;
@@ -13280,7 +13290,7 @@ function closeBiasPicker(){
   document.removeEventListener('pointerdown',biasPickerOutside,true);
   _biasPickerApply=null;
 }
-function biasPickerOutside(e){const m=document.getElementById('biasPicker');if(m&&!m.contains(e.target))closeBiasPicker();}
+function biasPickerOutside(e){const m=document.getElementById('biasPicker');if(m&&!m.contains(e.target)){klickSchlucken();closeBiasPicker();}}
 function togRubImp(ri){pushU();const r=getRub(ri);if(!r)return;r.imp=!r.imp;syncMacroRub(ri);_flipCauseTag='star';recomputeAuto();_flipCauseTag=null;save();renderSidebar();renderDetail();if(curPage==='dash')renderDash();else if(curPage==='pairs')renderPairs();}
 function togRubCollapse(ri){const r=getRub(ri);if(!r)return;r.collapsed=!r.collapsed;save();renderDetail();}
 // ⚠ HIER STAND DIE KOMPLETTE RISK-ENVIRONMENT-BEDIENUNG: der Regler
@@ -16950,7 +16960,7 @@ function closeSentPicker(){
   document.removeEventListener('pointerdown',sentPickerOutside,true);
   _sentPickerCtx=null;
 }
-function sentPickerOutside(e){const m=document.getElementById('sentPicker');if(m&&!m.contains(e.target))closeSentPicker();}
+function sentPickerOutside(e){const m=document.getElementById('sentPicker');if(m&&!m.contains(e.target)){klickSchlucken();closeSentPicker();}}
 // "Kleines Fenster" (Nutzer-Wunsch 2026-08-31), das bei einer FX-Paar-
 // Watchlist-Zeile fragt, welche der beiden Seiten (z.B. USD oder CAD) man
 // in einer Kategorie sehen will, die kein Paar direkt auswaehlen kann -
@@ -16977,7 +16987,7 @@ function closeLegPicker(){
   document.removeEventListener('pointerdown',legPickerOutside,true);
   _legPickerCtx=null;
 }
-function legPickerOutside(e){const m=document.getElementById('legPicker');if(m&&!m.contains(e.target))closeLegPicker();}
+function legPickerOutside(e){const m=document.getElementById('legPicker');if(m&&!m.contains(e.target)){klickSchlucken();closeLegPicker();}}
 // FX bekommt die Landesflagge (FX_FLAG, wie im Asset-Seitentitel) - fuer
 // Non-FX (Indices/Commodities/Crypto/Stocks) gibt es dort bewusst kein
 // erfundenes Ersatz-Icon, nur Ticker+Name+Score.
@@ -18388,7 +18398,7 @@ function dashSparkSvg(pts,col,uid){
 // js/kachelbild.js
 // Auswahlfenster (Chip-Popup wie Data, Gruppen in 2 Spalten): jeder Tipp wirkt sofort.
 let _dashMktOffen=false;
-function dashMktAussen(e){const t=e.target;if(t&&t.closest&&t.closest('#dashMktPicker,.db-zahnrad'))return;dashMktZu();}
+function dashMktAussen(e){const t=e.target;if(t&&t.closest&&t.closest('#dashMktPicker,.db-zahnrad'))return;klickSchlucken();dashMktZu();}
 function dashMktZu(){_dashMktOffen=false;document.removeEventListener('pointerdown',dashMktAussen,true);const el=document.getElementById('dashMktPicker');if(el)el.remove();document.querySelectorAll('.db-zahnrad.on').forEach(b=>b.classList.remove('on'));}
 function dashMktAuf(){
   if(_dashMktOffen){dashMktZu();return;}
@@ -22802,7 +22812,7 @@ let _dataIndPickerOpen=false;
 function _dataIndPickerOutside(e){
   const t=e.target;
   if(t&&t.closest&&t.closest('#dataIndPicker,#dataIndBtn'))return;
-  closeDataIndPicker();
+  klickSchlucken();closeDataIndPicker();
 }
 function closeDataIndPicker(){
   _dataIndPickerOpen=false;
@@ -22862,7 +22872,7 @@ function renderDataIndPicker(){
 // angeklickte Asset irgendwo dazwischen steht.
 // ── Auswahl fuer "Prices": dieselbe Chip-Mechanik wie Assets/Indicators ──
 let _dataPreisPickerOpen=false;
-function _dataPreisOutside(e){const t=e.target;if(t&&t.closest&&t.closest('#dataPreisPicker,#dataPreisBtn'))return;closeDataPreisPicker();}
+function _dataPreisOutside(e){const t=e.target;if(t&&t.closest&&t.closest('#dataPreisPicker,#dataPreisBtn'))return;klickSchlucken();closeDataPreisPicker();}
 function closeDataPreisPicker(){
   _dataPreisPickerOpen=false;
   document.removeEventListener('pointerdown',_dataPreisOutside,true);
@@ -23100,7 +23110,7 @@ function kmKnopfHtml(key,teile,titel,klein){
   const offen=_kmOffen===key;
   return`<button class="${klein?'km-klein':'btn'} km-disp${offen?' offen':''}" data-km="${escH(key)}" onclick="kmAuf('${escJH(key)}')" aria-haspopup="true" aria-expanded="${offen}" title="${escH(titel||'Display settings')}">${icn('gear',14)}<span class="km-lbl">Display</span><em>${escH(teile.join(' · '))}</em><span class="km-pf" aria-hidden="true">▾</span></button>`;
 }
-function _kmDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#kmMenu,[data-km]'))return;kmZu();}
+function _kmDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#kmMenu,[data-km]'))return;klickSchlucken();kmZu();}
 function _kmTaste(e){if(e.key==='Escape')kmZu();}
 function kmZu(){
   _kmOffen=null;document.removeEventListener('pointerdown',_kmDaneben,true);document.removeEventListener('keydown',_kmTaste);
@@ -23303,7 +23313,7 @@ function dataSlotKnopfHtml(){
   const n=dsLebend().length;
   return`<button class="btn ds-knopf${_dsOffen?' offen':''}" id="dsKnopf" onclick="dsAuf()" aria-haspopup="true" aria-expanded="${_dsOffen}" title="Saved views — store this comparison and load it again with one tap">${icn('save',14)}<span>Saved</span>${n?`<b>${n}</b>`:''}</button>`;
 }
-function _dsDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#dsMenu,#dsKnopf,#gwPicker'))return;dsZu();}
+function _dsDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#dsMenu,#dsKnopf,#gwPicker'))return;klickSchlucken();dsZu();}
 function _dsTaste(e){if(e.key==='Escape')dsZu();}
 function dsAuf(){
   if(_dsOffen){dsZu();return;}
@@ -23382,7 +23392,7 @@ function dataAlleItems(a){
   if(sym)dataIndGroupsOf(sym).forEach(g=>{if(g.items.length)out.push({name:g.name,l:g.items.map(it=>({k:'i:'+it.b,t:it.n}))});});
   return out;
 }
-function _dataAlleOutside(e){const t=e.target;if(t&&t.closest&&t.closest('#dataAllePicker,#dataAlleBtn'))return;closeDataAllePicker();}
+function _dataAlleOutside(e){const t=e.target;if(t&&t.closest&&t.closest('#dataAllePicker,#dataAlleBtn'))return;klickSchlucken();closeDataAllePicker();}
 function closeDataAllePicker(){
   _dataAlleOffen=false;document.removeEventListener('pointerdown',_dataAlleOutside,true);
   const el=document.getElementById('dataAllePicker');if(el)el.remove();
@@ -23456,7 +23466,7 @@ function gwZu(){
   const el=document.getElementById('gwPicker');if(el)el.remove();
   document.removeEventListener('pointerdown',gwDaneben,true);document.removeEventListener('keydown',gwTaste,true);document.removeEventListener('scroll',gwSeiteScrollt,true);
 }
-function gwDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#gwPicker'))return;gwZu();}
+function gwDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#gwPicker'))return;klickSchlucken();gwZu();}
 function gwTaste(e){if(e.key==='Escape')gwZu();}
 function gwAuf(sel){
   gwZu();
@@ -23571,7 +23581,7 @@ let _dataPickerOpen=false;
 function _dataPickerOutside(e){
   const t=e.target;
   if(t&&t.closest&&t.closest('#dataAssetPicker,#dataAddBtn'))return;
-  closeDataAssetPicker();
+  klickSchlucken();closeDataAssetPicker();
 }
 function closeDataAssetPicker(){
   _dataPickerOpen=false;
@@ -27504,7 +27514,7 @@ function closeTabMenu(){
   const m=document.getElementById('tabMenu');if(m)m.remove();
   document.removeEventListener('pointerdown',tabMenuOutside,true);
 }
-function tabMenuOutside(e){const m=document.getElementById('tabMenu');if(m&&!m.contains(e.target)&&!(e.target.closest&&e.target.closest('.np-stack')))closeTabMenu();}
+function tabMenuOutside(e){const m=document.getElementById('tabMenu');if(m&&!m.contains(e.target)&&!(e.target.closest&&e.target.closest('.np-stack'))){klickSchlucken();closeTabMenu();}}
 function openTabMenu(kind,id,x,y){
   // Der Assets-Stapel ist keine frei benennbare Sammlung, sondern die
   // Asset-Liste selbst - ein langer Druck darauf oeffnet deshalb nicht das
@@ -28412,7 +28422,7 @@ try{sprungtestStart();}catch(e){}
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
-try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,syms:()=>syms,curPage:()=>curPage});}catch(e){}
+try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
   preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
@@ -28898,7 +28908,11 @@ try{new MutationObserver(ms=>{if(!nurTextMutation(ms))kartenIconsNachtragen();})
 // Die Karte wird dafuer (nur dann) Bezugsrahmen (.lg-host) - gemessen
 // 2026-09-24: kein absolut platziertes Kind richtet sich an etwas ausserhalb
 // seiner Karte aus, es verschiebt sich also nichts.
-const LG_KARTEN='.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.ab-ktile,.abc-cal,.rub-card,.dw,.cot-card,.sk-card';
+// 883 (Nutzer 2026-12-11: "So wie bei allen anderen Karten soll es auch so sein, dass das Logo unten auf der
+// Karte steht ... es soll ein Muster vorhanden sein"): auch Kaesten IN Karten mit freier Flaeche nehmen DIESEN
+// Weg - Upcoming events (.ng-evt) und leerer Tag der Price-Karte (.pk-leer-tag) hatten eigene, mittige Logos.
+// ⚠ Kein eigener Logo-Platzhalter mehr: neue Stelle = Selektor hier ergaenzen (check/logo.js S).
+const LG_KARTEN='.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.ab-ktile,.abc-cal,.rub-card,.dw,.cot-card,.sk-card,.ng-evt,.pk-leer-tag';
 const LG_MIN_FREI=84;
 const LG_MEDIEN=/^(svg|canvas|img|textarea|input|button|select|video)$/i;
 function lgFreiraum(card){
@@ -28914,6 +28928,9 @@ function lgFreiraum(card){
   let inhalt=cr.top+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop);
   for(const e of card.querySelectorAll('*')){
     if(e.ownerSVGElement||e.closest('.lg-frei')||(fuss&&fuss.contains(e)))continue;
+    // 883: ein Kasten IN der Karte, der selbst Logo-Traeger ist (.ng-evt, .pk-leer-tag), zaehlt ganz als
+    // Inhalt - sein eigenes Logo wird oben uebersprungen, die Karte saehe sonst darunter "leer" und bekaeme ein zweites
+    if(e.matches(LG_KARTEN)){const r=e.getBoundingClientRect();if(r.height&&r.bottom>inhalt)inhalt=r.bottom;continue;}
     // nur sichtbare "Blaetter": Container ueberspringen (ein gestreckter
     // Kartenkoerper reicht bis unten), leere Platzhalter ebenso
     if(e.children.length&&!LG_MEDIEN.test(e.tagName))continue;
@@ -29153,7 +29170,7 @@ document.addEventListener('pointerdown',ev=>{
   if(!expandedStack)return;
   const nav=document.getElementById('navSidebar');
   if(nav&&nav.contains(ev.target))return;
-  expandedStack=null;syncNavExpanded();
+  klickSchlucken();expandedStack=null;syncNavExpanded();
 },true);
 // ── EIGENE TOOLTIPS (Nutzer-Wunsch 2026-08-22) ──────────────────────────
 // Ersetzt die verzoegerten/uneinheitlichen Browser-title-Tooltips in der

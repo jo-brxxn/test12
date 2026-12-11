@@ -98,12 +98,22 @@ const NAME = { drv: 'Driving', wor: 'Worries', evt: 'Upcoming events' };
 // Farben (Nutzer): Driving = Bias-bullish, Worries = Farbe der negativen Kerze (--cndl-dn). Ueber CSS-Variablen,
 // damit die dunkle Vorlage mitdreht (dort ist --cndl-dn hell -> Text dunkel, --ng-wor-ink).
 const FILL = { drv: 'var(--ng-drv)', wor: 'var(--ng-wor)' }, INK = { drv: 'var(--ng-drv-ink)', wor: 'var(--ng-wor-ink)' };
-const tw = (t, fs = 12) => t.length * fs * 0.56 + 22;
-const cw = t => t.length * 6.9 + 12;   // Asset-Chip 11px/700
+// 882: Breite GEMESSEN (Canvas, echte Schrift) statt geschaetzt - die Schaetzung machte die Pillen fuer lange Titel
+// zu breit, der zentrierte Text sass dann unterschiedlich weit eingerueckt (Nutzer-Foto 2026-12-11: "ganz komische
+// Einrueckungen"; gemessen: links 9-27 px Luft je nach Titel). Jetzt ueberall 12 px.
+let _cv = null, _ff = '';
+function textB(t, fs, fw) {
+  try {
+    _cv = _cv || document.createElement('canvas').getContext('2d');
+    if (!_ff) { const m = document.getElementById('ngMap'); _ff = getComputedStyle(m || document.body).fontFamily; }
+    _cv.font = `${fw} ${fs}px ${_ff}`; return _cv.measureText(String(t)).width;
+  } catch (x) { return String(t).length * fs * 0.56; }
+}
+const tw = (t, fs = 12, fw = 600) => Math.ceil(textB(t, fs, fw)) + 24;
 
 // Assets je Punkt: eigene Spalte rechts hinter den Balken (Nutzer 2026-12-11 aus 5 Varianten: "4 · Eigene Spalte").
 // Schmal (senkrechter Baum): Anzahl als Kreis hinter dem Titel.
-let _info = '', _ro = null;
+let _info = '', _ro = null, _lastW = 0;
 function assetZahlSvg(x, y, n, k) {
   const a = n.a || []; if (!a.length) return '';
   return `<circle cx="${x + 15}" cy="${y}" r="10" style="fill:var(--card);stroke:${FILL[k]}" stroke-width="1.6"/><text x="${x + 15}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${FILL[k]}">${a.length}</text><title>${e(a.join(', '))}</title>`;
@@ -118,7 +128,7 @@ function baumSvg(W) {
   const AE = ['drv', 'wor'].filter(k => ast(k).length), rh = 27, gap = 14;
   if (!AE.length) return `<div class="ng-leer"><i>No points yet</i> · add a <b>driver</b> or a <b>worry</b> below</div>`;
   const alle = AE.flatMap(ast), maxP = Math.max(...alle.map(n => tw(n.ti, 12)));
-  const colW = Math.max(0, ...alle.map(n => (n.a || []).slice(0, 2).join(' · ').length * 6.6 + ((n.a || []).length > 2 ? 24 : 0)));
+  const colW = Math.max(0, ...alle.map(n => (n.a || []).length ? Math.ceil(textB(n.a.slice(0, 2).join(' · ') + (n.a.length > 2 ? ` +${n.a.length - 2}` : ''), 11, 700)) : 0));
   const col = colW ? colW + 14 : 0;
   const bw = 104, rw = 118;
   const ohneWurzel = bw + 36 + maxP + 10 + 60 + col;
@@ -148,7 +158,7 @@ function baumSvg(W) {
   }
   // Schmal: senkrecht, Platz als Zahl vorn, Assets als Zahl hinten
   AE.forEach(k => {
-    const l = ast(k), bb = tw(NAME[k], 12.5) + 8, y0 = y + 30;
+    const l = ast(k), bb = tw(NAME[k], 12.5, 800) + 8, y0 = y + 30;
     g += `<rect x="0" y="${y}" width="${bb}" height="30" rx="8" style="fill:${FILL[k]}"/><text x="${bb / 2}" y="${y + 19.5}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:${INK[k]}">${NAME[k]}</text>`;
     y += 38;
     l.forEach((n, j) => {
@@ -167,17 +177,18 @@ function eventsHtml() {
   const l = ast('evt'), h = heute(), n = l.length;
   const zeile = (x, j) => {
     const stufen = Math.max(1, Math.ceil(5 * (n - j) / n)), alt = x.d && x.d < h;
-    const dat = x.d ? (x.d === h ? 'Today' : H.fmtDayShort(x.d)) : 'Add a date';
+    const dat = x.d ? H.fmtDayShort(x.d) : 'Add a date';
+    // 882: Countdown wie bei den Indikatoren (countdownHtml, ab 7 Tagen hervorgehoben)
+    const tg = x.d && !alt ? H.daysUntil(x.d) : null, cd = tg == null ? '' : `<span class="ir-next ng-ev-cd${tg <= 7 ? ' soon' : ''}">${H.countdownHtml(x.d)}</span>`;
     return `<button type="button" class="ng-ev${alt ? ' alt' : ''}" onclick="mmBearbeiten('${x.id}')" title="Edit">
       <span class="ng-ev-r">${j + 1}</span>
       <span class="ng-ev-x"><b>${e(x.ti)}</b><span class="ng-ev-d">${alt ? 'Past · ' : ''}${e(dat)}${(x.a || []).length ? ` · <em>${e(x.a.slice(0, 3).join(' · '))}</em>` : ''}</span></span>
-      <span class="ng-ev-m" aria-label="Importance">${[0, 1, 2, 3, 4].map(i => `<i class="${i < stufen ? 'an' : ''}"></i>`).join('')}</span>
+      <span class="ng-ev-re"><span class="ng-ev-m" aria-label="Importance">${[0, 1, 2, 3, 4].map(i => `<i class="${i < stufen ? 'an' : ''}"></i>`).join('')}</span>${cd}</span>
     </button>`;
   };
   return `<div class="ng-evt">
     <div class="ng-evt-hd"><b>Upcoming events</b><span class="ng-gr-n">${n}</span><button type="button" class="btn ng-add" onclick="mmNeu('evt')">${H.icn('plus', 13)}<span>Event</span></button></div>
     <div class="ng-evt-l">${l.map(zeile).join('') || '<div class="ng-leer"><i>No events yet</i></div>'}</div>
-    <div class="ng-evt-logo" aria-hidden="true">${window.fxLogoSvg ? window.fxLogoSvg('') : ''}</div>
   </div>`;
 }
 function chipsHtml(a) { return (a || []).length ? `<div class="ng-nc-as">${a.map(x => `<span class="ng-chip">${e(x)}</span>`).join('')}</div>` : ''; }
@@ -195,14 +206,18 @@ export function ngHtml(info) {
   _info = info || _info;
   return `<div class="ab-tile ng-karte" id="ngBox">
     <div class="ab-tile-hd"><span class="ab-tile-t">Market map</span>${_info}</div>
-    <div class="ng-oben"><div class="ng-map" id="ngMap"></div>${eventsHtml()}</div>
+    <div class="ng-oben"><div class="ng-map" id="ngMap"${_lastW ? ` data-w="${_lastW}"` : ''}>${_lastW ? baumSvg(_lastW) : ''}</div>${eventsHtml()}</div>
     ${kartenHtml()}
   </div>`;
 }
 export function ngZeichnen() {
   const m = document.getElementById('ngMap'); if (!m) return;
   const W = Math.floor(m.clientWidth); if (!W) return;
-  m.innerHTML = baumSvg(W); m.dataset.w = W;
+  // 882: der Baum steht schon im HTML (zuletzt gemessene Breite) - nur bei anderer Breite neu, sonst schrumpft die
+  // Seite kurz und der Browser setzt die Scroll-Lage zurueck
+  if (W !== _lastW || !m.firstElementChild) m.innerHTML = baumSvg(W);
+  m.dataset.w = W; _lastW = W;
+  if (!ngZeichnen._f && document.fonts && document.fonts.ready) { ngZeichnen._f = 1; document.fonts.ready.then(() => { _ff = ''; const x = document.getElementById('ngMap'); if (x) { x.innerHTML = baumSvg(Math.floor(x.clientWidth) || _lastW); } }).catch(() => { }); }
   if (typeof ResizeObserver === 'function' && m.dataset.ro !== '1') {
     m.dataset.ro = '1'; if (_ro) _ro.disconnect();
     _ro = new ResizeObserver(() => { const x = document.getElementById('ngMap'); if (x && Math.floor(x.clientWidth) !== +x.dataset.w) ngZeichnen(); });
@@ -211,7 +226,10 @@ export function ngZeichnen() {
 }
 function neu() {
   const alt = document.getElementById('ngBox'); if (!alt) return;
+  const sc = scrollVorfahr(alt), top = sc ? sc.scrollTop : scrollY;
   const t = document.createElement('div'); t.innerHTML = ngHtml(_info); alt.replaceWith(t.firstElementChild); ngZeichnen();
+  // Scroll-Lage bleibt (Nutzer 2026-12-11: "dann scrollt das auf einmal ganz nach oben ... immer an der gleichen Stelle bleiben")
+  if (sc) { if (Math.abs(sc.scrollTop - top) > 1) sc.scrollTop = top; } else if (Math.abs(scrollY - top) > 1) scrollTo(scrollX, top);
 }
 // Tipp auf einen Titel der Map -> zur Karte scrollen + kurz hervorheben
 function scrollVorfahr(el) { let p = el.parentElement; while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p; p = p.parentElement; } return null; }
@@ -233,7 +251,7 @@ function anzahlIm(k) { return ast(k).filter(x => x.id !== _E.id).length + 1; }
 function oeffnen(x, k) {
   _E = x ? { id: x.id, neu: false, k: x.k, ti: x.ti, l: (x.l || []).slice(), a: (x.a || []).slice(), d: x.d || '', p: rang(x) }
     : { id: neuId(), neu: true, k, ti: '', l: [], a: [], d: k === 'evt' ? heute() : '', p: ast(k).length + 1 };
-  _E.k0 = _E.k;
+  _E.k0 = _E.k; _kal = null;
   g('mmTitel').textContent = (x ? 'Edit ' : 'New ') + (_E.k === 'evt' ? 'event' : _E.k === 'drv' ? 'driver' : 'worry');
   g('mmDel').hidden = !x;
   zeichneFenster();
@@ -252,8 +270,48 @@ const fBulListe = () => `<div class="mm-bl">${_E.l.map((t, i) => `<div class="mm
 const asOpt = () => '<option value="">Add an asset…</option>' + (H.syms() || []).map(s => s.id).filter(id => !_E.a.includes(id)).map(id => `<option value="${e(id)}">${e(id)}</option>`).join('');
 const fAssets = () => `<div class="mm-as"><div class="mm-as-chips">${_E.a.map(x => `<button type="button" class="th-as on" onclick="mmAsWeg('${x}')" title="Remove ${e(x)}">${e(x)} ×</button>`).join('') || '<i class="th-leise">No asset linked</i>'}</div><select class="m-inp mm-as-sel" data-nativ onchange="mmAsDazu(this)" aria-label="Add an asset">${asOpt()}</select></div>`;
 const L = (t, f) => `<label class="dm-lbl"${f ? ` for="${f}"` : ''}>${t}</label>`;
+// 882: Event aus dem Kalender (Nutzer 2026-12-11: "einen Button, mit dem man den Kalender oeffnen kann. Dann soll man
+// erst nach dem Asset filtern ... US-Dollar automatisch ausgewaehlt ... alle anderen Waehrungen ... Andere Assets kann
+// man nicht auswaehlen, weil die ja eben mit den Waehrungen verknuepft sind"). Liste = getSymEventsAll(Waehrung) ab
+// heute (dieselben Termine wie Kalender/Gameplan), Tipp uebernimmt Titel, Datum und Waehrung.
+const KAL_CCY = ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD', 'NZD'];
+let _kal = null;
+const WT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function kalTermine(ccy) {
+  const h = heute(), seen = new Set();
+  let l = [];
+  try { l = (H.getSymEventsAll(ccy) || []).filter(ev => ev && ev.date >= h && ev.name); } catch (x) { l = []; }
+  return l.filter(ev => { const k = ev.date + '|' + ev.name; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+function kalHtml() {
+  // Standard nur High (sonst ~250 USD-Termine inkl. Bill-Auktionen), "All" zeigt alles
+  const ccy = _kal.ccy, l = kalTermine(ccy).filter(ev => _kal.alle || H.evtImpact(ev, ccy) === 'high');
+  const imp = `<span class="zp mm-kal-imp" role="group" aria-label="Impact">${[['', 'High'], ['1', 'All']].map(([v, t]) => `<button type="button" class="ind-hist-range-btn${!!v === !!_kal.alle ? ' on' : ''}" onclick="mmKalAlle(${v ? 1 : 0})">${t}</button>`).join('')}</span>`;
+  const seg = `<span class="zp mm-kal-seg" role="group" aria-label="Currency">${KAL_CCY.map(c => `<button type="button" class="ind-hist-range-btn${c === ccy ? ' on' : ''}" onclick="mmKalCcy('${c}')">${c}</button>`).join('')}</span>`;
+  const zeile = (ev, i) => {
+    const d = new Date(ev.date + 'T00:00:00Z'), hi = H.evtImpact(ev, ccy) === 'high';
+    const zeit = ev.time && /^\d/.test(ev.time) ? ev.time : '';
+    return `<button type="button" class="gp-ke mm-kal-z" onclick="mmKalWahl(${i})"><span class="gp-kd"><b>${d.getUTCDate()}</b><i>${WT[d.getUTCDay()]}</i></span><span class="gp-kn">${e(ev.name)}<i>${e(H.fmtDayShort(ev.date))}${zeit ? ' · ' + e(zeit) : ''}${hi ? ' · <b class="mm-kal-hi">High</b>' : ''}</i></span><span class="gp-kc">${H.countdownHtml(ev.date)}</span></button>`;
+  };
+  _kal.l = l;
+  return `<div class="mm-kal-kopf"><button type="button" class="btn mm-kal-zur" onclick="mmKalZu()">← Back</button><b>Pick from the calendar</b></div>
+    ${L('Currency')}${seg}
+    ${L('Impact')}${imp}
+    ${L('Upcoming · ' + l.length)}<div class="mm-kal-l">${l.map(zeile).join('') || `<div class="ng-leer"><i>No ${_kal.alle ? '' : 'high-impact '}${ccy} events in the calendar window</i></div>`}</div>`;
+}
+function mmKal() { if (!_E) return; _kal = { ccy: 'USD' }; zeichneFenster(); }
+function mmKalCcy(c) { if (_kal && KAL_CCY.includes(c)) { _kal.ccy = c; zeichneFenster(); } }
+function mmKalAlle(v) { if (_kal) { _kal.alle = !!+v; zeichneFenster(); } }
+function mmKalZu() { _kal = null; zeichneFenster(); }
+function mmKalWahl(i) {
+  const ev = _kal && _kal.l && _kal.l[i]; if (!ev || !_E) return;
+  _E.ti = String(ev.name).slice(0, 120); _E.d = ev.date; _E.k = 'evt';
+  if (!_E.a.includes(_kal.ccy)) _E.a = [_kal.ccy, ..._E.a].slice(0, 12);
+  _kal = null; zeichneFenster();
+}
 function koerper() {
-  return `${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Type')}${segArt()}</div><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets')}${fBulListe()}${L('Linked assets')}${fAssets()}`;
+  if (_kal) return kalHtml();
+  return `${_E.k === 'evt' ? `<button type="button" class="btn mm-kal-btn" onclick="mmKal()">${H.icn('calendar', 14)}<span>From calendar</span></button>` : ''}${L('Title', 'mmTi')}${fTi()}<div class="mm-2"><div>${L('Type')}${segArt()}</div><div>${L('Place', 'mmPlatz')}${fPlatz()}</div>${fDatum()}</div>${L('Bullets')}${fBulListe()}${L('Linked assets')}${fAssets()}`;
 }
 function zeichneFenster() { const b = g('mmBody'); if (b) b.innerHTML = koerper(); }
 function mmF(f, v) {
@@ -280,8 +338,9 @@ function mmSpeichern() {
     reihe.forEach((x, i) => { if (x.id === r.id) { r.o = i + 1; marktMap[r.id] = r; } else if (x.o !== i + 1) marktMap[x.id] = Object.assign({}, x, { o: i + 1, t: jetzt }); });
     H.save();
   } catch (x) { alert('The point could not be saved: ' + (x && x.message || x)); return; }
-  H.guardArm('mMarkt'); H.closeM('mMarkt'); _E = null; neu();
+  fokusWeg(); H.guardArm('mMarkt'); H.closeM('mMarkt'); _E = null; _kal = null; neu();
 }
+function fokusWeg() { try { const a = document.activeElement; if (a && a.blur && a.closest && a.closest('#mMarkt')) a.blur(); } catch (x) { } }
 function mmLoeschen() {
   const x = _E && marktMap[_E.id]; if (!x || x.del) return;
   if (!confirm(`Delete "${x.ti}"? It goes to the Trash.`)) return;
@@ -292,7 +351,7 @@ function mmLoeschen() {
     marktMap[x.id] = { id: x.id, del: jetzt, t: jetzt };
     H.save();
   } catch (z) { alert('The point could not be deleted: ' + (z && z.message || z)); return; }
-  H.guardArm('mMarkt'); H.closeM('mMarkt'); _E = null; neu();
+  fokusWeg(); H.guardArm('mMarkt'); H.closeM('mMarkt'); _E = null; _kal = null; neu();
 }
 
 export const MM_WINDOW = { mmSpeichern };
@@ -306,5 +365,5 @@ export function mmAusThema(k, x) {
   return r ? id : null;
 }
 export function mmNeuZeichnen() { neu(); }
-export { ngGeh };
-Object.assign(window, { ngGeh, mmNeu, mmBearbeiten, mmF, mmArt, mmPlatz, mmBul, mmBulNeu, mmBulWeg, mmAsDazu, mmAsWeg, mmSpeichern, mmLoeschen });
+export { ngGeh, scrollVorfahr as ngScrollBox };
+Object.assign(window, { ngGeh, mmKal, mmKalAlle, mmKalCcy, mmKalZu, mmKalWahl, mmNeu, mmBearbeiten, mmF, mmArt, mmPlatz, mmBul, mmBulNeu, mmBulWeg, mmAsDazu, mmAsWeg, mmSpeichern, mmLoeschen });

@@ -24380,3 +24380,43 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Gemessen:** 1024×768 und 1180×820 Baum = Events-Kasten 210–522 px; 820×1180 Events darunter (540–816); 1366×900 206–518; Handy 390 px ohne waagerechten Überlauf. Logo bei 2 Events 183×116 px, bei 4 Events (36 px frei) aus. Übernahme „Fed“ + Unterthema → Worries Platz 8 mit Stichpunkt *Inflation hot and rising*, Asset USD, Karte angesprungen.
 - **Wächter `check/marktmap.js`** um F (Rot/neutral/Kartentitel), H (keine Zahlen, Kasten gleich hoch, Logo) und I (Übernahme) erweitert. Gegenprobe `--gegenprobe-zahl` → H rot (10 Zahlen).
 
+### 2026-12-11 — Market map: Logo, Countdown, Kalender-Auswahl, Einrückung, Scroll; Dauerregel „Klick daneben schließt nur“ (VERSION-CHECK-882)
+
+- **Nutzer:** *„das Logo rechts im Newsfeld kleiner … wenn man dann das Datum da angibt … Countdown wie bei den Indikatoren … wenn ich teilweise Buttons klicke, dann öffnen sich erst später Fenster … ganz komische Einrückungen bei den Stichpunkten … Vorschläge zu Stichpunkten“* + *„immer wenn man irgendwas hinzugefügt hat … scrollt das auf einmal ganz nach oben“* + *„neue Regel für die komplette Webseite … ausserhalb des Fensters … nur … dass sich das Fenster schließt“* + *„bei Upcoming Events … einen Button, mit dem man den Kalender öffnen kann … erst nach dem Asset filtern … US-Dollar automatisch … andere Währungen … Andere Assets kann man nicht auswählen“*.
+- **Einrückung — gemessen:** Pillenbreite war geschätzt (`Zeichen × 0,56 × 12 + 22`), Text zentriert → linke Luft 9–27 px je Titel („Yields pricing in a recession“ 27 px, „Consumer spending“ 9 px). **Fix an der Wurzel:** Breite per Canvas `measureText` in der echten Schrift, überall 12/12 px; Neuzeichnen nach `document.fonts.ready`. Asset-Spalte ebenfalls gemessen.
+- **Scroll — gemessen (Chromium 1180×820):** Speichern einer Karte unten 216 → 180 px. Ursache: `#ngMap` wurde leer eingesetzt und erst danach gezeichnet; das Lesen von `clientWidth` erzwang ein Layout mit geschrumpfter Seite → Scroll-Lage gekappt. **Fix:** Baum steht gleich im HTML (zuletzt gemessene Breite), `neu()`/`renderThemen()` halten die Scroll-Lage zusätzlich fest, Fokus im Fenster wird vor dem Schließen gelöst. Danach 258/258/258 px. Den Sprung „ganz nach oben“ auf dem iPad konnte ich in Chromium nicht herstellen (kein WebKit hier) — Wirkung auf dem iPad offen.
+- **Verzögerung beim Öffnen — gemessen:** Tipp → Handler 2 ms, sichtbar 4 ms (Karte, Event, + Driver, + Event). Nicht reproduziert. Kandidat: Regel 773 „Karten scrollen erst nach einem Klick“ — der erste Tipp in einer scrollbaren Liste (.ab-nt-list, .calp, .hl-list …) wird geschluckt, erst der zweite öffnet. Rückfrage an den Nutzer.
+- **Klick daneben — gemessen:** Fenster offen + Tipp auf eine Leiste: Fenster zu UND Tipp wirkte (743 so gewollt); 13 Ausklapp-Fenster/Menüs (Bias-, Sentiment-, Legenden-Picker, Data-Auswahlen, Menüs, Stapel-Panel) schlossen auf `pointerdown` und ließen den `click` durch. **Fix:** ein Baustein `klickSchlucken()`, Rücksetzer bei jedem `pointerdown`. Wächter `check/danebenzu.js` (Gegenprobe → rot), `check/fensterrahmen.js` C umgedreht.
+- **Countdown + Logo:** `countdownHtml` am Event (≤ 7 Tage `--due`), Logo höchstens 132 px (vorher 183 px).
+- **From calendar:** USD vorgewählt, 8 Währungen, High (Standard) | All — gemessen USD 246 Termine gesamt, davon 48 High.
+
+### 2026-12-11 — Logo unten wie jede Karte; Dauerregel „ein Muster“ (VERSION-CHECK-883)
+
+- **Nutzer:** *„So wie bei allen anderen Karten soll es auch so sein, dass das Logo unten auf der Karte steht. Alles auf der Webseite, das schon einmal da ist, soll am besten, wenn man es das nächste Mal sieht, immer gleich sein. Also es soll ein Muster vorhanden sein.“*
+- **Gemessen (Chromium, ein Event im Kasten):** *Upcoming events* 1180 px: Logo 115 px, **69 px unter der Liste / 74 px über dem Rand = mittig**; 1920 px: 85/91 px. Standard-Karten (`.dw`, `lgKarte`): **25–34 px über dem Rand = unten**.
+- **Ursache:** zwei eigene Logo-Bausteine neben dem Standard — `.ng-evt-logo` (881, mittig, ≤ 132 px) und `.pk-leer-logo` (865, leerer Price-Tag, mittig, 88 %).
+- **Fix an der Wurzel:** beide Bausteine + CSS entfernt, `.ng-evt` und `.pk-leer-tag` in `LG_KARTEN` → `lgKarte` setzt das Logo (unten mittig, 60 % der freien Höhe, ≤ 42 % Breite/170 px, ab 84 px frei). `lgFreiraum` zählt einen Logo-Kasten in der Karte ganz als Inhalt (sonst zweites Logo in der Price-Karte).
+- **Nachher:** *Upcoming events* 1180 px: 114 px, 16 px über dem Rand, mittig ±0; leerer Price-Tag 390 px: 108 px (vorher 110), 10 px über dem Rand; kein zweites Logo in der Price-Karte (1366/390 px).
+- **Fehlerklasse:** alle `fxLogoSvg(`-Aufrufe geprüft — übrig nur Ladebildschirm, Lade-Platzhalter (animiert beim Laden), Dashboard-Hero, `lgKarte`.
+- **Wächter:** `check/logo.js` **S** (statisch, `--gegenprobe-s` → rot); **C** prüfte nur die leere „Pinned notes“ — seit 861 trägt sie die drei Notiz-Karten (166 px) und ist nie leer → C war seitdem **rot ohne App-Fehler** (auch auf 881 nachgemessen); jetzt jedes sichtbare Logo der USD-Seite. `check/marktmap.js` H (`--gegenprobe-logo` → rot), `check/preiskarte.js` W.
+- **Dauerregel** als Regel 11 in `CLAUDE.md`.
+
+
+### 2026-12-11 — Notes | Gameplan: grobe Anordnung als Vorschau; Monatsraster-Impact-Fehler aus 878 (VERSION-CHECK-884)
+
+**Nutzer:** *„die Gameplane-Kategorie in die Notes-Kategorie verschiebst … oben einmal hin und her switchen … Zeitleiste … eine Woche … 7 Punkte … Samstag und Sonntag ganz rechts, enger, gräulicher … unter den Punkten Stichpunkte … über den Punkten Kalender-Events … Strich mit der Uhrzeit wie im Kalender … Market Recap … What moved the market … Forex | Metalle | Stocks | Krypto, Lücken bleiben … Risk-On-/Risk-Off-Gruppe … Ranking … Bullish/neutral/bearish … Musst nicht alles direkt umsetzen, erstmal nur die grobe Anordnung“*.
+
+**Vorschau (`js/notesplan.js`, nichts gespeichert, Beispielinhalte):**
+- Umschalter `.zp` **Market map | Gameplan** über `#notizBody`; Gameplan-Seite in der Leiste bleibt bis zum „Ja“.
+- 5 Anordnungen: Ranking oben (Spuren) · links (Stapel) · rechts (Stapel) · schmale Leiste · Zeitleiste zuerst.
+- Zeitleiste: Raster 7 Spalten (Mo–Fr breit, Sa/So schmal + grau), Zeilen Termine / Linie / Punkt / Stichpunkte / *Market recap*; Jetzt-Linie mit Uhrzeit, Vergangenes blass; jede Zelle mit fester `grid-column` (automatische Platzierung erzeugte Zusatzspalten neben der vollbreiten Linie).
+- Klassen-Präfix `ngp-` (`.np` ist schon der Leisten-Eintrag — Kollision zerlegte die Leiste).
+- Recap-Fenster `mNpRecap`: 4 feste Spalten Forex | Metals & energy | Indices & stocks | Crypto, Auswahl = `SB_CATS` + Gruppen Risk-on/Risk-off.
+
+**Fehler aus 878 (Regel 8):** `assetMonthCalHtml` rief `evs.map(evtImpact)` — `map` reicht den **Index** als `symId` durch → ab dem 2. Termin eines Tages alles Medium. Gemessen USD-Monatsraster: **0 Tage `ih`**, obwohl `evtImpact(e,'USD')` für FOMC/CPI `high` liefert. Wurzel: Aufruf auf `ev=>evtImpact(ev,c.id)`; `evtImpact` ignoriert jetzt jedes nicht-String-`symId`. Klasse gesucht: alle `evtImpact`-Aufrufe (`grep`) — nur diese Stelle reichte die Funktion direkt an `map`. Wächter `impactscore` B: High als **dritter** Termin des Tages muss `ih` geben; Gegenprobe mit altem Code rot (*Klasse "abc-d hm im" statt ih*).
+
+**Offen / falsch berichtet in 878:** Medium ist **grau** (`--amber` = #55617A, gemessen `color(srgb .333 .380 .478 / .2)`), High = `--due` (Orange-Braun #B45309) — nicht Orange/Rot wie gewünscht. Farbentscheidung liegt beim Nutzer.
+
+**Wächter auf `main` rot, nicht durch diese Änderung (mit `git stash` belegt):**
+- `gpzeit` I: Test legte die Notiz auf den ersten künftigen High-Termin — seit 878 *Services NZ PSI*, **So 21:30 UTC**; die 9 Designs zeigen Mo–Fr → `bl:0`. Test nimmt jetzt Werktage; die Sonntags-Lücke bleibt im alten Gameplan bekannt (neue Zeitleiste hat Sa/So).
+- `ueberlappung` C 390 px: *„09:00“ x „08:30 CHF 3“* — Stapel an der Stelle gemessen: `SPAN 09:00` → `.gzk-zahlen` (klebende Achse, **deckend weiß**) → Chip. Der Chip ist quer unter die Achse gescrollt, **unsichtbar**. Wächter misst jetzt per `elementsFromPoint`, ob beide Texte an der Schnittmitte sichtbar sind (Vorfahren nur durchsichtig übersprungen, `.ov` und Sperrbildschirm ausgenommen); `--gegenprobe` weiter rot.
