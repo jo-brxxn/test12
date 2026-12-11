@@ -24437,3 +24437,11 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Terminliste über den Punkten → ein Knopf je Tag (**N releases**; Sa/So schmal, nur Zahl). Zählt mit denselben Filtern wie das Fenster.
 - Fenster `mNpTag`: `calTableHtml` wie die Kalenderseite (Jetzt-Linie, Vergangenes blass, Glocke), ‹ › Tag vor/zurück, Filter **Währung** + **High-impact only** = dieselben synchronisierten Einstellungen wie die Kalenderseite (Regel 11).
 - Auf Nutzer-Ansage erst gepusht, Wächter danach.
+
+### 2026-12-11 — Hintergrund zum Ausprobieren, 10 Optionen in Settings (VERSION-CHECK-887)
+- **Nutzer:** *„Schau dir mal diese aktuelle Hintergrundfarbe an. Ich möchte, dass sie nicht so langweilig und komplett konstant in der gleichen Farbe ist … in der Farbe mehr Bewegung“* → 5 Vorschläge als Bilder → *„Bau alle Varianten in die App ein sodass ich sie ausprobieren kann und mach noch extremere Optionen und mach eine rote und eine dunkelblaue Option“*
+- **Neu:** Settings › Appearance › *Background* (`.zp`, `#hgWahl`): Current · Mist · Dawn · Aurora · Paper · Tide · **Vivid** (kräftige Wolken) · **Storm** (kräftig + Drift 16 s) · **Red** · **Navy**. Nur heller Modus. Tide/Storm = feste Ebene `body::before`, nur `transform` (docs/performance.md), steht bei *reduzierter Bewegung* und bei ausgeschalteter Interface-Animation
+- **Sync:** `appHg` wie `fxTheme` (Push, Export, Import, Pull mit `prefPending`), Frueh-Weiche setzt `data-hg` vor dem ersten Bild
+- **Messung Rot/Navy (alle Seiten der Leiste + Asset, 1180 px):** dunkler Text direkt auf dem Grund — Reiter `.km-tab` (Trends, Sentiment, Data), COT-Countdown/-Meta, Trade-journal-Monat + Hinweis *Only on this device* (2,08:1 auf Navy, 1,44:1 auf Rot), „older than usual“ in Amber 1,93:1 → helle Texte für Rot/Navy (≥ 4,5:1)
+- ⚠ Konflikt mit Bestandsregeln: 2026-10-24 wurde eine Hintergrund-Auswahl auf Wunsch gelöscht; *Red* widerspricht „Rot nur bearish/Warnung“ — bewusst nur als Ausprobier-Option, nach der Wahl werden die übrigen entfernt
+- **Wächter:** `check/hintergrund.js` (S Sync + Listen gleich + CSS je Id, A Auswahl, B Kontrast auf Rot/Navy); Gegenprobe ohne helle Texte → B rot

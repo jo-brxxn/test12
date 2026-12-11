@@ -22,6 +22,9 @@
   /* Hintergrund-Auswahl entfernt 2026-10-24 ("background soll immer bei
      current sein") - der gemerkte Wert wird geloescht. */
   localStorage.removeItem('fxpro_bg');
+  /* Hintergrund zum Ausprobieren (887) - dieselbe Liste wie HG_LISTE in js/main.js */
+  var hg=localStorage.getItem('fxpro_hg'),HG={mist:1,dawn:1,aurora:1,paper:1,tide:1,vivid:1,storm:1,red:1,navy:1};
+  if(hg&&HG[hg])document.documentElement.setAttribute('data-hg',hg);else if(hg)localStorage.removeItem('fxpro_hg');
   /* Style-Menue entfernt 2026-11-16 (Wahl: Hintergrund wie bisher, Karten Crisp fest). */
   localStorage.removeItem('fxpro_stil_hg');localStorage.removeItem('fxpro_stil_el');
   localStorage.removeItem('fxpro_hell_vorschau');
@@ -236,6 +239,35 @@ html{height:100%;overflow:hidden;overscroll-behavior:none}
    verspielt aussieht"). Waechter: check/tabellenfest.js, check/federn.js. */
 *{overscroll-behavior:none}
 body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,39,70,.035),transparent 260px);background-size:cover;background-position:center center;background-repeat:no-repeat;background-color:var(--bg0);background-blend-mode:normal;color:var(--t0);height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;display:flex;flex-direction:column;font-weight:400;line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+/* ══ Hintergrund zum Ausprobieren (887). Nutzer 2026-12-11: "nicht so langweilig und komplett konstant in der gleichen
+   Farbe ... in der Farbe mehr Bewegung" -> "Bau alle Varianten in die App ein ... noch extremere Optionen ... eine rote
+   und eine dunkelblaue Option". Nur hell (Midnight unveraendert). Wahl: Settings > Appearance > Background (Sync appHg).
+   Bewegung (Tide, Storm) nur als transform einer festen Ebene (docs/performance.md), aus bei reduzierter Bewegung. ══ */
+html[data-hg]:not([data-fx-theme]) body{background-image:none}
+html[data-hg="mist"]:not([data-fx-theme]) body{background-color:#E3EBF5;background-image:radial-gradient(60% 55% at 12% 8%,rgba(120,150,220,.32),transparent 70%),radial-gradient(55% 60% at 92% 30%,rgba(165,150,225,.24),transparent 70%),radial-gradient(70% 60% at 55% 105%,rgba(110,175,205,.26),transparent 70%)}
+html[data-hg="dawn"]:not([data-fx-theme]) body{background-color:#E6ECF6;background-image:radial-gradient(50% 45% at 85% 0%,rgba(255,255,255,.75),transparent 70%),linear-gradient(135deg,#DCE6F5 0%,#E9E6F6 45%,#DDEBF3 100%)}
+html[data-hg="aurora"]:not([data-fx-theme]) body{background-color:#E1E9F5;background-image:radial-gradient(45% 50% at 20% 20%,rgba(70,110,210,.30),transparent 72%),radial-gradient(40% 45% at 80% 75%,rgba(60,170,170,.22),transparent 72%),radial-gradient(50% 40% at 75% 10%,rgba(140,110,220,.20),transparent 72%),radial-gradient(45% 45% at 15% 90%,rgba(90,140,220,.18),transparent 72%)}
+html[data-hg="paper"]:not([data-fx-theme]) body{background-color:#E3EBF5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(70% 60% at 10% 0%,rgba(120,150,220,.22),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(140,130,215,.18),transparent 70%)}
+html[data-hg="vivid"]:not([data-fx-theme]) body{background-color:#D5E0F3;background-image:radial-gradient(45% 50% at 15% 15%,rgba(40,90,230,.55),transparent 72%),radial-gradient(45% 50% at 85% 25%,rgba(150,80,235,.45),transparent 72%),radial-gradient(50% 50% at 70% 95%,rgba(20,170,170,.45),transparent 72%),radial-gradient(40% 40% at 10% 95%,rgba(60,130,240,.40),transparent 72%)}
+html[data-hg="red"]:not([data-fx-theme]) body{background-color:#6E0F1C;background-image:radial-gradient(55% 55% at 15% 10%,rgba(214,52,72,.75),transparent 72%),radial-gradient(50% 55% at 90% 30%,rgba(160,20,60,.70),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(235,90,70,.55),transparent 72%)}
+html[data-hg="navy"]:not([data-fx-theme]) body{background-color:#0D1A33;background-image:radial-gradient(55% 55% at 15% 10%,rgba(45,90,190,.65),transparent 72%),radial-gradient(50% 55% at 90% 35%,rgba(70,60,170,.50),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(30,120,170,.45),transparent 72%)}
+html[data-hg="tide"]:not([data-fx-theme]) body,html[data-hg="storm"]:not([data-fx-theme]) body{background-color:#E3EBF5}
+html[data-hg="storm"]:not([data-fx-theme]) body{background-color:#D3DEF2}
+html[data-hg="tide"]:not([data-fx-theme]) body::before,html[data-hg="storm"]:not([data-fx-theme]) body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;will-change:transform;
+  background:radial-gradient(35% 35% at 25% 25%,rgba(120,150,220,.34),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(165,150,225,.26),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(110,175,205,.28),transparent 70%);animation:hgTide 40s ease-in-out infinite alternate}
+html[data-hg="storm"]:not([data-fx-theme]) body::before{background:radial-gradient(35% 35% at 25% 25%,rgba(40,90,230,.55),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(150,80,235,.45),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(20,170,170,.45),transparent 70%);animation:hgStorm 16s ease-in-out infinite alternate}
+@keyframes hgTide{to{transform:translate3d(6%,-4%,0) rotate(8deg) scale(1.08)}}
+@keyframes hgStorm{0%{transform:none}50%{transform:translate3d(-8%,6%,0) rotate(-14deg) scale(1.15)}100%{transform:translate3d(9%,-5%,0) rotate(16deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){html[data-hg] body::before{animation:none!important}}
+body.no-ui-anim::before{animation-play-state:paused!important}
+/* Rot/Dunkelblau: Text, der direkt auf dem Hintergrund steht, wird hell (gemessen 887 auf allen Seiten der Leiste:
+   Reiter .km-tab, COT-Countdown/-Meta, Trade-journal-Monat; Waechter check/hintergrund.js) */
+:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab,.cot-cd-lbl,.cot-cd,.cot-meta,.tj-monat,.tj-cloud){color:rgba(255,255,255,.78)}
+:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.cot-cd-lbl,.cot-cd,.cot-meta,.tj-cloud) :is(b,i,span):not([style*="--amber"]){color:inherit}
+:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .cot-meta b[style*="--amber"]{color:#FFD08A!important}
+:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab.on,.cot-cd b,.cot-meta b,.tj-monat){color:#fff}
+:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .km-tab.on{border-bottom-color:#fff}
+.set-hg{flex-wrap:wrap}.set-hg .seg3.zp{flex-wrap:wrap}
 /* Frueherer Nutzer-Wunsch war "ueberall Arial" - umgesetzt als globales
    !important. Das hat allerdings ALLE 200 Monospace-Deklarationen der App
    mit ueberschrieben, die Zahlen waren dadurch nie dicktengleich.
@@ -9025,11 +9057,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-886 - Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-887 - Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-886</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-887</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9929,6 +9961,12 @@ window.fxLogoSvg=function(art){
         <div class="set-row">
           <span class="set-row-txt">Dark mode<span class="set-row-sub"><b>On</b>: Midnight Term · <b>Off</b>: Terminal Pro</span></span>
           <label class="tgl"><input type="checkbox" id="fxThemeToggleBtn" onchange="toggleFxTheme()"><span class="tgl-track"></span></label>
+        </div>
+        <!-- Nutzer 2026-12-11 (887): "Bau alle Varianten in die App ein sodass ich sie ausprobieren kann" - Hintergrund
+             zum Ausprobieren, nur im hellen Modus. Knoepfe baut hgKnoepfe() aus HG_LISTE (js/main.js). -->
+        <div class="set-row set-hg">
+          <span class="set-row-txt">Background<span class="set-row-sub">light mode only · <i>Tide</i> and <i>Storm</i> drift slowly</span></span>
+          <div class="seg3 zp" id="hgWahl" role="radiogroup" aria-label="Background"></div>
         </div>
         <div class="set-sec">Animation</div>
         <!-- 2026-11-29: Zeile "Asset symbols" entfernt - Asset-Symbole bewegen sich nicht mehr (Nutzer: Wehen + Schimmer weg). -->
