@@ -24446,7 +24446,27 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - ⚠ Konflikt mit Bestandsregeln: 2026-10-24 wurde eine Hintergrund-Auswahl auf Wunsch gelöscht; *Red* widerspricht „Rot nur bearish/Warnung“ — bewusst nur als Ausprobier-Option, nach der Wahl werden die übrigen entfernt
 - **Wächter:** `check/hintergrund.js` (S Sync + Listen gleich + CSS je Id, A Auswahl, B Kontrast auf Rot/Navy); Gegenprobe ohne helle Texte → B rot
 
-### 2026-12-11 — Notes | Gameplan live (Layout 1), Impact-Farben, gleitende Leisten-Markierung, Watchlist in Insights, neue Arbeitsregel (VERSION-CHECK-890)
+### 2026-12-11 — Preischart: Notizen-Layout 4 fest, Kästen über/unter dem Chart (VERSION-CHECK-888)
+- **Nutzer:** *„die aktuelle Variante … final umgesetzt … die ganzen Marker … sollen komplett über dem Chart stehen und komplett unter dem Chart bei den Bearish-Sachen“*.
+- `js/grosschart.js`: Schalter *Notes layout*, Varianten 1/2/3/5, Ziehen und Liste entfernt; Kästen in Bändern `.gc-bo` (bullish/neutral, Paar: Basis) und `.gc-bu` (bearish, Paar: Quote) außerhalb der Kerzenfläche, Nummern-Kreise im Chart; Tipp auf einen Kasten öffnet die Notiz.
+- Gemessen (USD-Fenster 1280 px): `gc-bo` 133–193, Fläche 201–719, `gc-bu` 727–787, 7 Kästen + 7 Kreise, keine JS-Fehler.
+- Hintergründe 887 auch im Dark mode (abgedunkelt); Umschalter in der Kopfzeile.
+- Nach dem Push rot und behoben: `grosschart`/`charts`/`notizlayout`/`chartmarker` (warteten auf das alte `.gc-nt`/`gcLayout`), `hintergrund` (suchte `#hgWahl`), `ueberlappung` 1194 px (Kopf breiter → Suchtext unter „Saved“) → Name des Knopfs < 1300 px ausgeblendet.
+
+### 2026-12-11 — Farben zum Ausprobieren: 30 Hintergründe + je 30 Kartenfarben Light/Dark, Zahlenleiste (VERSION-CHECK-889)
+- **Nutzer:** *„ich finde tatsächlich die rote Farbe sehr gut … mach da 30 Varianten hin, alle mit starken Farben … eine zweite Auswahl, die nur im Light Mode verwendbar ist, auch mit 30 Varianten … helle Farben … das gleiche auch für den Dark Mode, nur mit dunklen Farben … wenn ich wechsle, dann wechseln auch die Varianten“*, Auswahl *„einfach auf 1, 2, 3 … drücken“*.
+- Knopf *Colors* in der Kopfzeile öffnet die Leiste `#hgLeiste` ganz oben (deckt den Kopf ab, wie gewünscht): Zeile **Background** 0–30, Zeile **Cards · Light** bzw. **Cards · Dark** 0–30 (je `.zp`, Farbpunkt + Zahl, Name im Tooltip). 0 = bisheriger Stand. Die 887-Hintergründe sind ersetzt; Rot = Nr. 1 *Crimson*, Navy = Nr. 2 (alte Werte werden umgeschrieben).
+- Eine Liste: `window.HG_PAL` in der Frueh-Weiche (`<head>`), setzt `--hg0/1/2` bzw. `--hgkl`/`--hgkd` am `<html>` vor dem ersten Bild. Karten = `--card`/`--bg2` nur im jeweiligen Modus. Dark mode = Hintergrund abgedunkelt.
+- **Messung Kontrast (alle Seiten + Asset, Grund + Akzente schlechtester Fall):** mit Weiß 78 % fielen 19 von 30 durch (Crimson 4,25:1, Teal 3,29:1) → Text direkt auf dem Grund Weiß 92 %, Warn-Amber `#FFE6BA`, die hellsten Akzente (Teal, Aurora, Lagoon, Emerald, Jungle, Burnt orange, Sunset, Copper, Black gold) abgedunkelt → alle 30 ≥ 4,5:1 (nachgereicht als VERSION-CHECK-890). Textstufen auf allen 60 Kartenfarben ≥ 4,5:1.
+- ⚠ Kräftiges Rot als Seitengrund widerspricht „Rot nur bearish/Warnung“ — bewusst nur Ausprobier-Auswahl; nach der Wahl die Leiste wieder entfernen.
+- Wächter `check/hintergrund.js` neu (S/A/B/C), Gegenprobe ohne helle Texte → B rot.
+
+### 2026-12-11 — Farben: neue Light-Kartenpalette + Schalter „Swap rows“ (VERSION-CHECK-891)
+- **Nutzer:** *„bei dem Cards-Light-Hintergrund dachte ich … hellgrün oder ein hellblau … auch ruhig ein paar Farben, die kräftiger sind … mehr Abwechslung“* + *„erst die obere Leiste den Hintergrund … die untere die Kartenhintergründe und dann ein Schalter, dass man das switchen kann“*.
+- `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
+- Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
+- Wächter `hintergrund` A um den Tausch erweitert.
+### 2026-12-11 — Notes | Gameplan live (Layout 1), Impact-Farben, gleitende Leisten-Markierung, Watchlist in Insights, neue Arbeitsregel (VERSION-CHECK-892)
 **Nutzer:** *„Nimm Layout 1 und mach metals zu commodeties und die Kalender Farben so wie du gesagt hast“* · *„Links in der Leiste … mit diesem 4 Eck markiert das soll jetzt animiert sein … das es sich dann dahin bewegt“* · *„Mach Watchlist und den gameplan in die insights. Und mach eine neue Regel … umsetzen und direkt pushen danach erst die Checks“*.
 - **Notes | Gameplan** (`js/notesplan.js`): Varianten-Leiste weg, Layout 1 fest (Ranking oben, Zeitleiste darunter). Neues Sync-Feld **`gplan`** `{r,p,g}` je Eintrag mit Stempel + Lösch-Marker (`gplVereinen`), in `snap()`, Laden, Import-Pfad, `neueFelderBehalten`.
   - Ranking: alle 8 Währungen fest (nicht entfernbar), weitere Assets über **+ Asset**; Tipp → Fenster mit `.zp` Bullish/Neutral/Bearish, am PC auch Ziehen.

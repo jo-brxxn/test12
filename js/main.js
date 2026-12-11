@@ -28217,9 +28217,15 @@ function hgLeisteHtml(){
       +'<button type="button" class="'+(w===0?'on':'')+'" onclick="setHgArt(\''+art+'\',0)" title="Current">0</button>'
       +L.map((c,i)=>'<button type="button" class="'+(w===i+1?'on':'')+'" onclick="setHgArt(\''+art+'\','+(i+1)+')" title="'+c[0]+'"><i style="background:'+(art==='bg'?'linear-gradient(135deg,'+c[2]+','+c[1]+')':c[1])+'"></i>'+(i+1)+'</button>').join('')
       +'</div></div>';};
-  return zeile('bg','Background')+zeile(ka,dunkel?'Cards · Dark':'Cards · Light')
+  const z1=zeile('bg','Background'),z2=zeile(ka,dunkel?'Cards · Dark':'Cards · Light');
+  return (hgTausch?z2+z1:z1+z2)
+    +'<button type="button" class="btn hg-tausch'+(hgTausch?' on':'')+'" onclick="hgTauschen()" title="Swap rows" aria-label="Swap rows" aria-pressed="'+hgTausch+'"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button>'
     +'<button type="button" class="btn hg-zu" onclick="hgLeiste(false)" title="Close" aria-label="Close"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 }
+// Nutzer 2026-12-11 (890): "erst die obere Leiste den Hintergrund ... die untere die Kartenhintergründe und dann ein
+// Schalter, dass man das switchen kann". Nur Ansicht (welche Zeile oben steht) - bewusst nicht gespeichert/synchronisiert.
+let hgTausch=false;
+function hgTauschen(){hgTausch=!hgTausch;const el=document.getElementById('hgLeiste');if(el&&!el.hidden)el.innerHTML=hgLeisteHtml();}
 function hgLeiste(auf){
   const el=document.getElementById('hgLeiste');if(!el)return;
   const zeigen=auf===undefined?el.hidden:!!auf;
@@ -29429,7 +29435,7 @@ Object.assign(window,{renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npReca
   // ⚠ toggleFxTheme haengt am onchange des Dark-mode-Schalters - ohne diese
   // Zeile wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   toggleFxTheme,updFxThemeToggleBtn,applyFxTheme,normFxTheme,FX_THEMES,
-  setHg,setHgArt,applyHg,HG_PAL,hgWeiter,hgLeiste,
+  setHg,setHgArt,applyHg,HG_PAL,hgWeiter,hgLeiste,hgTauschen,
   // ⚠ Alle fuenf haengen an onclick/oninput im Modal-HTML - fehlt eine,
   // wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   pinHist,pinHistAuf,pinHistLoeschen,
