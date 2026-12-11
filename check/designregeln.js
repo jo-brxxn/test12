@@ -22,8 +22,9 @@
 //      Nachbarn), und KEIN Bedienelement verliert seine sichtbare Flaeche an
 //      ein anderes (Klick-Stichproben per elementFromPoint)
 //   G) "gewaehlt/aktiv" = --ui-act (Navy), nie das Bias-Blau
-//   H) Rot nur bearish/Warnung: "heute", Jetzt-Linie, Impact HIGH, aktiver
-//      Filter, ruhiges Leit-Regime und dessen Haken sind nicht rot
+//   H) Rot nur bearish/Warnung: "heute", Jetzt-Linie, aktiver Filter, ruhiges Leit-Regime und
+//      dessen Haken sind nicht rot. Ausnahme seit 890 (Nutzerwahl, docs/design-system.md): Impact HIGH
+//      IST rot (--imp-h) - geprueft wird dort nur noch, dass die HIGH-Kennzeichnung sichtbar ist.
 //   I) der Schalter im Asset-Kopf traegt KEINE sichtbare Beschriftung mehr
 //      (Nutzer 2026-10-06: "entfern die Beschriftung Summary bei dem
 //      Umschalter oben" - nimmt D8 vom 2026-10-04 zurueck), heisst fuer
@@ -73,7 +74,7 @@ const GP_CSS = [
   '.cmp-quick{height:23px!important}',                                  // E
   '.cmp-chip::after{inset:-30px!important}',                            // F
   ':root{--ui-act:#0B5FCC!important;--ui-act-rgb:11,95,204!important}', // G
-  '.cal-imp.ih{color:var(--red)!important}',                            // H
+  '.cal-day-hdr.today{color:var(--red)!important}',                     // H ("heute" rot)
   '.dmeta-ctrl-sw::before{content:"Summaries"}',                        // I (Wort wieder sichtbar)
   '@media (hover:none){.cal-row-del{opacity:.2!important}}',             // J (Kalender-× auf Touch blass wie vor 590)
   '.rank-div>.rank-bar.neg,.rank-div>.mx-rank-bar.neg{left:50%!important;right:auto!important}', // K (negativ nach rechts)
@@ -200,7 +201,7 @@ const ruhe = (p, z) => p.waitForTimeout(String(z).startsWith('A:') ? 1000 : 350)
     const rot = farbe('var(--red)'), out = [];
     const pruef = (sel, eig, was) => { const e = [...document.querySelectorAll(sel)].find(x => x.offsetParent); if (!e) return; const c = getComputedStyle(e)[eig]; if (c.includes(rot.slice(4, -1))) out.push(`${was} ist rot (${sel})`); };
     pruef('.cal-day-hdr.today', 'color', '"heute"-Kopf'); pruef('.cal-now-time', 'backgroundColor', 'Jetzt-Linie'); pruef('.cal-now-rule', 'backgroundColor', 'Jetzt-Linie');
-    pruef('.cal-imp.ih', 'color', 'Impact HIGH'); pruef('#pgCal .btn.active', 'backgroundColor', 'aktiver Filter');
+    pruef('#pgCal .btn.active', 'backgroundColor', 'aktiver Filter');   // Impact HIGH ist seit 890 gewollt rot (--imp-h)
     // das "!" an "Today" (countdownHtml) - Probe-Element, falls heute nichts ansteht
     const pr = document.createElement('span'); pr.className = 'cd-heute'; pr.textContent = '!'; document.body.appendChild(pr);
     if (getComputedStyle(pr).color.includes(rot.slice(4, -1))) out.push('"!" an "Today" ist rot (.cd-heute)'); pr.remove();
