@@ -24466,8 +24466,21 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
 - Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
 - Wächter `hintergrund` A um den Tausch erweitert.
+### 2026-12-11 — Notes | Gameplan live (Layout 1), Impact-Farben, gleitende Leisten-Markierung, Watchlist in Insights, neue Arbeitsregel (VERSION-CHECK-892)
+**Nutzer:** *„Nimm Layout 1 und mach metals zu commodeties und die Kalender Farben so wie du gesagt hast“* · *„Links in der Leiste … mit diesem 4 Eck markiert das soll jetzt animiert sein … das es sich dann dahin bewegt“* · *„Mach Watchlist und den gameplan in die insights. Und mach eine neue Regel … umsetzen und direkt pushen danach erst die Checks“*.
+- **Notes | Gameplan** (`js/notesplan.js`): Varianten-Leiste weg, Layout 1 fest (Ranking oben, Zeitleiste darunter). Neues Sync-Feld **`gplan`** `{r,p,g}` je Eintrag mit Stempel + Lösch-Marker (`gplVereinen`), in `snap()`, Laden, Import-Pfad, `neueFelderBehalten`.
+  - Ranking: alle 8 Währungen fest (nicht entfernbar), weitere Assets über **+ Asset**; Tipp → Fenster mit `.zp` Bullish/Neutral/Bearish, am PC auch Ziehen.
+  - Market recap: Punkte je Tag (Text, Assets, Löschen), Spalten **Forex (FX + Yields) | Commodities (Metals + Energy) | Indices & stocks | Crypto**, Lücken bleiben.
+  - Auswahl-Fenster `mNpPick`: Filter in denselben 4 Spalten, rechts Gruppen; Gruppe = **ergänzen**, Edit/Neu/Löschen, Gruppen-Bearbeitung kehrt zur vorherigen Auswahl zurück (Stapel).
+  - Chart-Marker: `gcHelfer.resNotes` hängt `npRecapNotizen()` an (id `rc:<punkt>:<asset>`), Tipp → Recap des Tages. Gemessen GOLD 5 → 6 Marker.
+  - Leiste: `gameplan` aus `TAB_ORDER` (Seite bleibt intern erreichbar, Liste über **Gameplans** in der Zeitleiste). `check/gameplan.js` A umgedreht.
+- **Impact-Farben**: neue Tokens `--imp-h` (= `--red`) / `--imp-m` (= `--due`), Block am Ende des letzten `<style>` für Monatsraster, Kalenderzeilen, Agenda, Dashboard-Punkte, `.dx-imp`. `--amber` bleibt grau. Ausnahme von Regel H in `docs/design-system.md`.
+- **Gleitende Markierung**: `.np-marker` + `leisteMarker()` (transform/width/height, 0,32 s). Erster Versuch falsch gemessen: Leiste war `position:static` → `offsetTop` gegen `<body>` (Marker bei **1628 px** statt 689). Dann gab meine Regel `#navSidebar>.np-sub-wrap{position:relative}` den Stapel-Flyouts (eigentlich `position:fixed`) Fluss-Höhe → Leiste scrollte um **1698 px**. Behoben: Leiste relativ, nur `.np` angehoben. Gemessen danach 64 → 219 → 350 → 414 → 440 px in 250 ms.
+- **Watchlist in Insights**: Default-Stapel + Nachzug beim Laden/Pull/Import wie `econ`. *Gameplan* bleibt in Notes (Widerspruch zur Anweisung von 2026-12-11 früher am Tag — gemeldet).
+- **Neue Arbeitsregel** (CLAUDE.md Regel 2/5, `docs/workflow.md`): umsetzen → kurzer Funktionstest → pushen → Wächter → beheben.
+- Neuer Wächter `check/notesplan.js` (A–H), Gegenprobe (Gruppe ersetzt) rot.
 
-### 2026-12-11 — Bedienleisten abgegrenzt: eigener Grund + Trennlinie (VERSION-CHECK-892)
+### 2026-12-11 — Bedienleisten abgegrenzt: eigener Grund + Trennlinie (VERSION-CHECK-893)
 
 - **Nutzer** (Foto Chart-Fenster, Kopfleiste umkreist): *„Mach die Leiste abgegrenzt mehr deutlich … Da steht kein Inhalt drin … Finde, wo das überall auch noch so ist … berichte mir von den Stellen“* → Vorschau mit 3 Varianten → *„Option 1 weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“*.
 - **Gemessen vorher:** Kopf im Chart-Fenster = Fenstergrund, kein Rand, keine Linie. Das vorhandene Leistenmuster (`.m-btns`) grenzt auch nur mit 1 px Linie ab (gleicher Grund wie das Fenster).
@@ -24476,4 +24489,3 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nachher gemessen (Pixel):** Midnight Leiste rgb(36,45,62) auf Karte rgb(17,26,43) = **+19** je Kanal; hell Fenster-Kopf +21; Fenster-Kopf randlos (1 px = Fensterrahmen).
 - **Wächter** `check/leiste.js` (Gegenprobe → rot). Erster Lauf meldete Midnight fälschlich „ohne Grund (4)“: `color-mix` liefert `color(srgb … / a)` mit Kanälen 0–1 → Parser korrigiert, Gegenprobe weiter rot.
 - **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
-

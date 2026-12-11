@@ -18,7 +18,17 @@ Delegation willen:
   als Standard, Opus nur wenn wirklich komplexes Urteilsvermögen gebraucht
   wird.
 
-## Vor Code-Änderungen erst das OK des Nutzers einholen (Nutzer-Wunsch 2026-07-21)
+## Seit 2026-12-11: umsetzen → pushen → prüfen → beheben (ersetzt den Abschnitt darunter)
+Nutzer: *„mach eine neue Regel wie du arbeiten sollst. Du sollst die Sachen umsetzen und direkt pushen danach erst die
+Checks und wenn was falsch ist dann beheben“*.
+1. Klare Anweisung → ohne Rückfrage umsetzen (nur bei echtem Widerspruch nachfragen, z. B. „Gameplan nach Insights“
+   direkt nachdem er nach Notes gezogen ist).
+2. Kurzer Funktionstest: Seite lädt, betroffene Funktion einmal ausgelöst, keine JS-Fehler.
+3. VERSION-CHECK bumpen, committen, auf den Session-Branch UND `main` pushen.
+4. Danach `node check/all.js --static` + die Wächter der Änderung (`--nur …`).
+5. Rot → beheben, CHANGELOG ergänzen, nachpushen.
+
+## (bis 2026-12-11) Vor Code-Änderungen erst das OK des Nutzers einholen (Nutzer-Wunsch 2026-07-21)
 
 Bei einer neuen Anfrage NICHT sofort in `index.html`/den Workflow-Dateien
 loseditieren. Stattdessen zuerst den geplanten Ansatz MIT KONKRETEN
