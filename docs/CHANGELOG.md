@@ -24401,3 +24401,10 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Wächter:** `check/logo.js` **S** (statisch, `--gegenprobe-s` → rot); **C** prüfte nur die leere „Pinned notes“ — seit 861 trägt sie die drei Notiz-Karten (166 px) und ist nie leer → C war seitdem **rot ohne App-Fehler** (auch auf 881 nachgemessen); jetzt jedes sichtbare Logo der USD-Seite. `check/marktmap.js` H (`--gegenprobe-logo` → rot), `check/preiskarte.js` W.
 - **Dauerregel** als Regel 11 in `CLAUDE.md`.
 
+### 2026-12-11 — Market map: Tailwinds | Headwinds, Wurzel „What drives markets“ (VERSION-CHECK-884)
+
+- **Nutzer:** *„Die Mindmap ist … eher für den S&P 500 und den Nasdaq gedacht“* → *„Ja, mach what drives markets oder what drives the markets … und headwinds and tailwinds.“*
+- Wurzel *What moves markets now* → **What drives markets** (kürzer, ohne „the“ idiomatisch); Äste *Driving/Worries* → **Tailwinds/Headwinds**; Typ-Segment im Fenster **Tailwind | Headwind | Event** (ein Punkt = Einzahl); *Move to Tailwinds | Headwinds*; ⓘ-Text.
+- Nur Beschriftung: Schlüssel `drv`/`wor` bleiben → kein Daten-Umzug, Abgleich unverändert. Farben unverändert (bull/bear/neutral).
+- Stichpunkte und Assets-Vorwahl S&P 500/Nasdaq: noch nicht beauftragt.
+

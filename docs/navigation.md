@@ -1840,11 +1840,11 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 ## Seite Notes — Market map (seit 879, angebunden 880, final 881, Nutzer 2026-12-09/11)
 
 - **Seite = nur die Market map.** Keine Themen-Leiste, kein *New topic*, keine Suche/Filter mehr (881).
-- **Alte Themenkarten** (vor 880 angelegt) stehen nur noch darunter als *Older notes* mit **Move to Driving | Worries**: Titel bleibt, Beschreibung + Unterthemen → Stichpunkte, Assets aller Knoten; das Thema geht in den Papierkorb. Ist keins mehr da, verschwindet der Bereich.
-- **Zwei Äste:** **Driving** = `--bias-bull` · **Worries** = `--bias-bear` (881, vorher negative Kerze) · Wurzel *What moves markets now* = `--bias-neu` (neutral, Nutzer: *„weder bullish noch bearish“*). Wurzel nur, wenn sie in die Breite passt.
+- **Alte Themenkarten** (vor 880 angelegt) stehen nur noch darunter als *Older notes* mit **Move to Tailwinds | Headwinds**: Titel bleibt, Beschreibung + Unterthemen → Stichpunkte, Assets aller Knoten; das Thema geht in den Papierkorb. Ist keins mehr da, verschwindet der Bereich.
+- **Zwei Äste:** **Tailwinds** (bis 883 *Driving*) = `--bias-bull` · **Headwinds** (bis 883 *Worries*) = `--bias-bear` (881, vorher negative Kerze) · Wurzel *What drives markets* (884, vorher *What moves markets now*; Map gedacht für S&P 500/Nasdaq) = `--bias-neu` (neutral, Nutzer: *„weder bullish noch bearish“*). Wurzel nur, wenn sie in die Breite passt.
 - **Ranking:** Gewichtsbalken nach Platz, **ohne Platz-Zahl dahinter** (881). Auf den Karten bleibt die Platz-Nummer.
 - **Assets je Punkt:** eigene Spalte rechts hinter den Balken, in Astfarbe (Variante 4, fest). Handy (senkrechter Baum): Anzahl als Kreis.
-- **Kartentitel** in Astfarbe (Driving blau, Worries rot).
+- **Kartentitel** in Astfarbe (Tailwinds blau, Headwinds rot).
 - **Upcoming events:** rechts, Kasten **so hoch wie der Baum**; freie Fläche = **Standard-Logo unten mittig wie jede Karte** (`lgKarte`, ab 84 px frei; seit 883 — vorher eigener, mittiger Baustein). **Countdown** je Event mit Datum wie bei den Indikatoren (`countdownHtml`, ≤ 7 Tage hervorgehoben). Im Event-Fenster **From calendar**: Währung (USD vorgewählt, nur die 8 FX-Währungen — andere Assets hängen an ihnen), Impact **High** (Standard) | All, Termine ab heute aus `getSymEventsAll`; Tipp übernimmt Titel, Datum, Währung. Platz-Kachel + 5-Stufen-Balken, Datum (*Add a date* / Tag kurz / *Past ·*), Tipp = bearbeiten. Unter 820 px Kartenbreite unter dem Baum.
 - **Am iPad beim Öffnen komplett sichtbar:** gemessen Baum + Events unten 522 px bei 1024×768 und 1180×820.
 - **Pillen** in gemessener Textbreite (Canvas), 12 px Innenabstand (882). **Speichern/Neu/Verschieben halten die Scroll-Lage** (Baum steht gleich im HTML, kein leerer Zwischenstand).

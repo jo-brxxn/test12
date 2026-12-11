@@ -102,7 +102,7 @@ export function renderThemen() {
   ngZeichnen();
   if (sc && Math.abs(sc.scrollTop - top) > 1) sc.scrollTop = top;
 }
-const NG_INFO = ['<b>Driving</b> | what carries the market, place 1 = most important', '<b>Worries</b> | what weighs on it, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Assets</b> | own column after the bars', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
+const NG_INFO = ['<b>Tailwinds</b> | what lifts markets, place 1 = most important', '<b>Headwinds</b> | what weighs on them, same ranking', '<b>Bars</b> | the longer, the higher the place', '<b>Assets</b> | own column after the bars', '<b>Upcoming events</b> | your own ranking of what is coming', '<b>Tap a title</b> | jumps to its card · tap a card or event to edit', '<b>Saved</b> | on every device, deleted points go to the Trash']
 // ── Alte Themenkarten: nur noch einmalig in die Market map uebernehmen (881) ─────────────────────────
 function altHtml(w) {
   return `<div class="th-alt"><div class="th-alt-hd"><b>Older notes</b><span class="ng-gr-n">${w.length}</span><span class="th-alt-s"><i>move each once</i> · then it is gone here</span></div>
@@ -122,7 +122,7 @@ function karteHtml(k) {
       return `<button type="button" class="th-k-z" style="--c:${farbe(c.b)}" onclick="thBearbeiten('${j(c.id)}')"><span class="th-k-dot"></span><span class="th-k-zt"><b>${e(c.ti)}</b>${eineZeile(c.tx)}</span><span class="th-k-zr">${gs ? `<em>+${gs}</em>` : ''}${e(datumKurz(tagVon(c)))}</span></button>`;
     }).join('') || '<div class="th-leer"><i>No subtopics</i></div>'}</div>
     <div class="th-k-f"><span class="th-k-as">${assetChips(as, 6)}</span></div>
-    <div class="th-mv"><span class="th-mv-l">Move to</span><button type="button" class="btn th-mv-b" style="--c:var(--bias-bull)" onclick="thUebernehmen('${j(k.id)}','drv')">Driving</button><button type="button" class="btn th-mv-b" style="--c:var(--bias-bear)" onclick="thUebernehmen('${j(k.id)}','wor')">Worries</button></div>
+    <div class="th-mv"><span class="th-mv-l">Move to</span><button type="button" class="btn th-mv-b" style="--c:var(--bias-bull)" onclick="thUebernehmen('${j(k.id)}','drv')">Tailwinds</button><button type="button" class="btn th-mv-b" style="--c:var(--bias-bear)" onclick="thUebernehmen('${j(k.id)}','wor')">Headwinds</button></div>
   </div>`;
 }
 // Thema -> Market-map-Punkt: Titel bleibt, Beschreibung + Unterthemen werden Stichpunkte, Assets aller Knoten.

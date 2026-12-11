@@ -94,7 +94,8 @@ export function mmZurueck(d) {
 }
 
 // ── Darstellung ───────────────────────────────────────────────────────────────
-const NAME = { drv: 'Driving', wor: 'Worries', evt: 'Upcoming events' };
+// 884 (Nutzer 2026-12-11: "mach what drives markets ... und headwinds and tailwinds") - Map fuer S&P 500/Nasdaq gedacht
+const NAME = { drv: 'Tailwinds', wor: 'Headwinds', evt: 'Upcoming events' };
 // Farben (Nutzer): Driving = Bias-bullish, Worries = Farbe der negativen Kerze (--cndl-dn). Ueber CSS-Variablen,
 // damit die dunkle Vorlage mitdreht (dort ist --cndl-dn hell -> Text dunkel, --ng-wor-ink).
 const FILL = { drv: 'var(--ng-drv)', wor: 'var(--ng-wor)' }, INK = { drv: 'var(--ng-drv-ink)', wor: 'var(--ng-wor-ink)' };
@@ -153,7 +154,7 @@ function baumSvg(W) {
       });
       g += `<rect x="${x1}" y="${hy - 15}" width="${bw}" height="30" rx="8" style="fill:${FILL[k]}"/><text x="${x1 + bw / 2}" y="${hy + 4.5}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:${INK[k]}">${NAME[k]}</text>`;
     });
-    if (mitW) g += `<rect x="0" y="${rootY - 24}" width="${rw}" height="48" rx="12" style="fill:var(--ng-root)"/><text x="${rw / 2}" y="${rootY - 3}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">What moves</text><text x="${rw / 2}" y="${rootY + 13}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">markets now</text>`;
+    if (mitW) g += `<rect x="0" y="${rootY - 24}" width="${rw}" height="48" rx="12" style="fill:var(--ng-root)"/><text x="${rw / 2}" y="${rootY - 3}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">What drives</text><text x="${rw / 2}" y="${rootY + 13}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--ng-root-ink)">markets</text>`;
     return `<svg class="ng-svg" width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}" role="img" aria-label="Market map"><g transform="translate(${dx} 0)">${g}</g></svg>`;
   }
   // Schmal: senkrecht, Platz als Zahl vorn, Assets als Zahl hinten
@@ -262,7 +263,7 @@ function mmNeu(k) { oeffnen(null, ARTEN.includes(k) ? k : 'wor'); }
 function mmBearbeiten(id) { const x = marktMap[id]; if (x && !x.del) oeffnen(x, null); }
 export function mmZustand() { return _E ? JSON.stringify([_E.k, _E.ti, _E.l, _E.a, _E.d, _E.p]) : ''; }
 
-const segArt = () => `<span class="no-seg zp mm-art" role="group" aria-label="Type">${[['drv', 'Driving'], ['wor', 'Worries'], ['evt', 'Event']].map(([v, t]) => `<button type="button" class="${_E.k === v ? 'on' : ''}" onclick="mmArt('${v}')">${t}</button>`).join('')}</span>`;
+const segArt = () => `<span class="no-seg zp mm-art" role="group" aria-label="Type">${[['drv', 'Tailwind'], ['wor', 'Headwind'], ['evt', 'Event']].map(([v, t]) => `<button type="button" class="${_E.k === v ? 'on' : ''}" onclick="mmArt('${v}')">${t}</button>`).join('')}</span>`;
 const fTi = cls => `<input class="m-inp ${cls || ''}" id="mmTi" maxlength="120" value="${e(_E.ti)}" placeholder="${_E.k === 'evt' ? 'e.g. FOMC rate decision' : 'e.g. Sticky inflation'}" oninput="mmF('ti',this.value)" onkeydown="if(event.key==='Enter')mmSpeichern()">`;
 const fPlatz = () => `<select class="m-inp" id="mmPlatz" data-nativ onchange="mmPlatz(this.value)">${Array.from({ length: anzahlIm(_E.k) }, (_, i) => `<option value="${i + 1}"${i + 1 === _E.p ? ' selected' : ''}>${i + 1}${i === 0 ? ' · most important' : ''}</option>`).join('')}</select>`;
 const fDatum = () => _E.k === 'evt' ? `<div><label class="dm-lbl" for="mmD">Date</label><input class="m-inp" id="mmD" type="date" value="${e(_E.d)}" oninput="mmF('d',this.value)"></div>` : '';

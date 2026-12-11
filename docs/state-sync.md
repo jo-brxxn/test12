@@ -436,7 +436,7 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 
 ## Market map (seit 2026-12-10, 880)
 - `marktMap` im Snapshot: `{id:{id,k,ti,l[],a[],d,o,c,t,del?}}` (`js/notizgrafik.js`, `mmRein`)
-  - `k` = `drv` Driving | `wor` Worries | `evt` Event; `o` = Platz im Ast; `l` = Stichpunkte; `a` = Assets; `d` = Datum (nur Events)
+  - `k` = `drv` Tailwinds (bis 883 Driving) | `wor` Headwinds (bis 883 Worries) | `evt` Event — Schlüssel bleiben, nur die Beschriftung ist neu (884); `o` = Platz im Ast; `l` = Stichpunkte; `a` = Assets; `d` = Datum (nur Events)
 - Abgleich `mmVereinen` **je Punkt** nach neuerem `t`; gleich alt → Löschen gewinnt; Marker `{id,del,t}`.
 - Verschieben stempelt **jeden** Punkt neu, dessen Platz sich ändert — sonst gewinnt beim Abgleich die alte Reihenfolge.
 - **Platzhalter** (`SAAT`, feste Ids `mm-*`) mit `t:0`: nur ergänzt, wenn die Id gar nicht existiert — auch nicht als Marker. Jede echte Änderung/Löschung (`t>0`) schlägt sie.
