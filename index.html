@@ -3483,6 +3483,16 @@ body.res-return-active #resBackBar{display:flex}
 .chart-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 8px;min-width:0}
 .chart-leiste-l{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;min-width:0}
 .chart-leiste-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 6px;margin-left:auto;min-width:0}
+/* ══ BEDIENLEISTE ABGEGRENZT (894, Nutzer 2026-12-11: "Mach die Leiste abgegrenzt mehr deutlich ... das ist so eine
+   Bedienungsleiste ... Da steht kein Inhalt drin" - Wahl Variante 1 "weil man da die Unterteilung durch den anderen
+   Hintergrund gut erkennt"). EIN Baustein fuer jede Werkzeugleiste ueber einem Chart (chartLeisteHtml) und den Kopf des
+   grossen Charts (.gc-hd): eigener Grund (Textfarbe als Hauch ueber JEDER Kartenfarbe, auch den 30 Hintergruenden 889)
+   + Trennlinie unten. In der Karte oben gerundet (sitzt auf dem Chart), im Chart-Fenster randlos ueber die volle Breite.
+   Geprueft von check/leiste.js. */
+/* 897 kraeftiger (Akzent 30/80 %) - Nutzer "Ne mach das rueckgaengig" -> wieder der graue Hauch aus 894 */
+:root{--leiste-bg:color-mix(in srgb,var(--t0) 9%,transparent);--leiste-bd:color-mix(in srgb,var(--t0) 20%,transparent)}
+.chart-leiste,.gc-hd{background:var(--leiste-bg);border-bottom:1px solid var(--leiste-bd);border-radius:10px 10px 0 0;padding:6px 8px}
+.modal.gc-win>.gc-hd{margin:calc(-1 * var(--m-px)) calc(-1 * var(--m-px)) 12px;padding:12px var(--m-px);border-radius:var(--r) var(--r) 0 0}
 .chart-leiste-r .ab-rgs,.chart-leiste-r .ind-hist-toolbar,.chart-leiste-r .histp-range,.chart-leiste-r .pc-inchart-range{margin:0}
 .ctyp{flex-wrap:wrap}
 .ctyp{display:inline-flex;gap:4px}
@@ -8593,7 +8603,9 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .gzk-lg.s-asia,.gzk-lg.s-ldn,.gzk-lg.s-ov,.gzk-lg.s-ny{background:var(--s);box-shadow:inset 0 0 0 1px var(--bd2)}
 /* Rahmen + Tageskopf */
 .gzk .gzp-ak,.gzk-zahlen,.gzk-h{position:sticky;left:0;z-index:4}
-.gzk-w{position:relative;overflow-x:auto;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
+/* 892: overflow-x:auto macht overflow-y implizit auto - 20 px ueberstehende Chips liessen das Raster senkrecht
+   scrollen (check/klickscroll A, gemessen 643/663). Senkrecht nie. */
+.gzk-w{position:relative;overflow-x:auto;overflow-y:hidden;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
 .gzk{display:grid;grid-template-columns:64px repeat(5,minmax(150px,1fr));min-width:max(100%,814px)}   /* Mindestbreite = Spalten, sonst haelt sticky die Uhrzeit-Spalte nicht */
 .gzp-kopf{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;background:var(--bg2);border-bottom:1px solid var(--bd2);border-left:1px solid var(--bd);min-width:0}
 .gzp-kopf.gzp-ak{border-left:0}
@@ -8969,7 +8981,7 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .dx-imp.im{background:color-mix(in srgb,var(--imp-m) 16%,transparent);color:var(--imp-m)}
 /* ══ LEISTE: gleitende Markierung (890, leisteMarker() in js/main.js) ══ Ein Kasten gleitet zum aktiven Eintrag;
    die Eintraege tragen dafuer keinen eigenen Hintergrund/Rahmen mehr. Ohne Animationen (body.no-ui-anim) springt er. */
-.np-marker{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:12px;background:var(--rail-on);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);opacity:0;transition:transform .32s cubic-bezier(.3,.7,.2,1),height .32s cubic-bezier(.3,.7,.2,1),width .32s cubic-bezier(.3,.7,.2,1),opacity .2s;will-change:transform}
+.np-marker{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:12px;background:var(--rail-on);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);opacity:0;transition:transform .5s cubic-bezier(.3,.7,.2,1),height .5s cubic-bezier(.3,.7,.2,1),width .5s cubic-bezier(.3,.7,.2,1),opacity .2s;will-change:transform}
 #navSidebar>.np{position:relative;z-index:1}
 #navSidebar>.np.on,#navSidebar>.np.np-stack.has-active{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.np-marker{transition:opacity .2s}}
@@ -9062,11 +9074,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-894 - Colors: two-tone pairs (solid page background + slightly lighter card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-900 - Colors: much stronger two-tone pairs (solid page background + card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-894</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-900</span>
     </span>
   </div>
   <div class="hdr-r">

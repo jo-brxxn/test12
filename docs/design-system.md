@@ -1583,6 +1583,14 @@ die eigene Aufzeichnung unter 20 Tagen liegt: ACT `n/20d`, Chart-Text
 - Vollbild-Fenster rechnen mit denselben Variablen — **nie** `inset:0` + `100vw`/`100dvh` (`check/fensterrahmen.js` E).
 - Tipp auf Kopfzeile/Seitenleiste bei offenem Fenster: Fenster zu, **der Tipp wirkt nicht** (seit 2026-12-11, siehe unten). Ungespeichertes: Nachfrage.
 
+## Bedienleiste = eigener Grund + Trennlinie (Dauerregel seit 2026-12-11, 894)
+
+- Nutzer (Foto Chart-Fenster): *„Mach die Leiste abgegrenzt mehr deutlich … das ist so eine Bedienungsleiste … Da steht kein Inhalt drin. Die muss irgendwie gekennzeichnet sein“*; Wahl **Variante 1** *„weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“* (gegen 2 = Kasten um die Knöpfe, 3 = eigene Zeile).
+- **Werkzeugleiste über einem Chart** = immer `chartLeisteHtml()` (`.chart-leiste`): Grund `--leiste-bg` (Textfarbe 9 % als Hauch, passt auf jede Kartenfarbe; Akzentfarbe 30 % in 897 auf Nutzerwunsch wieder zurückgenommen) + Linie unten `--leiste-bd` (Textfarbe 20 %), oben gerundet (sitzt auf dem Chart).
+- **Chart-Fenster** (`#mPreisGross .gc-hd`): dasselbe Band **randlos über die volle Fensterbreite** oben an der Kante.
+- Neue Bedienleiste → denselben Baustein nehmen, keinen eigenen. Geprüft von `check/leiste.js`.
+- Noch offen (Nutzerentscheid): Filterzeilen oben auf Seiten (News, Calendar, Pairs, Economy Map) und kleine Kopf-Bedienelemente in Karten.
+
 ## Klick daneben schließt NUR (Dauerregel seit 2026-12-11, 882)
 
 - Nutzer: *„Wenn man Fenster öffnet und dann schließt, indem man ins Nichts klickt, beziehungsweise außerhalb des Fensters, dann soll dieser Klick nur dazu führen, dass sich das Fenster schließt. Nicht dazu, dass das ausgeführt wird, wenn zum Beispiel unter dem Klick ein Button liegt.“*

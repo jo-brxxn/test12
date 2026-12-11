@@ -24489,7 +24489,41 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Wächter `hintergrund` neu (S/A/B/C/D), Gegenprobe: Verlauf bleibt am Grund → A rot.
 - Beim Push lag auf `main` schon die 892 einer parallelen Sitzung (Notes Gameplan) → gemergt, Nummer 893.
 
-### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-894)
+### 2026-12-11 — Bedienleisten abgegrenzt: eigener Grund + Trennlinie (VERSION-CHECK-894)
+
+- **Nutzer** (Foto Chart-Fenster, Kopfleiste umkreist): *„Mach die Leiste abgegrenzt mehr deutlich … Da steht kein Inhalt drin … Finde, wo das überall auch noch so ist … berichte mir von den Stellen“* → Vorschau mit 3 Varianten → *„Option 1 weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“*.
+- **Gemessen vorher:** Kopf im Chart-Fenster = Fenstergrund, kein Rand, keine Linie. Das vorhandene Leistenmuster (`.m-btns`) grenzt auch nur mit 1 px Linie ab (gleicher Grund wie das Fenster).
+- **Suche (Messskript, 24 Seiten + USD/GOLD + Chart-Fenster, 1180 px):** 22 Bedienzeilen ohne eigenen Grund/Rand/Linie — A Chart-Werkzeugleisten (Chart-Fenster, Price-Karte, Context-Chart, Trends, Data), B Filterzeilen oben auf Seiten (News, Calendar, Pairs, Economy Map, Sentiment-Reiter), C kleine Kopf-Bedienelemente in Karten (Market overview, Bias scores, Risk sentiment, Asset-Kalender, Journal, Asset-Kopf).
+- **Umgesetzt (A):** ein Baustein — `.chart-leiste` (alle `chartLeisteHtml`-Leisten) + `.gc-hd`: Grund `--leiste-bg` = `--t0` 9 % über der Karte, Linie `--leiste-bd`; im Chart-Fenster randlos über die volle Breite.
+- **Nachher gemessen (Pixel):** Midnight Leiste rgb(36,45,62) auf Karte rgb(17,26,43) = **+19** je Kanal; hell Fenster-Kopf +21; Fenster-Kopf randlos (1 px = Fensterrahmen).
+- **Wächter** `check/leiste.js` (Gegenprobe → rot). Erster Lauf meldete Midnight fälschlich „ohne Grund (4)“: `color-mix` liefert `color(srgb … / a)` mit Kanälen 0–1 → Parser korrigiert, Gegenprobe weiter rot.
+- **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
+### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-895)
+- Wächterlauf nach dem Push (neue Regel): 22/23 grün. Rot: `klickscroll` A — alte Gameplan-Seite, `.gzk-w` scrollte senkrecht (gemessen **643/663 px**, 1920 + 390 px). Ursache: `overflow-x:auto` setzt `overflow-y` implizit auf `auto`, überstehende Chips → 20 px Überhang. Nicht durch 890 verursacht (`js/gpzeit.js` seit 878 unverändert, mehr Termine in den Daten). Behoben: `.gzk-w{overflow-y:hidden}`.
+
+### 2026-12-11 — Leisten-Markierung langsamer (VERSION-CHECK-896)
+- Nutzer: *„Mach die Animation ein wenig länger“* → `.np-marker` 0,32 s → **0,5 s** (gleiche Kurve), Nachführen beim Stapel-Aufklappen 520 → 700 ms.
+
+### 2026-12-11 — Bedienleiste kräftiger: Akzentfarbe statt grauem Hauch (VERSION-CHECK-897)
+
+- **Nutzer:** *„Die Farben müssen deutlich kräftiger“* (zur Leiste aus 894).
+- `--leiste-bg` Textfarbe 9 % → **Akzentfarbe 30 %**, `--leiste-bd` Textfarbe 20 % → **Akzentfarbe 80 %** (Midnight Cyan, hell Petrol). Zwischenstufe 20/60 % per Bild geprüft — zu schwach.
+- Aktive Zeit-/EMA-Pillen bleiben unterscheidbar (gefüllt vs. Band).
+
+### 2026-12-11 — Bedienleiste wieder grau: 897 rückgängig (VERSION-CHECK-898)
+
+- **Nutzer:** *„Ne mach das rückgängig“* (zur kräftigeren Akzentfarbe aus 897).
+- `--leiste-bg`/`--leiste-bd` wieder Textfarbe 9 %/20 % (Stand 894). Band + Linie + randloser Fenster-Kopf bleiben.
+
+### 2026-12-11 — Leisten-Markierung hakte beim Wechsel von/zum Dashboard (VERSION-CHECK-899)
+**Nutzer:** *„Das geht überall flüssig nur wenn man von Dashboard weg oder dahin wechselt dann springt das mehr da hakt es“*.
+- **Reproduziert** (Playwright, CPU 4× gedrosselt ≈ iPad, Long-Task-Beobachter + Markerlage je Bild): Markierung und Seitenaufbau im selben Schritt → das erste Bild kam erst nach dem Aufbau. → Dashboard **316–404 ms** Blockade, Bewegung ab ~330–430 ms; Dashboard → Calendar **166 + 218 ms**; → Journal nur 53–82 ms (deshalb „überall flüssig“).
+- **Wurzel**: Reihenfolge im Klickweg. `onTabClick` setzt jetzt Hervorhebung + Markierung sofort, lässt ein Bild zeichnen (`requestAnimationFrame` → `setTimeout 0`) und baut erst dann die Seite; die `transform`-Bewegung läuft auf dem Compositor weiter. Mehrfachklicks: nur der letzte baut. `showTab()` selbst bleibt synchron (Suche, Tasten, Prüfskripte).
+- **Gemessen danach**: Bewegung startet im ersten Bild (9–16 ms), nach der 281-ms-Blockade steht der Marker bei 347 ms schon fast am Ziel (Zeitbasis ab Klick, nicht ab Aufbau-Ende).
+- Klasse: einziger Weg mit Animation + schwerem Aufbau im selben Schritt ist der Leisten-Klick; Stapel-Panels (`onStackClick`) bauen keine Seite.
+
+### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-900)
 - **Nutzer:** *„Mach die Farben deutlich kräftiger“*.
 - Paare neu berechnet (HSL je Farbton, Helligkeit über die Ziel-Luminanz): Light Grund Sättigung 75 %, Luminanz 0,40 (gelb/grün/cyan 0,46), Karte 0,83; Dark Grund 0,012, Karte 0,032, Sättigung bis 90 %. 10 Rot, 10 Blau, 10 weitere (Emerald, Teal, Violet, Purple, Gold, Orange, Lime, Cyan, Magenta, Slate).
 - **Messung:** mit so kräftigem Grund fiel der Hinweis *„⚠ older than usual“* (Amber, Inline-Style) auf 2,66–3,03:1 → grauer Text direkt auf farbigem Grund (Reiter, COT-Countdown/-Meta, Journal-Monat, Amber-Hinweis) = `--t0`; Dark-Karten mit festem Sättigungs-Prozentsatz waren bei Grün/Gelb zu hell (`--t3` 3,71:1) → Dark über Luminanz statt Helligkeit. Danach alle 66 Texte direkt auf dem Grund und alle Textstufen auf allen 60 Karten ≥ 4,5:1, Sprung Karte/Grund ≤ 2,0:1.
+- Auf `main` lag schon 899 der parallelen Sitzung → gemergt, Nummer 900.
