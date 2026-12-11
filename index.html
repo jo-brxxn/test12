@@ -241,7 +241,7 @@ html{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,39,70,.035),transparent 260px);background-size:cover;background-position:center center;background-repeat:no-repeat;background-color:var(--bg0);background-blend-mode:normal;color:var(--t0);height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;display:flex;flex-direction:column;font-weight:400;line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
 /* ══ Hintergrund zum Ausprobieren (887). Nutzer 2026-12-11: "nicht so langweilig und komplett konstant in der gleichen
    Farbe ... in der Farbe mehr Bewegung" -> "Bau alle Varianten in die App ein ... noch extremere Optionen ... eine rote
-   und eine dunkelblaue Option". Nur hell (Midnight unveraendert). Wahl: Settings > Appearance > Background (Sync appHg).
+   und eine dunkelblaue Option". Hell + dunkel (888). Wahl: Settings > Appearance > Background (Sync appHg).
    Bewegung (Tide, Storm) nur als transform einer festen Ebene (docs/performance.md), aus bei reduzierter Bewegung. ══ */
 html[data-hg]:not([data-fx-theme]) body{background-image:none}
 html[data-hg="mist"]:not([data-fx-theme]) body{background-color:#E3EBF5;background-image:radial-gradient(60% 55% at 12% 8%,rgba(120,150,220,.32),transparent 70%),radial-gradient(55% 60% at 92% 30%,rgba(165,150,225,.24),transparent 70%),radial-gradient(70% 60% at 55% 105%,rgba(110,175,205,.26),transparent 70%)}
@@ -258,6 +258,19 @@ html[data-hg="tide"]:not([data-fx-theme]) body::before,html[data-hg="storm"]:not
 html[data-hg="storm"]:not([data-fx-theme]) body::before{background:radial-gradient(35% 35% at 25% 25%,rgba(40,90,230,.55),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(150,80,235,.45),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(20,170,170,.45),transparent 70%);animation:hgStorm 16s ease-in-out infinite alternate}
 @keyframes hgTide{to{transform:translate3d(6%,-4%,0) rotate(8deg) scale(1.08)}}
 @keyframes hgStorm{0%{transform:none}50%{transform:translate3d(-8%,6%,0) rotate(-14deg) scale(1.15)}100%{transform:translate3d(9%,-5%,0) rotate(16deg) scale(1.05)}}
+/* Dunkler Modus (888, Nutzer: "die Farben auch fuer den Dark Mode ... dass einfach helle Farben dunkler werden") */
+html[data-hg][data-fx-theme] body{background-image:none}
+html[data-hg="mist"][data-fx-theme] body{background-color:#0A101C;background-image:radial-gradient(60% 55% at 12% 8%,rgba(60,90,170,.30),transparent 70%),radial-gradient(55% 60% at 92% 30%,rgba(100,80,170,.22),transparent 70%),radial-gradient(70% 60% at 55% 105%,rgba(40,110,140,.24),transparent 70%)}
+html[data-hg="dawn"][data-fx-theme] body{background-color:#0B111E;background-image:radial-gradient(50% 45% at 85% 0%,rgba(120,140,200,.16),transparent 70%),linear-gradient(135deg,#0C1528 0%,#151330 45%,#0B1A24 100%)}
+html[data-hg="aurora"][data-fx-theme] body{background-color:#090F1B;background-image:radial-gradient(45% 50% at 20% 20%,rgba(50,90,200,.34),transparent 72%),radial-gradient(40% 45% at 80% 75%,rgba(20,130,130,.28),transparent 72%),radial-gradient(50% 40% at 75% 10%,rgba(110,70,200,.24),transparent 72%),radial-gradient(45% 45% at 15% 90%,rgba(50,100,190,.22),transparent 72%)}
+html[data-hg="paper"][data-fx-theme] body{background-color:#0A101C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(70% 60% at 10% 0%,rgba(60,90,170,.22),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(90,70,160,.20),transparent 70%)}
+html[data-hg="vivid"][data-fx-theme] body{background-color:#070C18;background-image:radial-gradient(45% 50% at 15% 15%,rgba(40,90,230,.50),transparent 72%),radial-gradient(45% 50% at 85% 25%,rgba(140,60,230,.42),transparent 72%),radial-gradient(50% 50% at 70% 95%,rgba(10,150,150,.42),transparent 72%),radial-gradient(40% 40% at 10% 95%,rgba(50,110,230,.36),transparent 72%)}
+html[data-hg="red"][data-fx-theme] body{background-color:#26060D;background-image:radial-gradient(55% 55% at 15% 10%,rgba(160,30,50,.60),transparent 72%),radial-gradient(50% 55% at 90% 30%,rgba(120,15,45,.55),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(170,60,40,.40),transparent 72%)}
+html[data-hg="navy"][data-fx-theme] body{background-color:#050B18;background-image:radial-gradient(55% 55% at 15% 10%,rgba(35,70,160,.55),transparent 72%),radial-gradient(50% 55% at 90% 35%,rgba(55,45,140,.45),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(20,90,130,.40),transparent 72%)}
+html[data-hg="tide"][data-fx-theme] body,html[data-hg="storm"][data-fx-theme] body{background-color:#0A101C}
+html[data-hg="tide"][data-fx-theme] body::before,html[data-hg="storm"][data-fx-theme] body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;will-change:transform;
+  background:radial-gradient(35% 35% at 25% 25%,rgba(60,90,170,.34),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(100,80,170,.26),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(40,110,140,.28),transparent 70%);animation:hgTide 40s ease-in-out infinite alternate}
+html[data-hg="storm"][data-fx-theme] body::before{background:radial-gradient(35% 35% at 25% 25%,rgba(40,90,230,.50),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(140,60,230,.42),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(10,150,150,.42),transparent 70%);animation:hgStorm 16s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){html[data-hg] body::before{animation:none!important}}
 body.no-ui-anim::before{animation-play-state:paused!important}
 /* Rot/Dunkelblau: Text, der direkt auf dem Hintergrund steht, wird hell (gemessen 887 auf allen Seiten der Leiste:
@@ -267,7 +280,7 @@ body.no-ui-anim::before{animation-play-state:paused!important}
 :is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .cot-meta b[style*="--amber"]{color:#FFD08A!important}
 :is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab.on,.cot-cd b,.cot-meta b,.tj-monat){color:#fff}
 :is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .km-tab.on{border-bottom-color:#fff}
-.set-hg{flex-wrap:wrap}.set-hg .seg3.zp{flex-wrap:wrap}
+.hg-knopf .btn-lbl{white-space:nowrap}
 /* Frueherer Nutzer-Wunsch war "ueberall Arial" - umgesetzt als globales
    !important. Das hat allerdings ALLE 200 Monospace-Deklarationen der App
    mit ueberschrieben, die Zahlen waren dadurch nie dicktengleich.
@@ -2438,8 +2451,10 @@ body.compact-view .rub-summary{display:block}
 .gc-nt-fr{cursor:pointer}
 .gc-nt-l{transform:translate(-100%,-50%)}
 /* ══ Notiz-Anordnung 1-5 (Prototyp 862, js/grosschart.js): Baender, gleiche Kaesten, Linie an der Kastenkante ══ */
-.gc-var{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
-.gc-var .kv-schalter-l{font:700 11px/1 var(--ff-num);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.gc-band{position:relative;flex:none;padding:6px 0;background:color-mix(in srgb,var(--bg3) 55%,transparent);border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd)}
+.gc-bo{margin:0 0 8px}.gc-bu{margin:8px 0 0}
+.gc-band-in{position:relative}
+.gc-band-t{position:absolute;right:8px;top:2px;width:88px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);text-align:right}
 .gc-vband{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--bg3) 55%,transparent);border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd);pointer-events:none}
 .gc-vband-t{position:absolute;right:8px;top:6px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);max-width:84px;text-align:right}
 .gc-vb{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:6px;pointer-events:auto;padding:4px 10px 4px 10px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);box-shadow:0 1px 3px rgba(20,30,50,.08);color:var(--t0);font:600 12px/1.35 var(--ff-text);text-align:left;cursor:pointer;overflow:hidden}
@@ -2459,28 +2474,7 @@ body.compact-view .rub-summary{display:block}
 .gc-vmehr{position:absolute;right:4px;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:var(--bg3);color:var(--t2);font:700 11px/1 var(--ff-num);pointer-events:none}
 @media (hover:hover){.gc-vb:hover,.gc-vw:hover,.gc-nl-z:hover{border-color:var(--bd2)}.gc-vw-z:hover>span{color:var(--ui-act)}}
 /* Liste (2 rechts, 3 unten) */
-.gc-nl{display:none}
-.gc-lay-2>.gc-nl,.gc-lay-3>.gc-nl{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.gc-nl-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--fs-sm);color:var(--t0)}
-.gc-nl-hd span{font:600 11px/1 var(--ff-num);color:var(--t3)}
-.gc-nl-l{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-.gc-nl-z{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:34px;padding:5px 10px 5px 8px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);text-align:left;cursor:pointer;color:var(--t0)}
-.gc-nl-n{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--ff-num)}
-.gc-nl-t{display:flex;align-items:baseline;gap:6px;min-width:0;font:600 12px/1.35 var(--ff-text);overflow-wrap:anywhere}
-.gc-nl-d{font:500 11px/1 var(--ff-num);color:var(--t3);white-space:nowrap}
-.gc-nl-leer{font-size:var(--fs-sm);color:var(--t3)}
-.gc-box.gc-lay-2,.modal.gc-win.gc-lay-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px}
-.gc-lay-2>.gc-hd,.gc-lay-2>.gc-var{grid-column:1 / -1}
-.gc-lay-2>.gc-flaeche{grid-column:1;grid-row:3;min-height:0}
-.gc-lay-2>.gc-nl{grid-column:2;grid-row:3}
-.gc-lay-3>.gc-nl{flex:none;max-height:32%;margin-top:10px}
-.gc-lay-3 .gc-nl-l{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:700px){
-  .gc-box.gc-lay-2,.modal.gc-win.gc-lay-2{display:flex;flex-direction:column}
-  .gc-lay-2>.gc-nl{flex:none;max-height:32%;margin-top:10px}
-  .gc-lay-3 .gc-nl-l{grid-template-columns:minmax(0,1fr)}
-}
-/* Seite Charts (827): ein Vollbild-Chart, Auswahl rechts im Kopf */
+  .gc-box    /* Seite Charts (827): ein Vollbild-Chart, Auswahl rechts im Kopf */
 .ch-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:11px}
 .ch-wahl{min-width:200px;max-width:100%;height:34px}
 .gc-box{display:flex;flex-direction:column;min-width:0}
@@ -9057,17 +9051,19 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-887 - Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-888 - Price chart: notes layout 4 final, note boxes above/below the chart; backgrounds also in dark mode; background switch in the header; Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-887</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-888</span>
     </span>
   </div>
   <div class="hdr-r">
     <button class="btn" id="undoBtn" onclick="doUndo()" disabled title="Back (Undo)">←</button>
     <button class="btn" id="redoBtn" onclick="doRedo()" disabled title="Forward (Redo)">→</button>
     <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(this)">
+    <!-- 888 Nutzer: "baue ganz oben in der Leiste den Umschalter um fuer alle Varianten" - Tipp = naechster Hintergrund -->
+    <button class="btn hg-knopf" id="hgKnopf" onclick="hgWeiter()" title="Background: tap for the next one"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span class="btn-lbl" id="hgKnopfL"> Current</span></button>
     <button class="btn" onclick="openHelpM()" title="How the scoring works"><svg class="ic ic-help" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="btn-lbl"> Help</span></button>
     <button class="profile-btn" id="profileBtn" onclick="profilKlick(event)" onpointerdown="profilDruckStart(event)" onpointerup="profilDruckEnde()" onpointerleave="profilDruckEnde()" onpointercancel="profilDruckEnde()" oncontextmenu="return false" title="Settings · long press: dark / light mode">
       <span class="profile-circle" id="profileCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
@@ -9961,12 +9957,6 @@ window.fxLogoSvg=function(art){
         <div class="set-row">
           <span class="set-row-txt">Dark mode<span class="set-row-sub"><b>On</b>: Midnight Term · <b>Off</b>: Terminal Pro</span></span>
           <label class="tgl"><input type="checkbox" id="fxThemeToggleBtn" onchange="toggleFxTheme()"><span class="tgl-track"></span></label>
-        </div>
-        <!-- Nutzer 2026-12-11 (887): "Bau alle Varianten in die App ein sodass ich sie ausprobieren kann" - Hintergrund
-             zum Ausprobieren, nur im hellen Modus. Knoepfe baut hgKnoepfe() aus HG_LISTE (js/main.js). -->
-        <div class="set-row set-hg">
-          <span class="set-row-txt">Background<span class="set-row-sub">light mode only · <i>Tide</i> and <i>Storm</i> drift slowly</span></span>
-          <div class="seg3 zp" id="hgWahl" role="radiogroup" aria-label="Background"></div>
         </div>
         <div class="set-sec">Animation</div>
         <!-- 2026-11-29: Zeile "Asset symbols" entfernt - Asset-Symbole bewegen sich nicht mehr (Nutzer: Wehen + Schimmer weg). -->

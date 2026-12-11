@@ -28166,7 +28166,7 @@ function toggleFxTheme(){
 }
 // ══ HINTERGRUND zum Ausprobieren (887) ═══════════════════════════════════
 // Nutzer 2026-12-11: "Bau alle Varianten in die App ein sodass ich sie ausprobieren kann und mach noch extremere
-// Optionen und mach eine rote und eine dunkelblaue Option". '' = bisheriger Hintergrund. Gilt nur im hellen Modus.
+// Optionen und mach eine rote und eine dunkelblaue Option". '' = bisheriger Hintergrund. Hell + dunkel (888).
 // Gleicher Sync-Weg wie fxTheme (Push, Pull mit prefPending, Export/Import); Liste auch in der Frueh-Weiche im <head>.
 const HG_LISTE=[
   {id:'',      name:'Current'},
@@ -28186,11 +28186,12 @@ function applyHg(){
   if(appHg)document.documentElement.setAttribute('data-hg',appHg);else document.documentElement.removeAttribute('data-hg');
   updHgKnoepfe();
 }
+// 888: Umschalter in der Kopfzeile (Tipp = naechster), Name des aktiven Hintergrunds im Knopf
 function updHgKnoepfe(){
-  const el=document.getElementById('hgWahl');if(!el)return;
-  if(!el.children.length)el.innerHTML=HG_LISTE.map(h=>`<button type="button" role="radio" data-hg="${h.id}" onclick="setHg('${h.id}')">${h.name}</button>`).join('');
-  [...el.children].forEach(b=>{const an=b.dataset.hg===appHg;b.classList.toggle('on',an);b.setAttribute('aria-checked',an?'true':'false');});
+  const h=HG_LISTE.find(x=>x.id===appHg)||HG_LISTE[0],l=document.getElementById('hgKnopfL'),k=document.getElementById('hgKnopf');
+  if(l)l.textContent=' '+h.name;if(k)k.setAttribute('aria-label','Background: '+h.name+' - tap for the next one');
 }
+function hgWeiter(){const i=HG_LISTE.findIndex(x=>x.id===appHg);setHg(HG_LISTE[(i+1)%HG_LISTE.length].id);}
 function setHg(v){
   appHg=normHg(v);
   try{
@@ -29386,7 +29387,7 @@ Object.assign(window,{renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npR
   // ⚠ toggleFxTheme haengt am onchange des Dark-mode-Schalters - ohne diese
   // Zeile wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   toggleFxTheme,updFxThemeToggleBtn,applyFxTheme,normFxTheme,FX_THEMES,
-  setHg,applyHg,HG_LISTE,
+  setHg,applyHg,HG_LISTE,hgWeiter,
   // ⚠ Alle fuenf haengen an onclick/oninput im Modal-HTML - fehlt eine,
   // wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   pinHist,pinHistAuf,pinHistLoeschen,
