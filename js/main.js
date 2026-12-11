@@ -33,6 +33,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
+import {renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npRecapZu} from './notesplan.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
 import {mmHelfer,marktMap,mmSetzeAlle,mmVereinen,MM_WINDOW,mmZustand,mmLabel,mmZurueck} from './notizgrafik.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
@@ -9093,7 +9094,7 @@ function assetMonthCalHtml(c,gross){
     // Heatmap statt Punkt (Nutzer 2026-12-01, Bildschirmfoto GBP: Zahlen mit Punkt sassen
     // gemessen 3 px hoeher - die Zelle zentrierte Zahl + Punktzeile gemeinsam). Jetzt traegt
     // die ZELLE die Farbe des hoechsten Impacts, die Zahl steht allein und damit ueberall gleich.
-    const imps=evs.map(evtImpact);
+    const imps=evs.map(ev=>evtImpact(ev,c.id));
     const stufe=imps.includes('high')?'ih':imps.includes('medium')?'im':imps.includes('low')?'il':'';
     const klassen=['abc-d'];
     if(stufe)klassen.push('hm',stufe);
@@ -27666,7 +27667,7 @@ function showTab(tab,btn,fxMode){
   else if(tab==='gameplan')renderGameplan();
   else if(tab==='econ')renderEcon();
   else if(tab==='chk')renderChecklisten();
-  else if(tab==='notiz')renderThemen();
+  else if(tab==='notiz')renderNotesSeite();
   else if(tab==='journal')renderJournal();
   else if(tab==='cal')renderCalendar();
   else if(tab==='notes')rerenderNotesHost();
@@ -27689,7 +27690,7 @@ function rerender(){sprungLog('rerender');
   else if(curPage==='gameplan')renderGameplan();
   else if(curPage==='econ')renderEcon();
   else if(curPage==='chk')renderChecklisten();
-  else if(curPage==='notiz')renderThemen();
+  else if(curPage==='notiz')renderNotesSeite();
   else if(curPage==='journal')renderJournal();
   else if(curPage==='cal')renderCalendar();
   else if(curPage==='notes')rerenderNotesHost();
@@ -29288,7 +29289,7 @@ brushReg('hist',{apply(von,bis){histZoom={von,bis};histAktivTag=null;histNeuZeic
 // Asset-Seite: EINE Spanne fuer alle Charts der Seite (abFenster).
 brushReg('ab',{apply(von,bis){abZoom={von,bis};renderDetail();},reset(){abZoom=null;renderDetail();},
   setze(von,bis){abZoom={von,bis};},loesche(){abZoom=null;}});
-Object.assign(window,{tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
+Object.assign(window,{renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npRecapZu,tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
   // Feste-Punkte-Regeln (2026-09-24) - das Score-Fenster in js/score.js liest sie ueber window.
   retailBiasFor,retailRegelText,cotRegelText,cotPunkte,zinsdiffRegelText,kurveRegelText,kurveFuer,applyKurveFeed,KURVE_IND,ROHSTOFF_NUR_FX,trendRegelText,trendWerte,trendTagesReihe,applyTrendFeed,korbReihe,preisReiheAnzeige,preisReiheRechnung,KORB_NAME,retailGoTo,openRetailPartnerPicker,closeRetailPartnerPicker,retailPartnerWaehlen,ladeLogoHtml,ladePreisArchiv,preisReiheLang,preisArchivNoetig,preisAnfang,fetchPriceHistMeta,TREND_PKT_H,tvEconReihe,fetchTvEconData,TVECON_MAP,seasProfilHtml,abgeleiteteReihe,setDataRange,setDataRangeCustom,rangesFuerTiefe,MINI_RANGES,toggleAbTrendLinie,setAbTrendLinienVal,abTrendOverlayDaten,fetchTrendData,nachPreisFeed,TREND_IND,TREND_PKT,TREND_NEUTRAL_ATR,zinsdiffFuer,rohstoffRegelText,rohstoffWert,rohstoffTrend,applyNiveauFeed,nivAlle,nivWerte,nivRegelText,NIV,INFL_ZIEL,rohstoffReihe,ROHSTOFF_NAME,ROHSTOFF_KORB,applyZinsDiffFeed,applyRohstoffFeed,macroCcyFor,
   // Backtester: sechs Handler an inline onclick=/onchange= (Waehrungs-

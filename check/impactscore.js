@@ -99,6 +99,9 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
     r.zMed = zelle();
     calEvts = alt.filter(e => e.date !== d).concat(t);
     r.zHigh = zelle();
+    // High NICHT als erster Termin des Tages (Fehler 2026-12-11: map(evtImpact) gab den Index als Asset weiter)
+    calEvts = alt.filter(e => e.date !== d).concat([mk('FOMC Member Waller Speaks', 'USD'), mk('CPI-W', 'USD'), t[0]]);
+    r.zHigh2 = zelle();
     setCalHighOnlyVal(merk); calEvts = alt;
     return r;
   });
@@ -112,6 +115,7 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
   if (a.low) fail('A', 'Feed-Termin mit Impact "low" - es gibt nur High und Medium');
   if (!/\bim\b/.test(a.zMed) || /\bih\b/.test(a.zMed)) fail('B', `Tag nur mit Medium: Klasse "${a.zMed}" statt im`);
   if (!/\bih\b/.test(a.zHigh)) fail('B', `Tag mit High: Klasse "${a.zHigh}" statt ih`);
+  if (!/\bih\b/.test(a.zHigh2)) fail('B', `High als dritter Termin des Tages: Klasse "${a.zHigh2}" statt ih`);
   if (perr.length) fail('A', 'Seitenfehler: ' + perr[0]);
   await b.close();
   if (F.length) { console.log('IMPACT/SCORE: ' + F.length + ' Befund(e)'); F.forEach(x => console.log('  ' + x)); process.exit(GP ? 0 : 1); }

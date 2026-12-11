@@ -95,9 +95,12 @@ const ROOT = path.join(__dirname, '..');
     // E
     const Ee = await p.evaluate(() => { gpText('EUR', 'th', 'WZ These'); gpBias('EUR', 'bull'); gpHistAblegen('EUR'); const g = JSON.parse(snap()).gameplans.EUR; return { th: g.th, b: g.b, h: (g.h || []).filter(x => !x.del).map(x => x.th) }; });
     if (Ee.th !== '' || Ee.b !== '' || !Ee.h.includes('WZ These')) F.push(o + ' E: nach "Save to history" ' + JSON.stringify(Ee));
+    // (882) nur Werktage: die 9 Designs zeigen Mo-Fr; seit 878 ist z. B. "Services NZ PSI" (So 21:30 UTC) High, der
+    // Test legte die Notiz dann auf einen Sonntag und fand sie in keinem Design (bl:0) - bekannte Luecke, die neue
+    // Wochen-Zeitleiste in Notes (7 Punkte inkl. Sa/So) schliesst sie.
     // I (873): Notiz genau auf einen High-Impact-Termin legen, dann in jedem Design: Termine sichtbar, kein
     // Termin-Etikett auf einem Notiz-Block (Termin != Notiz, "klar erkennbar was nicht zusammengehoert")
-    const HI = await p.evaluate(() => { const ids = syms.map(s => s.id); const ev = calEvts.filter(e => e.date > todayStr() && /^\d{1,2}:\d{2}$/.test(e.time || '') && String(evtImpact(e)).toLowerCase() === 'high' && ids.includes(e.currencies)).sort((a, b) => a.date.localeCompare(b.date))[0];
+    const HI = await p.evaluate(() => { const ids = syms.map(s => s.id); const wt = d => new Date(d + 'T12:00:00Z').getUTCDay(); const ev = calEvts.filter(e => e.date > todayStr() && wt(e.date) % 6 !== 0 && /^\d{1,2}:\d{2}$/.test(e.time || '') && String(evtImpact(e)).toLowerCase() === 'high' && ids.includes(e.currencies)).sort((a, b) => a.date.localeCompare(b.date))[0];
       if (!ev) return null; gpzNeu(ev.date, ev.currencies, evtDismissKey(ev)); document.getElementById('gpzTx').value = 'WZ hi'; document.getElementById('gpzTg').checked = false; gpzSpeichern(); return ev.date; });
     if (!HI) F.push(o + ' I: kein kuenftiger High-Impact-Termin eines Assets');
     else for (const v of ['1', '2', '3', '4', '5', '6', '7', '8', '9']) {
