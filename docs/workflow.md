@@ -220,3 +220,12 @@ niemanden, ein roter Lauf schon.
 - **Der Lauf „Waechter“ auf `main` wird nach jedem Push kontrolliert** (GitHub-Actions-Liste, fehlgeschlagene Pakete lesen) — spätestens vor der nächsten Aufgabe.
 - **Anlass:** 703 und 704 liefen mit 9 roten Prüfungen durch, ohne dass es auffiel; der Feed war seit dem 03.11. beschädigt.
 - **Ein Umbau passt die Prüfungen im selben Push an**, die den alten Aufbau voraussetzen.
+
+## Varianten = Umschalter in der App (Dauerregel seit 2026-12-11)
+
+- Nutzer: *„Setz die Varianten immer in der App direkt um ich sag dann was ich gut finde mach das als neue Regel“*.
+- Varianten nie als Screenshot-Collage oder Rückfrage vorlegen, sondern in der App umschaltbar bauen und pushen.
+- Bauweise: Segment `.zp` mit *Now | 1 … N* direkt an der Stelle, Zustand nur `sessionStorage` (Prototyp, kein Sync),
+  CSS/JS als „Prototyp NNN“ markiert; CHANGELOG nennt, was nach der Wahl entfernt wird.
+- Nach der Wahl: Variante fest übernehmen, Umschalter + Prototyp-Code + Prototyp-CSS entfernen, Wächter anpassen.
+
