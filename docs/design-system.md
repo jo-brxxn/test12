@@ -2263,6 +2263,7 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Notiz-Kästen IN der Chartfläche, oben + unten (Dauerregel seit 2026-12-11, 902):** Nutzer: *„die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie gerade aber oben und unten im Chart“*.
   - Großer Chart: Kasten-Raster `.gc-bo` (bullish, oben) / `.gc-bu` (bearish, unten) liegt **in** `.gc-flaeche`, volle Plotbreite; Kerzen rücken per `S.pT`/`S.pB` zwischen die Bänder.
   - Nummern-Pins an den Kerzen bleiben, Kästen hängen nicht an den Strichen. Kein Pin, keine Legende liegt auf einem Band (`check/notizlayout.js`).
+  - **Feld-Design = Variante 5 „Verlauf“ (903/904, Nutzerwahl aus 5 Prototypen):** Band-Grund läuft in Bias-Farbe (20 %) zur Kerzenseite hin aus, dort 2 px Linie in Bias-Farbe; Kästen mit 3 px Farbkopf, Bandtitel in Bias-Farbe. Kein Umschalter mehr — der Platz geht an den Chart.
   - **Raster läuft rechts vom Preis weiter:** senkrechte Linien + Datums-Etiketten auch in der leeren Zukunft (`datumAb()`: Handelstage, Krypto mit Wochenende).
 - **Enge Charts (856):** passt nicht jeder Kasten, werden **alle** Marker des Charts zu Punkten (Tipp klappt auf); die Legende sperrt nur Kästen, Striche dürfen unter ihr beginnen.
 - **Phasen statt Marker-Ketten (Dauerregel seit 2026-12-05, 856):** Nutzer: *„Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen, dann lass dir eine Möglichkeit einfallen, wie du das dann nicht noch einen Marker machen musst … dass du nicht extrem viele Marker hast“*

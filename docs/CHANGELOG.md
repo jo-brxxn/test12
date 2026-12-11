@@ -24564,3 +24564,10 @@ Nutzer (nach eigener Tabelle mit Caixin, TSF, RRR/LPR, Imports, USD/CNY, GDT, Ch
   - Score-Fenster Eisenerz: drei Zeilen je ±0,5.
 - **Wächter:** `check/chinablock.js` neu A–E, Gegenprobe `--gegenprobe-weg` (alte Kupfer-Zeile bleibt) meldet rot.
 
+
+### 904 — 2026-12-11 — Notiz-Felder fest Variante 5, Umschalter weg, Chart höher; Raster rechts vom Preis bestätigt
+
+- **Nutzer** (Foto USD-Chartfenster, Stand 901 der Parallel-Sitzung — 902 war noch nicht geladen): *„Ich nehme die 5. Variante und wenn diese Karte, wo gerade ich die Varianten auswählen kann, weg ist, dann soll sich der Chart ein bisschen mehr in die Höhe ziehen … der Chart-Hintergrund ist ja so kariert, aber rechts vom Preis geht das nicht weiter … Das muss gleichmäßig sein.“*
+- **Variante 5 fest** im CSS (`.gc-band`/`.gc-bo`/`.gc-bu`), Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen`, `sessionStorage fxpro_gc_feld` und CSS-Block „Prototyp 899“ entfernt. `BP` in `plan()` 16 → 18 (Variante 5 hat 2×8 px Innenabstand + 2 px Linie, sonst ragte das Band 2 px in die Kerzenzone).
+- **Höhe gemessen** (USD, Fenster): 1000×695 hell: Chartfläche 480 → **522 px**, Kerzenzone 140 → **178 px**; 390×844 Midnight: Fläche 456 → **517 px**.
+- **Raster rechts vom Preis:** Ursache war die Zeitachsen-Schleife, die an der letzten Kerze endete — behoben in 902 (`datumAb()`), auf dem Foto noch nicht geladen. Nach Ziehen in die Zukunft gemessen: Linien + Etiketten „2027“, „Feb“, „Mar“ im gleichen Monatsabstand (~125 px) wie links vom Preis.

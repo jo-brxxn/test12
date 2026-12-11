@@ -88,14 +88,6 @@ function erstellen(root) {
   if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.appendChild(d); }
   if (E.f && !root.querySelector('.gc-bu')) { const d = document.createElement('div'); d.className = 'gc-band gc-bu'; d.hidden = true; E.f.appendChild(d); }
   E.BO = root.querySelector('.gc-bo'); E.BU = root.querySelector('.gc-bu');
-  // PROTOTYP 899 (Nutzer 2026-12-11: "Design das anders die Felder fuer bullish und das Feld fuer die bearish Marker gib
-  // 5 Varianten"): Umschalter nur im Chart-Fenster, nur Sitzung (kein Sync). Nach der Wahl: Variante fest ins CSS,
-  // Umschalter + gcFeldVar + CSS-Block "Prototyp 899" entfernen.
-  if (E.BO && root.closest('#mPreisGross') && !root.querySelector('.gc-vsw')) {
-    const d = document.createElement('div'); d.className = 'gc-vsw';
-    d.innerHTML = `<span class="gc-vsw-l">Note fields</span><span class="zp" role="group" aria-label="Note fields design">${['Now', '1', '2', '3', '4', '5'].map((t, i) => `<button type="button" class="ind-hist-range-btn" data-gcf="${i}" onclick="gcFeldVar(${i})">${t}</button>`).join('')}</span>`;
-    E.f.parentNode.insertBefore(d, E.f); feldVarZeigen();   // 902: ueber der Chartflaeche (Baender liegen jetzt darin)
-  }
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
 
@@ -382,7 +374,7 @@ function erstellen(root) {
     ra.titel = S.paar ? S.paar[0] : 'Bullish · neutral'; rb.titel = S.paar ? S.paar[1] : 'Bearish'; ra.tb = rb.tb = tb;
     const sa = pinSpur(A, 12), sb = pinSpur(B, 12);
     // 901: Band (Kaesten) ganz oben/unten in der Flaeche, dazwischen die Nummern-Spuren, dann die Kerzen
-    const BP = 16;   // Innenabstand + Rahmen des Bandes (Varianten 899 bis 8 px je Seite)
+    const BP = 18;   // Innenabstand 2x8 + Farblinie 2 px des Bandes (903, Variante 5 fest)
     ra.top = oben; const obenSp = ra.rows ? oben + ra.h + BP + 6 : oben;
     rb.top = rb.rows ? PH - 4 - (rb.h + BP) : PH;
     sa.seite = 'o'; sa.h = spurH(sa.rows); sa.y0 = obenSp;
@@ -621,11 +613,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-// Prototyp 899: Feld-Design der Notiz-Baender (bullish oben / bearish unten), nur Sitzung
-function feldVarZeigen() {
-  let v = 0; try { v = +(sessionStorage.getItem('fxpro_gc_feld') || 0) || 0; } catch (x) {}
-  if (v) document.documentElement.dataset.gcf = String(v); else delete document.documentElement.dataset.gcf;
-  document.querySelectorAll('.gc-vsw [data-gcf]').forEach(b => b.classList.toggle('on', +b.dataset.gcf === v));
-}
-export function gcFeldVar(v) { try { sessionStorage.setItem('fxpro_gc_feld', String(v)); } catch (x) {} feldVarZeigen(); }
-Object.assign(window, { gcFeldVar, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
