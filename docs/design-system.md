@@ -1576,7 +1576,14 @@ die eigene Aufzeichnung unter 20 Tagen liegt: ACT `n/20d`, Chart-Text
 - Nutzer: *„alle Fenster die man öffnen kann sollen absofort innerhalb der oberen und linken Leiste sein damit man auch die Pfeiltaste da benutzen kann. Klickt man was anderes schließt es sich wenn der Inhalt nicht gespeichert ist wird wie normal gefragt“*
 - `.ov` = `inset: var(--ov-t) 0 0 var(--ov-l)`; `ovRahmen()` misst Kopfzeile/Seitenleiste (Resize, ResizeObserver, jedes `openM`). **Handy ≤ 700 px:** volle Breite unter der Kopfzeile (Nutzer-Wahl).
 - Vollbild-Fenster rechnen mit denselben Variablen — **nie** `inset:0` + `100vw`/`100dvh` (`check/fensterrahmen.js` E).
-- Tipp auf Kopfzeile/Seitenleiste bei offenem Fenster: Fenster zu, der Tipp wirkt danach (Pfeil = Undo, Seitenwechsel …). Ungespeichertes: Nachfrage, der Tipp wirkt nicht.
+- Tipp auf Kopfzeile/Seitenleiste bei offenem Fenster: Fenster zu, **der Tipp wirkt nicht** (seit 2026-12-11, siehe unten). Ungespeichertes: Nachfrage.
+
+## Klick daneben schließt NUR (Dauerregel seit 2026-12-11, 882)
+
+- Nutzer: *„Wenn man Fenster öffnet und dann schließt, indem man ins Nichts klickt, beziehungsweise außerhalb des Fensters, dann soll dieser Klick nur dazu führen, dass sich das Fenster schließt. Nicht dazu, dass das ausgeführt wird, wenn zum Beispiel unter dem Klick ein Button liegt.“*
+- Gilt für **jedes** Fenster (`.ov`), Ausklapp-Fenster, Picker und Menü (Bias-/Sentiment-/Legenden-Picker, Data-Auswahlen, Menüs, Stapel-Panel der Seitenleiste …).
+- Baustein: jeder Daneben-Schließer ruft vor dem Schließen `klickSchlucken()` (`js/main.js`) — der `click` derselben Geste wird verschluckt; jede neue Geste setzt per `pointerdown` zurück (kein liegengebliebenes Schlucken).
+- Neuer Daneben-Schließer → `klickSchlucken()` Pflicht. Geprüft von `check/danebenzu.js` (statisch + live, Gegenprobe).
 
 ## Fenster (Modals): Knopfleiste fest unten, Nachfrage bei ungespeicherten Eingaben (Dauerregel seit 2026-09-30)
 
