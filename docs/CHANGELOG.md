@@ -24500,3 +24500,6 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
 ### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-895)
 - Wächterlauf nach dem Push (neue Regel): 22/23 grün. Rot: `klickscroll` A — alte Gameplan-Seite, `.gzk-w` scrollte senkrecht (gemessen **643/663 px**, 1920 + 390 px). Ursache: `overflow-x:auto` setzt `overflow-y` implizit auf `auto`, überstehende Chips → 20 px Überhang. Nicht durch 890 verursacht (`js/gpzeit.js` seit 878 unverändert, mehr Termine in den Daten). Behoben: `.gzk-w{overflow-y:hidden}`.
+
+### 2026-12-11 — Leisten-Markierung langsamer (VERSION-CHECK-896)
+- Nutzer: *„Mach die Animation ein wenig länger“* → `.np-marker` 0,32 s → **0,5 s** (gleiche Kurve), Nachführen beim Stapel-Aufklappen 520 → 700 ms.

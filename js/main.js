@@ -27424,7 +27424,7 @@ function leisteMarker(animiert){
   else if(neu||animiert===false){m.style.transition='none';setz(pos);void m.offsetWidth;m.style.transition='';}
   setz(pos);m.style.opacity='1';_lmPos=pos;
 }
-function leisteMarkerFolgen(){_lmBis=performance.now()+520;const f=()=>{leisteMarker(true);if(performance.now()<_lmBis)requestAnimationFrame(f);};requestAnimationFrame(f);}
+function leisteMarkerFolgen(){_lmBis=performance.now()+700;const f=()=>{leisteMarker(true);if(performance.now()<_lmBis)requestAnimationFrame(f);};requestAnimationFrame(f);}
 let _navTopRo=null;
 // ⚠ Seiten-Zoom (PC): die Leiste ist gezoomt, ihr fixes Panel rechnet top in Seiten-Pixeln ->
 // Bildschirm-Wert durch den Zoom teilen (sonst Luecke 13 px bei 1920 / 52 px bei 2560, 753).
