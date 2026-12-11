@@ -69,7 +69,12 @@ passenden Datei (oder `docs/CHANGELOG.md`) nachschlagen, nicht raten.
    `docs/state-sync.md`. Wird eine Liste beim Abgleich **vereinigt** statt
    ersetzt, braucht sie **Lösch-Marker** — sonst kommt Gelöschtes zurück
    (2026-10-28, `research.geloescht`, `check/geloescht.js`).
-2. **Vor Code-/Design-Änderungen erst das OK des Nutzers einholen.** 95%
+2. **Umsetzen → sofort pushen → DANN prüfen → Fehler beheben** (Nutzer-Regel 2026-12-11, ersetzt das
+   „erst OK einholen“: *„Du sollst die Sachen umsetzen und direkt pushen danach erst die Checks und wenn was
+   falsch ist dann beheben“*). Klare Anweisung = ohne Rückfrage umsetzen, nach einem kurzen Funktionstest
+   (Seite lädt, keine JS-Fehler) auf beide Branches pushen, danach `--static` + die Wächter der Änderung;
+   Rotes sofort beheben und nachpushen. Nachfragen nur bei echtem Widerspruch/Mehrdeutigkeit.
+   *Alt (bis 2026-12-11):* **Vor Code-/Design-Änderungen erst das OK des Nutzers einholen.** 95%
    sicher sein, dass die Anfrage vollständig verstanden ist — bei
    Design-/Geschmacksentscheidungen ausdrücklich eingeschlossen. Sonst per
    `AskUserQuestion` mit konkreten Optionen nachfragen. Details:
@@ -88,7 +93,7 @@ passenden Datei (oder `docs/CHANGELOG.md`) nachschlagen, nicht raten.
 4. **Nie schätzen/raten/hart eintragen.** Fehlt ein echter Wert aus einer
    Live-Quelle, erzeugt das eine Dashboard-Meldung statt eines geschätzten
    Werts. Policy-Details: `docs/data-sources.md`.
-5. **Vor jedem Push `node check/all.js --static`** (Sekunden), dazu gezielt die
+5. **Nach jedem Push `node check/all.js --static`** (Sekunden; Reihenfolge seit 2026-12-11, Regel 2), dazu gezielt die
    Wächter der Änderung (`--nur makro,altgeraet`). **Keinen lokalen Volllauf**
    (~40 min) — Nutzer 2026-10-24: *„pushen und kein Prüflauf“*; den vollen Lauf
    macht die CI bei jedem Push auf `main` in 6 parallelen Paketen (~11 min).

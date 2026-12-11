@@ -443,3 +443,5 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Papierkorb-Art `mmap`; in `neueFelderBehalten`; Undo stempelt über `zeitstempelFrisch` (`js/undo.js`).
 - Alte Notes-Themen (`themen`) werden per *Move to* einmalig zu `marktMap`-Punkten; das Thema geht als Papierkorb-Art `thema` weg (Marker in `themen`) — beide Seiten synchron (881).
 - Wächter `check/marktmap.js`.
+
+- `gplan` im Snapshot (890, `js/notesplan.js`): `{r:{asset:{b,on,t}}, p:{id:{id,d,tx,a[],c,t,del?}}, g:{id:{id,n,a[],o,t,del?}}}` — Ranking, Market-recap-Punkte, Asset-Gruppen; Abgleich je Eintrag (neuerer `t`, Gleichstand → `del`), Saat-Gruppen `g_on`/`g_off` mit `t:0`.

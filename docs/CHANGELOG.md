@@ -24467,9 +24467,24 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
 - Wächter `hintergrund` A um den Tausch erweitert.
 
-### 2026-12-11 — Farbpaare statt Hintergründe: einfarbiger Grund + Karte mit kleinem Helligkeitssprung (VERSION-CHECK-892)
+### 2026-12-11 — Notes | Gameplan live (Layout 1), Impact-Farben, gleitende Leisten-Markierung, Watchlist in Insights, neue Arbeitsregel (VERSION-CHECK-892)
+**Nutzer:** *„Nimm Layout 1 und mach metals zu commodeties und die Kalender Farben so wie du gesagt hast“* · *„Links in der Leiste … mit diesem 4 Eck markiert das soll jetzt animiert sein … das es sich dann dahin bewegt“* · *„Mach Watchlist und den gameplan in die insights. Und mach eine neue Regel … umsetzen und direkt pushen danach erst die Checks“*.
+- **Notes | Gameplan** (`js/notesplan.js`): Varianten-Leiste weg, Layout 1 fest (Ranking oben, Zeitleiste darunter). Neues Sync-Feld **`gplan`** `{r,p,g}` je Eintrag mit Stempel + Lösch-Marker (`gplVereinen`), in `snap()`, Laden, Import-Pfad, `neueFelderBehalten`.
+  - Ranking: alle 8 Währungen fest (nicht entfernbar), weitere Assets über **+ Asset**; Tipp → Fenster mit `.zp` Bullish/Neutral/Bearish, am PC auch Ziehen.
+  - Market recap: Punkte je Tag (Text, Assets, Löschen), Spalten **Forex (FX + Yields) | Commodities (Metals + Energy) | Indices & stocks | Crypto**, Lücken bleiben.
+  - Auswahl-Fenster `mNpPick`: Filter in denselben 4 Spalten, rechts Gruppen; Gruppe = **ergänzen**, Edit/Neu/Löschen, Gruppen-Bearbeitung kehrt zur vorherigen Auswahl zurück (Stapel).
+  - Chart-Marker: `gcHelfer.resNotes` hängt `npRecapNotizen()` an (id `rc:<punkt>:<asset>`), Tipp → Recap des Tages. Gemessen GOLD 5 → 6 Marker.
+  - Leiste: `gameplan` aus `TAB_ORDER` (Seite bleibt intern erreichbar, Liste über **Gameplans** in der Zeitleiste). `check/gameplan.js` A umgedreht.
+- **Impact-Farben**: neue Tokens `--imp-h` (= `--red`) / `--imp-m` (= `--due`), Block am Ende des letzten `<style>` für Monatsraster, Kalenderzeilen, Agenda, Dashboard-Punkte, `.dx-imp`. `--amber` bleibt grau. Ausnahme von Regel H in `docs/design-system.md`.
+- **Gleitende Markierung**: `.np-marker` + `leisteMarker()` (transform/width/height, 0,32 s). Erster Versuch falsch gemessen: Leiste war `position:static` → `offsetTop` gegen `<body>` (Marker bei **1628 px** statt 689). Dann gab meine Regel `#navSidebar>.np-sub-wrap{position:relative}` den Stapel-Flyouts (eigentlich `position:fixed`) Fluss-Höhe → Leiste scrollte um **1698 px**. Behoben: Leiste relativ, nur `.np` angehoben. Gemessen danach 64 → 219 → 350 → 414 → 440 px in 250 ms.
+- **Watchlist in Insights**: Default-Stapel + Nachzug beim Laden/Pull/Import wie `econ`. *Gameplan* bleibt in Notes (Widerspruch zur Anweisung von 2026-12-11 früher am Tag — gemeldet).
+- **Neue Arbeitsregel** (CLAUDE.md Regel 2/5, `docs/workflow.md`): umsetzen → kurzer Funktionstest → pushen → Wächter → beheben.
+- Neuer Wächter `check/notesplan.js` (A–H), Gegenprobe (Gruppe ersetzt) rot.
+
+### 2026-12-11 — Farbpaare statt Hintergründe: einfarbiger Grund + Karte mit kleinem Helligkeitssprung (VERSION-CHECK-893)
 - **Nutzer:** *„Such mal … wie andere professionelle Webseiten dieses Problem lösen … Zweifarbenoptik … Hintergrundfarbe ohne Verlauf … zwischen Hintergrundfarbe der Karten und der richtigen Hintergrundfarbe … ein kleiner Farbsprung in der Helligkeit … Farbenpaare … Rottöne, Blautöne und weitere Töne“*.
 - **Recherche:** Material 3 (Surface → Surface container, Tonabstufung statt Schatten; Dark: höher = heller), Radix Colors (Stufe 1 App-Grund, Stufe 2 Fläche/Karte), Dark-Beispiele #121212/#1E1E1E (≈ 4–6 % Helligkeit je Ebene), Dashboards: viele Karten → Grund leicht dunkler als die Karte.
 - **Umbau:** Die 30 kräftigen Verlaufs-Hintergründe (889, `appHg`) sind entfernt. Neu: je 30 Paare `[Name, Seitengrund, Karte]` für Light und Dark (10 Rot, 10 Blau, 10 andere: Graphite, Sand, Sage, Mint, Lavender, Gold, Teal …). Grund einfarbig (`--bg0`, kein `background-image`), Karte `--card`/`--bg2`, Innenflächen `--bg1/3/4` aus beiden gemischt. Leiste: eine Zeile *Pairs · Light/Dark*, Punkt = halb Grund, halb Karte; *Swap rows* entfällt (nur noch eine Zeile).
 - **Messung:** 8 helle Gründe waren zu dunkel für Text direkt auf der Seite (z. B. *Deep red tint* #D9A9B2: COT-Countdown 3,28:1) → angehoben, alle 60 Gründe ≥ 4,5:1. Sprung Karte/Grund Light 1,16–1,6:1, Dark 1,09–1,18:1.
 - Wächter `hintergrund` neu (S/A/B/C/D), Gegenprobe: Verlauf bleibt am Grund → A rot.
+- Beim Push lag auf `main` schon die 892 einer parallelen Sitzung (Notes Gameplan) → gemergt, Nummer 893.
