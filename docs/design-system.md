@@ -1586,7 +1586,7 @@ die eigene Aufzeichnung unter 20 Tagen liegt: ACT `n/20d`, Chart-Text
 ## Bedienleiste = eigener Grund + Trennlinie (Dauerregel seit 2026-12-11, 894)
 
 - Nutzer (Foto Chart-Fenster): *„Mach die Leiste abgegrenzt mehr deutlich … das ist so eine Bedienungsleiste … Da steht kein Inhalt drin. Die muss irgendwie gekennzeichnet sein“*; Wahl **Variante 1** *„weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“* (gegen 2 = Kasten um die Knöpfe, 3 = eigene Zeile).
-- **Werkzeugleiste über einem Chart** = immer `chartLeisteHtml()` (`.chart-leiste`): Grund `--leiste-bg` (**Akzentfarbe 30 %**, seit 895 — Nutzer *„deutlich kräftiger“*; vorher Textfarbe 9 %) + Linie unten `--leiste-bd` (Akzent 80 %), oben gerundet (sitzt auf dem Chart).
+- **Werkzeugleiste über einem Chart** = immer `chartLeisteHtml()` (`.chart-leiste`): Grund `--leiste-bg` (**Akzentfarbe 30 %**, seit 896 — Nutzer *„deutlich kräftiger“*; vorher Textfarbe 9 %) + Linie unten `--leiste-bd` (Akzent 80 %), oben gerundet (sitzt auf dem Chart).
 - **Chart-Fenster** (`#mPreisGross .gc-hd`): dasselbe Band **randlos über die volle Fensterbreite** oben an der Kante.
 - Neue Bedienleiste → denselben Baustein nehmen, keinen eigenen. Geprüft von `check/leiste.js`.
 - Noch offen (Nutzerentscheid): Filterzeilen oben auf Seiten (News, Calendar, Pairs, Economy Map) und kleine Kopf-Bedienelemente in Karten.

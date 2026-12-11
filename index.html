@@ -3485,7 +3485,7 @@ body.res-return-active #resBackBar{display:flex}
    grossen Charts (.gc-hd): eigener Grund (Textfarbe als Hauch ueber JEDER Kartenfarbe, auch den 30 Hintergruenden 889)
    + Trennlinie unten. In der Karte oben gerundet (sitzt auf dem Chart), im Chart-Fenster randlos ueber die volle Breite.
    Geprueft von check/leiste.js. */
-/* 895 (Nutzer 2026-12-11: "Die Farben muessen deutlich kraeftiger"): statt grauem Hauch (Textfarbe 9 %) die
+/* 896 (Nutzer 2026-12-11: "Die Farben muessen deutlich kraeftiger"): statt grauem Hauch (Textfarbe 9 %) die
    Akzentfarbe der Vorlage - Band 30 %, Linie 80 % */
 :root{--leiste-bg:color-mix(in srgb,var(--accent) 30%,transparent);--leiste-bd:color-mix(in srgb,var(--accent) 80%,transparent)}
 .chart-leiste,.gc-hd{background:var(--leiste-bg);border-bottom:1px solid var(--leiste-bd);border-radius:10px 10px 0 0;padding:6px 8px}
@@ -8600,7 +8600,9 @@ button.gp-nz:hover{border-color:var(--bd2)}
 .gzk-lg.s-asia,.gzk-lg.s-ldn,.gzk-lg.s-ov,.gzk-lg.s-ny{background:var(--s);box-shadow:inset 0 0 0 1px var(--bd2)}
 /* Rahmen + Tageskopf */
 .gzk .gzp-ak,.gzk-zahlen,.gzk-h{position:sticky;left:0;z-index:4}
-.gzk-w{position:relative;overflow-x:auto;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
+/* 892: overflow-x:auto macht overflow-y implizit auto - 20 px ueberstehende Chips liessen das Raster senkrecht
+   scrollen (check/klickscroll A, gemessen 643/663). Senkrecht nie. */
+.gzk-w{position:relative;overflow-x:auto;overflow-y:hidden;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card)}
 .gzk{display:grid;grid-template-columns:64px repeat(5,minmax(150px,1fr));min-width:max(100%,814px)}   /* Mindestbreite = Spalten, sonst haelt sticky die Uhrzeit-Spalte nicht */
 .gzp-kopf{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;background:var(--bg2);border-bottom:1px solid var(--bd2);border-left:1px solid var(--bd);min-width:0}
 .gzp-kopf.gzp-ak{border-left:0}
@@ -9069,11 +9071,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-895 - Chart toolbar band stronger (accent colour); Chart toolbars set apart: own background band + line (chart window full width); Colors: two-tone pairs (solid page background + slightly lighter card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-896 - Chart toolbar band stronger (accent colour), own background band + line; Notes Gameplan live (layout 1): ranking of all currencies + added assets in Bullish/Neutral/Bearish, market recap per day with asset columns Forex/Commodities/Indices &amp; stocks/Crypto and chart markers, editable groups Risk-on/Risk-off; calendar impact colours High red, Medium orange; sidebar: the selection box now glides to the new category, Watchlist moved into Insights; old gameplan grid no longer scrolls vertically"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-895</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-896</span>
     </span>
   </div>
   <div class="hdr-r">

@@ -24498,10 +24498,11 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nachher gemessen (Pixel):** Midnight Leiste rgb(36,45,62) auf Karte rgb(17,26,43) = **+19** je Kanal; hell Fenster-Kopf +21; Fenster-Kopf randlos (1 px = Fensterrahmen).
 - **Wächter** `check/leiste.js` (Gegenprobe → rot). Erster Lauf meldete Midnight fälschlich „ohne Grund (4)“: `color-mix` liefert `color(srgb … / a)` mit Kanälen 0–1 → Parser korrigiert, Gegenprobe weiter rot.
 - **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
+### 2026-12-11 — Nachlauf nach Push 892 (VERSION-CHECK-895)
+- Wächterlauf nach dem Push (neue Regel): 22/23 grün. Rot: `klickscroll` A — alte Gameplan-Seite, `.gzk-w` scrollte senkrecht (gemessen **643/663 px**, 1920 + 390 px). Ursache: `overflow-x:auto` setzt `overflow-y` implizit auf `auto`, überstehende Chips → 20 px Überhang. Nicht durch 890 verursacht (`js/gpzeit.js` seit 878 unverändert, mehr Termine in den Daten). Behoben: `.gzk-w{overflow-y:hidden}`.
 
-### 2026-12-11 — Bedienleiste kräftiger: Akzentfarbe statt grauem Hauch (VERSION-CHECK-895)
+### 2026-12-11 — Bedienleiste kräftiger: Akzentfarbe statt grauem Hauch (VERSION-CHECK-896)
 
 - **Nutzer:** *„Die Farben müssen deutlich kräftiger“* (zur Leiste aus 894).
 - `--leiste-bg` Textfarbe 9 % → **Akzentfarbe 30 %**, `--leiste-bd` Textfarbe 20 % → **Akzentfarbe 80 %** (Midnight Cyan, hell Petrol). Zwischenstufe 20/60 % per Bild geprüft — zu schwach.
 - Aktive Zeit-/EMA-Pillen bleiben unterscheidbar (gefüllt vs. Band).
-
