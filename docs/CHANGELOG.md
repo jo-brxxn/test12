@@ -24547,3 +24547,4 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Raster:** Zeitachsen-Schleife lief nur bis zur letzten Kerze. Neu `datumAb(k)` (k-ter Handelstag nach der letzten Kerze, Wochenende nur bei Krypto) → Linien + Etiketten bis zum rechten Rand.
 - **Umschalter** „Note fields“ (900) sitzt über der Chartfläche, nicht mehr auf der Legende.
 - **Gemessen** (1180×820, 6M, EUR hell / USD Midnight): Fläche 605 px, Band oben 51–111, unten 508–568, Legende 9–47 → kein Überlapp; Pins auf Kästen 0, Pins im Band 0; Umschalter-Unterkante 174 < Fläche oben 182; JS-Fehler 0. Zukunft zeigt „Feb“/„2027“-Etiketten mit Linien.
+- **Wächter** `check/notizlayout.js` B: statt „Band ragt in den Chart“ (888) jetzt „Band in der Fläche, nicht in der Kerzenzone“ (`root.__gcZone`). Gegenprobe `--gegenprobe-band` (Band oben +200 px) → rot (293 > 132 px).

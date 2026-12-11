@@ -389,6 +389,7 @@ function erstellen(root) {
     sb.seite = 'u'; sb.h = spurH(sb.rows); sb.y0 = rb.top - sb.h - (rb.rows ? 6 : 4);
     S.pT = obenSp + (sa.rows ? sa.h + 10 : 0) - 8;
     S.pB = sb.rows ? PH - sb.y0 + 2 : (rb.rows ? PH - rb.top + 6 : 0);
+    root.__gcZone = { o: 8 + S.pT, u: PH - 8 - S.pB };   // 902, check/notizlayout.js: Kerzenzone (px ab Flaeche oben)
     S.vp = { it, oben: ra, unten: rb, spuren: [sa, sb] };
   }
   // Band ausserhalb der Flaeche: Kaesten absolut im Raster, Titel in der rechten Spalte
