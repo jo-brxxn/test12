@@ -3495,6 +3495,15 @@ body.res-return-active #resBackBar{display:flex}
 .chart-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 8px;min-width:0}
 .chart-leiste-l{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;min-width:0}
 .chart-leiste-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 6px;margin-left:auto;min-width:0}
+/* ══ BEDIENLEISTE ABGEGRENZT (892, Nutzer 2026-12-11: "Mach die Leiste abgegrenzt mehr deutlich ... das ist so eine
+   Bedienungsleiste ... Da steht kein Inhalt drin" - Wahl Variante 1 "weil man da die Unterteilung durch den anderen
+   Hintergrund gut erkennt"). EIN Baustein fuer jede Werkzeugleiste ueber einem Chart (chartLeisteHtml) und den Kopf des
+   grossen Charts (.gc-hd): eigener Grund (Textfarbe als Hauch ueber JEDER Kartenfarbe, auch den 30 Hintergruenden 889)
+   + Trennlinie unten. In der Karte oben gerundet (sitzt auf dem Chart), im Chart-Fenster randlos ueber die volle Breite.
+   Geprueft von check/leiste.js. */
+:root{--leiste-bg:color-mix(in srgb,var(--t0) 9%,transparent);--leiste-bd:color-mix(in srgb,var(--t0) 20%,transparent)}
+.chart-leiste,.gc-hd{background:var(--leiste-bg);border-bottom:1px solid var(--leiste-bd);border-radius:10px 10px 0 0;padding:6px 8px}
+.modal.gc-win>.gc-hd{margin:calc(-1 * var(--m-px)) calc(-1 * var(--m-px)) 12px;padding:12px var(--m-px);border-radius:var(--r) var(--r) 0 0}
 .chart-leiste-r .ab-rgs,.chart-leiste-r .ind-hist-toolbar,.chart-leiste-r .histp-range,.chart-leiste-r .pc-inchart-range{margin:0}
 .ctyp{flex-wrap:wrap}
 .ctyp{display:inline-flex;gap:4px}
@@ -9054,11 +9063,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-891 - Price chart: notes layout 4 final, note boxes above/below the chart; backgrounds also in dark mode; background switch in the header; Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-892 - Chart toolbars set apart: own background band + line (chart window full width); Price chart: notes layout 4 final, note boxes above/below the chart; backgrounds also in dark mode; background switch in the header; Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-891</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-892</span>
     </span>
   </div>
   <div class="hdr-r">

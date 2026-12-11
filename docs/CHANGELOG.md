@@ -24466,3 +24466,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - `HG_PAL.kl` neu: 30 klar unterscheidbare helle Töne (Mint, Spring green, Lime, Sky blue, Cornflower, Lavender, Pink, Coral, Sunflower, Turquoise …) statt fast weißer Pastelle. Grenze: `--t3` #515C74 braucht ≥ 4,5:1 → hellster erlaubter Kartenton Luminanz ≈ 0,62; alle 30 ≥ 4,6:1 (Wächter C).
 - Leiste: Knopf *Swap rows* (Pfeile, aktiv = Navy) tauscht die Reihenfolge der Zeilen; nur Ansicht, bewusst nicht gespeichert.
 - Wächter `hintergrund` A um den Tausch erweitert.
+
+### 2026-12-11 — Bedienleisten abgegrenzt: eigener Grund + Trennlinie (VERSION-CHECK-892)
+
+- **Nutzer** (Foto Chart-Fenster, Kopfleiste umkreist): *„Mach die Leiste abgegrenzt mehr deutlich … Da steht kein Inhalt drin … Finde, wo das überall auch noch so ist … berichte mir von den Stellen“* → Vorschau mit 3 Varianten → *„Option 1 weil man da die Unterteilung durch den anderen Hintergrund gut erkennt“*.
+- **Gemessen vorher:** Kopf im Chart-Fenster = Fenstergrund, kein Rand, keine Linie. Das vorhandene Leistenmuster (`.m-btns`) grenzt auch nur mit 1 px Linie ab (gleicher Grund wie das Fenster).
+- **Suche (Messskript, 24 Seiten + USD/GOLD + Chart-Fenster, 1180 px):** 22 Bedienzeilen ohne eigenen Grund/Rand/Linie — A Chart-Werkzeugleisten (Chart-Fenster, Price-Karte, Context-Chart, Trends, Data), B Filterzeilen oben auf Seiten (News, Calendar, Pairs, Economy Map, Sentiment-Reiter), C kleine Kopf-Bedienelemente in Karten (Market overview, Bias scores, Risk sentiment, Asset-Kalender, Journal, Asset-Kopf).
+- **Umgesetzt (A):** ein Baustein — `.chart-leiste` (alle `chartLeisteHtml`-Leisten) + `.gc-hd`: Grund `--leiste-bg` = `--t0` 9 % über der Karte, Linie `--leiste-bd`; im Chart-Fenster randlos über die volle Breite.
+- **Nachher gemessen (Pixel):** Midnight Leiste rgb(36,45,62) auf Karte rgb(17,26,43) = **+19** je Kanal; hell Fenster-Kopf +21; Fenster-Kopf randlos (1 px = Fensterrahmen).
+- **Wächter** `check/leiste.js` (Gegenprobe → rot). Erster Lauf meldete Midnight fälschlich „ohne Grund (4)“: `color-mix` liefert `color(srgb … / a)` mit Kanälen 0–1 → Parser korrigiert, Gegenprobe weiter rot.
+- **Offen:** B und C (Nutzerentscheid); Data-Kopfzeile (Full screen · Indikator · Assets 1/8) gehört zu A, hat aber keinen Chart-Leisten-Baustein.
+
