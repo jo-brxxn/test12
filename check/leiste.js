@@ -1,4 +1,4 @@
-// ── BEDIENLEISTE ABGEGRENZT (893) ────────────────────────────────────────
+// ── BEDIENLEISTE ABGEGRENZT (894) ────────────────────────────────────────
 // Nutzer 2026-12-11 (Foto Chart-Fenster): "Mach die Leiste abgegrenzt mehr deutlich ... das ist so eine
 // Bedienungsleiste ... Da steht kein Inhalt drin. Die muss irgendwie gekennzeichnet sein" - Wahl Variante 1
 // "weil man da die Unterteilung durch den anderen Hintergrund gut erkennt".
