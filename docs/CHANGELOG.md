@@ -24488,3 +24488,8 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Messung:** 8 helle Gründe waren zu dunkel für Text direkt auf der Seite (z. B. *Deep red tint* #D9A9B2: COT-Countdown 3,28:1) → angehoben, alle 60 Gründe ≥ 4,5:1. Sprung Karte/Grund Light 1,16–1,6:1, Dark 1,09–1,18:1.
 - Wächter `hintergrund` neu (S/A/B/C/D), Gegenprobe: Verlauf bleibt am Grund → A rot.
 - Beim Push lag auf `main` schon die 892 einer parallelen Sitzung (Notes Gameplan) → gemergt, Nummer 893.
+
+### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-894)
+- **Nutzer:** *„Mach die Farben deutlich kräftiger“*.
+- Paare neu berechnet (HSL je Farbton, Helligkeit über die Ziel-Luminanz): Light Grund Sättigung 75 %, Luminanz 0,40 (gelb/grün/cyan 0,46), Karte 0,83; Dark Grund 0,012, Karte 0,032, Sättigung bis 90 %. 10 Rot, 10 Blau, 10 weitere (Emerald, Teal, Violet, Purple, Gold, Orange, Lime, Cyan, Magenta, Slate).
+- **Messung:** mit so kräftigem Grund fiel der Hinweis *„⚠ older than usual“* (Amber, Inline-Style) auf 2,66–3,03:1 → grauer Text direkt auf farbigem Grund (Reiter, COT-Countdown/-Meta, Journal-Monat, Amber-Hinweis) = `--t0`; Dark-Karten mit festem Sättigungs-Prozentsatz waren bei Grün/Gelb zu hell (`--t3` 3,71:1) → Dark über Luminanz statt Helligkeit. Danach alle 66 Texte direkt auf dem Grund und alle Textstufen auf allen 60 Karten ≥ 4,5:1, Sprung Karte/Grund ≤ 2,0:1.
