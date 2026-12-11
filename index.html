@@ -22,9 +22,20 @@
   /* Hintergrund-Auswahl entfernt 2026-10-24 ("background soll immer bei
      current sein") - der gemerkte Wert wird geloescht. */
   localStorage.removeItem('fxpro_bg');
-  /* Hintergrund zum Ausprobieren (887) - dieselbe Liste wie HG_LISTE in js/main.js */
-  var hg=localStorage.getItem('fxpro_hg'),HG={mist:1,dawn:1,aurora:1,paper:1,tide:1,vivid:1,storm:1,red:1,navy:1};
-  if(hg&&HG[hg])document.documentElement.setAttribute('data-hg',hg);else if(hg)localStorage.removeItem('fxpro_hg');
+  /* Farben zum Ausprobieren (889, Nutzer 2026-12-11: "30 Varianten, alle mit starken Farben" + je 30 Kartenfarben
+     fuer Light (hell) und Dark (dunkel), wechseln mit dem Modus). EINZIGE Liste - js/main.js liest window.HG_PAL.
+     bg: [Name, Grund, Akzent 1, Akzent 2]; kl/kd: [Name, Kartenfarbe]. 0 = bisheriger Stand. */
+  var P=window.HG_PAL={bg:[['Crimson','#6E0F1C','#D63448','#A0143C'],['Navy','#0D1A33','#2D5ABE','#463CAA'],['Emerald','#053B2C','#0E9F6E','#0B6E5A'],['Royal','#1A1A6E','#3F51E0','#6A3FD0'],['Purple','#3A0F5C','#8B3FD9','#5A1FA0'],['Magenta','#5C0A3F','#D0308A','#8A1F6E'],['Teal','#053C44','#0FA3A3','#106A8A'],['Burnt orange','#6A2400','#D9561A','#A0300F'],['Forest','#123A12','#3E8E2E','#1F5E3A'],['Ocean','#06305C','#1C7FD0','#0C5A8A'],['Wine','#4A0A26','#A02050','#6E1040'],['Indigo','#221A5C','#5A4FD0','#3A2A9A'],['Sunset','#5C1020','#E0602A','#B02A6A'],['Aurora','#0A2A3A','#1FB08A','#6A3FD0'],['Cobalt','#0A2470','#2F6BFF','#1A3FB0'],['Plum','#3E1240','#A04AA0','#6A2070'],['Rust','#5A1E0A','#B8501E','#7A2A10'],['Pine','#0E3328','#2E8A62','#145046'],['Ruby','#5A0618','#E01E4A','#8A0A30'],['Sapphire','#0C1E5A','#2A5FE0','#0F8AC0'],['Amethyst','#2E1650','#7A4AE0','#B040B0'],['Lagoon','#043A4A','#00A0B0','#2060C0'],['Fire','#5A0A0A','#E03A10','#C0105A'],['Jungle','#0A3A20','#20A050','#0A7A7A'],['Night violet','#140A30','#4A2AB0','#8A1F8A'],['Cherry','#5E0A2A','#E0206A','#A0102A'],['Petrol','#0A3040','#1A7A90','#2A4A90'],['Copper','#4A2008','#C0702A','#8A3A1A'],['Neon','#0A0A2A','#E0207A','#2060FF'],['Black gold','#1A1406','#B08A1A','#6A3A0A']],
+    kl:[['Snow','#F7F9FC'],['Rose','#FFF1F2'],['Blush','#FCE7EF'],['Peach','#FFF0E6'],['Cream','#FFF8E8'],['Butter','#FFFBE0'],['Lemon','#FCFCE3'],['Pistachio','#F1F8E4'],['Mint','#EAF8F0'],['Seafoam','#E6F7F4'],['Aqua','#E6F6FA'],['Sky','#EAF3FD'],['Ice','#EEF4FF'],['Periwinkle','#EEF0FD'],['Lavender','#F2EEFC'],['Lilac','#F7EEFB'],['Orchid','#FBEEF8'],['Pearl','#F6F4F0'],['Linen','#FAF5EE'],['Sand','#F6EFE2'],['Stone','#F0F0EC'],['Silver','#EEF1F5'],['Cloud','#F3F6FA'],['Frost','#F0F8FC'],['Sage','#EFF4EC'],['Apricot','#FFEEDD'],['Coral','#FFEBE6'],['Candy','#FFE9F3'],['Glacier','#E8F4F8'],['Vanilla','#FFFAF0']],
+    kd:[['Ink','#0E1524'],['Slate','#1A2130'],['Graphite','#1C1E24'],['Charcoal','#202226'],['Navy','#0F1C3A'],['Royal','#16205A'],['Indigo','#1E1A4A'],['Violet','#261A40'],['Plum','#2E1834'],['Wine','#33121E'],['Maroon','#3A1016'],['Oxblood','#2C0E10'],['Espresso','#2A1C14'],['Bronze','#2E2414'],['Olive','#22261A'],['Moss','#18281C'],['Forest','#10291E'],['Pine','#0E2624'],['Teal','#0E2A30'],['Petrol','#102633'],['Ocean','#0E2140'],['Steel','#1C2836'],['Gunmetal','#232A31'],['Smoke','#24242C'],['Aubergine','#2A1430'],['Crimson','#3A0C1A'],['Rust','#33180E'],['Emerald','#0C2A20'],['Midnight','#080C16'],['Obsidian','#121212']]};
+  window.hgSetzen=function(art,n){var d=document.documentElement,L=P[art],k={bg:'hg',kl:'hgkl',kd:'hgkd'}[art];
+    n=parseInt(n,10);if(!(n>=1&&n<=L.length)){d.removeAttribute('data-'+k);return 0;}
+    d.setAttribute('data-'+k,n);var c=L[n-1];
+    if(art==='bg'){d.style.setProperty('--hg0',c[1]);d.style.setProperty('--hg1',c[2]);d.style.setProperty('--hg2',c[3]);}
+    else d.style.setProperty('--'+k,c[1]);return n;};
+  var hg=localStorage.getItem('fxpro_hg');if(hg==='red')hg='1';else if(hg==='navy')hg='2';
+  if(hg&&!window.hgSetzen('bg',hg))localStorage.removeItem('fxpro_hg');else if(hg)localStorage.setItem('fxpro_hg',hg);
+  window.hgSetzen('kl',localStorage.getItem('fxpro_hgkl'));window.hgSetzen('kd',localStorage.getItem('fxpro_hgkd'));
   /* Style-Menue entfernt 2026-11-16 (Wahl: Hintergrund wie bisher, Karten Crisp fest). */
   localStorage.removeItem('fxpro_stil_hg');localStorage.removeItem('fxpro_stil_el');
   localStorage.removeItem('fxpro_hell_vorschau');
@@ -243,43 +254,30 @@ body{font-family:var(--ff-text);background-image:linear-gradient(180deg,rgba(27,
    Farbe ... in der Farbe mehr Bewegung" -> "Bau alle Varianten in die App ein ... noch extremere Optionen ... eine rote
    und eine dunkelblaue Option". Hell + dunkel (888). Wahl: Settings > Appearance > Background (Sync appHg).
    Bewegung (Tide, Storm) nur als transform einer festen Ebene (docs/performance.md), aus bei reduzierter Bewegung. ══ */
-html[data-hg]:not([data-fx-theme]) body{background-image:none}
-html[data-hg="mist"]:not([data-fx-theme]) body{background-color:#E3EBF5;background-image:radial-gradient(60% 55% at 12% 8%,rgba(120,150,220,.32),transparent 70%),radial-gradient(55% 60% at 92% 30%,rgba(165,150,225,.24),transparent 70%),radial-gradient(70% 60% at 55% 105%,rgba(110,175,205,.26),transparent 70%)}
-html[data-hg="dawn"]:not([data-fx-theme]) body{background-color:#E6ECF6;background-image:radial-gradient(50% 45% at 85% 0%,rgba(255,255,255,.75),transparent 70%),linear-gradient(135deg,#DCE6F5 0%,#E9E6F6 45%,#DDEBF3 100%)}
-html[data-hg="aurora"]:not([data-fx-theme]) body{background-color:#E1E9F5;background-image:radial-gradient(45% 50% at 20% 20%,rgba(70,110,210,.30),transparent 72%),radial-gradient(40% 45% at 80% 75%,rgba(60,170,170,.22),transparent 72%),radial-gradient(50% 40% at 75% 10%,rgba(140,110,220,.20),transparent 72%),radial-gradient(45% 45% at 15% 90%,rgba(90,140,220,.18),transparent 72%)}
-html[data-hg="paper"]:not([data-fx-theme]) body{background-color:#E3EBF5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(70% 60% at 10% 0%,rgba(120,150,220,.22),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(140,130,215,.18),transparent 70%)}
-html[data-hg="vivid"]:not([data-fx-theme]) body{background-color:#D5E0F3;background-image:radial-gradient(45% 50% at 15% 15%,rgba(40,90,230,.55),transparent 72%),radial-gradient(45% 50% at 85% 25%,rgba(150,80,235,.45),transparent 72%),radial-gradient(50% 50% at 70% 95%,rgba(20,170,170,.45),transparent 72%),radial-gradient(40% 40% at 10% 95%,rgba(60,130,240,.40),transparent 72%)}
-html[data-hg="red"]:not([data-fx-theme]) body{background-color:#6E0F1C;background-image:radial-gradient(55% 55% at 15% 10%,rgba(214,52,72,.75),transparent 72%),radial-gradient(50% 55% at 90% 30%,rgba(160,20,60,.70),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(235,90,70,.55),transparent 72%)}
-html[data-hg="navy"]:not([data-fx-theme]) body{background-color:#0D1A33;background-image:radial-gradient(55% 55% at 15% 10%,rgba(45,90,190,.65),transparent 72%),radial-gradient(50% 55% at 90% 35%,rgba(70,60,170,.50),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(30,120,170,.45),transparent 72%)}
-html[data-hg="tide"]:not([data-fx-theme]) body,html[data-hg="storm"]:not([data-fx-theme]) body{background-color:#E3EBF5}
-html[data-hg="storm"]:not([data-fx-theme]) body{background-color:#D3DEF2}
-html[data-hg="tide"]:not([data-fx-theme]) body::before,html[data-hg="storm"]:not([data-fx-theme]) body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;will-change:transform;
-  background:radial-gradient(35% 35% at 25% 25%,rgba(120,150,220,.34),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(165,150,225,.26),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(110,175,205,.28),transparent 70%);animation:hgTide 40s ease-in-out infinite alternate}
-html[data-hg="storm"]:not([data-fx-theme]) body::before{background:radial-gradient(35% 35% at 25% 25%,rgba(40,90,230,.55),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(150,80,235,.45),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(20,170,170,.45),transparent 70%);animation:hgStorm 16s ease-in-out infinite alternate}
-@keyframes hgTide{to{transform:translate3d(6%,-4%,0) rotate(8deg) scale(1.08)}}
-@keyframes hgStorm{0%{transform:none}50%{transform:translate3d(-8%,6%,0) rotate(-14deg) scale(1.15)}100%{transform:translate3d(9%,-5%,0) rotate(16deg) scale(1.05)}}
-/* Dunkler Modus (888, Nutzer: "die Farben auch fuer den Dark Mode ... dass einfach helle Farben dunkler werden") */
-html[data-hg][data-fx-theme] body{background-image:none}
-html[data-hg="mist"][data-fx-theme] body{background-color:#0A101C;background-image:radial-gradient(60% 55% at 12% 8%,rgba(60,90,170,.30),transparent 70%),radial-gradient(55% 60% at 92% 30%,rgba(100,80,170,.22),transparent 70%),radial-gradient(70% 60% at 55% 105%,rgba(40,110,140,.24),transparent 70%)}
-html[data-hg="dawn"][data-fx-theme] body{background-color:#0B111E;background-image:radial-gradient(50% 45% at 85% 0%,rgba(120,140,200,.16),transparent 70%),linear-gradient(135deg,#0C1528 0%,#151330 45%,#0B1A24 100%)}
-html[data-hg="aurora"][data-fx-theme] body{background-color:#090F1B;background-image:radial-gradient(45% 50% at 20% 20%,rgba(50,90,200,.34),transparent 72%),radial-gradient(40% 45% at 80% 75%,rgba(20,130,130,.28),transparent 72%),radial-gradient(50% 40% at 75% 10%,rgba(110,70,200,.24),transparent 72%),radial-gradient(45% 45% at 15% 90%,rgba(50,100,190,.22),transparent 72%)}
-html[data-hg="paper"][data-fx-theme] body{background-color:#0A101C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(70% 60% at 10% 0%,rgba(60,90,170,.22),transparent 70%),radial-gradient(70% 60% at 100% 100%,rgba(90,70,160,.20),transparent 70%)}
-html[data-hg="vivid"][data-fx-theme] body{background-color:#070C18;background-image:radial-gradient(45% 50% at 15% 15%,rgba(40,90,230,.50),transparent 72%),radial-gradient(45% 50% at 85% 25%,rgba(140,60,230,.42),transparent 72%),radial-gradient(50% 50% at 70% 95%,rgba(10,150,150,.42),transparent 72%),radial-gradient(40% 40% at 10% 95%,rgba(50,110,230,.36),transparent 72%)}
-html[data-hg="red"][data-fx-theme] body{background-color:#26060D;background-image:radial-gradient(55% 55% at 15% 10%,rgba(160,30,50,.60),transparent 72%),radial-gradient(50% 55% at 90% 30%,rgba(120,15,45,.55),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(170,60,40,.40),transparent 72%)}
-html[data-hg="navy"][data-fx-theme] body{background-color:#050B18;background-image:radial-gradient(55% 55% at 15% 10%,rgba(35,70,160,.55),transparent 72%),radial-gradient(50% 55% at 90% 35%,rgba(55,45,140,.45),transparent 72%),radial-gradient(60% 55% at 50% 105%,rgba(20,90,130,.40),transparent 72%)}
-html[data-hg="tide"][data-fx-theme] body,html[data-hg="storm"][data-fx-theme] body{background-color:#0A101C}
-html[data-hg="tide"][data-fx-theme] body::before,html[data-hg="storm"][data-fx-theme] body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;will-change:transform;
-  background:radial-gradient(35% 35% at 25% 25%,rgba(60,90,170,.34),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(100,80,170,.26),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(40,110,140,.28),transparent 70%);animation:hgTide 40s ease-in-out infinite alternate}
-html[data-hg="storm"][data-fx-theme] body::before{background:radial-gradient(35% 35% at 25% 25%,rgba(40,90,230,.50),transparent 70%),radial-gradient(35% 40% at 75% 40%,rgba(140,60,230,.42),transparent 70%),radial-gradient(40% 35% at 50% 80%,rgba(10,150,150,.42),transparent 70%);animation:hgStorm 16s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){html[data-hg] body::before{animation:none!important}}
-body.no-ui-anim::before{animation-play-state:paused!important}
-/* Rot/Dunkelblau: Text, der direkt auf dem Hintergrund steht, wird hell (gemessen 887 auf allen Seiten der Leiste:
+/* 889: 30 kraeftige Hintergruende aus drei Farben (--hg0 Grund, --hg1/--hg2 Akzente, gesetzt in der Frueh-Weiche);
+   Dark mode = dieselbe Farbe abgedunkelt. Karten: --hgkl nur Light, --hgkd nur Dark. */
+/* Vorgaben nur gegen leere Tokens - die Frueh-Weiche ueberschreibt sie am <html> */
+:root{--hg0:#6E0F1C;--hg1:#D63448;--hg2:#A0143C;--hgkl:#FFFFFF;--hgkd:#111A2B}
+html[data-hg] body{background-color:var(--hg0);background-image:radial-gradient(55% 55% at 15% 10%,color-mix(in srgb,var(--hg1) 72%,transparent),transparent 72%),radial-gradient(50% 55% at 90% 30%,color-mix(in srgb,var(--hg2) 68%,transparent),transparent 72%),radial-gradient(60% 50% at 50% 100%,color-mix(in srgb,var(--hg1) 40%,transparent),transparent 75%),linear-gradient(135deg,var(--hg0),color-mix(in srgb,var(--hg0) 70%,#000))}
+html[data-hg][data-fx-theme] body{background-color:color-mix(in srgb,var(--hg0) 50%,#000);background-image:radial-gradient(55% 55% at 15% 10%,color-mix(in srgb,var(--hg1) 42%,transparent),transparent 72%),radial-gradient(50% 55% at 90% 30%,color-mix(in srgb,var(--hg2) 40%,transparent),transparent 72%),linear-gradient(135deg,color-mix(in srgb,var(--hg0) 50%,#000),color-mix(in srgb,var(--hg0) 25%,#000))}
+html[data-hgkl]:not([data-fx-theme]){--card:var(--hgkl);--bg2:var(--hgkl)}
+html[data-hgkd][data-fx-theme]{--card:var(--hgkd);--bg2:var(--hgkd)}
+/* Kraeftiger Grund: Text, der direkt auf dem Hintergrund steht, wird hell (gemessen 887 auf allen Seiten der Leiste:
    Reiter .km-tab, COT-Countdown/-Meta, Trade-journal-Monat; Waechter check/hintergrund.js) */
-:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab,.cot-cd-lbl,.cot-cd,.cot-meta,.tj-monat,.tj-cloud){color:rgba(255,255,255,.78)}
-:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.cot-cd-lbl,.cot-cd,.cot-meta,.tj-cloud) :is(b,i,span):not([style*="--amber"]){color:inherit}
-:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .cot-meta b[style*="--amber"]{color:#FFD08A!important}
-:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) :is(.km-tab.on,.cot-cd b,.cot-meta b,.tj-monat){color:#fff}
-:is(html[data-hg="red"],html[data-hg="navy"]):not([data-fx-theme]) .km-tab.on{border-bottom-color:#fff}
+html[data-hg]:not([data-fx-theme]) :is(.km-tab,.cot-cd-lbl,.cot-cd,.cot-meta,.tj-monat,.tj-cloud){color:rgba(255,255,255,.78)}
+html[data-hg]:not([data-fx-theme]) :is(.cot-cd-lbl,.cot-cd,.cot-meta,.tj-cloud) :is(b,i,span):not([style*="--amber"]){color:inherit}
+html[data-hg]:not([data-fx-theme]) .cot-meta b[style*="--amber"]{color:#FFD08A!important}
+html[data-hg]:not([data-fx-theme]) :is(.km-tab.on,.cot-cd b,.cot-meta b,.tj-monat){color:#fff}
+html[data-hg]:not([data-fx-theme]) .km-tab.on{border-bottom-color:#fff}
+/* Zahlenleiste oben (889): Tipp auf eine Zahl = sofort aktiv; Knopf "Colors" in der Kopfzeile oeffnet/schliesst */
+.hg-leiste{position:fixed;left:0;right:0;top:0;z-index:9000;display:flex;flex-direction:column;gap:6px;padding:8px 48px 8px 10px;background:var(--bg2);border-bottom:1px solid var(--bd);box-shadow:0 6px 18px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+.hg-leiste[hidden]{display:none}
+.hg-zeile{display:flex;align-items:center;gap:8px;min-width:0}
+.hg-zeile>b{flex:none;width:92px;font-size:var(--fs-xs);color:var(--t2)}
+.hg-zeile>.zp>button{height:var(--h-s);min-width:34px;padding:0 6px;display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);color:var(--t1);background:transparent;border:0;cursor:pointer}
+.hg-zeile>.zp>button.on{background:var(--ui-act)!important;color:var(--ui-act-fg)!important}
+.hg-zeile>.zp>button>i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.hg-zu{position:absolute;right:8px;top:8px;width:34px;height:34px}
 .hg-knopf .btn-lbl{white-space:nowrap}
 /* 888 gemessen 1194 px: mit Namen rueckte der Kopf so eng, dass der Suchtext unter "Saved" lief (check/ueberlappung C) - schmaler nur das Symbol */
 @media(max-width:1299px){.hg-knopf .btn-lbl{display:none}}
@@ -8969,6 +8967,7 @@ button.gp-nz:hover{border-color:var(--bd2)}
 </style>
 </head>
 <body>
+<div class="hg-leiste" id="hgLeiste" hidden></div>
 <!-- LADEBILDSCHIRM (Nutzer 2026-09-24): animiertes FX-Logo, bis die Daten da
      sind, dann langsam ausblenden (js/main.js: ladeOvAusblenden). Ersetzt
      das entfernte Cockpit-Intro. -->
@@ -9053,19 +9052,19 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-888 - Price chart: notes layout 4 final, note boxes above/below the chart; backgrounds also in dark mode; background switch in the header; Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-889 - Price chart: notes layout 4 final, note boxes above/below the chart; backgrounds also in dark mode; background switch in the header; Background to try in Settings: 9 options incl. Vivid, Storm, Red, Navy; Notes: market map Tailwinds/Headwinds, root What drives markets; Notes: Gameplan moves in (Market map | Gameplan switch), layout preview in 5 arrangements: week timeline, ranking, market recap window"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-888</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-889</span>
     </span>
   </div>
   <div class="hdr-r">
     <button class="btn" id="undoBtn" onclick="doUndo()" disabled title="Back (Undo)">←</button>
     <button class="btn" id="redoBtn" onclick="doRedo()" disabled title="Forward (Redo)">→</button>
     <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(this)">
-    <!-- 888 Nutzer: "baue ganz oben in der Leiste den Umschalter um fuer alle Varianten" - Tipp = naechster Hintergrund -->
-    <button class="btn hg-knopf" id="hgKnopf" onclick="hgWeiter()" title="Background: tap for the next one"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span class="btn-lbl" id="hgKnopfL"> Current</span></button>
+    <!-- 888/889 Nutzer: "einmal oben ... diese Varianten hinmachst, oder dass ich einfach auf 1, 2, 3 ... drücken kann" - oeffnet die Zahlenleiste #hgLeiste -->
+    <button class="btn hg-knopf" id="hgKnopf" onclick="hgLeiste()" title="Colors: background and cards"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span class="btn-lbl" id="hgKnopfL"> Colors</span></button>
     <button class="btn" onclick="openHelpM()" title="How the scoring works"><svg class="ic ic-help" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="btn-lbl"> Help</span></button>
     <button class="profile-btn" id="profileBtn" onclick="profilKlick(event)" onpointerdown="profilDruckStart(event)" onpointerup="profilDruckEnde()" onpointerleave="profilDruckEnde()" onpointercancel="profilDruckEnde()" oncontextmenu="return false" title="Settings · long press: dark / light mode">
       <span class="profile-circle" id="profileCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>

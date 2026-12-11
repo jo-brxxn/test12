@@ -7255,14 +7255,14 @@ function saveSoon(){
 function exportData(){
   const data=JSON.parse(snap());
   data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();data.scoreMode=scoreMode;
-  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHg=appHg;
+  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHg=appHg;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
   const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(data,null,2));
   a.download='fx-analyst-'+todayStr()+'.json';a.click();
 }
 function importData(input){
   const f=input.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.appHg!==undefined){appHg=normHg(_imp.appHg);try{appHg?localStorage.setItem('fxpro_hg',appHg):localStorage.removeItem('fxpro_hg');}catch(e){}applyHg();}if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}{const t=tgArtenAus(_imp);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
+  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.appHg!==undefined)setHgArt('bg',_imp.appHg);if(_imp.appHgKl!==undefined)setHgArt('kl',_imp.appHgKl);if(_imp.appHgKd!==undefined)setHgArt('kd',_imp.appHgKd);if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}{const t=tgArtenAus(_imp);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
   r.readAsText(f);input.value='';
 }
 
@@ -7774,7 +7774,7 @@ async function cloudPushRoh(manual){
     // zuruecksetzen - siehe cloudPull-Kommentar).
     const z0=_userEditZaehler;
     const gesendet=snap();
-    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHg=appHg;
+    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHg=appHg;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
     if(APP_VER)data.appVer=APP_VER;
     // Kompakter Score-Schnappschuss fuer serverseitige Reports (weekly-report.yml)
     // UND fuer die serverseitige Score-Historie (update-ff-calendar.yml,
@@ -7972,7 +7972,7 @@ async function cloudPullRoh(manual,forceOverwrite){
       // String. Mit einem truthy-Check kaeme "zurueck auf Terminal Pro" nie
       // auf dem anderen Geraet an - derselbe Fall wie bei designHue/null.
       if(!prefPending&&cd.fxTheme!==undefined){fxTheme=normFxTheme(cd.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}
-      if(!prefPending&&cd.appHg!==undefined){appHg=normHg(cd.appHg);try{appHg?localStorage.setItem('fxpro_hg',appHg):localStorage.removeItem('fxpro_hg');}catch(e){}applyHg();}
+      if(!prefPending&&(cd.appHg!==undefined||cd.appHgKl!==undefined||cd.appHgKd!==undefined)){if(cd.appHg!==undefined)appHg=normHg(String(cd.appHg));if(cd.appHgKl!==undefined)appHgKl=normHgN('kl',cd.appHgKl);if(cd.appHgKd!==undefined)appHgKd=normHgN('kd',cd.appHgKd);try{for(const[a,w]of[['bg',appHg],['kl',appHgKl],['kd',appHgKd]])w?localStorage.setItem(HG_KEYS[a],String(w)):localStorage.removeItem(HG_KEYS[a]);}catch(e){}applyHg();}
       if(!prefPending&&cd.uiAnimEnabled!==undefined){uiAnimEnabled=cd.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}
       if(!prefPending&&cd.dataAnimEnabled!==undefined){dataAnimEnabled=cd.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}
       if(!prefPending&&cd.telegramEnabled!==undefined){telegramEnabled=cd.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}
@@ -28137,6 +28137,8 @@ let fxTheme=(()=>{try{return normFxTheme(localStorage.getItem('fxpro_theme'));}c
 function applyFxTheme(){
   if(fxTheme)document.documentElement.setAttribute('data-fx-theme',fxTheme);
   else document.documentElement.removeAttribute('data-fx-theme');
+  // 889: Kartenzeile der Farbleiste wechselt mit dem Modus (Light ↔ Dark)
+  try{updHgKnoepfe();}catch(e){}
   // Kugel-Farben haengen am Modus (js/globe.js GLOBE_PALETTEN) - bei laufender Kugel neu aufbauen
   try{if(typeof curPage!=='undefined'&&curPage==='dash'&&document.querySelector('#dashGlobeHost svg')&&document.querySelector('#dashGlobeHost').dataset.palette!==globePaletteKey()){startGlobes({neu:true});renderDash();}}catch(e){}
   // ⚠ Drei Literale, eine Farbe (siehe docs/design-system.md): das
@@ -28164,47 +28166,60 @@ function toggleFxTheme(){
   applyFxTheme();updFxThemeToggleBtn();
   try{cloudAutoSync();}catch(e){}
 }
-// ══ HINTERGRUND zum Ausprobieren (887) ═══════════════════════════════════
-// Nutzer 2026-12-11: "Bau alle Varianten in die App ein sodass ich sie ausprobieren kann und mach noch extremere
-// Optionen und mach eine rote und eine dunkelblaue Option". '' = bisheriger Hintergrund. Hell + dunkel (888).
-// Gleicher Sync-Weg wie fxTheme (Push, Pull mit prefPending, Export/Import); Liste auch in der Frueh-Weiche im <head>.
-const HG_LISTE=[
-  {id:'',      name:'Current'},
-  {id:'mist',  name:'Mist'},
-  {id:'dawn',  name:'Dawn'},
-  {id:'aurora',name:'Aurora'},
-  {id:'paper', name:'Paper'},
-  {id:'tide',  name:'Tide'},
-  {id:'vivid', name:'Vivid'},
-  {id:'storm', name:'Storm'},
-  {id:'red',   name:'Red'},
-  {id:'navy',  name:'Navy'},
-];
-function normHg(v){return HG_LISTE.some(h=>h.id&&h.id===v)?v:'';}
-let appHg=(()=>{try{return normHg(localStorage.getItem('fxpro_hg'));}catch(e){return '';}})();
+// ══ FARBEN zum Ausprobieren (887 → 889) ══════════════════════════════════
+// Nutzer 2026-12-11 (889): "mach da 30 Varianten hin, alle mit starken Farben" + "eine zweite Auswahl ... nur im Light
+// Mode ... 30 Varianten ... helle Farben" + "das gleiche auch für den Dark Mode, nur mit dunklen Farben ... wenn ich
+// wechsle, dann wechseln auch die Varianten". Zahl 0 = bisheriger Stand, 1-30 = window.HG_PAL (Frueh-Weiche im <head>,
+// EINZIGE Liste). Drei Werte, gleicher Sync-Weg wie fxTheme: appHg (Hintergrund), appHgKl (Karten Light), appHgKd (Dark).
+const HG_PAL=window.HG_PAL||{bg:[],kl:[],kd:[]};
+const HG_KEYS={bg:'fxpro_hg',kl:'fxpro_hgkl',kd:'fxpro_hgkd'};
+function normHgN(art,v){const n=parseInt(v,10);return n>=1&&n<=(HG_PAL[art]||[]).length?n:0;}
+function normHg(v){if(v==='red')return 1;if(v==='navy')return 2;return normHgN('bg',v);}
+const _hgLs=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+let appHg=normHg(_hgLs('fxpro_hg')),appHgKl=normHgN('kl',_hgLs('fxpro_hgkl')),appHgKd=normHgN('kd',_hgLs('fxpro_hgkd'));
+function hgWert(art){return art==='bg'?appHg:art==='kl'?appHgKl:appHgKd;}
 function applyHg(){
-  if(appHg)document.documentElement.setAttribute('data-hg',appHg);else document.documentElement.removeAttribute('data-hg');
+  if(typeof window.hgSetzen==='function'){window.hgSetzen('bg',appHg);window.hgSetzen('kl',appHgKl);window.hgSetzen('kd',appHgKd);}
   updHgKnoepfe();
 }
-// 888: Umschalter in der Kopfzeile (Tipp = naechster), Name des aktiven Hintergrunds im Knopf
-function updHgKnoepfe(){
-  const h=HG_LISTE.find(x=>x.id===appHg)||HG_LISTE[0],l=document.getElementById('hgKnopfL'),k=document.getElementById('hgKnopf');
-  if(l)l.textContent=' '+h.name;if(k)k.setAttribute('aria-label','Background: '+h.name+' - tap for the next one');
+// Zahlenleiste oben: Zeile "Background" + Zeile "Cards" des aktuellen Modus (Light ↔ Dark wechselt mit)
+function hgLeisteHtml(){
+  const dunkel=document.documentElement.hasAttribute('data-fx-theme'),ka=dunkel?'kd':'kl';
+  const zeile=(art,titel)=>{const L=HG_PAL[art]||[],w=hgWert(art);
+    return '<div class="hg-zeile"><b>'+titel+'</b><div class="zp">'
+      +'<button type="button" class="'+(w===0?'on':'')+'" onclick="setHgArt(\''+art+'\',0)" title="Current">0</button>'
+      +L.map((c,i)=>'<button type="button" class="'+(w===i+1?'on':'')+'" onclick="setHgArt(\''+art+'\','+(i+1)+')" title="'+c[0]+'"><i style="background:'+(art==='bg'?'linear-gradient(135deg,'+c[2]+','+c[1]+')':c[1])+'"></i>'+(i+1)+'</button>').join('')
+      +'</div></div>';};
+  return zeile('bg','Background')+zeile(ka,dunkel?'Cards · Dark':'Cards · Light')
+    +'<button type="button" class="btn hg-zu" onclick="hgLeiste(false)" title="Close" aria-label="Close"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 }
-function hgWeiter(){const i=HG_LISTE.findIndex(x=>x.id===appHg);setHg(HG_LISTE[(i+1)%HG_LISTE.length].id);}
-function setHg(v){
-  appHg=normHg(v);
+function hgLeiste(auf){
+  const el=document.getElementById('hgLeiste');if(!el)return;
+  const zeigen=auf===undefined?el.hidden:!!auf;
+  if(zeigen)el.innerHTML=hgLeisteHtml();
+  el.hidden=!zeigen;
+}
+function updHgKnoepfe(){
+  const dunkel=document.documentElement.hasAttribute('data-fx-theme'),k=document.getElementById('hgKnopf');
+  if(k)k.setAttribute('aria-label','Colors: background '+appHg+', cards '+(dunkel?appHgKd:appHgKl));
+  const el=document.getElementById('hgLeiste');if(el&&!el.hidden)el.innerHTML=hgLeisteHtml();
+}
+function setHgArt(art,v){
+  const n=art==='bg'?normHg(String(v)):normHgN(art,v);
+  if(art==='bg')appHg=n;else if(art==='kl')appHgKl=n;else appHgKd=n;
   try{
-    appHg?localStorage.setItem('fxpro_hg',appHg):localStorage.removeItem('fxpro_hg');
+    n?localStorage.setItem(HG_KEYS[art],String(n)):localStorage.removeItem(HG_KEYS[art]);
     localStorage.setItem('fxpro_updated',new Date().toISOString());
     _lsUpdatedSeen=localStorage.getItem('fxpro_updated');
   }catch(e){
-    alert('The background could not be saved: '+(e&&e.message||e)+'\nIt stays active until you reload.');
+    alert('The color could not be saved: '+(e&&e.message||e)+'\nIt stays active until you reload.');
   }
   markPrefEdit();
   applyHg();
   try{cloudAutoSync();}catch(e){}
 }
+function setHg(v){setHgArt('bg',v);}
+function hgWeiter(){setHgArt('bg',(appHg+1)%((HG_PAL.bg||[]).length+1));}
 // ══ HINTERGRUND: Auswahl entfernt 2026-10-24, 887 als Ausprobier-Auswahl zurueck (oben) ══
 // Nutzer: "background soll immer bei current sein also die Einstellungen
 // dazu loeschen". Die Auswahl (White + drei Marmor-Bilder, seit 2026-09-11)
@@ -29387,7 +29402,7 @@ Object.assign(window,{renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npR
   // ⚠ toggleFxTheme haengt am onchange des Dark-mode-Schalters - ohne diese
   // Zeile wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   toggleFxTheme,updFxThemeToggleBtn,applyFxTheme,normFxTheme,FX_THEMES,
-  setHg,applyHg,HG_LISTE,hgWeiter,
+  setHg,setHgArt,applyHg,HG_PAL,hgWeiter,hgLeiste,
   // ⚠ Alle fuenf haengen an onclick/oninput im Modal-HTML - fehlt eine,
   // wirft der Klick still ein ReferenceError (CLAUDE.md Regel 6).
   pinHist,pinHistAuf,pinHistLoeschen,
