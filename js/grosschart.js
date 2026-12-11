@@ -82,7 +82,7 @@ function erstellen(root) {
     L: root.querySelector('.gc-leg'), leiste: root.querySelector('.gc-leiste'), titel: root.querySelector('.gc-titel'),
     auto: root.querySelector('.gc-k-auto'), mark: root.querySelector('.gc-k-mark') };
   // Notiz-Baender ueber und unter der Chartflaeche (888) - in Fenster und Seite gleich
-  // 901 (Nutzer 2026-12-11: "die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie
+  // 902 (Nutzer 2026-12-11: "die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie
   // gerade aber oben und unten im Chart"): die Baender liegen IN der Chartflaeche - oben unter der Legende, unten ueber
   // der Zeitachse; plan() reserviert ihren Platz (S.pT/S.pB), die Kerzen stehen nur dazwischen.
   if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.appendChild(d); }
@@ -94,7 +94,7 @@ function erstellen(root) {
   if (E.BO && root.closest('#mPreisGross') && !root.querySelector('.gc-vsw')) {
     const d = document.createElement('div'); d.className = 'gc-vsw';
     d.innerHTML = `<span class="gc-vsw-l">Note fields</span><span class="zp" role="group" aria-label="Note fields design">${['Now', '1', '2', '3', '4', '5'].map((t, i) => `<button type="button" class="ind-hist-range-btn" data-gcf="${i}" onclick="gcFeldVar(${i})">${t}</button>`).join('')}</span>`;
-    E.f.parentNode.insertBefore(d, E.f); feldVarZeigen();   // 901: ueber der Chartflaeche (Baender liegen jetzt darin)
+    E.f.parentNode.insertBefore(d, E.f); feldVarZeigen();   // 902: ueber der Chartflaeche (Baender liegen jetzt darin)
   }
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
@@ -223,7 +223,7 @@ function erstellen(root) {
     // Zeitachse: Monats-/Jahreswechsel, bei engem Zoom Tage
     const a = Math.max(0, Math.floor(S.i0)), b = Math.min(S.kz.length - 1, Math.ceil(S.i1)), sl = slot();
     const zeit = []; let letztX = -1e9;
-    // 901 (Nutzer 2026-12-11: "im Chart Hintergrund fehlen diese Linien die von oben runter gehen rechts vom Preis"):
+    // 902 (Nutzer 2026-12-11: "im Chart Hintergrund fehlen diese Linien die von oben runter gehen rechts vom Preis"):
     // Raster + Zeitachse laufen rechts der letzten Kerze weiter - Daten in Handelstagen fortgeschrieben
     const nK = S.kz.length, bz = Math.min(Math.ceil(S.i1), nK - 1 + 4000), dt = i => i < nK ? S.kz[i].d : datumAb(i - nK + 1);
     for (let i = a; i <= Math.max(b, bz); i++) {

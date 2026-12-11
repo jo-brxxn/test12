@@ -24534,7 +24534,13 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - Geprüft: 0 JS-Fehler, in keiner Variante überlappt der Titel einen Kasten. ⚠ Im Paar-Modus (Basis oben / Quote unten) gelten dieselben Bull/Bear-Farben — bei der Wahl klären.
 - **Nach der Wahl:** Variante fest ins CSS, Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen` und CSS-Block „Prototyp 899“ entfernen.
 
-### 901 — 2026-12-11 — Notiz-Kästen zurück in den Chart (oben/unten), Raster rechts vom Preis
+### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-901)
+- **Nutzer:** *„Mach die Farben deutlich kräftiger“*.
+- Paare neu berechnet (HSL je Farbton, Helligkeit über die Ziel-Luminanz): Light Grund Sättigung 75 %, Luminanz 0,40 (gelb/grün/cyan 0,46), Karte 0,83; Dark Grund 0,012, Karte 0,032, Sättigung bis 90 %. 10 Rot, 10 Blau, 10 weitere (Emerald, Teal, Violet, Purple, Gold, Orange, Lime, Cyan, Magenta, Slate).
+- **Messung:** mit so kräftigem Grund fiel der Hinweis *„⚠ older than usual“* (Amber, Inline-Style) auf 2,66–3,03:1 → grauer Text direkt auf farbigem Grund (Reiter, COT-Countdown/-Meta, Journal-Monat, Amber-Hinweis) = `--t0`; Dark-Karten mit festem Sättigungs-Prozentsatz waren bei Grün/Gelb zu hell (`--t3` 3,71:1) → Dark über Luminanz statt Helligkeit. Danach alle 66 Texte direkt auf dem Grund und alle Textstufen auf allen 60 Karten ≥ 4,5:1, Sprung Karte/Grund ≤ 2,0:1.
+- Parallele Sitzung lag auf `main` schon bei 899/900 → zweimal gemergt, Nummer 901.
+- **Wächter** `check/leistemarker.js`: misst die **Startzeit** der `transform`-Animation gegen die Klickzeit (erster Entwurf maß die Position auf dem Hauptthread — die ist während des Aufbaus eingefroren und meldete fälschlich 273–441 ms). Gegenprobe synchroner Aufbau → rot.
+### 902 — 2026-12-11 — Notiz-Kästen zurück in den Chart (oben/unten), Raster rechts vom Preis
 
 - **Nutzer** (Foto EUR-Chartfenster, 897): *„Ich will das du die Marker in den Chart wieder integriert also nicht direkt an die Linien sondern wie gerade aber oben und unten im Chart und im Chart Hintergrund fehlen diese Linien die von oben runter gehen rechts vom Preis“*.
 - **Kästen:** `.gc-bo`/`.gc-bu` hängen jetzt in `E.f` (`.gc-flaeche`), absolut, volle Plotbreite. `plan()` reserviert oben Band + Pin-Spur (`S.pT`), unten Pin-Spur + Band (`S.pB`); Bild-Export zeichnet die Kästen an ihrer Lage im Chart.
