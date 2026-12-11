@@ -70,7 +70,8 @@ function zeitleisteHtml() {
     .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
   const notiz = {}; try { gpNotizenAlle().forEach(n => { (notiz[n.d] = notiz[n.d] || []).push(n); }); } catch (e) { }
   const spalte = (d, i) => {
-    const we = i >= 5, ist = d === heute, vorbei = d < heute, evs = we ? [] : evAm(d);
+    // Wochenende (884): Sonntagabend-UTC-Releases (NZD/AUD/JPY = Montagmorgen dort) nicht verschlucken - als Zaehler
+    const we = i >= 5, ist = d === heute, vorbei = d < heute, evs = evAm(d);
     let evHtml = '', jetztGesetzt = false;
     evs.forEach(e => {
       const weg = vorbei || (ist && isEvtPast(e));
@@ -82,7 +83,7 @@ function zeitleisteHtml() {
     const nn = notiz[d] || [];
     const punkte = nn.map(n => `<li>${n.a ? `<b>${escH(n.a)}</b> ` : ''}${escH(n.tx || n.ev || '')}</li>`).join('');
     return {
-      ev: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-ev${we ? ' we' : ''}">${we ? '' : (evHtml || '<span class="ngp-leer">No high-impact release</span>')}</div>`,
+      ev: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-ev${we ? ' we' : ''}">${we ? (evs.length ? `<span class="ngp-we-n" title="${escH(evs.map(e => (e.time || '') + ' ' + (e.currencies || '') + ' ' + (e.name || '')).join(' · '))}">${evs.length} release${evs.length === 1 ? '' : 's'}</span>` : '') : (evHtml || '<span class="ngp-leer">No high-impact release</span>')}</div>`,
       pt: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-pt${we ? ' we' : ''}${ist ? ' heute' : ''}${vorbei ? ' vorbei' : ''}"><span class="ngp-dot"></span><span class="ngp-tag"><b>${WT[wtag(d)]}</b> ${tagZahl(d)}${ist ? ' · Today' : ''}</span></div>`,
       bl: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-bl${we ? ' we' : ''}">${we ? (nn.length ? `<span class="ngp-we-n">${nn.length}</span>` : '') : `${punkte ? `<ul class="ngp-pk">${punkte}</ul>` : ''}<button class="ngp-add" onclick="gpzNeu('${d}')">+ Point</button>`}</div>`,
       rc: `<div style="grid-column:${i + 1}" class="ngp-c ngp-c-rc${we ? ' we' : ''}">${we ? '' : `<button class="ngp-recap" onclick="npRecapAuf('${d}')">Market recap</button>`}</div>`

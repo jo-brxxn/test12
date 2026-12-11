@@ -24420,3 +24420,7 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 **Wächter auf `main` rot, nicht durch diese Änderung (mit `git stash` belegt):**
 - `gpzeit` I: Test legte die Notiz auf den ersten künftigen High-Termin — seit 878 *Services NZ PSI*, **So 21:30 UTC**; die 9 Designs zeigen Mo–Fr → `bl:0`. Test nimmt jetzt Werktage; die Sonntags-Lücke bleibt im alten Gameplan bekannt (neue Zeitleiste hat Sa/So).
 - `ueberlappung` C 390 px: *„09:00“ x „08:30 CHF 3“* — Stapel an der Stelle gemessen: `SPAN 09:00` → `.gzk-zahlen` (klebende Achse, **deckend weiß**) → Chip. Der Chip ist quer unter die Achse gescrollt, **unsichtbar**. Wächter misst jetzt per `elementsFromPoint`, ob beide Texte an der Schnittmitte sichtbar sind (Vorfahren nur durchsichtig übersprungen, `.ov` und Sperrbildschirm ausgenommen); `--gegenprobe` weiter rot.
+
+### 2026-12-11 — Vorschau-Nachbesserung (VERSION-CHECK-885)
+- Terminnamen brachen **mitten im Wort** (`overflow-wrap:anywhere`, gemessen 1180 px: „Monetar|y Policy“) → Zeile 1 Uhrzeit + Währung, Name volle Spaltenbreite darunter, Umbruch nur zwischen Wörtern.
+- Sa/So zeigten keine Termine → *Services NZ PSI* (So 21:30 UTC) fehlte (dieselbe Klasse wie `gpzeit` I). Wochenende jetzt als Zähler „N releases“ mit Liste im Tooltip.
