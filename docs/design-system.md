@@ -1735,8 +1735,8 @@ aktive Elemente in 5 hellen Designs, 0 unsichtbar).
 Warnungen/Fehler, der LIVE-Punkt, stark erfüllte STRESS-Szenarien im Regime
 (Flag `stress:true` in `js/regime.js`). Nicht mehr rot: „heute“ und die
 Jetzt-Linie im Kalender (Navy), das auffällige „!“ an „Today“ (Amber `--due`
-= „Termin steht bevor“, pulsiert weiter), Impact HIGH (Amber `--due`,
-MEDIUM/LOW grau), aktive Filter (Navy), ein ruhiges Leit-Regime und seine
+= „Termin steht bevor“, pulsiert weiter), Impact HIGH (seit 890 **Rot** `--imp-h`, MEDIUM **Orange** `--imp-m` = `--due`,
+Nutzer 2026-12-11 — bewusste Ausnahme von H; LOW grau), aktive Filter (Navy), ein ruhiges Leit-Regime und seine
 Haken (Navy). Seit Runde 2 (590) auch nicht mehr: Forecast-Linie/-Punkte/
 -Legende der Indikator-Charts (`--t1` — neutrale Referenz; OKLab-ΔE 19 zu
 den blauen Actual-Balken, Ziel ≥ 15), die Zurück-Pille im Archiv

@@ -4,7 +4,7 @@
 // (eigener Text, wahlweise mit Datum oder Preislevel verknuepft), Hinweis nach 14 Tagen.
 // Seite = G2, Asset-Seite = K1-Leiste "direkt zwischen Asset Name und der Price Karte",
 // Tipp klappt auf, der aufgeklappte Teil beginnt bei Entry und Break.
-//  A) Seitenleiste hat "Gameplan", Seite mit .pg-titel, Liste fuehrt jedes Asset; Watchlist-Asset oben angeheftet
+//  A) (890) Seitenleiste OHNE "Gameplan" (wohnt in Notes, Umschalter Market map | Gameplan), Seite mit .pg-titel, Liste fuehrt jedes Asset; Watchlist-Asset oben angeheftet
 //  B) Bias: Bullish -> Karte in Bias-Farbe, nochmal -> aus
 //  C) Asset-Seite (GOLD, EUR, NVDA): Leiste steht nach dem Kopf und VOR der Price-Karte;
 //     Tipp klappt auf; erstes Etikett im aufgeklappten Teil ist "Entry", daneben "Break"
@@ -36,7 +36,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
     const weg = () => p.evaluate(() => { ['lockScreen', 'introOv'].forEach(x => { const e = document.getElementById(x); if (e) e.remove(); }); document.querySelectorAll('.ov').forEach(m => { m.style.display = 'none'; }); });
     await weg();
     // A
-    if (W > 1000) { const nav = await p.evaluate(() => document.getElementById('navSidebar') ? document.getElementById('navSidebar').textContent : ''); if (!/Gameplan/.test(nav)) F.push(o + ' A: kein Eintrag "Gameplan" in der Seitenleiste'); }
+    if (W > 1000) { const nav = await p.evaluate(() => document.getElementById('navSidebar') ? document.getElementById('navSidebar').textContent : ''); if (/Gameplan/.test(nav)) F.push(o + ' A: "Gameplan" steht noch in der Seitenleiste (seit 890 in Notes)'); }
     await p.evaluate(() => { try { if (typeof setWatched === 'function') setWatched('XAU/USD', true); } catch (e) { } showTab('gameplan'); gpListeAuf(); }); await p.waitForTimeout(800);
     const A = await p.evaluate(() => ({ titel: (document.querySelector('#pgGameplan .pg-titel') || {}).textContent, li: [...document.querySelectorAll('#gpListeBody .gp-li')].map(x => x.dataset.gpLi), grp: [...document.querySelectorAll('#gpListeBody .gp-grp')].map(x => x.textContent), ids: syms.map(s => s.id), wl: typeof setWatched === 'function' }));
     if (A.titel !== 'Gameplan') F.push(o + ' A: Seitentitel fehlt');

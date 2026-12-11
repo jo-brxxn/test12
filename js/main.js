@@ -33,7 +33,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
-import {renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh} from './notesplan.js';
+import {renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,gplan,gplSetzeAlle,gplVereinen,npRecapNotizen,npRecapVonMarker,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg} from './notesplan.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
 import {mmHelfer,marktMap,mmSetzeAlle,mmVereinen,MM_WINDOW,mmZustand,mmLabel,mmZurueck} from './notizgrafik.js';
 import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHtml,gcAlleNeu,gcEma} from './grosschart.js';
@@ -6154,7 +6154,7 @@ function researchForSnap(){
 // (VERSION-CHECK-484): was ohnehin im Code oder im Feed steht, gehoert nicht
 // zusaetzlich auf das Geraet.
 const SNAP_REPLACER=(k,v)=>k==='chartHist'?undefined:v;
-function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen,marktMap},SNAP_REPLACER);}
+function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen,marktMap,gplan},SNAP_REPLACER);}
 // Banner-Quittungen der Zentralbank-Karte: nur Waehrung -> Datum, alles andere faellt raus.
 function zbEntscheidRein(v){
   const o={};
@@ -6398,7 +6398,7 @@ function applySnapRoh(s){const d=sanitizeSnapIds(JSON.parse(s));
   // haette die veralteten Indikatoren ueber Cloud-Sync/Undo-Redo/Import daher
   // nie bereinigt bekommen - dieselbe Bug-Klasse wie ensureBuiltinSyms() oben.
   (syms||[]).forEach(sy=>migrateRubInds(sy.rubrics,sy));
-  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));noAltNachLaden();chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));thSetzeAlle(_mergeSync?thVereinen(themen,d.themen):('themen' in d?d.themen:themen));mmSetzeAlle(_mergeSync?mmVereinen(marktMap,d.marktMap):('marktMap' in d?d.marktMap:marktMap));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
+  pairCats=d.pairCats||mkPairCats();pairs=d.pairs||[];migrateMarkedToWatchlist();noteCats=d.noteCats||mkNCs();researchFolders=Array.isArray(d.researchFolders)?d.researchFolders:[];research=migrateResearch(d.research,noteCats);research=migrateSeedNotesOut(research);research=seedAssetBehaviorNotes(research);if(_mergeSync){const z=researchVereinen({notes:_prevResNotes,folders:_prevResFolders,trash:_prevResTrash,geloescht:_prevGel},researchTeile(research,researchFolders));research.notes=z.notes;researchFolders=z.folders;research.trash=z.trash;research.geloescht=z.geloescht;}else research.geloescht=geloeschtVereinen(_prevGel,research.geloescht);researchAnalysis=(d.researchAnalysis&&typeof d.researchAnalysis==='object')?d.researchAnalysis:{};zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(_mergeSync?gpVereinen(gameplans,d.gameplans):d.gameplans);econSetzeAlle(_mergeSync?econVereinen(econThesen,d.econThesen):d.econThesen);dataSlotsSetzen(_mergeSync?dataSlotsVereinen(dataSlots,d.dataSlots):d.dataSlots);if('profil' in d)profil=profilRein(d.profil);noSetzeAlle(_mergeSync?noVereinen(notizOrdner,d.notizOrdner):('notizOrdner' in d?d.notizOrdner:notizOrdner));noAltNachLaden();chkSetzeAlle(_mergeSync?chkVereinen(checklisten,d.checklisten):('checklisten' in d?d.checklisten:checklisten));thSetzeAlle(_mergeSync?thVereinen(themen,d.themen):('themen' in d?d.themen:themen));mmSetzeAlle(_mergeSync?mmVereinen(marktMap,d.marktMap):('marktMap' in d?d.marktMap:marktMap));gplSetzeAlle(_mergeSync?gplVereinen(gplan,d.gplan):('gplan' in d?d.gplan:gplan));calEvts=d.calEvts||[];widgets=d.widgets||mkWidgets();dashRemovedTypes=Array.isArray(d.dashRemovedTypes)?d.dashRemovedTypes:[];dashV=d.dashV||0;customIds=d.customIds||[];rubOrder=d.rubOrder&&d.rubOrder.length?d.rubOrder:mkRubOrder();sbOrder=d.sbOrder||{};catOrder=d.catOrder||[];rateWatchCustom=d.rateWatchCustom||{};indLinkCustom=d.indLinkCustom||{};btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};eventAlerts=pruneEventAlerts(d.eventAlerts||[]);priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];scoreLog=pruneScoreLog(d.scoreLog||[]);ensureRiskEnvWeg();applyRubOrder();restoreAlltimeDashboard(d.dashboards);migrateDash();applySeedNoteFlags();reapplyLiveFeeds();recomputeAuto();}
 // Markiert "der Nutzer hat gerade selbst editiert" OHNE pushU()s Stack-
 // Mutation (uStack.push+Cap+rStack-Reset) - fuer Undo/Redo selbst, die die
 // Stacks bereits direkt verwalten. Ohne diese Markierung erkannte weder
@@ -7002,7 +7002,7 @@ function loadState(){
       // Wert ist gespeichert, kommt aber nie an. Genau so ging der Test
       // 2026-09-07 aus (angepinnte Seed-Notiz nach dem Neuladen ohne Pin).
       btReasons=(d.btReasons&&typeof d.btReasons==='object')?d.btReasons:{};
-      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);noAltNachLaden();chkSetzeAlle(d.checklisten);thSetzeAlle(d.themen);mmSetzeAlle(d.marktMap);
+      zbQuittung=zbQuittungRein(d.zbQuittung);zbEntscheid=zbEntscheidRein(d.zbEntscheid);bsGewichte=bsGewichteRein(d.bsGewichte);gpSetzeAlle(d.gameplans);econSetzeAlle(d.econThesen);dataSlotsSetzen(d.dataSlots);profil=profilRein(d.profil);noSetzeAlle(d.notizOrdner);noAltNachLaden();chkSetzeAlle(d.checklisten);thSetzeAlle(d.themen);mmSetzeAlle(d.marktMap);gplSetzeAlle(d.gplan);
       seedNoteFlags=(d.seedNoteFlags&&typeof d.seedNoteFlags==='object')?d.seedNoteFlags:{};
       eventAlerts=pruneEventAlerts(d.eventAlerts||[]);
       priceAlerts=Array.isArray(d.priceAlerts)?d.priceAlerts:[];
@@ -7578,13 +7578,14 @@ function neueFelderBehalten(fremd,lokal){
   // mkAnsicht/mkTab/mkOpt/mkInds/mkRange der Charts-Ansicht (2026-11-12 geloescht).
   // bsGewichte: Gewichte des BTC-Sentiment-Scores (seit 2026-11-14, 723).
   // gameplans: Gameplan je Asset (seit 2026-11-16, 737).
+  // gplan: Notes | Gameplan - Ranking, Market recap, Gruppen (seit 2026-12-11, 890).
   // econThesen: Thesen der Economy Map (seit 2026-11-21, 784).
   // profil: Vor- und Nachname (seit 2026-11-22, 801).
   // notizOrdner: Notes-Ordner mit Mindmap (seit 2026-11-23, 813).
   // checklisten: Kategorie Checklists (seit 2026-11-25, 822).
   // dataSlots: Speicherplaetze der Data-Seite (seit 2026-11-22, 805).
   // marktMap: Market map der Seite Notes (seit 2026-12-10, 880).
-  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten','themen','marktMap'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
+  ['zbQuittung','zbEntscheid','bsGewichte','gameplans','econThesen','profil','dataSlots','notizOrdner','checklisten','themen','marktMap','gplan'].forEach(k=>{if(!(k in fremd)&&(k in lokal))fremd[k]=lokal[k];});
   // Makro-Einstufungen und ihr Verlauf (614-619; seit 620 ohne Oberflaeche, die
   // gespeicherten bleiben erhalten): researchAnalysis[ccy][karte].tags/.hist
   const fa=fremd.researchAnalysis,la=lokal.researchAnalysis;
@@ -27167,7 +27168,8 @@ function tabStacksOhneEntfernte(ts){
   (ts||[]).forEach(st=>{if(st&&Array.isArray(st.members)&&st.members.some(m=>NIE_IM_STAPEL.has(m))){st.members=st.members.filter(m=>!NIE_IM_STAPEL.has(m));weg=true;}});
   // Economy (2026-12-03, Nutzer: "Pack die Kategorien Gameplan und Economy in Insights") ans Ende
   // des Stapels mit Charts (sonst News/Analyse-Stapel) - beim Laden, Cloud-Pull und Import.
-  ['econ'].forEach(tid=>{
+  // Watchlist (890, Nutzer 2026-12-11: "Mach Watchlist ... in die insights") genauso ans Ende.
+  ['econ','watch'].forEach(tid=>{
     if(!Array.isArray(ts)||!ts.length||ts.some(st=>st&&Array.isArray(st.members)&&st.members.includes(tid)))return;
     const ziel=ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('charts'))||ts.find(st=>st&&Array.isArray(st.members)&&st.members.includes('news'))
       ||ts.find(st=>st&&Array.isArray(st.members)&&['cot','data','sent','seas','trends','mx'].some(m=>st.members.includes(m)));
@@ -27188,7 +27190,8 @@ const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews
 // oeffnbar sein" -> 'notes' (Trash) steht nicht mehr in der Leiste (Seite bleibt, Knopf in mCloud), neu 'chk'.
 // 2026-12-03 (Nutzer): "Pack die Kategorien Gameplan und Economy in Insights" + neue Kategorie Notes ('notiz', Schluessel
 // 'notes' gehoert seit 755 dem Papierkorb) direkt nach dem Journal.
-const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','gameplan','econ','journal','notiz','cal','chk'];
+// 'gameplan' (890): steht nicht mehr in der Leiste - Gameplan wohnt in Notes (Umschalter Market map | Gameplan).
+const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','econ','journal','notiz','cal','chk'];
 const TABS={
   dash:{label:'Dashboard',tab:'dash'},
   // Label 2026-08-03 von 'FX' auf 'Assets' umbenannt (Nutzer-Wunsch, per Foto):
@@ -27297,7 +27300,7 @@ function loadTabStacks(){
     }
     return;}}catch(e){}
   // Standard: die Analyse-Kategorien im Stapel "Insights" buendeln.
-  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts','econ']}];
+  tabStacks=[{id:uid(),name:'Insights',members:['mx','trends','cot','sent','seas','data','rate','news','carry','regime','charts','econ','watch']}];
   try{localStorage.setItem(TABSTACKS_KEY,JSON.stringify(tabStacks));}catch(e){} // Default nur lokal, kein Sync-Anstoss
 }
 function saveTabStacks(){
@@ -27398,7 +27401,30 @@ function syncNavActive(){
   // Leiste nicht neu (siehe dort) - die Markierung wurde nur in selSym
   // nachgefuehrt und blieb beim Verlassen der Asset-Seite stehen.
   updateSidebarSelection();
+  leisteMarker(true);
 }
+// ── Gleitende Markierung der Leiste (890) ─────────────────────────────────
+// Nutzer 2026-12-11: "Links in der Leiste ist ja immer die ausgewaehlte Kategorie so mit diesem 4 Eck markiert das
+// soll jetzt animiert sein wenn man die Kategorie wechselt das es sich dann dahin bewegt". EIN Kasten (.np-marker)
+// hinter den Eintraegen gleitet per transform zum aktiven Eintrag (nur transform/height = Performance-Regel); die
+// Eintraege selbst tragen keinen eigenen Hintergrund mehr. Nach renderTabBar (Neuaufbau) startet er an der alten
+// Stelle und gleitet von dort; beim Auf-/Zuklappen eines Stapels folgt er dem Eintrag ~0,5 s lang.
+let _lmPos=null,_lmBis=0;
+function leisteMarker(animiert){
+  const bar=document.getElementById('navSidebar');if(!bar)return;
+  // Bezugsrahmen = die Leiste selbst (sonst rechnen offsetTop/absolute gegen <body>, gemessen 1628 statt 689 px)
+  if(getComputedStyle(bar).position==='static')bar.style.position='relative';
+  let m=bar.querySelector(':scope>.np-marker');
+  const neu=!m;if(neu){m=document.createElement('i');m.className='np-marker';m.setAttribute('aria-hidden','true');bar.prepend(m);}
+  const a=bar.querySelector(':scope>.np.on,:scope>.np.np-stack.has-active');
+  if(!a||!a.offsetHeight){m.style.opacity='0';return;}
+  const pos={x:a.offsetLeft,y:a.offsetTop,w:a.offsetWidth,h:a.offsetHeight};
+  const setz=q=>{m.style.transform=`translate(${q.x}px,${q.y}px)`;m.style.width=q.w+'px';m.style.height=q.h+'px';};
+  if(neu&&_lmPos&&animiert!==false){m.style.transition='none';setz(_lmPos);void m.offsetWidth;m.style.transition='';}
+  else if(neu||animiert===false){m.style.transition='none';setz(pos);void m.offsetWidth;m.style.transition='';}
+  setz(pos);m.style.opacity='1';_lmPos=pos;
+}
+function leisteMarkerFolgen(){_lmBis=performance.now()+520;const f=()=>{leisteMarker(true);if(performance.now()<_lmBis)requestAnimationFrame(f);};requestAnimationFrame(f);}
 let _navTopRo=null;
 // ⚠ Seiten-Zoom (PC): die Leiste ist gezoomt, ihr fixes Panel rechnet top in Seiten-Pixeln ->
 // Bildschirm-Wert durch den Zoom teilen (sonst Luecke 13 px bei 1920 / 52 px bei 2560, 753).
@@ -27415,6 +27441,7 @@ function navTopBeobachten(bar){
 function syncNavExpanded(){
   const bar=document.getElementById('navSidebar');if(!bar)return;
   bar.querySelectorAll('.np-stack[data-stack]').forEach(b=>b.classList.toggle('open',b.dataset.stack===expandedStack));
+  leisteMarkerFolgen();
   // ⚠ In der Icon-Leiste NIE eine Inline-Hoehe setzen: sie wuerde die
   // CSS-Regel schlagen, die Untereintraege dort ausblendet (Inline-Stile
   // gewinnen gegen jeden Selektor).
@@ -28481,7 +28508,7 @@ try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abIn
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
-try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes,openResNote,
+try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes:()=>{const r=resNotes();try{return r.concat(npRecapNotizen());}catch(e){return r;}},openResNote:id=>String(id).startsWith('rc:')?npRecapVonMarker(id):openResNote(id),
   preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
   pxChartTyp:()=>pxChartTyp,korbName:id=>KORB_NAME[id],kerzenWochenende:kerzenWochenendeErlaubt,
   abChartTage:()=>{const r=AB_RANGES.find(x=>x[0]===abChartRange);return r?r[1]:90;}});gcStart();}catch(e){}
@@ -29363,7 +29390,7 @@ brushReg('hist',{apply(von,bis){histZoom={von,bis};histAktivTag=null;histNeuZeic
 // Asset-Seite: EINE Spanne fuer alle Charts der Seite (abFenster).
 brushReg('ab',{apply(von,bis){abZoom={von,bis};renderDetail();},reset(){abZoom=null;renderDetail();},
   setze(von,bis){abZoom={von,bis};},loesche(){abZoom=null;}});
-Object.assign(window,{renderNotesSeite,npSicht,npVariante,npWoche,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
+Object.assign(window,{renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg,tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
   // Feste-Punkte-Regeln (2026-09-24) - das Score-Fenster in js/score.js liest sie ueber window.
   retailBiasFor,retailRegelText,cotRegelText,cotPunkte,zinsdiffRegelText,kurveRegelText,kurveFuer,applyKurveFeed,KURVE_IND,ROHSTOFF_NUR_FX,trendRegelText,trendWerte,trendTagesReihe,applyTrendFeed,korbReihe,preisReiheAnzeige,preisReiheRechnung,KORB_NAME,retailGoTo,openRetailPartnerPicker,closeRetailPartnerPicker,retailPartnerWaehlen,ladeLogoHtml,ladePreisArchiv,preisReiheLang,preisArchivNoetig,preisAnfang,fetchPriceHistMeta,TREND_PKT_H,tvEconReihe,fetchTvEconData,TVECON_MAP,seasProfilHtml,abgeleiteteReihe,setDataRange,setDataRangeCustom,rangesFuerTiefe,MINI_RANGES,toggleAbTrendLinie,setAbTrendLinienVal,abTrendOverlayDaten,fetchTrendData,nachPreisFeed,TREND_IND,TREND_PKT,TREND_NEUTRAL_ATR,zinsdiffFuer,rohstoffRegelText,rohstoffWert,rohstoffTrend,applyNiveauFeed,nivAlle,nivWerte,nivRegelText,NIV,INFL_ZIEL,rohstoffReihe,ROHSTOFF_NAME,ROHSTOFF_KORB,applyZinsDiffFeed,applyRohstoffFeed,macroCcyFor,
   // Backtester: sechs Handler an inline onclick=/onchange= (Waehrungs-
