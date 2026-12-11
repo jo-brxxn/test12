@@ -27410,13 +27410,13 @@ function syncNavActive(){
 // Eintraege selbst tragen keinen eigenen Hintergrund mehr. Nach renderTabBar (Neuaufbau) startet er an der alten
 // Stelle und gleitet von dort; beim Auf-/Zuklappen eines Stapels folgt er dem Eintrag ~0,5 s lang.
 let _lmPos=null,_lmBis=0;
-function leisteMarker(animiert){
+function leisteMarker(animiert,ziel){
   const bar=document.getElementById('navSidebar');if(!bar)return;
   // Bezugsrahmen = die Leiste selbst (sonst rechnen offsetTop/absolute gegen <body>, gemessen 1628 statt 689 px)
   if(getComputedStyle(bar).position==='static')bar.style.position='relative';
   let m=bar.querySelector(':scope>.np-marker');
   const neu=!m;if(neu){m=document.createElement('i');m.className='np-marker';m.setAttribute('aria-hidden','true');bar.prepend(m);}
-  const a=bar.querySelector(':scope>.np.on,:scope>.np.np-stack.has-active');
+  const a=ziel||bar.querySelector(':scope>.np.on,:scope>.np.np-stack.has-active');
   if(!a||!a.offsetHeight){m.style.opacity='0';return;}
   const pos={x:a.offsetLeft,y:a.offsetTop,w:a.offsetWidth,h:a.offsetHeight};
   const setz=q=>{m.style.transform=`translate(${q.x}px,${q.y}px)`;m.style.width=q.w+'px';m.style.height=q.h+'px';};
@@ -27516,9 +27516,21 @@ function tabPressStart(e,kind,id){
   _tabPressTimer=setTimeout(()=>{_tabPressed=true;openTabMenu(kind,id,x,y);},500);
 }
 function tabPressEnd(){if(_tabPressTimer){clearTimeout(_tabPressTimer);_tabPressTimer=null;}}
-function onTabClick(e,id){if(_tabPressed){_tabPressed=false;if(e)e.preventDefault();return;}selectTab(id);
-  // Panel nach der Wahl schliessen - auch wenn der Tab schon aktiv war.
-  if(expandedStack){expandedStack=null;syncNavExpanded();}}
+// Klick in der Leiste (899, Nutzer 2026-12-11: "nur wenn man von Dashboard weg oder dahin wechselt dann springt das
+// mehr da hakt es"). GEMESSEN (CPU 4x gedrosselt ~ iPad): Markierung und Seitenaufbau liefen im selben Schritt, das
+// Bild kam erst nach dem Aufbau -> Start der Bewegung nach 330-430 ms (Dashboard-Aufbau 316-404 ms am Stueck,
+// Dashboard -> Calendar 166 + 218 ms). Jetzt: Markierung + Hervorhebung SOFORT, ein Bild zeichnen lassen, DANN
+// die Seite bauen - die transform-Bewegung laeuft auf der Grafikkarte weiter, auch wenn der Aufbau blockiert.
+// Nur der Klickweg; showTab() selbst (Suche, Tasten, Pruefskripte) bleibt synchron.
+let _tabKlickT=0;
+function onTabClick(e,id){if(_tabPressed){_tabPressed=false;if(e)e.preventDefault();return;}
+  const bar=document.getElementById('navSidebar'),k=e&&e.currentTarget;
+  const oben=bar&&k&&(k.parentElement===bar?k:(()=>{const w=k.closest('.np-sub-wrap');return w&&bar.querySelector(`:scope>.np-stack[data-stack="${w.dataset.stack}"]`);})());
+  if(oben&&id!==activeTabId){bar.querySelectorAll(':scope>.np.on').forEach(b=>{if(b!==oben)b.classList.remove('on');});if(oben.dataset.tab)oben.classList.add('on');leisteMarker(true,oben);}
+  const los=++_tabKlickT;
+  requestAnimationFrame(()=>setTimeout(()=>{if(los!==_tabKlickT)return;selectTab(id);
+    // Panel nach der Wahl schliessen - auch wenn der Tab schon aktiv war.
+    if(expandedStack){expandedStack=null;syncNavExpanded();}},0));}
 function onStackClick(e,id){
   if(_tabPressed){_tabPressed=false;if(e)e.preventDefault();return;}
   expandedStack=(expandedStack===id)?null:id;

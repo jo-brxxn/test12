@@ -24515,7 +24515,14 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Nutzer:** *„Ne mach das rückgängig“* (zur kräftigeren Akzentfarbe aus 897).
 - `--leiste-bg`/`--leiste-bd` wieder Textfarbe 9 %/20 % (Stand 894). Band + Linie + randloser Fenster-Kopf bleiben.
 
-### 2026-12-11 — Chart-Fenster: 5 Varianten für die Felder bullish/bearish (Prototyp, VERSION-CHECK-899)
+### 2026-12-11 — Leisten-Markierung hakte beim Wechsel von/zum Dashboard (VERSION-CHECK-899)
+**Nutzer:** *„Das geht überall flüssig nur wenn man von Dashboard weg oder dahin wechselt dann springt das mehr da hakt es“*.
+- **Reproduziert** (Playwright, CPU 4× gedrosselt ≈ iPad, Long-Task-Beobachter + Markerlage je Bild): Markierung und Seitenaufbau im selben Schritt → das erste Bild kam erst nach dem Aufbau. → Dashboard **316–404 ms** Blockade, Bewegung ab ~330–430 ms; Dashboard → Calendar **166 + 218 ms**; → Journal nur 53–82 ms (deshalb „überall flüssig“).
+- **Wurzel**: Reihenfolge im Klickweg. `onTabClick` setzt jetzt Hervorhebung + Markierung sofort, lässt ein Bild zeichnen (`requestAnimationFrame` → `setTimeout 0`) und baut erst dann die Seite; die `transform`-Bewegung läuft auf dem Compositor weiter. Mehrfachklicks: nur der letzte baut. `showTab()` selbst bleibt synchron (Suche, Tasten, Prüfskripte).
+- **Gemessen danach**: Bewegung startet im ersten Bild (9–16 ms), nach der 281-ms-Blockade steht der Marker bei 347 ms schon fast am Ziel (Zeitbasis ab Klick, nicht ab Aufbau-Ende).
+- Klasse: einziger Weg mit Animation + schwerem Aufbau im selben Schritt ist der Leisten-Klick; Stapel-Panels (`onStackClick`) bauen keine Seite.
+
+### 2026-12-11 — Chart-Fenster: 5 Varianten für die Felder bullish/bearish (Prototyp, VERSION-CHECK-900)
 
 - **Nutzer:** *„Und Design das anders die Felder für bullish und das Feld für die bearish Marker gib 5 Varianten“*.
 - Umschalter **Note fields: Now | 1–5** über dem oberen Feld, nur im Chart-Fenster, nur Sitzung (`sessionStorage fxpro_gc_feld`, kein Sync — Prototyp). Farbe je Feld `--fc` = `--bias-bull` oben / `--bias-bear` unten.
@@ -24526,4 +24533,3 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
   - **5 Verlauf:** Farbe läuft zum Chart hin aus, durchgezogene Linie an der Chartseite, Kästen mit Farbkopf.
 - Geprüft: 0 JS-Fehler, in keiner Variante überlappt der Titel einen Kasten. ⚠ Im Paar-Modus (Basis oben / Quote unten) gelten dieselben Bull/Bear-Farben — bei der Wahl klären.
 - **Nach der Wahl:** Variante fest ins CSS, Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen` und CSS-Block „Prototyp 899“ entfernen.
-
