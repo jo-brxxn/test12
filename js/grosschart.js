@@ -85,6 +85,14 @@ function erstellen(root) {
   if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.parentNode.insertBefore(d, E.f); }
   if (E.f && !root.querySelector('.gc-bu')) { const d = document.createElement('div'); d.className = 'gc-band gc-bu'; d.hidden = true; E.f.after(d); }
   E.BO = root.querySelector('.gc-bo'); E.BU = root.querySelector('.gc-bu');
+  // PROTOTYP 899 (Nutzer 2026-12-11: "Design das anders die Felder fuer bullish und das Feld fuer die bearish Marker gib
+  // 5 Varianten"): Umschalter nur im Chart-Fenster, nur Sitzung (kein Sync). Nach der Wahl: Variante fest ins CSS,
+  // Umschalter + gcFeldVar + CSS-Block "Prototyp 899" entfernen.
+  if (E.BO && root.closest('#mPreisGross') && !root.querySelector('.gc-vsw')) {
+    const d = document.createElement('div'); d.className = 'gc-vsw';
+    d.innerHTML = `<span class="gc-vsw-l">Note fields</span><span class="zp" role="group" aria-label="Note fields design">${['Now', '1', '2', '3', '4', '5'].map((t, i) => `<button type="button" class="ind-hist-range-btn" data-gcf="${i}" onclick="gcFeldVar(${i})">${t}</button>`).join('')}</span>`;
+    E.BO.parentNode.insertBefore(d, E.BO); feldVarZeigen();
+  }
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
 
@@ -594,4 +602,11 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+// Prototyp 899: Feld-Design der Notiz-Baender (bullish oben / bearish unten), nur Sitzung
+function feldVarZeigen() {
+  let v = 0; try { v = +(sessionStorage.getItem('fxpro_gc_feld') || 0) || 0; } catch (x) {}
+  if (v) document.documentElement.dataset.gcf = String(v); else delete document.documentElement.dataset.gcf;
+  document.querySelectorAll('.gc-vsw [data-gcf]').forEach(b => b.classList.toggle('on', +b.dataset.gcf === v));
+}
+export function gcFeldVar(v) { try { sessionStorage.setItem('fxpro_gc_feld', String(v)); } catch (x) {} feldVarZeigen(); }
+Object.assign(window, { gcFeldVar, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

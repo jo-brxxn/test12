@@ -153,6 +153,13 @@ passenden Datei (oder `docs/CHANGELOG.md`) nachschlagen, nicht raten.
     Nachbau mit eigener Lage/Größe. Abweichungen, die man findet, auf den Standard zurückführen. Beispiel 883: eigene
     mittige Logos in *Upcoming events* und leerem Price-Tag → Standard unten mittig (`check/logo.js` S).
 
+12. **Varianten immer direkt in der App** (Nutzer-Regel 2026-12-11: *„Setz die Varianten immer in der App direkt um
+    ich sag dann was ich gut finde mach das als neue Regel“*). Fragt der Nutzer nach Varianten/Vorschlägen fürs
+    Design: alle als **Umschalter in der echten App** bauen (Segment `.zp` „Now | 1–N“ an der betroffenen Stelle,
+    nur Sitzung via `sessionStorage`, kein Sync, CSS-Block „Prototyp NNN“), pushen — **keine Bild-Vorschau statt
+    App, keine Rückfrage vorab**. Nach der Wahl: Variante fest einbauen, Umschalter + Prototyp-Code entfernen.
+    Beispiel: 900 *Note fields* im Chart-Fenster (`gcFeldVar`).
+
 ## ⏰ Fristen — bei JEDER Sitzung prüfen (Nutzer 2026-11-23: *„Erinner dich selber in einer Datei die du immer liest“*)
 
 Ist das Datum erreicht oder überschritten: **von dir aus ansprechen**, erledigen (mit OK), dann die Zeile löschen.

@@ -24522,8 +24522,20 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Gemessen danach**: Bewegung startet im ersten Bild (9–16 ms), nach der 281-ms-Blockade steht der Marker bei 347 ms schon fast am Ziel (Zeitbasis ab Klick, nicht ab Aufbau-Ende).
 - Klasse: einziger Weg mit Animation + schwerem Aufbau im selben Schritt ist der Leisten-Klick; Stapel-Panels (`onStackClick`) bauen keine Seite.
 
-### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-900)
+### 2026-12-11 — Chart-Fenster: 5 Varianten für die Felder bullish/bearish (Prototyp, VERSION-CHECK-900)
+
+- **Nutzer:** *„Und Design das anders die Felder für bullish und das Feld für die bearish Marker gib 5 Varianten“*.
+- Umschalter **Note fields: Now | 1–5** über dem oberen Feld, nur im Chart-Fenster, nur Sitzung (`sessionStorage fxpro_gc_feld`, kein Sync — Prototyp). Farbe je Feld `--fc` = `--bias-bull` oben / `--bias-bear` unten.
+  - **1 Getönt:** Feld in Bias-Farbe 12 %, 3-px-Farbkante zur Chartseite, Titel in Bias-Farbe.
+  - **2 Rahmen:** Feld mit Rahmen in Bias-Farbe, Titel als gefüllte Marke (max. 92 px — erste Fassung rutschte unter den letzten Kasten, gemessen + behoben).
+  - **3 Titelspalte:** rechte Spalte als gefüllter Block in Bias-Farbe, Feld neutral.
+  - **4 Kästen getönt:** Feld ohne Grund/Linien, jeder Kasten in Bias-Farbe gefüllt + umrandet.
+  - **5 Verlauf:** Farbe läuft zum Chart hin aus, durchgezogene Linie an der Chartseite, Kästen mit Farbkopf.
+- Geprüft: 0 JS-Fehler, in keiner Variante überlappt der Titel einen Kasten. ⚠ Im Paar-Modus (Basis oben / Quote unten) gelten dieselben Bull/Bear-Farben — bei der Wahl klären.
+- **Nach der Wahl:** Variante fest ins CSS, Umschalter `.gc-vsw`, `gcFeldVar`/`feldVarZeigen` und CSS-Block „Prototyp 899“ entfernen.
+
+### 2026-12-11 — Farbpaare deutlich kräftiger (VERSION-CHECK-901)
 - **Nutzer:** *„Mach die Farben deutlich kräftiger“*.
 - Paare neu berechnet (HSL je Farbton, Helligkeit über die Ziel-Luminanz): Light Grund Sättigung 75 %, Luminanz 0,40 (gelb/grün/cyan 0,46), Karte 0,83; Dark Grund 0,012, Karte 0,032, Sättigung bis 90 %. 10 Rot, 10 Blau, 10 weitere (Emerald, Teal, Violet, Purple, Gold, Orange, Lime, Cyan, Magenta, Slate).
 - **Messung:** mit so kräftigem Grund fiel der Hinweis *„⚠ older than usual“* (Amber, Inline-Style) auf 2,66–3,03:1 → grauer Text direkt auf farbigem Grund (Reiter, COT-Countdown/-Meta, Journal-Monat, Amber-Hinweis) = `--t0`; Dark-Karten mit festem Sättigungs-Prozentsatz waren bei Grün/Gelb zu hell (`--t3` 3,71:1) → Dark über Luminanz statt Helligkeit. Danach alle 66 Texte direkt auf dem Grund und alle Textstufen auf allen 60 Karten ≥ 4,5:1, Sprung Karte/Grund ≤ 2,0:1.
-- Auf `main` lag schon 899 der parallelen Sitzung → gemergt, Nummer 900.
+- Parallele Sitzung lag auf `main` schon bei 899/900 → zweimal gemergt, Nummer 901.

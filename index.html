@@ -2445,6 +2445,31 @@ body.compact-view .rub-summary{display:block}
 .gc-bo{margin:0 0 8px}.gc-bu{margin:8px 0 0}
 .gc-band-in{position:relative}
 .gc-band-t{position:absolute;right:8px;top:2px;width:88px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);text-align:right}
+/* ══ Prototyp 899: Felder bullish (oben, .gc-bo) / bearish (unten, .gc-bu) - 5 Varianten, Umschalter .gc-vsw im
+   Chart-Fenster (Nutzer 2026-12-11 "Design das anders die Felder ... gib 5 Varianten"). Nach der Wahl aufraeumen. */
+.gc-vsw{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.gc-vsw-l{font:700 11px/1 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+.gc-bo{--fc:var(--bias-bull)}.gc-bu{--fc:var(--bias-bear)}
+/* 1 Getoent: Feld in Bias-Farbe hinterlegt, Farbkante zur Chartseite, Titel in Bias-Farbe */
+[data-gcf="1"] .gc-band{background:color-mix(in srgb,var(--fc) 12%,transparent);border:0;border-radius:10px;padding:8px 0}
+[data-gcf="1"] .gc-bo{box-shadow:inset 0 -3px 0 var(--fc)}[data-gcf="1"] .gc-bu{box-shadow:inset 0 3px 0 var(--fc)}
+[data-gcf="1"] .gc-band-t{color:var(--fc)}
+/* 2 Rahmen: Feld als Karte mit Rahmen in Bias-Farbe, Titel als gefuellte Pille */
+[data-gcf="2"] .gc-band{background:transparent;border:1.5px solid color-mix(in srgb,var(--fc) 55%,transparent);border-radius:12px;padding:8px 0}
+[data-gcf="2"] .gc-band-t{top:0;width:auto;max-width:92px;padding:4px 9px;border-radius:10px;background:var(--fc);color:#fff;text-align:center}
+/* 3 Titelspalte: rechte Spalte als gefuellter Block in Bias-Farbe, Feld neutral */
+[data-gcf="3"] .gc-band{background:color-mix(in srgb,var(--bg3) 55%,transparent);border:0;border-radius:10px;padding:6px 0;overflow:hidden}
+[data-gcf="3"] .gc-band-t{top:-6px;bottom:-6px;right:0;width:96px;display:flex;align-items:center;justify-content:center;padding:0 8px;background:var(--fc);color:#fff;text-align:center}
+/* 4 Kaesten getoent: Feld ohne Grund/Linien, jeder Kasten in Bias-Farbe gefuellt + umrandet */
+[data-gcf="4"] .gc-band{background:transparent;border:0;padding:4px 0}
+[data-gcf="4"] .gc-vb{background:color-mix(in srgb,var(--fc) 16%,var(--bg2));border:1px solid color-mix(in srgb,var(--fc) 50%,transparent);border-left:3px solid var(--fc);box-shadow:none}
+[data-gcf="4"] .gc-band-t{color:var(--fc)}
+/* 5 Verlauf: Farbe laeuft zum Chart hin aus, durchgezogene Linie an der Chartseite, Kaesten mit Farbkopf */
+[data-gcf="5"] .gc-band{border:0;padding:8px 0}
+[data-gcf="5"] .gc-bo{background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--fc) 20%,transparent));border-bottom:2px solid var(--fc)}
+[data-gcf="5"] .gc-bu{background:linear-gradient(to top,transparent,color-mix(in srgb,var(--fc) 20%,transparent));border-top:2px solid var(--fc)}
+[data-gcf="5"] .gc-vb{border-left-width:1px;border-top:3px solid var(--fc);border-radius:8px}
+[data-gcf="5"] .gc-band-t{color:var(--fc)}
 .gc-vband{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--bg3) 55%,transparent);border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd);pointer-events:none}
 .gc-vband-t{position:absolute;right:8px;top:6px;font:700 11px/1.2 var(--ff-num);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);max-width:84px;text-align:right}
 .gc-vb{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:6px;pointer-events:auto;padding:4px 10px 4px 10px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--bg2);box-shadow:0 1px 3px rgba(20,30,50,.08);color:var(--t0);font:600 12px/1.35 var(--ff-text);text-align:left;cursor:pointer;overflow:hidden}
@@ -9074,11 +9099,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-900 - Colors: much stronger two-tone pairs (solid page background + card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-901 - Colors: much stronger two-tone pairs (solid page background + card), 30 light + 30 dark, switch via Colors in the header"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-900</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-901</span>
     </span>
   </div>
   <div class="hdr-r">
