@@ -3459,16 +3459,19 @@ const IND_DISPLAY_NAMES={
   NATGAS:{'Gas Storage':'EIA Natural Gas Storage','Gas Storage vs 5Y':'Gas Storage vs 5-Year Average'},
   SILVER:{'US ISM Manufacturing PMI':'US ISM Manufacturing PMI','US Industrial Production':'US Industrial Production m/m'},
   BTC:{'BTC Sentiment Score':'BTC Sentiment Score'},
-  AUD:{'China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
-  COPPER:{'China NBS Manufacturing PMI':'China NBS Manufacturing PMI','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
+  // ⚠ AUD stand hier bis 2026-12-11 ein ZWEITES Mal (China-Namen) - im Objekt-Literal gewinnt der spaetere
+  // Schluessel, die China-Namen des AUD galten nie (gemessen: "China New Loans" statt "China New Yuan Loans").
+  // Jetzt in der AUD-Zeile unten. check/chinablock.js E prueft die Anzeigenamen.
+  COPPER:{'China NBS Manufacturing PMI':'China NBS Manufacturing PMI','China Fixed Asset Investment':'China Fixed Asset Investment (YTD) y/y'},
+  IRONORE:{'China Fixed Asset Investment':'China Fixed Asset Investment (YTD) y/y','China New Loans':'China New Yuan Loans','China NBS Manufacturing PMI':'China NBS Manufacturing PMI'},
   USD:{'Money Supply':'M2 Money Supply y/y','Central Bank Rate':'Fed Funds Rate','Unemployment Claims':'Initial Jobless Claims','NFP / Employment Change':'Nonfarm Payrolls (NFP)','Consumer Confidence':'CB Consumer Confidence'},
   EUR:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'ECB Deposit Facility Rate','NFP / Employment Change':'Employment Change (QoQ)','Avg Hourly Earnings':'Negotiated Wage Growth','JOLTS Job Openings':'Job Vacancy Rate'},
   GBP:{'Money Supply':'M4 Money Supply m/m','Central Bank Rate':'BoE Bank Rate','Unemployment Claims':'Claimant Count Change','NFP / Employment Change':'Employment Change (3M)','Avg Hourly Earnings':'Average Earnings Index (+Bonus)','Consumer Confidence':'GfK Consumer Confidence'},
   CHF:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'SNB Policy Rate','NFP / Employment Change':'Employment Level','Avg Hourly Earnings':'Wage Index','Consumer Confidence':'SECO Consumer Climate'},
   JPY:{'Money Supply':'M3 Money Stock y/y','Central Bank Rate':'BoJ Policy Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Average Cash Earnings','JOLTS Job Openings':'Jobs/Applicants Ratio','Services Inflation':'Corporate Services Price Index','Consumer Confidence':'Consumer Confidence (Cabinet Office)'},
   CAD:{'Money Supply':'M2++ Money Supply y/y','Central Bank Rate':'BoC Overnight Rate','NFP / Employment Change':'Net Employment Change','Avg Hourly Earnings':'Avg Hourly Wages (Permanent)','Services PMI':'Ivey PMI','Consumer Confidence':'Conference Board Consumer Confidence'},
-  AUD:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'RBA Cash Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Wage Price Index','Consumer Confidence':'Westpac Consumer Sentiment'},
-  NZD:{'Money Supply':'Broad Money (M3) y/y','Central Bank Rate':'RBNZ Official Cash Rate','NFP / Employment Change':'Employment Change (QoQ)','Avg Hourly Earnings':'Labour Cost Index','Consumer Confidence':'ANZ-Roy Morgan Consumer Confidence','Core CPI':'Non-tradables CPI','Business Confidence':'ANZ Business Confidence','GDT Price Index':'Global Dairy Trade Price Index','Terms of Trade':'Terms of Trade (goods)','Building Permits':'Building Consents','Inflation Expectations':'Business Inflation Expectations (RBNZ, 2 years ahead)'},
+  AUD:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'RBA Cash Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Wage Price Index','Consumer Confidence':'Westpac Consumer Sentiment','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
+  NZD:{'Money Supply':'Broad Money (M3) y/y','Central Bank Rate':'RBNZ Official Cash Rate','NFP / Employment Change':'Employment Change (QoQ)','Avg Hourly Earnings':'Labour Cost Index','Consumer Confidence':'ANZ-Roy Morgan Consumer Confidence','Core CPI':'Non-tradables CPI','Business Confidence':'ANZ Business Confidence','GDT Price Index':'Global Dairy Trade Price Index','Terms of Trade':'Terms of Trade (goods)','Building Permits':'Building Consents','Inflation Expectations':'Business Inflation Expectations (RBNZ, 2 years ahead)','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
 };
 const IND_RESEARCH_DATA={
   USD:{entries:[
@@ -4029,9 +4032,10 @@ const IND_INFO_DEFAULTS={
   'Building Permits':'New residential building consents, month-over-month change in %. A leading indicator for construction activity.',
   'Money Supply':'Growth of the broad money supply of the central bank (EUR/CHF/JPY/AUD M3, NZD broad money, GBP M4, USD M2, CAD M2++), in % — year on year, GBP month on month. Faster growth than expected or than last time counts as bullish (more inflation pressure, more hawkish).',
   'Oil Inventories':'Weekly change of US commercial crude oil stocks (EIA, Wednesday), in million barrels. A draw (below forecast) is bullish for oil, a build is bearish. Counts half.',
-  'China New Loans':'New yuan loans granted by Chinese banks in the month (PBoC), in billion CNY. More credit than expected means stronger Chinese demand: bullish for AUD and copper. China block, see weight in the row.',
-  'China Retail Sales':'Chinese retail sales, year-over-year in % (NBS). Stronger consumption than expected is bullish for AUD and copper. China block, see weight in the row.',
-  'China NBS Manufacturing PMI':'Official Chinese manufacturing PMI (NBS), above 50 = expansion. China is about half of world copper demand - a beat is bullish for copper.',
+  'China New Loans':'New yuan loans granted by Chinese banks in the month (PBoC), in billion CNY. More credit than expected = more building and industry: bullish for AUD (0.5), NZD (0.25) and iron ore (0.5).',
+  'China Retail Sales':'Chinese retail sales, year-over-year in % (NBS). Stronger consumption than expected is bullish for AUD (0.5) and NZD (0.25).',
+  'China Fixed Asset Investment':'Chinese fixed asset investment (buildings, plants, infrastructure), year-to-date vs a year ago in % (NBS). A beat means more construction: bullish for iron ore (0.5) and copper (0.25).',
+  'China NBS Manufacturing PMI':'Official Chinese manufacturing PMI (NBS), above 50 = expansion. A beat is bullish: copper (1.0, China is about half of world demand), iron ore (0.5), silver (0.5).',
   'Global Yields':'Average of the 10-year government yields of all currencies in the app (USD, EUR, GBP, CHF, JPY, CAD, AUD, NZD), daily, from the day all of them have data. Trend: daily close vs 90-day EMA. Above the EMA = global yields rising = bearish −0.5, below = bullish +0.5. Fixed points. On every non-FX asset except the yield assets.',
   '10Y Real Yield':'10-year real yield of the linked currency, in %. USD: market real yield (TIPS, US Treasury real yield curve). Other currencies (e.g. EUR for the DAX, JPY for the Nikkei): 10Y government yield minus CPI y/y of that currency, using the CPI released by each day. Trend like the bond yields (5-day vs 21-day average, 3 bp dead band). Rising real yields are bearish for metals, crypto, indices and stocks (higher opportunity cost, heavier discounting). Fixed ±0.5. Not on FX, energy or yields.',
   'US ISM Manufacturing PMI':'US ISM manufacturing index, above 50 = expansion. Industrial demand for silver: a beat counts as bullish (0.5). Measured 2016-2026, beats tended to weigh on silver via higher yields - kept as chosen.',
@@ -4289,7 +4293,12 @@ const ASSET_EIGENE_IND={
   // Growth ... nimm die auch bei Kupfer mit rein"). Auswahl nach Ereignisstudie (cal_hist 2016-2026):
   // AUD New Yuan Loans t +2,7 (5 T), Retail Sales t +2,0/+2,1; Kupfer NBS-PMI +1,5/+1,8/+1,6 (n 26).
   AUD:{'Economic Growth':['China New Loans','China Retail Sales']},
-  COPPER:{'Economic Growth':['China NBS Manufacturing PMI','China New Loans','China Retail Sales']},
+  // 2026-12-11 (Nutzer, nach Vorschlag + Ereignisstudie): "bei nzd maximales Gewicht auf 0,5 und bei silber lass es
+  // unveraendert und Eisen und Kupfer mach das so wie dein Vorschlag". Kupfer: New Loans/Retail gestrichen (gemessen
+  // t 0,1), dazu FAI (Bau/Netze). Eisenerz neu: FAI + New Loans (t +2,5) + NBS PMI. NZD neu: New Loans + Retail.
+  COPPER:{'Economic Growth':['China NBS Manufacturing PMI','China Fixed Asset Investment']},
+  IRONORE:{'Economic Growth':['China Fixed Asset Investment','China New Loans','China NBS Manufacturing PMI']},
+  NZD:{'Economic Growth':['China New Loans','China Retail Sales']},
   // 766 (Nutzer 2026-11-18, Rueckfragen 2026-11-19): SILVER US-Industrie "wie gesagt (Beat bullish)" -
   // gemessen ist ein Beat fuer Silber eher bearish (Zinskanal), so gewollt, dokumentiert in score-model.md.
   // OIL Baker-Hughes-Bohrtuerme (mehr = bearish, t +2,3). NATGAS Speicher gegen den 5-Jahres-Schnitt
@@ -4301,11 +4310,13 @@ const ASSET_EIGENE_IND={
   NATGAS:{'Economic Growth':['Gas Storage','Gas Storage vs 5Y']},
   BTC:{'COT Data':['BTC Sentiment Score']}};
 // Feed-Waehrung einer Asset-eigenen Zeile, wenn sie NICHT die verknuepfte Waehrung ist (764: China = CNY).
-const ASSET_EIGEN_FEED={'China New Loans':'CNY','China Retail Sales':'CNY','China NBS Manufacturing PMI':'CNY','China Industrial Production':'CNY'};
+const ASSET_EIGEN_FEED={'China New Loans':'CNY','China Retail Sales':'CNY','China NBS Manufacturing PMI':'CNY','China Industrial Production':'CNY','China Fixed Asset Investment':'CNY'};
 function assetEigenFeed(symId,name){return istAssetEigen(symId,name)?(ASSET_EIGEN_FEED[stripPeriodSuffix(name||'').base]||null):null;}
 // Gewicht je Asset und Zeile (764, Rueckfrage: "je nach Messung"): Summe des China-Blocks <= 1,5.
 const ASSET_EIGEN_GEWICHT={AUD:{'China New Loans':0.5,'China Retail Sales':0.5},
-  COPPER:{'China NBS Manufacturing PMI':0.75,'China New Loans':0.375,'China Retail Sales':0.375},
+  COPPER:{'China NBS Manufacturing PMI':1,'China Fixed Asset Investment':0.25},
+  IRONORE:{'China Fixed Asset Investment':0.5,'China New Loans':0.5,'China NBS Manufacturing PMI':0.5},
+  NZD:{'China New Loans':0.25,'China Retail Sales':0.25},
   SILVER:{'US ISM Manufacturing PMI':0.5,'US Industrial Production':0.5,'China NBS Manufacturing PMI':0.5,'China Industrial Production':0.5},OIL:{'Oil Rig Count':0.5}};
 // ── REALZINS (seit 2026-11-19, VERSION-CHECK-765, Score-Modell 36) ──
 // Nutzer 2026-11-18: "Realzinsen auch ueberall hinzufuegen", Rueckfrage 2026-11-19: "Mach es nur bei
@@ -4333,6 +4344,12 @@ function istAssetEigen(symId,name){
 function addAssetEigeneInds(rubrics,sym){
   silberRegeln790(sym);silberRegeln798(sym);
   const m=sym&&ASSET_EIGENE_IND[sym.id];
+  // 2026-12-11: China-Zeilen, die fuer dieses Asset NICHT (mehr) vorgesehen sind, fallen weg (Kupfer: New Loans und
+  // Retail Sales gestrichen). Nur Zeilen mit eigener Feed-Waehrung (ASSET_EIGEN_FEED = China-Block) - sonst nichts.
+  if(sym&&Array.isArray(rubrics)){const soll=new Set(m?Object.values(m).flat():[]);
+    rubrics.forEach(r=>{if(!r||!Array.isArray(r.indicators))return;
+      const vor=r.indicators.length;r.indicators=r.indicators.filter(i=>{const b=stripPeriodSuffix(i&&i.name||'').base;return !(ASSET_EIGEN_FEED[b]&&!soll.has(b));});
+      });}
   if(!m)return;
   Object.keys(m).forEach(rn=>{
     const rub=rubrics.find(r=>r&&r.name===rn);
@@ -4340,7 +4357,8 @@ function addAssetEigeneInds(rubrics,sym){
     m[rn].forEach(nm=>{
       const gw=(ASSET_EIGEN_GEWICHT[sym.id]||{})[nm];
       const da=rub.indicators.find(i=>stripPeriodSuffix(i.name).base===nm);
-      if(da){if(gw!=null&&da.gew!==gw)da.gew=gw;return;}
+      // Anzeigename auch fuer schon vorhandene Zeilen nachziehen (AUD hatte ihn wegen eines doppelten Schluessels nie)
+      if(da){if(gw!=null&&da.gew!==gw)da.gew=gw;const dn0=IND_DISPLAY_NAMES[sym.id]&&IND_DISPLAY_NAMES[sym.id][nm];if(dn0&&da.displayName!==dn0)da.displayName=dn0;return;}
       const ni={id:uid(),name:nm,bias:'neu',imp:false,date:'',interval:'',points:[]};
       if(gw!=null)ni.gew=gw;
       const dn=IND_DISPLAY_NAMES[sym.id]&&IND_DISPLAY_NAMES[sym.id][nm];

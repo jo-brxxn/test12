@@ -2092,7 +2092,10 @@ function symScoreCmp(sym){
 // 45 -> 46 (2026-11-30, Nutzer: "Die Realzinsen sollen immer zu der verknuepften Waehrung genommen werden"): Zeile
 // 10Y Real Yield nimmt die verknuepfte Waehrung - USD wie bisher US-TIPS, sonst 10Y-Rendite minus CPI y/y dieser
 // Waehrung (applyRealzinsFeed/realzinsReihe in js/data-feeds.js). Betroffen ab Werk: DAX (EUR), Nikkei (JPY).
-const SCORE_MODEL_VERSION=50;
+// 50 -> 51 (2026-12-11, Nutzer: "bei nzd maximales Gewicht auf 0,5 und bei silber lass es unveraendert und Eisen und
+// Kupfer mach das so wie dein Vorschlag"): China-Block - Kupfer NBS PMI 1,0 + Fixed Asset Investment 0,25 (New Loans/Retail
+// weg), Eisenerz neu FAI 0,5 + New Loans 0,5 + NBS PMI 0,5, NZD neu New Loans 0,25 + Retail Sales 0,25. AUD/Silber gleich.
+const SCORE_MODEL_VERSION=51;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.

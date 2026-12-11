@@ -1396,7 +1396,8 @@ jobs:
           # 2026-12-04: CAD GDP = annualisierte Reihe statt QoQ ohne Prognose - Tiefen-Historie neu.
           # 2026-12-06: Fenster kamen auf 2000 Events gekappt an (Ende fehlte), die Bereinigung loeschte daraus 327
           # echte Punkte - jetzt mit Folgeseiten (tools/tv-fenster.mjs), Tiefen-Historie einmal vollstaendig neu.
-          export HIST_REGELN=2026-12-06
+          # 2026-12-11: China Fixed Asset Investment (Eisenerz/Kupfer) neu - Tiefen-Historie einmal neu.
+          export HIST_REGELN=2026-12-11
           CHUNKS_DONE=$(node -e '
             const T=+process.env.TARGET_CHUNKS||84;
             try{const d=JSON.parse(require("fs").readFileSync("ind_data.json","utf8"));console.log(d._histRegeln!==process.env.HIST_REGELN?5:Math.max(5,Math.min(T,+d._histChunksFetched||5)));}catch(e){console.log(5);}
@@ -1444,6 +1445,8 @@ jobs:
               {ind:"China New Loans",period:null,test:(t,c)=>c==="CNY"&&/^new (yuan )?loans$/.test(t)},
               {ind:"China Retail Sales",period:"y/y",test:(t,c)=>c==="CNY"&&/^retail sales (yoy|y\/y)$/.test(t)},
               {ind:"China NBS Manufacturing PMI",period:null,test:(t,c)=>c==="CNY"&&/^(nbs |official )?manufacturing pmi$/.test(t)},
+              // 2026-12-11: Eisenerz/Kupfer - China Fixed Asset Investment (TV/FF-Titel "Fixed Asset Investment (YTD) YoY", 112x mit Prognose)
+              {ind:"China Fixed Asset Investment",period:"y/y",test:(t,c)=>c==="CNY"&&/^fixed asset investment \(ytd\) (yoy|y\/y)$/.test(t)},
               // 790: Silber (Nutzer 2026-11-22: China-Industrie). cal_hist-Titel "Industrial Production YoY"
               {ind:"China Industrial Production",period:"y/y",test:(t,c)=>c==="CNY"&&/^industrial production (yoy|y\/y)$/.test(t)},
               // ⚠ 2026-11-10 (Sonde probe-tv-titel.yml auf dem Runner): TradingView

@@ -206,6 +206,8 @@ const IND_EVENT_MATCHERS={
   'China New Loans':(n,c)=>c==='CNY'&&/^new (yuan )?loans$/.test((n||'').toLowerCase().trim()),
   'China Retail Sales':(n,c)=>c==='CNY'&&/^retail sales (yoy|y\/y)$/.test((n||'').toLowerCase().trim()),
   'China NBS Manufacturing PMI':(n,c)=>c==='CNY'&&/^(nbs |official )?manufacturing pmi$/.test((n||'').toLowerCase().trim()),
+  // 2026-12-11: Eisenerz/Kupfer - China Fixed Asset Investment. cal_hist (TV) und FF gleich: "Fixed Asset Investment (YTD) YoY" (112x).
+  'China Fixed Asset Investment':(n,c)=>c==='CNY'&&/^fixed asset investment \(ytd\) (yoy|y\/y)$/.test((n||'').toLowerCase().trim()),
   // 790: Silber - China Industrial Production (cal_hist-Titel "Industrial Production YoY")
   'China Industrial Production':(n,c)=>c==='CNY'&&/^industrial production (yoy|y\/y)$/.test((n||'').toLowerCase().trim()),
   // 766: SILVER (US-Industrie) und OIL (Bohrtuerme) - gleichlautend mit den Workflow-RULES.

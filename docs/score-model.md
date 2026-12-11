@@ -989,3 +989,22 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
   - Typischer Schritt = Mittel der |Schritte| der Chart-Historie. Bei Reihen mit Median-Abstand > 20 T. fällt ein Flash weg, dem ≤ 14 T. später der Final folgt.
   - **< 5 Schritte Historie → Faktor 1** (nicht auf dünner Basis raten). Stand 01.12.: die Flash-PMIs haben nur 3–4 Chartpunkte und bleiben bei ×1, bis die Historie reicht.
 - Geprüft von `check/flashfinal.js` (Gegenprobe `--gegenprobe`) + `check/scorenachrechnung.js` (unabhängig nachgebaut).
+
+## China-Block neu (seit 2026-12-11, Modell 51, VERSION-CHECK-903)
+
+- **Nutzer:** *„bei nzd maximales Gewicht auf 0,5 und bei silber lass es unverändert und Eisen und Kupfer mach das so wie dein Vorschlag“*. Grundlage: Ereignisstudie `cal_hist` 2016–2026 mit Tageskursen und Prüfung der Verfügbarkeit. Caixin-PMI hat keine Historie, RRR/LPR liefern kaum Signal, bei TSF fehlen Prognosen.
+
+  | Asset | Zeilen (Gewicht) | Summe |
+  |---|---|---|
+  | AUD | New Yuan Loans 0,5 · Retail Sales 0,5 | 1,0 (unverändert) |
+  | NZD | New Yuan Loans 0,25 · Retail Sales 0,25 | 0,5 (neu) |
+  | Kupfer | NBS Manufacturing PMI 1,0 · Fixed Asset Investment 0,25 | 1,25 (vorher PMI 0,75 + Loans 0,375 + Retail 0,375) |
+  | Eisenerz | Fixed Asset Investment 0,5 · New Yuan Loans 0,5 · NBS Manufacturing PMI 0,5 | 1,5 (neu) |
+  | Silber | NBS PMI 0,5 · Industrial Production 0,5 | 1,0 (unverändert) |
+
+- **Neue Reihe** China Fixed Asset Investment = „Fixed Asset Investment (YTD) YoY“ (TV und FF gleich, 112 Termine mit Prognose). Workflow-RULE, `IND_EVENT_MATCHERS`, Feed-Währung CNY. `HIST_REGELN` 2026-12-11 holt die Tiefen-Historie (`historyFull`) einmal neu.
+- **Beat = bullish**, unten in Economic Growth, gestrichelt abgetrennt. Asset-eigen, von der Karten-Regel unberührt.
+- **Gestrichene China-Zeilen fallen beim Aufbau weg** (`addAssetEigeneInds`: Zeilen mit Feed-Währung, die für das Asset nicht vorgesehen sind).
+- Score-Fenster und Kalender-Impact (High je Asset) folgen automatisch aus den Zeilen.
+- Geprüft von `check/chinablock.js` A–E, Gegenproben `--gegenprobe` und `--gegenprobe-weg`.
+

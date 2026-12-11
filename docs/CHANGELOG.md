@@ -24548,3 +24548,19 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Umschalter** „Note fields“ (900) sitzt über der Chartfläche, nicht mehr auf der Legende.
 - **Gemessen** (1180×820, 6M, EUR hell / USD Midnight): Fläche 605 px, Band oben 51–111, unten 508–568, Legende 9–47 → kein Überlapp; Pins auf Kästen 0, Pins im Band 0; Umschalter-Unterkante 174 < Fläche oben 182; JS-Fehler 0. Zukunft zeigt „Feb“/„2027“-Etiketten mit Linien.
 - **Wächter** `check/notizlayout.js` B: statt „Band ragt in den Chart“ (888) jetzt „Band in der Fläche, nicht in der Kerzenzone“ (`root.__gcZone`). Gegenprobe `--gegenprobe-band` (Band oben +200 px) → rot (293 > 132 px).
+
+## 2026-12-11 — China-Block neu: Eisenerz, Kupfer, NZD (VERSION-CHECK-903, Score-Modell 51)
+
+Nutzer (nach eigener Tabelle mit Caixin, TSF, RRR/LPR, Imports, USD/CNY, GDT, China CPI und meiner Prüfung): *„bei nzd maximales Gewicht auf 0,5 und bei silber lass es unverändert und Eisen und Kupfer mach das so wie dein Vorschlag. Füge überall die volle Historie hinzu, bind alles komplett in den Score an … Es gibt ja zum Beispiel eine Erklärung für den Score, da muss das natürlich auch ergänzt werden.“*
+
+- Umsetzung siehe `docs/score-model.md` „China-Block neu“. AUD ist im Wunsch nicht genannt und bleibt unverändert.
+- **Gefunden dabei** (gemessen auf der AUD-Seite): Die Zeile zeigte „China New Loans“ statt „China New Yuan Loans“.
+  - Ursache: `IND_DISPLAY_NAMES` hatte den Schlüssel `AUD` zweimal; im Objekt-Literal gewinnt der spätere, die China-Namen galten nie.
+  - Jetzt in einer AUD-Zeile. Vorhandene Zeilen bekommen ihren Anzeigenamen nachgetragen.
+- **Gemessen** mit eingeschleuster FAI-Reihe:
+  - Eisenerz: FAI +0,34, New Loans −0,21, PMI 0.
+  - Kupfer: PMI 0, FAI +0,17.
+  - NZD: −0,12 / −0,11.
+  - Score-Fenster Eisenerz: drei Zeilen je ±0,5.
+- **Wächter:** `check/chinablock.js` neu A–E, Gegenprobe `--gegenprobe-weg` (alte Kupfer-Zeile bleibt) meldet rot.
+
