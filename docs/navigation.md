@@ -1841,7 +1841,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 
 - **Seite = nur die Market map.** Keine Themen-Leiste, kein *New topic*, keine Suche/Filter mehr (881).
 - **Alte Themenkarten** (vor 880 angelegt) stehen nur noch darunter als *Older notes* mit **Move to Tailwinds | Headwinds**: Titel bleibt, Beschreibung + Unterthemen → Stichpunkte, Assets aller Knoten; das Thema geht in den Papierkorb. Ist keins mehr da, verschwindet der Bereich.
-- **Zwei Äste:** **Tailwinds** (bis 883 *Driving*) = `--bias-bull` · **Headwinds** (bis 883 *Worries*) = `--bias-bear` (881, vorher negative Kerze) · Wurzel *What drives markets* (884, vorher *What moves markets now*; Map gedacht für S&P 500/Nasdaq) = `--bias-neu` (neutral, Nutzer: *„weder bullish noch bearish“*). Wurzel nur, wenn sie in die Breite passt.
+- **Zwei Äste:** **Tailwinds** (bis 885 *Driving*) = `--bias-bull` · **Headwinds** (bis 885 *Worries*) = `--bias-bear` (881, vorher negative Kerze) · Wurzel *What drives markets* (886, vorher *What moves markets now*; Map gedacht für S&P 500/Nasdaq) = `--bias-neu` (neutral, Nutzer: *„weder bullish noch bearish“*). Wurzel nur, wenn sie in die Breite passt.
 - **Ranking:** Gewichtsbalken nach Platz, **ohne Platz-Zahl dahinter** (881). Auf den Karten bleibt die Platz-Nummer.
 - **Assets je Punkt:** eigene Spalte rechts hinter den Balken, in Astfarbe (Variante 4, fest). Handy (senkrechter Baum): Anzahl als Kreis.
 - **Kartentitel** in Astfarbe (Tailwinds blau, Headwinds rot).

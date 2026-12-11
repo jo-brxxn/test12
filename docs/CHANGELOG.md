@@ -24401,10 +24401,33 @@ Nutzer: *„Ich nehme die 4. Variante“* (Pastell + Akzentlinie).
 - **Wächter:** `check/logo.js` **S** (statisch, `--gegenprobe-s` → rot); **C** prüfte nur die leere „Pinned notes“ — seit 861 trägt sie die drei Notiz-Karten (166 px) und ist nie leer → C war seitdem **rot ohne App-Fehler** (auch auf 881 nachgemessen); jetzt jedes sichtbare Logo der USD-Seite. `check/marktmap.js` H (`--gegenprobe-logo` → rot), `check/preiskarte.js` W.
 - **Dauerregel** als Regel 11 in `CLAUDE.md`.
 
-### 2026-12-11 — Market map: Tailwinds | Headwinds, Wurzel „What drives markets“ (VERSION-CHECK-884)
+
+### 2026-12-11 — Notes | Gameplan: grobe Anordnung als Vorschau; Monatsraster-Impact-Fehler aus 878 (VERSION-CHECK-884)
+
+**Nutzer:** *„die Gameplane-Kategorie in die Notes-Kategorie verschiebst … oben einmal hin und her switchen … Zeitleiste … eine Woche … 7 Punkte … Samstag und Sonntag ganz rechts, enger, gräulicher … unter den Punkten Stichpunkte … über den Punkten Kalender-Events … Strich mit der Uhrzeit wie im Kalender … Market Recap … What moved the market … Forex | Metalle | Stocks | Krypto, Lücken bleiben … Risk-On-/Risk-Off-Gruppe … Ranking … Bullish/neutral/bearish … Musst nicht alles direkt umsetzen, erstmal nur die grobe Anordnung“*.
+
+**Vorschau (`js/notesplan.js`, nichts gespeichert, Beispielinhalte):**
+- Umschalter `.zp` **Market map | Gameplan** über `#notizBody`; Gameplan-Seite in der Leiste bleibt bis zum „Ja“.
+- 5 Anordnungen: Ranking oben (Spuren) · links (Stapel) · rechts (Stapel) · schmale Leiste · Zeitleiste zuerst.
+- Zeitleiste: Raster 7 Spalten (Mo–Fr breit, Sa/So schmal + grau), Zeilen Termine / Linie / Punkt / Stichpunkte / *Market recap*; Jetzt-Linie mit Uhrzeit, Vergangenes blass; jede Zelle mit fester `grid-column` (automatische Platzierung erzeugte Zusatzspalten neben der vollbreiten Linie).
+- Klassen-Präfix `ngp-` (`.np` ist schon der Leisten-Eintrag — Kollision zerlegte die Leiste).
+- Recap-Fenster `mNpRecap`: 4 feste Spalten Forex | Metals & energy | Indices & stocks | Crypto, Auswahl = `SB_CATS` + Gruppen Risk-on/Risk-off.
+
+**Fehler aus 878 (Regel 8):** `assetMonthCalHtml` rief `evs.map(evtImpact)` — `map` reicht den **Index** als `symId` durch → ab dem 2. Termin eines Tages alles Medium. Gemessen USD-Monatsraster: **0 Tage `ih`**, obwohl `evtImpact(e,'USD')` für FOMC/CPI `high` liefert. Wurzel: Aufruf auf `ev=>evtImpact(ev,c.id)`; `evtImpact` ignoriert jetzt jedes nicht-String-`symId`. Klasse gesucht: alle `evtImpact`-Aufrufe (`grep`) — nur diese Stelle reichte die Funktion direkt an `map`. Wächter `impactscore` B: High als **dritter** Termin des Tages muss `ih` geben; Gegenprobe mit altem Code rot (*Klasse "abc-d hm im" statt ih*).
+
+**Offen / falsch berichtet in 878:** Medium ist **grau** (`--amber` = #55617A, gemessen `color(srgb .333 .380 .478 / .2)`), High = `--due` (Orange-Braun #B45309) — nicht Orange/Rot wie gewünscht. Farbentscheidung liegt beim Nutzer.
+
+**Wächter auf `main` rot, nicht durch diese Änderung (mit `git stash` belegt):**
+- `gpzeit` I: Test legte die Notiz auf den ersten künftigen High-Termin — seit 878 *Services NZ PSI*, **So 21:30 UTC**; die 9 Designs zeigen Mo–Fr → `bl:0`. Test nimmt jetzt Werktage; die Sonntags-Lücke bleibt im alten Gameplan bekannt (neue Zeitleiste hat Sa/So).
+- `ueberlappung` C 390 px: *„09:00“ x „08:30 CHF 3“* — Stapel an der Stelle gemessen: `SPAN 09:00` → `.gzk-zahlen` (klebende Achse, **deckend weiß**) → Chip. Der Chip ist quer unter die Achse gescrollt, **unsichtbar**. Wächter misst jetzt per `elementsFromPoint`, ob beide Texte an der Schnittmitte sichtbar sind (Vorfahren nur durchsichtig übersprungen, `.ov` und Sperrbildschirm ausgenommen); `--gegenprobe` weiter rot.
+
+### 2026-12-11 — Vorschau-Nachbesserung (VERSION-CHECK-885)
+- Terminnamen brachen **mitten im Wort** (`overflow-wrap:anywhere`, gemessen 1180 px: „Monetar|y Policy“) → Zeile 1 Uhrzeit + Währung, Name volle Spaltenbreite darunter, Umbruch nur zwischen Wörtern.
+- Sa/So zeigten keine Termine → *Services NZ PSI* (So 21:30 UTC) fehlte (dieselbe Klasse wie `gpzeit` I). Wochenende jetzt als Zähler „N releases“ mit Liste im Tooltip.
+
+### 2026-12-11 — Market map: Tailwinds | Headwinds, Wurzel „What drives markets“ (VERSION-CHECK-886)
 
 - **Nutzer:** *„Die Mindmap ist … eher für den S&P 500 und den Nasdaq gedacht“* → *„Ja, mach what drives markets oder what drives the markets … und headwinds and tailwinds.“*
 - Wurzel *What moves markets now* → **What drives markets** (kürzer, ohne „the“ idiomatisch); Äste *Driving/Worries* → **Tailwinds/Headwinds**; Typ-Segment im Fenster **Tailwind | Headwind | Event** (ein Punkt = Einzahl); *Move to Tailwinds | Headwinds*; ⓘ-Text.
 - Nur Beschriftung: Schlüssel `drv`/`wor` bleiben → kein Daten-Umzug, Abgleich unverändert. Farben unverändert (bull/bear/neutral).
 - Stichpunkte und Assets-Vorwahl S&P 500/Nasdaq: noch nicht beauftragt.
-

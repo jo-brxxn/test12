@@ -283,6 +283,9 @@ function evtIsCNY(ev){return(ev.currencies||'').toUpperCase().split(/[,/&\s]+/).
 // (ohne src) behalten die Wichtigkeit, die der Nutzer gewaehlt hat.
 function evtImpact(ev,symId){
   if(!ev)return'medium';
+  // Nur eine Asset-ID (Text) zaehlt: als Rueckruf von map()/filter() kaeme sonst der Listen-Index an
+  // (gemessen 2026-12-11: Monatsraster evs.map(evtImpact) -> ab dem 2. Termin eines Tages alles Medium).
+  if(typeof symId!=='string')symId=undefined;
   if(!ev.src&&!ev.rekonstruiert&&ev.impact)return ev.impact;
   return evtIstScoreHigh(ev,symId)?'high':'medium';
 }

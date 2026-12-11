@@ -94,7 +94,7 @@ export function mmZurueck(d) {
 }
 
 // ── Darstellung ───────────────────────────────────────────────────────────────
-// 884 (Nutzer 2026-12-11: "mach what drives markets ... und headwinds and tailwinds") - Map fuer S&P 500/Nasdaq gedacht
+// 886 (Nutzer 2026-12-11: "mach what drives markets ... und headwinds and tailwinds") - Map fuer S&P 500/Nasdaq gedacht
 const NAME = { drv: 'Tailwinds', wor: 'Headwinds', evt: 'Upcoming events' };
 // Farben (Nutzer): Driving = Bias-bullish, Worries = Farbe der negativen Kerze (--cndl-dn). Ueber CSS-Variablen,
 // damit die dunkle Vorlage mitdreht (dort ist --cndl-dn hell -> Text dunkel, --ng-wor-ink).

@@ -22,11 +22,25 @@ const MESSEN = ([sel, minX, minY]) => {
   else els = [...document.querySelectorAll(sel)].filter(sichtbar);
   const rs = els.map(e => { let rr; if (sel === 'TEXT') { const g = document.createRange(); g.selectNodeContents(e); rr = [...g.getClientRects()]; } else rr = [e.getBoundingClientRect()]; const c = clip(e); return { e, rr: rr.map(x => ({ left: Math.max(x.left, c.left), top: Math.max(x.top, c.top), right: Math.min(x.right, c.right), bottom: Math.min(x.bottom, c.bottom) })).filter(x => x.right - x.left > 0.5 && x.bottom - x.top > 0.5) }; });
   const out = [];
+  // (882) Verdeckt = keine Ueberlappung: liegt an der Mitte der Schnittflaeche ein DRITTES Element obenauf (z. B. die
+  // klebende Zeitachse des Gameplan-Rasters, deckend weiss, ueber einem quer weggescrollten Termin-Chip), sieht der
+  // Nutzer dort keinen Text auf Text. Der Sperrbildschirm wird dafuer kurz ausgeblendet (er liegt sonst ueber allem).
+  const lock = document.getElementById('lockScreen'), lockD = lock ? lock.style.display : '';
+  if (lock) lock.style.display = 'none';
+  // Je Element: im Stapel an diesem Punkt (oben -> unten) das andere Element samt seinen eigenen Vorfahren ueberspringen;
+  // das erste uebrige muss zu X gehoeren, sonst liegt etwas Drittes (Achse, Kopf, Fenster) darueber.
+  // Vorfahren von Y nur, wenn durchsichtig (die deckend weisse Achse ist Vorfahre des "09:00" und verdeckt den Chip);
+  // offene Fenster (.ov) zaehlen wie in sichtbar() nicht - sonst waere bei offenem Fenster alles "verdeckt" und gruen.
+  const durch = el => { const b = getComputedStyle(el).backgroundColor; return b === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(b); };
+  const sieht = (X, Y, st) => { for (const el of st) { if (el.closest('.ov') || Y.contains(el) || (el.contains(Y) && !el.contains(X) && durch(el))) continue; return X.contains(el) || el.contains(X); } return true; };
+  const verdeckt = (A, B, a, c) => { const x = (Math.max(a.left, c.left) + Math.min(a.right, c.right)) / 2, y = (Math.max(a.top, c.top) + Math.min(a.bottom, c.bottom)) / 2;
+    const st = document.elementsFromPoint(x, y); if (!st.length) return false; return !sieht(A, B, st) || !sieht(B, A, st); };
   for (let i = 0; i < rs.length && out.length < 6; i++) for (let j = i + 1; j < rs.length; j++) {
     const A = rs[i], B = rs[j]; if (A.e.contains(B.e) || B.e.contains(A.e)) continue;
     if (sel !== 'TEXT' && A.e.closest('.tjp,.ab-pk-chart') !== B.e.closest('.tjp,.ab-pk-chart')) continue;
-    for (const a of A.rr) for (const c of B.rr) { const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (ox > minX && oy > minY) out.push(`"${A.e.textContent.trim().slice(0, 22) || A.e.className}" x "${B.e.textContent.trim().slice(0, 22) || B.e.className}" ${ox.toFixed(1)}x${oy.toFixed(1)}`); }
+    for (const a of A.rr) for (const c of B.rr) { const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (ox > minX && oy > minY && !verdeckt(A.e, B.e, a, c)) out.push(`"${A.e.textContent.trim().slice(0, 22) || A.e.className}" x "${B.e.textContent.trim().slice(0, 22) || B.e.className}" ${ox.toFixed(1)}x${oy.toFixed(1)}`); }
   }
+  if (lock) lock.style.display = lockD;
   return out;
 };
 (async () => {
