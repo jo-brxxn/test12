@@ -24572,3 +24572,12 @@ Nutzer (nach eigener Tabelle mit Caixin, TSF, RRR/LPR, Imports, USD/CNY, GDT, Ch
 - **Höhe gemessen** (USD, Fenster): 1000×695 hell: Chartfläche 480 → **522 px**, Kerzenzone 140 → **178 px**; 390×844 Midnight: Fläche 456 → **517 px**.
 - **Raster rechts vom Preis:** Ursache war die Zeitachsen-Schleife, die an der letzten Kerze endete — behoben in 902 (`datumAb()`), auf dem Foto noch nicht geladen. Nach Ziehen in die Zukunft gemessen: Linien + Etiketten „2027“, „Feb“, „Mar“ im gleichen Monatsabstand (~125 px) wie links vom Preis.
 - **Wächter** `check/raster.js` (neu, in `all.js`): Linien rechts vom Preis vorhanden, gleichmäßig, sichtbar gezeichnet; kein Umschalter. Gegenprobe: Schleife zurück auf `i <= b` → A rot auf 1000 px (383 px leer, 0 Linien) und 390 px (116 px leer, 0 Linien). Hinweis: auf 390 px lässt der Chart nur ~116 px Zukunft zu.
+
+## 2026-12-11 — Price-Karte: Korb-Name neben dem Titel (VERSION-CHECK-905)
+
+Nutzer (iPad-Foto USD): *„Das USD Basket steht komplett allein in einer Zeile. Schreib das direkt neben den Preis.“*
+
+- `.ab-korb` steht jetzt in `.ab-tile-hd` direkt hinter „Price“ (vorher eigene Zeile `.ab-tile-sub` darunter).
+- **Gemessen:** Titel und Korb mit gleicher Mitte (1194 px: 260/260, 390 px: 386/386), kein Seitenüberlauf. Die Karte ist eine Zeile kürzer.
+- `check/designregeln.js` K4 erwartet den Korb jetzt neben dem Titel.
+

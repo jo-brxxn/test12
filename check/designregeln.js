@@ -454,7 +454,7 @@ const ruhe = (p, z) => p.waitForTimeout(String(z).startsWith('A:') ? 1000 : 350)
       const reihen = []; kn.map(e => Math.round(e.getBoundingClientRect().top)).sort((a, b) => a - b).forEach(y => { if (!reihen.some(r => Math.abs(r - y) <= 8)) reihen.push(y); });
       if (reihen.length > 2 || (vw >= 1180 && reihen.length > 1)) out.push(`Price-Karte ${vw}: ${reihen.length} Bedienzeilen ueber dem Chart`);
       reihen.forEach(y => { const z = kn.filter(e => Math.abs(Math.round(e.getBoundingClientRect().top) - y) <= 8); if (z.length === 1 && z[0].matches('.ab-rgs .ab-rg')) out.push(`Price-Karte ${vw}: Zeitfilter "${z[0].textContent.trim()}" allein in einer Zeile`); });
-      if (!t.querySelector('.ab-tile-hd + .ab-tile-sub.ab-korb')) out.push('Price-Karte: Korb nicht als Untertitel unter der Kopfzeile');
+      if (!t.querySelector('.ab-tile-hd > .ab-tile-t + .ab-korb')) out.push('Price-Karte: Korb-Name nicht direkt neben dem Titel (905)');
       return out; }, vw);
     if (vw === 1180) {
       if (GEGENPROBE) await p.evaluate(() => { const h = document.querySelector('#detail .rub-hdr'); if (h) h.insertAdjacentHTML('afterbegin', '<span class="ind-edit-ctrls"><button class="rmv">▲</button></span>'); });

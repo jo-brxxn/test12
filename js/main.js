@@ -12618,6 +12618,7 @@ function assetPreisKarteHtml(c){
   const regler=abRegler(c.id,'Show % of daily candles in every chart on this page');
   const kopf=`<div class="ab-tile-hd">
     ${abTileIcon('Price')}<span class="ab-tile-t">Price</span>
+    ${/* 905 (Nutzer 2026-12-11: "USD Basket steht komplett allein in einer Zeile. Schreib das direkt neben den Preis") */''}${FX.includes(c.id)?`<span class="ab-tile-sub ab-korb" title="${escH(KORB_NAME[c.id]+': '+c.id+' against the other seven major currencies, equal weight (geometric mean). Not the rate against the US dollar - a dollar move alone does not move it. Closes only, so the candles have no wicks.')}">${escH(KORB_NAME[c.id])}</span>`:''}
     ${ch.leer?'':YIELD_CCY[c.id]?(()=>{
       // Rendite: Aenderung im Fenster in Basispunkten (letzter Schluss minus
       // Vortagesschluss vor dem Fenster, aus ch.pct zurueckgerechnet).
@@ -12629,7 +12630,6 @@ function assetPreisKarteHtml(c){
       '<b>Candles | Line</b> switches every price chart; the time range applies to every chart on this page. A wick is only drawn where the source delivers a real high and low.',
       '<b>1D EMA20</b> and <b>4H EMA'+TREND_EMA_H+'</b> with their neutral band (±'+TREND_NEUTRAL_ATR+' × ATR14) are the trend driver. Shading marks where price sits outside the band — blue above, red below. The trend score adds up to ±'+TREND_PKT+' (1D) and ±'+TREND_PKT_H+' (4H) to the asset\'s score.'])}
     </div>
-    ${FX.includes(c.id)?`<div class="ab-tile-sub ab-korb" title="${escH(KORB_NAME[c.id]+': '+c.id+' against the other seven major currencies, equal weight (geometric mean). Not the rate against the US dollar - a dollar move alone does not move it. Closes only, so the candles have no wicks.')}">${escH(KORB_NAME[c.id])}</div>`:''}
     ${chartLeisteHtml((vergleich?kmKnopfHtml('abPreis',pkVglTeile(),'',true):YIELD_CCY[c.id]?kmKnopfHtml('abPreisRendite',[pxTypTeil()],'',true):kmKnopfHtml('abPreis',[pxTypTeil(),abTrendTeil()],'',true))
       +`<button type="button" id="pkVglBtn" class="km-klein pk-knopf${vergleich?' an':''}" onclick="pkVglAuf()" aria-haspopup="true" title="Add up to 2 prices to this chart - it switches to lines">${vergleich?`Compare <em>${pkVglListe(c.id).length}/2</em>`:'＋ Compare'}</button>`
       // Markers-Knopf + Release-Pfeile entfernt (Nutzer 2026-11-16, VERSION-CHECK-738); + Mark immer da

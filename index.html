@@ -7978,6 +7978,8 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 @media (max-width:380px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{min-width:26px;padding-left:3px;padding-right:3px}}
 .chart-leiste-l .tr-sws{margin:0;gap:4px;flex-wrap:nowrap}
 .ab-tile-sub{font:600 var(--fs-2xs)/1.2 var(--ff-text);color:var(--t3);margin:-8px 0 10px 28px}  /* 28 px = Symbol + Abstand: unter dem Titeltext */
+/* 905: Korb-Name der Price-Karte in der Kopfzeile direkt hinter "Price" (vorher eigene Zeile darunter) */
+.ab-tile-hd>.ab-korb{margin:0;align-self:center;white-space:nowrap}
 /* R11 Trends: Fokus statt Knaeuel (Paket C, Nutzerwahl "Staerkste 3 +
    schwaechste 3"). Fokus-Palette: eigene sechs Farben statt der gedaempften
    Kennfarben (die lagen bis OKLab-dE 1,9 aufeinander: EUR/GOLD). Berechnet,
@@ -9084,11 +9086,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-904 - Chart window: note fields fixed to design 5 (gradient), switch removed, chart taller; China-Block: Eisenerz FAI + New Loans + NBS PMI je 0,5, Kupfer PMI 1 + FAI 0,25, NZD New Loans + Retail je 0,25; AUD-Anzeigenamen repariert; Score-Modell 51"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-905 - Price-Karte: Korb-Name (z. B. USD Basket) direkt neben dem Titel statt eigener Zeile"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-904</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-905</span>
     </span>
   </div>
   <div class="hdr-r">
