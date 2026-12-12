@@ -24587,3 +24587,28 @@ Nutzer (iPad-Foto USD): *„Das USD Basket steht komplett allein in einer Zeile.
 - Je 30 Paare Light + Dark neu, alle neutral: **Nr. 1 = bisherige Nr. 30 *Slate*** (gewählt), dazu Blue grey, Steel, Cloud, Silver, Pewter, Fog, Mist, Ash, Graphite, Stone, Greige, Arctic, Glacier, Denim grey, Storm, Smoke, Pearl, Chalk, Concrete, Periwinkle grey, Lavender grey, Sage grey, Moonlight, Platinum, Haze, Nickel, Iron, Ice grey, Navy grey. Sättigung 0–35 %, Grund Luminanz 0,34–0,75, Karte bis zum Sprung 2,0:1.
 - Gemessen: *Navy grey* mit Grund 0,30 → Karte gekappt auf 0,62 → `--t3` 4,29:1 → Grund 0,34/Karte 0,72. Danach alles grün (`hintergrund` B/C/D).
 - Aufgeräumt: zwei Test-Screenshots `a.png`/`b.png` waren versehentlich im Repo (Prüfskript lief im Projektordner) → entfernt.
+
+## 2026-12-12 — Großer Chart: Titel, Compare, Next up, Marker per Linie + Zeitspanne; Karte Kerzen + Vergleich als Linie (VERSION-CHECK-907)
+
+Nutzer (iPad-Foto CAD-Fenster):
+- *„diese Überschrift … ein bisschen weiter runter, sodass es dann genau mittig in der Zeile drin steht … Schriftgröße 1 größer. Und fett“*
+- *„Füge in diesem Chart dann auch die Funktionen zu Compare, so wie es in der Karte“*
+- *„lass den Preis immer in Kerzen, aber mach den eingefügten Preis immer als Linie, auch in dem kleinen Chart“*
+- *„die Ereignisse … werden durch die Bullish-Faktoren teilweise verdeckt. Entfern die da … die Next-Up-Karte … links neben den Chart“*
+- Marker: *„unter dem Plus-Marker-Button … Zeitspanne … 2 Kerzen auswählen … die Linie … soll genau mittig beginnen … ein schwarzer Strich … nicht so, dass der Strich dem Finger folgt … einmal drauf tippt, dann hat der Strich den Tag ausgewählt“*
+
+- **Titel:**
+  - Gemessen vorher: Titelmitte 91 px, Zeilenmitte 97 px. Ursache: `.modal h3{margin-bottom:12px}` steht später im Stylesheet als `.gc-hd h3{margin:0}`.
+  - Jetzt höhere Spezifität, 24 px/800. Gemessen 96/96.
+- **Compare:**
+  - Knopf „＋ Compare“, dasselbe Fenster und dieselbe Liste wie die Karte (`pkVglAuf(anker)`).
+  - Linien je auf die Spanne der sichtbaren Kerzen gestreckt (wie „Low → high“).
+  - Nur auf der Asset-Seite (`vglMoeglich`), nicht im Paar.
+- **Karte:** `preisChartHtml` mit `ersterKerze`: der eigene Kurs als Kerzen in Bias-Farbe, Vergleiche als Linien. Die Linien nehmen weder die Kerzenfarben noch Violett (EMA 4H).
+- **Next up:** Spalte `.pk-col` links (268 px, Handy unter dem Chart), `pkSpalteGrossHtml`. Mit Kreuz zeigt sie die Releases des Tages. Die Releases stehen nicht mehr in der Legende.
+- **Marker:**
+  - „＋ Mark“ zeigt eine schwarze Linie (`--t0`). Ziehen verschiebt sie relativ (gemessen −150 px = 14 Kerzen, kein Sprung unter den Finger), Tipp wählt den Tag. Pfeiltasten und Enter gehen ebenfalls.
+  - „Time span“ erscheint unter „＋ Mark“: Erster Tipp = Kerze A, zweiter = Kerze B, gespeichert als `pm.bis`.
+  - Die Nummer-Linie beginnt in der Mitte der Brücke.
+- Dabei gefunden: Die Hinweis-Pille lag unter dem Bearish-Band, jetzt `z-index` 20.
+

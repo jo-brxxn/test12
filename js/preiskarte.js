@@ -445,6 +445,18 @@ function pkMoveWaehle(k){
 function pkLeerTagHtml(){
   return`<div class="pk-leer pk-leer-tag"><div class="pk-leer-t">No events this day</div></div>`;
 }
+// 906: Spalte des grossen Charts - dieselben Karten (karteHtml) wie die Price-Karte. d = Tag unter dem Kreuz (dann ev =
+// Releases dieses Tages), sonst Next up; ids = Asset bzw. beide Waehrungen eines Paars.
+function pkSpalteGrossHtml(ids,d,ev){
+  if(!d){
+    const l=ids.flatMap(id=>pkKommend(id).map(e=>ids.length>1?Object.assign({},e,{name:id+' '+e.name}):e)).sort((a,b)=>(String(a.d)+(a.time||'')).localeCompare(String(b.d)+(b.time||'')));
+    return`<div class="pk-col-hd"><span class="pk-col-t">Next up</span>${l.length?`<span class="pk-pill">${l.length}</span>`:''}</div>
+      <div class="pk-list">${l.length?l.map(e=>karteHtml({n:e.name,a:e.actual,f:e.forecast,p:e.previous,col:''},wann(e.d,e.time))).join(''):`<div class="pk-leer">Nothing ${calHighOnly?'high-impact ':''}scheduled in the published window.</div>`}</div>`;
+  }
+  const l=ev||[];
+  return`<div class="pk-col-hd"><span class="pk-col-t">${escH(tagJahr(d))}</span>${l.length?`<span class="pk-pill">${l.length}</span>`:''}</div>
+    <div class="pk-list">${l.length?l.map(e=>karteHtml(e,'')).join(''):pkLeerTagHtml()}</div>`;
+}
 function pkSpalteHtml(id){
   if(pkForm&&pkForm.a===id&&pkForm.spalte)return'';
   const lid=Object.keys(_pkReg).filter(k=>_pkReg[k].a===id).pop(),L=lid?_pkReg[lid]:null;
@@ -695,19 +707,23 @@ document.addEventListener('keydown',e=>{
 // ── Vergleich: bis zu 2 Kurse dazu ───────────────────────────────────────
 // Gruppen-Fenster wie Data · Compare all (dataAlleAssetGruppen), aber nur
 // Kurse: Preis, 2Y/10Y-Rendite, FX-Paare, VIX - keine Indikatoren.
-let _pkVglOffen=false,_pkVglAsset=null,_pkVglGruppe=null;
+let _pkVglOffen=false,_pkVglAsset=null,_pkVglGruppe=null,_pkVglAnker=null;   // 906: Anker = Knopf der Karte oder des grossen Charts
+const pkVglKnopf=()=>(_pkVglAnker&&_pkVglAnker.isConnected?_pkVglAnker:null)||document.getElementById('pkVglBtn');
+// 906: nach jeder Aenderung auch den grossen Chart neu zeichnen (dieselbe Liste)
+const pkVglNeu=()=>{if(typeof window.renderDetail==='function')window.renderDetail();try{window.gcNeu&&window.gcNeu();}catch(e){}};
 function pkVglListe(id){return pkVgl[id]||(pkVgl[id]=[]);}
 function pkVglItems(a,id){
   return dataAlleItems(a).map(g=>({name:g.name,l:g.l.filter(x=>!/^i:/.test(x.k)&&x.k!=='p:'+id)})).filter(g=>g.l.length);
 }
-function _pkVglDaneben(e){const t=e.target;if(t&&t.closest&&t.closest('#pkVglPicker,#pkVglBtn'))return;pkVglZu();}
+function _pkVglDaneben(e){const t=e.target;if(t&&t.closest&&(t.closest('#pkVglPicker,#pkVglBtn')||(_pkVglAnker&&_pkVglAnker.contains(t))))return;pkVglZu();}
 function pkVglZu(){
   _pkVglOffen=false;document.removeEventListener('pointerdown',_pkVglDaneben,true);
   const el=document.getElementById('pkVglPicker');if(el)el.remove();
-  const b=document.getElementById('pkVglBtn');if(b)b.classList.remove('on');
+  const b=pkVglKnopf();if(b)b.classList.remove('on');_pkVglAnker=null;
 }
-function pkVglAuf(){
+function pkVglAuf(anker){
   if(_pkVglOffen){pkVglZu();return;}
+  _pkVglAnker=anker&&anker.nodeType===1?anker:null;
   const c=getSym();if(!c)return;
   _pkVglOffen=true;
   if(!_pkVglAsset){const g=dataAlleAssetGruppen().find(x=>x.ids.includes(c.id));_pkVglAsset=g?(g.ids.find(x=>x!==c.id)||g.ids[0]):'USD';}
@@ -721,14 +737,14 @@ function pkVglUmschalten(k){
   const l=pkVglListe(c.id),i=l.indexOf(k);
   if(i>=0)l.splice(i,1);else if(l.length<PK_VGL_MAX)l.push(k);else return;
   pkSel=null;
-  if(typeof window.renderDetail==='function')window.renderDetail();
+  pkVglNeu();
   if(l.length>=PK_VGL_MAX)pkVglZu();else if(_pkVglOffen)setTimeout(pkVglZeichnen,0);
 }
-function pkVglWeg(k){const c=getSym();if(!c)return;const l=pkVglListe(c.id),i=l.indexOf(k);if(i<0)return;l.splice(i,1);pkSel=null;if(typeof window.renderDetail==='function')window.renderDetail();}
+function pkVglWeg(k){const c=getSym();if(!c)return;const l=pkVglListe(c.id),i=l.indexOf(k);if(i<0)return;l.splice(i,1);pkSel=null;pkVglNeu();}
 function pkVglSkalaSetzen(v){pkVglSkala=v==='bruch'?'bruch':'band';if(typeof window.renderDetail==='function')window.renderDetail();}
 function pkVglZeichnen(){
   if(!_pkVglOffen)return;
-  const c=getSym(),btn=document.getElementById('pkVglBtn');if(!c||!btn){pkVglZu();return;}
+  const c=getSym(),btn=pkVglKnopf();if(!c||!btn){pkVglZu();return;}
   btn.classList.add('on');
   let el=document.getElementById('pkVglPicker');
   if(!el){el=document.createElement('div');el.id='pkVglPicker';el.className='data-picker';el.setAttribute('role','dialog');el.setAttribute('aria-label','Compare');document.body.appendChild(el);}
@@ -747,7 +763,7 @@ function pkVglZeichnen(){
   el.innerHTML=`<div class="data-picker-hd"><span>Compare with · <b>${escH(aa==='PAIRS'?'FX pairs':aa)}</b></span><b>${l.length}/${PK_VGL_MAX}</b></div>
     <div class="dap-assets">${zeile}</div>
     <div class="data-picker-body">${items||'<div class="cmp-filter-none">No prices for this asset.</div>'}</div>
-    <div class="data-picker-ft">group → asset above · up to ${PK_VGL_MAX} prices · then the chart switches to lines</div>`;
+    <div class="data-picker-ft">group → asset above · up to ${PK_VGL_MAX} prices · added prices are drawn as lines</div>`;
   pickerAnkern(el,btn,true);
 }
 // Nach jedem Aufbau der Asset-Seite: Vergleichs-Chart in echter Breite
@@ -760,7 +776,7 @@ function pkNachAufbau(){
     const keys=['p:'+c.id].concat(pkVglListe(c.id));
     const W=Math.max(240,Math.round(ph.clientWidth)),H=Math.max(240,Math.round(ph.clientHeight)||300);
     const f=abFenster();
-    ph.innerHTML=preisChartHtml(keys,W,H,{typ:'linie',skala:pkVglSkala,fenster:{von:f.max?null:f.von,bis:f.bis},weg:'pkVglWeg',fest:['p:'+c.id],zoom:'ab',kopf:10,lage:api=>pkLageHtml(c.id,api)});
+    ph.innerHTML=preisChartHtml(keys,W,H,{typ:'kerze',ersterKerze:true,skala:pkVglSkala,fenster:{von:f.max?null:f.von,bis:f.bis},weg:'pkVglWeg',fest:['p:'+c.id],zoom:'ab',kopf:10,lage:api=>pkLageHtml(c.id,api)});
     try{attachChartHovers(ph);}catch(e){}
     ph.removeAttribute('data-pk-vgl');
   }
@@ -788,7 +804,7 @@ function pkVergleichAktiv(id){return pkVglListe(id).length>0;}
 function pkVglSkalaWert(){return pkVglSkala;}
 function pkZustand(){const l=pkLage(),L=l&&_pkReg[l.dataset.pk];return{woche:!!(L&&L.woche),sel:pkSel,hover:pkHover,add:pkAdd,form:pkForm,vgl:JSON.parse(JSON.stringify(pkVgl)),skala:pkVglSkala};}
 
-export {pkBandLegende,pkLageHtml,pkSpalteHtml,pkNachAufbau,pkVergleichAktiv,pkVglListe,pkVglSkalaWert,pkReleases,pkEimer,PFEIL,pkAddAktiv};
+export {pkSpalteGrossHtml,pkVglAuf,pkBandLegende,pkLageHtml,pkSpalteHtml,pkNachAufbau,pkVergleichAktiv,pkVglListe,pkVglSkalaWert,pkReleases,pkEimer,PFEIL,pkAddAktiv};
 function pkAddAktiv(){return pkAdd;}
 // Inline-Handler (onclick) brauchen die Funktionen am window.
 Object.assign(window,{pkWaehle,pkMarkenSchalter,pkAddUmschalten,pkFormAuf,pkPunktOk,pkLinieOk,pkNotizAuf,pkNotizTipp,pkFormText,pkFormBias,pkFormZu,pkSpeichern,pkEigenWeg,

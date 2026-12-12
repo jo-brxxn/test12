@@ -65,7 +65,8 @@ export function gcKopfHtml(schliessen) {
   return `<div class="gc-leiste"><span class="gc-seg" role="group" aria-label="Time range">${RANGES.map(r => `<button type="button" data-r="${r[0]}" onclick="gcBereich('${r[0]}',this)">${r[0]}</button>`).join('')}</span>
       <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
       <button type="button" class="gc-k gc-k-ema" data-ema="d" onclick="gcEma('d',this)" aria-pressed="true" title="Show or hide the daily EMA20 with its neutral band">EMA 1D</button><button type="button" class="gc-k gc-k-ema" data-ema="h" onclick="gcEma('h',this)" aria-pressed="true" title="Show or hide the 4-hour EMA with its neutral band">EMA 4H</button>
-      <button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Write a note into the chart: tap a candle, then where the label goes">＋ Mark</button>
+      <button type="button" class="gc-k gc-k-vgl" onclick="gcVgl(this)" aria-haspopup="true" title="Add up to 2 prices as lines - the same list as the price card">＋ Compare</button>
+      <span class="gc-mark-w"><button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Mark a day: move the black line onto a candle, then tap">＋ Mark</button><button type="button" class="gc-k gc-k-span" onclick="gcSpanne(this)" hidden title="Mark a time span: tap the first candle, then the second">Time span</button></span>
       <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
       ${schliessen ? `<button type="button" class="btn gc-zu" onclick="closeM('${schliessen}')">Close</button>` : ''}</div>`;
 }
@@ -88,8 +89,15 @@ function erstellen(root) {
   if (E.f && !root.querySelector('.gc-bo')) { const d = document.createElement('div'); d.className = 'gc-band gc-bo'; d.hidden = true; E.f.appendChild(d); }
   if (E.f && !root.querySelector('.gc-bu')) { const d = document.createElement('div'); d.className = 'gc-band gc-bu'; d.hidden = true; E.f.appendChild(d); }
   E.BO = root.querySelector('.gc-bo'); E.BU = root.querySelector('.gc-bu');
+  // 906 (Nutzer 2026-12-12): "die Ereignisse ... werden durch die Bullish-Faktoren teilweise verdeckt. Entfern die da und
+  // ich mache dafuer lieber die Next-Up-Karte mit genau den gleichen Funktionen ... links neben den Chart. Das heisst, der
+  // Chart muss ein bisschen kleiner gemacht werden." -> Spalte wie in der Price-Karte (.pk-col), Releases nicht mehr in
+  // der Legende. Ohne Kreuz: Next up; Kreuz auf einem Tag: die Releases dieses Tages.
+  if (E.f && !root.querySelector('.gc-mitte')) { const w = document.createElement('div'); w.className = 'gc-mitte'; E.f.parentNode.insertBefore(w, E.f);
+    const sp = document.createElement('div'); sp.className = 'pk-col pk-scroll gc-spalte'; w.appendChild(sp); w.appendChild(E.f); }
+  E.SP = root.querySelector('.gc-spalte'); E.span = root.querySelector('.gc-k-span'); E.vgl = root.querySelector('.gc-k-vgl');
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
-    hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null };
+    hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null, vgl: [], spKey: '' };
 
   // ── Daten ──────────────────────────────────────────────────────────────────
   function laden() {
@@ -112,6 +120,10 @@ function erstellen(root) {
       S.notes = H.resNotes().filter(n => n && n.pm && n.pm.a === q && n.pm.d);
       S.einheit = H.YIELD_CCY[q] ? '%' : '';
     }
+    // 906 Compare: dieselbe Liste wie die Price-Karte (pkVglListe je Asset), als Linien. Nur Einzel-Asset (kein Paar).
+    S.vgl = [];
+    if (!P) try { const keys = H.pkVglListe(q) || [], nm = H.preisNamen ? H.preisNamen() : new Map();
+      keys.forEach((k, i) => { const dd = H.preisDaten(k, null, null, 'linie'); if (dd && dd.kz && dd.kz.length > 1) S.vgl.push({ k, t: nm.get(k) || k.replace(/^(p|pair):/, ''), col: (c0 => c0.startsWith('var(') ? css(c0.slice(4, -1)) : c0)(H.PREIS_FARBEN[(i + 3) % H.PREIS_FARBEN.length]) /* wie die Karte: nicht die Kerzenfarben, nicht Violett (= EMA 4H) */, m: new Map(dd.kz.map(z => [z.d, z.c])), einheit: dd.einheit || '' }); }); } catch (e) { S.vgl = []; }
     S.ovIdx = S.ov.map(o => ({ k: o.k, m: new Map(o.pkte.map(p => [p.d, p])) }));
     S.idx = new Map(S.kz.map((c, i) => [c.d, i]));
   }
@@ -158,6 +170,8 @@ function erstellen(root) {
     // EMA-Schalter (Nutzer 2026-12-02): derselbe gesyncte Zustand wie die Price-Karte (abTrendLinien); im Paar kein EMA
     if (E.leiste) { const an = String(H.abTrendLinien() || '').split(','); E.leiste.querySelectorAll('[data-ema]').forEach(b => { const on = an.includes(b.dataset.ema); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.hidden = !!S.paar; }); }
     if (E.mark) { E.mark.classList.toggle('on', !!S.mark); E.mark.textContent = S.mark ? '✕ Cancel' : '＋ Mark'; }
+    if (E.span) { E.span.hidden = !S.mark; E.span.classList.toggle('on', !!(S.mark && S.mark.span)); E.span.setAttribute('aria-pressed', String(!!(S.mark && S.mark.span))); }
+    if (E.vgl) { E.vgl.hidden = !!S.paar || !H.vglMoeglich(S.q); E.vgl.classList.toggle('on', S.vgl.length > 0); }
   }
 
   // ── Geometrie ──────────────────────────────────────────────────────────────
@@ -244,7 +258,7 @@ function erstellen(root) {
       pts.forEach((q, j) => { const x = xOf(q.i), y = yOf(q.p.ema); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
     });
     // Kerzen / Linie (Einstellung der Karte)
-    const linie = H.pxChartTyp() === 'line', bw = Math.max(1, Math.min(sl * (sl < 3 ? 0.9 : 0.72), 24));
+    const linie = H.pxChartTyp() === 'line' && !S.vgl.length, bw = Math.max(1, Math.min(sl * (sl < 3 ? 0.9 : 0.72), 24));
     if (linie) { ctx.strokeStyle = H.BC.bull; ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = a; i <= b; i++) { const x = xOf(i), y = yOf(S.kz[i].c); i > a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
     else for (let i = a; i <= b; i++) {
       const c = S.kz[i], x = xOf(i), col = c.c >= c.o ? C.up : C.dn;
@@ -252,6 +266,14 @@ function erstellen(root) {
       if (c.ohlc !== false && c.h != null) { ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, yOf(c.h)); ctx.lineTo(Math.round(x) + 0.5, yOf(c.l)); ctx.stroke(); }
       const yo = yOf(c.o), yc = yOf(c.c); ctx.fillRect(x - bw / 2, Math.min(yo, yc), bw, Math.max(1, Math.abs(yc - yo)));
     }
+    // 906 Compare-Linien: je Linie auf die Spanne der sichtbaren Kerzen gestreckt (Tief->Hoch, wie "Low -> high" der Karte)
+    if (S.vgl.length) { let klo = Infinity, khi = -Infinity; for (let i = a; i <= b; i++) { const c = S.kz[i]; klo = Math.min(klo, c.l); khi = Math.max(khi, c.h); }
+      S.vgl.forEach(v => { let lo = Infinity, hi = -Infinity; for (let i = a; i <= b; i++) { const w = v.m.get(S.kz[i].d); if (w != null) { lo = Math.min(lo, w); hi = Math.max(hi, w); } }
+        v.lo = lo; v.hi = hi; if (!isFinite(lo)) return;
+        const map = w => klo + (hi > lo ? (w - lo) / (hi - lo) : 0.5) * (khi - klo);
+        ctx.strokeStyle = v.col; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); let an = false;
+        for (let i = a; i <= b; i++) { const w = v.m.get(S.kz[i].d); if (w == null) continue; const x = xOf(i), y = yOf(map(w)); an ? ctx.lineTo(x, y) : ctx.moveTo(x, y); an = true; }
+        ctx.stroke(); }); }
     // Gameplan-Linien
     S.niv.forEach(nv => { const y = Math.round(yOf(nv.v)) + 0.5; ctx.strokeStyle = nv.col; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(PW, y); ctx.stroke(); ctx.setLineDash([]); });
     // V2: letzter Kurs
@@ -284,7 +306,14 @@ function erstellen(root) {
       const d = S.kz[S.hov] && S.kz[S.hov].d; if (d) { const x = xOf(S.hov), t = `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`;
         ctx.font = `700 ${font(11)}`; const w = ctx.measureText(t).width + 14; ctx.fillStyle = C.act; ctx.fillRect(kl(x - w / 2, 0, PW - w), PH + 4, w, AX_B - 8); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(t, kl(x, w / 2, PW - w / 2), PH + AX_B / 2); }
     }
-    if (!ctxFremd) { legende(); marker(); }
+    if (!ctxFremd) { legende(); marker(); spalte(); }
+  }
+  // 906: Spalte links - Next up bzw. die Releases des Tages unter dem Kreuz (gleiche Bausteine wie die Price-Karte)
+  function spalte() {
+    if (!E.SP) return;
+    const d = S.hov >= 0 && S.kz[S.hov] ? S.kz[S.hov].d : '', key = S.q + '|' + d + '|' + (d ? (S.rel[d] || []).length : '');
+    if (S.spKey === key) return; S.spKey = key;
+    try { E.SP.innerHTML = H.pkSpalteGrossHtml(S.paar || [S.q], d, d ? (S.rel[d] || []) : null); } catch (e) { E.SP.innerHTML = '<div class="pk-leer">Calendar not available.</div>'; }
   }
   // Keine Kurse: sichtbare Meldung statt einer leeren Flaeche (CLAUDE.md Regel 4 - nichts schaetzen)
   function leer() {
@@ -300,7 +329,8 @@ function erstellen(root) {
     const e = H.escH, f = v => e(zahl(v) + S.einheit), d = c.c - c.o, pc = c.o ? d / c.o * 100 : 0;
     const col = d >= 0 ? H.BC.bull : H.BC.bear;
     const ema = S.ovIdx.map(o => { const p = o.m.get(c.d); return p ? `<span class="gc-l-ema gc-l-${o.k}">EMA ${o.k === 'd' ? '1D' : '4H'} <b>${f(p.ema)}</b></span>` : ''; }).join('');
-    const rel = (S.rel[c.d] || []).slice(0, 4).map(r => `<span class="gc-l-rel"><i style="background:${r.col}"></i>${e(r.n)} <b>${e(r.a)}</b>${r.f ? ` <em>fc ${e(r.f)}</em>` : ''}</span>`).join('');
+    // 906: Releases stehen in der Spalte links (sie wurden von den Notiz-Baendern verdeckt); hier die Compare-Linien
+    const rel = S.vgl.map(v => { const w = v.m.get(c.d); return `<span class="gc-l-rel"><i style="background:${v.col}"></i>${e(v.t)}${w != null ? ` <b>${e(zahl(w) + v.einheit)}</b>` : ''}</span>`; }).join('');
     // Handy: nur die Kurszeile; EMA und Releases nur, solange das Kreuz steht (Nutzer 828)
     const voll = !handy() || S.hov >= 0;
     L.innerHTML = `<div class="gc-l-z"><b class="gc-l-d">${e(c.d)}</b>${c.ohlc !== false ? `<span>O <b style="color:${col}">${f(c.o)}</b></span><span>H <b style="color:${col}">${f(c.h)}</b></span><span>L <b style="color:${col}">${f(c.l)}</b></span>` : `<span>Prev <b>${f(c.o)}</b></span>`}<span>C <b style="color:${col}">${f(c.c)}</b></span><span style="color:${col}"><b>${d >= 0 ? '+' : ''}${e(zahl(d))}</b> (${pc >= 0 ? '+' : ''}${pc.toFixed(2)}%)</span></div>${voll && ema ? `<div class="gc-l-z">${ema}</div>` : ''}${voll && rel ? `<div class="gc-l-z gc-l-rels">${rel}</div>` : ''}`;
@@ -320,7 +350,9 @@ function erstellen(root) {
       const bi = n.pm.bis && n.pm.bis > n.pm.d ? Math.max(ai, naechster(n.pm.bis)) : ai;
       const x0 = xOf(ai), x1 = xOf(bi);
       if (x1 < 0 || x0 > PW) return;
-      out.push({ n, ai, bi, x: kl(x0, 2, PW - 2), x1: Math.min(x1, PW - 2) });
+      // 906: Spanne = Bruecke von der ersten zur letzten Kerze, die Linie zur Nummer beginnt genau in ihrer Mitte
+      const xa = kl(x0, 2, PW - 2), xe = Math.min(x1, PW - 2);
+      out.push({ n, ai, bi, xa, x: bi > ai ? kl((x0 + x1) / 2, 2, PW - 2) : xa, x1: xe });
     });
     return out;
   }
@@ -412,20 +444,44 @@ function erstellen(root) {
       const unten = sp.seite === 'u';
       sp.out.forEach(({ it, r, left }) => {
         const col = farbeB(it.n.bias), y = unten ? sp.y0 + r * 26 : sp.y0 + (sp.rows - 1 - r) * 26, yk = ext(it, !unten);
-        if (it.bi > it.ai) { const t = unten ? -4 : 4; svg += `<path class="gc-ph" data-nt="${e(it.n.id)}" data-s="${it.x},${yk},${it.x1}" d="M${it.x} ${yk + t}V${yk}H${it.x1}V${yk + t}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
+        if (it.bi > it.ai) { const t = unten ? -4 : 4; svg += `<path class="gc-ph" data-nt="${e(it.n.id)}" data-s="${it.xa},${yk},${it.x1}" d="M${it.xa} ${yk + t}V${yk}H${it.x1}V${yk + t}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
         const px = left + 11, y1 = unten ? y : y + 22, yb = y1 + (unten ? -8 : 8);
         svg += px === it.x ? `<line x1="${it.x}" y1="${y1}" x2="${it.x}" y2="${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3"/>` : `<path d="M${px} ${y1}V${yb}L${it.x} ${yb + (unten ? -8 : 8)}V${yk}" stroke="${col}" stroke-width="1.1" stroke-dasharray="3 3" fill="none"/>`;
         h += `<span class="gc-dot" style="left:${it.x}px;top:${yk}px;--c:${col}"></span><button type="button" class="gc-vpin" data-vnt="${e(it.n.id)}" style="left:${left}px;top:${y}px;--c:${col}" title="${e(it.n.title || 'Note')}">${it.nr}</button>`;
       });
     });
-    if (S.mark && S.mark.d) { const ai = naechster(S.mark.d), c = S.kz[ai]; h += `<span class="gc-dot gc-dot-neu" style="left:${xOf(ai)}px;top:${yOf((c.o + c.c) / 2)}px"></span>`; }
-    M.innerHTML = `<svg class="gc-mk-svg" width="${PW}" height="${PH}">${svg}</svg>${h}${S.mark ? '<span class="gc-hint">Tap a candle to mark · Esc cancels</span>' : ''}`;
+    let hint = '';
+    if (S.mark) {
+      const i = markIdx(), xl = Math.round(xOf(i));
+      if (S.mark.a != null) { const xa = Math.round(xOf(S.mark.a)); h += `<span class="gc-mlinie gc-mlinie-a" style="left:${xa}px"></span><span class="gc-mspanne" style="left:${Math.min(xa, xl)}px;width:${Math.abs(xl - xa)}px"></span>`; }
+      h += `<span class="gc-mlinie" style="left:${xl}px"></span><span class="gc-mtag" style="left:${kl(xl, 40, PW - 40)}px">${e(tagKurz(S.kz[i].d))}</span>`;
+      hint = S.mark.span ? (S.mark.a == null ? 'Drag to move the line · tap = first candle' : 'Drag to the second candle · tap = done') : 'Drag to move the line · tap = mark this day';
+    }
+    M.innerHTML = `<svg class="gc-mk-svg" width="${PW}" height="${PH}">${svg}</svg>${h}${hint ? `<span class="gc-hint">${hint} · Esc cancels</span>` : ''}`;
   }
-  function markUmschalten() { S.mark = S.mark ? null : { d: null }; knoepfe(); marker(); }
-  function markKlick(x, y) {
-    if (!S.mark || !S.kz.length) return false;
-    const i = kl(Math.round(iOf(x)), 0, S.kz.length - 1);
-    S.mark.d = S.kz[i].d; S.mark.bd = S.mark.d; S.mark.bp = +S.kz[i].c.toPrecision(7); marker();
+  // 906 (Nutzer 2026-12-12): "Wenn ich auf Plus-Marker druecke, soll im Chart ein Strich sich von oben nach unten durchziehen,
+  // ein schwarzer Strich ... nicht so, dass der Strich dem Finger folgt ... wenn man dann ... einmal drauf tippt, dann hat der
+  // Strich den Tag ausgewaehlt" + "unter dem Plus-Marker-Button kommt ein neuer Button ... Zeitspanne ... 2 Kerzen
+  // auswaehlen ... die Linie ... soll genau mittig beginnen". Zustand: S.mark = {x (px der Linie), span, a (erste Kerze)}.
+  const markIdx = () => kl(Math.round(iOf(kl(S.mark.x, 0, pw()))), 0, S.kz.length - 1);
+  function markUmschalten() {
+    if (S.mark) S.mark = null;
+    else { const iL = S.kz.length - 1, xl = xOf(iL); S.mark = { x: xl >= 0 && xl <= pw() ? xl : pw() / 2, span: false, a: null }; kreuzWeg(); }
+    knoepfe(); marker();
+  }
+  function spanneUmschalten() { if (!S.mark) return; S.mark.span = !S.mark.span; S.mark.a = null; knoepfe(); marker(); }
+  function markTipp() {
+    if (!S.mark || !S.kz.length) return;
+    const i = markIdx();
+    if (S.mark.span && S.mark.a == null) { S.mark.a = i; marker(); return; }
+    let i0 = i, i1 = i; if (S.mark.span) { i0 = Math.min(S.mark.a, i); i1 = Math.max(S.mark.a, i); }
+    markFertig(i0, i1);
+  }
+  function markKlick(x, y) { if (!S.mark) return false; markTipp(); return true; }
+  function markFertig(i0, i1) {
+    const c = S.kz[i0];
+    S.mark.d = c.d; S.mark.bd = c.d; S.mark.bp = +c.c.toPrecision(7); S.mark.bis = i1 > i0 ? S.kz[i1].d : null; marker();
+    try { const t3 = document.querySelector('#mGcMark h3'); if (t3) t3.textContent = S.mark.bis ? `New time span · ${tagKurz(c.d)} – ${tagKurz(S.mark.bis)}` : 'New mark'; } catch (e) { }
     MK = api;
     const t = document.getElementById('gcMarkTi'); t.value = ''; S.markBias = 'neu'; S.markAsset = S.paar ? S.paar[0] : S.q;
     markFensterZeigen();
@@ -445,6 +501,7 @@ function erstellen(root) {
       const now = new Date().toISOString(), id = H.uid();
       // Im Paar-Chart ohne Preislage: bp waere ein Paar-Kurs und stuende im Korb-Chart falsch
       const pm = S.paar ? { a: S.markAsset || S.paar[0], d: m.d, bd: m.d, bo: 0 } : { a: S.q, d: m.d, bd: m.bd, bo: 0, bp: m.bp };
+      if (m.bis && m.bis > m.d) pm.bis = m.bis;   // 906: Zeitspanne
       H.research().notes.push({ id, fids: [], title: t, body: '', tags: ['chart'], fav: false, pin: false, arch: false, ts: now, up: now, bias: S.markBias || 'neu', evt: null, asset: '', pm });
       H.save();
     } catch (e) { alert('The note could not be saved: ' + (e && e.message || e)); return; }
@@ -477,8 +534,8 @@ function erstellen(root) {
       try { f.setPointerCapture(e.pointerId); } catch (x) { }
       if (G && G.lang) clearTimeout(G.lang);
       if (zeiger.size === 2) { const [a, b] = [...zeiger.values()]; G = { art: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2 }; return; }
-      const art = p.x > pw() ? 'achse' : (kreuzAn() && !S.mark) ? 'kreuz' : 'pan';
-      G = { art, x: p.x, y: p.y, i0: S.i0, i1: S.i1, lo: S.yLo, hi: S.yHi, weit: false,
+      const art = p.x > pw() ? 'achse' : S.mark ? 'mlinie' : kreuzAn() ? 'kreuz' : 'pan';
+      G = { art, x: p.x, y: p.y, i0: S.i0, i1: S.i1, lo: S.yLo, hi: S.yHi, weit: false, mx0: S.mark ? S.mark.x : 0,
         kx0: kreuzAn() ? xOf(S.hov) : 0, ky0: S.hy || 0, lang: 0, neu: false, vnid: vb && vb.dataset.vnt };
       // Langes Druecken auf die Chartflaeche: Kreuz in der Mitte, danach bewegt dieselbe Geste das Kreuz
       if (art === 'pan' && !S.mark && S.kz.length) { const g = G; g.lang = setTimeout(() => { if (G !== g || g.weit) return; kreuzMitte(); g.art = 'kreuz'; g.neu = true; g.x = g.lx || g.x; g.y = g.ly || g.y; g.kx0 = xOf(S.hov); g.ky0 = S.hy; }, LANG_MS); }
@@ -491,6 +548,7 @@ function erstellen(root) {
       G.lx = p.x; G.ly = p.y;
       const dx = p.x - G.x, dy = p.y - G.y; if (Math.abs(dx) + Math.abs(dy) > 6) { G.weit = true; if (G.lang && G.art === 'pan') { clearTimeout(G.lang); G.lang = 0; } }
       if (G.art === 'kreuz') { if (G.weit || G.neu) kreuzZiehen(G.kx0 + dx, G.ky0 + dy); return; }
+      if (G.art === 'mlinie') { if (G.weit && S.mark) { S.mark.x = kl(G.mx0 + dx, 0, pw()); marker(); } return; }
       if (G.art === 'pan' && G.weit && !S.mark) { const sh = dx / (pw() / (G.i1 - G.i0)); S.i0 = G.i0 - sh; S.i1 = G.i1 - sh; begrenzen(); S.aktiv = null; knoepfe(); zeichnen(); return; }
       if (G.art === 'achse' && G.weit) { const f2 = Math.exp(dy * 0.006), m = (G.lo + G.hi) / 2, r = (G.hi - G.lo) / 2 * f2; if (!S.manY) { S.manY = true; knoepfe(); } S.yLo = m - r; S.yHi = m + r; zeichnen(); return; }
     });
@@ -499,7 +557,7 @@ function erstellen(root) {
       if (G && G.lang) { clearTimeout(G.lang); G.lang = 0; }
       if (G && G.art === 'kreuz' && !G.weit && !G.neu) kreuzWeg();   // kurz ins Leere = Kreuz weg
       else if (G && G.art === 'pan' && !G.weit && G.vnid && !S.mark) { try { H.openResNote(G.vnid); } catch (x) { alert('The note could not be opened.'); } }   // Nummer: Tipp = Notiz
-      else if (G && G.art === 'pan' && !G.weit) markKlick(p.x, p.y);
+      else if (G && G.art === 'mlinie' && !G.weit) markTipp();
       if (!zeiger.size) G = null;
     };
     f.addEventListener('pointerup', ende); f.addEventListener('pointercancel', e => { zeiger.delete(e.pointerId); if (G && G.lang) clearTimeout(G.lang); G = null; });
@@ -518,11 +576,13 @@ function erstellen(root) {
   // V5: Tastatur (der globale Hoerer ruft die aktive, sichtbare Instanz)
   function taste(e) {
     const n = S.kz.length; if (!n) return;
+    if (S.mark && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); S.mark.x = kl(xOf(markIdx() + (e.key === 'ArrowLeft' ? -1 : 1)), 0, pw()); marker(); return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (S.hov < 0) S.hov = n - 1; S.hov = kl(S.hov + (e.key === 'ArrowLeft' ? -1 : 1), 0, n - 1); const c = S.kz[S.hov]; S.hy = yOf(c.c); if (xOf(S.hov) < 0 || xOf(S.hov) > pw()) { const sp = S.i1 - S.i0; S.i0 = S.hov - sp / 2; S.i1 = S.i0 + sp; begrenzen(); } zeichnen(); }
     else if (e.key === '+' || e.key === '=') { zoomUm(pw() / 2, 0.8); zeichnen(); }
     else if (e.key === '-') { zoomUm(pw() / 2, 1.25); zeichnen(); }
     else if (e.key === 'Home') { const sp = S.i1 - S.i0; S.i1 = n - 1 + sp * 0.04; S.i0 = S.i1 - sp; zeichnen(); }
     else if (e.key === 'Escape' && S.mark) { e.stopPropagation(); S.mark = null; knoepfe(); marker(); }
+    else if (S.mark && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); markTipp(); }
     else if (e.key === 'Escape' && kreuzAn()) { e.stopPropagation(); kreuzWeg(); }
   }
   // V5: Bild speichern (mit Markern als Kaesten)
@@ -553,10 +613,10 @@ function erstellen(root) {
     root, S, setzen, offen, taste, bild, markSpeichern, markFensterZeigen, knoepfe,
     bereich(r) { const x = RANGES.find(z => z[0] === r); if (!x) return; bereich(x[1]); S.aktiv = r; knoepfe(); zeichnen(); },
     auto() { S.manY = false; knoepfe(); zeichnen(); },
-    mark: markUmschalten,
+    mark: markUmschalten, spanne: spanneUmschalten,
     neu() { if (S.q) { laden(); zeichnen(); } },
-    pruef() { if (!S.kz.length) return; const c = S.kz[S.kz.length - 1]; S.mark = { d: c.d }; markKlick(xOf(S.kz.length - 1), yOf(c.c)); },
-    zustand() { return { id: S.q, i0: S.i0, i1: S.i1, n: S.kz.length, lo: S.yLo, hi: S.yHi, hov: S.hov, mark: S.mark, notes: S.notes.length }; },
+    pruef() { if (!S.kz.length) return; const n = S.kz.length - 1; S.mark = { x: xOf(n), span: false, a: null }; markFertig(n, n); },
+    zustand() { return { id: S.q, i0: S.i0, i1: S.i1, n: S.kz.length, lo: S.yLo, hi: S.yHi, hov: S.hov, mark: S.mark, markIdx: S.mark ? markIdx() : null, notes: S.notes.length, vgl: S.vgl.map(v => v.k) }; },
   };
   anbinden();
   return api;
@@ -591,6 +651,9 @@ export function gcEinbetten(root, q, tage) {
 export function gcBereich(r, btn) { const i = von(btn); if (i) { AKTIV = i; i.bereich(r); } }
 export function gcAuto(btn) { const i = von(btn); if (i) { AKTIV = i; i.auto(); } }
 export function gcMark(btn) { const i = von(btn); if (i) { AKTIV = i; i.mark(); } }
+export function gcSpanne(btn) { const i = von(btn); if (i) { AKTIV = i; i.spanne(); } }
+// 906 Compare: dieselbe Auswahl wie die Price-Karte (Fenster am Knopf), danach alle Charts neu
+export function gcVgl(btn) { const i = von(btn); if (!i) return; AKTIV = i; try { H.pkVglAuf(btn); } catch (e) { alert('Compare could not be opened: ' + (e && e.message || e)); } }
 export function gcBild(btn) { const i = von(btn); if (i) i.bild(); }
 export function gcMarkBias(b) { if (!MK) return; MK.S.markBias = MK.S.markBias === b ? 'neu' : b; MK.markFensterZeigen(); }
 export function gcMarkAsset(a) { if (!MK) return; MK.S.markAsset = a; MK.markFensterZeigen(); }
@@ -614,4 +677,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcSpanne, gcVgl, gcNeu: gcAlleNeu, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

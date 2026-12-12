@@ -12541,7 +12541,7 @@ function pxTypTeil(){return pxChartTyp==='candle'?'Candles':'Line';}
 // Im Vergleich (js/preiskarte.js) zeichnet die Karte Linien in einer Skala:
 // Scale waehlbar, Chart und Trend lines gesperrt (EMA in Kurs-Einheiten passt
 // nicht auf eine 0-100-Skala) - wie Data · Prices "One chart".
-function pkVglTeile(){return['Lines',pkVglSkalaWert()==='bruch'?'Common':'Low → high'];}
+function pkVglTeile(){return['Candles + lines',pkVglSkalaWert()==='bruch'?'Common':'Low → high'];}
 KM_MENUES.abPreis=()=>{
   const a=abTrendLinien.split(','),c=getSym(),v=!!(c&&pkVergleichAktiv(c.id));
   const trend={lbl:'Trend lines',hinweis:v?'only without comparison':'',kacheln:[{fn:'toggleAbTrendLinie',arg:'d',on:!v&&a.includes('d'),titel:'EMA 1D',sub:'EMA20 + neutral band',aus:v},{fn:'toggleAbTrendLinie',arg:'h',on:!v&&a.includes('h'),titel:'EMA 4H',sub:'EMA'+TREND_EMA_H+' + neutral band',aus:v}]};
@@ -18966,7 +18966,7 @@ import {undoDiff,undoAnwenden,undoInit,undoNachSave,undoOffen,undoSeq,undoRuhe,u
 // eine Rueckkehr liegen.
 // try{federnAn();}catch(e){}
 // Price-Karte: Release-Pfeile, Spalte, eigene Pfeile, Vergleich (Wahl B, 2026-11-01)
-import {pkLageHtml,pkSpalteHtml,pkNachAufbau,pkVergleichAktiv,pkVglListe,pkVglSkalaWert,pkAddAktiv,PFEIL,pkReleases,pkBandLegende} from './preiskarte.js';
+import {pkLageHtml,pkSpalteHtml,pkNachAufbau,pkVergleichAktiv,pkVglListe,pkVglSkalaWert,pkAddAktiv,PFEIL,pkReleases,pkBandLegende,pkSpalteGrossHtml,pkVglAuf} from './preiskarte.js';
 
 // mvWidget() ist jetzt zonen-bewusst - siehe Definition oben bei
 // dashZoneOf()/ZONE_OF_TYPE (direkt vor renderDash()).
@@ -22990,7 +22990,12 @@ function preisChartHtml(keys,W,H,opt){
   // Funktion, der Kurs des Assets selbst ohne ✕, Kopfraum + Pfeil-Ebene.
   const o=opt||{},typ=o.typ==='kerze'?'kerze':'linie',skala=o.skala||'band',bias=!!o.bias,mitLeg=o.legende!==false,namen=o.namen||preisNamen();
   const {von,bis}=o.fenster||dataZeitfenster(),weg=o.weg||'removeDataPreis',fest=new Set(o.fest||[]);
-  const serien=keys.map((k,i)=>Object.assign({k,t:namen.get(k)||k.replace(/^(p|pair):/,''),col:PREIS_FARBEN[i%PREIS_FARBEN.length]},preisDaten(k,von,bis,typ)));
+  // 906 (Nutzer 2026-12-12: "lass den Preis immer in Kerzen, aber mach den eingefuegten Preis immer als Linie, auch in dem
+  // kleinen Chart"): ersterKerze -> der eigene Kurs (erster Schluessel) als Kerzen in Bias-Farbe, jeder Vergleich als Linie.
+  const typVon=i=>o.ersterKerze?(i===0?'kerze':'linie'):typ;
+  // Mit Kerzen: die Linien nehmen nicht die beiden Kerzenfarben (sonst saehe die erste Linie aus wie die Kerzen)
+  const farbeVon=i=>PREIS_FARBEN[(o.ersterKerze&&i>0?i+2:i)%PREIS_FARBEN.length];   // nicht Kerzenfarben, nicht Violett (= EMA 4H)
+  const serien=keys.map((k,i)=>Object.assign({k,t:namen.get(k)||k.replace(/^(p|pair):/,''),col:farbeVon(i),typ:typVon(i)},preisDaten(k,von,bis,typVon(i))));
   const mit=serien.filter(x=>x.kz.length>1&&isFinite(x.lo));
   const legende=mitLeg?`<div class="pv-lg">${serien.map(x=>`<span class="pv-i"><i class="pv-f" style="background:${x.col}"></i><b>${escH(x.t)}</b>${x.kz.length>1
     ?` <span class="pv-sp">${escH(preisWert(x.lo,x.einheit))} – ${escH(preisWert(x.hi,x.einheit))}</span> <em>range ${escH(preisSpanne(x))}</em>`
@@ -23040,8 +23045,8 @@ function preisChartHtml(keys,W,H,opt){
   // allein in seinem Band bekommt den ganzen Tag (gemessen 2026-10-31: Gold
   // allein oben war auf 1/4 der Breite gequetscht).
   mit.forEach((x,i)=>{
-    const nachbarn=skala==='band'?mit:mit.filter(y=>y.band===x.band);
-    x.platzN=typ==='kerze'?nachbarn.length:1;x.platzI=typ==='kerze'?nachbarn.indexOf(x):0;
+    const nachbarn=(skala==='band'?mit:mit.filter(y=>y.band===x.band)).filter(y=>y.typ==='kerze');
+    x.platzN=x.typ==='kerze'?nachbarn.length:1;x.platzI=x.typ==='kerze'?nachbarn.indexOf(x):0;
   });
   // Datumsachse: so viele Daten, wie nebeneinander passen (Handy 2, breit 5) -
   // gemessen 2026-10-31: 5 Daten auf 206 px Plotbreite lagen uebereinander.
@@ -23054,21 +23059,21 @@ function preisChartHtml(keys,W,H,opt){
   const xMitte=(d,x)=>L+ix.get(d)*slot+(x.platzI+0.5)*slot/x.platzN;
   const breiteVon=x=>Math.max(1,Math.min(14,slot/x.platzN*0.7));
   mit.forEach((x,i)=>{
-    if(typ==='linie'){
+    if(x.typ==='linie'){
       svg+=`<polyline class="pv-linie" data-k="${escH(x.k)}" points="${x.kz.map(z=>xMitte(z.d,x).toFixed(1)+','+yOf(x,z.c).toFixed(1)).join(' ')}" fill="none" stroke="${x.col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       return;
     }
     let g=`<g class="pv-kz" data-k="${escH(x.k)}">`;const breite=breiteVon(x);
     x.kz.forEach(z=>{
       const cx=xMitte(z.d,x),auf=z.c>=z.o,yo=yOf(x,z.o),yc=yOf(x,z.c),oben=Math.min(yo,yc),unten=Math.max(yo,yc),hh=Math.max(1,unten-oben);
-      const farbe=bias?(auf?'var(--cndl-up)':'var(--cndl-dn)'):x.col;
+      const kb=bias||o.ersterKerze,farbe=kb?(auf?'var(--cndl-up)':'var(--cndl-dn)'):x.col;
       if(z.ohlc){
         const yh=yOf(x,z.h),yl=yOf(x,z.l);
         if(yh<oben-0.3)g+=`<line x1="${cx.toFixed(1)}" y1="${yh.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${oben.toFixed(1)}" stroke="${farbe}" stroke-width="1"/>`;
         if(yl>unten+0.3)g+=`<line x1="${cx.toFixed(1)}" y1="${(oben+hh).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yl.toFixed(1)}" stroke="${farbe}" stroke-width="1"/>`;
       }
       // je Kurs eine Farbe: steigt = hohl, faellt = gefuellt
-      g+=`<rect class="${auf?'pv-auf':'pv-ab'}" x="${(cx-breite/2).toFixed(1)}" y="${oben.toFixed(1)}" width="${breite.toFixed(1)}" height="${hh.toFixed(1)}" fill="${bias||!auf?farbe:'none'}" stroke="${farbe}" stroke-width="${bias?0:1}"/>`;
+      g+=`<rect class="${auf?'pv-auf':'pv-ab'}" x="${(cx-breite/2).toFixed(1)}" y="${oben.toFixed(1)}" width="${breite.toFixed(1)}" height="${hh.toFixed(1)}" fill="${kb||!auf?farbe:'none'}" stroke="${farbe}" stroke-width="${kb?0:1}"/>`;
     });
     svg+=g+'</g>';
   });
@@ -28534,7 +28539,7 @@ try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,a
 try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 // Grosser Preischart (825): dieselben Daten wie die Price-Karte.
 try{gcHelfer({FX,BC,YIELD_CCY,escH,openM,closeM,guardArm,pushU,save,uid,syms:()=>syms,research:()=>research,resNotes:()=>{const r=resNotes();try{return r.concat(npRecapNotizen());}catch(e){return r;}},openResNote:id=>String(id).startsWith('rc:')?npRecapVonMarker(id):openResNote(id),
-  preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,kerzenArchivBei,
+  preisReiheAnzeige,preisPaarReihe,tagesKerzen,abTrendLinien:()=>abTrendLinien,toggleAbTrendLinie,abTrendOverlayDaten,gpNiveaus,pkReleases,pkSpalteGrossHtml,pkVglAuf,pkVglListe,preisDaten,preisNamen,PREIS_FARBEN,vglMoeglich:q=>{const c=getSym();return !!c&&c.id===q;},kerzenArchivBei,
   pxChartTyp:()=>pxChartTyp,korbName:id=>KORB_NAME[id],kerzenWochenende:kerzenWochenendeErlaubt,
   abChartTage:()=>{const r=AB_RANGES.find(x=>x[0]===abChartRange);return r?r[1]:90;}});gcStart();}catch(e){}
 try{ordnerHelfer({FX,isNonFx,effLinkCcy,effDeriveRules,pushU,save,BC,escH,escJH,icn,datumKurz,trashAblegen,syms:()=>syms,curPage:()=>curPage,renderDetail,openM,closeM,guardArm,
