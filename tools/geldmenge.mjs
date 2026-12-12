@@ -178,6 +178,26 @@ const QUELLEN = {
     if (!Object.keys(lv).length) throw new Error('weder RBNZ-Kopie noch TE:' + wb + te);
     return { quelle: 'rbnz', event: 'Broad Money (M3) YoY (RBNZ C50, latest via Trading Economics)', art: 'y/y', ab: '1989-03', levels: lv, pts: jahresraten(lv), code: wb + te };
   },
+  // GBP (Nutzer 2026-12-12: "Beim britischen Pfund ist der Money Supply Indikator ein Month-over-Month-Wert ...
+  // ob es dort auch einen Year-over-Year-Wert gibt. Und wenn ja, dann tausch den aus"). Im Kalender (TV/FF) steht nur
+  // "M4 Money Supply MoM". Die BoE-Datenbank (IADB) fuehrt die 12-Monats-Rate als eigene Reihe: LPMVQJW (Sonde
+  // probe-boe-m4.yml 2026-12-12: monatlich ab 2015 abgefragt, 143 Zeilen, Okt 2026 4,2 %). Im Probelauf zusaetzlich die
+  // aus den Bestaenden gerechneten Raten (M4 LPMAUYM, M4ex LPMVWYH) - zeigt, zu welchem Aggregat LPMVQJW gehoert.
+  async GBP() {
+    const reihe = async s => {
+      const t = await hol(`https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2006&Dateto=now&SeriesCodes=${s}&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N`);
+      const pts = [];
+      t.split(/\r?\n/).forEach(l => { const m = l.match(/^(\d{1,2}) ([A-Za-z]{3}) (\d{4}),(-?[\d.]+)\s*$/); if (m && MON[m[2].toLowerCase()]) pts.push([m[3] + '-' + String(MON[m[2].toLowerCase()]).padStart(2, '0'), +m[4]]); });
+      if (pts.length < 24) throw new Error('BoE ' + s + ': nur ' + pts.length + ' Monate');
+      return pts;
+    };
+    const pts = await reihe('LPMVQJW');
+    let code = '';
+    if (PROBE) for (const s of ['LPMAUYM', 'LPMVWYH']) {
+      try { const j = jahresraten(Object.fromEntries(await reihe(s))).slice(-3).map(([ym, v]) => ym + ' ' + v.toFixed(2)); code += ` ${s}->YoY ${j.join(', ')};`; } catch (e) { code += ` ${s}: ${e.message};`; }
+    }
+    return { quelle: 'boe', event: 'M4 Money Supply YoY (BoE)', art: 'y/y', pts, code: code + ` LPMVQJW ${pts.slice(-3).map(p => p.join(' ')).join(', ')}` };
+  },
   async USD() {
     const buf = await holBin('https://www.federalreserve.gov/datadownload/Output.aspx?rel=H6&filetype=zip');
     const x = entpacke(buf, 'h6_data.xml');
