@@ -19,7 +19,7 @@ jobs:
             URL="https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2015&Dateto=now&SeriesCodes=$S&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
             CODE=$(curl -sL -A "$UA" --max-time 40 -o s.csv -w "%{http_code} %{content_type} %{size_download}" "$URL" || echo "000")
             echo "=== $S :: $CODE"
-            head -n 3 s.csv | cut -c1-220; echo "..."; tail -n 3 s.csv | cut -c1-220; echo "Zeilen: $(wc -l < s.csv)"
+            if [ -s s.csv ]; then head -n 3 s.csv | cut -c1-220 || true; echo "..."; tail -n 3 s.csv | cut -c1-220 || true; echo "Zeilen: $(wc -l < s.csv)"; fi
           done
       - name: Beschreibung der Reihen (Titel)
         run: |

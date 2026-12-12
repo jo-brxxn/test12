@@ -45,6 +45,7 @@ const FEED_QUELLE_LINK={
   rba:'https://www.rba.gov.au/statistics/tables/',
   boc:'https://www.bankofcanada.ca/rates/banking-and-financial-statistics/monetary-aggregates/',
   boj:'https://www.boj.or.jp/en/statistics/money/ms/index.htm',
+  boe:'https://www.bankofengland.co.uk/statistics/money-and-credit',   // GBP M4 Jahresrate (LPMVQJW), seit 2026-12-12
 };
 function indResearchEntry(ccy,base){
   const data=IND_RESEARCH_DATA[ccy];

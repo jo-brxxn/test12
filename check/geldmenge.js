@@ -42,9 +42,9 @@ fs.readdirSync(path.join(ROOT, 'cal_hist')).filter(f => /^\d{4}\.json$/.test(f))
   try { RULES = new Function('return (()=>{' + y.slice(i, j + 2) + ' return RULES;})()')(); } catch (e) { fail('A', 'RULES nicht lesbar: ' + e.message); }
   if (RULES) {
     const wer = (t, c) => RULES.filter(r => r.test(norm(t), c)).map(r => r.ind);
-    const soll = [['M3 Money Supply Annual Growth', 'EUR'], ['M4 Money Supply MoM', 'GBP']];
+    const soll = [['M3 Money Supply Annual Growth', 'EUR']];   // GBP seit 2026-12-12 aus der BoE (Jahresrate), nicht mehr TV MoM
     soll.forEach(([t, c]) => { const w = wer(t, c); if (w.join() !== 'Money Supply') fail('A', `"${t}" (${c}) -> ${JSON.stringify(w)} statt nur Money Supply`); });
-    const nie = [['Money Supply', 'USD'], ['US M2 Money Supply YoY', 'USD'], ['M2 Money Supply YoY', 'USD'], ['M3 Money Supply 3M', 'EUR'], ['M2 Money Supply YoY', 'CNY'], ['M4 Money Supply YoY', 'GBP']];
+    const nie = [['Money Supply', 'USD'], ['US M2 Money Supply YoY', 'USD'], ['M2 Money Supply YoY', 'USD'], ['M3 Money Supply 3M', 'EUR'], ['M2 Money Supply YoY', 'CNY'], ['M4 Money Supply YoY', 'GBP'], ['M4 Money Supply MoM', 'GBP']];
     if (/usM2Jahresrate\(\)\{/.test(y)) fail('A', 'usM2Jahresrate() rechnet noch im Workflow - zweite Quelle fuer USD');
     nie.forEach(([t, c]) => { const w = wer(t, c).filter(x => x === 'Money Supply'); if (w.length) fail('A', `"${t}" (${c}) wird als Money Supply gelesen`); });
   }
@@ -68,8 +68,8 @@ fs.readdirSync(path.join(ROOT, 'cal_hist')).filter(f => /^\d{4}\.json$/.test(f))
 }
 // ── C) Zentralbank-Schritt ──
 {
-  ['USD', 'JPY', 'CHF', 'AUD', 'CAD', 'NZD'].forEach(c => { if (!new RegExp('async ' + c + '\\((alt)?\\)').test(mg)) fail('C', `Quelle ${c} fehlt in tools/geldmenge.mjs`); });
-  [['snbmonagg', 'CHF SNB'], ['DGFAM312', 'AUD RBA D1'], ['M2PP_12MTH', 'CAD BoC M2++'], ['md02_m_1_en', 'JPY BoJ'], ['new-zealand/money-supply-m3', 'NZD (TE)']].forEach(([s, n]) => { if (!mg.includes(s)) fail('C', `${n}: ${s} fehlt`); });
+  ['USD', 'JPY', 'CHF', 'AUD', 'CAD', 'NZD', 'GBP'].forEach(c => { if (!new RegExp('async ' + c + '\\((alt)?\\)').test(mg)) fail('C', `Quelle ${c} fehlt in tools/geldmenge.mjs`); });
+  [['snbmonagg', 'CHF SNB'], ['DGFAM312', 'AUD RBA D1'], ['M2PP_12MTH', 'CAD BoC M2++'], ['md02_m_1_en', 'JPY BoJ'], ['new-zealand/money-supply-m3', 'NZD (TE)'], ['LPMVQJW', 'GBP BoE M4 Jahresrate']].forEach(([s, n]) => { if (!mg.includes(s)) fail('C', `${n}: ${s} fehlt`); });
   if (!/datumArt: 'ref'/.test(mg)) fail('C', 'Eintraege ohne datumArt "ref"');
   const k = y.indexOf('- name: Fetch money supply (central banks)');
   const schritt = k < 0 ? '' : y.slice(k, y.indexOf('- name:', k + 10));

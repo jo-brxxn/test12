@@ -110,6 +110,7 @@ const JR_MODELL_NOTIZ={
   49:'NZD: the Dairy (EMA20) commodity row is removed; dairy prices count only through the GDT Price Index row (higher than the previous auction = bullish)',
   50:'NZD GDT Price Index: the sign counts (above 0 % = bullish, below 0 % = bearish, 0 = neutral) at half weight; before, the change was compared with the previous auction',
   51:'China block: Copper now China NBS Manufacturing PMI 1.0 + China Fixed Asset Investment 0.25 (New Yuan Loans and Retail Sales removed); Iron Ore new: Fixed Asset Investment 0.5 + New Yuan Loans 0.5 + NBS Manufacturing PMI 0.5; NZD new: New Yuan Loans 0.25 + Retail Sales 0.25. Beat = bullish. AUD and Silver unchanged',
+  52:'GBP Money Supply: M4 annual growth from the Bank of England (series LPMVQJW, history from 2007) instead of the monthly change from the calendar; same rule (vs forecast, else vs previous)',
   34:'new asset SOL (Solana), scored like BTC (crypto group: mirrored macro cards, own COT, seasonality and Crypto Fear & Greed); existing scores unchanged',
   33:'new assets Copper (scored like Silver) and Natural Gas (like WTI Oil, with its own row Gas Storage: weekly EIA natural gas storage, half weight, a draw is bullish); existing scores unchanged',
   30:'new row OIL Oil Inventories (weekly EIA crude stocks, half weight, a draw is bullish); GBP MPC Vote Split (hike-cut-hold) is shown only and counts 0',

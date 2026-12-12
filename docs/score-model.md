@@ -15,7 +15,7 @@ Nutzer: *„Ergänz noch überall den Indikator m3 money supply bei inflation“
 | Währung | Reihe (Anzeige) | Quelle | Wertung | Gemessen |
 |---|---|---|---|---|
 | EUR | M3 Money Supply y/y | TV (EZB) | Beat/Miss ±1 | Release-Tag +4,0 bp, t 0,93 (n 106) |
-| GBP | M4 Money Supply m/m | TV (BoE) | Beat/Miss ±1 | −1,3 bp, t −0,19 (n 34) |
+| GBP | M4 Money Supply **y/y** (seit 2026-12-12, Modell 52; vorher m/m) | **BoE IADB LPMVQJW** (`tools/geldmenge.mjs`) | ohne Prognose: vs Vormonat | m/m gemessen: −1,3 bp, t −0,19 (n 34) |
 | USD | M2 Money Supply y/y | TV-Bestand → Jahresrate im Workflow (`usM2Jahresrate`) | Step ±0,5 | – (keine Prognose) |
 | CHF | M3 Money Supply y/y | SNB-API `snbmonagg` (GM3, VV) | Step ±0,5 | – |
 | JPY | M3 Money Stock y/y | BoJ stat-search `md02_m_1_en` | Step ±0,5 | – |

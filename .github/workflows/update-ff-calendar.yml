@@ -1656,13 +1656,13 @@ jobs:
               // das zusammengelegte, nie eine der drei Einzelreihen.
               {ind:"MPC Vote Split",period:null,test:(t,c)=>c==="GBP"&&t==="boe mpc vote split"},
               // Geldmenge (Nutzer 2026-11-01: "m3 money supply ... bei inflation").
-              // EUR = M3 Vorjahresrate (EZB); GBP fuehrt kein M3, nur M4 m/m (BoE);
+              // EUR = M3 Vorjahresrate (EZB); GBP seit 2026-12-12 M4-JAHRESRATE der BoE (LPMVQJW) aus tools/geldmenge.mjs
+              // (Nutzer: "Year-over-Year-Wert ... tausch den aus") - die TV-Regel "M4 Money Supply MoM" ist entfernt;
               // USD (M2, Fed H.6 ab 1959) und JPY/CHF/AUD/CAD/NZD kommen aus
               // tools/geldmenge.mjs (Zentralbanken). Bis 2026-11-23 rechnete
               // hier usM2Jahresrate die USD-Rate aus TV-Bestaenden (6 Punkte,
               // ohne Vormonat) - entfernt, EINE Quelle je Zeile.
               {ind:"Money Supply",period:null,test:(t,c)=>c==="EUR"&&/^m3 money supply annual growth$/.test(t)},   // "... YoY" fuehrt seit 10/2026 den Bestand
-              {ind:"Money Supply",period:null,test:(t,c)=>c==="GBP"&&/^m4 money supply mom$/.test(t)},
             ];
             const readEvts=f=>{
               let tv;

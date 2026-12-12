@@ -2095,7 +2095,9 @@ function symScoreCmp(sym){
 // 50 -> 51 (2026-12-11, Nutzer: "bei nzd maximales Gewicht auf 0,5 und bei silber lass es unveraendert und Eisen und
 // Kupfer mach das so wie dein Vorschlag"): China-Block - Kupfer NBS PMI 1,0 + Fixed Asset Investment 0,25 (New Loans/Retail
 // weg), Eisenerz neu FAI 0,5 + New Loans 0,5 + NBS PMI 0,5, NZD neu New Loans 0,25 + Retail Sales 0,25. AUD/Silber gleich.
-const SCORE_MODEL_VERSION=51;
+// 51 -> 52 (2026-12-12, Nutzer: GBP Money Supply "Year-over-Year-Wert ... tausch den aus"): GBP M4 jetzt Jahresrate
+// der BoE (LPMVQJW, tools/geldmenge.mjs) statt TV "M4 Money Supply MoM". Regel unveraendert (Actual vs Fc/Prev).
+const SCORE_MODEL_VERSION=52;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.

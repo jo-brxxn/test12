@@ -24627,3 +24627,25 @@ Nutzer (iPad-Foto): *„das war zu viel. Mach doch den Chart wieder komplett gro
 - Zeiger und Rad in der Box scrollen die Liste, nicht den Chart.
 - **Gemessen** (1194 px, CAD 3M): Fläche 1040 px (vorher 760), Box 9–277 px. Frühester Marker-Punkt bei 347 px. Ziehen/Rad in der Box: Chart unverändert.
 
+## 2026-12-12 — GBP Money Supply: M4-Jahresrate der BoE statt Monatsrate (VERSION-CHECK-910, Score-Modell 52)
+
+Nutzer: *„Beim britischen Pfund ist der Money Supply Indikator ein Month-over-Month-Wert. Bitte suche aus, ob es dort auch einen Year-over-Year-Wert gibt. Und wenn ja, dann tausch den aus … und schau mal bitte, bei welchen Indikatoren generell noch ein Month-over-Month-Wert verwendet wird.“*
+
+- Im Kalender (TV/FF) gibt es für GBP nur „M4 Money Supply MoM“ (41 Termine) und „Money Supply M4“ (Bestand, 2 Termine, ohne Prognose). Keine Jahresrate.
+- **Sonde** `probe-boe-m4.yml` (GitHub-Läufer; die BoE ist aus der Claude-Umgebung gesperrt): Die IADB-Reihe **LPMVQJW** liefert die 12-Monats-Rate, monatlich.
+- **Zuordnung** per Probelauf `geldmenge.mjs --probe`:
+
+  | | Aug | Sep | Okt 2026 |
+  |---|---|---|---|
+  | LPMVQJW | 4,5 | 3,9 | 4,2 |
+  | aus M4-Beständen (LPMAUYM) | 4,24 | 3,65 | 3,95 |
+  | M4ex (LPMVWYH) | 2,71 | 2,03 | 2,54 |
+
+  LPMVQJW ist also **M4** (bruchbereinigt, daher etwas über der Bestandsrechnung).
+- **Umsetzung:**
+  - `tools/geldmenge.mjs` `GBP()` holt die Reihe, Historie ab 2007.
+  - Die TV-Regel „M4 Money Supply MoM“ ist entfernt (eine Quelle je Zeile).
+  - Anzeigename „M4 Money Supply y/y“, Quellen-Link `boe`, Erklärtext, `JR_MODELL_NOTIZ` 52.
+- **Nebenbefund (nicht Teil dieser Änderung):** `[mg] USD: nicht im ZIP: h6_data.xml`. Die Fed hat das H.6-Paket umgebaut, die USD-Geldmenge steht seit 2026-11-23 auf Stand September (5,7 %).
+- `check/geldmenge.js`: GBP-Quelle Pflicht, „M4 Money Supply MoM“ darf nicht mehr als Money Supply gelesen werden.
+
