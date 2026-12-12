@@ -24611,4 +24611,10 @@ Nutzer (iPad-Foto CAD-Fenster):
   - „Time span“ erscheint unter „＋ Mark“: Erster Tipp = Kerze A, zweiter = Kerze B, gespeichert als `pm.bis`.
   - Die Nummer-Linie beginnt in der Mitte der Brücke.
 - Dabei gefunden: Die Hinweis-Pille lag unter dem Bearish-Band, jetzt `z-index` 20.
+- **Wächter nach dem Push (908):**
+  - `notizlayout` rot bei 390 px: Die Spalte unter dem Chart nahm Höhe weg, Nummern-Kreise überlappten (5|1, 7|1). Auf dem Handy jetzt keine Spalte.
+  - `preiskarte` F: Erwartung „Kerzen + Linien“, Gegenprobe = alles Linien.
+  - `charts` B: Mindestbreite 700 statt 800 (Spalte).
+  - `grosschart` H neu, Gegenprobe `--gegenprobe-h` (Linie folgt dem Finger) meldet rot.
+  - `eingaben` (`mMarkt`) war schon vorher rot, nicht Teil dieser Änderung.
 

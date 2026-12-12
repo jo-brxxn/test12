@@ -12,15 +12,21 @@
 // --gegenprobe: Verschieben des Kastens speichert nicht -> D rot. (856: Ersetzung an 848 angepasst - sie griff
 //   seit dem Seed-Loeschen ins Leere, die Gegenprobe war rot = Faelschung lief nicht)
 // --gegenprobe-f: kurzes Tippen laesst das Kreuz stehen -> F rot.
+//  H) (907) Titel mittig in der Kopfzeile (Abweichung <= 2 px), 24 px/800; Spalte Next up links (mit Kreuz: der Tag),
+//     keine Releases mehr in der Legende; + Mark -> schwarze Linie, Ziehen bewegt sie RELATIV (springt nicht unter den
+//     Finger), Tipp waehlt den Tag; Time span: zwei Tipps -> pm.bis; Compare -> Linie im Chart
+// --gegenprobe-h: Marker-Linie folgt dem Finger -> H rot.
 // --gegenprobe-g: Release-Striche wieder gezeichnet -> G rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
 const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
-const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('--gegenprobe-f'), GPG = process.argv.includes('--gegenprobe-g');
+const GPH = process.argv.includes('--gegenprobe-h'), GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('--gegenprobe-f'), GPG = process.argv.includes('--gegenprobe-g');
 (async () => {
   const F = [], b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1194, height: 834 }, serviceWorkers: 'block' });
+  if (GPH) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
+    body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace('S.mark.x = kl(G.mx0 + dx, 0, pw());', 'S.mark.x = kl(p.x, 0, pw());') }));
   if (GPG) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
     body: require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'grosschart.js'), 'utf8').replace('    // Fadenkreuz\n', "    for (let i = a; i <= b; i++) { if (!(S.rel[S.kz[i].d] || []).length) continue; ctx.fillStyle = '#1F5FD6'; ctx.fillRect(xOf(i) - 2, PH - 6, 4, 6); }\n    // Fadenkreuz\n") }));
   if (GPF) await ctx.route(/\/js\/grosschart\.js/, r => r.fulfill({ status: 200, contentType: 'text/javascript',
@@ -109,11 +115,37 @@ const GP = process.argv.includes('--gegenprobe'), GPF = process.argv.includes('-
     const PH = c.height / d - 30, PW = c.width / d - 72, img = ctx.getImageData(0, Math.round((PH - 5) * d), Math.round(PW * d), Math.round(4 * d)).data; let n = 0;
     for (let i = 0; i < img.length; i += 4) { const r = img[i], g = img[i + 1], b = img[i + 2]; if (Math.max(r, g, b) - Math.min(r, g, b) > 60) n++; } return n; });
   if (Gs > 20) F.push(`G: ${Gs} farbige Pixel an der Unterkante (Release-Striche?)`);
+  // H
+  await p.evaluate(() => { document.querySelectorAll('.ov').forEach(o => { if (o.style.display !== 'none' && o.id !== 'mPreisGross') closeM(o.id); }); if (document.getElementById('mPreisGross').style.display === 'none') gcAuf('GOLD'); });
+  await p.waitForTimeout(700);
+  const Hk = await p.evaluate(() => { const h = document.getElementById('gcTitel'), z = document.querySelector('#mPreisGross .gc-zu'), r = h.getBoundingClientRect(), q = z.getBoundingClientRect(), cs = getComputedStyle(h);
+    const sp = document.querySelector('#mPreisGross .gc-spalte');
+    return { d: Math.abs((r.top + r.height / 2) - (q.top + q.height / 2)), fs: cs.fontSize, fw: cs.fontWeight, sp: sp && sp.offsetWidth > 100 ? (sp.querySelector('.pk-col-t') || {}).textContent : null, rel: !!document.querySelector('#gcLeg .gc-l-rel') && !gcZustand().vgl.length }; });
+  if (Hk.d > 2 || Hk.fs !== '24px' || +Hk.fw < 800) F.push(`H: Titel nicht mittig/24px/800 (${JSON.stringify(Hk)})`);
+  if (Hk.sp !== 'Next up') F.push(`H: Spalte Next up fehlt (${Hk.sp})`);
+  if (Hk.rel) F.push('H: Releases stehen noch in der Legende');
+  const fb3 = await p.locator('#gcFlaeche').boundingBox();
+  await p.click('#gcMarkBtn'); await p.waitForTimeout(150);
+  const m0 = await p.evaluate(() => gcZustand().markIdx);
+  // Start an der letzten Kerze; 60 px nach links ziehen, mit dem Finger weit links im Chart (Linie darf NICHT dorthin springen)
+  await p.mouse.move(fb3.x + fb3.width * 0.15, fb3.y + fb3.height * 0.5); await p.mouse.down(); await p.mouse.move(fb3.x + fb3.width * 0.15 - 60, fb3.y + fb3.height * 0.5, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(100);
+  const m1 = await p.evaluate(() => gcZustand().markIdx);
+  if (m0 == null) F.push('H: + Mark zeigt keine Linie');
+  else if (!(m1 < m0)) F.push(`H: Ziehen nach links bewegt die Linie nicht (${m0} -> ${m1})`);
+  else if (m0 - m1 > 40) F.push(`H: Linie springt unter den Finger statt relativ (${m0} -> ${m1})`);
+  await p.click('#mPreisGross .gc-k-span'); await p.mouse.click(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.waitForTimeout(80);
+  await p.mouse.move(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.mouse.down(); await p.mouse.move(fb3.x + fb3.width * 0.5 - 80, fb3.y + fb3.height * 0.5, { steps: 5 }); await p.mouse.up();
+  await p.mouse.click(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.waitForTimeout(300);
+  if (!(await p.isVisible('#mGcMark'))) F.push('H: Time span -> kein Fenster nach dem zweiten Tipp');
+  else { await p.fill('#gcMarkTi', 'GC span'); await p.click('#mGcMark .btn.g'); await p.waitForTimeout(300);
+    const sp = await p.evaluate(() => { const x = resNotes().find(q => q.title === 'GC span'); return x && x.pm; });
+    if (!sp || !sp.bis || !(sp.bis > sp.d)) F.push(`H: Zeitspanne ohne pm.bis (${JSON.stringify(sp)})`); }
   err.forEach(x => F.push('JS-Fehler: ' + x));
   await b.close();
+  if (GPH) { const ok = F.some(f => /^H: Linie springt/.test(f)); console.log(ok ? 'grosschart --gegenprobe-h: ok (Linie unter dem Finger -> rot)' : 'grosschart --gegenprobe-h: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GPG) { const ok = F.some(f => /^G: /.test(f)); console.log(ok ? 'grosschart --gegenprobe-g: ok (Striche -> rot)' : 'grosschart --gegenprobe-g: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GPF) { const ok = F.some(f => /^F: kurzes Tippen/.test(f)); console.log(ok ? 'grosschart --gegenprobe-f: ok (Kreuz bleibt nach Tipp -> rot)' : 'grosschart --gegenprobe-f: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => /^D: Kasten ziehen/.test(f)); console.log(ok ? 'grosschart --gegenprobe: ok (Verschieben ohne Speichern rot)' : 'grosschart --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log(`grosschart: ${F.length} Befund(e)\n  ` + F.join('\n  ')); process.exit(1); }
-  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker in Baendern anzeigen/setzen, Tipp = Notiz; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand; keine Release-Striche)');
+  console.log('grosschart: ok (Karte: Open chart, keine Marker/+ Mark; Fenster: Canvas, Legende, Zoom, Verschieben, Achse strecken, Doppeltipp; Marker in Baendern anzeigen/setzen, Tipp = Notiz; Pfeiltasten; Kreuz nur per langem Druck in der Mitte, relativ, Tipp weg; kein Log/keine Hinweise, Close im Kopf, Auto mit Zustand; keine Release-Striche; Titel mittig, Next up, Marker-Linie relativ, Zeitspanne)');
 })().catch(e => { console.log('grosschart: ABBRUCH ' + e.message); process.exit(1); });

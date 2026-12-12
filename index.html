@@ -2408,7 +2408,8 @@ body.compact-view .rub-summary{display:block}
 .gc-mitte{display:flex;gap:12px;flex:1;min-height:0}
 .gc-mitte>.gc-flaeche{flex:1 1 auto;min-width:0}
 .gc-spalte.pk-col{flex:0 0 268px;width:268px;height:auto;min-height:0}
-@media (max-width:700px){.gc-mitte{flex-direction:column}.gc-spalte.pk-col{order:2;flex:0 0 auto;width:auto;max-height:220px}.gc-mitte>.gc-flaeche{min-height:340px}}
+/* Handy: keine Spalte - gemessen 390 px: unter dem Chart nahm sie die Hoehe weg, Nummern-Kreise stiessen zusammen (check/notizlayout.js) */
+@media (max-width:700px){.gc-spalte.pk-col{display:none}}
 /* 906: Marker setzen - schwarze Linie, Zeitspanne als Band; "Time span" erscheint unter "+ Mark" */
 .gc-mark-w{position:relative;display:inline-flex}
 .gc-k-span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;background:var(--bg2);border:1px solid var(--ctl-bd);box-shadow:0 4px 12px rgba(20,27,46,.14)}
@@ -9105,11 +9106,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-907 - Grosser Chart: Titel mittig 24/800, Compare (Linien), Next-up-Spalte links statt Releases in der Legende, Marker per schwarzer Linie + Zeitspanne (Linie aus der Mitte); Price-Karte: Kurs Kerzen + Vergleich Linien"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-908 - Grosser Chart: Next-up-Spalte auf dem Handy ausgeblendet (Nummern-Kreise stiessen zusammen); Waechter grosschart H, preiskarte F, charts B nachgezogen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-907</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-908</span>
     </span>
   </div>
   <div class="hdr-r">

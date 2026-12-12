@@ -35,7 +35,8 @@ const GP = process.argv.includes('--gegenprobe');
     return { titel: (document.querySelector('#pgCharts .pg-titel') || {}).textContent, paare: FX_PAIRS.every(x => v.includes(x)), assets: syms.every(x => v.includes(x.id)), h: (() => { const bx = document.querySelector('#pgCharts .gc-box'), q = s => { const e = bx.querySelector(s); return e && !e.hidden ? e.getBoundingClientRect().height : 0; }; return f.height + q('.gc-bo') + q('.gc-bu'); })(), w: f.width, n: (gcZustand('charts') || {}).n }; });
   if (B.titel !== 'Charts') F.push(`B: Seitentitel "${B.titel}"`);
   if (!B.paare) F.push('B: nicht alle FX-Paare in der Auswahl'); if (!B.assets) F.push('B: nicht jedes Asset in der Auswahl');
-  if (B.h < 450 || B.w < 800) F.push(`B: Chart samt Notiz-Baendern nur ${Math.round(B.w)}x${Math.round(B.h)}`);
+  // 907: Spalte Next up links (268 px) - die Chartflaeche ist dafuer schmaler
+  if (B.h < 450 || B.w < 700) F.push(`B: Chart samt Notiz-Baendern nur ${Math.round(B.w)}x${Math.round(B.h)}`);
   if (!(B.n > 100)) F.push(`B: Paar-Chart ohne Kerzen (${B.n})`);
   // C
   const C = await p.evaluate(() => [...document.querySelectorAll('#pgCharts .gc-vb,#pgCharts .gc-vpin')].map(x => x.dataset.vnt));

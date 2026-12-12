@@ -59,7 +59,7 @@ const M_V = '  if(pkNtGew===nid){pkNtGew=null;pkNtMarkieren();pkNotizAuf(nid);re
 const M_F = "  w.addEventListener('chv-pick',e=>{";
 const PK = fs.readFileSync(path.join(__dirname, '..', 'js', 'preiskarte.js'), 'utf8');
 const M_L = '  if(pkSel)pkWaehle(null);\n},true);';
-const M_K = "preisChartHtml(keys,W,H,{typ:'linie',";
+const M_K = "preisChartHtml(keys,W,H,{typ:'kerze',ersterKerze:true,";
 const BC = ['rgb(11, 95, 204)', 'rgb(220, 36, 48)', 'rgb(85, 97, 122)'];
 
 let fehler = 0;
@@ -70,7 +70,7 @@ const gruen = m => console.log('  ✓ ' + m);
   if ((GP_L && !PK.includes(M_L)) || (GP_K && !PK.includes(M_K)) || (GP_F && !PK.includes(M_F)) || (GP_V && !PK.includes(M_V)) || (GP_O && !PK.includes(M_O)) || (GP_W && !PK.includes(M_W))) { rot('Gegenprobe: Marke im Code nicht gefunden'); process.exit(1); }
   let pk = PK;
   if (GP_L) pk = pk.replace(M_L, '\n},true);');
-  if (GP_K) pk = pk.replace(M_K, "preisChartHtml(keys,W,H,{typ:'kerze',");
+  if (GP_K) pk = pk.replace(M_K, "preisChartHtml(keys,W,H,{typ:'linie',");   // Gegenprobe: alles Linien (Stand bis 906)
   if (GP_F) pk = pk.replace(M_F, "  w.addEventListener('chv-pick-aus',e=>{");
   if (GP_V) pk = pk.replace(M_V, '  pkNotizAuf(nid);return;');
   if (GP_O) pk = pk.replace(M_O, '    if(d)pkHoverSetzen(L.a,d);');
@@ -276,10 +276,12 @@ const gruen = m => console.log('  ✓ ' + m);
     const f3 = await p.evaluate(() => pkZustand().vgl.EUR.length);
     for (let i = 0; i < 2; i++) { const x = p.locator('.pk-vgl .pv-x').first(); if (await x.count()) { await x.click(); await p.waitForTimeout(800); } }
     const f4 = await p.evaluate(() => ({ vgl: !!document.querySelector('.pk-vgl'), k: document.querySelectorAll('.ab-ptile.pk .ab-chart rect').length, d: (document.querySelector('[data-km="abPreis"] em') || {}).textContent || '' }));
-    if (f1.l !== 2 || f1.k || !/^Lines/.test(f1.d)) rot(`F: 1 dazu -> ${f1.l} Linien, ${f1.k} Kerzengruppen, Display "${f1.d}", ${f1.pf} Pfeile`);
-    else if (f2.l !== 3 || f2.offen || f2.vgl !== 2 || f3 !== 2) rot(`F: 2 dazu -> ${f2.l} Linien, Fenster offen ${f2.offen}; dritter -> ${f3} statt 2`);
+    // 907 (Nutzer 2026-12-12: "lass den Preis immer in Kerzen, aber mach den eingefuegten Preis immer als Linie"):
+    // 1 dazu -> eigener Kurs als Kerzen (1 Gruppe) + 1 Linie; 2 dazu -> 2 Linien
+    if (f1.l !== 1 || f1.k !== 1 || !/^Candles \+ lines/.test(f1.d)) rot(`F: 1 dazu -> ${f1.l} Linien, ${f1.k} Kerzengruppen, Display "${f1.d}", ${f1.pf} Pfeile`);
+    else if (f2.l !== 2 || f2.offen || f2.vgl !== 2 || f3 !== 2) rot(`F: 2 dazu -> ${f2.l} Linien, Fenster offen ${f2.offen}; dritter -> ${f3} statt 2`);
     else if (f4.vgl || f4.k < 20 || !/^Candles/.test(f4.d)) rot(`F: alle weg -> Vergleich ${f4.vgl}, ${f4.k} Kerzen, Display "${f4.d}"`);
-    else gruen('F: 1 Kurs dazu -> 2 Linien (Display "Lines"), 2 -> 3 Linien + Fenster zu, kein dritter, alle weg -> Kerzen');
+    else gruen('F: 1 Kurs dazu -> Kerzen + 1 Linie (Display "Candles + lines"), 2 -> 2 Linien + Fenster zu, kein dritter, alle weg -> Kerzen');
     await ctx.close();
   }
   {
