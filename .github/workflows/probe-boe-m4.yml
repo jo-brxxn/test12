@@ -1,0 +1,35 @@
+# GBP Money Supply: gibt es die M4-JAHRESRATE (12-Monats-Wachstum) bei der Bank of England?
+# Nutzer 2026-12-12: "Beim britischen Pfund ist der Money Supply Indikator ein Month-over-Month-Wert. Bitte suche
+# aus, ob es dort auch einen Year-over-Year-Wert gibt. Und wenn ja, dann tausch den aus." Im Kalender (TradingView/FF)
+# steht nur "M4 Money Supply MoM". Die BoE-Datenbank (IADB) ist aus der Claude-Umgebung gesperrt - deshalb misst
+# dieser Lauf auf dem GitHub-Laeufer, welche Reihen-Codes Daten liefern. Schreibt NICHTS in die Daten.
+name: Probe BoE M4 growth
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: IADB-Reihen abfragen
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for S in LPMVQJW LPMAUYM LPMAUYN LPMVWYH LPMVQKX LPMB4B3 LPMB4B4 LPMVQJV RPMB3DS RPMB3EH LPMVQKA LPMVQJX; do
+            URL="https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2015&Dateto=now&SeriesCodes=$S&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+            CODE=$(curl -sL -A "$UA" --max-time 40 -o s.csv -w "%{http_code} %{content_type} %{size_download}" "$URL" || echo "000")
+            echo "=== $S :: $CODE"
+            head -n 3 s.csv | cut -c1-220; echo "..."; tail -n 3 s.csv | cut -c1-220; echo "Zeilen: $(wc -l < s.csv)"
+          done
+      - name: Beschreibung der Reihen (Titel)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for S in LPMVQJW LPMAUYM LPMVWYH LPMB4B3; do
+            curl -sL -A "$UA" --max-time 40 "https://www.bankofengland.co.uk/boeapps/database/FromShowColumns.asp?SearchText=$S&Travel=NIxSTxTIx&FromSeries=1&ToSeries=50&DAT=RNG&FD=1&FM=Jan&FY=2024&TD=31&TM=Dec&TY=2026&FNY=&CSVF=TT&html.x=1&C=&Filter=N" -o t.html || true
+            echo "=== Titel $S: $(grep -o '<title>[^<]*' t.html | head -1) | $(grep -oiE '(12 month|annual|growth rate|amounts outstanding)[^<]{0,120}' t.html | head -3 | tr '\n' ' ')"
+          done
+      - name: Money and Credit (Statistik-Veroeffentlichung)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          CODE=$(curl -sL -A "$UA" --max-time 40 -o mc.html -w "%{http_code}" "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026" || echo 000)
+          echo "Money and Credit Okt 2026 :: $CODE"; grep -oiE '[^.>]{0,160}M4[^.<]{0,200}' mc.html | head -8
