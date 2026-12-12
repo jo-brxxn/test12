@@ -93,13 +93,14 @@ const GPH = process.argv.includes('--gegenprobe-h'), GP = process.argv.includes(
   if (Fk.log) F.push('F: Log-Knopf noch da'); if (Fk.tipps) F.push('F: Bedienhinweise noch da');
   if (!Fk.zuImKopf || Fk.zeile) F.push(`F: Close nicht im Kopf bzw. eigene Zeile (${JSON.stringify(Fk)})`);
   const fb2 = await p.locator('#gcFlaeche').boundingBox();
-  await p.mouse.move(fb2.x + fb2.width * 0.25, fb2.y + fb2.height * 0.3); await p.waitForTimeout(120);
+  // 909: links liegt die Next-up-Box im Chart - Gesten rechts davon
+  await p.mouse.move(fb2.x + fb2.width * 0.45, fb2.y + fb2.height * 0.3); await p.waitForTimeout(120);
   if ((await p.evaluate(() => gcZustand())).hov !== -1) F.push('F: Kreuz erscheint schon beim Darueberfahren');
   await p.mouse.down(); await p.waitForTimeout(650);
   const k1 = await p.evaluate(() => { const z = gcZustand(), f = document.getElementById('gcFlaeche'); return { z, mitte: Math.round((f.clientWidth - 72) / 2 / ((f.clientWidth - 72) / (z.i1 - z.i0)) + z.i0 - 0.5) }; });
   if (k1.z.hov < 0) F.push('F: langes Druecken erzeugt kein Kreuz');
   else if (Math.abs(k1.z.hov - k1.mitte) > 1) F.push(`F: Kreuz nicht in der Mitte (Kerze ${k1.z.hov}, Mitte ${k1.mitte})`);
-  await p.mouse.move(fb2.x + fb2.width * 0.25 + 120, fb2.y + fb2.height * 0.3, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(100);
+  await p.mouse.move(fb2.x + fb2.width * 0.45 + 120, fb2.y + fb2.height * 0.3, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(100);
   const k2 = await p.evaluate(() => gcZustand());
   if (k1.z.hov >= 0 && !(k2.hov > k1.z.hov)) F.push('F: Ziehen bewegt das Kreuz nicht');
   if (Math.abs(k2.i0 - k1.z.i0) > 0.01) F.push('F: Ziehen mit Kreuz verschiebt den Chart');
@@ -128,11 +129,11 @@ const GPH = process.argv.includes('--gegenprobe-h'), GP = process.argv.includes(
   await p.click('#gcMarkBtn'); await p.waitForTimeout(150);
   const m0 = await p.evaluate(() => gcZustand().markIdx);
   // Start an der letzten Kerze; 60 px nach links ziehen, mit dem Finger weit links im Chart (Linie darf NICHT dorthin springen)
-  await p.mouse.move(fb3.x + fb3.width * 0.15, fb3.y + fb3.height * 0.5); await p.mouse.down(); await p.mouse.move(fb3.x + fb3.width * 0.15 - 60, fb3.y + fb3.height * 0.5, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(100);
+  await p.mouse.move(fb3.x + fb3.width * 0.4, fb3.y + fb3.height * 0.5); await p.mouse.down(); await p.mouse.move(fb3.x + fb3.width * 0.4 - 60, fb3.y + fb3.height * 0.5, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(100);
   const m1 = await p.evaluate(() => gcZustand().markIdx);
   if (m0 == null) F.push('H: + Mark zeigt keine Linie');
   else if (!(m1 < m0)) F.push(`H: Ziehen nach links bewegt die Linie nicht (${m0} -> ${m1})`);
-  else if (m0 - m1 > 40) F.push(`H: Linie springt unter den Finger statt relativ (${m0} -> ${m1})`);
+  else if (m0 - m1 > 15) F.push(`H: Linie springt unter den Finger statt relativ (${m0} -> ${m1})`);
   await p.click('#mPreisGross .gc-k-span'); await p.mouse.click(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.waitForTimeout(80);
   await p.mouse.move(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.mouse.down(); await p.mouse.move(fb3.x + fb3.width * 0.5 - 80, fb3.y + fb3.height * 0.5, { steps: 5 }); await p.mouse.up();
   await p.mouse.click(fb3.x + fb3.width * 0.5, fb3.y + fb3.height * 0.5); await p.waitForTimeout(300);
