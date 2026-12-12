@@ -24618,3 +24618,12 @@ Nutzer (iPad-Foto CAD-Fenster):
   - `grosschart` H neu, Gegenprobe `--gegenprobe-h` (Linie folgt dem Finger) meldet rot.
   - `eingaben` (`mMarkt`) war schon vorher rot, nicht Teil dieser Änderung.
 
+## 2026-12-12 — Großer Chart: Next up IM Chart, volle Breite (VERSION-CHECK-909)
+
+Nutzer (iPad-Foto): *„das war zu viel. Mach doch den Chart wieder komplett groß. Und pack die [Karte] einfach ganz links in den Chart rein. Auf die Kerzen drauf, ist egal … der früheste Marker, der gezeigt wird, [ist] von maximal der Kerze, die gerade noch zu sehen ist, an der Box dran.“*
+
+- Die Spalte `.gc-spalte` liegt absolut in `.gc-flaeche`, links in der Kerzenzone (top/height = `__gcZone`). Der Chart hat wieder volle Breite.
+- `sichtbare()` zeigt nur Notizen, deren Kerze rechts der Box steht (`S.boxR`).
+- Zeiger und Rad in der Box scrollen die Liste, nicht den Chart.
+- **Gemessen** (1194 px, CAD 3M): Fläche 1040 px (vorher 760), Box 9–277 px. Frühester Marker-Punkt bei 347 px. Ziehen/Rad in der Box: Chart unverändert.
+

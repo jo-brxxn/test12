@@ -2190,7 +2190,7 @@ Nutzer 2026-11-19: *„ein zahnrad … Fenster mit Filter mit allen assets … 6
 - **Seit 907:**
   - Titel 24 px/800, mittig in der Kopfzeile.
   - **＋ Compare:** dieselbe Liste wie die Price-Karte, Linien auf die Spanne der sichtbaren Kerzen gestreckt. Der Preis bleibt **immer Kerzen**, auch in der Karte (Vergleiche = Linien, nie Kerzenfarben oder Violett).
-  - **Spalte Next up links** (`.pk-col`, 268 px; mit Kreuz: Releases des Tages; Handy: keine Spalte). Releases nicht in der Legende.
+  - **Next up links IM Chart** über den Kerzen (seit 909, Chart volle Breite; `.pk-col`, 268 px; mit Kreuz: Releases des Tages; Handy: keine). Notizen nur für Kerzen rechts der Box. Releases nicht in der Legende.
   - **Marker:** ＋ Mark → schwarze Linie, Ziehen bewegt sie relativ, Tipp wählt den Tag; **Time span** unter ＋ Mark → zwei Tipps → `pm.bis`, die Nummer-Linie beginnt in der Mitte der Brücke.
 
 ## Zeitfilter = Zeit-Pille (Dauerregel seit 2026-11-28, 832)

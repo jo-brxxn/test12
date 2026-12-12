@@ -93,8 +93,11 @@ function erstellen(root) {
   // ich mache dafuer lieber die Next-Up-Karte mit genau den gleichen Funktionen ... links neben den Chart. Das heisst, der
   // Chart muss ein bisschen kleiner gemacht werden." -> Spalte wie in der Price-Karte (.pk-col), Releases nicht mehr in
   // der Legende. Ohne Kreuz: Next up; Kreuz auf einem Tag: die Releases dieses Tages.
-  if (E.f && !root.querySelector('.gc-mitte')) { const w = document.createElement('div'); w.className = 'gc-mitte'; E.f.parentNode.insertBefore(w, E.f);
-    const sp = document.createElement('div'); sp.className = 'pk-col pk-scroll gc-spalte'; w.appendChild(sp); w.appendChild(E.f); }
+  // 909 (Nutzer 2026-12-12: "das war zu viel. Mach doch den Chart wieder komplett gross. Und pack die [Karte] einfach ganz
+  // links in den Chart rein. Auf die Kerzen drauf, ist egal ... der frueheste Marker, der gezeigt wird, [ist] von maximal
+  // der Kerze, die gerade noch zu sehen ist, an der Box dran"): die Spalte liegt IN der Flaeche (links, Kerzenzone),
+  // sichtbare() zeigt nur Notizen, deren Kerze rechts der Box steht.
+  if (E.f && !root.querySelector('.gc-spalte')) { const sp = document.createElement('div'); sp.className = 'pk-col pk-scroll gc-spalte'; E.f.appendChild(sp); }
   E.SP = root.querySelector('.gc-spalte'); E.span = root.querySelector('.gc-k-span'); E.vgl = root.querySelector('.gc-k-vgl');
   const S = { q: null, paar: null, kz: [], ov: [], ovIdx: [], niv: [], rel: {}, notes: [], idx: new Map(), i0: 0, i1: 0, manY: false, yLo: 0, yHi: 1, log: false,
     hov: -1, hy: null, w: 0, h: 0, dpr: 1, pT: 0, pB: 0, legH: 26, vp: null, mark: null, start: null, einheit: '', aktiv: null, markBias: 'neu', markAsset: null, vgl: [], spKey: '' };
@@ -311,6 +314,7 @@ function erstellen(root) {
   // 906: Spalte links - Next up bzw. die Releases des Tages unter dem Kreuz (gleiche Bausteine wie die Price-Karte)
   function spalte() {
     if (!E.SP) return;
+    const z = root.__gcZone; if (z) { E.SP.style.top = Math.round(z.o) + 'px'; E.SP.style.height = Math.max(120, Math.round(z.u - z.o)) + 'px'; }
     const d = S.hov >= 0 && S.kz[S.hov] ? S.kz[S.hov].d : '', key = S.q + '|' + d + '|' + (d ? (S.rel[d] || []).length : '');
     if (S.spKey === key) return; S.spKey = key;
     try { E.SP.innerHTML = H.pkSpalteGrossHtml(S.paar || [S.q], d, d ? (S.rel[d] || []) : null); } catch (e) { E.SP.innerHTML = '<div class="pk-leer">Calendar not available.</div>'; }
@@ -349,7 +353,7 @@ function erstellen(root) {
       const ai = naechster(n.pm.d); if (ai < 0) return;
       const bi = n.pm.bis && n.pm.bis > n.pm.d ? Math.max(ai, naechster(n.pm.bis)) : ai;
       const x0 = xOf(ai), x1 = xOf(bi);
-      if (x1 < 0 || x0 > PW) return;
+      if (x1 < 0 || x0 > PW || x0 < S.boxR) return;   // 909: Kerze unter der Next-up-Box = Notiz nicht zeigen
       // 906: Spanne = Bruecke von der ersten zur letzten Kerze, die Linie zur Nummer beginnt genau in ihrer Mitte
       const xa = kl(x0, 2, PW - 2), xe = Math.min(x1, PW - 2);
       out.push({ n, ai, bi, xa, x: bi > ai ? kl((x0 + x1) / 2, 2, PW - 2) : xa, x1: xe });
@@ -394,6 +398,8 @@ function erstellen(root) {
   // die Nummern-Spuren in der Flaeche (Platz oben/unten reservieren, die Kerzen ruecken zusammen).
   function plan(fremd) {
     S.pT = 0; S.pB = 0; S.vp = null;
+    // 909: rechter Rand der Next-up-Box (px ab Flaeche links); ohne Box (Handy, Bild speichern) 0
+    S.boxR = !fremd && E.SP && E.SP.offsetWidth ? E.SP.offsetLeft + E.SP.offsetWidth + 4 : 0;
     if (!S.kz.length) return;
     if (!fremd && S.hov < 0 && E.L) { legende(); S.legH = Math.max(20, E.L.offsetHeight); }
     const PH = ph(), oben = S.legH + 12, it = sichtbare();
@@ -528,6 +534,7 @@ function erstellen(root) {
   function anbinden() {
     const f = E.f; if (!f) return;
     f.addEventListener('pointerdown', e => {
+      if (e.target.closest && e.target.closest('.gc-spalte')) return;   // 909: Box scrollt selbst, kein Chart-Ziehen
       AKTIV = api;
       const vb = e.target.closest && e.target.closest('[data-vnt]');
       const p = lokal(e); zeiger.set(e.pointerId, p);
@@ -563,6 +570,7 @@ function erstellen(root) {
     f.addEventListener('pointerup', ende); f.addEventListener('pointercancel', e => { zeiger.delete(e.pointerId); if (G && G.lang) clearTimeout(G.lang); G = null; });
     f.addEventListener('contextmenu', e => e.preventDefault());   // langes Druecken oeffnet kein Systemmenue
     f.addEventListener('wheel', e => {
+      if (e.target.closest && e.target.closest('.gc-spalte')) return;   // 909: Rad in der Box = Liste scrollen
       e.preventDefault(); AKTIV = api; const p = lokal(e);
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const d = (e.deltaX || e.deltaY) / slot(); S.i0 += d; S.i1 += d; begrenzen(); }
       else zoomUm(p.x, Math.exp(e.deltaY * 0.0015));
