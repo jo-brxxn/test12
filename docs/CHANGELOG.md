@@ -24693,3 +24693,4 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Gefunden von** `check/symmetrie` B nach 913: bei 390 px Schere 34 px neben Pille 64 px.
 - **Gemessen:** 3M…MAX brauchte 227 px (5 px Polster, 2 px Abstand), neben der Schere 220 px frei → Umbruch.
 - **Fix:** ≤480 px 3 px Polster + 1 px Abstand, Mindestbreite 28 bleibt → 214×34 px, einzeilig.
+- **915:** bei 360 px weiter zweizeilig (188 px frei, 200 gebraucht) → ≤380 px 24 px Mindestbreite (WCAG-Minimum) + 2 px Polster → 189×34.

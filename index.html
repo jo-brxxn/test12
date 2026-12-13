@@ -8010,7 +8010,8 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
    (64 statt 34 px, check/symmetrie B). 3 px Polster + 1 px Abstand, Mindestbreite 28 bleibt. */
 @media (max-width:480px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{padding-left:3px;padding-right:3px;min-width:28px}}
 /* <= 380 px (gemessen 360: 220 px gebraucht, 208 da - Mindestbreite 28 je Knopf): 26 px + 1 px Abstand. */
-@media (max-width:380px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{min-width:26px;padding-left:3px;padding-right:3px}}
+/* 2026-12-13 gemessen 360 px: 188 px frei, 200 gebraucht -> 24 px (WCAG-Minimum Trefferflaeche) + 2 px Polster. */
+@media (max-width:380px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{min-width:24px;padding-left:2px;padding-right:2px}}
 .chart-leiste-l .tr-sws{margin:0;gap:4px;flex-wrap:nowrap}
 .ab-tile-sub{font:600 var(--fs-2xs)/1.2 var(--ff-text);color:var(--t3);margin:-8px 0 10px 28px}  /* 28 px = Symbol + Abstand: unter dem Titeltext */
 /* 905: Korb-Name der Price-Karte in der Kopfzeile direkt hinter "Price" (vorher eigene Zeile darunter) */
@@ -9127,11 +9128,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-914 - Price-Karte Handy: Zeit-Pille wieder einzeilig (3 px Polster, 1 px Abstand)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-915 - Price-Karte 360 px: Zeit-Pille einzeilig (24 px Mindestbreite)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-914</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-915</span>
     </span>
   </div>
   <div class="hdr-r">
