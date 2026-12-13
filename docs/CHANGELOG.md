@@ -24658,3 +24658,12 @@ Nutzer: *„Ja genau, erledige beide Punkte“* (EUR und GBP Retail Sales auf y/
 - **Workflow-RULE:** EUR/GBP nur der Gesamtwert `^retail sales (yoy|y/y)$`, nicht German/Spanish/BRC/ex Fuel. Die m/m-Regel nimmt EUR/GBP aus. `HIST_REGELN` 2026-12-13.
 - **`RETAIL_SALES_MATCHER`** (Kalender/Impact) entsprechend. Die App benennt die Zeile über `f.period` selbst um (`Retail Sales y/y`).
 
+## 2026-12-13 — USD Money Supply repariert (Fed-Datei umbenannt)
+
+- **Befund:** `[mg] USD: nicht im ZIP: h6_data.xml`. Die USD-Geldmenge stand seit 2026-11-23 auf dem Septemberwert (5,7 %).
+- **Sonde** `probe-fed-h6.yml` auf dem GitHub-Läufer: Das Paket ist da (1,4 MB), die Datei heißt seit dem H.6 vom 2026-11-17 **`H6_data.xml`**, groß geschrieben. Die Reihe `M2.M` steht unverändert darin.
+- **Ursache:** `entpacke()` verglich den Dateinamen exakt.
+- **Jetzt:** Vergleich ohne Groß-/Kleinschreibung. Die Fehlermeldung nennt die enthaltenen Dateien.
+- **Wächter:** `check/geldmenge.js` B prüft den Vergleich. Gegenprobe (exakter Vergleich) meldet rot.
+- ⚠ Die Frist in `CLAUDE.md` bleibt: Die Fed stellt die DDP-Pakete am 31.03.2027 ein.
+

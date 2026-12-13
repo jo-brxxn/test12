@@ -64,6 +64,8 @@ fs.readdirSync(path.join(ROOT, 'cal_hist')).filter(f => /^\d{4}\.json$/.test(f))
     }
   }
   if (!/SERIES_NAME="M2\\\.M"/.test(mg) || !mg.includes('datadownload/Output.aspx?rel=H6&filetype=zip')) fail('B', 'USD: Fed-H.6-Paket bzw. Reihe M2.M fehlt');
+  // 2026-12-13: Die Fed benennt Dateien im Paket um (h6_data.xml -> H6_data.xml) - der Name muss ohne Gross-/Kleinschreibung passen
+  { const e0 = mg.indexOf('function entpacke('), e1 = mg.indexOf('\n}\n', e0); if (e0 < 0 || !/fn\.toLowerCase\(\) === String\(name\)\.toLowerCase\(\)/.test(mg.slice(e0, e1))) fail('B', 'entpacke() vergleicht Dateinamen mit Gross-/Kleinschreibung (Fed: H6_data.xml)'); }
   if (!mg.includes("'MCA.MDB.BM'") || !mg.includes('hc50-long-run.xlsx')) fail('B', 'NZD: RBNZ Broad money (MCA.MDB.BM, C50 long run) fehlt');
 }
 // ── C) Zentralbank-Schritt ──

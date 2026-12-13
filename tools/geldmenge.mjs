@@ -63,16 +63,19 @@ function entpacke(buf, name) {
   while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
   if (e < 0) throw new Error('kein ZIP');
   const n = buf.readUInt16LE(e + 10); let o = buf.readUInt32LE(e + 16);
+  const namen = [];
   for (let i = 0; i < n; i++) {
     const meth = buf.readUInt16LE(o + 10), csz = buf.readUInt32LE(o + 20), fl = buf.readUInt16LE(o + 28), xl = buf.readUInt16LE(o + 30), cl = buf.readUInt16LE(o + 32), lo = buf.readUInt32LE(o + 42);
-    const fn = buf.toString('utf8', o + 46, o + 46 + fl);
-    if (fn === name) {
+    const fn = buf.toString('utf8', o + 46, o + 46 + fl); namen.push(fn);
+    // 2026-12-13: Gross-/Kleinschreibung egal - die Fed nennt die Datei seit dem H.6 vom 2026-11-17 "H6_data.xml" (vorher
+    // "h6_data.xml"); der exakte Vergleich warf "nicht im ZIP", USD stand ab 2026-11-23 auf dem Septemberwert.
+    if (fn.toLowerCase() === String(name).toLowerCase()) {
       const start = lo + 30 + buf.readUInt16LE(lo + 26) + buf.readUInt16LE(lo + 28), roh = buf.subarray(start, start + csz);
       return (meth === 8 ? zlib.inflateRawSync(roh) : roh).toString('utf8');
     }
     o += 46 + fl + xl + cl;
   }
-  throw new Error('nicht im ZIP: ' + name);
+  throw new Error('nicht im ZIP: ' + name + ' (enthaelt: ' + namen.join(', ') + ')');
 }
 // Jahresraten aus Bestaenden {YYYY-MM: Zahl}: nur wo BEIDE echten Bestaende da sind
 function jahresraten(lv) {
