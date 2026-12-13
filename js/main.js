@@ -577,6 +577,10 @@ const ICONS={
   // passende icons und mach bei den Sentiment Karten und sonst ueberall
   // verschiedene") - Zuordnung ueber den Titel in kartenIcon().
   thermo:'<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><line x1="11.5" y1="9" x2="11.5" y2="15"/>',
+  // Notes-Karten (Nutzer 2026-12-13: "beim Arbeitsmarkt so ein Arbeiter ... Bei Inflation irgendwas anderes"):
+  // Arbeiter mit Helm (Labour market) und Preisschild (Inflation).
+  worker:'<path d="M6 10.5a6 6 0 0 1 12 0"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="12" y1="4.5" x2="12" y2="7.5"/><path d="M8 11.5a4 4 0 0 0 8 0"/><path d="M4 22v-.5A4.5 4.5 0 0 1 8.5 17h7a4.5 4.5 0 0 1 4.5 4.5v.5"/>',
+  tag:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
   briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   sprout:'<path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7z"/><path d="M12 14c0-3-2-5-6-5.5C6 12 8 14 12 14z"/>',
   percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',

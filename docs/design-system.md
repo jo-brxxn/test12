@@ -630,6 +630,12 @@ Am selben Tag davor gebaut (dunkle Kartenköpfe/Umschalter, `--frame-*`,
 Bild". Der Wächter `check/rahmen.js` bleibt: er prüft weiter jeden Text in
 Kartenkopf und Bedienelement gegen seinen echten Hintergrund.
 
+### Notes-Karten: Symbol statt Farbe (seit 2026-12-13, 913)
+- **Inflation · Labour market · Economic growth** (Fenster, Zeilen der Karte Notes, Zentralbank-Säulen): **keine Akzentfarbe** (`--a-*`) mehr — keine Farbkante oben/links, Säulen-Unterstrich neutral.
+- Stattdessen **Symbol-Kachel `.sym-k`** (Blau → Navy wie `.pg-ic`, weißes Linien-Symbol; `.sym-k-s` = 26 px): Inflation `tag` · Labour market `worker` · Economic growth `trendUp` · General `percent` · Unsorted `folder`.
+- Fenster-Karten zusätzlich blasses Wasserzeichen `.no-wm` (8 %, hinter dem Inhalt).
+- *Warum Kachel statt blau gefärbtem Symbol:* Blau (`--green`) heißt in der App bullish.
+
 ## ⚠️ Badge neben schrumpfbarem Text: immer `flex-wrap` + Mindestbreite
 
 Merksatz aus dem Bugreport 2026-09-05 (Details: `docs/CHANGELOG.md`): eine

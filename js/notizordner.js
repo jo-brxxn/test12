@@ -74,8 +74,12 @@ export function noVereinen(lokal, fremd) {
 const neuId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 // ── Die drei Karten (= feste Aeste) ─────────────────────────────────────────────
-// [Ast-Id, Kartentitel, Name der Makro-Karte (Automatic bias), Akzentfarbe wie Makro-Karte/Zentralbank-Saeule]
-const AESTE = [['b-infl', 'Inflation', 'Inflation', '--a-infl'], ['b-lab', 'Labour market', 'Labour Market', '--a-lab'], ['b-eco', 'Economic growth', 'Economic Growth', '--a-grow']];
+// [Ast-Id, Kartentitel, Name der Makro-Karte (Automatic bias), Akzentfarbe (ungenutzt), Symbol]. Seit 2026-12-13 tragen die Karten keine
+// Farbkante mehr, sondern ein blaues Symbol (Nutzer: "Mach die Farben weg ... Arbeiter ... Linie, die hochgeht ... Zickzack").
+const AESTE = [['b-infl', 'Inflation', 'Inflation', '--a-infl', 'tag'], ['b-lab', 'Labour market', 'Labour Market', '--a-lab', 'worker'], ['b-eco', 'Economic growth', 'Economic Growth', '--a-grow', 'trendUp']];
+// Symbol-Kachel (Muster des Seitenkopfs .pg-ic, klein) + blasses Wasserzeichen in der Karte.
+const symKachel = (ic, gr) => `<span class="sym-k${gr ? ' sym-k-s' : ''}" aria-hidden="true">${H.icn(ic, gr ? 14 : 18)}</span>`;
+const symWz = ic => `<span class="no-wm" aria-hidden="true">${H.icn(ic, 96)}</span>`;
 const AST_KARTE = Object.fromEntries(AESTE.map(a => [a[0], a[2]]));
 const istAst = id => AESTE.some(a => a[0] === id);
 function linkCcy(asset) { if (H.FX.includes(asset)) return asset; if (!H.isNonFx(asset)) return null; const s = H.syms().find(x => x.id === asset); return s ? H.effLinkCcy(s) : null; }
@@ -161,8 +165,8 @@ export function noZurueck(d) {
 export function ordnerKarteHtml(c, pinnedZeilen, pinnedAnzahl) {
   const e = H.escH, o = kartenOrdner(c.id), l = punkte(o, c.id);
   const n = a => l.filter(p => !p.fest && astVon(o, p) === a).length;
-  const zeilen = AESTE.map(([id, ti, , farbe]) => `<button type="button" class="no-kz" style="--c:var(${farbe})" onclick="ordnerAuf('${escJH(c.id)}')" title="Open the ${e(ti)} card">
-      <span class="no-kz-n">${e(ti)}${gespiegelt(o, c.id) ? `<i>linked via ${e(o.ccy)}</i>` : ''}</span><span class="no-kz-c">${n(id)}</span></button>`).join('');
+  const zeilen = AESTE.map(([id, ti, , , ic]) => `<button type="button" class="no-kz" onclick="ordnerAuf('${escJH(c.id)}')" title="Open the ${e(ti)} card">
+      ${symKachel(ic, 1)}<span class="no-kz-n">${e(ti)}${gespiegelt(o, c.id) ? `<i>linked via ${e(o.ccy)}</i>` : ''}</span><span class="no-kz-c">${n(id)}</span></button>`).join('');
   const summe = AESTE.reduce((s, a) => s + n(a[0]), 0);
   return `<div class="ab-ntile ab-auf no-karte" onclick="abKarteAuf(event,()=>ordnerAuf('${escJH(c.id)}'))" title="Open notes">
     <div class="ab-tile-hd">${H.abTileIcon()}<span class="ab-tile-t">Notes</span><span class="ab-tile-s">${pinnedAnzahl + summe}</span>${H.abInfoBtn('Notes', ['<b>Pinned notes</b> | on top · tap one to edit, delete or <i>Move to card</i>', '<b>Cards</b> | Inflation · Labour market · Economic growth, plus the central bank — tap to open', '<b>Linked assets</b> | show the cards of their currency · colours follow <i>Automatic bias</i>'])}</div>
@@ -197,13 +201,13 @@ function zeilenHtml(o, wurzeln, asset, kinder, tiefe, seen) {
   }).join('');
 }
 function kinderVon(l) { const k = {}; l.forEach(p => { if (p.par) (k[p.par] = k[p.par] || []).push(p); }); return k; }
-function karteHtml(o, [id, ti, , farbe], asset) {
+function karteHtml(o, [id, ti, , , ic], asset) {
   const e = H.escH, l = punkte(o, asset).filter(p => !p.fest), kinder = kinderVon(l);
   const eigen = l.filter(p => astVon(o, p) === id);
   const r = gespiegelt(o, asset) ? regelVon(id, asset) : null;
   const letzt = Math.max(0, ...eigen.map(p => p.t || 0));
-  return `<div class="ab-tile th-karte no-k" style="--c:var(${farbe})" data-ast="${id}">
-    <div class="ab-tile-hd"><span class="ab-tile-t">${e(ti)}</span>${r === 'inverse' ? `<span class="no-inv" title="For this asset the card reads inverse: colours are flipped against the ${e(o.ccy)} view">inverse</span>` : ''}<span class="ab-tile-s">${eigen.length}</span></div>
+  return `<div class="ab-tile th-karte no-k" data-ast="${id}">${symWz(ic)}
+    <div class="ab-tile-hd">${symKachel(ic)}<span class="ab-tile-t">${e(ti)}</span>${r === 'inverse' ? `<span class="no-inv" title="For this asset the card reads inverse: colours are flipped against the ${e(o.ccy)} view">inverse</span>` : ''}<span class="ab-tile-s">${eigen.length}</span></div>
     <div class="th-k-l">${zeilenHtml(o, kinder[id] || [], asset, kinder, 0, new Set()) || '<div class="th-leer"><i>No points yet</i></div>'}</div>
     <div class="th-k-f"><button type="button" class="btn th-k-add" onclick="punktNeu('${id}')">${H.icn('plus', 13)}<span>Point</span></button></div>
     ${/* Zeile immer da: sonst sitzt "+ Point" der leeren Karte tiefer als bei den Nachbarn (Regel "nebeneinander = gleiche Mitte") */''}<div class="th-k-u"><span>${letzt ? `Updated ${e(H.datumKurz(tagVon(letzt)))}` : '<i>Nothing yet</i>'}</span></div>
@@ -216,8 +220,8 @@ function unsortiertHtml(o, asset) {
   const a = ohne(o); if (a.w.length) gruppen.push([o, a]);
   eigeneOrdner(asset).forEach(q => { const b = ohne(q); if (b.w.length) gruppen.push([q, b]); });
   if (!gruppen.length) return '';
-  return `<div class="ab-tile th-karte no-k no-unsort" style="--c:var(--t3)">
-    <div class="ab-tile-hd"><span class="ab-tile-t">Unsorted</span><span class="ab-tile-s">${gruppen.reduce((s, g) => s + g[1].l.filter(p => !astVon(g[0], p)).length, 0)}</span></div>
+  return `<div class="ab-tile th-karte no-k no-unsort">${symWz('folder')}
+    <div class="ab-tile-hd">${symKachel('folder')}<span class="ab-tile-t">Unsorted</span><span class="ab-tile-s">${gruppen.reduce((s, g) => s + g[1].l.filter(p => !astVon(g[0], p)).length, 0)}</span></div>
     <div class="no-u-hw"><i>Points without a card</i> · tap one and pick a <b>Card</b></div>
     ${gruppen.map(([q, g]) => `<div class="no-u-g"><span class="no-kp-t">${e(q.name)}</span><div class="th-k-l">${zeilenHtml(q, g.w, asset, g.k, 0, new Set())}</div></div>`).join('')}
   </div>`;

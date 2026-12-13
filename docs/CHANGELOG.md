@@ -24682,3 +24682,9 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
   - Die Spalte im großen Chart (`.gc-spalte`) wird nie gesperrt.
 - **Wächter:** `check/klickscroll.js` C (Finger-Wisch → Seite), Gegenprobe `--gegenprobe-c` meldet rot.
 
+### 2026-12-13 — Notes-Karten: Farben weg, blaue Symbole (913)
+- **Nutzer:** *„diese Farben der 3 Karten gefallen mir nicht. Mach die Farben weg … beim Arbeitsmarkt so ein Arbeiter. Wirtschaftswachstum, so eine Linie, die hochgeht … Zickzack. Bei Inflation irgendwas anderes … in einer schönen blauen Farbe“* (Bild kam nicht an → Annahme: Notes-Karten).
+- Fenster Notes: 4-px-Farbkante weg; Kopf = Symbol-Kachel `.sym-k` + Wasserzeichen. Karte Notes (Asset-Seite): 3-px-Farbkante der Zeilen → kleine Kachel.
+- Zentralbank-Säulen (dieselben Äste, Regel 11): Symbol als Kachel, Unterstrich neutral, Archiv-Zähler ohne Säulenfarbe.
+- Neue Symbole `worker` (Arbeiter mit Helm), `tag` (Preisschild); Wachstum = `trendUp` (Zickzack mit Pfeil).
+

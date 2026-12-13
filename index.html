@@ -2256,11 +2256,23 @@ body.compact-view .rub-summary{display:block}
 .acfg-add{width:auto;min-width:150px;margin:0;height:34px;padding:0 12px;font-weight:600}
 /* ══ Notes der Asset-Seite (seit 861, js/notizordner.js): Karte, Fenster = 3 Karten + Zentralbank ══ */
 .no-karte .no-kl{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.no-kz{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:var(--rs);background:var(--bg2);text-align:left;cursor:pointer;font-family:inherit}
+.no-kz{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bg2);text-align:left;cursor:pointer;font-family:inherit}
 .no-kz-n{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:700;color:var(--t0);display:flex;flex-direction:column}
 .no-kz-n i{font-weight:400;font-size:var(--fs-xs);color:var(--t3)}
 .no-kz-c{font-size:var(--fs-xs);color:var(--t3);font-family:var(--ff-num);flex:none}
-@media (hover:hover){.no-kz:hover{border-color:var(--bd2);border-left-color:var(--c)}}
+@media (hover:hover){.no-kz:hover{border-color:var(--bd2)}}
+/* Symbol-Kachel klein (2026-12-13, Nutzer: "Mach die Farben weg ... Symbole ... in einer schoenen blauen Farbe"):
+   dasselbe Blau -> Navy wie die Kachel im Seitenkopf (.pg-ic), weisses Linien-Symbol. Bewusst Kachel statt
+   blau gefaerbtem Symbol: Blau (--green) ist in der App bullish, eine Flaeche mit Verlauf liest sich nicht als Bias. */
+.sym-k{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;color:#fff;
+ background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.30),transparent 55%),linear-gradient(145deg,#2C64C8 0%,#172A46 70%);
+ box-shadow:0 5px 12px -6px rgba(23,42,70,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.sym-k svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.sym-k.sym-k-s{width:26px;height:26px;border-radius:8px}
+/* Wasserzeichen der Notes-Karten: grosses blasses Symbol unten rechts, hinter dem Inhalt */
+.no-k{position:relative;isolation:isolate;overflow:hidden}
+.no-wm{position:absolute;right:-6px;bottom:6px;width:104px;height:104px;z-index:-1;pointer-events:none;color:#2C64C8;opacity:.08;transform:rotate(-8deg)}
+.no-wm svg{width:100%;height:100%;stroke-width:1.25}
 /* 821: Pinned oben waechst nicht mit, die Karten-Zeilen stehen direkt darunter (keine Luecke) */
 .no-karte>.ab-nt-list{flex:0 0 auto}
 .no-kp{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd2)}
@@ -2278,6 +2290,7 @@ body.compact-view .rub-summary{display:block}
 /* Drei Karten nebeneinander (gleich hoch), Unsorted + Zentralbank ueber die volle Breite */
 .no-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
 .no-k{min-width:0}
+.th-karte.no-k{border-top:1px solid var(--bd)!important}
 .no-k .ab-tile-hd{flex-wrap:nowrap}
 .no-k .th-k-l{flex:1 1 auto}
 .no-k .th-k-f{margin-top:auto}
@@ -7230,15 +7243,15 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
   background:linear-gradient(var(--zb-hell),var(--zb-stein) 40%,var(--zb-stein2) 60%,var(--zb-stein) 100%)}
 .zb-fuss::after{content:"";position:absolute;left:-3px;right:-3px;top:100%;height:8px;border:1px solid var(--zb-kante);border-top:none;
   background:linear-gradient(var(--zb-stein),var(--zb-stein2))}
-.zb-s-hd{display:flex;align-items:center;align-content:flex-start;flex-wrap:wrap;gap:6px;row-gap:4px;padding:0 1px 6px;border-bottom:2px solid var(--zb-a)}
-.zb-s-ic{display:inline-flex;color:var(--zb-a)}
+.zb-s-hd{display:flex;align-items:center;align-content:flex-start;flex-wrap:wrap;gap:6px;row-gap:4px;padding:0 1px 6px;border-bottom:2px solid var(--bd2)}
+.zb-s-ic{margin-right:2px} /* Symbol-Kachel .sym-k (2026-12-13), keine Saeulenfarbe mehr */
 .zb-s-t{font:800 var(--fs-xs)/1.2 var(--ff-text);letter-spacing:.14em;text-transform:uppercase;color:var(--t0)}
 .zb-s-inv{font:italic 600 var(--fs-2xs)/1 var(--ff-text);color:var(--t2);border:1px solid var(--bd2);border-radius:999px;padding:3px 7px;background:var(--card)}
 /* Kopf immer gleich gebaut: Zeile 1 Symbol · Titel · Zaehler rechts, Zeile 2
    der inverse-Chip unter dem Titel (vorher rutschte je nach Breite mal der
    Chip, mal der Zaehler allein in die zweite Zeile) */
 .zb-s-hd:has(.zb-s-inv)::after{content:"";order:2;flex-basis:100%;height:0}
-.zb-s-inv{order:3;margin-left:19px}
+.zb-s-inv{order:3;margin-left:34px}
 .zb-s-n{margin-left:auto;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--card);border:1px solid var(--bd);
   display:inline-flex;align-items:center;justify-content:center;font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t2)}
 /* Saeule = kleine Pinned-notes-Karte: dieselben .ab-nt-Zeilen und derselbe
@@ -9112,11 +9125,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-912 - Kalender-Refresh: Text und Breite bleiben, nur das Symbol dreht; Karten-Listen: Wisch scrollt die Seite"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-913 - Notes-Karten + Zentralbank-Saeulen: Farben weg, blaue Symbol-Kacheln (Preisschild, Arbeiter, Zickzack) + Wasserzeichen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-912</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-913</span>
     </span>
   </div>
   <div class="hdr-r">

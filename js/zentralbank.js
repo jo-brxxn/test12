@@ -54,9 +54,9 @@ const h=x=>escH(x);
 // Jede Saeule = eine Makro-Karte, deren Regel (same/inverse) die
 // Farbe bestimmt. Akzentfarben wie die Makro-Karten selbst (--a-*).
 const ZB_SAEULEN=[
-  {k:'infl',t:'Inflation',rub:'Inflation',a:'--a-infl',ic:'barsUp'},
-  {k:'arb',t:'Labour market',rub:'Labour Market',a:'--a-lab',ic:'briefcase'},
-  {k:'wirt',t:'Economy',rub:'Economic Growth',a:'--a-grow',ic:'chartUp'},
+  {k:'infl',t:'Inflation',rub:'Inflation',a:'--a-infl',ic:'tag'},
+  {k:'arb',t:'Labour market',rub:'Labour Market',a:'--a-lab',ic:'worker'},
+  {k:'wirt',t:'Economy',rub:'Economic Growth',a:'--a-grow',ic:'trendUp'},
   // Vierte Saeule (Nutzer 2026-10-27: "Ergaenz noch eine Saeule mit dem Namen
   // generel"): alles Uebrige der Sitzung - Entscheid, Ausblick, Ton. Regel und
   // Farbe der Zins-Karte (Interest Rates): eine allgemeine Notiz zur Bank
@@ -151,7 +151,7 @@ function zbSaeuleHtml(sym,ccy,s,notizen,lesen,m,inst){
   return`<div class="zb-s" style="--zb-a:var(${s.a})">
     <div class="zb-kap" aria-hidden="true"><span class="zb-vol l">${ZB_SPIRALE}</span><span class="zb-aba"></span><span class="zb-eier"></span><span class="zb-vol r">${ZB_SPIRALE}</span></div>
     <div class="zb-schaft">
-      <div class="zb-s-hd"><span class="zb-s-ic">${icn(s.ic,13)}</span><span class="zb-s-t">${h(s.t)}</span>${dreht?`<span class="zb-s-inv" title="For ${h(sym.name||sym.id)} this pillar reads inverse: the colours are flipped against the ${h(ccy)} view">inverse</span>`:''}<span class="zb-s-n">${notizen.length}</span></div>
+      <div class="zb-s-hd"><span class="sym-k sym-k-s zb-s-ic" aria-hidden="true">${icn(s.ic,14)}</span><span class="zb-s-t">${h(s.t)}</span>${dreht?`<span class="zb-s-inv" title="For ${h(sym.name||sym.id)} this pillar reads inverse: the colours are flipped against the ${h(ccy)} view">inverse</span>`:''}<span class="zb-s-n">${notizen.length}</span></div>
       <div class="zb-inhalt">${zins}${neu}<div class="ab-nt-list zb-liste">${zeilen}</div></div>
     </div>
     <div class="zb-fuss" aria-hidden="true"></div>
@@ -439,7 +439,7 @@ function zbArchivZeichnen(){
     const n=alt.filter(x=>x.cb.m===t);
     const je=ZB_SAEULEN.map(x=>n.filter(y=>y.cb.s===x.k).length);
     return`<button class="zb-a-tag${t===_zbArchivTag?' on':''}" onclick="zbArchivZeig('${escJH(t)}')">
-      <b>${h(fmtDayHdr(t))}</b><span class="zb-a-n">${ZB_SAEULEN.map((x,i)=>`<span style="color:var(${x.a})" title="${h(x.t)}">${je[i]}</span>`).join(' · ')}</span></button>`;
+      <b>${h(fmtDayHdr(t))}</b><span class="zb-a-n">${ZB_SAEULEN.map((x,i)=>`<span title="${h(x.t)}">${je[i]}</span>`).join(' · ')}</span></button>`;
   }).join('');
   const sel=alt.filter(x=>x.cb.m===_zbArchivTag);
   body.innerHTML=`<div class="zb-a">
