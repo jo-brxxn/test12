@@ -1,0 +1,31 @@
+# USD Money Supply: tools/geldmenge.mjs meldet seit 2026-11-23 "nicht im ZIP: h6_data.xml" - die Fed hat das
+# H.6-Paket (Data Download Program) umgebaut. Nutzer 2026-12-13: "erledige beide Punkte" (u. a. USD-Geldmenge
+# reparieren). Dieser Lauf zeigt den neuen Aufbau des Pakets und wo die Reihe M2.M (M2, saisonbereinigt) steht.
+# Schreibt NICHTS in die Daten.
+name: Probe Fed H.6 package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Paket laden und auflisten
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          CODE=$(curl -sL -A "$UA" --max-time 120 -o h6.zip -w "%{http_code} %{content_type} %{size_download}" "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H6&filetype=zip" || echo 000)
+          echo "ZIP :: $CODE"; file h6.zip || true
+          unzip -l h6.zip || true
+          mkdir -p z && (cd z && unzip -o -q ../h6.zip || true)
+          for f in z/*; do echo "=== $f ($(wc -c < "$f") Bytes)"; head -c 400 "$f" | tr '\n' ' ' || true; echo; grep -o 'SERIES_NAME="M2[^"]*"' "$f" | sort -u | head -10 || true; done
+      - name: Andere Formate (CSV) und die H.6-Seite
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          CODE=$(curl -sL -A "$UA" --max-time 120 -o h6.csv -w "%{http_code} %{content_type} %{size_download}" "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H6&series=798e2796917702a5f8423426ba7e6b42&lastobs=&from=01/01/2024&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn" || echo 000)
+          echo "CSV (Paketreihe) :: $CODE"; if [ -s h6.csv ]; then head -n 8 h6.csv | cut -c1-300 || true; fi
+          CODE=$(curl -sL -A "$UA" --max-time 60 -o h6.html -w "%{http_code}" "https://www.federalreserve.gov/releases/h6/current/default.htm" || echo 000)
+          echo "H.6 aktuell :: $CODE"; grep -oiE '(release date|released)[^<]{0,80}' h6.html | head -3 || true
+          grep -oiE 'data download[^<]{0,200}|discontinu[^<]{0,200}' h6.html | head -5 || true
+          CODE=$(curl -sL -A "$UA" --max-time 60 -o dd.html -w "%{http_code}" "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H6" || echo 000)
+          echo "DDP Auswahl :: $CODE"; grep -oiE 'discontinu[^<]{0,240}|no longer[^<]{0,240}|retire[^<]{0,240}' dd.html | head -5 || true
