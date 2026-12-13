@@ -16403,7 +16403,11 @@ async function fetchFF(silent,btnEl){
   // btnEl wird vom Refresh-Button per this übergeben - kein Rückgriff mehr auf
   // das globale event (unter 'use strict' unzuverlässig -> "Button tut nichts").
   const btn=silent?null:(btnEl||null);
-  if(btn){btn.innerHTML=icn('refresh')+' Refreshing…';btn.disabled=true;}
+  // 912 (Nutzer 2026-12-13: "wenn ich auf Refresh druecke ... bewegt sich [die Leiste] komplett nach links ... soll auf
+  // der Stelle bleiben"). Gemessen: "Refreshing…" machte den Knopf 32 px breiter (93 -> 125), die Leiste passte nicht
+  // mehr neben den Seitentitel und brach in eine neue Zeile um (x 410 -> 104). Jetzt bleibt der Text, nur das Symbol
+  // dreht (Muster der COT-Seite, .cot-refresh.spin) - die Breite aendert sich nie.
+  if(btn){btn.classList.add('laedt');btn.setAttribute('aria-busy','true');btn.disabled=true;}
   try{
     const baseEvts=await fetchFFJson();
     // Zusätzlich IMMER beide Wochen live versuchen und über die Basis legen:
@@ -16521,7 +16525,7 @@ async function fetchFF(silent,btnEl){
     if(silent)rerenderBald();else rerender();
     if(!silent)alert('Could not reach Forex Factory.\n\nForex Factory does not offer a public API or API key - this uses an unofficial data feed which can be blocked (e.g. by Cloudflare) for everyone, including all proxy fallbacks tried.\n\nFix: Go to forexfactory.com/calendar and add events manually using the form below. Only takes 1 minute per week.');
   }
-  if(btn){btn.innerHTML=icn('refresh')+' Refresh';btn.disabled=false;}
+  if(btn){btn.classList.remove('laedt');btn.removeAttribute('aria-busy');btn.disabled=false;}
 }
 // Bei jedem Laden/Öffnen der Seite frische Daten von Forex Factory (+
 // FXStreet/Trading-Economics-Fallbacks via ff_calendar.json) abrufen,

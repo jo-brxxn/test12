@@ -365,9 +365,16 @@ function pkUmfeld(id,d0,d1){
 }
 // Event-Liste der Price-Karte scrollt erst nach einem Tipp (762, Nutzer 2026-11-18: "mach das man
 // erst auf die Events klicken muss bevor man sie scrollen kann"); Tipp daneben sperrt wieder.
+// 912 (Nutzer 2026-12-13: "wenn ich ... nur scrollen will ... und das auf der Karte tue, geschieht gar nichts"):
+// freigeschaltet wird erst beim KLICK (Tipp ohne Bewegung) wie bei allen Karten-Listen (773, KS_SEL) - vorher schon bei
+// pointerdown, ein Wisch auf der Liste gehoerte dann der Liste statt der Seite. Die Spalte im grossen Chart (.gc-spalte)
+// scrollt immer und wird nie gesperrt.
 document.addEventListener('pointerdown',e=>{
   const col=e.target&&e.target.closest?e.target.closest('.pk-col'):null;
-  document.querySelectorAll('.pk-col.pk-scroll').forEach(c=>{if(c!==col)c.classList.remove('pk-scroll');});
+  document.querySelectorAll('.pk-col.pk-scroll:not(.gc-spalte)').forEach(c=>{if(c!==col)c.classList.remove('pk-scroll');});
+},true);
+document.addEventListener('click',e=>{
+  const col=e.target&&e.target.closest?e.target.closest('.pk-col'):null;
   if(col)col.classList.add('pk-scroll');
 },true);
 function pkModusSetzen(m){pkModus=m==='moves'?'moves':'next';pkSel=null;pkHover=null;pkMarkiere();pkSpalteNeu();}

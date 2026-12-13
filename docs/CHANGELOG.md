@@ -24667,3 +24667,18 @@ Nutzer: *„Ja genau, erledige beide Punkte“* (EUR und GBP Retail Sales auf y/
 - **Wächter:** `check/geldmenge.js` B prüft den Vergleich. Gegenprobe (exakter Vergleich) meldet rot.
 - ⚠ Die Frist in `CLAUDE.md` bleibt: Die Fed stellt die DDP-Pakete am 31.03.2027 ein.
 
+## 2026-12-13 — Kalender-Refresh bleibt stehen; Wisch auf Karten-Listen scrollt die Seite (VERSION-CHECK-912)
+
+Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komplett nach links … wandert das wieder nach rechts … soll auf der Stelle bleiben“* und *„eine Karte …, in der man Inhalt scrollen kann, aktiviert die Scrollfunktion sich erst, wenn man einmal drauf tippt. Wenn ich allerdings jetzt nur scrollen will … auf der Karte …, geschieht gar nichts.“*
+
+- **Refresh:**
+  - Gemessen (1194 px): Während des Ladens wurde der Knopf durch „Refreshing…“ 32 px breiter (93 → 125). Die Leiste passte nicht mehr neben den Seitentitel und brach um (alle Knöpfe x 410 → 104, danach zurück).
+  - Jetzt bleibt der Text, nur das Symbol dreht (`.btn.laedt`, Muster `.cot-refresh.spin`). Vorher, während und nachher identisch.
+  - Fehlerklasse: Kein anderer Knopf wechselt beim Laden den Text.
+- **Wisch:**
+  - Gemessen (Touch, 1180 px): Wisch auf Key events / Next up / Notes → Seite 327→327, 78→78, 1133→1133.
+  - Ursachen: `*{overscroll-behavior:none}` gilt auch für die gesperrten Listen (`overflow:hidden`) und hielt den Wisch fest. Next up (`.pk-col`) schaltete schon bei `pointerdown` frei statt beim Tipp.
+  - Jetzt gesperrt = `overscroll-behavior:auto` (Weitergabe an die Seite), Freischalten von Next up erst beim Klick. Danach 327→580, 78→319, 405→659.
+  - Die Spalte im großen Chart (`.gc-spalte`) wird nie gesperrt.
+- **Wächter:** `check/klickscroll.js` C (Finger-Wisch → Seite), Gegenprobe `--gegenprobe-c` meldet rot.
+

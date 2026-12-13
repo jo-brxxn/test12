@@ -8,11 +8,16 @@
 //     Form (overflow-y auto/scroll + scrollHeight > clientHeight), neue Listen fallen also automatisch auf
 //  B) Key events: Rad ohne Klick scrollt die Seite, nicht die Liste; Klick schaltet frei OHNE die Zeile
 //     zu oeffnen (Zeilen sind Links); danach scrollt das Rad die Liste; Klick daneben sperrt wieder
+//  C) (912) FINGER: Wisch auf einer gesperrten Liste (Key events, Next up der Price-Karte) scrollt die SEITE - vorher
+//     blieb sie stehen (*{overscroll-behavior:none} hielt den Wisch in der Liste fest; Next up schaltete schon bei
+//     pointerdown frei). Nutzer 2026-12-13: "wenn ich ... nur scrollen will ... und das auf der Karte tue, geschieht gar nichts"
 // --gegenprobe: die Sperr-Regel aus dem CSS entfernt -> A und B rot.
+// --gegenprobe-c: Weitergabe-Regel (overscroll-behavior:auto) entfernt -> C rot.
 const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
-const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
+const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'), GPC = process.argv.includes('--gegenprobe-c');
+const WEITER = '.pk-col:not(.pk-scroll) .pk-list{overscroll-behavior:auto!important}';
 const REGEL = ':not(.ks-an){overflow-y:hidden!important}';
 (async () => {
   const F = [];
@@ -76,7 +81,32 @@ const REGEL = ':not(.ks-an){overflow-y:hidden!important}';
     err.forEach(e => F.push(o + ' JS-Fehler: ' + e));
     await ctx.close();
   }
+  // C
+  { const ctx = await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
+    if (GPC) await ctx.route(/\/index\.html/, r => r.fulfill({ status: 200, contentType: 'text/html', body: require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').replace(WEITER, '.pk-col:not(.pk-scroll) .pk-list{}') }));
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('fxpro_help_seen', '1'); localStorage.setItem('fxpro_intro_anim_enabled', '0'); } catch (e) { } });
+    await p.goto('http://127.0.0.1:' + PORT + '/index.html'); await wartenBisDatenDa(p); await p.waitForTimeout(3000);
+    await p.evaluate(() => ['introOv', 'lockScreen'].forEach(x => { const e = document.getElementById(x); if (e) e.remove(); }));
+    const cdp = await ctx.newCDPSession(p);
+    const wisch = async (oeffnen, sel, seite) => {
+      await p.evaluate(oeffnen); await p.waitForTimeout(1500);
+      const r = await p.evaluate(([sel, seite]) => { const e = [...document.querySelectorAll(sel)].find(x => x.offsetParent); if (!e) return null; e.scrollIntoView({ block: 'center' }); const q = e.getBoundingClientRect(), s = [...document.querySelectorAll(seite)].find(x => x.offsetParent); return { x: q.left + q.width / 2, y: q.top + q.height / 2, vor: s.scrollTop }; }, [sel, seite]);
+      if (!r) return null;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x, y: r.y }] });
+      for (let i = 1; i <= 10; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: r.x, y: r.y - i * 20 }] }); await p.waitForTimeout(16); }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(600);
+      const nach = await p.evaluate(seite => [...document.querySelectorAll(seite)].find(x => x.offsetParent).scrollTop, seite);
+      return { vor: Math.round(r.vor), nach: Math.round(nach) };
+    };
+    for (const [name, oeffnen, sel, seite] of [['Key events', () => selectTab('dash'), '.db-ev-list', '#pgDash'], ['Next up', () => gotoSym('EUR'), '.ab-ptile.pk .pk-list', '.detail']]) {
+      const m = await wisch(oeffnen, sel, seite);
+      if (!m) F.push(`C: ${name} nicht gefunden`);
+      else if (!(m.nach > m.vor + 40)) F.push(`C: Wisch auf ${name} scrollt die Seite nicht (${m.vor} -> ${m.nach})`);
+    }
+    await ctx.close(); }
   await b.close();
+  if (GPC) { const ok = F.some(f => /^C: Wisch auf Next up/.test(f)); console.log(ok ? 'klickscroll --gegenprobe-c: ok (ohne Weitergabe rot)' : 'klickscroll --gegenprobe-c: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (GP) { const ok = F.some(f => / A: /.test(f)) && F.some(f => / B: Rad ohne Klick scrollt die Liste/.test(f)); console.log(ok ? 'klickscroll --gegenprobe: ok (ohne Sperre A und B rot)' : 'klickscroll --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('klickscroll: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
   console.log('klickscroll: ok (keine Karte scrollt ohne Klick auf 19 Seiten, Key events: Rad -> Seite, Klick schaltet frei ohne zu oeffnen, daneben sperrt; 1920/390 px)');

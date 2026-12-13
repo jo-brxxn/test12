@@ -3868,6 +3868,8 @@ body.data-voll #pgData{position:fixed;left:0;right:0;bottom:0;top:56px;z-index:1
 .cot-refresh:disabled{opacity:.6;cursor:default}
 .cot-refresh-ic{display:inline-block;font-size:var(--fs-md);line-height:1}
 .cot-refresh.spin .cot-refresh-ic{animation:cotSpin .7s linear infinite}
+/* 912: Laden = Symbol dreht, Text und Breite bleiben (Kalender-Refresh brach sonst die Kopfzeile um) */
+.btn.laedt svg{animation:cotSpin .7s linear infinite}.btn.laedt:disabled{opacity:1;cursor:progress}
 @keyframes cotSpin{to{transform:rotate(360deg)}}
 /* COT single Filter button + grouped pop-up list */
 /* ⚠ Bugreport 2026-09-06 (Screenshot, COT Report): der Refresh-Button sass
@@ -8891,6 +8893,12 @@ button.gp-nz:hover{border-color:var(--bd2)}
    Seite; Verlauf unten nur, wenn wirklich mehr da ist (.ks-mehr, ksMarkieren). Fenster (.ov) bleiben
    frei scrollbar. ⚠ Liste = KS_SEL in js/main.js; check/klickscroll.js findet neue Listen an der FORM. */
 #pageArea :is(.db-ev-list,.nb-list,.mv-list,.hl-list,.cal-scroll,.gp2-l,.abc-day-list,.ab-nt-list,.aqn-list,.histp,.calp):not(.ov *):not(.ks-an){overflow-y:hidden!important}
+/* 912 (Nutzer 2026-12-13: "wenn ich ... nur scrollen will ... auf der Karte ... geschieht gar nichts"). Gemessen (Touch,
+   1180 px): Wisch auf Key events / Next up / Notes -> Seite 327->327, 78->78, 1133->1133. Ursache: *{overscroll-behavior:none}
+   gilt auch fuer die GESPERRTEN Listen (overflow hidden) und verhindert, dass der Wisch an die Seite weitergeht.
+   Gesperrt = an die Seite weitergeben; freigeschaltet (.ks-an/.pk-scroll) wieder none (kein Gummiband). */
+#pageArea :is(.db-ev-list,.nb-list,.mv-list,.hl-list,.cal-scroll,.gp2-l,.abc-day-list,.ab-nt-list,.aqn-list,.histp,.calp):not(.ov *):not(.ks-an),
+.pk-col:not(.pk-scroll),.pk-col:not(.pk-scroll) .pk-list{overscroll-behavior:auto!important}
 #pageArea :is(.db-ev-list,.nb-list,.mv-list,.hl-list,.cal-scroll,.gp2-l,.abc-day-list,.ab-nt-list,.aqn-list,.histp,.calp).ks-mehr:not(.ov *):not(.ks-an){cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
 .ab-scoreline .ab-scoreline-go{margin-left:auto}
 .ab-scoreline .ab-scoreline-go .ab-goto{margin:0;padding:0}
@@ -9104,11 +9112,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-911 - Retail Sales EUR/GBP: Jahresrate statt Monatsrate, Score-Modell 53"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-912 - Kalender-Refresh: Text und Breite bleiben, nur das Symbol dreht; Karten-Listen: Wisch scrollt die Seite"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-911</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-912</span>
     </span>
   </div>
   <div class="hdr-r">
