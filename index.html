@@ -8006,7 +8006,9 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 .cal-alert-btn::after{top:-10.5px!important;bottom:-10.5px!important}
 /* Handy: Zeitraum-Leiste der Asset-Seite brach auf 2 Zeilen (gemessen 390 px: 252 px gebraucht,
    238 da) -> 64 px hoch neben der 34-px-Schere. Knopf-Innenabstand schmal 5 statt 7 px. */
-@media (max-width:480px){.ab-rgs .zp>.ab-rg{padding-left:5px;padding-right:5px}}
+/* 2026-12-13 gemessen bei 390 px: mit 5 px brauchte 3M..MAX 227 px, neben der Schere bleiben 220 -> Pille zweizeilig
+   (64 statt 34 px, check/symmetrie B). 3 px Polster + 1 px Abstand, Mindestbreite 28 bleibt. */
+@media (max-width:480px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{padding-left:3px;padding-right:3px;min-width:28px}}
 /* <= 380 px (gemessen 360: 220 px gebraucht, 208 da - Mindestbreite 28 je Knopf): 26 px + 1 px Abstand. */
 @media (max-width:380px){.ab-rgs .zp{gap:1px}.ab-rgs .zp>.ab-rg{min-width:26px;padding-left:3px;padding-right:3px}}
 .chart-leiste-l .tr-sws{margin:0;gap:4px;flex-wrap:nowrap}
@@ -9125,11 +9127,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-913 - Notes-Karten + Zentralbank-Saeulen: Farben weg, blaue Symbol-Kacheln (Preisschild, Arbeiter, Zickzack) + Wasserzeichen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-914 - Price-Karte Handy: Zeit-Pille wieder einzeilig (3 px Polster, 1 px Abstand)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-913</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-914</span>
     </span>
   </div>
   <div class="hdr-r">

@@ -24688,3 +24688,8 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - Zentralbank-Säulen (dieselben Äste, Regel 11): Symbol als Kachel, Unterstrich neutral, Archiv-Zähler ohne Säulenfarbe.
 - Neue Symbole `worker` (Arbeiter mit Helm), `tag` (Preisschild); Wachstum = `trendUp` (Zickzack mit Pfeil).
 
+
+### 2026-12-13 — Price-Karte Handy: Zeit-Pille zweizeilig (914)
+- **Gefunden von** `check/symmetrie` B nach 913: bei 390 px Schere 34 px neben Pille 64 px.
+- **Gemessen:** 3M…MAX brauchte 227 px (5 px Polster, 2 px Abstand), neben der Schere 220 px frei → Umbruch.
+- **Fix:** ≤480 px 3 px Polster + 1 px Abstand, Mindestbreite 28 bleibt → 214×34 px, einzeilig.
