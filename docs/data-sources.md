@@ -1104,3 +1104,9 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - **y/y vorhanden** (nicht eingebaut, Nutzer: *„Nicht einbauen“*): EUR, GBP, AUD, NZD, CHF mit Prognose · CAD „GDP YoY“ ohne · USD nur „YoY Adv“ (2 Termine, ohne) · JPY keine.
 
 - **Push-Konflikt im Daten-Workflow (857):** eine Nicht-Workflow-Änderung auf `main` (Reparatur, Code) gewinnt den Konflikt, sonst die Fassung des Laufs. Grund: 05.12. hat ein älterer Lauf die Kurs-Reparatur 856 zurückgeschrieben. Wächter `check/sitzungstag.js` E.
+
+## Retail Sales: Zeitraum je Währung (Stand 2026-12-13)
+
+- **y/y:** CHF (nur y/y vorhanden), **EUR und GBP** (seit 2026-12-13; Jahresrate mit Prognose).
+- **m/m:** USD, CAD, NZD (Card Spending). Der Jahreswert hat dort keine Prognose (USD 2/122, CAD 0/122).
+

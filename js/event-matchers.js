@@ -52,6 +52,9 @@ function RETAIL_SALES_MATCHER(name,ccy){
   if(!/retail sales/.test(n))return false;
   if(/core|inventories|ex auto|control|\bex[\s-]|ex fuel/.test(n))return false;
   if(ccy==='CHF')return true;
+  // 2026-12-13 (Nutzer: Retail Sales EUR/GBP auf Year-over-Year "Ja genau, erledige"): Eurozone und UK nur die
+  // Jahresrate des Gesamtwerts - "Retail Sales YoY" (TV) / "Retail Sales y/y" (FF); nicht German/Spanish/BRC/ex Fuel.
+  if(ccy==='EUR'||ccy==='GBP')return /^retail sales (yoy|y\/y)$/.test(n.trim());
   return !/y\/y|yoy/.test(n);
 }
 const IND_EVENT_MATCHERS={

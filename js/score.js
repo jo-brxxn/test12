@@ -2097,7 +2097,9 @@ function symScoreCmp(sym){
 // weg), Eisenerz neu FAI 0,5 + New Loans 0,5 + NBS PMI 0,5, NZD neu New Loans 0,25 + Retail Sales 0,25. AUD/Silber gleich.
 // 51 -> 52 (2026-12-12, Nutzer: GBP Money Supply "Year-over-Year-Wert ... tausch den aus"): GBP M4 jetzt Jahresrate
 // der BoE (LPMVQJW, tools/geldmenge.mjs) statt TV "M4 Money Supply MoM". Regel unveraendert (Actual vs Fc/Prev).
-const SCORE_MODEL_VERSION=52;
+// 52 -> 53 (2026-12-13, Nutzer: Retail Sales EUR/GBP "Year-over-Year"): EUR und GBP Retail Sales jetzt Jahresrate
+// ("Retail Sales YoY", mit Prognose) statt m/m. Regel unveraendert (Actual vs Fc/Prev).
+const SCORE_MODEL_VERSION=53;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.

@@ -1397,7 +1397,8 @@ jobs:
           # 2026-12-06: Fenster kamen auf 2000 Events gekappt an (Ende fehlte), die Bereinigung loeschte daraus 327
           # echte Punkte - jetzt mit Folgeseiten (tools/tv-fenster.mjs), Tiefen-Historie einmal vollstaendig neu.
           # 2026-12-11: China Fixed Asset Investment (Eisenerz/Kupfer) neu - Tiefen-Historie einmal neu.
-          export HIST_REGELN=2026-12-11
+          # 2026-12-13: Retail Sales EUR/GBP y/y statt m/m - Tiefen-Historie einmal neu.
+          export HIST_REGELN=2026-12-13
           CHUNKS_DONE=$(node -e '
             const T=+process.env.TARGET_CHUNKS||84;
             try{const d=JSON.parse(require("fs").readFileSync("ind_data.json","utf8"));console.log(d._histRegeln!==process.env.HIST_REGELN?5:Math.max(5,Math.min(T,+d._histChunksFetched||5)));}catch(e){console.log(5);}
@@ -1572,8 +1573,11 @@ jobs:
               // Control Group MoM" (15.10.: 0,1 % statt Headline 0,8 %) und
               // CAD "Retail Sales MoM Prel" (StatCans Vorabschaetzung des
               // FOLGEmonats, ohne Prognose; Headline ist "... Final").
-              {ind:"Retail Sales",period:"m/m",test:(t,c)=>c!=="CHF"&&c!=="NZD"&&/retail sales/.test(t)&&!/core|\bex[\s-]|ex fuel|yoy|y\/y|control/.test(t)&&!(c==="CAD"&&/\bprel\b/.test(t))},
+              {ind:"Retail Sales",period:"m/m",test:(t,c)=>c!=="CHF"&&c!=="NZD"&&c!=="EUR"&&c!=="GBP"&&/retail sales/.test(t)&&!/core|\bex[\s-]|ex fuel|yoy|y\/y|control/.test(t)&&!(c==="CAD"&&/\bprel\b/.test(t))},
               {ind:"Retail Sales",period:"y/y",test:(t,c)=>c==="CHF"&&/retail sales/.test(t)&&!/core|\bex[\s-]|ex fuel/.test(t)},
+              // 2026-12-13 (Nutzer: EUR/GBP auf Year-over-Year): nur der Gesamtwert "Retail Sales YoY" (Eurozone bzw. UK),
+              // gemessen cal_hist: EUR 123 Termine/118 mit Prognose, GBP 122/121. Nicht German/Spanish/BRC/ex Fuel.
+              {ind:"Retail Sales",period:"y/y",test:(t,c)=>(c==="EUR"||c==="GBP")&&/^retail sales (yoy|y\/y)$/.test(t)},
               // NZD: TradingView fuehrt keine "Retail Sales m/m"-Reihe (nur
               // q/q und y/y bei den Stats-NZ-Quartalszahlen) - stattdessen
               // dieselbe monatliche "Electronic Card Retail Sales"-Reihe

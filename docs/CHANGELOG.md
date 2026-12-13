@@ -24649,3 +24649,12 @@ Nutzer: *„Beim britischen Pfund ist der Money Supply Indikator ein Month-over-
 - **Nebenbefund (nicht Teil dieser Änderung):** `[mg] USD: nicht im ZIP: h6_data.xml`. Die Fed hat das H.6-Paket umgebaut, die USD-Geldmenge steht seit 2026-11-23 auf Stand September (5,7 %).
 - `check/geldmenge.js`: GBP-Quelle Pflicht, „M4 Money Supply MoM“ darf nicht mehr als Money Supply gelesen werden.
 
+## 2026-12-13 — Retail Sales EUR/GBP: Jahresrate statt Monatsrate (Score-Modell 53)
+
+Nutzer: *„Ja genau, erledige beide Punkte“* (EUR und GBP Retail Sales auf y/y; dazu die USD-Geldmenge reparieren).
+
+- **Gemessen** (`cal_hist`): EUR „Retail Sales YoY“ 123 Termine, 118 mit Prognose; GBP 122/121.
+  - USD (2 Prognosen), CAD (0), USD Industrial Production (1) und NZD Card Spending bleiben m/m: ohne Prognose ist y/y kein Beat/Miss.
+- **Workflow-RULE:** EUR/GBP nur der Gesamtwert `^retail sales (yoy|y/y)$`, nicht German/Spanish/BRC/ex Fuel. Die m/m-Regel nimmt EUR/GBP aus. `HIST_REGELN` 2026-12-13.
+- **`RETAIL_SALES_MATCHER`** (Kalender/Impact) entsprechend. Die App benennt die Zeile über `f.period` selbst um (`Retail Sales y/y`).
+
