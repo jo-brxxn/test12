@@ -12671,7 +12671,7 @@ function assetPreisKarteHtml(c){
     </div>
     ${/* 762 (Nutzer 2026-11-18): "Go to Trends" in die Zeile darueber (Trend score), spart eine Zeile */''}
     ${/* 825: "unten rechts Open Preischart" -> grosses Fenster (js/grosschart.js) */''}
-    ${(()=>{const og=`<div class="ab-goto gc-open"><button class="ab-goto-b" onclick="gcAuf('${escJH(c.id)}')" title="Open the price chart large: zoom, pan, crosshair, your marks">Open chart ⤢</button></div>`;
+    ${(()=>{const og=`<div class="ab-goto gc-open"><button class="ab-goto-b" data-aktion="chart" onclick="gcAuf('${escJH(c.id)}')" title="Open the price chart large: zoom, pan, crosshair, your marks">Open chart ⤢</button></div>`;
       return YIELD_CCY[c.id]?`<div class="gc-open-z">${abGoToHtml('trends')}${og}</div>`:abTrendScoreZeile(c,`<div class="gc-open-z">${abGoToHtml('trends')}${og}</div>`);})()}
   </div>`;
 }

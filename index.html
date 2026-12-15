@@ -2211,7 +2211,8 @@ body.compact-view .rub-summary{display:block}
    0 px breit, belegt aber zwei Zwischenraeume (gemessen 2026-11-06, 390 px:
    rechte Knopfgruppe bis x 396, Seite 396 > 390). Engere Abstaende statt
    etwas wegzulassen. */
-@media(max-width:420px){.hdr{gap:4px}.hdr .btn{padding:7px 7px}.hdr-r{gap:3px}}
+@media(max-width:480px){.hdr{padding-left:6px;padding-right:6px}.logo{font-size:20px;gap:6px}}
+@media(max-width:420px){.hdr{gap:2px}.hdr .btn{padding:7px 7px}.hdr-r{gap:2px}}   /* 919: seit dem Hintergrund-Knopf (888) 10 px zu breit bei 390 px (check/layout) - Logo 20 px, Abstand 6 */
 @media(max-width:374px){.logo{font-size:18px}}   /* 360 px: noch 6 px zu breit - Logo etwas kleiner, nichts weggelassen */
 /* Today's-Movers-Dashboard-Karte */
 .mover-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bg2);margin-bottom:6px;cursor:pointer;transition:border-color .12s}
@@ -9128,11 +9129,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-919 - JPY Services Inflation aus BoJ SPPI; veraltete Zeilen neutral, OUT OF DATE in der Zelle"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-920 - Handy-Kopfzeile ohne Querscrollen (360-430 px); Price-Karte: Open chart = Aktion"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-919</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-920</span>
     </span>
   </div>
   <div class="hdr-r">

@@ -273,13 +273,15 @@ const MIN_SCHATTEN_LAGEN = 3;
       const kr = k.getBoundingClientRect();
       if (kr.height < 40) return;                 // eingeklappt
       raus.karten++;
-      const kn = k.querySelectorAll(':scope > .ab-goto > .ab-goto-b, :scope .ab-goto > .ab-goto-b');
+      // data-aktion (919): Aktions-Knopf im Go-to-Stil (Price: "Open chart"), kein Verweis auf eine Kategorie
+      const kn = k.querySelectorAll(':scope > .ab-goto > .ab-goto-b:not([data-aktion]), :scope .ab-goto > .ab-goto-b:not([data-aktion])');
       const name = (k.querySelector('.ab-tile-t,.rub-inp') || {});
       const titel = (name.value || name.textContent || s2).toString().slice(0, 24);
       if (kn.length !== 1) { raus.ohne.push(`${titel} (${s2}): ${kn.length} Go-to-Knoepfe`); return; }
       const b2 = kn[0].getBoundingClientRect();
       const untenAbstand = Math.round(kr.bottom - b2.bottom);
-      const rechtsAbstand = Math.round(kr.right - b2.right);
+      // Rechter Rand der GRUPPE: ein Aktions-Knopf (data-aktion) darf rechts neben dem Go-to stehen (Price, 919)
+      const rechtsAbstand = Math.round(kr.right - Math.max(b2.right, ...[...k.querySelectorAll('.ab-goto > .ab-goto-b')].map(x => x.getBoundingClientRect().right)));
       // Unten rechts heisst: in der unteren und in der rechten Haelfte.
       if (untenAbstand < 2 || untenAbstand > 28 || rechtsAbstand < 2 || rechtsAbstand > 30)
         raus.schief.push(`${titel}: ${untenAbstand}px vom Kartenboden, ${rechtsAbstand}px vom rechten Rand`);
