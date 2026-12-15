@@ -24699,3 +24699,8 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Nutzer:** *„ersetzt Öl … beim CAD … durch diesen BCPI … gleiche Gewicht … Terms of Trade auf jeden Fall auch bei JPY rein. Und AUD“*.
 - Sonde `probe-handel.yml`: BoC Valet `M.BCPI` 659 Monate (11/2026 692,02, −5,3 % m/m), RBA H1 `GOPITT` 272 Quartale, BoJ `pr01_m_1` Export/Import (Yen) ab 1960.
 - Neu `tools/handel.mjs` + Workflow-Schritt. CAD-Ölkorb raus (`ROHSTOFF_KORB`), BCPI-Zeile als Nulllinie (halbes Gewicht). `check/regeln.js` C: CAD ohne Öl, mit BCPI.
+
+### 2026-12-15 — EUR GDP + Retail Sales EUR/GBP zurück im Score · Vote Split „display only“ (917, Modell 55)
+- **Nutzer:** *„bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls … Vote Split bei GBP. Bleibt nur Anzeige, aber wenn man den ausklappt, dann steht da nur Anzeige. In klein.“*
+- `M28_NUR_ANZEIGE` nur noch `_alle: PCE, ZEW`. `check/scorenachrechnung.js` (`M28A`) und `check/nuranzeige.js` (OFFEN) nachgezogen.
+- Aufgeklappte Makro-Zeile: `nurAnzHw` = kursiv *„display only, not in the score“* bei jeder SCORE_ZERO-/M28-Zeile (beide Zweige: Feed-Event und Research). Gemessen GBP MPC Vote Split: „As of: November 5, 26 · *display only, not in the score*“, keine JS-Fehler.

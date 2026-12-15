@@ -102,7 +102,7 @@ const init = () => { try { localStorage.setItem('fxpro_help_seen', '1'); localSt
  // Modell 28 (2026-10-25), nur die acht Waehrungen - hier UNABHAENGIG nachgebaut:
  // Nur-Anzeige-Zeilen 0, PPI/Core PPI/Erstantraege halbes Gewicht, Bloecke gedeckelt.
  // 10Y zaehlt seit Modell 39 wieder
- const M28A={_:['PCE','ZEW Economic Sentiment'],EUR:['GDP Growth QoQ','Retail Sales'],GBP:['Retail Sales']};
+ const M28A={_:['PCE','ZEW Economic Sentiment']};   // Modell 55: EUR GDP, Retail Sales EUR/GBP zaehlen wieder
  const m28a=(bn,sid)=>FX.includes(sid)&&(M28A._.includes(bn)||(M28A[sid]||[]).includes(bn));
  const M28M={'PPI':0.5,'Core PPI':0.5,'Unemployment Claims':0.5};
  const M28D=[[['2Y Bond Yield','2Y Yield Gap (20d)'],1.25],[['NFP / Employment Change','Unemployment Rate'],1],[['Consumer Confidence'],0.5]];

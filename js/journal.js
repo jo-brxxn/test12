@@ -113,6 +113,7 @@ const JR_MODELL_NOTIZ={
   52:'GBP Money Supply: M4 annual growth from the Bank of England (series LPMVQJW, history from 2007) instead of the monthly change from the calendar; same rule (vs forecast, else vs previous)',
   53:'Retail Sales EUR and GBP: year-on-year rate ("Retail Sales YoY", with forecast) instead of month-on-month; same rule (beat/miss vs forecast)',
   54:'CAD: the Crude Oil (EMA20) row is replaced by the BoC Commodity Price Index (BCPI, month-on-month; above 0 % = bullish, below = bearish, half weight = the old oil row\'s maximum). New Terms of Trade rows for AUD (RBA, quarterly) and JPY (BoJ export ÷ import prices, monthly), scored like other rows without forecast',
+  55:'EUR GDP Growth QoQ and EUR + GBP Retail Sales YoY count in the score again (they were display-only since model 28). GBP MPC Vote Split stays display-only',
   34:'new asset SOL (Solana), scored like BTC (crypto group: mirrored macro cards, own COT, seasonality and Crypto Fear & Greed); existing scores unchanged',
   33:'new assets Copper (scored like Silver) and Natural Gas (like WTI Oil, with its own row Gas Storage: weekly EIA natural gas storage, half weight, a draw is bullish); existing scores unchanged',
   30:'new row OIL Oil Inventories (weekly EIA crude stocks, half weight, a draw is bullish); GBP MPC Vote Split (hike-cut-hold) is shown only and counts 0',

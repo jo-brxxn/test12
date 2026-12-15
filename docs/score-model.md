@@ -1018,9 +1018,15 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 - **Nicht getestet** (Nutzer-Entscheid, Aufnahme ohne Messung wie Modell 29).
 - Country Profile zeigt Öl weiter als Kurve (nur Anzeige, kein Score).
 
+## Modell 55 (2026-12-15, VERSION-CHECK-917): EUR GDP + Retail Sales EUR/GBP zählen wieder
+- **Nutzer:** *„bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls“*.
+- Aus `M28_NUR_ANZEIGE` entfernt: EUR `GDP Growth QoQ`, EUR + GBP `Retail Sales` (YoY seit Modell 53). Regel wie jede Zeile mit Prognose.
+- **MPC Vote Split bleibt nur Anzeige** (Nutzer-Entscheid) — aufgeklappt steht klein *„display only, not in the score“* (`nurAnzHw`, main.js; gilt für jede SCORE_ZERO-/M28-Zeile).
+
 ## ⚠ Regel: Normalansicht der Makro-Karten = nur Zeilen im Score (Nutzer-Regel 2026-12-15)
 - **Nutzer:** *„auf der normalen Ansicht, wo die weniger stehen, [sollen] alle Indikatoren davon auch im Score wirklich drin sein“*. Die Detailansicht (Schalter *Data*) darf mehr zeigen.
 - **Keine neue Zeile** über `SCORE_ZERO` oder `M28_NUR_ANZEIGE` (fest „nur Anzeige“). Entweder sie zählt, oder sie steht nur auf der Data-Seite.
-- **Offen bei Einführung** (gemessen 2026-12-15, 43 Assets, Entscheid des Nutzers steht aus): USD PCE · EUR GDP Growth QoQ, Retail Sales, ZEW · GBP Retail Sales, MPC Vote Split (+ GBYIELD) · COT Net Bullish/Bearish Positioning (20 Assets).
+- **Offen bei Einführung** (gemessen 2026-12-15, 43 Assets): USD PCE · EUR GDP Growth QoQ, Retail Sales, ZEW · GBP Retail Sales, MPC Vote Split (+ GBYIELD) · COT Net Bullish/Bearish Positioning (20 Assets).
+  - Modell 55: EUR GDP + Retail EUR/GBP zählen wieder. **Ausnahme mit Nutzer-Entscheid:** MPC Vote Split (aufgeklappt „display only“). Offen: PCE, ZEW, COT net.
 - **Vorübergehend 0 wegen Altersgrenze** (Datenproblem, kein Regelbruch): CHF Employment (Stand 06/2026), CHF Wages (04/2026), JPY Services Inflation (02/2026).
 - Wächter: `check/nuranzeige.js` (statisch, Gegenprobe `--gegenprobe`).

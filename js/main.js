@@ -12799,6 +12799,10 @@ function indZeilenWerte(ind,rub){
   // IN der Quellenzeile statt absolut darueber.
   const erkl=indErklVorhanden(rub,ind)?`<button class="info-b ind-erkl-i" onclick="event.stopPropagation();openIndErkl('${escJH(ind.id)}')" title="What this indicator is and how it moves the score" aria-label="Explanation of ${escH(indName(ind))}">i</button>`:'';
   let actTxt='–',actCls='',fcTxt='–',prevTxt='–',prevCls='',detailBody='';
+  // Nutzer 2026-12-15 (MPC Vote Split): "Bleibt nur Anzeige, aber wenn man den ausklappt, dann steht da nur Anzeige. In klein."
+  // Derselbe Hinweis wie in der Sectors-Karte (Regel 11), fuer jede feste Nur-Anzeige-Zeile.
+  const nurAnzB=stripPeriodSuffix(ind.name).base,nurAnz=SCORE_ZERO.has(nurAnzB)||(FX.includes(getSym().id)&&m28NurAnzeige(nurAnzB,getSym().id));
+  const nurAnzHw=nurAnz?' · <i class="ind-nur-anz">display only, not in the score</i>':'';
   if(ev){
     const ac=actualColor(ev,getSym().id);
     const cs=indResearchSource(macroCcyFor(getSym().id),stripPeriodSuffix(ind.name).base)||(ind.research&&ind.research.source);
@@ -12808,7 +12812,7 @@ function indZeilenWerte(ind,rub){
     const srcLink=`<a href="${safeUrl(fin1)}" target="_blank" rel="noopener" data-ilkey="${escH(ilKey1)}" onpointerdown="ilPressStart(this)" onpointerup="ilPressEnd()" onpointerleave="ilPressEnd()" onpointercancel="ilPressEnd()" oncontextmenu="return false" onclick="return ilClick(event,this)">${escH(srcLabel(fin1))} ↗</a>`;
     const secLink=(ind.research&&ind.research.secondarySource)?` · <a href="${safeUrl(ind.research.secondarySource)}" target="_blank" rel="noopener">${escH(ind.research.secondaryLabel||srcLabel(ind.research.secondarySource))} ↗</a>`:'';
     actTxt=ev.actual;actCls=ac||'';fcTxt=ev.forecast||'–';prevTxt=ev.previous||'–';
-    detailBody=`<div class="ind-data-src"><span class="ind-data-lbl">As of:</span> ${fmtDayHdr(ev.date)} · ${srcLink}${secLink}${erkl}</div>`;
+    detailBody=`<div class="ind-data-src"><span class="ind-data-lbl">As of:</span> ${fmtDayHdr(ev.date)} · ${srcLink}${secLink}${nurAnzHw}${erkl}</div>`;
   }else if(ind.research){
     const r=ind.research;
     // ⚠ DIE FARBE FOLGT DEM BIAS DER ZEILE, NICHT DER RICHTUNG DER RENDITE.
@@ -12845,7 +12849,7 @@ function indZeilenWerte(ind,rub){
     const srcLink=fin2?`<a href="${safeUrl(fin2)}" target="_blank" rel="noopener" data-ilkey="${escH(ilKey2)}" onpointerdown="ilPressStart(this)" onpointerup="ilPressEnd()" onpointerleave="ilPressEnd()" onpointercancel="ilPressEnd()" oncontextmenu="return false" onclick="return ilClick(event,this)">${escH(srcLabel(fin2))} ↗</a>`:'<span>Source not on file</span>';
     const secLink=r.secondarySource?` · <a href="${safeUrl(r.secondarySource)}" target="_blank" rel="noopener">${escH(r.secondaryLabel||srcLabel(r.secondarySource))} ↗</a>`:'';
     const bondDates=r.bond?`<span class="ind-data-lbl">Actual date:</span> ${dt||'–'}<span class="ind-data-sep">·</span><span class="ind-data-lbl">21d avg since:</span> ${r.prevDate?fmtResearchDateFull(r.prevDate):'–'}<span class="ind-data-sep">·</span>`:
-      `<span class="ind-data-lbl">As of:</span> ${dt||'–'}${notes?`<span class="ind-data-sep">·</span><span>${escH(notes)}</span>`:''}`;
+      `<span class="ind-data-lbl">As of:</span> ${dt||'–'}${notes?`<span class="ind-data-sep">·</span><span>${escH(notes)}</span>`:''}${nurAnzHw}`;
     actTxt=A.val;actCls=ac||'';
     fcTxt=(r.bond||r.cot||r.sent)?'–':(F.val??'–');
     if(r.sent)prevTxt='–';

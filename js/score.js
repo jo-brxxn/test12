@@ -920,13 +920,13 @@ function awaitingIndicators(){
 //      Beim Deckeln werden alle Mitglieder im selben Verhaeltnis gekuerzt -
 //      jede Zeile zeigt ihren echten Anteil, die Summe ist genau der Deckel.
 // 10Y Bond Yield zaehlt seit Modell 39 wieder (Nutzer 2026-11-22: "ueberall ... 2-Year, 10-Year Yield auf insgesamt 1"), gedeckelt mit dem 2Y.
-const M28_NUR_ANZEIGE={_alle:['PCE','ZEW Economic Sentiment'],EUR:['GDP Growth QoQ','Retail Sales'],GBP:['Retail Sales']};
+// Modell 55 (2026-12-15, Nutzer: "bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls"):
+// EUR GDP Growth QoQ und Retail Sales EUR/GBP zaehlen wieder (Regel: Normalansicht = nur Zeilen im Score).
+const M28_NUR_ANZEIGE={_alle:['PCE','ZEW Economic Sentiment']};
 const M28_GRUND={
   'PCE':'Predictable from CPI and PPI before it is released (release-day effect t 0.5) — shown only.',
   '10Y Bond Yield':'Replaced by the Yield Curve (10Y−2Y) row: a rising 10-year yield alone is no signal — if it rises faster than the 2-year it is bearish. Shown only.',
-  'ZEW Economic Sentiment':'Measured 2016–2026: the euro moves against a ZEW surprise on release day (t −1.25) — shown only.',
-  'GDP Growth QoQ':'Measured 2016–2026: the currency moves against the surprise on release day (t −1.75) — shown only.',
-  'Retail Sales':'Measured 2016–2026: the currency moves against the surprise on release day (t −1.5 to −1.8) — shown only.'
+  'ZEW Economic Sentiment':'Measured 2016–2026: the euro moves against a ZEW surprise on release day (t −1.25) — shown only.'
 };
 const M28_GEWICHT={'PPI':0.5,'Core PPI':0.5,'Unemployment Claims':0.5};
 const M28_DECKEL=[
@@ -2103,7 +2103,10 @@ function symScoreCmp(sym){
 // auf jeden Fall auch bei JPY rein. Und AUD"): CAD ohne Crude Oil (EMA20), neu Commodity Price Index (BoC BCPI m/m,
 // Nulllinie wie GDT, halbes Gewicht = max 0,5 wie die Oelzeile); Terms of Trade neu bei AUD (RBA H1, q/q) und JPY (BoJ
 // Export- / Importpreisindex in Yen, m/m), Regel wie jede Zeile ohne Prognose (besser/schlechter als der Vorwert).
-const SCORE_MODEL_VERSION=54;
+// 54 -> 55 (2026-12-15, Nutzer: "bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls"):
+// EUR GDP Growth QoQ, EUR + GBP Retail Sales YoY zaehlen wieder (aus M28_NUR_ANZEIGE entfernt). MPC Vote Split bleibt
+// Anzeige, aufgeklappt mit Hinweis "display only, not in the score".
+const SCORE_MODEL_VERSION=55;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
