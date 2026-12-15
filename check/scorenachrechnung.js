@@ -76,7 +76,7 @@ const init = () => { try { localStorage.setItem('fxpro_help_seen', '1'); localSt
  // Modell 30 (2026-11-01): Oil Inventories (nur OIL) halbes Gewicht, MPC Vote Split 0.
  // Modell 33 (2026-11-16): Gas Storage (nur NATGAS) halbes Gewicht.
  const ZERO=new Set(['MPC Vote Split','Net Bullish Positioning','Net Bearish Positioning']);   // 42: COT-Netto nur Anzeige
- const half=(i,rub)=>{const bn=strip(i.name);if(BOND.has(i.name))return true;if(bn==='Oil Inventories'||bn==='Gas Storage')return true;if(bn==='Net Bullish Positioning'||bn==='Net Bearish Positioning')return true;if(i.name==='Seasonality'||i.name==='Retail Positioning')return true;
+ const half=(i,rub)=>{const bn=strip(i.name);if(BOND.has(i.name))return true;if(bn==='Oil Inventories'||bn==='Gas Storage')return true;if(/^(gdt price index|global dairy trade( price index)?|commodity price index)$/i.test(bn))return true;   /* Modell 50/54: Nulllinie GDT + BCPI halbes Gewicht */if(bn==='Net Bullish Positioning'||bn==='Net Bearish Positioning')return true;if(i.name==='Seasonality'||i.name==='Retail Positioning')return true;
    if(bn==='WoW Change in Net Position (%)'){const v=parseFloat(String((i.research||{}).actual??'').replace(',','.'));if(isFinite(v)&&Math.abs(v)<3)return true}
    if(SENT.has(bn))return true;if(i.name==='Risk Correlation')return true;
    for(const g of CORE){if(!g.includes(bn))continue;if((rub.indicators||[]).some(o=>o!==i&&strip(o.name)!==bn&&g.includes(strip(o.name))))return true}return false};
