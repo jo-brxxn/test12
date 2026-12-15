@@ -46,9 +46,13 @@ const ARCHIV = [];
 try { fs.readdirSync('cal_hist').filter(f => /^\d{4}\.json$/.test(f)).forEach(f => { const d = JSON.parse(fs.readFileSync('cal_hist/' + f, 'utf8')); (d.ev || []).forEach(z => ARCHIV.push({ t: Date.parse(z[0]), ccy: z[1], titel: z[2] })); }); } catch (e) {}
 let KAL = [];
 try { KAL = JSON.parse(fs.readFileSync('ff_calendar.json', 'utf8')); if (!Array.isArray(KAL)) KAL = []; } catch (e) { KAL = []; }
+// 924: + "next" der Feed-Reihen (ind_data.json und Vorstand). Der Schritt "Add indicator releases" laeuft erst NACH
+// diesem Skript - ohne das fehlte JPY ToT der naechste PPI-Termin (13.01.2027 stand nur als Feed-next da).
+const FEEDNEXT = [];
+['ind_data.json', 'hd_prev.json'].forEach(f => { try { const d = JSON.parse(fs.readFileSync(f, 'utf8')); Object.keys(d).forEach(ccy => { const x = d[ccy]; if (!x || typeof x !== 'object' || /^_/.test(ccy)) return; Object.values(x).forEach(e => { if (e && e.next && (e.nextEvent || e.event)) FEEDNEXT.push({ t: Date.parse(e.next), ccy, titel: e.nextEvent || e.event }); }); }); } catch (e) {} });
 const termine = (ccy, re) => {
   const m = new Map();
-  ARCHIV.concat(KAL.map(e => ({ t: Date.parse(e.date), ccy: e.country, titel: e.title }))).forEach(e => {
+  ARCHIV.concat(KAL.map(e => ({ t: Date.parse(e.date), ccy: e.country, titel: e.title })), FEEDNEXT).forEach(e => {
     if (e.ccy === ccy && isFinite(e.t) && re.test(String(e.titel || '').trim())) m.set(e.t, e.t);
   });
   return [...m.values()].sort((a, b) => a - b);
