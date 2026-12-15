@@ -174,6 +174,8 @@ const PRUEFUNGEN = [
   // Zustandsregel aus). Statisch, deshalb im schnellen Teil.
   // nuranzeige: Nutzer-Regel 2026-12-15 - Normalansicht der Makro-Karten nur mit Zeilen, die im Score zaehlen.
   { n: 'nuranzeige', s: 1,  d: 'Makro-Karten: keine neue Nur-Anzeige-Zeile (SCORE_ZERO/M28_NUR_ANZEIGE nur die offenen von 2026-12-15)', f: 'check/nuranzeige.js', args: [], browser: false },
+  // scorekalender: Nutzer-Regel 2026-12-15 - jede Score-Zeile im Kalender (Feed-Titel = App-Muster, eigene Zeilen, Archiv).
+  { n: 'scorekalender', s: 1,  d: 'Score-Zeilen im Kalender: Feed-Titel trifft App-Muster, eigene Kalenderzeilen, Release-Tage in cal_hist', f: 'check/scorekalender.js', args: [], browser: false },
   { n: 'csskomm',   s: 1,   d: 'Kein CSS-Kommentar verschluckt Regeln', f: 'check/csskommentar.js', args: [], browser: false },
   { n: 'inlinest',  s: 1,   d: 'Kein Inline-style, der eine Zustandsregel aushebelt', f: 'check/inlinestyle.js', args: [], browser: false },
   { n: 'kartenlook', s: 34, d: 'Kartenoptik und Kopfleiste der Asset-Seite', f: 'check/kartenlook.js', args: [], browser: true },

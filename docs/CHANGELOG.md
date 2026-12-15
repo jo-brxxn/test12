@@ -24704,3 +24704,12 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Nutzer:** *„bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls … Vote Split bei GBP. Bleibt nur Anzeige, aber wenn man den ausklappt, dann steht da nur Anzeige. In klein.“*
 - `M28_NUR_ANZEIGE` nur noch `_alle: PCE, ZEW`. `check/scorenachrechnung.js` (`M28A`) und `check/nuranzeige.js` (OFFEN) nachgezogen.
 - Aufgeklappte Makro-Zeile: `nurAnzHw` = kursiv *„display only, not in the score“* bei jeder SCORE_ZERO-/M28-Zeile (beide Zweige: Feed-Event und Research). Gemessen GBP MPC Vote Split: „As of: November 5, 26 · *display only, not in the score*“, keine JS-Fehler.
+
+### 2026-12-15 — Score-Indikatoren in jedem Kalender (918)
+- **Nutzer:** *„wenn du einen Indikator einbaust, der auch in den Score zählt, dann muss er auch in jedem Kalender zu finden sein … Dadurch bleibt dann auch nicht die Lücke leer mit dem Countdown. Schreibt das zu der Regel … auch in der Historie“*.
+- **Gemessen (vorher):** ToT AUD/JPY und BCPI hatten Historie am Monatsende, BCPI als Datum den Abruftag (15.12.), kein Kalendertermin → Next „~“. TV kennt ToT AUD/JPY nicht (cal_hist 2016–2026: 0 Titel).
+- **ToT JPY/AUD:** `tools/handel.mjs` ordnet jeden Wert dem Partner-Release zu (BoJ CGPI / ABS National Accounts), Historie mit Release-Tagen, `next`, eigene Zeilen in `ff_calendar.json` + `cal_hist`. Lokal mit Feed-Daten simuliert: JPY Next 13.01.2027 (29d), AUD 03.03.2027 (78d), 124 bzw. 41 Archivzeilen.
+- **CAD BCPI:** TV „Commodity Prices YoY“ ist nachgerechnet eine andere Reihe → keine Kopplung; Release = erster Lauf mit neuem Monat. Der falsche Abruftag 15.12. wird verworfen (Monatsende bis zum ersten beobachteten Wechsel).
+- **Fehlerklasse:** App-Muster kannte 7 Feed-Titel nicht (NZD Business NZ PMI 0/19, Services NZ PSI 0/19, Labour Costs Index 0/6, Card Spending 0/19; CAD Core Inflation Rate 0/19 — altes /median cpi/ traf „CPI Median YoY“ nie; EUR Consumer Confidence Final; AUD Consumer Confidence MoM) → Muster angeglichen. Geldmenge: CHF/NZD „Money Supply M3“, JPY „Money Supply M2“ (nur Termin).
+- **Offen (gemeldet):** Reihen mit TE-Wert (CHF Core CPI/PPI/Services PMI, JPY Beschäftigte/Stellen, AUD Household Spending y/y) und Geldmenge (Historie = Bezugsmonat) — Termin über `NUR_TERMIN`/Feed, Archiv-Abgleich nicht möglich.
+- Wächter `check/scorekalender.js` (A/B/C, Gegenprobe rot).

@@ -49,6 +49,8 @@ function mkCcyIndMatcher(overrides,fallback){
 // Indikator-Feed (update-ff-calendar.yml, RULES "Retail Sales").
 function RETAIL_SALES_MATCHER(name,ccy){
   const n=(name||'').toLowerCase();
+  // NZD (917): der Feed misst "Electronic Retail Card Spending MoM" (RULES im Workflow) - 0 von 19 Release-Tagen vorher
+  if(ccy==='NZD'&&/^electronic retail card spending (mom|m\/m)$/.test(n.trim()))return true;
   if(!/retail sales/.test(n))return false;
   if(/core|inventories|ex auto|control|\bex[\s-]|ex fuel/.test(n))return false;
   if(ccy==='CHF')return true;
@@ -81,10 +83,12 @@ const IND_EVENT_MATCHERS={
   // Kennzahl "BOJ Core CPI" (rund eine Woche spaeter) - an allen 6 gemessenen
   // Terminen dieser beiden lag kein Release der Reihe. Die Next-Spalte haette
   // nach jeder Landes-CPI den Tokioter Termin als bestaetigt gezeigt.
+  // ⚠ CAD seit 917 (2026-12-15) wieder "Core Inflation Rate" wie der Feed (RULES im Workflow, Feed-Event "Core
+  // Inflation Rate YoY"): das alte /median cpi/ traf TVs Titel "CPI Median YoY" nie (0 von 19 Release-Tagen).
   // AUD: der Feed misst den Trimmed Mean (Trading Economics "Core CPI");
   // FXStreet fuehrt genau diese Reihe als "Trimmed Mean CPI (YoY)".
   'Core CPI':mkCcyIndMatcher(
-    {CAD:/median cpi/,JPY:/^(national )?core (cpi|inflation rate)\b/,AUD:/trimmed mean cpi|core inflation rate/},
+    {CAD:/core inflation rate/,JPY:/^(national )?core (cpi|inflation rate)\b/,AUD:/trimmed mean cpi|core inflation rate/},
     [/core cpi/,/core inflation rate/,/super core/]
   ),
   'PPI':mkIndMatcher([/\bppi\b/,/producer price/],[/core/,/services/,/import/,/export/,/input/,/\bex[\s-]/,/\btrade\b/]),
@@ -120,7 +124,7 @@ const IND_EVENT_MATCHERS={
   // Cost Index) waren ueber die generische Liste schon abgedeckt.
   'Avg Hourly Earnings':mkCcyIndMatcher(
     {GBP:/average earnings.*incl/,JPY:/average cash earnings/,CHF:/^wage index/,EUR:/negotiated wage/},
-    [/average hourly earnings/,/avg hourly earnings/,/average hourly wages/,/wage price index/,/^wage growth/,/labou?r cost index/]
+    [/average hourly earnings/,/avg hourly earnings/,/average hourly wages/,/wage price index/,/^wage growth/,/labou?r costs? index/]   // 917: TV "Labour Costs Index" (NZD, 0 von 6 vorher)
   ),
   // Economic Growth: GDP-Wachstum, Retail Sales, Manufacturing-/Services-PMI und
   // Consumer Confidence ziehen jetzt ebenfalls LIVE-Werte aus dem Kalender -
@@ -156,11 +160,11 @@ const IND_EVENT_MATCHERS={
   // Manufacturing PMI" und die spanische/italienische/franzoesische Reihe
   // tragen alle ebenfalls die Kennung EUR und muessen draussen bleiben.
   'Manufacturing PMI':mkCcyIndMatcher(
-    {USD:/ism manufacturing pmi/,EUR:/^(flash |final |s&p global |hcob )*manufacturing pmi( flash| final)?$/},
+    {USD:/ism manufacturing pmi/,EUR:/^(flash |final |s&p global |hcob )*manufacturing pmi( flash| final)?$/,NZD:/^business nz pmi$/},   // NZD 917 wie die RULES (0 von 19 vorher)
     [/manufacturing pmi/]
   ),
   'Services PMI':mkCcyIndMatcher(
-    {USD:/ism (services|non-?manufacturing) pmi/,EUR:/^(flash |final |s&p global |hcob )*services pmi( flash| final)?$/,CAD:/ivey.*\bs\.a\b/},   // CAD: nur "Ivey PMI s.a" wie im Feed (2026-11-07)
+    {USD:/ism (services|non-?manufacturing) pmi/,EUR:/^(flash |final |s&p global |hcob )*services pmi( flash| final)?$/,CAD:/ivey.*\bs\.a\b/,NZD:/^services nz psi$/},   // NZD 917 wie die RULES (0 von 19 vorher)   // CAD: nur "Ivey PMI s.a" wie im Feed (2026-11-07)
     [/services pmi/,/non-?manufacturing pmi/]
   ),
   // ⚠ USD seit 2026-10-07 nur die Conference-Board-Reihe: der Indikator-Feed
@@ -175,8 +179,9 @@ const IND_EVENT_MATCHERS={
   // NZD: seit 2026-10-27 ANZ-Roy Morgan (monatlich) statt Westpac - wie im
   // Feed (Nutzer-Entscheid nach Messung, docs/score-model.md).
   'Consumer Confidence':mkCcyIndMatcher(
-    {EUR:/^consumer confidence(\s+flash)?$/,USD:/^(cb )?consumer confidence$|conference board/,
-     AUD:/^westpac consumer (confidence|sentiment)( index)?$/,NZD:/anz roy morgan consumer confidence/,
+    {EUR:/^consumer confidence(\s+(flash|final))?$/,USD:/^(cb )?consumer confidence$|conference board/,
+     // 917: Feed-Titel EUR "Consumer Confidence Final", AUD "Consumer Confidence MoM" (TV nennt Westpac seit 11/2026 so)
+     AUD:/^westpac consumer (confidence|sentiment)( index)?$|^consumer confidence (mom|m\/m)$/,NZD:/anz roy morgan consumer confidence/,
      // wie im Feed: GBP = GfK, bei TradingView seit 11/2026 "Consumer Confidence
      // Index" (umbenannt, 2026-11-10), nicht LSEG/Ipsos; CHF ohne die s.a-Zweitfassung (FF nennt sie "SECO Consumer Climate")
      GBP:/^(gfk consumer confidence|consumer confidence index)$/,CHF:/^consumer confidence( final)?$|seco consumer climate/},
@@ -195,7 +200,11 @@ const IND_EVENT_MATCHERS={
   // NZD-Treiber 2026-10-27 - dieselben Titel wie die RULES im Indikator-Feed.
   'Business Confidence':(n,c)=>c==='NZD'&&/^anz business confidence( final)?$/.test((n||'').toLowerCase().trim()),
   'GDT Price Index':(n,c)=>c==='NZD'&&/global dairy trade|\bgdt\b/.test((n||'').toLowerCase()),
-  'Terms of Trade':(n,c)=>c==='NZD'&&/terms of trade/.test((n||'').toLowerCase()),
+  // AUD/JPY (917): eigene Kalenderzeilen aus tools/handel.mjs ("Terms of Trade QoQ" am ABS-GDP-Termin, "Terms of
+  // Trade MoM" am BoJ-CGPI-Termin) - TradingView fuehrt beide Reihen nicht (cal_hist 2016-2026: 0 Treffer).
+  'Terms of Trade':(n,c)=>(c==='NZD'||c==='AUD'||c==='JPY')&&/terms of trade/.test((n||'').toLowerCase()),
+  // CAD (917): BoC-BCPI-Zeile aus tools/handel.mjs. NICHT TVs "Commodity Prices YoY" - andere Zahl (gemessen 15.12.).
+  'Commodity Price Index':(n,c)=>c==='CAD'&&/^boc commodity price index/.test((n||'').toLowerCase().trim()),
   'Building Permits':(n,c)=>c==='NZD'&&/building (permits|consents)/.test((n||'').toLowerCase()),
   // Nutzer 2026-11-01. OIL: woechentliche EIA-Bestaende (FF "Crude Oil
   // Inventories", TV "EIA Crude Oil Stocks Change" - dieselbe Zahl am selben
@@ -228,7 +237,7 @@ const IND_EVENT_MATCHERS={
   // Kalenderzeile der BESTAND, die Zeile zeigt die Jahresrate.
   'Money Supply':(n,c)=>{const t=(n||'').toLowerCase();
     return c==='GBP'?/\bm4 money supply/.test(t):c==='USD'?/^(m2 )?money supply/.test(t):c==='CAD'?/m2\+\+|money supply/.test(t)
-      :c==='JPY'?/\bm[23] money (stock|supply)/.test(t):/\bm3 money supply/.test(t)&&!(c==='EUR'&&/yoy$/.test(t));}   // EUR: "... YoY" fuehrt seit 10/2026 den Bestand,
+      :c==='JPY'?/\bm[23] money (stock|supply)|^money supply m[23]$/.test(t):/\bm3 money supply|^money supply m3$/.test(t)&&!(c==='EUR'&&/yoy$/.test(t));}   // EUR: "... YoY" fuehrt seit 10/2026 den Bestand,
 };
 
 // Nationale Releases unter EUR ("German …", "French …"): die EUR-Indikatoren

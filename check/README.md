@@ -515,3 +515,9 @@ eingesetzt → grün.
 - **Prüft statisch** `SCORE_ZERO` + `M28_NUR_ANZEIGE` in `js/score.js` gegen die Liste OFFEN (Stand bei Einführung). Jede neue Nur-Anzeige-Zeile ist rot; eine erledigte meldet „aus OFFEN streichen“.
 - **Gegenprobe:** `--gegenprobe` setzt eine Zeile dazu → rot.
 
+## scorekalender.js (seit 2026-12-15)
+Nutzer-Regel: *„wenn du einen Indikator einbaust, der auch in den Score zählt, dann muss er auch in jedem Kalender zu finden sein“*. Statisch:
+- **A** jede Feed-Reihe mit Wert aus dem TV-Kalender (`source:'tv'`): ihr `event`-Titel trifft das App-Muster ihrer Zeile (`nurTermin` ausgenommen). Gemessen 15.12.: 7 Lücken (NZD Business NZ PMI, Services NZ PSI, Labour Costs Index, Card Spending; CAD Core Inflation Rate; EUR CC Final; AUD CC MoM).
+- **B** eigene Kalendertitel aus `tools/handel.mjs` treffen das Muster; TVs CAD „Commodity Prices YoY“ nicht.
+- **C** `datumArt:'release'`-Reihen: letzte 6 Release-Tage stehen in `cal_hist/`.
+- Gegenprobe `--gegenprobe` (NZD-PMI-Muster raus → A rot).

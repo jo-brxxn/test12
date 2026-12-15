@@ -1116,4 +1116,9 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - **CAD Commodity Price Index:** BoC Valet `BCPI_MONTHLY` / `M.BCPI` (Total, US$, 1972=100), ab 01/1972 → m/m %. Wöchentlich (`W.BCPI`) gäbe es auch, nicht genutzt.
 - **AUD Terms of Trade:** RBA-Tabelle H1, `GOPITT` (Index, quartalsweise, ABS National Accounts), ab Q3/1959 → q/q %. Datum = RBA *Publication date*.
 - **JPY Terms of Trade:** BoJ stat-search `pr01_m_1`: *Export Price Index / yen basis* ÷ *Import Price Index / yen basis* (All commodities), ab 01/1960 → m/m %. Datum = BoJ *Last update*. Quotient zweier veröffentlichter Indizes (Regel 4).
-- Workflow-Schritt nach der Geldmenge; fällt eine Quelle aus, bleibt ihr Stand (`hd_prev.json`). Kein *Next*-Termin (kein eigenes Kalender-Ereignis).
+- Workflow-Schritt nach der Geldmenge; fällt eine Quelle aus, bleibt ihr Stand (`hd_prev.json`).
+- **Seit 918 — Kalender, Next, Historie** (Nutzer-Regel „Score-Indikator überall“):
+  - **JPY ToT** = derselbe BoJ-Release wie der CGPI (TV „PPI MoM/YoY“, 23:50 UTC). Release eines Monats = erster JPY-PPI-Termin 1–45 Tage nach Monatsende.
+  - **AUD ToT** = ABS National Accounts = TV „GDP Growth Rate QoQ“ / FXS „GDP q/q“. Release eines Quartals = erster GDP-Termin 1–100 Tage nach Quartalsende.
+  - Beide: Historie mit Release-Tagen (`datumArt:'release'`, ab Beginn `cal_hist` 2016), `next`/`nextEvent`, eigene Kalenderzeilen „Terms of Trade MoM/QoQ“ (`ff_calendar.json` + `cal_hist`).
+  - **CAD BCPI:** kein Release-Kalender der BoC, und TVs CAD „Commodity Prices YoY“ ist **eine andere Reihe** (gemessen: TV Sep 27 %, BCPI Sep 23,3 % in US$ / 24,5 % in CAD) → keine Kopplung. Release = der Lauf, der den neuen Monat zuerst sieht (`gesehen`), dann eigene Kalenderzeile „BoC Commodity Price Index MoM“. Next bleibt geschätzt (`~`), bis die BoC einen Termin nennt.

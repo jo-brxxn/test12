@@ -27,6 +27,14 @@ Ohne Rueckfrage, ohne dass der Nutzer es aufzaehlt. Erst **Quellen auf dem Runne
 | Waechter | betroffene `check/*` (z. B. mpcoel, scorenachrechnung) mitziehen | |
 
 
+## Neuer Score-Indikator — überall eintragen (Nutzer-Regel 2026-12-15, VERSION-CHECK-918)
+*„wenn du einen Indikator einbaust, der auch in den Score zählt, dann muss er auch in jedem Kalender zu finden sein … Dadurch bleibt dann auch nicht die Lücke leer mit dem Countdown … Er muss überall, auch in der Historie … beigefügt werden.“*
+- **Kalender (alle):** Muster in `js/event-matchers.js` trifft den **Titel, aus dem der Feed den Wert nimmt** (Feed-`event`). Führt kein Kalender die Reihe: eigene Zeilen schreiben (`ff_calendar.json` nächster Termin + `cal_hist/<Jahr>.json` jeder Release, Vorbild `tools/handel.mjs` `kalender()`).
+- **Countdown/Next:** echter Termin — eigener Kalendertermin, `next`/`nextEvent` im Feed oder der Termin des **belegten** Partner-Releases (gleiche Veröffentlichung, an den Release-Tagen der Historie gemessen). Nie raten; gibt die Quelle keinen Termin her → offen sagen (Beispiel CAD-BCPI).
+- **Historie:** Feed-Historie mit **Release-Tagen** (`datumArt:'release'`), nicht Monatsende — sonst stehen Chart-Pfeile, Archiv und Release-Abgleich am falschen Tag.
+- **Score-Fenster, Erklärtext, Anzeigename, `JR_MODELL_NOTIZ`** wie jede Score-Änderung (CLAUDE.md Regel 3).
+- Wächter: `check/scorekalender.js` (A Feed-Titel ↔ Muster, B eigene Titel, C Release-Tage im Archiv).
+
 ## Erfahrungen Nikkei/Russell/Platin/Eisenerz (768)
 
 - **Indizes brauchen `AI_INDEX_ACCENT`** (`js/constants.js`), nicht nur `AI_MARKEN`, sonst leeres Symbol. Geprüft von `check/assetlisten.js` C.
