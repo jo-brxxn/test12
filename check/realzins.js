@@ -63,7 +63,8 @@ function reihe(fall) {
     if (fall === 'flach') {
       const D = await p.evaluate(() => { const zeile = id => { const s = syms.find(x => x.id === id); return s.rubrics.find(r => r.name === 'Inflation').indicators.find(i => i.name === '10Y Real Yield'); };
         const soll = ccy => { const n = BOND_DATA_FEED[ccy]['10Y Bond Yield'].series, f = IND_DATA_FEED[ccy]['CPI (Headline)'];
-          const y = parseFloat(n[n.length - 1][1]), c = parseFloat(String(f.actual).replace(/[^0-9.+-]/g, '')); return Math.round((y - c) * 100) / 100; };
+          const n0 = n.filter(e => String(e[0]).slice(0, 10) < todayStr()), nn = n0.length ? n0 : n;   // 921: wie bondSignal nur abgeschlossene Tage
+          const y = parseFloat(nn[nn.length - 1][1]), c = parseFloat(String(f.actual).replace(/[^0-9.+-]/g, '')); return Math.round((y - c) * 100) / 100; };
         const o = {}; ['DAX', 'NIKKEI'].forEach(id => { const i = zeile(id), r = i && i.research || {}; o[id] = { ccy: r.rzCcy, act: parseFloat(r.actual), soll: soll(id === 'DAX' ? 'EUR' : 'JPY') }; });
         gotoSym('GOLD'); setAssetLinkCcy('EUR'); const g = zeile('GOLD'); o.GOLD_EUR = g && g.research && g.research.rzCcy; return o; });
       [['DAX', 'EUR'], ['NIKKEI', 'JPY']].forEach(([id, c]) => { const x = D[id];

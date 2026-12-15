@@ -64,7 +64,9 @@ const MODE = process.argv[2] || 'normalized';
         const r=ind.research;if(!r||!r.feed)return;
         const base=stripPeriodSuffix(ind.name).base;
         const hatFc=r.forecast!=null&&r.forecast!=='';
-        const soll=hatFc?researchBias(base,r.actual,r.forecast,r.previous):(indStepBias(ind,ind.name)||'neu');
+        // Modell 50/54: Nulllinie (GDT, BCPI) - Vorzeichen des Actual, nicht der Schritt zum Vorwert
+        const nl=/^(gdt price index|global dairy trade( price index)?|commodity price index)$/i.test(base),av=parseFloat(String(r.actual).replace(',','.'));
+        const soll=nl?(av>0?'bull':av<0?'bear':'neu'):hatFc?researchBias(base,r.actual,r.forecast,r.previous):(indStepBias(ind,ind.name)||'neu');
         if(ind.bias!==soll){
           let ps=null;try{ps=indScoreParts(ind,rub,sym.id);}catch(e){}
           add('Bias widerspricht den Daten',{sym:sym.id,rub:rub.name,ind:ind.name,ist:ind.bias,soll,
