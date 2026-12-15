@@ -157,7 +157,8 @@ function fmtStamp(ts){try{const d=new Date(ts);if(!isFinite(d.getTime()))return 
 // VORZEICHEN, nicht der Vergleich mit Vorwert/Prognose. Ueber 0 = bullish, unter 0 = bearish, 0 = neutral.
 // Gewicht halb (js/score.js indIsHalfWeight). Vorher (bis Modell 49): Schritt gegen den Vorwert - +1 % nach +3 %
 // war bearish, obwohl die Milchpreise gestiegen waren.
-const NULLLINIE_RE=/^(gdt price index|global dairy trade( price index)?)$/i;
+// Modell 54 (2026-12-15): BCPI wie GDT - Vorzeichen der Monatsaenderung, halbes Gewicht.
+const NULLLINIE_RE=/^(gdt price index|global dairy trade( price index)?|commodity price index)$/i;
 const LOWER_IS_BETTER_RE=/unemployment|jobless|claim|deficit|crude oil (stock|inventor)|oil inventor|natural gas (stock|storage)|gas storage|oil rig count/i;   // oil rig count: 766, mehr Bohrtuerme = mehr Angebot = bearish fuer Oel
 // Merker (2026-10-24, Pruefdurchgang Performance): beim Start 381.000 Aufrufe
 // fuer wenige tausend verschiedene Texte (Score-Kette, Chart-Historien) -

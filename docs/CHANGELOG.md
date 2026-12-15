@@ -24694,3 +24694,8 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Gemessen:** 3M…MAX brauchte 227 px (5 px Polster, 2 px Abstand), neben der Schere 220 px frei → Umbruch.
 - **Fix:** ≤480 px 3 px Polster + 1 px Abstand, Mindestbreite 28 bleibt → 214×34 px, einzeilig.
 - **915:** bei 360 px weiter zweizeilig (188 px frei, 200 gebraucht) → ≤380 px 24 px Mindestbreite (WCAG-Minimum) + 2 px Polster → 189×34.
+
+### 2026-12-15 — CAD: BCPI statt Öl · Terms of Trade AUD/JPY (916, Modell 54)
+- **Nutzer:** *„ersetzt Öl … beim CAD … durch diesen BCPI … gleiche Gewicht … Terms of Trade auf jeden Fall auch bei JPY rein. Und AUD“*.
+- Sonde `probe-handel.yml`: BoC Valet `M.BCPI` 659 Monate (11/2026 692,02, −5,3 % m/m), RBA H1 `GOPITT` 272 Quartale, BoJ `pr01_m_1` Export/Import (Yen) ab 1960.
+- Neu `tools/handel.mjs` + Workflow-Schritt. CAD-Ölkorb raus (`ROHSTOFF_KORB`), BCPI-Zeile als Nulllinie (halbes Gewicht). `check/regeln.js` C: CAD ohne Öl, mit BCPI.

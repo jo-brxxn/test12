@@ -3472,9 +3472,9 @@ const IND_DISPLAY_NAMES={
   EUR:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'ECB Deposit Facility Rate','NFP / Employment Change':'Employment Change (QoQ)','Avg Hourly Earnings':'Negotiated Wage Growth','JOLTS Job Openings':'Job Vacancy Rate'},
   GBP:{'Money Supply':'M4 Money Supply y/y','Central Bank Rate':'BoE Bank Rate','Unemployment Claims':'Claimant Count Change','NFP / Employment Change':'Employment Change (3M)','Avg Hourly Earnings':'Average Earnings Index (+Bonus)','Consumer Confidence':'GfK Consumer Confidence'},
   CHF:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'SNB Policy Rate','NFP / Employment Change':'Employment Level','Avg Hourly Earnings':'Wage Index','Consumer Confidence':'SECO Consumer Climate'},
-  JPY:{'Money Supply':'M3 Money Stock y/y','Central Bank Rate':'BoJ Policy Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Average Cash Earnings','JOLTS Job Openings':'Jobs/Applicants Ratio','Services Inflation':'Corporate Services Price Index','Consumer Confidence':'Consumer Confidence (Cabinet Office)'},
-  CAD:{'Money Supply':'M2++ Money Supply y/y','Central Bank Rate':'BoC Overnight Rate','NFP / Employment Change':'Net Employment Change','Avg Hourly Earnings':'Avg Hourly Wages (Permanent)','Services PMI':'Ivey PMI','Consumer Confidence':'Conference Board Consumer Confidence'},
-  AUD:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'RBA Cash Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Wage Price Index','Consumer Confidence':'Westpac Consumer Sentiment','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
+  JPY:{'Money Supply':'M3 Money Stock y/y','Central Bank Rate':'BoJ Policy Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Average Cash Earnings','JOLTS Job Openings':'Jobs/Applicants Ratio','Services Inflation':'Corporate Services Price Index','Consumer Confidence':'Consumer Confidence (Cabinet Office)','Terms of Trade':'Terms of Trade (export ÷ import prices)'},
+  CAD:{'Money Supply':'M2++ Money Supply y/y','Central Bank Rate':'BoC Overnight Rate','NFP / Employment Change':'Net Employment Change','Avg Hourly Earnings':'Avg Hourly Wages (Permanent)','Services PMI':'Ivey PMI','Consumer Confidence':'Conference Board Consumer Confidence','Commodity Price Index':'BoC Commodity Price Index (BCPI)'},
+  AUD:{'Money Supply':'M3 Money Supply y/y','Central Bank Rate':'RBA Cash Rate','NFP / Employment Change':'Employment Change','Avg Hourly Earnings':'Wage Price Index','Consumer Confidence':'Westpac Consumer Sentiment','Terms of Trade':'Terms of Trade (RBA)','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
   NZD:{'Money Supply':'Broad Money (M3) y/y','Central Bank Rate':'RBNZ Official Cash Rate','NFP / Employment Change':'Employment Change (QoQ)','Avg Hourly Earnings':'Labour Cost Index','Consumer Confidence':'ANZ-Roy Morgan Consumer Confidence','Core CPI':'Non-tradables CPI','Business Confidence':'ANZ Business Confidence','GDT Price Index':'Global Dairy Trade Price Index','Terms of Trade':'Terms of Trade (goods)','Building Permits':'Building Consents','Inflation Expectations':'Business Inflation Expectations (RBNZ, 2 years ahead)','China New Loans':'China New Yuan Loans','China Retail Sales':'China Retail Sales y/y'},
 };
 const IND_RESEARCH_DATA={
@@ -3610,6 +3610,8 @@ const IND_RESEARCH_DATA={
     // bitte Link bei Gelegenheit mit der korrekten investing.com-ID ersetzen.
     {rubric:'Economic Growth',indicator:'Retail Sales',period:'M/M',applicable:false,actual:'1.3% (METI, April 2026)',forecast:'1.3%',previous:'1.0% (rev.)',releaseDate:'2026-05-28',interval:'monthly',source:'https://www.investing.com/economic-calendar/retail-sales-261'},
     {rubric:'Economic Growth',indicator:'Consumer Confidence',applicable:true,actual:'32.2 (Cabinet Office, April 2026)',forecast:null,previous:'33.3 (March 2026)',releaseDate:'2026-05-13',interval:'monthly',source:'https://www.investing.com/economic-calendar/household-confidence-148'},
+    // 2026-12-15 (Nutzer: "Terms of Trade auf jeden Fall auch bei JPY rein") - Wert nur aus dem Feed (tools/handel.mjs, BoJ).
+    {rubric:'Economic Growth',indicator:'Terms of Trade',applicable:true,interval:'monthly',source:'https://www.stat-search.boj.or.jp/ssi/mtshtml/pr01_m_1_en.html'},
   ]},
   CAD:{entries:[
     {rubric:'Inflation',indicator:'Central Bank Rate',applicable:true,actual:'2.25%',forecast:'2.25%',previous:'2.25%',releaseDate:'2026-06-10',interval:'every 6-8 weeks',source:'https://www.investing.com/economic-calendar/interest-rate-decision-166'},
@@ -3635,6 +3637,8 @@ const IND_RESEARCH_DATA={
     {rubric:'Economic Growth',indicator:'Services PMI',applicable:true,actual:'58.2 (Ivey PMI)',forecast:'55.0',previous:'57.7',releaseDate:'2026-06-05',interval:'monthly',source:'https://www.investing.com/economic-calendar/canada-ivey-purchasing-managers-index-(pmi)-185'},
     {rubric:'Economic Growth',indicator:'Retail Sales',period:'M/M',applicable:true,actual:'0.9% (Statistics Canada, March 2026)',forecast:'0.6%',previous:'0.4% (rev., Feb 2026)',releaseDate:'2026-05-22',interval:'monthly',source:'https://www.investing.com/economic-calendar/retail-sales-260'},
     {rubric:'Economic Growth',indicator:'Consumer Confidence',applicable:true,actual:'45.6 (Conference Board, May 2026)',forecast:null,previous:'49.2 (April 2026)',releaseDate:'2026-06-10',interval:'monthly',source:'https://tradingeconomics.com/canada/consumer-confidence'},
+    // 2026-12-15 (Nutzer: "ersetzt Oel ... beim CAD ... durch diesen BCPI") - Wert nur aus dem Feed (tools/handel.mjs, BoC Valet).
+    {rubric:'Economic Growth',indicator:'Commodity Price Index',applicable:true,interval:'monthly',source:'https://www.bankofcanada.ca/rates/price-indexes/bcpi/'},
   ]},
   AUD:{entries:[
     {rubric:'Inflation',indicator:'Central Bank Rate',applicable:true,actual:'4.35%',forecast:'4.35% (hold expected)',previous:'4.10%',releaseDate:'2026-05-06',interval:'every 6-8 weeks',source:'https://www.investing.com/economic-calendar/interest-rate-decision-171'},
@@ -3660,6 +3664,8 @@ const IND_RESEARCH_DATA={
     {rubric:'Economic Growth',indicator:'Services PMI',applicable:true,actual:'48.7 (S&P Global, final)',forecast:null,previous:'50.7',releaseDate:'2026-06-02',interval:'monthly',source:'https://www.investing.com/economic-calendar/services-pmi-1839'},
     {rubric:'Economic Growth',indicator:'Retail Sales',period:'M/M',applicable:true,actual:'-1.1% (ABS Household Spending, April 2026)',forecast:null,previous:'1.6% (March)',releaseDate:'2026-05-28',interval:'monthly',source:'https://www.investing.com/economic-calendar/retail-sales-262'},
     {rubric:'Economic Growth',indicator:'Consumer Confidence',applicable:true,actual:'80.6 (Westpac-MI, June 2026)',forecast:null,previous:'83.0 (May)',releaseDate:'2026-06-09',interval:'monthly',source:'https://www.investing.com/economic-calendar/westpac-consumer-sentiment-364'},
+    // 2026-12-15 (Nutzer: "Terms of Trade ... Und AUD") - Wert nur aus dem Feed (tools/handel.mjs, RBA-Tabelle H1).
+    {rubric:'Economic Growth',indicator:'Terms of Trade',applicable:true,interval:'quarterly',source:'https://www.rba.gov.au/statistics/tables/#output-and-labour'},
   ]},
   NZD:{entries:[
     {rubric:'Inflation',indicator:'Central Bank Rate',applicable:true,actual:'2.25%',forecast:'2.25%',previous:'2.25%',releaseDate:'2026-05-27',interval:'every 6-7 weeks',source:'https://www.investing.com/economic-calendar/rbnz-interest-rate-decision-167'},
@@ -4032,7 +4038,8 @@ const IND_INFO_DEFAULTS={
   'Consumer Confidence':'Survey of households\' optimism about the economy (index). Higher readings point to more spending and stronger growth.',
   'Business Confidence':'Survey of firms\' outlook for the next 12 months (net balance or index). Rising confidence points to more hiring and investment.',
   'GDT Price Index':'Global Dairy Trade auction — % change of the average dairy price vs. the previous auction (every 2 weeks). Dairy is New Zealand\'s largest export. Score: above 0 % = bullish, below 0 % = bearish, half weight.',
-  'Terms of Trade':'Export prices relative to import prices, quarter-over-quarter in %. Rising terms of trade lift national income.',
+  'Terms of Trade':'Export prices relative to import prices — change vs. the previous period in % (NZD/AUD quarterly, JPY monthly from BoJ export ÷ import prices in yen). Rising terms of trade lift national income.',
+  'Commodity Price Index':'Bank of Canada Commodity Price Index (BCPI, total, US$) — % change vs. the previous month. Prices of the commodities Canada produces: energy, metals, forestry, farm, fish. Score: above 0 % = bullish, below 0 % = bearish (half weight, like the former crude-oil row).',
   'Building Permits':'New residential building consents, month-over-month change in %. A leading indicator for construction activity.',
   'Money Supply':'Growth of the broad money supply of the central bank (EUR/CHF/JPY/AUD M3, NZD broad money, GBP M4, USD M2, CAD M2++), in % — year on year (GBP since Dec 2026, was month on month). Faster growth than expected or than last time counts as bullish (more inflation pressure, more hawkish).',
   'Oil Inventories':'Weekly change of US commercial crude oil stocks (EIA, Wednesday), in million barrels. A draw (below forecast) is bullish for oil, a build is bearish. Counts half.',
@@ -4218,7 +4225,7 @@ function cleanDeriveRules(sym){
 // Permits, Business Inflation Expectations.
 const NEUE_UMFRAGEN_2026_08={
   'Economic Growth':[['ZEW Economic Sentiment',['EUR']],['Ifo Business Climate',['EUR']],
-    ['Business Confidence',['NZD']],['GDT Price Index',['NZD']],['Terms of Trade',['NZD']],['Building Permits',['NZD']]],
+    ['Business Confidence',['NZD']],['GDT Price Index',['NZD']],['Terms of Trade',['NZD','AUD','JPY']],['Commodity Price Index',['CAD']],['Building Permits',['NZD']]],
   'Inflation':[['Inflation Expectations',['USD','NZD']],
     // Nutzer 2026-11-01: "bei gbp die stimmverteilung" - per Rueckfrage
     // Indikator neben dem Leitzins; nach der Messung nur Anzeige (SCORE_ZERO).
@@ -11589,7 +11596,9 @@ function nivVerlauf(t,ccy){
 // ihn und fuege den Indikator GDT-Preisindex hinzu"): NZD ohne Milch-Trend (Dairy EMA20, NZX-WMP-Future). Milch
 // zaehlt fuer NZD nur noch ueber die Zeile GDT Price Index (Auktion alle 2 Wochen, hoeher als Vorwert = bullish).
 // Die Milch-Kurve bleibt im Country Profile sichtbar ("shown only").
-const ROHSTOFF_KORB={AUD:[['IRON',0.5],['COAL',0.3],['GOLD',0.2]],CAD:[['OIL',0.5]]};
+// ⚠ Modell 54 (2026-12-15, Nutzer: "ersetzt Oel und was dann noch da ist beim CAD ... durch diesen BCPI ... gleiche Gewicht"):
+// CAD ohne Oel-Trend; Rohstoffe zaehlen fuer CAD nur noch ueber die Zeile Commodity Price Index (BCPI, halbes Gewicht).
+const ROHSTOFF_KORB={AUD:[['IRON',0.5],['COAL',0.3],['GOLD',0.2]]};
 const ROHSTOFF_NUR_FX=new Set([]);
 const ROHSTOFF_NAME={IRON:'Iron Ore (EMA20)',COAL:'Coal (EMA20)',GOLD:'Gold (EMA20)',DAIRY:'Dairy (EMA20)',OIL:'Crude Oil (EMA20)'};
 const ROHSTOFF_NAME_ALT=['Iron Ore (1M)','Coal (1M)','Gold (1M)','Dairy (1M)','Crude Oil (1M)'];

@@ -107,7 +107,11 @@ function zinsSoll(bond, ccy) {
   const com = lies('commodity_data.json');
   if (com && com.items) {
     // Modell 28: CAD-Oel 0,5 (die Oel-Regel sagt den CAD nicht voraus); JPY/USD-Oel getestet und NICHT im Score.
-    const KORB = { AUD: [['IRON', 'Iron Ore (EMA20)', 0.5], ['COAL', 'Coal (EMA20)', 0.3], ['GOLD', 'Gold (EMA20)', 0.2]], CAD: [['OIL', 'Crude Oil (EMA20)', 0.5]] };
+    // Modell 54 (2026-12-15): CAD ohne Oel - Rohstoffe ueber die Zeile Commodity Price Index (BCPI, Nulllinie, halbes Gewicht).
+    const KORB = { AUD: [['IRON', 'Iron Ore (EMA20)', 0.5], ['COAL', 'Coal (EMA20)', 0.3], ['GOLD', 'Gold (EMA20)', 0.2]] };
+    const cadOel = await p.evaluate(() => { const s = syms.find(x => x.id === 'CAD'), r = s && (s.rubrics || []).find(x => x.name === 'Economic Growth'); return r ? (r.indicators || []).filter(i => i.name === 'Crude Oil (EMA20)' || /^Commodity Price Index/.test(i.name)).map(i => i.name) : []; });
+    if (cadOel.includes('Crude Oil (EMA20)')) fail('CAD-OEL', 'CAD traegt seit Modell 54 keine Oel-Zeile mehr (ersetzt durch den BCPI)');
+    if (!cadOel.some(n => /^Commodity Price Index/.test(n))) fail('CAD-BCPI', 'CAD: Zeile Commodity Price Index fehlt in Economic Growth');
     const heute = await p.evaluate(() => todayStr());
     const ohneOel = await p.evaluate(() => ['GOLD', 'SP500', 'NAS', 'USYIELD', 'JPYIELD'].filter(id => { const s = syms.find(x => x.id === id), r = s && (s.rubrics || []).find(x => x.name === 'Economic Growth'); return r && (r.indicators || []).some(i => i.name === 'Crude Oil (EMA20)'); }));
     ohneOel.forEach(id => fail('OEL-ZEILE AM FALSCHEN ASSET', `${id}: eine Oel-Zeile gehoert seit Modell 28 nur zu CAD (USD/JPY-Oel getestet, durchgefallen)`));

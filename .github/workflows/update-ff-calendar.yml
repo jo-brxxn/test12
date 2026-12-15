@@ -2416,6 +2416,16 @@ jobs:
           node tools/geldmenge.mjs
           rm -f mg_prev.json
 
+      # ── BCPI (CAD) + TERMS OF TRADE (AUD, JPY) (Zentralbanken, tools/handel.mjs) ── 2026-12-15
+      # Nutzer: "ersetzt Oel ... beim CAD ... durch diesen BCPI" / "Terms of Trade ... bei JPY rein. Und AUD".
+      # Sonde probe-handel.yml. Faellt eine Quelle aus, bleibt ihr letzter Stand (hd_prev.json = Stand vor dem Lauf).
+      - name: Fetch BCPI and terms of trade (central banks) -> ind_data.json
+        continue-on-error: true
+        run: |
+          git show HEAD:ind_data.json > hd_prev.json 2>/dev/null || echo '{}' > hd_prev.json
+          node tools/handel.mjs
+          rm -f hd_prev.json
+
       # ── RISK SENTIMENT (tools/risiko.mjs) ── 2026-11-30: Dashboard-Karte "Risk sentiment"
       # Nutzer: "aktuellen Wert ... jeden Tag updaten ... einmalig die Historie". Acht Reihen
       # (OFR FSI, ECB CISS, NFCI, VIX, MOVE, VIX/VIX3M, SKEW, AUD/JPY), Sonde probe-risk-indices.yml.

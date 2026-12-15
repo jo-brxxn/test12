@@ -1110,3 +1110,10 @@ Gemessen mit Sonde `tools/neue-assets-sonde.mjs`:
 - **y/y:** CHF (nur y/y vorhanden), **EUR und GBP** (seit 2026-12-13; Jahresrate mit Prognose).
 - **m/m:** USD, CAD, NZD (Card Spending). Der Jahreswert hat dort keine Prognose (USD 2/122, CAD 0/122).
 
+
+## BCPI (CAD) + Terms of Trade (AUD, JPY) (seit 2026-12-15, 916) — `tools/handel.mjs`
+- Sonde `probe-handel.yml` (Zentralbanken aus der Claude-Umgebung gesperrt → GitHub-Läufer).
+- **CAD Commodity Price Index:** BoC Valet `BCPI_MONTHLY` / `M.BCPI` (Total, US$, 1972=100), ab 01/1972 → m/m %. Wöchentlich (`W.BCPI`) gäbe es auch, nicht genutzt.
+- **AUD Terms of Trade:** RBA-Tabelle H1, `GOPITT` (Index, quartalsweise, ABS National Accounts), ab Q3/1959 → q/q %. Datum = RBA *Publication date*.
+- **JPY Terms of Trade:** BoJ stat-search `pr01_m_1`: *Export Price Index / yen basis* ÷ *Import Price Index / yen basis* (All commodities), ab 01/1960 → m/m %. Datum = BoJ *Last update*. Quotient zweier veröffentlichter Indizes (Regel 4).
+- Workflow-Schritt nach der Geldmenge; fällt eine Quelle aus, bleibt ihr Stand (`hd_prev.json`). Kein *Next*-Termin (kein eigenes Kalender-Ereignis).

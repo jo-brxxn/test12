@@ -1008,3 +1008,12 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
 - Score-Fenster und Kalender-Impact (High je Asset) folgen automatisch aus den Zeilen.
 - Geprüft von `check/chinablock.js` A–E, Gegenproben `--gegenprobe` und `--gegenprobe-weg`.
 
+
+## Modell 54 (2026-12-15, VERSION-CHECK-916): CAD-Rohstoffe = BCPI · Terms of Trade AUD/JPY
+- **Nutzer:** *„ersetzt Öl und was dann noch da ist beim CAD, um Rohstoffe zu tracken, durch diesen BCPI und binde den auch so in den Score an, dass er das gleiche Gewicht hat. Nach diesen Terms of Trade auf jeden Fall auch bei JPY rein. Und AUD“*.
+- **CAD:** *Crude Oil (EMA20)* (Gewicht 0,5) raus. Neu **Commodity Price Index** (Economic Growth) = BoC BCPI Total, **m/m in %**.
+  - Regel wie GDT (`NULLLINIE_RE`): > 0 % bullish, < 0 % bearish, **halbes Gewicht** → max ±0,5 = Höchstwert der alten Ölzeile.
+- **Terms of Trade** neu bei **AUD** (RBA H1 `GOPITT`, q/q) und **JPY** (BoJ Exportpreisindex ÷ Importpreisindex, Yen, m/m).
+  - Regel wie jede Zeile ohne Prognose: besser/schlechter als der Vorwert, volles Gewicht. NZD unverändert (mit Prognose).
+- **Nicht getestet** (Nutzer-Entscheid, Aufnahme ohne Messung wie Modell 29).
+- Country Profile zeigt Öl weiter als Kurve (nur Anzeige, kein Score).

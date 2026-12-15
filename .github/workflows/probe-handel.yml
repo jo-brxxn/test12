@@ -11,6 +11,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -51,3 +52,5 @@ jobs:
               const zeilen=[...h.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>[...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(x=>x[1].replace(/<[^>]+>/g,"").trim()));
               console.log("Tabellenzeilen",zeilen.length);zeilen.slice(0,8).forEach(z=>console.log("  K",JSON.stringify(z.slice(0,6)).slice(0,260)));zeilen.slice(-2).forEach(z=>console.log("  E",JSON.stringify(z.slice(0,6)).slice(0,260)));' || true
           done
+      - name: Abruf-Skript im Probelauf (rechnet, schreibt nichts)
+        run: node tools/handel.mjs --probe

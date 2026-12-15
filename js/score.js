@@ -2099,7 +2099,11 @@ function symScoreCmp(sym){
 // der BoE (LPMVQJW, tools/geldmenge.mjs) statt TV "M4 Money Supply MoM". Regel unveraendert (Actual vs Fc/Prev).
 // 52 -> 53 (2026-12-13, Nutzer: Retail Sales EUR/GBP "Year-over-Year"): EUR und GBP Retail Sales jetzt Jahresrate
 // ("Retail Sales YoY", mit Prognose) statt m/m. Regel unveraendert (Actual vs Fc/Prev).
-const SCORE_MODEL_VERSION=53;
+// 53 -> 54 (2026-12-15, Nutzer: "ersetzt Oel ... beim CAD ... durch diesen BCPI ... gleiche Gewicht" / "Terms of Trade
+// auf jeden Fall auch bei JPY rein. Und AUD"): CAD ohne Crude Oil (EMA20), neu Commodity Price Index (BoC BCPI m/m,
+// Nulllinie wie GDT, halbes Gewicht = max 0,5 wie die Oelzeile); Terms of Trade neu bei AUD (RBA H1, q/q) und JPY (BoJ
+// Export- / Importpreisindex in Yen, m/m), Regel wie jede Zeile ohne Prognose (besser/schlechter als der Vorwert).
+const SCORE_MODEL_VERSION=54;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
