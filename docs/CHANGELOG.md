@@ -24722,3 +24722,4 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 ### 2026-12-15 — CI-Altlasten: Handy-Kopfzeile, Price-Go-to (920)
 - **layout (rot seit 888):** Kopfzeile bei 390 px 10 px zu breit (Body 400 > 390, `.hdr-r`/Profil-Knopf bis 400 px) - Ursache der Hintergrund-Knopf `hg-knopf` (888). Gemessen danach 360/375/390/414/430 px: Body = Viewport. Lösung ohne Weglassen: ≤480 px Rand 6 px, Logo 20 px/Abstand 6; ≤420 px Abstände 2 px. `layout` 0 Befunde, `kopfleiste` grün.
 - **kartenlook:** Price-Karte hat neben „Go to Trends“ den Aktions-Knopf „Open chart“ (großer Chart, 825) im Go-to-Stil → zählte als zweiter Go-to. Knopf trägt `data-aktion`, Wächter zählt nur Verweise und misst „unten rechts“ am rechten Rand der Knopfgruppe.
+- **921 datum (CI rot):** zwei Wochen-Kopfzeilen der Kalender-Listen (`calpListeHtml`, Past-Liste) ohne Jahr → `fmtDayShort`. `check/datum` grün.

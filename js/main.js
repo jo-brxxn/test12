@@ -9439,7 +9439,7 @@ function calSichtLeisteHtml(mitHigh){
 function calpListeHtml(c,gross){
   const {evts,laedt,fehlt}=calpDaten(c.id);
   const heute=todayStr(),mo=calpMontag(heute);
-  const kurz=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const kurz=d=>fmtDayShort(d);   // 920: mit Jahr (check/datum)
   const nachTag={};evts.forEach(ev=>(nachTag[ev.date]=nachTag[ev.date]||[]).push(ev));
   // Agenda-Liste (Nutzerwahl 2026-12-01 "A Agenda-Liste"): die 5-Spalten-Tabelle war in der
   // schmalen Karte unlesbar (Eventname gemessen ein Buchstabe je Zeile). Je Release zwei Zeilen:
@@ -24489,7 +24489,7 @@ function renderNewsTabRoh(){
   let wkZuletzt=null;
   Object.keys(proTag).sort((a,b)=>b.localeCompare(a)).forEach(d=>{
     const w=d>=mo?0:Math.ceil((tagUtcMs(mo)-tagUtcMs(d))/(7*864e5));
-    if(w!==wkZuletzt){wkZuletzt=w;const von=dateAddStr(mo,-7*w),kurz=x=>new Date(x+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    if(w!==wkZuletzt){wkZuletzt=w;const von=dateAddStr(mo,-7*w),kurz=x=>fmtDayShort(x);
       rows+=`<div class="calp-woche"><span class="calp-wk">${w?'Week of '+escH(kurz(von)):'This week'}</span><span class="calp-wd">${escH(kurz(von))} – ${w?escH(kurz(dateAddStr(von,6))):'today'}</span></div>`;}
     rows+=tagKopf(d,proTag[d])+proTag[d].map(newsRowHtml).join('');
   });
