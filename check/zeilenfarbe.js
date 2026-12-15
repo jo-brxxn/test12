@@ -47,7 +47,8 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
         const a = tr.querySelector('.ir-act'); const t = a && a.textContent.trim(); if (!t || t === '–') return; n++;
         const c = a.classList;
         const farbe = c.contains('act-good') || c.contains('bond-up') ? 'bull' : c.contains('act-bad') || c.contains('bond-down') ? 'bear' : 'neu';
-        const soll = x.i.bias === 'sbull' ? 'bull' : x.i.bias === 'sbear' ? 'bear' : (x.i.bias || 'neu');
+        // 919: veraltete Zeile zaehlt 0 -> neutral (tr.ind-stale)
+        const soll = tr.classList.contains('ind-stale') ? 'neu' : x.i.bias === 'sbull' ? 'bull' : x.i.bias === 'sbear' ? 'bear' : (x.i.bias || 'neu');
         if (farbe !== soll) out.push(`${s.id} | ${x.rb.name} | ${x.i.name} ${t}: Farbe ${farbe}, Score ${x.i.bias}`);
       });
       return { n, out };

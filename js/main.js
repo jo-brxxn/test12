@@ -12800,6 +12800,11 @@ function renderIndsTable(rub,ri){
 // Rechnung fuer die Tabelle (bis 2026-11-12 auch fuer die Spurkoepfe der
 // Makro-Charts). Zwei Kopien waeren die bekannte Dual-Source-Falle: zwei
 // Ansichten zeigten irgendwann zwei verschiedene Zahlen fuer denselben Release.
+// 922 (check/zeilenfarbe A, rot seit 13.12.): Actual-Farbe einer zaehlenden Release-Zeile = ihr Score-Bias (Nutzer-Regel
+// 2026-12-04 "schau ob irgendwo noch die bias Farbe falsch ist"). Gemessen: EUR Employment 0 % gegen angezeigten Vorwert
+// 0,1 % = rot, der Score rechnet mit dem revidierten Vorwert 0 % = neutral; JPY GDP ohne angezeigten Vorwert = grau, Score
+// bullish (Schritt aus der Historie). Ohne Bias (keine Rechnung) bleibt die Datenfarbe.
+function biasActCls(b,roh){return (b==='bull'||b==='sbull')?'act-good':(b==='bear'||b==='sbear')?'act-bad':b==='neu'?'':(roh||'');}
 function indZeilenWerte(ind,rub){
   const ev=(ind.research&&ind.research.feed)?null:findIndEvent(getSym().id,ind.name);
   // Was der Indikator ist und wie er zaehlt: als ⓘ ganz rechts in der
@@ -12823,7 +12828,7 @@ function indZeilenWerte(ind,rub){
     const fin1=(indLinkCustom&&indLinkCustom[ilKey1])||fb1;
     const srcLink=`<a href="${safeUrl(fin1)}" target="_blank" rel="noopener" data-ilkey="${escH(ilKey1)}" onpointerdown="ilPressStart(this)" onpointerup="ilPressEnd()" onpointerleave="ilPressEnd()" onpointercancel="ilPressEnd()" oncontextmenu="return false" onclick="return ilClick(event,this)">${escH(srcLabel(fin1))} ↗</a>`;
     const secLink=(ind.research&&ind.research.secondarySource)?` · <a href="${safeUrl(ind.research.secondarySource)}" target="_blank" rel="noopener">${escH(ind.research.secondaryLabel||srcLabel(ind.research.secondarySource))} ↗</a>`:'';
-    actTxt=ev.actual;actCls=ac||'';fcTxt=ev.forecast||'–';prevTxt=ev.previous||'–';
+    actTxt=ev.actual;actCls=nurAnz?(ac||''):biasActCls(ind.bias,ac);fcTxt=ev.forecast||'–';prevTxt=ev.previous||'–';
     detailBody=`<div class="ind-data-src"><span class="ind-data-lbl">As of:</span> ${fmtDayHdr(ev.date)} · ${srcLink}${secLink}${nurAnzHw}${erkl}</div>`;
   }else if(ind.research){
     const r=ind.research;
@@ -12849,7 +12854,7 @@ function indZeilenWerte(ind,rub){
     // 2026-12-04 (Nutzer: "schau ob irgendwo noch die bias Farbe falsch ist"): Zinsdifferenz und Zinskurve
     // trugen dieselbe Fehlerklasse - Farbe aus Actual gegen Vorwert, Score aus der eigenen Zinsregel. Gemessen
     // CAD Yield Curve +0.38pp rot bei Score-Bias bullish, 2Y Yield Gap blau bei Score 0.
-    const ac=(r.bond||r.rohstoff||r.niveau||r.zinsdiff||r.kurve)?biasFarbe(ind.bias):(r.cot||r.sent)?r.cotColor:actualColor({name:ind.name,actual:r.actual,forecast:r.forecast,previous:r.previous},getSym().id);
+    const ac=(r.bond||r.rohstoff||r.niveau||r.zinsdiff||r.kurve)?biasFarbe(ind.bias):(r.cot||r.sent)?r.cotColor:nurAnz?actualColor({name:ind.name,actual:r.actual,forecast:r.forecast,previous:r.previous},getSym().id):biasActCls(ind.bias,actualColor({name:ind.name,actual:r.actual,forecast:r.forecast,previous:r.previous},getSym().id));
     // Zustands-Zeilen (Zinsdifferenz, Niveau) tragen bewusst kein research.date - ihr Datenstand steht in r.stand.
     const dt=fmtResearchDateFull(r.date||((r.niveau||r.zinsdiff)&&r.stand?String(r.stand).slice(0,10):null));
     const A=splitResearchVal(r.actual),F=splitResearchVal(r.forecast),P=splitResearchVal(r.previous);
