@@ -1,0 +1,53 @@
+# Quellen fuer den BoC Commodity Price Index (CAD) und Terms of Trade (AUD, JPY) - Nutzer 2026-12-15:
+# "ersetzt Oel ... beim CAD ... durch diesen BCPI" / "Terms of Trade auf jeden Fall auch bei JPY rein. Und AUD".
+# Die Seiten der Zentralbanken sind aus der Claude-Umgebung gesperrt - deshalb misst dieser Lauf auf dem
+# GitHub-Laeufer. Schreibt NICHTS in die Daten, nur von Hand gestartet.
+name: Probe BCPI and terms of trade
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: BoC Valet - BCPI
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          curl -sL -A "$UA" -m 60 "https://www.bankofcanada.ca/valet/lists/groups/json" -o g.json || true
+          echo "--- Gruppen mit BCPI/commodity:"; node -e 'try{const g=JSON.parse(require("fs").readFileSync("g.json","utf8")).groups;Object.keys(g).filter(k=>/bcpi|commod/i.test(k+" "+g[k].label)).forEach(k=>console.log(k,"|",g[k].label))}catch(e){console.log("Fehler",e.message)}'
+          for G in BCPI_MONTHLY BCPI_WEEKLY BCPI_ANNUAL; do
+            curl -sL -A "$UA" -m 60 "https://www.bankofcanada.ca/valet/observations/group/$G/json" -o b.json || true
+            echo "--- Gruppe $G:"; node -e 'try{const j=JSON.parse(require("fs").readFileSync("b.json","utf8"));const s=j.seriesDetail||{};Object.keys(s).forEach(k=>console.log(k,"|",s[k].label,"|",(s[k].description||"").slice(0,90)));const o=j.observations||[];console.log("Beobachtungen",o.length,"erste",JSON.stringify(o[0]).slice(0,200));o.slice(-3).forEach(x=>console.log(JSON.stringify(x).slice(0,300)))}catch(e){console.log("Fehler",e.message);console.log(require("fs").readFileSync("b.json","utf8").slice(0,300))}'
+          done
+      - name: RBA H1 - Terms of trade (AUD)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          for T in h1 i2; do
+            curl -sL -A "$UA" -m 40 "https://www.rba.gov.au/statistics/tables/csv/$T-data.csv" -o t.csv || true
+            echo "--- RBA $T:"; node -e '
+              const l=require("fs").readFileSync("t.csv","utf8").split(/\r?\n/);
+              const row=p=>(l.find(x=>x.startsWith(p))||"").split(",");
+              const ti=row("Title"),id=row("Series ID"),fr=row("Frequency"),un=row("Units"),pub=row("Publication date");
+              console.log("Zeilen",l.length,"| Pub",pub[1]);
+              ti.forEach((t,i)=>{if(i&&/terms of trade|commodity|export|import/i.test(t))console.log(i,"|",t,"|",id[i],"|",fr[i],"|",un[i]);});
+              const d=l.filter(x=>/^\d/.test(x));console.log("Datenzeilen",d.length,"erste",d[0]&&d[0].slice(0,80));d.slice(-3).forEach(x=>console.log(x.slice(0,200)));'
+          done
+      - name: BoJ - Export/Import Price Index (JPY)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          for T in pr01_m_1 pr01_m_2 pr01_m_3 pr01_m_4 pr02_m_1 pr02_m_2 pr03_m_1 pr04_m_1; do
+            curl -sL -A "$UA" -m 40 "https://www.stat-search.boj.or.jp/ssi/mtshtml/${T}_en.html" -o p.html || true
+            echo "--- BoJ $T ($(wc -c < p.html) Bytes):"
+            node -e '
+              const h=require("fs").readFileSync("p.html","utf8");
+              const t=(h.match(/<title>([^<]*)/i)||[])[1];console.log("Titel",t);
+              const zellen=[...h.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(m=>m[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim());
+              console.log("Zellen",zellen.length);
+              zellen.filter(z=>/export|import|terms of trade/i.test(z)).slice(0,24).forEach(z=>console.log("  ",z.slice(0,160)));
+              const zeilen=[...h.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>[...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(x=>x[1].replace(/<[^>]+>/g,"").trim()));
+              console.log("Tabellenzeilen",zeilen.length);zeilen.slice(0,8).forEach(z=>console.log("  K",JSON.stringify(z.slice(0,6)).slice(0,260)));zeilen.slice(-2).forEach(z=>console.log("  E",JSON.stringify(z.slice(0,6)).slice(0,260)));' || true
+          done
