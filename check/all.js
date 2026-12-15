@@ -172,6 +172,8 @@ const PRUEFUNGEN = [
   // csskomm + inlinest: beide 2026-09-19 aus einem Fehler derselben Sitzung
   // (ein CSS-Kommentar verschluckte Regeln, ein Inline-style hebelte eine
   // Zustandsregel aus). Statisch, deshalb im schnellen Teil.
+  // nuranzeige: Nutzer-Regel 2026-12-15 - Normalansicht der Makro-Karten nur mit Zeilen, die im Score zaehlen.
+  { n: 'nuranzeige', s: 1,  d: 'Makro-Karten: keine neue Nur-Anzeige-Zeile (SCORE_ZERO/M28_NUR_ANZEIGE nur die offenen von 2026-12-15)', f: 'check/nuranzeige.js', args: [], browser: false },
   { n: 'csskomm',   s: 1,   d: 'Kein CSS-Kommentar verschluckt Regeln', f: 'check/csskommentar.js', args: [], browser: false },
   { n: 'inlinest',  s: 1,   d: 'Kein Inline-style, der eine Zustandsregel aushebelt', f: 'check/inlinestyle.js', args: [], browser: false },
   { n: 'kartenlook', s: 34, d: 'Kartenoptik und Kopfleiste der Asset-Seite', f: 'check/kartenlook.js', args: [], browser: true },
