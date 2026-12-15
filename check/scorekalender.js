@@ -10,6 +10,7 @@
 //      Zeile erkannt (Muster mit nurTermin ausgenommen - dort ist der Wert absichtlich ein anderer).
 //   B  Die eigenen Kalenderzeilen aus tools/handel.mjs (Terms of Trade AUD/JPY, BoC-BCPI) trifft das App-Muster;
 //      TVs CAD "Commodity Prices YoY" (andere Reihe, gemessen 15.12.) trifft es NICHT.
+//   D  Veraltete Zeile (zaehlt 0) ohne Bias-Leuchten/Beat-Miss-Farbe; OUT OF DATE passt in die Zelle (919).
 //   C  Reihen mit datumArt "release" aus tools/handel.mjs: jeder der letzten 6 Release-Tage steht mit eigenem Titel
 //      in cal_hist/ (Historie im Kalender).
 // node check/scorekalender.js [--gegenprobe]   (NZD-PMI-Muster entfernt -> A rot)
@@ -59,6 +60,10 @@ const F = [];
     (e.historyFull || []).slice(-6).forEach(h => { nC++; if (!arch.has(p.c + '|' + p.titel + '|' + String(h[0]).slice(0, 10))) F.push(`C ${p.c} ${p.ind}: Release ${h[0]} fehlt in cal_hist ("${p.titel}")`); });
   });
 
+  // D (919): veraltete Zeile = neutral (zaehlt 0) - kein Bias-Leuchten, kein Beat/Miss-Actual; Marke passt in die Zelle
+  const mj = fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8'), ih = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!/if\(stale\)actCls='';/.test(mj) || !/class="ind-row \$\{stale\?'':glowClass\(ind\.bias\)\}/.test(mj)) F.push('D renderIndRow: veraltete Zeile leuchtet weiter in Bias-Farbe');
+  ['ir-stale', 'ir-await'].forEach(k => { const m = ih.match(new RegExp('\\.' + k + '\\{[^}]*\\}')); if (!m || !/max-width:calc\(100% - 6px\)/.test(m[0])) F.push(`D .${k}: max-width ohne Abzug des margin-left (ragt 4-5 px aus der Zelle, gemessen 390/1024 px)`); });
   if (F.length) { console.log('scorekalender: ' + F.length + ' Befund(e)'); F.forEach(x => console.log('  ' + x)); process.exit(1); }
   console.log(`scorekalender: ok (${nA} TV-Feed-Reihen vom App-Muster erkannt, ${partner.length} eigene Kalendertitel, ${nC} Release-Tage in cal_hist)`);
 })().catch(e => { console.log('scorekalender: Fehler ' + e.message); process.exit(1); });

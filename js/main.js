@@ -12886,7 +12886,11 @@ function renderIndRow(ind,ri,ii,rub,total,pairPos){
   const awEv=stale?null:indAwaitingEvent(getSym().id,ind);
   const awaitBadge=awEv?`<span class="ir-await" title="${escH(awEv.name)} was due on ${escH(awEv.date)}, but no source has delivered a value yet. Nothing is estimated - the figures shown are still the last confirmed ones${(ind.research&&ind.research.date)?` from ${escH(ind.research.date)}`:''}.">AWAITING VALUE</span>`:'';
   const pairCls=pairPos?` ind-pair-row ind-pair-${pairPos}`:'';
-  const mainRow=`<tr class="ind-row ${glowClass(ind.bias)}${stale?' ind-stale':''}${pairCls}" data-indbase="${escH(stripPeriodSuffix(ind.name).base)}" data-indid="${escH(ind.id)}" onclick="toggleIndDetailRow(event,'${escH(ind.id)}')" onpointerdown="biasPressStart(event,'ind',${ri},${ii})" onpointerup="biasPressEnd()" onpointerleave="biasPressEnd()" onpointercancel="biasPressEnd()" oncontextmenu="return false" title="Tap to expand · long-press to set bias">
+  // 918 (Nutzer 2026-12-15, CHF Employment/Wages, JPY Services Inflation "komplett veraltet ... warum da nicht dran
+  // steht"): gemessen stand OUT OF DATE da, aber die Zeile leuchtete weiter in Bias-Farbe (glow-bull, act-good) - obwohl
+  // sie 0 zaehlt. Veraltet = neutral: kein Bias-Leuchten, Actual ohne Beat/Miss-Farbe.
+  if(stale)actCls='';
+  const mainRow=`<tr class="ind-row ${stale?'':glowClass(ind.bias)}${stale?' ind-stale':''}${pairCls}" data-indbase="${escH(stripPeriodSuffix(ind.name).base)}" data-indid="${escH(ind.id)}" onclick="toggleIndDetailRow(event,'${escH(ind.id)}')" onpointerdown="biasPressStart(event,'ind',${ri},${ii})" onpointerup="biasPressEnd()" onpointerleave="biasPressEnd()" onpointercancel="biasPressEnd()" oncontextmenu="return false" title="Tap to expand · long-press to set bias">
     <td class="ir-name"><span class="ir-name-txt" title="${escH(indName(ind))}">${escH(indName(ind))}</span>${staleBadge}${estBadge}${awaitBadge}
     </td>
     <td class="ir-act${actCls?' '+actCls:''}" title="${escH(actTxt)}">${escH(actTxt)}</td>

@@ -97,7 +97,7 @@ const IND_EVENT_MATCHERS={
   'Core PCE':mkIndMatcher([/core pce/]),
   // Services-Inflation = Dienstleistungs-ERZEUGERPREISE (JPY: SPPI / Corporate
   // Services Price Index) - bewusst NICHT der Services-PMI.
-  'Services Inflation':mkIndMatcher([/\bsppi\b/,/corporate services price/,/services producer price/]),
+  'Services Inflation':mkIndMatcher([/\bsppi\b/,/corporate services price/,/services producer price/,/^services ppi\b/]),   // 918: TV "Services PPI YoY" (JPY, seit 10/2026)
   'Unemployment Claims':mkIndMatcher([/unemployment claims/,/jobless claims/,/claimant count/],[/continuing/,/4-week|average/]),
   // NFP / Beschaeftigungsaenderung: "Non Farm" MIT Leerzeichen korrekt erfassen
   // ("non-?farm" verfehlte das); Unemployment-/ADP-/Teilzeit-Varianten raus.

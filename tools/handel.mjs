@@ -59,9 +59,28 @@ const PARTNER = {
   'JPY|Terms of Trade': { re: /^ppi (mom|yoy|m\/m|y\/y)$/i, max: 45, titel: 'Terms of Trade MoM' },
   'AUD|Terms of Trade': { re: /^gdp (growth rate qoq|q\/q)$/i, max: 100, titel: 'Terms of Trade QoQ' },
   'CAD|Commodity Price Index': { re: null, titel: 'BoC Commodity Price Index MoM' },
+  // 918: SPPI - TV fuehrt den Termin seit 10/2026 selbst ("Services PPI YoY", 23:50 UTC), also keine eigene Zeile;
+  // Historie bleibt Bezugsmonat (TV kennt nur 2 Termine), nur der juengste Wert traegt den Release-Tag.
+  'JPY|Services Inflation': { re: /^services (ppi|producer price index) (yoy|y\/y)$/i, max: 45, titel: null, refHist: true },
 };
 
 const QUELLEN = {
+  // 918 (Nutzer: "Services Inflation ... komplett veraltet ... reparier das"): BoJ SPPI, Tabelle pr02_m_1, Reihe
+  // PR02'PRCS20_5200000000% "[Basic grouping index] All items/ Year-on-year change" (gemessen 15.12.: 10/2026 4,2 %,
+  // Update 2026/11/25 = TV "Services PPI YoY" 24.11. 23:50 UTC 4,2 %). Vorher nur der Startwert 02/2026.
+  'JPY|Services Inflation': async () => {
+    const h = await hol('https://www.stat-search.boj.or.jp/ssi/mtshtml/pr02_m_1_en.html');
+    const zeilen = [...h.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map(m => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(x => x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()));
+    const codes = zeilen.find(z => z[0] === 'Series code') || [];
+    const i = codes.indexOf("PR02'PRCS20_5200000000%");
+    if (i < 1) throw new Error('BoJ pr02_m_1: SPPI All items y/y fehlt');
+    const upd = (zeilen.find(z => z[0] === 'Last update') || [])[i] || '';
+    const pub = /^\d{4}\/\d\d\/\d\d$/.test(upd) ? upd.replace(/\//g, '-') : null;
+    const pts = [];
+    zeilen.forEach(z => { const m = (z[0] || '').match(/^(\d{4})\/(\d\d)$/); const v = Number(z[i]); if (m && z[i] !== '' && z[i] !== 'ND' && isFinite(v)) pts.push([`${m[1]}-${m[2]}`, v]); });
+    if (pts.length < 24) throw new Error('BoJ SPPI: nur ' + pts.length + ' Monate');
+    return { quelle: 'boj', event: 'Services PPI YoY (BoJ SPPI)', art: 'y/y', pub, pts, code: ` SPPI ${pts.length} Monate, letzter ${pts[pts.length - 1].join(' ')}, Update ${pub}` };
+  },
   'CAD|Commodity Price Index': async () => {
     const j = JSON.parse(await hol('https://www.bankofcanada.ca/valet/observations/group/BCPI_MONTHLY/json'));
     const lv = (j.observations || []).map(o => [String(o.d).slice(0, 7), Number(o['M.BCPI'] && o['M.BCPI'].v)]).filter(([ym, v]) => /^\d{4}-\d\d$/.test(ym) && v > 0);
@@ -109,6 +128,20 @@ function eintrag(r, alt, schl) {
   const pa = PARTNER[schl] || {};
   const tage = pa.re ? termine(schl.split('|')[0], pa.re) : null;
   const iso = t => new Date(t).toISOString();
+  if (tage && pa.refHist) {
+    // JPY SPPI: Historie = Bezugsmonat (datumArt "ref"), juengster Wert am Kalendertermin (sonst BoJ "Last update")
+    const t = releaseVon(tage, neu, pa.max);
+    const datum = t ? iso(t).slice(0, 10) : (r.pub && r.pub <= heute ? r.pub : mEnde(neu));
+    const nx = tage.find(x => x > Date.now() && (!t || x > t));
+    return {
+      actual: map[neu], forecast: null, previous: vor ? map[vor] : null, date: datum,
+      event: r.event, period: r.art, source: r.quelle, ref: neu, datumArt: 'ref',
+      ...(nx ? { next: iso(nx), nextEvent: 'Services PPI YoY' } : {}),
+      history: yms.slice(-4).map(ym => [ym === neu ? datum : mEnde(ym), map[ym]]),
+      historyFull: yms.map(ym => [ym === neu ? datum : mEnde(ym), map[ym], null]),
+      _rel: [],
+    };
+  }
   if (tage) {
     // JPY/AUD: jeder Wert am Tag seines Releases (Termin des Partner-Releases, belegt - siehe Kopf)
     const rel = {};
@@ -143,7 +176,7 @@ function eintrag(r, alt, schl) {
 // Eigene Kalenderzeilen: ff_calendar.json (naechster Termin + Releases der letzten 3 Tage) und cal_hist (jeder Release)
 function kalender(ccy, ind, e, src) {
   const pa = PARTNER[ccy + '|' + ind];
-  if (!pa) return { ff: 0, ar: 0 };
+  if (!pa || !pa.titel) return { ff: 0, ar: 0 };
   const titel = pa.titel, rel = e._rel || [];
   let ff = 0, ar = 0;
   const kal = KAL.filter(x => !(x.country === ccy && x.title === titel));

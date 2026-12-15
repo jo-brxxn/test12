@@ -2306,3 +2306,7 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Unten:** verknüpfte Assets, „＋ Subtopic“.
 - **Tipp auf einen Stichpunkt** = Bearbeitungsfenster (dort die volle Beschreibung).
 - Die aufklappbare Mindmap (852) ist auf Nutzerwunsch zurückgenommen: *„Ne mach das rückgängig zu der Karten Design wieder“*.
+
+## Veraltete Indikatorzeile = neutral (2026-12-15, 919)
+- Zeile mit **OUT OF DATE** zählt 0 im Score → **kein Bias-Leuchten** (`glowClass`), Actual ohne Beat/Miss-Farbe, Name 55 % Deckkraft. Wert bleibt sichtbar.
+- Marken `.ir-stale`/`.ir-await`: `max-width:calc(100% - 6px)` (sonst ragen sie beim Umbruch 4–5 px aus der Zelle). Wächter `check/scorekalender.js` D.

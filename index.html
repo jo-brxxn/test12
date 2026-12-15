@@ -6529,8 +6529,8 @@ body.no-ui-anim .tj-flamme.an svg{animation:none}
 /* Veralteter Indikator in der Tabelle: gedaempft + eigener Hinweis, aber
    NICHT versteckt - der Wert bleibt lesbar, er zaehlt nur nicht mehr. */
 .ind-row.ind-stale .ir-name-txt{opacity:.55}
-.ir-stale{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;margin-left:6px;font-size:var(--fs-2xs);font-weight:700;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 5px;vertical-align:middle;white-space:nowrap}
-.ir-await{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;margin-left:6px;font-size:var(--fs-2xs);font-weight:700;color:var(--t3);border:1px dashed var(--t3);border-radius:4px;padding:0 5px;vertical-align:middle;white-space:nowrap}
+.ir-stale{display:inline-block;max-width:calc(100% - 6px);overflow:hidden;text-overflow:ellipsis;flex-shrink:0;margin-left:6px;font-size:var(--fs-2xs);font-weight:700;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 5px;vertical-align:middle;white-space:nowrap}
+.ir-await{display:inline-block;max-width:calc(100% - 6px);overflow:hidden;text-overflow:ellipsis;flex-shrink:0;margin-left:6px;font-size:var(--fs-2xs);font-weight:700;color:var(--t3);border:1px dashed var(--t3);border-radius:4px;padding:0 5px;vertical-align:middle;white-space:nowrap}
 /* Meldung 'Release faellig, kein Wert' - bewusst neutraler als die
    Veraltet-Meldung: dort zaehlt etwas nicht mehr, hier fehlt nur eine
    Zahl, die es geben muesste. */
@@ -9128,11 +9128,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-918 - Score-Indikatoren in jedem Kalender: ToT AUD/JPY + BCPI eigene Kalenderzeilen, Release-Tage, 7 Muster-Luecken"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-919 - JPY Services Inflation aus BoJ SPPI; veraltete Zeilen neutral, OUT OF DATE in der Zelle"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-918</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-919</span>
     </span>
   </div>
   <div class="hdr-r">
