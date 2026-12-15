@@ -11,6 +11,7 @@
 //   B  Die eigenen Kalenderzeilen aus tools/handel.mjs (Terms of Trade AUD/JPY, BoC-BCPI) trifft das App-Muster;
 //      TVs CAD "Commodity Prices YoY" (andere Reihe, gemessen 15.12.) trifft es NICHT.
 //   D  Veraltete Zeile (zaehlt 0) ohne Bias-Leuchten/Beat-Miss-Farbe; OUT OF DATE passt in die Zelle (919).
+//   E  Ref-datierte Reihen nie Partner; ind-getaggte Low-Termine bleiben; Nur-Termin-Muster = High (922).
 //   C  Reihen mit datumArt "release" aus tools/handel.mjs: jeder der letzten 6 Release-Tage steht mit eigenem Titel
 //      in cal_hist/ (Historie im Kalender).
 // node check/scorekalender.js [--gegenprobe]   (NZD-PMI-Muster entfernt -> A rot)
@@ -63,6 +64,11 @@ const F = [];
   // D (919): veraltete Zeile = neutral (zaehlt 0) - kein Bias-Leuchten, kein Beat/Miss-Actual; Marke passt in die Zelle
   const mj = fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8'), ih = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   if (!/if\(stale\)actCls='';/.test(mj) || !/class="ind-row \$\{stale\?'':glowClass\(ind\.bias\)\}/.test(mj)) F.push('D renderIndRow: veraltete Zeile leuchtet weiter in Bias-Farbe');
+  // E (922): Ref-datierte Reihen (Monatsende) sind nie "gleiche Veroeffentlichung"; getaggte Indikator-Releases (ind)
+  // ueberleben den Kalender-Import auch als FF-"Low"; Nur-Termin-Muster faerben den Countdown-Tag rot.
+  if (!/function indRefDatiert\(/.test(mj) || !/if\(indRefDatiert\(symId,b\)\)return;/.test(mj)) F.push('E indGeschwister: Ref-datierte Reihen werden als gleiche Veroeffentlichung gewertet (JPY ToT zeigte den M2-Termin)');
+  if (!/isScoreDrivingEvent\(\{name:ev\.title\}\)\|\|\(Array\.isArray\(ev\.ind\)&&ev\.ind\.length>0\)/.test(mj)) F.push('E Kalender-Import: getaggte Indikator-Releases (ind) mit FF-Impact Low fallen raus');
+  if (/if\(mt&&!mt\.nurTermin\)g\.m\.push/.test(mj)) F.push('E impRegelnSym: Nur-Termin-Muster faerben den Countdown-Tag nicht rot');
   ['ir-stale', 'ir-await'].forEach(k => { const m = ih.match(new RegExp('\\.' + k + '\\{[^}]*\\}')); if (!m || !/max-width:calc\(100% - 6px\)/.test(m[0])) F.push(`D .${k}: max-width ohne Abzug des margin-left (ragt 4-5 px aus der Zelle, gemessen 390/1024 px)`); });
   if (F.length) { console.log('scorekalender: ' + F.length + ' Befund(e)'); F.forEach(x => console.log('  ' + x)); process.exit(1); }
   console.log(`scorekalender: ok (${nA} TV-Feed-Reihen vom App-Muster erkannt, ${partner.length} eigene Kalendertitel, ${nC} Release-Tage in cal_hist)`);

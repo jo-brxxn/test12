@@ -1096,7 +1096,9 @@ function impRegelnSym(s){
     const eigene=new Set([base]);
     if(f)Object.keys(fc).forEach(k=>{if(fc[k]===f)eigene.add(k);});
     eigene.forEach(k=>g.keys.add(k));
-    const mt=IND_EVENT_MATCHERS[base];if(mt&&!mt.nurTermin)g.m.push([mt,period,eigene]);
+    // 921: auch Nur-Termin-Muster (Geldmenge, MPC): der Termin IST der Release der Zeile - nur ihr Wert kommt
+    // aus einer anderen Quelle. Seit die Muster "Money Supply M2/M3" kennen, stand der Countdown sonst auf grauem Tag.
+    const mt=IND_EVENT_MATCHERS[base];if(mt)g.m.push([mt,period,eigene]);
     if(base==='Central Bank Rate')g.zins=true;
   }));
   return r;
@@ -2654,9 +2656,18 @@ function indWaehrungsInds(symId){
   if(s)(s.rubrics||[]).forEach(r=>(r.indicators||[]).forEach(i=>out.push(i)));
   return out;
 }
+// 921: Reihen mit datumArt "ref" (Geldmenge, BCPI, Stellenquote ...) tragen das Ende des BEZUGSZEITRAUMS, nicht den
+// Release - zwei solche Reihen haben dieselben Monatsenden und galten als "gleiche Veroeffentlichung" (gemessen:
+// JPY Terms of Trade zeigte den Termin der Geldmenge M2). Fuer den Abgleich der Release-Tage zaehlen sie nicht.
+function indRefDatiert(symId,i){
+  try{const feed=(typeof IND_DATA_FEED!=='undefined')?IND_DATA_FEED:null;if(!feed||!i)return false;
+    const c=assetEigenFeed(symId,i.name)||macroCcyFor(symId);const f=c&&feed[c]?feedEntryFor(feed[c],i.name):null;
+    return !!(f&&f.datumArt==='ref');}catch(e){return false;}
+}
 function indGeschwister(symId,ind){
   const inds=indWaehrungsInds(symId);
   const a=inds.find(i=>i.name===(ind&&ind.name))||ind;
+  if(indRefDatiert(symId,a))return[];
   const ta=indReleaseTage(a);
   if(!ta||ta.arr.length<GESCHW_K)return[];
   const heute=todayStr();
@@ -2665,6 +2676,7 @@ function indGeschwister(symId,ind){
   const out=[];
   inds.forEach(b=>{
     if(b===a||!b||b.name===a.name)return;
+    if(indRefDatiert(symId,b))return;
     const tb=indReleaseTage(b);
     if(!tb||tb.arr.length<GESCHW_K)return;
     const inB=lastA.filter(d=>tb.set.has(d)).length;
@@ -16460,7 +16472,10 @@ async function fetchFF(silent,btnEl){
       // High behandeln - egal was Forex Factory als Impact meldet. Sonst werden
       // z.B. Retail-Sales-y/y-Releases (bei FF oft nur "Low") schon hier
       // verworfen und koennen spaeter nicht mehr hochgestuft werden.
-      const isInd=isScoreDrivingEvent({name:ev.title});
+      // 921: ODER vom Workflow als Indikator-Release getaggt (ind, tools/kalender-ind.mjs) - isScoreDrivingEvent ruft die
+      // Muster ohne Waehrung auf, waehrungsgebundene (NZD "ANZ Business Confidence", FF "Low") fielen sonst raus und der
+      // Countdown der Zeile stand auf einem Tag ohne Termin (check/impactscore C, rot seit 13.12.).
+      const isInd=isScoreDrivingEvent({name:ev.title})||(Array.isArray(ev.ind)&&ev.ind.length>0);
       if(ev.impact==='High'||ev.impact==='Medium'||isCNY||isInd){
         if(!ev.date)return;
         const d=new Date(ev.date);if(isNaN(d))return;
