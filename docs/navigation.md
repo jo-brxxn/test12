@@ -1854,9 +1854,9 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 
 ## Start-Fenster „New releases“ (seit 2026-12-17, 926) — `calStartPruefen()` in `js/main.js`
 - **Nutzer:** *„wenn man die App öffnet … direkt auf dem Dashboard ein Fenster … Mini-Kalender … Events, die geschehen sind … Button Forex Factory. Einfach alle Elemente aus dem Kalender … kein neues Event … dann öffnet sich dieses Fenster nicht“*.
-- **Wann:** beim Start, nach Cloud-Abgleich + erstem Kalender-Abruf. Nur wenn ein Termin **mit Actual** jünger ist als die Marke `calStartSeen` (synchron, `docs/state-sync.md`).
+- **Wann:** beim Start, nach Cloud-Abgleich, **sobald die eigene Kalenderkopie (`ff_calendar.json`) da ist** — nicht erst nach dem Live-Abruf von Forex Factory (927: der wartete bis 51 s). Nur wenn ein Termin **von heute mit Actual** jünger ist als die Marke `calStartSeen` (synchron, `docs/state-sync.md`).
 - **Erstes Mal ohne Marke:** mit Cloud-Sync geht es auf; ohne (frischer Browser, Prüfskripte) wird nur die Marke gesetzt.
-- **Inhalt:** fester Kopf (Titel, *N new releases*, `calToolbarHtml()` = Forex Factory · High impact · Alerts · Refresh) + `calTableHtml()` mit Jetzt-Linie, vom Tag des ältesten neuen Release (max. 7 Tage) bis morgen; öffnet auf HEUTE.
+- **Inhalt:** fester Kopf (Titel, *N new releases today*, `calToolbarHtml()` = Forex Factory · High impact · Alerts · Refresh) + `calTableHtml()` **nur HEUTE** (Nutzer 927) mit Jetzt-Linie im unteren Drittel. Breite 880 px, Höhe max. 78 vh.
 - Knöpfe: **Open calendar** (Seite Calendar) · **Close**. Filter *High impact* = derselbe Zustand wie im Kalender.
 
 ## Neu laden nach > 5 min im Hintergrund (seit 2026-12-17, 926)

@@ -524,5 +524,5 @@ Nutzer-Regel: *„wenn du einen Indikator einbaust, der auch in den Score zählt
 
 ## fensteranim / startkalender / neuladen (926)
 - **fensteranim** — jedes Fenster blendet ein (Nutzer 2026-12-17). A statisch: Fenster-Klassen mit `animation`, kein `animation:none` an Fenstern. B Browser: alle `.ov` per `openM()` (Hintergrund + Fenster), Auswahl-Fenster `gwAuf()`; Klick darin startet nicht neu. Gegenprobe: `.data-picker{animation:none}`.
-- **startkalender** — Start-Fenster *New releases*: A alte Marke → offen, Kalenderleiste mit sichtbarem Forex Factory, Zeilen, Marke weiter. B gleiche Marke → zu. C frischer Browser ohne Cloud → zu, Marke gesetzt. D Sync-Ecken. Gegenprobe: Markenvergleich raus → B rot.
+- **startkalender** — Start-Fenster *New releases*: E < 8 s bei hängenden Live-Quellen, F nur heute (927); A alte Marke → offen, Kalenderleiste mit sichtbarem Forex Factory, Zeilen, Marke weiter. B gleiche Marke → zu. C frischer Browser ohne Cloud → zu, Marke gesetzt. D Sync-Ecken. Gegenprobe: Markenvergleich raus → B rot.
 - **neuladen** — 6 min versteckt → Neuladen, 2 min → nicht, offene Eingabe → nicht. Gegenprobe: Schwelle unendlich → A rot.
