@@ -32,6 +32,39 @@
    "src": "Babypips / DailyForex, Oct 20"
   },
   {
+   "id": "bf_g_2026-10-28_fx7_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "bf_g_2026-10-28_fx7",
+   "g": "USD hike repricing",
+   "d": "2026-10-28",
+   "st": "grob",
+   "t": "Fed holds 10–2 with two hike dissents → hike repricing lifts USD",
+   "p": [
+    "Oct 28: Cook and Hammack voted for +25 bp",
+    "Dec 3: USD near 21-month high",
+    "Vs basket: USD +2.9% · JPY +0.9% · CAD +0.9% · GBP +0.2% · CHF -0.0% · EUR -0.2% · NZD -1.3% · AUD -3.4%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
+   ],
+   "src": "Bloomberg Oct 28 / CBS News Nov 10–19 / Forbes Dec 3",
+   "bis": "2026-12-03"
+  },
+  {
+   "id": "bf_m_2026-10-28_fx16_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "bf_m_2026-10-28_fx16",
+   "g": "Fed hold, hawkish split",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Fed holds 3.75–4% by 10–2, two hike dissents",
+   "p": [
+    "Vs basket: AUD +0.3% · CAD +0.3% · EUR +0.2% · GBP +0.1% · CHF +0.1% · JPY +0.0% · USD -0.1% · NZD -1.0%",
+    "Same driver: USD ■ · EUR ▲ · GBP ■ · CHF ■ · JPY ■ · CAD ▲ · AUD ▲ · NZD ▼"
+   ],
+   "src": "Bloomberg / FinanceFeeds, Oct 28"
+  },
+  {
    "id": "ce_CAD_2026-10-28",
    "a": "CAD",
    "b": "bull",
@@ -115,6 +148,23 @@
    "src": "marketscreener / Bloomberg, Nov 25–26"
   },
   {
+   "id": "dt_2026-11-26_fx0_CAD",
+   "a": "CAD",
+   "b": "neu",
+   "grp": "dt_2026-11-26_fx0",
+   "g": "Holiday-thin FX",
+   "d": "2026-11-26",
+   "st": "detail",
+   "t": "US closed: BoJ hike talk + Canada hike bets",
+   "p": [
+    "BoJ member Tamura seeks quick hikes",
+    "All Big Six Canadian banks now see a Dec hike",
+    "Vs basket: AUD +0.22% · USD +0.12% · JPY +0.08% · EUR +0.08% · GBP +0.06% · CAD -0.11% · NZD -0.19% · CHF -0.28%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ▼ · JPY ■ · CAD ■ · AUD ▲ · NZD ▼"
+   ],
+   "src": "Bloomberg / Reuters, Nov 26"
+  },
+  {
    "id": "ce_CAD_2026-11-30",
    "a": "CAD",
    "b": "bull",
@@ -129,6 +179,50 @@
    "src": "Statistics Canada / BigGo Finance, Nov 30"
   },
   {
+   "id": "dt_2026-11-30_CAD_0",
+   "a": "CAD",
+   "b": "bull",
+   "d": "2026-11-30",
+   "st": "detail",
+   "t": "Q3 GDP beats → hike case firms",
+   "p": [
+    "GDP annualized 2.2% (fc 1.5%, prev 4.1%)"
+   ],
+   "src": "Statistics Canada / Reuters, Nov 30"
+  },
+  {
+   "id": "dt_2026-11-30_fx0_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-11-30_fx0",
+   "g": "Hike bets: USD + JPY",
+   "d": "2026-11-30",
+   "st": "detail",
+   "t": "Ueda signals Dec BoJ hike; Fed hike bets lift USD",
+   "p": [
+    "Ueda (Nagoya): strong chance of a December hike",
+    "Vs basket: USD +0.36% · JPY +0.33% · CAD +0.16% · GBP -0.07% · EUR -0.10% · AUD -0.14% · CHF -0.19% · NZD -0.35%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ▲ · CAD ▲ · AUD ■ · NZD ▼"
+   ],
+   "src": "Reuters / Bank of Japan / ForexLive, Nov 30"
+  },
+  {
+   "id": "dt_2026-12-01_fx0_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-12-01_fx0",
+   "g": "Risk-on, havens down",
+   "d": "2026-12-01",
+   "st": "detail",
+   "t": "Equities + oil up → CHF and JPY lag",
+   "p": [
+    "Oil +4.5% on vessel attacks near Hormuz",
+    "Vs basket: AUD +0.38% · CAD +0.27% · USD +0.24% · NZD +0.07% · GBP +0.05% · EUR +0.00% · CHF -0.50% · JPY -0.51%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ▼ · CAD ▲ · AUD ▲ · NZD ■"
+   ],
+   "src": "FXStreet / iux24 / Bloomberg, Dec 1"
+  },
+  {
    "id": "ce_CAD_2026-12-02",
    "a": "CAD",
    "b": "bull",
@@ -141,6 +235,139 @@
     "Dec 9 hike priced ~90%"
    ],
    "src": "FXStreet / iux24, Dec 2"
+  },
+  {
+   "id": "dt_2026-12-02_fx1_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-12-02_fx1",
+   "g": "Commodity FX bid",
+   "d": "2026-12-02",
+   "st": "detail",
+   "t": "Oil + metals up → CAD, AUD, NZD firm",
+   "p": [
+    "ECB's Lane backs a Dec hike",
+    "Vs basket: CAD +0.24% · AUD +0.24% · NZD +0.15% · USD -0.03% · JPY -0.04% · GBP -0.06% · EUR -0.21% · CHF -0.30%",
+    "Same driver: USD ■ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ▲ · AUD ▲ · NZD ▲"
+   ],
+   "src": "Reuters / FXStreet, Dec 2"
+  },
+  {
+   "id": "dt_2026-12-03_fx2_CAD",
+   "a": "CAD",
+   "b": "neu",
+   "grp": "dt_2026-12-03_fx2",
+   "g": "USD haven bid",
+   "d": "2026-12-03",
+   "st": "detail",
+   "t": "Fed hike bets + safe-haven flows lift USD",
+   "p": [
+    "US ISM services 55.8 (fc 54.5)",
+    "Vs basket: USD +0.26% · JPY +0.22% · EUR +0.07% · CAD +0.01% · AUD +0.01% · GBP -0.07% · CHF -0.10% · NZD -0.39%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ■ · AUD ■ · NZD ▼"
+   ],
+   "src": "Reuters / TradingView calendar, Dec 3"
+  },
+  {
+   "id": "dt_2026-12-04_CAD_0",
+   "a": "CAD",
+   "b": "bull",
+   "d": "2026-12-04",
+   "st": "detail",
+   "t": "Jobless rate drops → Dec hike near certain",
+   "p": [
+    "Unemployment 6.4% (fc 6.6%, prev 6.7%)"
+   ],
+   "src": "Bloomberg / Reuters, Dec 4"
+  },
+  {
+   "id": "dt_2026-12-09_CAD_0",
+   "a": "CAD",
+   "b": "bear",
+   "d": "2026-12-09",
+   "st": "detail",
+   "t": "BoC hikes to 2.75% as priced → sell the fact",
+   "p": [
+    "Rate 2.75% (fc 2.75%, prev 2.5%)"
+   ],
+   "src": "FXStreet / TradingView calendar, Dec 9"
+  },
+  {
+   "id": "dt_2026-12-09_fx0_CAD",
+   "a": "CAD",
+   "b": "bear",
+   "grp": "dt_2026-12-09_fx0",
+   "g": "Fed hike, read dovish",
+   "d": "2026-12-09",
+   "st": "detail",
+   "t": "Fed hikes to 4.25%, USD and yields fall",
+   "p": [
+    "Dot plot signals more hikes",
+    "US 10Y −9 bp",
+    "Vs basket: NZD +0.28% · AUD +0.20% · CHF +0.19% · GBP +0.13% · EUR +0.10% · USD -0.14% · JPY -0.32% · CAD -0.45%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ▲ · JPY ▼ · CAD ▼ · AUD ▲ · NZD ▲"
+   ],
+   "src": "Bloomberg / WSJ, Dec 9"
+  },
+  {
+   "id": "dt_2026-12-10_fx0_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-12-10_fx0",
+   "g": "USD surge",
+   "d": "2026-12-10",
+   "st": "detail",
+   "t": "Fed signals more hikes + sticky core CPI → USD jumps",
+   "p": [
+    "Core CPI YoY 2.9% (fc 2.9%, prev 2.6%)",
+    "Vs basket: USD +0.96% · JPY +0.62% · CAD +0.23% · GBP -0.14% · EUR -0.22% · CHF -0.45% · AUD -0.50% · NZD -0.50%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▼ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
+   ],
+   "src": "Reuters / Yahoo Finance, Dec 10"
+  },
+  {
+   "id": "dt_2026-12-14_CAD_0",
+   "a": "CAD",
+   "b": "neu",
+   "d": "2026-12-14",
+   "st": "detail",
+   "t": "CPI cools to 2.4% → pause odds rise",
+   "p": [
+    "CPI YoY 2.4% (fc 2.6%, prev 3.1%)"
+   ],
+   "src": "WSJ / CNBC, Dec 14"
+  },
+  {
+   "id": "dt_2026-12-14_fx0_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-12-14_fx0",
+   "g": "USD bid before CB week",
+   "d": "2026-12-14",
+   "st": "detail",
+   "t": "Musalem wants 'a few' more hikes → USD up",
+   "p": [
+    "Jan hike ~85% priced",
+    "Vs basket: USD +0.46% · JPY +0.21% · CAD +0.16% · EUR +0.09% · CHF -0.02% · GBP -0.08% · NZD -0.21% · AUD -0.62%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
+   ],
+   "src": "Bloomberg / Trading Economics, Dec 14"
+  },
+  {
+   "id": "dt_2026-12-16_fx0_CAD",
+   "a": "CAD",
+   "b": "bull",
+   "grp": "dt_2026-12-16_fx0",
+   "g": "USD bid on data",
+   "d": "2026-12-16",
+   "st": "detail",
+   "t": "Treasuries slide, USD up; NZD hit by GDP miss",
+   "p": [
+    "US retail sales MoM 0.0% (fc 0.0%)",
+    "Vs basket: USD +0.56% · JPY +0.33% · CAD +0.15% · CHF -0.06% · GBP -0.12% · AUD -0.20% · EUR -0.32% · NZD -0.33%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ■ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
+   ],
+   "src": "Bloomberg / ForexLive, Dec 16"
   }
  ]
 }

@@ -24812,3 +24812,20 @@ Nutzer: *„einen neuen Stapel … Stocks … deutlich mehr Aktien … oben erst
 - **Marker-Wächter:** `check/chartmarker.js` D misst seit 935 gegen die Kerzenzone (`root.__gcZone`) statt den Flächenrand (seit 902 liegen die Bänder in der Fläche → 458 Fehlalarme). Gegenprobe verschiebt die Bänder 140 px in die Kerzen.
 
 - **TSMC-Kennzahlen (Sonde 936):** Yahoo liefert für das ADR P/S **0.37** (USD-Marktwert ÷ TWD-Umsatz). `tools/aktien.mjs`: weicht `financialCurrency` von der Kurswährung ab, fallen P/S, P/B, EV/EBITDA weg (leer statt falsch); P/E (je Aktie in USD) und Verhältnisse innerhalb des Abschlusses bleiben. SEC: TSMC ohne us-gaap → 3J-Schnitt leer.
+
+## 936 — Marker-Backfill (T3, 2026-12-17)
+
+Nutzer: *„rückführend bis ungefähr vor 3 Monaten für jedes Asset, also mit den Gruppenmarkern … Für Detailmarker … bis 3 Wochen zurück … grobe Marker … 3 Monate“* + mittlere Stufe *„alle 4 Tage“*.
+
+- **Detail (26.11.–17.12., `markers/quelle/2026-detail.json`, 78 Einträge):** je Handelstag Gruppen-Marker (FX vs Korb, Aktien/Indizes, Metalle, Krypto, Renditen 10Y, Energie) + Einzel-Marker für eigene Nachrichten (BoC, RBA, BoE, EZB, NZ-BIP, Tesla/SpaceX, Broadcom-Zahlen …). Richtung je Asset **gemessen** (FX ±0,15 % vs Korb, sonst ±0,5 %, Renditen ±3 bp), Text/Quelle aus Nachrichten-Archiv (git-Historie von `news_archiv.json`, 5061 Schlagzeilen), Kalender (A/F/P) und Recherche.
+- **Ehrlich statt geraten (Regel 4):** große Bewegungen ohne belegten Auslöser stehen als *„no single headline found“* mit Quelle *TradingView price data* (z. B. Oracle +9,4 % 15.12., CoreWeave +13,4 % 16.12., Rally 17.12., Broadcom +8,8 % am 11.12. – die Zahlen kamen am 09.12., die Meldungen nennen die Reaktion am 10.12.).
+- **Grob/Mittel (Sep–Dez, `markers/quelle/2026-phasen.json`, 18):** Phasen aus Kurs-Wendepunkten (Zickzack): AI-Ausverkauf 06.10.–05.11., AI-Erholung 20.11.–03.12., zweiter Rückgang 03.–15.12., Metalle 22.09.–30.10. / 24.11.–09.12. / 09.–14.12., Krypto-Bärenmarkt 06.10.–05.12., USD-Repricing 28.10.–03.12., Öl drei Phasen, Erdgas-Winter, Renditen. Widersprüchliche Quelle (Fed-Erhöhung im September) bewusst weggelassen.
+- **Lücke offen:** Mittlere Stufe vor dem 09.11. nur an belegten Wendetagen (Nachrichten-Archiv vor Mitte November dünn); neue Aktien erst nach dem ersten Kurs-Nachtrag. Weiterführen = Routine (T5).
+
+## 937 — Großer Chart: Höhen-Budget für Marker-Bänder bei 390 px (2026-12-17)
+
+Aufgedeckt durch den Backfill (936): `check/chartmarker.js` D rot bei 390 px (AVGO, CAD, COPPER, CRWV, DAX, EUR, GOLD, GOOGL, INTC, MSFT, NAS …).
+- **Gemessen (GOLD 3M, Fläche 374 px):** Kerzenzone Detail **o=240 > u=218** (negativ) — `plan()` hatte kein Höhen-Budget; Bänder oben+unten fraßen die Fläche, `pinSpur()` stapelte Pins ohne freien Platz aufeinander.
+- **Wurzel behoben (`js/grosschart.js`):** Kerzen behalten mind. 38 % der Höhe (≥ 110 px); Kastenhöhe je Band aus dem Rest; passt nur eine Kastenspalte in die Breite → **ein Band oben** statt zwei (Bias zeigt jeder Kasten selbst); Pins nur für Marker, deren Kasten gezeigt wird, und kein Pin ohne freie Spur (statt Stapeln). Rest über die Kachel „+N earlier · zoom in“.
+- **Nachher:** o=188, u=334 (146 px Kerzen) auf allen drei Stufen, nichts überlappt. `chartmarker`, `markerebenen`, `notizlayout`, `ueberlappung` grün.
+- **`check/markerebenen.js` G:** zählte Gruppen-Marker je Datei doppelt (seit dem Backfill echte Gruppen in EUR und USD) → zählt eindeutige `grp||id` (18 = App).

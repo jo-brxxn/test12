@@ -3,6 +3,39 @@
  "asset": "SOL",
  "events": [
   {
+   "id": "bf_g_2026-10-06_cry6_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "bf_g_2026-10-06_cry6",
+   "g": "Crypto bear",
+   "d": "2026-10-06",
+   "st": "grob",
+   "t": "Long liquidations, ETF outflows, hike bets → BTC halves from the high",
+   "p": [
+    "Oct 7: below $84k on long liquidations",
+    "Oct 19: below $82k, ~$489M liquidated",
+    "BTC -68.7% · SOL -75.9%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Forklog Oct 7 / Bitcoin.com Oct 19 / Crypto Briefing Nov 14–20",
+   "bis": "2026-12-05"
+  },
+  {
+   "id": "bf_m_2026-10-07_cry15_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "bf_m_2026-10-07_cry15",
+   "g": "Liquidations",
+   "d": "2026-10-07",
+   "st": "mittel",
+   "t": "BTC below $84k on long liquidations",
+   "p": [
+    "BTC -2.7% · SOL -3.9%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Forklog, Oct 7"
+  },
+  {
    "id": "ce_SOL_2026-10-29",
    "a": "SOL",
    "b": "bear",
@@ -76,6 +109,66 @@
    ],
    "src": "Cryptoticker / Babypips, Dec 3",
    "bis": "2026-12-05"
+  },
+  {
+   "id": "dt_2026-12-03_cry0_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-03_cry0",
+   "g": "Crypto crash",
+   "d": "2026-12-03",
+   "st": "detail",
+   "t": "NSA quantum advisory + liquidations → crypto slump",
+   "p": [
+    "SOL -2.6% · BTC -10.9%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 3"
+  },
+  {
+   "id": "dt_2026-12-04_cry2_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-04_cry2",
+   "g": "Crypto crash",
+   "d": "2026-12-04",
+   "st": "detail",
+   "t": "Liquidations deepen the crypto slide",
+   "p": [
+    "BTC -14.9% · SOL -17.7%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 4"
+  },
+  {
+   "id": "dt_2026-12-09_cry2_SOL",
+   "a": "SOL",
+   "b": "bull",
+   "grp": "dt_2026-12-09_cry2",
+   "g": "Crypto bounce",
+   "d": "2026-12-09",
+   "st": "detail",
+   "t": "Crypto rebounds with lower yields",
+   "p": [
+    "BTC +6.5% · SOL +4.4%",
+    "Same driver: BTC ▲ · SOL ▲"
+   ],
+   "src": "TradingView price data, Dec 9"
+  },
+  {
+   "id": "dt_2026-12-10_cry3_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-10_cry3",
+   "g": "Crypto slides",
+   "d": "2026-12-10",
+   "st": "detail",
+   "t": "Crypto falls with equities",
+   "p": [
+    "BTC -7.3% · SOL -7.3%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "TradingView price data / Yahoo Finance, Dec 10"
   }
  ]
 }

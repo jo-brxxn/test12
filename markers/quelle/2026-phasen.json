@@ -1,0 +1,360 @@
+{
+"v": 1,
+"hinweis": "Grob/Mittel-Backfill 936 (Sep-Dez 2026). Phasen aus Wendepunkten der Kurse (Zickzack), Richtung je Asset gemessen ueber die Phase (FX vs Korb, Renditen 10Y), Text/Quelle aus Recherche und Nachrichten-Archiv.",
+"events": [
+{
+"id": "bf_g_2026-10-06_ai0",
+"g": "AI sell-off I",
+"a": {
+"NAS": "bear",
+"NVDA": "bear",
+"AVGO": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"ORCL": "bear",
+"CRWV": "bear",
+"MSFT": "neu",
+"GOOGL": "bear",
+"META": "bear",
+"PLTR": "bear",
+"NIKKEI": "bear",
+"SP500": "bear"
+},
+"d": "2026-10-06",
+"st": "grob",
+"t": "From the October record: doubts on AI capex returns → Nasdaq correction",
+"p": [
+"Nov 5: darkest tech day in a year, ~$2.5T off the Nasdaq 100",
+"Midterm result adds AI-infrastructure policy risk",
+"MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%"
+],
+"src": "Korea Times / Bloomberg, Nov 6",
+"bis": "2026-11-05"
+},
+{
+"id": "bf_g_2026-11-20_ai1",
+"g": "AI rebound",
+"a": {
+"NAS": "bull",
+"NVDA": "bull",
+"AVGO": "bull",
+"AMD": "bull",
+"INTC": "bull",
+"ORCL": "bull",
+"CRWV": "bull",
+"MSFT": "bear",
+"GOOGL": "bull",
+"META": "bull",
+"PLTR": "bull",
+"NIKKEI": "bull",
+"SP500": "bull"
+},
+"d": "2026-11-20",
+"st": "grob",
+"t": "Battered AI stocks rebound",
+"p": [
+"Black Friday rebound, Alphabet best day since July",
+"CRWV +32.4% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%"
+],
+"src": "AP / Trefis / ForexLive, Nov 27–30",
+"bis": "2026-12-03"
+},
+{
+"id": "bf_g_2026-12-03_ai2",
+"g": "AI pullback",
+"a": {
+"NAS": "bear",
+"NVDA": "bear",
+"AVGO": "neu",
+"AMD": "bear",
+"INTC": "bear",
+"ORCL": "neu",
+"CRWV": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"META": "bull",
+"PLTR": "bear",
+"NIKKEI": "bear",
+"SP500": "bear"
+},
+"d": "2026-12-03",
+"st": "grob",
+"t": "Payrolls −6k + Nvidia 10-Q delay → second leg lower",
+"p": [
+"Goldman cuts 2027 US growth; banks cut S&P targets",
+"META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%"
+],
+"src": "Forbes / Bloomberg / MarketWatch, Dec 4–15",
+"bis": "2026-12-15"
+},
+{
+"id": "bf_g_2026-09-22_met3",
+"g": "Metals slump",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-09-22",
+"st": "grob",
+"t": "Hormuz stalemate + oil surge → yields, USD up, metals slump",
+"p": [
+"Silver below $50 for the first time since Nov 2025",
+"Hike bets revived by oil (Oct 22)",
+"COPPER -4.6% · GOLD -11.8% · PLATINUM -23.7% · SILVER -31.1%"
+],
+"src": "Kitco Sep 28 / USAGold Oct 22 / FinanceFeeds Oct 30",
+"bis": "2026-10-30"
+},
+{
+"id": "bf_g_2026-11-24_met4",
+"g": "Metals rebound",
+"a": {
+"GOLD": "bull",
+"SILVER": "bull",
+"PLATINUM": "bull",
+"COPPER": "bull"
+},
+"d": "2026-11-24",
+"st": "grob",
+"t": "Soft US jobs + lower yields → metals rebound",
+"p": [
+"SILVER +13.7% · PLATINUM +8.7% · GOLD +7.5% · COPPER +5.2%"
+],
+"src": "Kitco, Dec 2–9",
+"bis": "2026-12-09"
+},
+{
+"id": "bf_g_2026-12-09_met5",
+"g": "Metals crash",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-12-09",
+"st": "grob",
+"t": "Fed hikes, signals more → gold −4%, silver −8% in a day",
+"p": [
+"GOLD -4.5% · COPPER -5.2% · PLATINUM -8.0% · SILVER -11.4%"
+],
+"src": "Kitco Dec 10 / Proactive Dec 14",
+"bis": "2026-12-14"
+},
+{
+"id": "bf_g_2026-10-06_cry6",
+"g": "Crypto bear",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-10-06",
+"st": "grob",
+"t": "Long liquidations, ETF outflows, hike bets → BTC halves from the high",
+"p": [
+"Oct 7: below $84k on long liquidations",
+"Oct 19: below $82k, ~$489M liquidated",
+"BTC -68.7% · SOL -75.9%"
+],
+"src": "Forklog Oct 7 / Bitcoin.com Oct 19 / Crypto Briefing Nov 14–20",
+"bis": "2026-12-05"
+},
+{
+"id": "bf_g_2026-10-28_fx7",
+"g": "USD hike repricing",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "bull",
+"CAD": "bull",
+"AUD": "bear",
+"NZD": "bear"
+},
+"d": "2026-10-28",
+"st": "grob",
+"t": "Fed holds 10–2 with two hike dissents → hike repricing lifts USD",
+"p": [
+"Oct 28: Cook and Hammack voted for +25 bp",
+"Dec 3: USD near 21-month high",
+"Vs basket: USD +2.9% · JPY +0.9% · CAD +0.9% · GBP +0.2% · CHF -0.0% · EUR -0.2% · NZD -1.3% · AUD -3.4%"
+],
+"src": "Bloomberg Oct 28 / CBS News Nov 10–19 / Forbes Dec 3",
+"bis": "2026-12-03"
+},
+{
+"id": "bf_g_2026-09-29_en8",
+"a": "OIL",
+"b": "bull",
+"d": "2026-09-29",
+"st": "grob",
+"t": "Hormuz stalemate → oil surges, revives hike bets",
+"p": [
+"OIL +15.7%"
+],
+"src": "Kitco Sep 28 / USAGold Oct 22",
+"bis": "2026-10-30"
+},
+{
+"id": "bf_g_2026-10-30_en9",
+"a": "OIL",
+"b": "bear",
+"d": "2026-10-30",
+"st": "grob",
+"t": "Iran peace hopes + Gulf exports recover → oil −23%",
+"p": [
+"OIL -25.9%"
+],
+"src": "Star-Advertiser / Trading Economics / Nation Thailand, Nov 2–23",
+"bis": "2026-11-23"
+},
+{
+"id": "bf_g_2026-12-02_en10",
+"a": "OIL",
+"b": "bear",
+"d": "2026-12-02",
+"st": "grob",
+"t": "2027 surplus forecasts → oil gives back the Hormuz rebound",
+"p": [
+"OIL -13.9%"
+],
+"src": "Bloomberg (Morgan Stanley Brent cut), Dec 9",
+"bis": "2026-12-15"
+},
+{
+"id": "bf_g_2026-10-26_met11",
+"a": "NATGAS",
+"b": "bull",
+"d": "2026-10-26",
+"st": "grob",
+"t": "Cold-spell forecasts → natural gas +55%",
+"p": [
+"NATGAS +43.5%"
+],
+"src": "Trading Economics Nov 9–10 / Barchart Nov 24",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_g_2026-12-03_yld12",
+"g": "Yields lower",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "bear",
+"GBYIELD": "bear",
+"CHYIELD": "bear",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-12-03",
+"st": "grob",
+"t": "Payrolls −6k → yields drop, Fed hike read dovish",
+"p": [
+"10Y: EUR -15 bp · JPY -17 bp · NZD -19 bp · CHF -19 bp · USD -24 bp · AUD -25 bp · GBP -28 bp · CAD -28 bp"
+],
+"src": "Reuters via Kitco Dec 4 / Bloomberg Dec 9",
+"bis": "2026-12-15"
+},
+{
+"id": "bf_m_2026-09-28_met13",
+"g": "Hormuz stalemate",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "neu"
+},
+"d": "2026-09-28",
+"st": "mittel",
+"t": "Hormuz stalemate drives yields and USD up → metals sell off",
+"p": [
+"COPPER -2.0% · PLATINUM -3.1% · GOLD -4.0% · SILVER -5.9%"
+],
+"src": "Kitco AM Report, Sep 28"
+},
+{
+"id": "bf_m_2026-10-22_met14",
+"g": "Oil revives hike bets",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-10-22",
+"st": "mittel",
+"t": "Oil surge revives hike bets → silver to $55.94",
+"p": [
+"COPPER -2.8% · GOLD -2.9% · PLATINUM -3.6% · SILVER -5.9%"
+],
+"src": "USAGold, Oct 22"
+},
+{
+"id": "bf_m_2026-10-07_cry15",
+"g": "Liquidations",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-10-07",
+"st": "mittel",
+"t": "BTC below $84k on long liquidations",
+"p": [
+"BTC -2.7% · SOL -3.9%"
+],
+"src": "Forklog, Oct 7"
+},
+{
+"id": "bf_m_2026-10-28_fx16",
+"g": "Fed hold, hawkish split",
+"a": {
+"USD": "neu",
+"EUR": "bull",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "bull",
+"NZD": "bear"
+},
+"d": "2026-10-28",
+"st": "mittel",
+"t": "Fed holds 3.75–4% by 10–2, two hike dissents",
+"p": [
+"Vs basket: AUD +0.3% · CAD +0.3% · EUR +0.2% · GBP +0.1% · CHF +0.1% · JPY +0.0% · USD -0.1% · NZD -1.0%"
+],
+"src": "Bloomberg / FinanceFeeds, Oct 28"
+},
+{
+"id": "bf_m_2026-11-05_ai17",
+"g": "AI rout",
+"a": {
+"NAS": "bear",
+"NVDA": "bear",
+"AVGO": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"ORCL": "bear",
+"CRWV": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"META": "bear",
+"PLTR": "bear",
+"NIKKEI": "bear",
+"SP500": "bear"
+},
+"d": "2026-11-05",
+"st": "mittel",
+"t": "Darkest tech day in a year: AI capex doubts",
+"p": [
+"AMD −17%, Nvidia ~−9%",
+"NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · AMD -19.0%"
+],
+"src": "Korea Times / Bloomberg, Nov 5–6"
+}
+]
+}

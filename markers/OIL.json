@@ -3,6 +3,32 @@
  "asset": "OIL",
  "events": [
   {
+   "id": "bf_g_2026-09-29_en8",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-09-29",
+   "st": "grob",
+   "t": "Hormuz stalemate → oil surges, revives hike bets",
+   "p": [
+    "OIL +15.7%"
+   ],
+   "src": "Kitco Sep 28 / USAGold Oct 22",
+   "bis": "2026-10-30"
+  },
+  {
+   "id": "bf_g_2026-10-30_en9",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "grob",
+   "t": "Iran peace hopes + Gulf exports recover → oil −23%",
+   "p": [
+    "OIL -25.9%"
+   ],
+   "src": "Star-Advertiser / Trading Economics / Nation Thailand, Nov 2–23",
+   "bis": "2026-11-23"
+  },
+  {
    "id": "ce_OIL_2026-11-02",
    "a": "OIL",
    "b": "bear",
@@ -47,6 +73,54 @@
    ],
    "src": "FXStreet / iux24, Dec 1–2",
    "bis": "2026-12-02"
+  },
+  {
+   "id": "dt_2026-12-01_OIL_1",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-12-01",
+   "st": "detail",
+   "t": "Attacks on vessels near Hormuz → oil rebounds",
+   "p": [],
+   "src": "FXStreet / iux24, Dec 1"
+  },
+  {
+   "id": "bf_g_2026-12-02_en10",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-12-02",
+   "st": "grob",
+   "t": "2027 surplus forecasts → oil gives back the Hormuz rebound",
+   "p": [
+    "OIL -13.9%"
+   ],
+   "src": "Bloomberg (Morgan Stanley Brent cut), Dec 9",
+   "bis": "2026-12-15"
+  },
+  {
+   "id": "dt_2026-12-03_OIL_0",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-12-03",
+   "st": "detail",
+   "t": "Oil gives back the Hormuz premium",
+   "p": [],
+   "src": "TradingView price data, Dec 3 (no single headline in the feed)"
+  },
+  {
+   "id": "dt_2026-12-11_en1_OIL",
+   "a": "OIL",
+   "b": "bear",
+   "grp": "dt_2026-12-11_en1",
+   "g": "Oil slump",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Oil −5% as 2027 surplus forecasts mount",
+   "p": [
+    "NATGAS -1.3% · OIL -5.3%",
+    "Same driver: OIL ▼ · NATGAS ▼"
+   ],
+   "src": "Bloomberg (Morgan Stanley Brent cut), Dec 9–11"
   }
  ]
 }

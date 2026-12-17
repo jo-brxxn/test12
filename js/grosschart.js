@@ -384,7 +384,9 @@ function erstellen(root) {
         const kand = [soll, ...belegt.flatMap(([a, b]) => [b + 3, a - 3 - W])].filter(c => Math.abs(c - soll) <= 3 * (W + 3) && frei(c));
         if (kand.length) { left = kand.sort((p, q) => Math.abs(p - soll) - Math.abs(q - soll))[0]; break; }
       }
-      if (r >= maxRows) { r = maxRows - 1; left = soll; }
+      // 936: kein freier Platz in den erlaubten Reihen -> KEIN Kreis (vorher: in die letzte Reihe auf Soll = auf
+      // einen anderen Kreis). Der Kasten im Band bleibt, die Notiz ist ueber ihn erreichbar.
+      if (r >= maxRows) return;
       (rows[r] = rows[r] || []).push([left, left + W]); out.push({ it, r, left });
     });
     return { out, rows: rows.length };
@@ -418,14 +420,28 @@ function erstellen(root) {
     it.forEach((x, i) => { x.nr = i + 1; });
     root.__gcN = it.length;   // fuer check/notizlayout.js: Notizen im Bild
     // Paar: Basis oben, Quote unten. Einzelnes Asset: bullish + neutral oben, bearish unten.
-    const ob = x => S.paar ? x.n.pm.a === S.paar[0] : x.n.bias !== 'bear';
+    const tb = eng() ? 0 : 104, BW = Math.max(140, pw() - tb);
+    // 936: passt nur EINE Kastenspalte (Handy), gibt es ein einziges Band oben - zwei Baender + zwei Spuren liessen
+    // bei 374 px Flaechenhoehe 30 px fuer die Kerzen. Die Richtung zeigt jeder Kasten selbst (Farbe).
+    const einBand = Math.floor((BW + GAP) / (minBreite() + GAP)) <= 1;
+    const ob = x => einBand ? true : S.paar ? x.n.pm.a === S.paar[0] : x.n.bias !== 'bear';
     const A = it.filter(ob), B = it.filter(x => !ob(x));
-    const tb = eng() ? 0 : 104, BW = Math.max(140, pw() - tb), maxH = (eng() ? 28 : 46) * 2 + GAP;
+    // 936 Hoehenbudget (gemessen GOLD 3M 390 px, Flaeche 374 px, Ebene Detail: Reservierung oben bis 240, unten ab
+    // 218 -> Kerzenzone NEGATIV, Kreise aufeinander). Die Kerzen bekommen zuerst ihre Mindesthoehe, Band + Spur
+    // teilen sich den Rest je Seite; passt es nicht, zeigt das Band weniger Kaesten ("+N earlier · zoom in").
+    const BP = 18;   // Innenabstand 2x8 + Farblinie 2 px des Bandes (903, Variante 5 fest)
+    const minK = Math.max(110, Math.round(PH * 0.38)), seite = Math.max(56, (PH - oben - minK) / (einBand ? 1 : 2));
+    let maxH = Math.max(28, Math.min((eng() ? 28 : 46) * 2 + GAP, seite - BP - 6 - 26));
+    // Nur eine Spalte (Handy): mindestens 2 Reihen = neuester Kasten + Kachel "+N earlier", sonst bliebe nur die Kachel
+    if (einBand) maxH = Math.max(maxH, 28 * 2 + GAP);
     const ra = raster(A, maxH, minBreite(), BW), rb = raster(B, maxH, minBreite(), BW);
     ra.titel = S.paar ? S.paar[0] : 'Bullish · neutral'; rb.titel = S.paar ? S.paar[1] : 'Bearish'; ra.tb = rb.tb = tb;
-    const sa = pinSpur(A, 12), sb = pinSpur(B, 12);
+    // Kreise nur fuer Notizen, deren Kasten im Band steht (sonst Nummer ohne Kasten), Reihen nach Restplatz
+    const gezeigt = r => new Set(r.zellen.map(z => z.it));
+    const spurMax = r => Math.max(1, Math.min(12, Math.floor((seite - (r.rows ? r.h + BP + 6 : 0) + 4) / 26)));
+    const ga = gezeigt(ra), gb = gezeigt(rb);
+    const sa = pinSpur(A.filter(x => ga.has(x)), spurMax(ra)), sb = pinSpur(B.filter(x => gb.has(x)), spurMax(rb));
     // 901: Band (Kaesten) ganz oben/unten in der Flaeche, dazwischen die Nummern-Spuren, dann die Kerzen
-    const BP = 18;   // Innenabstand 2x8 + Farblinie 2 px des Bandes (903, Variante 5 fest)
     ra.top = oben; const obenSp = ra.rows ? oben + ra.h + BP + 6 : oben;
     rb.top = rb.rows ? PH - 4 - (rb.h + BP) : PH;
     sa.seite = 'o'; sa.h = spurH(sa.rows); sa.y0 = obenSp;

@@ -63,7 +63,8 @@ const ROOT=path.join(__dirname,'..'),MD=path.join(ROOT,'markers');
   await p.evaluate(()=>{closeM('mPreisGross');gcAuf('EUR/USD');});
   await p.waitForFunction(()=>resNotes().some(n=>n.id==='cg_test_USD'),null,{timeout:15000}).catch(()=>F.push('G: Test-Gruppe nicht geladen'));
   await p.evaluate(()=>document.querySelector('#mPreisGross [data-st="detail"]').click());await p.waitForTimeout(300);
-  {const n=await p.evaluate(()=>{const z=gcZustand();return z.notes;});const ein=(JSON.parse(fs.readFileSync(path.join(MD,'EUR.json'),'utf8')).events.concat(JSON.parse(fs.readFileSync(path.join(MD,'USD.json'),'utf8')).events)).filter(e=>e.st==='detail').length;
+  {const n=await p.evaluate(()=>{const z=gcZustand();return z.notes;});// 936: echte Gruppen (Backfill) stehen in BEIDEN Dateien -> erwartet = eindeutig je grp (sonst je Id)
+   const ein=new Set((JSON.parse(fs.readFileSync(path.join(MD,'EUR.json'),'utf8')).events.concat(JSON.parse(fs.readFileSync(path.join(MD,'USD.json'),'utf8')).events)).filter(e=>e.st==='detail').map(e=>e.grp||e.id)).size;
    if(n!==ein+1)F.push(`G: Paar EUR/USD zeigt ${n} Detail-Marker, erwartet ${ein+1} (Gruppe einmal)`);}
   await p.evaluate(()=>{gcEbeneSetzen('mittel');closeM('mPreisGross');});
   E.forEach(e=>F.push('JS-Fehler: '+e));

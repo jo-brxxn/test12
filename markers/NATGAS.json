@@ -18,6 +18,19 @@
    "bis": "2026-10-26"
   },
   {
+   "id": "bf_g_2026-10-26_met11",
+   "a": "NATGAS",
+   "b": "bull",
+   "d": "2026-10-26",
+   "st": "grob",
+   "t": "Cold-spell forecasts → natural gas +55%",
+   "p": [
+    "NATGAS +43.5%"
+   ],
+   "src": "Trading Economics Nov 9–10 / Barchart Nov 24",
+   "bis": "2026-12-10"
+  },
+  {
    "id": "ce_NATGAS_2026-11-09",
    "a": "NATGAS",
    "b": "bull",
@@ -45,6 +58,41 @@
     "Dec Nymex contract expires Nov 25"
    ],
    "src": "Barchart via Yahoo Finance, Nov 24"
+  },
+  {
+   "id": "dt_2026-12-10_NATGAS_1",
+   "a": "NATGAS",
+   "b": "bull",
+   "d": "2026-12-10",
+   "st": "detail",
+   "t": "Natural gas +8.9%",
+   "p": [],
+   "src": "TradingView price data, Dec 10 (no single headline in the feed)"
+  },
+  {
+   "id": "dt_2026-12-11_en1_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "dt_2026-12-11_en1",
+   "g": "Oil slump",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Oil −5% as 2027 surplus forecasts mount",
+   "p": [
+    "NATGAS -1.3% · OIL -5.3%",
+    "Same driver: OIL ▼ · NATGAS ▼"
+   ],
+   "src": "Bloomberg (Morgan Stanley Brent cut), Dec 9–11"
+  },
+  {
+   "id": "dt_2026-12-17_NATGAS_3",
+   "a": "NATGAS",
+   "b": "bear",
+   "d": "2026-12-17",
+   "st": "detail",
+   "t": "Natural gas −8.1%",
+   "p": [],
+   "src": "TradingView price data, Dec 17 (no single headline found)"
   }
  ]
 }

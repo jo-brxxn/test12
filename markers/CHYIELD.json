@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "asset": "CHYIELD",
+ "events": [
+  {
+   "id": "dt_2026-12-01_yld2_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bull",
+   "grp": "dt_2026-12-01_yld2",
+   "g": "Global yields up",
+   "d": "2026-12-01",
+   "st": "detail",
+   "t": "Dec Fed + ECB hike bets → yields higher",
+   "p": [
+    "US ISM mfg 55.4 (fc 55, prev 55.5)",
+    "JOLTS 7.74M (fc 7.45M)",
+    "10Y: USD +13 bp · CAD +9 bp · GBP +8 bp · CHF +6 bp · EUR +4 bp · AUD +1 bp · NZD -0 bp · JPY -3 bp",
+    "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "Trading Economics / TradingView calendar, Dec 1"
+  },
+  {
+   "id": "bf_g_2026-12-03_yld12_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_g_2026-12-03_yld12",
+   "g": "Yields lower",
+   "d": "2026-12-03",
+   "st": "grob",
+   "t": "Payrolls −6k → yields drop, Fed hike read dovish",
+   "p": [
+    "10Y: EUR -15 bp · JPY -17 bp · NZD -19 bp · CHF -19 bp · USD -24 bp · AUD -25 bp · GBP -28 bp · CAD -28 bp",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "Reuters via Kitco Dec 4 / Bloomberg Dec 9",
+   "bis": "2026-12-15"
+  },
+  {
+   "id": "dt_2026-12-04_yld1_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "dt_2026-12-04_yld1",
+   "g": "Yields fall on payrolls",
+   "d": "2026-12-04",
+   "st": "detail",
+   "t": "Payrolls −6k → yields drop",
+   "p": [
+    "NFP −6K (fc 90K, prev 144K)",
+    "Unemployment 4.0% (fc 4.1%)",
+    "10Y: JPY +1 bp · NZD -1 bp · AUD -2 bp · CHF -3 bp · EUR -4 bp · CAD -7 bp · USD -7 bp · GBP -7 bp",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▼ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "Reuters via Kitco / TradingView calendar, Dec 4"
+  },
+  {
+   "id": "dt_2026-12-08_yld0_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "dt_2026-12-08_yld0",
+   "g": "Yields drift lower",
+   "d": "2026-12-08",
+   "st": "detail",
+   "t": "Pre-Fed positioning; RBA holds",
+   "p": [
+    "10Y: USD +0 bp · CHF -1 bp · GBP -2 bp · EUR -3 bp · CAD -4 bp · JPY -5 bp · NZD -5 bp · AUD -8 bp",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "WSJ / Reuters, Dec 8"
+  },
+  {
+   "id": "dt_2026-12-11_yld0_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "dt_2026-12-11_yld0",
+   "g": "Yields ease",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Yields ease after the Fed week",
+   "p": [
+    "UK GDP MoM 0.0% (fc 0.1%)",
+    "10Y: CAD +0 bp · AUD -3 bp · NZD -3 bp · EUR -4 bp · CHF -4 bp · USD -5 bp · GBP -8 bp · JPY -10 bp",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ■ · AUYIELD ■ · NZYIELD ▼"
+   ],
+   "src": "247wallst / TradingView calendar, Dec 11"
+  },
+  {
+   "id": "dt_2026-12-17_yld1_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bull",
+   "grp": "dt_2026-12-17_yld1",
+   "g": "Global yields up",
+   "d": "2026-12-17",
+   "st": "detail",
+   "t": "ECB hikes, BoE holds → yields higher",
+   "p": [
+    "10Y: NZD +11 bp · AUD +10 bp · JPY +10 bp · CAD +9 bp · USD +8 bp · GBP +7 bp · CHF +7 bp · EUR +3 bp",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ▲ · CAYIELD ▲ · AUYIELD ▲ · NZYIELD ▲"
+   ],
+   "src": "CNBC / Reuters, Dec 17"
+  }
+ ]
+}

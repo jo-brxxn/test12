@@ -19,6 +19,22 @@
    "bis": "2026-11-17"
   },
   {
+   "id": "dt_2026-11-27_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "neu",
+   "grp": "dt_2026-11-27_met1",
+   "g": "Metals rally",
+   "d": "2026-11-27",
+   "st": "detail",
+   "t": "China profits + stock support pledge → metals jump",
+   "p": [
+    "Copper best day since January",
+    "SILVER +5.1% · COPPER +4.1% · PLATINUM +3.2% · GOLD +2.4% · IRONORE -0.1%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ■"
+   ],
+   "src": "XTB / Trading Economics, Nov 27"
+  },
+  {
    "id": "ce_IRONORE_2026-12-02",
    "a": "IRONORE",
    "b": "bull",
@@ -31,6 +47,126 @@
     "Mill output steadies at a yearly low"
    ],
    "src": "SMM, Dec 2"
+  },
+  {
+   "id": "dt_2026-12-02_met0_IRONORE",
+   "a": "IRONORE",
+   "b": "bull",
+   "grp": "dt_2026-12-02_met0",
+   "g": "Soft US jobs → metals",
+   "d": "2026-12-02",
+   "st": "detail",
+   "t": "ADP +76k → gold and silver rebound",
+   "p": [
+    "SILVER +3.1% · PLATINUM +2.0% · GOLD +1.5% · COPPER +1.2% · IRONORE +1.1%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ▲"
+   ],
+   "src": "Bloomberg / Kitco, Dec 2"
+  },
+  {
+   "id": "dt_2026-12-03_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "neu",
+   "grp": "dt_2026-12-03_met1",
+   "g": "Metals extend",
+   "d": "2026-12-03",
+   "st": "detail",
+   "t": "Soft labor data → precious metals rally on",
+   "p": [
+    "SILVER +3.1% · PLATINUM +2.2% · GOLD +2.0% · COPPER +0.6% · IRONORE -0.3%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ■"
+   ],
+   "src": "Kitco, Dec 3"
+  },
+  {
+   "id": "dt_2026-12-07_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "bear",
+   "grp": "dt_2026-12-07_met1",
+   "g": "Metals retreat",
+   "d": "2026-12-07",
+   "st": "detail",
+   "t": "Gold off 2-week high before the Fed",
+   "p": [
+    "PLATINUM +0.4% · IRONORE -0.5% · GOLD -1.1% · COPPER -1.5% · SILVER -2.9%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ▼ · IRONORE ▼"
+   ],
+   "src": "Reuters, Dec 7"
+  },
+  {
+   "id": "dt_2026-12-09_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "bull",
+   "grp": "dt_2026-12-09_met1",
+   "g": "Metals pop",
+   "d": "2026-12-09",
+   "st": "detail",
+   "t": "Lower US yields → metals jump into the Fed",
+   "p": [
+    "SILVER +4.2% · PLATINUM +3.1% · GOLD +1.9% · COPPER +1.9% · IRONORE +0.9%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ▲"
+   ],
+   "src": "Kitco / Trading Economics, Dec 9"
+  },
+  {
+   "id": "dt_2026-12-10_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "bear",
+   "grp": "dt_2026-12-10_met1",
+   "g": "Metals crash",
+   "d": "2026-12-10",
+   "st": "detail",
+   "t": "Gold −4%, silver −8% on Fed fears + equity sell-off",
+   "p": [
+    "IRONORE -0.8% · COPPER -3.2% · GOLD -4.0% · PLATINUM -5.6% · SILVER -8.6%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼ · IRONORE ▼"
+   ],
+   "src": "Kitco PM Report, Dec 10"
+  },
+  {
+   "id": "dt_2026-12-14_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "bear",
+   "grp": "dt_2026-12-14_met1",
+   "g": "Metals extend losses",
+   "d": "2026-12-14",
+   "st": "detail",
+   "t": "Strong USD + hike bets weigh on metals",
+   "p": [
+    "IRONORE -1.1% · COPPER -1.2% · GOLD -1.8% · PLATINUM -1.8% · SILVER -4.4%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼ · IRONORE ▼"
+   ],
+   "src": "Proactive Investors, Dec 14"
+  },
+  {
+   "id": "dt_2026-12-15_met1_IRONORE",
+   "a": "IRONORE",
+   "b": "neu",
+   "grp": "dt_2026-12-15_met1",
+   "g": "Bargain hunting",
+   "d": "2026-12-15",
+   "st": "detail",
+   "t": "Gold up on bargain hunting",
+   "p": [
+    "SILVER +1.9% · PLATINUM +1.9% · GOLD +1.1% · IRONORE +0.3% · COPPER -1.4%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▼ · IRONORE ■"
+   ],
+   "src": "Reuters, Dec 15"
+  },
+  {
+   "id": "dt_2026-12-17_met2_IRONORE",
+   "a": "IRONORE",
+   "b": "neu",
+   "grp": "dt_2026-12-17_met2",
+   "g": "Metals up",
+   "d": "2026-12-17",
+   "st": "detail",
+   "t": "Metals rise with risk appetite and a softer USD",
+   "p": [
+    "PLATINUM +3.2% · SILVER +3.1% · COPPER +2.8% · GOLD +1.5% · IRONORE +0.2%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ■"
+   ],
+   "src": "TradingView price data, Dec 17"
   }
  ]
 }

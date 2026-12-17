@@ -3,6 +3,40 @@
  "asset": "NIKKEI",
  "events": [
   {
+   "id": "bf_g_2026-10-06_ai0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "bf_g_2026-10-06_ai0",
+   "g": "AI sell-off I",
+   "d": "2026-10-06",
+   "st": "grob",
+   "t": "From the October record: doubts on AI capex returns → Nasdaq correction",
+   "p": [
+    "Nov 5: darkest tech day in a year, ~$2.5T off the Nasdaq 100",
+    "Midterm result adds AI-infrastructure policy risk",
+    "MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ■ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+   ],
+   "src": "Korea Times / Bloomberg, Nov 6",
+   "bis": "2026-11-05"
+  },
+  {
+   "id": "bf_m_2026-11-05_ai17_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "bf_m_2026-11-05_ai17",
+   "g": "AI rout",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Darkest tech day in a year: AI capex doubts",
+   "p": [
+    "AMD −17%, Nvidia ~−9%",
+    "NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · AMD -19.0%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+   ],
+   "src": "Korea Times / Bloomberg, Nov 5–6"
+  },
+  {
    "id": "ce_NIKKEI_2026-11-06",
    "a": "NIKKEI",
    "b": "bear",
@@ -18,6 +52,23 @@
    "src": "RTTNews / investingLive / Trading Economics, Nov 6"
   },
   {
+   "id": "bf_g_2026-11-20_ai1_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "bf_g_2026-11-20_ai1",
+   "g": "AI rebound",
+   "d": "2026-11-20",
+   "st": "grob",
+   "t": "Battered AI stocks rebound",
+   "p": [
+    "Black Friday rebound, Alphabet best day since July",
+    "CRWV +32.4% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%",
+    "Same driver: NAS ▲ · NVDA ▲ · AVGO ▲ · AMD ▲ · INTC ▲ · ORCL ▲ · CRWV ▲ · MSFT ▼ · GOOGL ▲ · META ▲ · PLTR ▲ · NIKKEI ▲ · SP500 ▲"
+   ],
+   "src": "AP / Trefis / ForexLive, Nov 27–30",
+   "bis": "2026-12-03"
+  },
+  {
    "id": "ce_NIKKEI_2026-11-20",
    "a": "NIKKEI",
    "b": "bear",
@@ -30,6 +81,186 @@
     "Japan + Korea −5%"
    ],
    "src": "IBTimes AU / Kotak Neo, Nov 20"
+  },
+  {
+   "id": "dt_2026-11-27_risk0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "dt_2026-11-27_risk0",
+   "g": "AI rebound",
+   "d": "2026-11-27",
+   "st": "detail",
+   "t": "Black Friday: battered AI stocks rebound",
+   "p": [
+    "INTC +5.2% · PLTR +5.1% · TSLA +5.1% · AMD +4.5% · AMZN +3.9% · AVGO +3.7% · CRWV +3.6% · ORCL +3.1% · META +3.1% · NAS +2.6% · NIKKEI +2.1% · RUSSELL +1.7% · SP500 +1.6% · DAX +0.9% · AAPL +0.8% · NVDA +0.8% · GOOGL +0.7% · MSFT +0.6%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  },
+  {
+   "id": "dt_2026-11-30_risk1_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "dt_2026-11-30_risk1",
+   "g": "AI stocks lead",
+   "d": "2026-11-30",
+   "st": "detail",
+   "t": "AI stocks lift Nasdaq as yields rise",
+   "p": [
+    "Alphabet best day since July (Jefferies Buy)",
+    "CRWV +8.3% · GOOGL +7.1% · AVGO +3.8% · TSLA +3.4% · INTC +3.1% · ORCL +3.0% · NIKKEI +2.3% · AMZN +1.8% · NVDA +1.4% · NAS +1.3% · AMD +0.8% · META +0.7% · SP500 +0.6% · RUSSELL +0.0% · DAX -0.3% · MSFT -1.2% · AAPL -1.3% · PLTR -2.2%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲"
+   ],
+   "src": "ForexLive / Trefis, Nov 30"
+  },
+  {
+   "id": "dt_2026-12-01_risk1_NIKKEI",
+   "a": "NIKKEI",
+   "b": "neu",
+   "grp": "dt_2026-12-01_risk1",
+   "g": "Chip rally",
+   "d": "2026-12-01",
+   "st": "detail",
+   "t": "AMD, Intel, Palantir lead tech higher",
+   "p": [
+    "Palantir: two Buy initiations",
+    "AMD +8.1% · PLTR +7.0% · CRWV +6.2% · INTC +5.5% · AVGO +5.3% · NVDA +2.7% · TSLA +2.6% · META +2.3% · NAS +1.7% · GOOGL +1.6% · AMZN +1.4% · SP500 +0.8% · DAX +0.7% · RUSSELL +0.5% · NIKKEI +0.5% · AAPL -0.8% · ORCL -1.1% · MSFT -2.4%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▼ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+   ],
+   "src": "InsiderFinance / Trefis, Dec 1"
+  },
+  {
+   "id": "bf_g_2026-12-03_ai2_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "bf_g_2026-12-03_ai2",
+   "g": "AI pullback",
+   "d": "2026-12-03",
+   "st": "grob",
+   "t": "Payrolls −6k + Nvidia 10-Q delay → second leg lower",
+   "p": [
+    "Goldman cuts 2027 US growth; banks cut S&P targets",
+    "META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ■ · AMD ▼ · INTC ▼ · ORCL ■ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▲ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+   ],
+   "src": "Forbes / Bloomberg / MarketWatch, Dec 4–15",
+   "bis": "2026-12-15"
+  },
+  {
+   "id": "dt_2026-12-04_risk0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "dt_2026-12-04_risk0",
+   "g": "AI sell-off",
+   "d": "2026-12-04",
+   "st": "detail",
+   "t": "Payrolls −6k + Nvidia 10-Q delay → AI sell-off",
+   "p": [
+    "DAX +0.4% · RUSSELL -0.2% · AAPL -0.3% · META -0.3% · SP500 -1.5% · AMZN -1.7% · PLTR -2.1% · GOOGL -2.3% · NAS -2.6% · NIKKEI -2.7% · TSLA -3.4% · MSFT -3.7% · INTC -7.5% · NVDA -8.1% · AVGO -8.1% · AMD -8.4% · ORCL -9.9% · CRWV -13.0%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ■ · DAX ■ · NIKKEI ▼ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+   ],
+   "src": "Forbes / Semafor via Yahoo Finance, Dec 4"
+  },
+  {
+   "id": "dt_2026-12-07_risk0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "dt_2026-12-07_risk0",
+   "g": "Tech slips",
+   "d": "2026-12-07",
+   "st": "detail",
+   "t": "Tesla −10% drags; S&P 500 −1%",
+   "p": [
+    "META +3.9% · MSFT +1.9% · AAPL +1.0% · GOOGL +0.9% · AMZN +0.3% · PLTR -0.2% · DAX -0.5% · NIKKEI -0.5% · SP500 -1.0% · NAS -1.7% · RUSSELL -1.7% · AVGO -2.2% · ORCL -2.8% · INTC -5.0% · AMD -5.1% · CRWV -5.8% · NVDA -5.9% · TSLA -10.9%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▼ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ■ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ■ · CRWV ▼"
+   ],
+   "src": "Motley Fool / Trefis, Dec 7"
+  },
+  {
+   "id": "dt_2026-12-10_risk2_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "dt_2026-12-10_risk2",
+   "g": "Equity sell-off",
+   "d": "2026-12-10",
+   "st": "detail",
+   "t": "Hawkish Fed → broad equity sell-off",
+   "p": [
+    "AVGO +2.0% · NIKKEI +0.8% · META -0.3% · TSLA -0.3% · DAX -1.4% · ORCL -2.6% · SP500 -3.0% · AMZN -3.0% · RUSSELL -3.0% · AAPL -3.1% · NAS -3.3% · MSFT -3.6% · GOOGL -3.8% · PLTR -4.1% · NVDA -5.6% · CRWV -6.6% · AMD -7.2% · INTC -7.7%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ■ · AVGO ▲ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+   ],
+   "src": "Kitco / Reuters, Dec 10"
+  },
+  {
+   "id": "dt_2026-12-11_NIKKEI_2",
+   "a": "NIKKEI",
+   "b": "bear",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Nikkei −3.8%",
+   "p": [],
+   "src": "TradingView price data, Dec 11 (no single headline in the feed)"
+  },
+  {
+   "id": "dt_2026-12-14_risk2_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "dt_2026-12-14_risk2",
+   "g": "Growth worries",
+   "d": "2026-12-14",
+   "st": "detail",
+   "t": "Goldman cuts 2027 US growth → equities slip",
+   "p": [
+    "TSLA +3.8% · NIKKEI +1.9% · ORCL +1.5% · AMZN +0.4% · DAX +0.2% · AVGO -0.8% · GOOGL -0.8% · RUSSELL -1.0% · SP500 -1.2% · NAS -1.4% · AAPL -1.8% · PLTR -2.2% · MSFT -2.7% · AMD -2.8% · CRWV -3.0% · NVDA -3.1% · META -4.1% · INTC -5.2%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ▼ · ORCL ▲ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+   ],
+   "src": "Bloomberg, Dec 14"
+  },
+  {
+   "id": "dt_2026-12-15_risk0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bear",
+   "grp": "dt_2026-12-15_risk0",
+   "g": "Tech-driven sell-off",
+   "d": "2026-12-15",
+   "st": "detail",
+   "t": "Banks cut S&P targets; BoC flags tech-sell-off risk",
+   "p": [
+    "JPMorgan, Jefferies cut 2027 S&P targets",
+    "ORCL +9.4% · CRWV +4.2% · AMD +1.8% · PLTR +1.2% · TSLA +1.0% · AVGO +0.5% · META -0.2% · NIKKEI -0.8% · DAX -0.9% · NAS -0.9% · AMZN -1.0% · INTC -1.0% · SP500 -1.3% · RUSSELL -1.3% · MSFT -1.4% · AAPL -1.5% · GOOGL -1.5% · NVDA -3.6%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▼ · PLTR ▲ · CRWV ▲"
+   ],
+   "src": "MarketWatch / Bloomberg, Dec 15"
+  },
+  {
+   "id": "dt_2026-12-16_risk1_NIKKEI",
+   "a": "NIKKEI",
+   "b": "neu",
+   "grp": "dt_2026-12-16_risk1",
+   "g": "AI rebound",
+   "d": "2026-12-16",
+   "st": "detail",
+   "t": "AI and chip stocks rebound",
+   "p": [
+    "CRWV +13.4% · AMD +8.9% · INTC +4.4% · ORCL +3.7% · NVDA +3.3% · META +3.0% · AVGO +3.0% · PLTR +2.8% · NAS +2.0% · GOOGL +1.3% · SP500 +1.2% · RUSSELL +0.8% · MSFT +0.0% · AMZN -0.2% · NIKKEI -0.3% · AAPL -0.3% · TSLA -0.7% · DAX -1.3%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▼ · NIKKEI ■ · AAPL ■ · MSFT ■ · GOOGL ▲ · AMZN ■ · NVDA ▲ · META ▲ · TSLA ▼ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+   ],
+   "src": "TradingView price data, Dec 16 (no single headline found)"
+  },
+  {
+   "id": "dt_2026-12-17_risk0_NIKKEI",
+   "a": "NIKKEI",
+   "b": "bull",
+   "grp": "dt_2026-12-17_risk0",
+   "g": "Broad risk-on",
+   "d": "2026-12-17",
+   "st": "detail",
+   "t": "Equities surge; no single trigger found",
+   "p": [
+    "NVDA +11.1% · AMD +9.8% · CRWV +9.0% · INTC +7.7% · ORCL +7.1% · AVGO +6.5% · PLTR +6.1% · GOOGL +5.1% · MSFT +4.0% · NAS +3.9% · META +3.9% · AMZN +3.6% · SP500 +3.0% · NIKKEI +2.9% · TSLA +2.9% · RUSSELL +2.3% · DAX +1.4% · AAPL +0.8%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+   ],
+   "src": "TradingView price data, Dec 17"
   }
  ]
 }
