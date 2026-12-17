@@ -3,6 +3,23 @@
  "asset": "GS",
  "events": [
   {
+   "id": "bf_g_2026-09-15_risk18_GS",
+   "a": "GS",
+   "b": "bear",
+   "grp": "bf_g_2026-09-15_risk18",
+   "g": "Banks in a bear market",
+   "d": "2026-09-15",
+   "st": "grob",
+   "t": "Fed still hiking, payrolls down, weaker investment-banking fees → big US banks −15 to −25%",
+   "p": [
+    "Eight of the 11 largest KBW bank stocks ≥20% below their highs",
+    "JPM -18.8% · GS -20.8% · MS -24.6% · BAC -28.5%",
+    "Same driver: JPM ▼ · BAC ▼ · GS ▼ · MS ▼"
+   ],
+   "src": "FinanceFeeds, Nov 2026",
+   "bis": "2026-12-16"
+  },
+  {
    "id": "dt_2026-11-27_risk0_GS",
    "a": "GS",
    "b": "bull",

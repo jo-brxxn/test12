@@ -363,6 +363,44 @@
 "NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · TSM -11.4% · AMD -19.0% · MU -19.2%"
 ],
 "src": "Korea Times / Bloomberg, Nov 5–6"
+},
+{
+"id": "bf_g_2026-09-15_risk18",
+"g": "Banks in a bear market",
+"a": {
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear"
+},
+"d": "2026-09-15",
+"st": "grob",
+"t": "Fed still hiking, payrolls down, weaker investment-banking fees → big US banks −15 to −25%",
+"p": [
+"Eight of the 11 largest KBW bank stocks ≥20% below their highs",
+"JPM -18.8% · GS -20.8% · MS -24.6% · BAC -28.5%"
+],
+"src": "FinanceFeeds, Nov 2026",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_g_2026-10-06_risk19",
+"g": "Space sell-off",
+"a": {
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-10-06",
+"st": "grob",
+"t": "Rocket Lab pushes Neutron's first flight to 2027 → space stocks sell off with the AI trade",
+"p": [
+"AST SpaceMobile more than halves from its October level",
+"RKLB -49.0% · LUNR -52.3% · PL -55.7% · ASTS -98.4%"
+],
+"src": "Motley Fool, Oct 20 / Stocktwits",
+"bis": "2026-11-24"
 }
 ]
 }

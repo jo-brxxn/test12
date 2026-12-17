@@ -19,7 +19,7 @@
    "detail": 15
   },
   "ASTS": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -39,7 +39,7 @@
    "detail": 17
   },
   "BAC": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -114,7 +114,7 @@
    "detail": 15
   },
   "GS": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -129,7 +129,7 @@
    "detail": 16
   },
   "JPM": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -144,7 +144,7 @@
    "detail": 16
   },
   "LUNR": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -154,7 +154,7 @@
    "detail": 16
   },
   "MS": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -209,7 +209,7 @@
    "detail": 16
   },
   "PL": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },
@@ -224,7 +224,7 @@
    "detail": 15
   },
   "RKLB": {
-   "grob": 0,
+   "grob": 1,
    "mittel": 0,
    "detail": 15
   },

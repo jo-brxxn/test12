@@ -1,6 +1,6 @@
 {
 "v": 1,
-"hinweis": "Detail-Marker (taeglich) 26.11.-17.12.2026, Backfill 936. Richtung je Asset aus den gemessenen Tageswerten (FX vs Korb ±0,15 %, sonst ±0,5 %, Renditen ±3 bp); Text und Quelle aus Nachrichten-Archiv, Kalender und Recherche. Kein Ausloeser gefunden = steht so im Text.",
+"hinweis": "Detail-Marker (taeglich), gebaut von tools/marker_detail.py aus markers/spec/detail.json. Richtung je Asset aus den gemessenen Tageswerten (FX vs Korb ±0,15 %, sonst ±0,5 %, Renditen ±3 bp); Text und Quelle aus Nachrichten-Archiv, Kalender und Recherche. Kein Ausloeser gefunden = steht so im Text.",
 "events": [
 {
 "id": "dt_2026-11-26_fx0",

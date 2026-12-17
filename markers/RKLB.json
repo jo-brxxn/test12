@@ -3,6 +3,23 @@
  "asset": "RKLB",
  "events": [
   {
+   "id": "bf_g_2026-10-06_risk19_RKLB",
+   "a": "RKLB",
+   "b": "bear",
+   "grp": "bf_g_2026-10-06_risk19",
+   "g": "Space sell-off",
+   "d": "2026-10-06",
+   "st": "grob",
+   "t": "Rocket Lab pushes Neutron's first flight to 2027 → space stocks sell off with the AI trade",
+   "p": [
+    "AST SpaceMobile more than halves from its October level",
+    "RKLB -49.0% · LUNR -52.3% · PL -55.7% · ASTS -98.4%",
+    "Same driver: RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "Motley Fool, Oct 20 / Stocktwits",
+   "bis": "2026-11-24"
+  },
+  {
    "id": "dt_2026-11-27_risk0_RKLB",
    "a": "RKLB",
    "b": "bull",

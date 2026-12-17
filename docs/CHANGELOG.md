@@ -24829,3 +24829,13 @@ Aufgedeckt durch den Backfill (936): `check/chartmarker.js` D rot bei 390 px (AV
 - **Wurzel behoben (`js/grosschart.js`):** Kerzen behalten mind. 38 % der Höhe (≥ 110 px); Kastenhöhe je Band aus dem Rest; passt nur eine Kastenspalte in die Breite → **ein Band oben** statt zwei (Bias zeigt jeder Kasten selbst); Pins nur für Marker, deren Kasten gezeigt wird, und kein Pin ohne freie Spur (statt Stapeln). Rest über die Kachel „+N earlier · zoom in“.
 - **Nachher:** o=188, u=334 (146 px Kerzen) auf allen drei Stufen, nichts überlappt. `chartmarker`, `markerebenen`, `notizlayout`, `ueberlappung` grün.
 - **`check/markerebenen.js` G:** zählte Gruppen-Marker je Datei doppelt (seit dem Backfill echte Gruppen in EUR und USD) → zählt eindeutige `grp||id` (18 = App).
+
+## 938 — Yields in %, SpaceX, Marker an jedem Tag, CHF-Zeilen raus, Routinen (2026-12-17)
+
+Nutzer: *„yields in Prozent die Änderung so ist es auch auf trading view und mach alles fertig was ich dir gesagt habe und Check ob du wirklich alle Nachrichten erfüllt hast“*.
+- **Yields:** Änderung in % des Werts (TradingView) statt bp — `tools/bericht.mjs` `{y:…}` → *(4.92%, 1D −1.80%)*, Price-Kachel der Renditen (gemessen US10Y −0.42 %, CH10Y −11.11 %), *Same day* der Preiskarte, Marker-Texte (20 handgeschriebene Stellen aus `bond_data.json` umgerechnet). Leitzins-Schritte bleiben bp. Folge: niedrige Renditen (CHF ~0,5 %) zeigen große %-Werte (+6 bp = +10 %).
+- **Bericht-Neubau brach ab:** Schlagzeile des 17.12. war aus dem rollenden Feed gefallen → `bericht.mjs` übernimmt beim Neubau die schon belegten Quellen des gebauten Berichts (neue Zeilen brauchen weiter einen Beleg).
+- **SpaceX:** 936 ging von „nicht börsennotiert“ aus — falsch, Nasdaq **SPCX** seit 12.06.2026 (IPO 135 $, NPR/Fortune). Wie die anderen angebunden (TV, Yahoo, 4H, Saison, Kerzen, SEC CIK 1181412, Profil, Symbol). Kurse kommen mit dem nächsten Datenlauf.
+- **Marker-Abdeckung gemessen:** vorher 3–15 von 16 Handelstagen je Asset (Renditen 5/16, Öl 3/15) → 59 fehlende Gruppen-Tage aus dem Nachrichten-Archiv ergänzt; jetzt **jedes Asset an jedem Handelstag** (26.11.–17.12.). Grobe Phasen für Banken (Bärenmarkt Sep–Dez) und Raumfahrt (Okt–Nov). Generatoren ins Repo: `tools/marker_detail.py`, `tools/marker_phasen.py`, Spec `markers/spec/`.
+- **CHF Employment / Wages entfernt** (Score-Modell 56): feste Startwerte seit 04.06./24.04., keine Quelle mit Release-Datum. `check/modell28` war seit 55 rot (erwartete EUR GDP/Retail noch als Nur-Anzeige) → nachgezogen, Gegenprobe rot.
+- **Routinen** angelegt: `docs/routinen.md`.
