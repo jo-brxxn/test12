@@ -522,6 +522,9 @@ Nutzer-Regel: *„wenn du einen Indikator einbaust, der auch in den Score zählt
 - **C** `datumArt:'release'`-Reihen: letzte 6 Release-Tage stehen in `cal_hist/`.
 - Gegenprobe `--gegenprobe` (NZD-PMI-Muster raus → A rot).
 
+## berichte (928)
+- **A** jeder Bericht aus `reports/index.json` existiert, Pflichtfelder, jede Zeile mit Quelle (URL) oder `ohneQuelle`, Bewegungen sind Zahlen. **B** `tools/bericht.mjs` bricht bei unbekannter Quelle ab (Lauf in Temp-Kopie). **C** Reports direkt unter Dashboard, vor dem Öffnen keine Datei aus `reports/` geladen, Kopf mit Wortmarke, Zeilen = neuester Bericht, 390 px ohne Seitwärts-Scroll. Gegenprobe: A/B/C rot.
+
 ## fensteranim / startkalender / neuladen (926)
 - **fensteranim** — jedes Fenster blendet ein (Nutzer 2026-12-17). A statisch: Fenster-Klassen mit `animation`, kein `animation:none` an Fenstern. B Browser: alle `.ov` per `openM()` (Hintergrund + Fenster), Auswahl-Fenster `gwAuf()`; Klick darin startet nicht neu. Gegenprobe: `.data-picker{animation:none}`.
 - **startkalender** — Start-Fenster *New releases*: E < 8 s bei hängenden Live-Quellen, F nur heute (927); A alte Marke → offen, Kalenderleiste mit sichtbarem Forex Factory, Zeilen, Marke weiter. B gleiche Marke → zu. C frischer Browser ohne Cloud → zu, Marke gesetzt. D Sync-Ecken. Gegenprobe: Markenvergleich raus → B rot.

@@ -1,0 +1,92 @@
+// ── REPORTS (928) ──
+// Nutzer 2026-12-17: Tagesbericht + Samstag Rueckblick/Ausblick + Sonntag Wochenend-Update, "unterteilt in die
+// Asset-Kategorien", eigene Kategorie Reports "schnell oeffnen", "nicht immer im Speicher", jede Aussage belegt.
+//   A) statisch: jeder Bericht in reports/index.json existiert, hat Pflichtfelder, jede Zeile hat eine Quelle mit URL
+//      oder sagt ausdruecklich ohneQuelle; jede Bewegung ist eine Zahl (kommt aus price_data, nicht aus dem Text)
+//   B) tools/bericht.mjs bricht bei einer unbekannten Quelle ab (kein Bericht ohne Beleg)
+//   C) App: Reports steht in der Leiste direkt unter Dashboard; vor dem Oeffnen wird KEINE Datei aus reports/ geladen;
+//      nach dem Oeffnen Kopf mit Wortmarke FX Analyst Pro, so viele Zeilen wie im neuesten Bericht, keine JS-Fehler,
+//      bei 390 px kein seitliches Scrollen
+//   node check/berichte.js [--gegenprobe]  (Gegenprobe: Zeile ohne Quelle in A, unbekannte Quelle muss in B abbrechen,
+//   Laden beim Start in C -> A und C rot)
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
+const URL = process.env.CHECK_URL || 'http://127.0.0.1:8935/index.html';
+const GEGENPROBE = process.argv.includes('--gegenprobe');
+const ROOT = path.join(__dirname, '..');
+const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
+const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+
+// ── A ──
+function pruefeBericht(r, id) {
+  for (const k of ['id', 'typ', 'datum', 'von', 'bis', 'titel', 'ton', 'kernsatz', 'abschnitte', 'staerke'])
+    if (r[k] == null || r[k] === '') fail('A FELD', `${id}: ${k} fehlt`);
+  if (!['daily', 'weekly', 'outlook', 'weekend'].includes(r.typ)) fail('A TYP', `${id}: ${r.typ}`);
+  (r.abschnitte || []).forEach(ab => (ab.zeilen || []).forEach(z => {
+    if (!(z.q || []).length && !z.ohneQuelle) fail('A QUELLE', `${id} / ${ab.titel} / ${z.t}: keine Quelle`);
+    (z.q || []).forEach(q => { if (!/^https?:\/\//.test(q.u || '')) fail('A URL', `${id} / ${z.t}: Quelle ohne URL`); });
+    (z.a || []).forEach(x => { if (typeof x.m !== 'number') fail('A ZAHL', `${id} / ${z.t}: Bewegung ${x.a} keine Zahl`); });
+  }));
+}
+let idx = null;
+try { idx = lies('reports/index.json'); } catch (e) { fail('A INDEX', 'reports/index.json fehlt'); }
+let neuester = null;
+if (idx) {
+  if (!(idx.berichte || []).length) fail('A INDEX', 'keine Berichte');
+  (idx.berichte || []).forEach((b, i) => {
+    let r; try { r = lies(`reports/${b.id}.json`); } catch (e) { fail('A DATEI', `reports/${b.id}.json fehlt`); return; }
+    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; }
+    pruefeBericht(r, b.id); if (i === 0) neuester = r;
+  });
+}
+
+// ── B ──
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ber-'));
+  const entw = lies('reports/entwurf/2026-12-17-daily.json');
+  entw.id = 'check-tmp'; entw.abschnitte = [{ kat: 'fx', titel: 'FX', zeilen: [{ a: 'EUR', b: 'bull', t: 'x', q: [GEGENPROBE ? 'ECB Hikes for Third Time' : 'Diese Schlagzeile gibt es nicht 4711'] }] }];
+  entw.termine = []; const f = path.join(tmp, 'e.json'); fs.writeFileSync(f, JSON.stringify(entw));
+  // in einer Kopie arbeiten: das Skript schreibt nach reports/ - nur bei Erfolg, darum Kopie der Eingabedateien
+  for (const d of ['price_data.json', 'news_archiv.json', 'news_data.json', 'ff_calendar.json']) fs.copyFileSync(path.join(ROOT, d), path.join(tmp, d));
+  fs.mkdirSync(path.join(tmp, 'cal_hist')); fs.copyFileSync(path.join(ROOT, 'cal_hist/2026.json'), path.join(tmp, 'cal_hist/2026.json'));
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/bericht.mjs'), f], { cwd: tmp, encoding: 'utf8' });
+  if (r.status === 0) fail('B ABBRUCH', 'bericht.mjs baut einen Bericht mit unbekannter Quelle');
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+// ── C ──
+(async () => {
+  const { chromium } = require(PW);
+  const b = await chromium.launch();
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } });
+    if (GEGENPROBE) await ctx.route(/\/js\/main\.js(\?|$)/, async r => {
+      const res = await r.fetch(); const t = (await res.text()).replace("try{berHelfer({", "setTimeout(()=>renderBerichte(),0);try{berHelfer({");
+      await r.fulfill({ response: res, body: t });
+    });
+    await ctx.route(/faireconomy|corsproxy|allorigins|codetabs/, r => r.abort());
+    const p = await ctx.newPage(); const errs = [], geladen = [];
+    p.on('pageerror', e => errs.push(e.message));
+    p.on('request', q => { if (/\/reports\//.test(q.url())) geladen.push(q.url()); });
+    await p.addInitScript(() => { sessionStorage.setItem('fxpro_unlocked', '1'); });
+    await p.goto(URL, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => typeof window.showTab === 'function' && typeof window.berWahl === 'function', null, { timeout: 30000 });
+    await p.waitForTimeout(2500);
+    if (geladen.length) fail(`C LAZY ${w}`, `vor dem Oeffnen geladen: ${geladen.length} Datei(en) aus reports/`);
+    const leiste = await p.evaluate(() => [...document.querySelectorAll('#navSidebar > .np, #navSidebar > .np-stack')].map(x => x.dataset.tab || x.dataset.stack));
+    if (leiste.indexOf('reports') !== leiste.indexOf('dash') + 1) fail(`C LEISTE ${w}`, `Reports nicht direkt unter Dashboard: ${leiste.join(',')}`);
+    await p.evaluate(() => { document.querySelectorAll('.modal-bg').forEach(m => { m.style.display = 'none'; }); showTab('reports'); });
+    await p.waitForFunction(() => document.querySelector('#repLeser .rep-hero'), null, { timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(() => ({ logo: !!document.querySelector('.rep-hero .logo-fx'), zeilen: document.querySelectorAll('#repLeser .rep-z').length,
+      sw: document.documentElement.scrollWidth, vw: innerWidth }));
+    if (!r.logo) fail(`C LOGO ${w}`, 'Kopf ohne Wortmarke FX Analyst Pro');
+    const soll = neuester ? neuester.abschnitte.reduce((s, a) => s + a.zeilen.length, 0) : -1;
+    if (r.zeilen !== soll) fail(`C ZEILEN ${w}`, `${r.zeilen} gezeigt, ${soll} im neuesten Bericht`);
+    if (r.sw > r.vw + 1) fail(`C BREITE ${w}`, `seitliches Scrollen: ${r.sw} > ${r.vw}`);
+    if (errs.length) fail(`C JS ${w}`, errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await b.close();
+  if (F.length) { console.log('REPORTS FEHLER' + (GEGENPROBE ? ' (Gegenprobe)' : '') + ':\n  ' + F.join('\n  ')); process.exit(1); }
+  console.log(`Reports ok: ${idx.berichte.length} Berichte belegt, Abbruch ohne Quelle, laedt erst beim Oeffnen, Leiste, Logo, Zeilen, 390 px`);
+})().catch(e => { console.log('REPORTS FEHLER: ' + e.message); process.exit(1); });

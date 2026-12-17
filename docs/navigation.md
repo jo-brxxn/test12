@@ -6,6 +6,13 @@ Abstands-Skala, Klick-/Animationsregeln) inkl. der dabei gefundenen
 Layout-Bugs und Waechter-Erweiterungen. Für Schrift/Typo-Skala/generische
 UI-Bausteine siehe `docs/design-system.md`.
 
+## Reports (seit 928, 2026-12-17)
+- **Tab `reports`** direkt unter Dashboard (Kürzel `r`), Seite `#pgReports`, Aufbau `renderBerichte()` in `js/berichte.js`.
+- **Berichtsarten:** `daily` (Tagesbericht), `weekly` (Samstag Rückblick), `outlook` (Samstag Ausblick), `weekend` (Sonntag).
+- **Aufbau je Bericht (feste Reihenfolge):** Navy-Kopf mit Wortmarke + Ton (Risk-on/Risk-off/Mixed) → Key points → Key moves → FX strength → Day by day (nur Woche) → Kategorien FX · Metals & Energy · Indices · Stocks · Crypto (Akzentkante `--a-*`) → Releases → Next up/Next week → Watch.
+- **Daten:** `reports/index.json` + `reports/<id>.json`, nur beim Öffnen geladen. Gebaut mit `node tools/bericht.mjs reports/entwurf/<id>.json` — Zahlen, Termine, Quellen kommen aus den Dateien, nie aus dem Entwurfstext.
+- Bericht/Filter = Sitzungsansicht (`sessionStorage`), kein Sync (nur lesen). Wächter `check/berichte.js`.
+
 ## ⚠⚠ STAND SEIT 2026-09-22: feste Icon-Leiste + Asset-Panel (Bild-Design)
 
 **Gilt vor allem, was weiter unten zur Leiste steht** (Einklappen, Zwei-Klick-

@@ -132,4 +132,4 @@ export function berWahl(id) { _wahl = id; SS('fxpro_rep_wahl', id); renderBerich
 export function berFilter(k) { _filter = k; SS('fxpro_rep_filter', k); const l = (_index && _index.berichte || []).filter(b => k === 'all' || b.typ === k); if (l.length && !l.some(b => b.id === _wahl)) { _wahl = l[0].id; SS('fxpro_rep_wahl', _wahl); } renderBerichte(); }
 export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
 export const BER_WINDOW = { berWahl, berFilter, berNeuLaden };
-Object.assign(window, BER_WINDOW);
+Object.assign(window, { berWahl, berFilter, berNeuLaden });
