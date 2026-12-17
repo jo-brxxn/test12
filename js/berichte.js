@@ -1,0 +1,135 @@
+'use strict';
+// ══ REPORTS (Nutzer 2026-12-17, VERSION-CHECK-928) ══════════════════════════════
+// Nutzer: "eine neue Kategorie ... Reports ... schnell oeffnen ... vernuenftig designt, nicht nur grau, schwarz,
+// weiss ... oben links das FX Analyst Pro Logo ... unterteilt in die Asset-Kategorien und immer eine klare Struktur".
+// Berichtsarten: daily (Tagesbericht), weekly (Samstag: Wochenrueckblick), outlook (Samstag: Ausblick naechste Woche),
+// weekend (Sonntag: was am Wochenende passiert ist).
+//
+// DATEN: reports/index.json (Liste) + reports/<id>.json (je Bericht), gebaut von tools/bericht.mjs aus einem Entwurf -
+// alle Zahlen (Bewegungen, Termine, Quellen) kommen aus den echten Dateien, nicht aus dem Text (Regel 4).
+// GELADEN wird erst, wenn die Seite Reports geoeffnet wird; jeder Bericht erst, wenn er gewaehlt ist (Speicher, Nutzer:
+// "nicht immer im Speicher").
+// ZUSTAND: nur gelesen. Gewaehlter Bericht + Filter sind Ansichtswahl der Sitzung (sessionStorage), kein Sync noetig.
+
+let H = null;
+export function berHelfer(h) { H = h; }
+
+const TYPEN = { daily: 'Daily', weekly: 'Weekly recap', outlook: 'Week ahead', weekend: 'Weekend update' };
+const FILTER = [['all', 'All'], ['daily', 'Daily'], ['weekly', 'Recap'], ['outlook', 'Ahead'], ['weekend', 'Weekend']];
+const KAT_FARBE = { fx: 'var(--a-rate)', rohstoffe: 'var(--a-infl)', indizes: 'var(--a-cot)', aktien: 'var(--a-grow)', krypto: 'var(--a-lab)' };
+const TON = { 'risk-on': ['Risk-on', 'bull'], 'risk-off': ['Risk-off', 'bear'], mixed: ['Mixed', 'neutral'] };
+
+let _index = null, _indexFehler = '', _laedt = false;
+const _cache = new Map(), _fehler = new Map();
+const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+let _wahl = SS('fxpro_rep_wahl') || '', _filter = SS('fxpro_rep_filter') || 'all';
+
+// ── Laden ───────────────────────────────────────────────────────────────────
+async function holeJson(pfad) {
+  const r = await fetch(H.DATA_BASE + pfad + '?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(H.FEED_TIMEOUT_MS || 15000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function indexLaden() {
+  if (_laedt) return; _laedt = true;
+  try { _index = await holeJson('reports/index.json'); _indexFehler = ''; }
+  catch (e) { _indexFehler = 'Reports could not be loaded (' + (e && e.message || e) + ')'; }
+  _laedt = false;
+  if (H.curPage() === 'reports') renderBerichte();
+}
+async function berichtLaden(id) {
+  if (_cache.has(id) || _fehler.has(id)) return;
+  _fehler.set(id, '');   // laeuft
+  try { _cache.set(id, await holeJson('reports/' + encodeURIComponent(id) + '.json')); _fehler.delete(id); }
+  catch (e) { _fehler.set(id, 'Report could not be loaded (' + (e && e.message || e) + ')'); }
+  if (H.curPage() === 'reports') renderBerichte();
+}
+
+// ── Helfer ──────────────────────────────────────────────────────────────────
+const esc = s => H.escH(String(s == null ? '' : s));
+// **fett**, *kursiv* - der Entwurf schreibt Stichpunkte, keine Saetze (Regel 10)
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const dat = (d, wt) => { const x = new Date(d + 'T12:00:00Z'); if (isNaN(x)) return esc(d); return (wt ? WT[x.getUTCDay()] + ' ' : '') + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
+// von = Referenz-Schluss (Vortag/Vorwoche) -> angezeigt wird der erste Handelstag danach
+const erster = d => { const x = new Date(d + 'T12:00:00Z'); if (isNaN(x)) return d; do x.setUTCDate(x.getUTCDate() + 1); while (x.getUTCDay() === 0 || x.getUTCDay() === 6); return x.toISOString().slice(0, 10); };
+const spanne = b => b.typ === 'daily' ? dat(b.bis || b.datum, true) : dat(erster(b.von)) + ' – ' + dat(b.bis);
+const bias = m => m == null ? 'neutral' : m > 0.05 ? 'bull' : m < -0.05 ? 'bear' : 'neutral';
+const zahl = (m, art) => m == null ? '—' : (m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m).toFixed(2) + (art === 'basket' ? '' : '%');
+const tipArt = art => art === 'basket' ? 'Strength vs the basket of 8 majors (log %)' : 'Close to close';
+const zeitLokal = iso => { const x = new Date(String(iso).replace(/Z?$/, 'Z')); if (isNaN(x)) return ''; return WT[x.getDay()] + ' ' + String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); };
+
+function chip(x) {
+  return `<span class="rep-chip ${bias(x.m)}" title="${esc(x.name)} · ${tipArt(x.art)}"><span class="rep-chip-n">${esc(x.a)}</span><b>${zahl(x.m, x.art)}</b></span>`;
+}
+function quellen(q) {
+  if (!q || !q.length) return '';
+  return `<div class="rep-q">${q.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener" title="${esc(s.t)}"><span>${esc(s.s)}</span>${esc(s.t)}</a>`).join('')}</div>`;
+}
+const karte = (titel, inhalt, extra = '', stil = '') => `<div class="ab-tile rep-karte${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><div class="ab-tile-hd"><span class="ab-tile-t">${titel}</span></div>${inhalt}</div>`;
+
+// ── Seite ───────────────────────────────────────────────────────────────────
+export function renderBerichte() {
+  const el = document.getElementById('repBody'); if (!el) return;
+  if (!_index) {
+    if (!_indexFehler) indexLaden();
+    el.innerHTML = _indexFehler ? `<div class="ab-tile rep-leer"><b>${esc(_indexFehler)}</b><button type="button" class="btn g" onclick="berNeuLaden()">Retry</button></div>` : `<div class="ab-tile rep-leer">Loading reports …</div>`;
+    return;
+  }
+  const alle = (_index.berichte || []);
+  const liste = alle.filter(b => _filter === 'all' || b.typ === _filter);
+  if (!_wahl || !liste.some(b => b.id === _wahl)) _wahl = liste[0] ? liste[0].id : '';
+  const seg = `<span class="zp rep-zp" role="group" aria-label="Report type">${FILTER.map(([k, l]) => `<button type="button" class="${_filter === k ? 'on' : ''}" onclick="berFilter('${k}')">${l}</button>`).join('')}</span>`;
+  const eintraege = liste.length ? liste.map(b => {
+    const t = TON[b.ton] || TON.mixed;
+    return `<button type="button" class="rep-eintrag${b.id === _wahl ? ' on' : ''}" onclick="berWahl('${H.escJH(b.id)}')">
+      <span class="rep-e-kopf"><span class="rep-typ t-${esc(b.typ)}">${esc(TYPEN[b.typ] || b.typ)}</span><span class="rep-e-dat">${spanne(b)}</span></span>
+      <span class="rep-e-titel">${esc(b.titel)}</span>
+      <span class="rep-ton ${t[1]}">${t[0]}</span></button>`;
+  }).join('') : `<div class="rep-e-leer">No reports of this type yet</div>`;
+  const links = `<aside class="ab-tile rep-liste"><div class="ab-tile-hd"><span class="ab-tile-t">Library</span><span class="rep-anz">${alle.length}</span></div>${seg}<div class="rep-eintraege">${eintraege}</div></aside>`;
+  el.innerHTML = `<div class="rep-wrap">${links}<div class="rep-leser" id="repLeser">${leserHtml(_wahl)}</div></div>`;
+}
+
+function leserHtml(id) {
+  if (!id) return `<div class="ab-tile rep-leer">No reports yet</div>`;
+  const r = _cache.get(id);
+  if (!r) {
+    const f = _fehler.get(id);
+    if (f) return `<div class="ab-tile rep-leer"><b>${esc(f)}</b><button type="button" class="btn g" onclick="berNeuLaden()">Retry</button></div>`;
+    berichtLaden(id);
+    return `<div class="ab-tile rep-leer">Loading report …</div>`;
+  }
+  const t = TON[r.ton] || TON.mixed;
+  const hero = `<div class="rep-hero ton-${t[1]}">
+    <div class="rep-hero-zeile"><div class="logo rep-logo"><span class="logo-fx">FX</span><span class="logo-rest">Analyst Pro</span></div><span class="rep-hero-typ">${esc(TYPEN[r.typ] || r.typ)}</span></div>
+    <div class="rep-hero-dat">${spanne(r)}<span>· data until ${esc(zeitLokal(r.stand))}</span></div>
+    <div class="rep-hero-titel">${esc(r.titel)}</div>
+    <div class="rep-hero-kern">${md(r.kernsatz)}</div>
+    <span class="rep-ton gross ${t[1]}">${t[0]}</span>
+    <svg class="rep-hero-wm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+  </div>`;
+  const punkte = (r.punkte || []).length ? karte('Key points', `<ul class="rep-punkte">${r.punkte.map(p => `<li>${md(p)}</li>`).join('')}</ul>`) : '';
+  const kz = (r.kennzahlen || []).length ? karte('Key moves', `<div class="rep-kz">${r.kennzahlen.map(x => `<div class="rep-kz-k ${bias(x.m)}" title="${tipArt(x.art)}"><span>${esc(x.name)}</span><b>${zahl(x.m, x.art)}</b></div>`).join('')}</div>`) : '';
+  const max = Math.max(0.01, ...(r.staerke || []).map(x => Math.abs(x.m)));
+  const st = (r.staerke || []).length ? karte('FX strength', `<div class="rep-st">${r.staerke.map(x => `<div class="rep-st-z"><span class="rep-st-c">${esc(x.a)}</span><span class="rep-st-bahn"><i class="${bias(x.m)}" style="width:${(Math.abs(x.m) / max * 50).toFixed(1)}%;${x.m >= 0 ? 'left:50%' : 'right:50%'}"></i></span><b class="${bias(x.m)}">${zahl(x.m, 'basket')}</b></div>`).join('')}</div><div class="rep-fuss"><i>vs basket of 8 majors</i></div>`) : '';
+  const tage = (r.tage || []).length ? karte('Day by day', `<div class="rep-tage">${r.tage.map(d => `<div class="rep-tag"><div class="rep-tag-d">${dat(d.d, true)}</div><div class="rep-tag-i"><b>${md(d.t)}</b>${(d.p || []).length ? `<ul class="rep-p">${d.p.map(p => `<li>${md(p)}</li>`).join('')}</ul>` : ''}<div class="rep-chips">${(d.a || []).map(chip).join('')}</div>${quellen(d.q)}</div></div>`).join('')}</div>`, 'rep-voll') : '';
+  const abschnitte = (r.abschnitte || []).map(ab => karte(`${esc(ab.titel)}${ab.kurz ? `<span class="rep-kurz">${md(ab.kurz)}</span>` : ''}`,
+    `<div class="rep-zeilen">${ab.zeilen.map(z => `<div class="rep-z">
+      <div class="rep-z-kopf"><span class="rep-z-t ${esc(z.b)}">${md(z.t)}</span><span class="rep-chips">${z.a.map(chip).join('')}</span></div>
+      ${(z.p || []).length ? `<ul class="rep-p">${z.p.map(p => `<li>${md(p)}</li>`).join('')}</ul>` : ''}
+      ${z.q.length ? quellen(z.q) : (z.ohneQuelle ? `<div class="rep-q"><i>No dedicated headline — moved with its group</i></div>` : '')}
+    </div>`).join('')}</div>`, 'rep-kat rep-voll', `--kc:${KAT_FARBE[ab.kat] || 'var(--a-cot)'}`)).join('');
+  const termine = (r.termine || []).length ? karte('Releases', `<div class="rep-tab-wrap"><table class="rep-tab"><thead><tr><th>Time</th><th>Ccy</th><th>Event</th><th>Actual</th><th>Fcst</th><th>Prev</th></tr></thead><tbody>${r.termine.map(e => `<tr><td>${esc(zeitLokal(e.zeit))}</td><td><b>${esc(e.ccy)}</b></td><td>${esc(e.name)}${e.note ? `<i> · ${esc(e.note)}</i>` : ''}</td><td class="rep-akt ${esc(e.b || 'neutral')}">${esc(e.a)}</td><td>${esc(e.f || '—')}</td><td>${esc(e.p || '—')}</td></tr>`).join('')}</tbody></table></div>`, 'rep-voll') : '';
+  const weiter = (r.weiter || []).length ? karte(r.typ === 'daily' ? 'Next up' : 'Next week', `<div class="rep-weiter">${r.weiter.map(w => `<div class="rep-w"><b>${esc(w.ccy)}</b><span>${md(w.t)}</span>${w.note ? `<i>${md(w.note)}</i>` : ''}</div>`).join('')}</div>`) : '';
+  const beob = (r.beobachten || []).length ? karte('Watch', `<ul class="rep-punkte">${r.beobachten.map(p => `<li>${md(p)}</li>`).join('')}</ul>`) : '';
+  return `${hero}<div class="rep-raster">${punkte}${kz}${st}${tage}${abschnitte}${termine}${weiter}${beob}</div>`;
+}
+
+// ── Bedienung (window-Bruecke in js/main.js) ────────────────────────────────
+export function berWahl(id) { _wahl = id; SS('fxpro_rep_wahl', id); renderBerichte(); const l = document.getElementById('repLeser'); if (l && window.innerWidth < 900) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+export function berFilter(k) { _filter = k; SS('fxpro_rep_filter', k); const l = (_index && _index.berichte || []).filter(b => k === 'all' || b.typ === k); if (l.length && !l.some(b => b.id === _wahl)) { _wahl = l[0].id; SS('fxpro_rep_wahl', _wahl); } renderBerichte(); }
+export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
+export const BER_WINDOW = { berWahl, berFilter, berNeuLaden };
+Object.assign(window, BER_WINDOW);

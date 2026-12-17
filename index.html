@@ -2304,6 +2304,101 @@ body.compact-view .rub-summary{display:block}
 @media (max-width:760px){.no-karten{grid-template-columns:minmax(0,1fr)}}
 /* ══ CHECKLISTS (Nutzer 2026-11-25, js/checklisten.js) ══ Karten zum Aufklappen, Farbe je Liste (--lc),
    Frage = Titel + Stichpunkte, Ordner als Abschnitte. Nur lesen, kein Abhaken. */
+/* ══ REPORTS (928, js/berichte.js) — Nutzer 2026-12-17: "vernuenftig designt, nicht nur grau, schwarz, weiss ... oben
+   links das FX Analyst Pro Logo". Kopf = dunkles Navy-Band der Seitenleiste mit Wortmarke, Ton-Kante in Bias-Farbe;
+   Kategorien mit eigener Akzentkante (--a-*), Bewegungen in Bias-Farbe (Blau bullish, Rot bearish). */
+.rep-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.rep-liste{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 140px);overflow:auto}
+.rep-liste>.ab-tile-hd{margin-bottom:0}
+.rep-anz{margin-left:auto;font:800 var(--fs-xs)/1 var(--ff-text);color:var(--t2);background:var(--ctl-bg);border-radius:999px;padding:5px 9px}
+.rep-zp>button{height:var(--h-s);padding:0 8px;font-size:var(--fs-xs);font-weight:700;color:var(--t1);background:transparent;border:0;cursor:pointer}
+.rep-zp>button.on{background:var(--ui-act)!important;color:var(--ui-act-fg)!important}
+.rep-eintraege{display:flex;flex-direction:column;gap:8px}
+.rep-eintrag{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--card);position:relative}
+.rep-eintrag.on{border-color:var(--ui-act);box-shadow:inset 3px 0 0 var(--ui-act)}
+@media (hover:hover){.rep-eintrag:not(.on):hover{background:var(--ctl-bg)}}
+.rep-e-kopf{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rep-e-dat{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t2)}
+.rep-e-titel{font:700 var(--fs-base)/1.3 var(--ff-text);color:var(--t0)}
+.rep-e-leer{font-size:var(--fs-sm);color:var(--t2);font-style:italic;padding:6px 2px}
+.rep-typ{font:800 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:6px;color:#fff;background:var(--a-rate)}
+.rep-typ.t-weekly{background:var(--a-cot)}.rep-typ.t-outlook{background:var(--a-lab)}.rep-typ.t-weekend{background:var(--a-grow)}
+.rep-ton{align-self:flex-start;font:800 var(--fs-xs)/1 var(--ff-text);padding:4px 8px;border-radius:999px;border:1px solid currentColor;color:var(--t2)}
+.rep-ton.bull{color:var(--green)}.rep-ton.bear{color:var(--red)}
+.rep-leer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--t2);font-size:var(--fs-sm)}
+.rep-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);padding:18px 22px 20px;margin-bottom:14px;color:#E8EEF8;
+  background:radial-gradient(120% 140% at 100% 0%,var(--rail-on) 0%,transparent 55%),linear-gradient(135deg,var(--rail-bg) 0%,var(--rail-edge) 100%);
+  box-shadow:inset 0 -3px 0 var(--tonk,var(--t3))}
+.rep-hero.ton-bull{--tonk:var(--green)}.rep-hero.ton-bear{--tonk:var(--red)}
+.rep-hero-zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.rep-logo{font-size:17px}
+.rep-hero-typ{font:800 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.1em;color:#9FB4D6;border:1px solid rgba(159,180,214,.4);border-radius:999px;padding:6px 10px}
+.rep-hero-dat{font:700 var(--fs-sm)/1.2 var(--ff-text);color:#9FB4D6;margin-bottom:6px}
+.rep-hero-dat span{font-weight:500;margin-left:6px}
+.rep-hero-titel{font:800 var(--fs-kt)/1.25 var(--ff-text);color:#fff;max-width:760px;margin-bottom:8px}
+.rep-hero-kern{font-size:var(--fs-base);line-height:1.5;color:#C9D6EA;max-width:760px;margin-bottom:12px}
+.rep-hero-kern b{color:#fff}
+.rep-ton.gross{display:inline-block;background:rgba(255,255,255,.08)}
+.rep-hero .rep-ton.bull{color:#7DB8FF}.rep-hero .rep-ton.bear{color:#FF8A92}.rep-hero .rep-ton.neutral{color:#C9D6EA}
+.rep-hero-wm{position:absolute;right:-18px;bottom:-30px;width:190px;height:190px;fill:none;stroke:#fff;stroke-width:1.2;opacity:.06;z-index:-1}
+.rep-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.rep-karte{min-width:0}
+.rep-voll{grid-column:1 / -1}
+.rep-punkte{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-base);line-height:1.45;color:var(--t1)}
+.rep-punkte b,.rep-p b{color:var(--t0)}
+.rep-kz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rep-kz-k{display:flex;flex-direction:column;gap:4px;padding:9px 10px;border-radius:var(--rss);background:var(--ctl-bg)}
+.rep-kz-k span{font:700 var(--fs-xs)/1.2 var(--ff-text);color:var(--t2)}
+.rep-kz-k b{font:800 var(--fs-lg)/1 var(--ff-text);font-variant-numeric:tabular-nums;color:var(--t1)}
+.rep-kz-k.bull b,.rep-st b.bull,.rep-chip.bull b{color:var(--green)}
+.rep-kz-k.bear b,.rep-st b.bear,.rep-chip.bear b{color:var(--red)}
+.rep-st{display:flex;flex-direction:column;gap:7px}
+.rep-st-z{display:grid;grid-template-columns:38px minmax(0,1fr) 52px;align-items:center;gap:8px}
+.rep-st-c{font:800 var(--fs-sm)/1 var(--ff-text);color:var(--t0)}
+.rep-st-bahn{position:relative;height:10px;border-radius:5px;background:var(--ctl-bg)}
+.rep-st-bahn::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--bd2)}
+.rep-st-bahn i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--t3)}
+.rep-st-bahn i.bull{background:var(--green)}.rep-st-bahn i.bear{background:var(--red)}
+.rep-st b{font:800 var(--fs-sm)/1 var(--ff-text);font-variant-numeric:tabular-nums;text-align:right;color:var(--t1)}
+.rep-fuss{margin-top:10px;font-size:var(--fs-xs);color:var(--t2)}
+.rep-kat{position:relative;overflow:hidden;padding-left:22px;box-shadow:inset 4px 0 0 var(--kc)}
+.rep-kat>.ab-tile-hd .ab-tile-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rep-kat>.ab-tile-hd .ab-tile-t::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--kc);align-self:center}
+.rep-kurz{font:500 var(--fs-sm)/1.3 var(--ff-text);color:var(--t2);font-style:italic}
+.rep-kurz b{color:var(--t1)}
+.rep-zeilen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.rep-z{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:var(--rs);border:1px solid var(--bd);background:color-mix(in srgb,var(--kc) 4%,var(--card))}
+.rep-z-kopf{display:flex;flex-direction:column;gap:7px}
+.rep-z-t{font:700 var(--fs-base)/1.3 var(--ff-text);color:var(--t1)}
+.rep-z-t.bull{color:var(--green)}.rep-z-t.bear{color:var(--red)}
+.rep-chips{display:flex;flex-wrap:wrap;gap:5px}
+.rep-chip{display:inline-flex;align-items:center;gap:6px;height:var(--h-s);box-sizing:border-box;padding:0 9px;border-radius:999px;background:var(--ctl-bg);font-size:var(--fs-xs)}
+.rep-chip-n{font-weight:700;color:var(--t1)}
+.rep-chip b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--t1)}
+.rep-p{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;font-size:var(--fs-sm);line-height:1.4;color:var(--t1)}
+.rep-q{display:flex;flex-direction:column;gap:3px;border-top:1px dashed var(--bd);padding-top:7px;font-size:var(--fs-xs);color:var(--t2)}
+.rep-q a{color:var(--t2);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.rep-q a span{font-weight:800;color:var(--accent);margin-right:6px}
+@media (hover:hover){.rep-q a:hover{color:var(--t0);text-decoration:underline}}
+.rep-tage{display:flex;flex-direction:column}
+.rep-tag{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--bd)}
+.rep-tag:first-child{border-top:0;padding-top:0}
+.rep-tag-d{font:800 var(--fs-sm)/1.3 var(--ff-text);color:var(--a-rate)}
+.rep-tag-i{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-base);color:var(--t0)}
+.rep-tab-wrap{overflow-x:auto}
+.rep-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.rep-tab th{text-align:left;font:800 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.05em;color:var(--t2);padding:0 8px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+.rep-tab td{padding:8px;border-bottom:1px solid var(--bd);color:var(--t1);white-space:nowrap}
+.rep-tab td:nth-child(3){white-space:normal;min-width:180px}
+.rep-tab td i{color:var(--t2)}
+.rep-akt{font-weight:800}.rep-akt.bull{color:var(--green)}.rep-akt.bear{color:var(--red)}
+.rep-weiter{display:flex;flex-direction:column;gap:8px}
+.rep-w{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;row-gap:2px;font-size:var(--fs-base);color:var(--t0)}
+.rep-w>b{grid-row:span 2;align-self:start;font:800 var(--fs-xs)/1 var(--ff-text);color:#fff;background:var(--ui-act);border-radius:6px;padding:5px 0;text-align:center}
+.rep-w>i{font-size:var(--fs-sm);color:var(--t2)}
+@media (max-width:1180px){.rep-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.rep-raster>.rep-karte:first-child{grid-column:1 / -1}}
+@media (max-width:900px){.rep-wrap{grid-template-columns:minmax(0,1fr)}.rep-liste{position:static;max-height:none}.rep-eintraege{flex-direction:row;overflow-x:auto;padding-bottom:4px}.rep-eintrag{flex:0 0 250px}}
+@media (max-width:640px){.rep-raster{grid-template-columns:minmax(0,1fr)}.rep-hero{padding:16px}.rep-tag{grid-template-columns:minmax(0,1fr);gap:4px}}
 .chk-leiste{display:flex;justify-content:flex-end;margin:-46px 0 14px;min-height:34px}
 .chk-leiste .btn,.chk-akt .btn{display:inline-flex;align-items:center;gap:6px}
 .chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
@@ -9138,11 +9233,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-927 - Start-Fenster sofort nach eigener Kalenderkopie, nur heute, etwas kleiner"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-928 - Neue Seite Reports: Tagesbericht + Wochenrueckblick je Asset-Kategorie"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-927</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-928</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9318,6 +9413,14 @@ window.fxLogoSvg=function(art){
     <div class="pg-titel">Checklists</div><div class="pg-sub">Your <b>routines</b> &middot; open a list before a <b>rate decision</b> or an <b>entry</b> &middot; nothing important gets forgotten</div>
   </div>
   <div id="chkBody"></div>
+</div>
+<!-- PAGE: REPORTS (928, Nutzer 2026-12-17: Tages-/Wochenberichte je Asset-Kategorie; Aufbau in renderBerichte(),
+     js/berichte.js; Daten reports/*.json, erst beim Oeffnen geladen) -->
+<div class="pc" id="pgReports" style="display:none">
+  <div class="pg-band pg-kopf" data-kopf="reports">
+    <div class="pg-titel">Reports</div><div class="pg-sub"><b>Daily</b> wrap &middot; <b>Saturday</b> recap + week ahead &middot; <b>Sunday</b> weekend update &middot; every move with its <b>source</b></div>
+  </div>
+  <div id="repBody"></div>
 </div>
 <!-- PAGE: ECONOMY MAP (Nutzer 2026-11-21: Orbit - Sektoren, Gruppen, Firmen, Thesen;
      Aufbau in renderEcon(), js/wirtschaft.js) -->

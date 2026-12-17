@@ -14,7 +14,7 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 // check/designregeln.js E); Carry 2Y|10Y ebenso; Kalender-Glocke 15 px wie das x, Trefferflaeche 36 px.
 const {chromium}=require(PW);
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
-const TABS=['dash','cur','cal','cot','news','journal','watch','trends','sent','data','seas','pairs','notes','gameplan','carry','charts','chk','econ','mx','rate','regime'];
+const TABS=['dash','cur','cal','cot','news','journal','watch','trends','sent','data','seas','pairs','notes','gameplan','carry','charts','chk','reports','econ','mx','rate','regime'];
 const KLEIN_OK='.info-b,.rinfo';
 (async()=>{
   const b=await chromium.launch();const F=new Map();let n=0;

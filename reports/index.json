@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "berichte": [
+  {
+   "id": "2026-12-17-daily",
+   "typ": "daily",
+   "datum": "2026-12-17",
+   "von": "2026-12-16",
+   "bis": "2026-12-17",
+   "titel": "Central bank Thursday: ECB hikes, BoE blinks, tech rips",
+   "ton": "risk-on",
+   "kernsatz": "Broad risk-on — **chips lead**, **USD weakest**, **GBP hit** by the surprise BoE hold, **EUR** firm after the third ECB hike."
+  },
+  {
+   "id": "2026-12-12-weekly",
+   "typ": "weekly",
+   "datum": "2026-12-12",
+   "von": "2026-12-04",
+   "bis": "2026-12-11",
+   "titel": "Hiking week: Fed, BoC, RBNZ up — AI spending scare hits stocks",
+   "ton": "risk-off",
+   "kernsatz": "Three hikes (**Fed, BoC, RBNZ**), sticky **US core CPI**, then an **AI data-center scare** — stocks, metals and oil lower, **USD + NZD** strongest."
+  }
+ ],
+ "stand": "2026-12-17T21:10:52.885Z"
+}

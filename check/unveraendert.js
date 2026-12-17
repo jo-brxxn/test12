@@ -26,7 +26,7 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
   await p.addInitScript(()=>{window.__frierProtokoll=true;try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
   await p.goto('http://127.0.0.1:'+PORT+'/index.html');const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);
   await p.addStyleTag({content:':root{--enter-dur:0s}'});
-  const tabs=['dash','cur','cal','cot','news','journal','watch','trends','sent','data','seas','pairs','notes','gameplan','carry','charts','chk','econ','mx','rate','regime'];
+  const tabs=['dash','cur','cal','cot','news','journal','watch','trends','sent','data','seas','pairs','notes','gameplan','carry','charts','chk','reports','econ','mx','rate','regime'];
   for(const t of tabs){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(250);}
   const ids=await p.evaluate(()=>syms.map(s=>s.id));
   for(const id of ids){await p.evaluate(id=>{try{gotoSym(id);}catch(e){}},id);await p.waitForTimeout(120);

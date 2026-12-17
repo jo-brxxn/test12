@@ -32,6 +32,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
+import {berHelfer,renderBerichte} from './berichte.js';
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
 import {renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,gplan,gplSetzeAlle,gplVereinen,npRecapNotizen,npRecapVonMarker,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg} from './notesplan.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
@@ -7535,7 +7536,7 @@ document.addEventListener('keydown',e=>{
 // die Liste. Greift NIE in einem Eingabefeld und nie mit Modifier-Taste.
 const KEY_TABS={d:['dash','Dashboard'],a:['cur','Assets'],n:['news','News'],
   c:['cal','Calendar'],s:['pairs','Set-ups'],w:['watch','Watchlist'],
-  t:['trends','Trends'],m:['mx','Matrix'],l:['chk','Checklists'],   // Trash nur noch ueber die Settings (2026-11-25)
+  t:['trends','Trends'],m:['mx','Matrix'],l:['chk','Checklists'],r:['reports','Reports'],   // Trash nur noch ueber die Settings (2026-11-25)
   y:['carry','Carry'],o:['cot','COT'],j:['journal','Journal']};
 let _keyChord='',_keyChordT=0;
 function keyNavAktiv(e){
@@ -27319,7 +27320,7 @@ function tabStacksOhneEntfernte(ts){
   });
   return weg;
 }
-const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',notes:'pgNotes'};
+const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews',dash:'pgDash',cur:'pgCur',mx:'pgMx',trends:'pgTrends',cot:'pgCot',sent:'pgSent',seas:'pgSeas',data:'pgData',rate:'pgRate',carry:'pgCarry',pairs:'pgPairs',watch:'pgWatch',gameplan:'pgGameplan',econ:'pgEcon',journal:'pgJournal',cal:'pgCal',chk:'pgChk',reports:'pgReports',notes:'pgNotes'};
 // ── Tab-Leiste mit Stapeln (Gruppen) ───────────────────────────────
 // Reihenfolge + Definition aller Kategorien. FX und Non-FX sind seit
 // 2026-08-03 EIN gemeinsamer Tab (Nutzer-Wunsch "die beiden Kategorien
@@ -27333,7 +27334,8 @@ const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews
 // 2026-12-03 (Nutzer): "Pack die Kategorien Gameplan und Economy in Insights" + neue Kategorie Notes ('notiz', Schluessel
 // 'notes' gehoert seit 755 dem Papierkorb) direkt nach dem Journal.
 // 'gameplan' (890): steht nicht mehr in der Leiste - Gameplan wohnt in Notes (Umschalter Market map | Gameplan).
-const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','econ','journal','notiz','cal','chk'];
+// 'reports' (928, Nutzer 2026-12-17: "neue Kategorie Reports ... schnell oeffnen") direkt unter dem Dashboard.
+const TAB_ORDER=['dash','reports','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','econ','journal','notiz','cal','chk'];
 const TABS={
   dash:{label:'Dashboard',tab:'dash'},
   // Label 2026-08-03 von 'FX' auf 'Assets' umbenannt (Nutzer-Wunsch, per Foto):
@@ -27374,6 +27376,7 @@ const TABS={
   notiz:{label:'Notes',tab:'notiz'},
   cal:{label:'Calendar',tab:'cal'},
   chk:{label:'Checklists',tab:'chk'},
+  reports:{label:'Reports',tab:'reports'},
   // Label 2026-08-02 von 'Notes' auf 'Research' umbenannt, 2026-09-19 auf
   // 'Archive' (beides Nutzer-Wunsch);
   // der Schluessel 'notes' bleibt bewusst, damit gespeicherte tabStacks halten.
@@ -27486,6 +27489,8 @@ const TAB_ICONS={
   gameplan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   econ:'<circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-25 12 12)"/><circle cx="20.2" cy="8.3" r="1.6"/>',
   notiz:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M8.6 12h7.2M8.2 10.6l7.6-4.6M8.2 13.4l7.6 4.6"/>',
+  // Reports (928): Dokument mit Zeilen + kleiner Kurve
+  reports:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="8 17 11 14 13 16 16 12"/>',
   chk:'<polyline points="3 6 4.6 7.6 7.4 4.8"/><polyline points="3 12 4.6 13.6 7.4 10.8"/><polyline points="3 18 4.6 19.6 7.4 16.8"/><line x1="11" y1="6" x2="21" y2="6"/><line x1="11" y1="12" x2="21" y2="12"/><line x1="11" y1="18" x2="21" y2="18"/>',
   journal:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>',
   cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
@@ -27859,6 +27864,7 @@ function showTab(tab,btn,fxMode){
   else if(tab==='gameplan')renderGameplan();
   else if(tab==='econ')renderEcon();
   else if(tab==='chk')renderChecklisten();
+  else if(tab==='reports')renderBerichte();
   else if(tab==='notiz')renderNotesSeite();
   else if(tab==='journal')renderJournal();
   else if(tab==='cal')renderCalendar();
@@ -28668,6 +28674,7 @@ document.addEventListener('visibilitychange',()=>{
 try{sprungtestStart();}catch(e){}
 // Notes-Ordner (813).
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
+try{berHelfer({DATA_BASE,FEED_TIMEOUT_MS,escH,escJH,curPage:()=>curPage});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}

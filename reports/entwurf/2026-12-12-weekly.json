@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-12-weekly", "typ": "weekly", "datum": "2026-12-12", "von": "2026-12-04", "bis": "2026-12-11", "stand": "2026-12-11T22:00Z",
+ "titel": "Hiking week: Fed, BoC, RBNZ up — AI spending scare hits stocks",
+ "ton": "risk-off",
+ "kernsatz": "Three hikes (**Fed, BoC, RBNZ**), sticky **US core CPI**, then an **AI data-center scare** — stocks, metals and oil lower, **USD + NZD** strongest.",
+ "punkte": [
+  "**Fed** hikes to 4.25%, dots show **two more** in 2027",
+  "**US core CPI** jumps — USD best day of the week on Thursday",
+  "**NScale** pauses an Anthropic data center → AI infra selloff",
+  "**RBNZ** hikes with a steeper path → **NZD** top of the week",
+  "**SNB** holds at 0%, **BoC** sets a higher bar → **CHF, CAD** weakest"
+ ],
+ "kennzahlen": ["SP500", "NAS", "GOLD", "OIL", "BTC", "TSLA"],
+ "tage": [
+  {"d": "2026-12-07", "t": "Tesla-led tech drop", "p": ["No single-name news for Tesla"], "a": ["TSLA", "NVDA", "SP500"], "q": []},
+  {"d": "2026-12-08", "t": "RBA holds, Japan GDP revised lower", "a": ["AUD", "JPY"], "q": ["Reserve Bank of Australia Holds Rates Steady", "Japan Q3 GDP revised to -0.8%"]},
+  {"d": "2026-12-09", "t": "Hike day: RBNZ, BoC, Fed", "a": ["NZD", "CAD", "BTC", "SILVER"], "q": ["New Zealand central bank raises cash rate", "Bank of Canada raises the policy rate by 25", "Fed Raises Interest Rates, Signals More Hikes"]},
+  {"d": "2026-12-10", "t": "Hot core CPI + AI data-center scare", "a": ["USD", "SP500", "NAS", "GOLD", "SILVER", "BTC"], "q": ["November CPI Report Shows Inflation at a 3.7%", "Stocks Fall as NScale Pauses Anthropic"]},
+  {"d": "2026-12-11", "t": "Hawkish Fed speakers, oil slides", "a": ["OIL", "AVGO", "META", "CRWV", "NIKKEI"], "q": ["Fed's Goolsbee worries that inflation is 'getting worse'"]}
+ ],
+ "abschnitte": [
+  {"kat": "fx", "titel": "FX", "kurz": "Hawkish central banks win, doves lose", "zeilen": [
+   {"a": "NZD", "b": "bull", "t": "RBNZ hikes, flags a steeper path", "p": ["Cash rate **3%**"], "q": ["New Zealand central bank raises cash rate"]},
+   {"a": "USD", "b": "bull", "t": "Fed hike + sticky core CPI", "p": ["Rate **4.25%**, dots: **two more** in 2027", "Core CPI up from *2.6%*", "Trump pressure for cuts ignored"], "q": ["Fed Raises Interest Rates, Signals More Hikes", "November CPI Report Shows Inflation at a 3.7%"]},
+   {"a": "EUR", "b": "neutral", "t": "Waiting for the ECB hike", "q": ["Fed, ECB, BOE Consider Rate Hikes"]},
+   {"a": "JPY", "b": "neutral", "t": "Weak vs USD, firm vs risk", "p": ["Q3 GDP revised to **−0.8%** annualised", "Yen weakest since July after the Fed"], "q": ["Japan Q3 GDP revised to -0.8%", "Yen Reaches Weakest Level Since July"]},
+   {"a": "GBP", "b": "neutral", "t": "Flat — GDP stalls", "p": ["October GDP **0%** vs 0.1% expected"], "q": ["Sterling slips after Fed rate hike"]},
+   {"a": "AUD", "b": "bear", "t": "RBA holds, risk-off weighs", "p": ["Cash rate **4.85%**", "Markets eye *earlier easing*"], "q": ["Australia's central bank keeps policy restrictive"]},
+   {"a": "CAD", "b": "bear", "t": "BoC hikes, then signals a pause", "p": ["Rate **2.75%**", "*Higher bar* for more hikes", "20-month low after US CPI"], "q": ["Bank of Canada raises the policy rate by 25", "Canadian dollar hits 20-month low"]},
+   {"a": "CHF", "b": "bear", "t": "Weakest — SNB stays at zero", "p": ["Rate **0%**, *no hike in sight*"], "q": ["Swiss National Bank holds interest rate at 0%", "Swiss National Bank is more cautious"]}
+  ]},
+  {"kat": "rohstoffe", "titel": "Metals & Energy", "kurz": "Strong dollar + glut forecasts", "zeilen": [
+   {"a": ["GOLD", "SILVER"], "b": "bear", "t": "Thursday flush on hot core CPI", "p": ["**Silver** hit hardest"], "q": ["Gold price sees further selling pressure"]},
+   {"a": "OIL", "b": "bear", "t": "2027 glut priced in", "p": ["Morgan Stanley cuts its forecast"], "q": ["Morgan Stanley Cuts Oil Price Forecast"]},
+   {"a": "COPPER", "b": "bear", "t": "Falls with the risk-off group", "ohneQuelle": true},
+   {"a": "NATGAS", "b": "bull", "t": "Counter-move, no headline", "ohneQuelle": true}
+  ]},
+  {"kat": "indizes", "titel": "Indices", "kurz": "Rate hikes + AI spending doubts", "zeilen": [
+   {"a": ["RUSSELL", "SP500", "NAS"], "b": "bear", "t": "AI overspending fear + Fed path", "p": ["**Russell** worst — most rate-sensitive"], "q": ["Stocks Fall as NScale Pauses Anthropic", "Global equity funds see renewed outflows on AI concerns"]},
+   {"a": ["NIKKEI", "DAX"], "b": "bear", "t": "Follow the US selloff", "q": ["Global equity funds see renewed outflows on AI concerns"]}
+  ]},
+  {"kat": "aktien", "titel": "Stocks", "kurz": "AI infra sold, two megacaps bought", "zeilen": [
+   {"a": ["CRWV", "NVDA", "AMD", "INTC", "GOOGL"], "b": "bear", "t": "AI infra hit by the NScale pause", "q": ["Stocks Fall as NScale Pauses Anthropic"]},
+   {"a": "TSLA", "b": "bear", "t": "Worst Mag 7 — Monday drop", "p": ["*No company headline in the feed*"], "ohneQuelle": true},
+   {"a": ["AVGO", "META"], "b": "bull", "t": "Friday rebound against the trend", "p": ["*No company headline in the feed*"], "ohneQuelle": true}
+  ]},
+  {"kat": "krypto", "titel": "Crypto", "kurz": "Volatile, up on the week", "zeilen": [
+   {"a": ["BTC", "ETH"], "b": "neutral", "t": "Wednesday spike, Thursday reversal", "p": ["JPMorgan drops Bitcoin from its 2027 outlook"], "q": ["JPMorgan Leaves Bitcoin Out of Its 2027 Outlook"]}
+  ]}
+ ],
+ "termine": [
+  {"ccy": "JPY", "name": "GDP Growth Annualized Final", "b": "bear"},
+  {"ccy": "AUD", "name": "RBA Interest Rate Decision", "b": "neutral"},
+  {"ccy": "NZD", "name": "RBNZ Interest Rate Decision", "b": "bull"},
+  {"ccy": "CAD", "name": "Interest Rate", "b": "neutral", "note": "Higher bar for more"},
+  {"ccy": "USD", "name": "Interest Rate", "b": "bull", "note": "Two more in 2027"},
+  {"ccy": "CHF", "name": "SNB Interest Rate Decision", "b": "bear"},
+  {"ccy": "USD", "name": "Inflation Rate YoY", "b": "neutral"},
+  {"ccy": "USD", "name": "Core Inflation Rate YoY", "b": "bull"},
+  {"ccy": "GBP", "name": "GDP MoM", "b": "bear"}
+ ],
+ "weiter": [
+  {"ccy": "NZD", "t": "GDP Growth Rate QoQ", "note": "Test for the steeper RBNZ path"},
+  {"ccy": "AUD", "t": "Unemployment Rate", "note": "RBA easing bets"},
+  {"ccy": "GBP", "t": "BoE rate decision", "note": "Hike expected"},
+  {"ccy": "EUR", "t": "ECB rate decision", "note": "Third hike expected"},
+  {"ccy": "JPY", "t": "BoJ rate decision", "note": "Hike to 1.50% expected"}
+ ],
+ "beobachten": [
+  "**AI capex** — more data-center pauses = more infra selling",
+  "**CAD** — tariff deadline + BoC pause talk",
+  "**Fed** — speakers lean hawkish (*Goolsbee, Waller, Cook*)"
+ ]
+}

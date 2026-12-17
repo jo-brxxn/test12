@@ -1,0 +1,68 @@
+{
+ "id": "2026-12-17-daily", "typ": "daily", "datum": "2026-12-17", "von": "2026-12-16", "bis": "2026-12-17", "stand": "2026-12-17T20:22Z",
+ "titel": "Central bank Thursday: ECB hikes, BoE blinks, tech rips",
+ "ton": "risk-on",
+ "kernsatz": "Broad risk-on — **chips lead**, **USD weakest**, **GBP hit** by the surprise BoE hold, **EUR** firm after the third ECB hike.",
+ "punkte": [
+  "**BoE** holds at 4% (vote 5–4), February hike *possible* → **GBP lower**",
+  "**ECB** third hike, inflation projection raised, door open → **EUR firm**",
+  "**Chips + AI infra** lead the tech rally into **Micron** earnings",
+  "**USD** weakest major — mixed US data, Fed hawks only cap the drop",
+  "**Gold** bounces from a two-week low, **oil** up on tanker attacks"
+ ],
+ "kennzahlen": ["SP500", "NAS", "NVDA", "GOLD", "OIL", "BTC"],
+ "abschnitte": [
+  {"kat": "fx", "titel": "FX", "kurz": "Policy divergence in Europe, risk-on everywhere else", "zeilen": [
+   {"a": "AUD", "b": "bull", "t": "Strongest major — risk-on + metals", "p": ["Unemployment *4.8%* vs 4.9% expected", "But **42k full-time jobs lost** — weak mix"], "q": ["Australian unemployment falls to 4.8%"]},
+   {"a": "EUR", "b": "bull", "t": "ECB hikes for the third time", "p": ["Refi **2.9%**, deposit **2.75%**", "Inflation projection raised (energy shock)", "Further hike *on the table*"], "q": ["ECB Hikes for Third Time", "ECB raises rates and opens door to further hike"]},
+   {"a": "CHF", "b": "bull", "t": "Firm despite risk-on", "p": ["Swiss government lifts its inflation forecast after SNB warning"], "q": ["Swiss Government Lifts Inflation Forecast"]},
+   {"a": "NZD", "b": "neutral", "t": "GDP miss absorbed by risk-on", "p": ["Q3 GDP *0.3%* — half the RBNZ estimate", "Q2 revised to zero"], "q": ["New Zealand Q3 GDP grows just 0.3%", "NZ GDP miss: kiwi falls"]},
+   {"a": "JPY", "b": "neutral", "t": "Flat into the BoJ decision", "p": ["Hike to **1.50%** expected overnight", "USD/JPY off the highs"], "q": ["USD/JPY falls to 161.11", "Bank of Japan preview December"]},
+   {"a": "GBP", "b": "bear", "t": "Surprise BoE hold", "p": ["Bank Rate kept at **4%**, market expected 4.25%", "Vote **5–4** — February hike *possible*"], "q": ["Bank of England Holds Rates, Says February Hike", "Dollar retreats, pound falls after BoE meeting"]},
+   {"a": "CAD", "b": "bear", "t": "Weak data + tariffs", "p": ["PPI **−2.9%** vs −0.1% expected", "US **50% tariffs** on Canada in force since 16 Dec"], "q": ["Canada November PPI -2.9%", "Trump's 50% tariffs on Canada take effect"]},
+   {"a": "USD", "b": "bear", "t": "Weakest major — risk-on outflow", "p": ["Claims strong (181K), Philly Fed + housing weak", "Hammack: *a few more* hikes in 2027 — caps the drop"], "q": ["Dollar retreats, pound falls after BoE meeting", "Fed’s Hammack Says ‘a Few More’ Rate Hikes"]}
+  ]},
+  {"kat": "rohstoffe", "titel": "Metals & Energy", "kurz": "Weaker dollar lifts metals, supply risk lifts oil", "zeilen": [
+   {"a": ["GOLD", "SILVER", "PLATINUM"], "b": "bull", "t": "Bounce from a two-week low", "p": ["Dollar eases", "Hawkish Fed outlook caps the move"], "q": ["Gold rises from two-week low as dollar eases"]},
+   {"a": "COPPER", "b": "bull", "t": "Moves with the risk-on group", "p": ["No copper-specific news"], "ohneQuelle": true},
+   {"a": "OIL", "b": "bull", "t": "Tanker attacks outweigh glut fears", "q": ["Oil Prices Rise as Tanker Attacks"]},
+   {"a": "NATGAS", "b": "bear", "t": "Sharp drop, no headline", "p": ["*No US gas news in the feed*"], "ohneQuelle": true}
+  ]},
+  {"kat": "indizes", "titel": "Indices", "kurz": "Tech-led rally on both sides of the Atlantic", "zeilen": [
+   {"a": ["NAS", "SP500", "RUSSELL"], "b": "bull", "t": "Tech leads into Micron earnings", "p": ["JPMorgan: **$140bn** of stock buying into year end"], "q": ["Tech Leads Stock Gains Ahead of Micron Earnings", "JPMorgan Strategists See $140 Billion Stock Buying"]},
+   {"a": "DAX", "b": "bull", "t": "Europe rallies through ECB + BoE", "q": ["European stocks rally as the ECB hikes and the Bank of England holds"]},
+   {"a": "NIKKEI", "b": "bull", "t": "Follows the tech bid", "p": ["*BoJ decision overnight is the next test*"], "ohneQuelle": true}
+  ]},
+  {"kat": "aktien", "titel": "Stocks", "kurz": "Chips first, megacaps second, Apple lags", "zeilen": [
+   {"a": ["NVDA", "AMD", "CRWV", "INTC", "AVGO"], "b": "bull", "t": "Chips + AI infra — biggest gains", "p": ["No single-name news — sector move ahead of **Micron**"], "q": ["Tech Leads Stock Gains Ahead of Micron Earnings"]},
+   {"a": ["ORCL", "PLTR", "MSFT"], "b": "bull", "t": "AI software follows", "q": ["Tech rally lifts shares as Europe's central banks diverge"]},
+   {"a": ["GOOGL", "META", "AMZN", "TSLA", "AAPL"], "b": "bull", "t": "Mag 7 broad but smaller", "p": ["**Apple** clearly lags the group"], "q": ["JPMorgan Strategists See $140 Billion Stock Buying"]}
+  ]},
+  {"kat": "krypto", "titel": "Crypto", "kurz": "High beta to the risk-on day", "zeilen": [
+   {"a": ["ETH", "SOL", "BTC"], "b": "bull", "t": "Rides the tech rally", "p": ["No crypto-specific news — **ETH** leads"], "ohneQuelle": true}
+  ]}
+ ],
+ "termine": [
+  {"ccy": "NZD", "name": "GDP Growth Rate QoQ", "b": "bear"},
+  {"ccy": "AUD", "name": "Unemployment Rate", "b": "bull", "note": "−42k full-time"},
+  {"ccy": "GBP", "name": "Interest Rate", "b": "bear", "note": "Vote 5–4"},
+  {"ccy": "EUR", "name": "ECB Interest Rate Decision", "b": "bull"},
+  {"ccy": "EUR", "name": "Deposit Facility Rate", "b": "bull"},
+  {"ccy": "USD", "name": "Initial Jobless Claims", "b": "bull"},
+  {"ccy": "USD", "name": "Philadelphia Fed Manufacturing Index", "b": "bear"},
+  {"ccy": "USD", "name": "Housing Starts", "b": "bear"},
+  {"ccy": "USD", "name": "Import Prices MoM", "b": "bull"},
+  {"ccy": "CAD", "name": "PPI MoM", "b": "bear"}
+ ],
+ "weiter": [
+  {"ccy": "JPY", "t": "BoJ rate decision", "note": "Hike to **1.50%** expected"},
+  {"ccy": "JPY", "t": "BoJ press conference", "note": "Path above 1.50% in 2027"},
+  {"ccy": "JPY", "t": "Inflation Rate YoY", "note": "*Released with the BoJ day*"},
+  {"ccy": "USD", "t": "Micron earnings", "note": "Confirms or breaks the chip rally"}
+ ],
+ "beobachten": [
+  "**GBP** — February hike pricing after a 5–4 vote",
+  "**AUD** — Goldman sees recession risk rising (*17% housing drop*)",
+  "**Chips** — rally without company news, Micron decides follow-through"
+ ]
+}

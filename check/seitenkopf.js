@@ -18,7 +18,7 @@ const { wartenBisDatenDa } = require('./warten.js');
 const fs = require('fs'), path = require('path');
 const GP = process.argv.includes('--gegenprobe');
 const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
-const TABS = ['mx', 'trends', 'cot', 'sent', 'seas', 'data', 'rate', 'news', 'carry', 'regime', 'charts', 'gameplan', 'econ', 'pairs', 'watch', 'journal', 'notiz', 'cal', 'chk'];
+const TABS = ['mx', 'trends', 'cot', 'sent', 'seas', 'data', 'rate', 'news', 'carry', 'regime', 'charts', 'gameplan', 'econ', 'pairs', 'watch', 'journal', 'notiz', 'cal', 'chk', 'reports'];
 
 (async () => {
   const b = await chromium.launch();
