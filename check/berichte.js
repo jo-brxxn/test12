@@ -30,6 +30,11 @@ function pruefeBericht(r, id) {
   // 930: Zentralbanken + Analyse mit Beleg, Setups mit Richtung, Invalidierung und gerechneten Niveaus, kein offener Platzhalter
   (r.zentralbanken || []).forEach(z => { if (!(z.q || []).length) fail('A ZB', `${id} / ${z.bank}: keine Quelle`); });
   (r.analyse || []).forEach(x => { if (!(x.q || []).length) fail('A ANALYSE', `${id} / ${x.titel}: keine Quelle`); });
+  // 932 Vorschlaege fuer die Central-bank-Karte: Sitzungstag, Saeule, Richtung, feste Id
+  (r.zentralbanken || []).forEach(z => (z.vorschlaege || []).forEach(v => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(z.sitzung || '')) fail('A VORSCHLAG', `${id} / ${z.bank}: kein Sitzungstag`);
+    if (!['infl', 'arb', 'wirt', 'allg'].includes(v.s) || !['bull', 'bear', 'neu'].includes(v.b) || !v.id || !v.t) fail('A VORSCHLAG', `${id} / ${z.bank}: ${JSON.stringify(v)}`);
+  }));
   (r.setups || []).forEach(x => {
     if (!['long', 'short'].includes(x.richtung)) fail('A SETUP', `${id} / ${x.paar}: Richtung fehlt`);
     if (!(x.ungueltig || []).length) fail('A SETUP', `${id} / ${x.paar}: keine Invalidierung`);
@@ -50,7 +55,7 @@ if (idx) {
   if (!(idx.berichte || []).length) fail('A INDEX', 'keine Berichte');
   (idx.berichte || []).forEach((b, i) => {
     let r; try { r = lies(`reports/${b.id}.json`); } catch (e) { fail('A DATEI', `reports/${b.id}.json fehlt`); return; }
-    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; r.punkte.push('CPI 3.7% vs 3.6% expected {rel:USD|X}'); }
+    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; r.punkte.push('CPI 3.7% vs 3.6% expected {rel:USD|X}'); if (r.zentralbanken[0]) r.zentralbanken[0].vorschlaege = [{ id: 'x', s: 'foo', b: 'bull', t: 'x' }]; }
     pruefeBericht(r, b.id); if (i === 0) neuester = r;
   });
 }
@@ -117,6 +122,21 @@ if (idx) {
     const soll = neuester ? neuester.abschnitte.reduce((s, a) => s + a.zeilen.length, 0) : -1;
     if (r.zeilen !== soll) fail(`C ZEILEN ${w}`, `${r.zeilen} gezeigt, ${soll} im neuesten Bericht`);
     if (r.sw > r.vw + 1) fail(`C BREITE ${w}`, `seitliches Scrollen: ${r.sw} > ${r.vw}`);
+    // 932 Vorschlaege: zwei antippen + Add -> zwei Zentralbank-Notizen (cb, rv), Haken; zweites Add legt nichts doppelt an
+    if (w === 1440 && neuester && (neuester.zentralbanken || []).some(z => (z.vorschlaege || []).length >= 2)) {
+      const v = await p.evaluate(() => { const b = [...document.querySelectorAll('#repLeser .rep-zb-b')].find(x => x.querySelectorAll('.rep-vs').length >= 2); if (!b) return null;
+        const vs = b.querySelectorAll('.rep-vs'); vs[0].click(); return true; });
+      await p.waitForTimeout(150);
+      await p.evaluate(() => { const b = [...document.querySelectorAll('#repLeser .rep-zb-b')].find(x => x.querySelectorAll('.rep-vs').length >= 2); b.querySelectorAll('.rep-vs')[1].click(); });
+      await p.waitForTimeout(150);
+      await p.evaluate(() => { const b = [...document.querySelectorAll('#repLeser .rep-zb-b')].find(x => x.querySelector('.rep-vs.on')); b.querySelector('.rep-vs-add').click(); });
+      await p.waitForTimeout(400);
+      const e = await p.evaluate(() => ({ n: resNotes().filter(n => n.rv && n.cb && n.cb.m && n.cb.s).length, da: document.querySelectorAll('#repLeser .rep-vs.da').length, imSnap: snap().includes('"rv"') }));
+      if (!v || e.n !== 2 || e.da !== 2) fail('C VORSCHLAG', `nach Add: ${e.n} Notizen, ${e.da} Haken (erwartet 2/2)`);
+      if (!e.imSnap) fail('C VORSCHLAG', 'uebernommene Punkte nicht im gespeicherten Stand (Sync)');
+      const n2 = await p.evaluate(() => { berZbUebernehmen(resNotes().filter(n => n.rv).map(n => ({ id: n.rv, ccy: n.cb.b, s: n.cb.s, b: n.bias, t: n.title, m: n.cb.m }))); return resNotes().filter(n => n.rv).length; });
+      if (n2 !== 2) fail('C VORSCHLAG', `zweites Add legt doppelt an (${n2})`);
+    }
     if (errs.length) fail(`C JS ${w}`, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }

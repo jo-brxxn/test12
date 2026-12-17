@@ -24784,3 +24784,11 @@ hinterfrage alles“*.
 - SNB: Nutzer-These teils bestätigt (17 % ausgepreist, Prognose ohne Hike), teils nicht (März blieb ~66 % eingepreist).
 - DE 2y am 17.12. (+21 bp) nicht gedruckt: Tagesbalken öffnet 12 bp über dem Vortagesschluss → Feed prüfen.
 - Wächter `check/berichte.js`: A kein offener Platzhalter/kein getippter Vergleich, B Abbruch; Gegenprobe rot.
+
+### 2026-12-17 — Reports: Vorschläge für die Central-bank-Karte (934)
+Nutzer: *„nach jeder Pressekonferenz … einen Vorschlag … zu Stichpunkten, die ich übernehmen kann, zu der
+Zentralbankkarte … anklicken … und die werden dann da rein übernommen“*. Je Zentralbank im Bericht ein Block *For your central
+bank card* (Säule + Richtung je Punkt), Auswahl → *Add n to CCY central bank card* → Notizen mit `cb` + `rv`. Gemessen:
+2 Fed-Punkte → 2 Notizen USD/infl+allg/2026-12-09, in der USD-Karte sichtbar, im snap, zweites Add ohne Doppel.
+Vorschläge für Fed, SNB, BoC, RBNZ, RBA (Woche) und ECB, BoE (17.12.). Der Routine-Teil (automatisch nach jeder
+Pressekonferenz) kommt mit T5 (Routinen, nur mit OK).

@@ -134,7 +134,11 @@ const out0 = {
     }),
   })),
   zentralbanken: (E.zentralbanken || []).map(z => ({ bank: z.bank, ccy: z.ccy, tag: z.tag || '', entscheid: z.entscheid, lesart: z.lesart || 'in line',
-    erwartet: z.erwartet || [], gesagt: z.gesagt || [], markt: z.markt || [], folge: z.folge || [], q: (z.q || []).map(quelle).filter(Boolean) })),
+    erwartet: z.erwartet || [], gesagt: z.gesagt || [], markt: z.markt || [], folge: z.folge || [], q: (z.q || []).map(quelle).filter(Boolean),
+    // 932 Vorschlaege fuer die Central-bank-Karte (Nutzer 2026-12-17: "nach jeder Pressekonferenz ... Vorschlag ... zu
+    // Stichpunkten ... die ich anklicken kann ... und die werden dann da rein uebernommen"): Saeule s, Richtung b aus Sicht
+    // der Bank-Waehrung, Sitzung = Tag des Entscheids. Id fest, damit "schon uebernommen" erkannt wird.
+    sitzung: z.sitzung || '', vorschlaege: (z.vorschlaege || []).map((v, i) => ({ id: `${E.id}_${z.ccy}_${i + 1}`, s: v.s, b: v.b || 'neu', t: v.t })) })),
   analyse: (E.analyse || []).map(x => ({ titel: x.titel, b: x.b || 'neutral', p: x.p || [], q: (x.q || []).map(quelle).filter(Boolean) })),
   setups: (E.setups || []).map(x => { const nv = niveaus(x.paar); const f = arr => (arr || []).map(t => fuell(t, nv));
     return { paar: x.paar, richtung: x.richtung, titel: x.titel, niveau: nv, these: f(x.these), trigger: f(x.trigger), bestaetigung: f(x.bestaetigung), ungueltig: f(x.ungueltig), termine: f(x.termine), q: (x.q || []).map(quelle).filter(Boolean) }; }),
@@ -146,6 +150,10 @@ const out = tief(out0);
 out.abschnitte.forEach(ab => ab.zeilen.forEach(z => { if (!z.q.length && !z.ohneQuelle) fehlt.push(`Zeile ohne Quelle: ${ab.titel} / ${z.t}`); }));
 if (String(E.kernsatz || '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length > 25) fehlt.push('Kernsatz > 25 Woerter (kein Fliesstext, Regel 10)');
 out.zentralbanken.forEach(z => { if (!z.q.length) fehlt.push(`Zentralbank ohne Quelle: ${z.bank}`); });
+out.zentralbanken.forEach(z => { if (!z.vorschlaege.length) return;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(z.sitzung)) fehlt.push(`Vorschlaege ohne Sitzungstag: ${z.bank}`);
+  z.vorschlaege.forEach(v => { if (!['infl', 'arb', 'wirt', 'allg'].includes(v.s)) fehlt.push(`Vorschlag ohne gueltige Saeule (infl/arb/wirt/allg): ${z.bank} / ${v.t}`);
+    if (!['bull', 'bear', 'neu'].includes(v.b)) fehlt.push(`Vorschlag ohne Richtung: ${z.bank} / ${v.t}`); if (!String(v.t || '').trim()) fehlt.push(`Vorschlag ohne Text: ${z.bank}`); }); });
 out.analyse.forEach(x => { if (!x.q.length) fehlt.push(`Analyse ohne Quelle: ${x.titel}`); });
 out.setups.forEach(x => { if (!['long', 'short'].includes(x.richtung)) fehlt.push(`Setup ohne Richtung: ${x.paar}`); if (!x.ungueltig.length) fehlt.push(`Setup ohne Invalidierung: ${x.paar}`); });
 if (fehlt.length) { console.error('ABBRUCH - nicht gefunden:\n  ' + fehlt.join('\n  ')); process.exit(1); }

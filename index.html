@@ -2381,6 +2381,18 @@ body.compact-view .rub-summary{display:block}
 .rep-q a span{font-weight:800;color:var(--accent);margin-right:6px}
 @media (hover:hover){.rep-q a:hover{color:var(--t0);text-decoration:underline}}
 /* 932: Quellen je Karte unten, zugeklappt; Watchlist-Karte + Marke */
+.rep-vs-w{display:flex;flex-direction:column;gap:5px;border-top:1px dashed var(--bd);padding-top:8px}
+.rep-vs{display:flex;align-items:flex-start;gap:8px;min-height:34px;padding:6px 8px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--card);text-align:left;font-size:var(--fs-sm);line-height:1.35;color:var(--t1);cursor:pointer}
+.rep-vs-box{flex:0 0 16px;height:16px;margin-top:1px;border-radius:4px;border:1.5px solid var(--bd2);box-sizing:border-box}
+.rep-vs.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.rep-vs.on .rep-vs-box{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+.rep-vs.da{cursor:default;opacity:.65}.rep-vs.da .rep-vs-box{background:var(--green);border-color:var(--green)}
+.rep-vs i{margin-left:auto;font-size:var(--fs-xs);color:var(--green);white-space:nowrap}
+.rep-vs-s{flex:0 0 auto;font:800 var(--fs-xs)/1.6 var(--ff-text);text-transform:uppercase;letter-spacing:.04em;color:var(--t2)}
+.rep-vs.bull .rep-vs-s{color:var(--green)}.rep-vs.bear .rep-vs-s{color:var(--red)}
+.rep-vs-t{flex:1 1 auto;min-width:0}
+.rep-vs-add{align-self:flex-start;height:34px}
+@media (hover:hover){.rep-vs:not(.da):hover{border-color:var(--accent)}}
 .rep-qf{margin-top:4px;border-top:1px solid var(--bd);padding-top:8px}
 .rep-qf>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
 .rep-qf>summary::-webkit-details-marker{display:none}
@@ -9270,11 +9282,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-933 - Reports: Daten (A·F·P) und Tageswerte automatisch in Klammern, Pricing in %, Reaktionen gegen Tagesdaten geprueft"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-934 - Reports: Stichpunkt-Vorschlaege je Zentralbank anklicken und in die Central-bank-Karte uebernehmen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-933</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-934</span>
     </span>
   </div>
   <div class="hdr-r">

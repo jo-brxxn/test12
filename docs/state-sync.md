@@ -446,3 +446,7 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Wächter `check/marktmap.js`.
 
 - `gplan` im Snapshot (890, `js/notesplan.js`): `{r:{asset:{b,on,t}}, p:{id:{id,d,tx,a[],c,t,del?}}, g:{id:{id,n,a[],o,t,del?}}}` — Ranking, Market-recap-Punkte, Asset-Gruppen; Abgleich je Eintrag (neuerer `t`, Gleichstand → `del`), Saat-Gruppen `g_on`/`g_off` mit `t:0`.
+
+
+## Reports → Central-bank-Karte (934)
+- `berZbUebernehmen(liste)` legt je gewähltem Vorschlag eine normale Zentralbank-Notiz in `research.notes` an (`cb:{b,s,m}`, `rv` = Vorschlags-Id). Damit gesynct wie jede Notiz (snap/cloudPush), Löschen = Papierkorb + Lösch-Marker wie gewohnt. Die Auswahl vor dem *Add* ist nur Sitzungszustand (`_vsWahl` im Modul), nicht persistent.

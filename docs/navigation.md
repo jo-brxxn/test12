@@ -25,6 +25,7 @@ UI-Bausteine siehe `docs/design-system.md`.
   - **Wortlaut** der Notenbanker wörtlich in Anführungszeichen mit Quelle.
   - Behauptungen des Nutzers ebenfalls prüfen (SNB: März-Hike blieb ~66 % eingepreist → Erwartung nicht „weggenommen“).
   - Unplausible Feed-Werte weglassen statt drucken (17.12. DE 2y +21 bp: Tagesbalken öffnet 12 bp über dem Vortagesschluss).
+- **Vorschläge für die Central-bank-Karte (Nutzer-Regel 2026-12-17, 934):** *„nach jeder Pressekonferenz … im nächsten Routinelauf einen Vorschlag … zu Stichpunkten … anklicken … übernommen“*. Entwurf je Zentralbank: `sitzung` (Tag des Entscheids) + `vorschlaege: [{s:'infl'|'arb'|'wirt'|'allg', b:'bull'|'bear'|'neu' (Sicht der Bank-Währung), t}]`; Builder vergibt feste Ids `<bericht>_<CCY>_<n>`. In der App: antippen → *Add n to CCY central bank card* → je Punkt eine Zentralbank-Notiz (`cb`, `rv` = Vorschlags-Id, gesynct über research.notes, kein Doppel). 3–5 Punkte je Sitzung, nur Fakten/Wortlaut, keine Meinung.
 - **Sprache (Nutzer-Regel 2026-12-17):** *„klassische Marktsprache … ganz natürlich, wie es auch in den Berichten immer ist“* — nüchtern wie Reuters/Bloomberg-Wraps: *higher/lower, gains/losses, held, hiked, priced, underperformed, weakest/strongest*. **Keine** bildhaften Verben/Adjektive (*rips, blinks, flush, rides, scare, bonanza*).
 - Bericht/Filter = Sitzungsansicht (`sessionStorage`), kein Sync (nur lesen). Wächter `check/berichte.js`.
 

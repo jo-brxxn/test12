@@ -5773,6 +5773,25 @@ function gcEbeneSetzen(v){
   }catch(e){alert('The marker level could not be saved: '+(e&&e.message||e));}
   try{gcAlleNeu();}catch(e){}
 }
+// ── 932 VORSCHLAEGE AUS DEN REPORTS -> CENTRAL-BANK-KARTE (Nutzer 2026-12-17: "Stichpunkte anklicken, die ich gut finde,
+// und die werden dann da rein uebernommen") ─────────────────────────────────────────────────────────────────────────
+// Je Stichpunkt eine normale Zentralbank-Notiz (wie "+ New note" einer Saeule): cb = {Bank-Waehrung, Saeule, Sitzung},
+// Bias in Sicht der Bank-Waehrung, oben in der Saeule. rv = Vorschlags-Id -> ein zweites "Add" legt nichts doppelt an.
+// Gesynct ueber research.notes (Regel 1); geloescht = Papierkorb wie jede Notiz.
+function berZbVorhanden(){return new Set(resNotes().filter(n=>n&&n.rv&&n.cb).map(n=>n.rv));}
+function berZbUebernehmen(liste){
+  const da=berZbVorhanden(),neu=(liste||[]).filter(v=>v&&v.id&&!da.has(v.id)&&v.ccy&&v.s&&/^\d{4}-\d{2}-\d{2}$/.test(v.m||''));
+  if(!neu.length)return 0;
+  pushU();
+  const now=new Date().toISOString();
+  neu.slice().reverse().forEach(v=>{
+    const ords=resNotes().filter(x=>x&&x.cb&&x.cb.b===v.ccy&&x.cb.s===v.s&&typeof x.ord==='number').map(x=>x.ord);
+    research.notes.push({id:uid(),fids:[],title:String(v.t).replace(/\*\*?/g,'').slice(0,200),body:'',tags:[],fav:false,pin:false,arch:false,ord:Math.min(0,...ords)-1,ts:now,up:now,
+      bias:['bull','bear','neu'].includes(v.b)?v.b:'neu',evt:null,asset:'',cb:{b:v.ccy,s:v.s,m:v.m},rv:v.id});
+  });
+  save();
+  return neu.length;
+}
 // ⚠ EINMALIGE UEBERNAHME fuer Geraete, die die 1.440 Seed-Notizen noch
 // gespeichert haben. Sie werden entfernt (sie entstehen ja neu) - aber
 // VORHER wird gerettet, was der Nutzer an ihnen gemacht hat. Zuordnung ueber
@@ -28709,7 +28728,7 @@ document.addEventListener('visibilitychange',()=>{
 try{sprungtestStart();}catch(e){}
 // Notes-Ordner (813).
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
-try{berHelfer({DATA_BASE,FEED_TIMEOUT_MS,escH,escJH,abInfoBtn,watchIds:()=>{const w=new Set();try{watchlistPairs().forEach(p=>watchInvolvedAssets(p.name).forEach(x=>w.add(x)));}catch(e){}return w;},curPage:()=>curPage});}catch(e){}
+try{berHelfer({DATA_BASE,FEED_TIMEOUT_MS,escH,escJH,abInfoBtn,zbVorhanden:berZbVorhanden,zbUebernehmen:berZbUebernehmen,watchIds:()=>{const w=new Set();try{watchlistPairs().forEach(p=>watchInvolvedAssets(p.name).forEach(x=>w.add(x)));}catch(e){}return w;},curPage:()=>curPage});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}
@@ -29599,7 +29618,7 @@ brushReg('hist',{apply(von,bis){histZoom={von,bis};histAktivTag=null;histNeuZeic
 // Asset-Seite: EINE Spanne fuer alle Charts der Seite (abFenster).
 brushReg('ab',{apply(von,bis){abZoom={von,bis};renderDetail();},reset(){abZoom=null;renderDetail();},
   setze(von,bis){abZoom={von,bis};},loesche(){abZoom=null;}});
-Object.assign(window,{markerLaden,gcEbeneSetzen,renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg,tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
+Object.assign(window,{markerLaden,gcEbeneSetzen,berZbUebernehmen,renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg,tabStacksOhneEntfernte,dsStand,dsLebend,dataSlotsVereinen,dsAuf,dsZu,dsNeuAuf,dsLaden,dsSpeichern,dsUmbenennen,dsLoeschen,setProfil,profilDruckStart,profilDruckEnde,profilKlick,openScoreRegeln,srZahnrad,srTyp,srMax,ecThNeu,ecThWahl,ecThTitel,ecThStatus,ecThLink,ecThLoeschen,ecGruppe,ecAktie,ecFirmaWahl,ecFirmaZoom,ecTagFilter,ecTypFilter,ecZoom,dashMktAuf,dashMktUmschalten,dashMktWlSetzen,dataVollUmschalten,newsArchivDa,infoBoxZeigen,infoBoxWeg,abKarteAuf,trashArt,trashEntryLabel,basisSetzen,basisVonPlatte,gpHistAblegen,gpHistAuf,gpHistLoeschen,gpWaehle,gpListeAuf,gpAuf,gpBias,gpText,gpArt,gpWert,renderGameplan,gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatumWahl,gpzEventWahl,gpzSpeichern,gpzLoeschen,gpzStand,gpNotizenAlle,toggleTgArt,updTgArtenBtns,toggleSetupKlasse,stkMakroAuf,stkMakroZu,stkMakroMerk,dashKatSetzen,dashBiasSpalteUmschalten,dashBiasAlleUmschalten,bsAuf,btcSentimentScore,fgVollAuf,fgVollSetz,fgVollHover,sektorZeile,sektorNeuLaden,makroDatenSchalten,makroDatenZurueck,makroSektorenSchalten,brushReset,brushAnbinden,brushReg,brushChipHtml,brushSchere,brushSchereHtml,faktenFenster,hwDetail,jrDetail,kurzHtml,kurzDom,openKontextSettings,setKontextSlot,resetKontextSlots,
   // Feste-Punkte-Regeln (2026-09-24) - das Score-Fenster in js/score.js liest sie ueber window.
   retailBiasFor,retailRegelText,cotRegelText,cotPunkte,zinsdiffRegelText,kurveRegelText,kurveFuer,applyKurveFeed,KURVE_IND,ROHSTOFF_NUR_FX,trendRegelText,trendWerte,trendTagesReihe,applyTrendFeed,korbReihe,preisReiheAnzeige,preisReiheRechnung,KORB_NAME,retailGoTo,openRetailPartnerPicker,closeRetailPartnerPicker,retailPartnerWaehlen,ladeLogoHtml,ladePreisArchiv,preisReiheLang,preisArchivNoetig,preisAnfang,fetchPriceHistMeta,TREND_PKT_H,tvEconReihe,fetchTvEconData,TVECON_MAP,seasProfilHtml,abgeleiteteReihe,setDataRange,setDataRangeCustom,rangesFuerTiefe,MINI_RANGES,toggleAbTrendLinie,setAbTrendLinienVal,abTrendOverlayDaten,fetchTrendData,nachPreisFeed,TREND_IND,TREND_PKT,TREND_NEUTRAL_ATR,zinsdiffFuer,rohstoffRegelText,rohstoffWert,rohstoffTrend,applyNiveauFeed,nivAlle,nivWerte,nivRegelText,NIV,INFL_ZIEL,rohstoffReihe,ROHSTOFF_NAME,ROHSTOFF_KORB,applyZinsDiffFeed,applyRohstoffFeed,macroCcyFor,
   // Backtester: sechs Handler an inline onclick=/onchange= (Waehrungs-

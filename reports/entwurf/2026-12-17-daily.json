@@ -78,6 +78,29 @@
      "u": "https://think.ing.com/articles/december-ecb-cheat-sheet-fx-concerns-re-enter-the-room/",
      "d": "2026-12-14"
     }
+   ],
+   "sitzung": "2026-12-17",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp — deposit 2.75%, refi 2.90%"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Staff projection 2027 inflation 3.1% (from 2.5%), 2% only in 2029"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Lagarde: policy only \"borderline\" restrictive"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "No pre-commitment — meeting by meeting"
+    }
    ]
   },
   {
@@ -117,6 +140,24 @@
      "d": "2026-12-17"
     },
     "Gilts Hold Losses as BOE Signals Delay"
+   ],
+   "sitzung": "2026-12-17",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Hold at 4%, vote 5–4 — hike was ~74–80% priced"
+    },
+    {
+     "s": "infl",
+     "b": "neu",
+     "t": "\"Limited evidence of knock-on effects\" from the energy shock"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Breeden: February hike \"possible\""
+    }
    ]
   },
   {

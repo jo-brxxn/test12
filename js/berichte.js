@@ -81,7 +81,7 @@ const INFO = {
   'Next up': ['<b>What comes next</b> | events that can extend or break the moves above'],
   'Next week': ['<b>What comes next week</b> | events that can extend or break the moves above'],
   'Watch': ['<b>Open questions</b> | what decides whether the move continues'],
-  'Central banks': ['<b>Priced</b> | what the market expected before the decision', '<b>What was said</b> | statement, projections, dots, press conference', '<b>Market</b> | repricing of rates and the currency', '<b>Read-through</b> | what it means for the currency', 'Badge = reading for the currency: <b>Hawkish</b> supportive, <b>Dovish</b> negative'],
+  'Central banks': ['<b>For your central bank card</b> | tap points, then Add — each becomes a note in that pillar for this meeting','<b>Priced</b> | what the market expected before the decision', '<b>What was said</b> | statement, projections, dots, press conference', '<b>Market</b> | repricing of rates and the currency', '<b>Read-through</b> | what it means for the currency', 'Badge = reading for the currency: <b>Hawkish</b> supportive, <b>Dovish</b> negative'],
   'Analysis': ['<b>Own analysis</b> | links the day\'s data, decisions and price action', 'Colour = direction of the conclusion', 'Each point with its sources'],
   'On your watchlist': ['<b>News for the assets on your watchlist</b> | moved here from the category cards', 'Changes as soon as your watchlist changes'],
   'Trade setups': ['<b>Ideas, not signals</b> | thesis, trigger, confirmation, invalidation', '<b>Levels</b> | computed from closing prices up to the report date (10/20/60-day range)', 'No setup without an invalidation level'],
@@ -92,6 +92,20 @@ const karte = (titel, inhalt, extra = '', stil = '', info = null, q = null) => `
 // weiter oben ein bisschen separiert stehen"): Zeilen mit einem Watchlist-Asset wandern in die Karte "On your watchlist"
 // ganz oben; Zentralbanken und Set-ups der Watchlist stehen in ihrer Karte zuerst, mit Marke.
 const WL_MARKE = '<span class="rep-wl">Watchlist</span>';
+// 932 Vorschlaege fuer die Central-bank-Karte: antippen = auswaehlen (nur Sitzung), "Add" legt je Stichpunkt eine
+// Zentralbank-Notiz an (research.notes mit cb + rv = Vorschlags-Id, gesynct wie jede Notiz). Schon uebernommen = Haken.
+const _vsWahl = new Set();
+const SAEULE = { infl: 'Inflation', arb: 'Labour market', wirt: 'Economy', allg: 'General' };
+function vorschlagHtml(z, rid) {
+  const v = z.vorschlaege || []; if (!v.length) return '';
+  let da = new Set(); try { da = H.zbVorhanden ? H.zbVorhanden() : new Set(); } catch (e) { }
+  const offen = v.filter(x => !da.has(x.id)), gew = offen.filter(x => _vsWahl.has(x.id)).length;
+  return `<div class="rep-vs-w"><span class="rep-zb-k">For your central bank card</span>
+    ${v.map(x => { const ist = da.has(x.id), on = !ist && _vsWahl.has(x.id);
+      return `<button type="button" class="rep-vs ${esc(x.b)}${on ? ' on' : ''}${ist ? ' da' : ''}" ${ist ? 'disabled' : `onclick="berVsWahl('${H.escJH(x.id)}')"`} aria-pressed="${on}"><span class="rep-vs-box" aria-hidden="true"></span><span class="rep-vs-s">${SAEULE[x.s] || ''}</span><span class="rep-vs-t">${md(x.t)}</span>${ist ? '<i>Added</i>' : ''}</button>`; }).join('')}
+    ${offen.length ? `<button type="button" class="btn g rep-vs-add" ${gew ? '' : 'disabled'} onclick="berVsUebernehmen('${H.escJH(rid)}','${H.escJH(z.ccy)}')">Add ${gew || ''} to ${esc(z.ccy)} central bank card</button>` : ''}
+  </div>`;
+}
 
 // ── Seite ───────────────────────────────────────────────────────────────────
 export function renderBerichte() {
@@ -147,7 +161,7 @@ function leserHtml(id) {
   const zbL = wlZuerst(r.zentralbanken, z => [z.ccy]);
   const zb = zbL.length ? karte('Central banks', `<div class="rep-zb">${zbL.map(z => { const l = LES[z.lesart] || LES['in line'];
     return `<div class="rep-zb-b${istWl([z.ccy]) ? ' wl' : ''}"><div class="rep-zb-kopf"><span class="rep-zb-ccy">${esc(z.ccy)}</span><b>${esc(z.bank)}</b>${z.tag ? `<span class="rep-zb-tag">${esc(z.tag)}</span>` : ''}${istWl([z.ccy]) ? WL_MARKE : ''}<span class="rep-ton ${l[1]}">${l[0]}</span></div>
-      <div class="rep-zb-ent">${md(z.entscheid)}</div>${liste('Priced', z.erwartet)}${liste('What was said', z.gesagt)}${liste('Market', z.markt)}${liste('Read-through', z.folge)}</div>`; }).join('')}</div>`, 'rep-voll', '', null, alleQ(r.zentralbanken)) : '';
+      <div class="rep-zb-ent">${md(z.entscheid)}</div>${liste('Priced', z.erwartet)}${liste('What was said', z.gesagt)}${liste('Market', z.markt)}${liste('Read-through', z.folge)}${vorschlagHtml(z, id)}</div>`; }).join('')}</div>`, 'rep-voll', '', null, alleQ(r.zentralbanken)) : '';
   const ana = (r.analyse || []).length ? karte('Analysis', `<div class="rep-ana">${r.analyse.map(x => `<div class="rep-ana-p ${esc(x.b)}"><b class="rep-ana-t">${md(x.titel)}</b><ul class="rep-p">${x.p.map(p => `<li>${md(p)}</li>`).join('')}</ul></div>`).join('')}</div>`, 'rep-voll', '', null, alleQ(r.analyse)) : '';
   const nvz = (k, v) => v == null ? '' : `<span><i>${k}</i><b>${esc(v)}</b></span>`;
   const suIds = x => String(x.paar || '').split('/');
@@ -178,6 +192,16 @@ function leserHtml(id) {
 // ── Bedienung (window-Bruecke in js/main.js) ────────────────────────────────
 export function berWahl(id) { _wahl = id; SS('fxpro_rep_wahl', id); renderBerichte(); const l = document.getElementById('repLeser'); if (l && window.innerWidth < 900) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
 export function berFilter(k) { _filter = k; SS('fxpro_rep_filter', k); const l = (_index && _index.berichte || []).filter(b => k === 'all' || b.typ === k); if (l.length && !l.some(b => b.id === _wahl)) { _wahl = l[0].id; SS('fxpro_rep_wahl', _wahl); } renderBerichte(); }
+export function berVsWahl(vid) { _vsWahl.has(vid) ? _vsWahl.delete(vid) : _vsWahl.add(vid); renderBerichte(); }
+export function berVsUebernehmen(rid, ccy) {
+  const r = _cache.get(rid); if (!r) return;
+  const z = (r.zentralbanken || []).find(x => x.ccy === ccy && (x.vorschlaege || []).some(v => _vsWahl.has(v.id))); if (!z) return;
+  const liste = z.vorschlaege.filter(v => _vsWahl.has(v.id)).map(v => ({ id: v.id, ccy: z.ccy, s: v.s, b: v.b, t: v.t, m: z.sitzung }));
+  try { H.zbUebernehmen(liste); }
+  catch (e) { alert('The points could not be added: ' + (e && e.message || e)); return; }
+  liste.forEach(v => _vsWahl.delete(v.id));
+  renderBerichte();
+}
 export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
-export const BER_WINDOW = { berWahl, berFilter, berNeuLaden };
-Object.assign(window, { berWahl, berFilter, berNeuLaden });
+export const BER_WINDOW = { berWahl, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen };
+Object.assign(window, { berWahl, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen });
