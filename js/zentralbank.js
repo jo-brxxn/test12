@@ -151,10 +151,12 @@ function zbSaeuleHtml(sym,ccy,s,notizen,lesen,m,inst){
   return`<div class="zb-s" style="--zb-a:var(${s.a})">
     <div class="zb-kap" aria-hidden="true"><span class="zb-vol l">${ZB_SPIRALE}</span><span class="zb-aba"></span><span class="zb-eier"></span><span class="zb-vol r">${ZB_SPIRALE}</span></div>
     <div class="zb-schaft">
-      <div class="zb-s-hd"><span class="sym-k sym-k-s zb-s-ic" aria-hidden="true">${icn(s.ic,14)}</span><span class="zb-s-t">${h(s.t)}</span>${dreht?`<span class="zb-s-inv" title="For ${h(sym.name||sym.id)} this pillar reads inverse: the colours are flipped against the ${h(ccy)} view">inverse</span>`:''}<span class="zb-s-n">${notizen.length}</span></div>
+      <div class="zb-s-hd"><span class="sym-k sym-k-s zb-s-ic" aria-hidden="true">${icn(s.ic,14)}</span><span class="zb-s-t">${h(s.t)}</span><span class="zb-s-n">${notizen.length}</span></div>
       <div class="zb-inhalt">${zins}${neu}<div class="ab-nt-list zb-liste">${zeilen}</div></div>
     </div>
-    <div class="zb-fuss" aria-hidden="true"></div>
+    ${/* 935 (Nutzer 2026-12-17: "ich will das nicht einzelne Woerter ganze Zeilen einnehmen ... mach das invers wo anders hin
+       weil es ist weniger wichtig aber muss gesehen werden"): der Chip sass in einer erzwungenen zweiten Kopfzeile (+27 px) -
+       jetzt im Saeulenfuss, eingemeisselt wie FEDERAL RESERVE, keine eigene Zeile */''}<div class="zb-fuss"${dreht?'':' aria-hidden="true"'}>${dreht?`<span class="zb-s-inv" title="For ${h(sym.name||sym.id)} this pillar reads inverse: the colours are flipped against the ${h(ccy)} view">inverse</span>`:''}</div>
   </div>`;
 }
 // Der Giebel - normale Dachneigung, nur die Flagge laenglich (Nutzer

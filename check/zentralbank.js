@@ -136,6 +136,14 @@ const farbe = (p, b) => p.evaluate(b => { const d = document.createElement('div'
   await p.setViewportSize({ width: 1024, height: 900 });
   const g4 = await mess3('GOLD');
   await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
+  // 935 (Nutzer 2026-12-17: "nicht einzelne Woerter ganze Zeilen einnehmen ... invers wo anders hin"): der Chip steht im
+  // Saeulenfuss, nie im Kopf - GOLD (mit inverse) hat dieselbe Kopfhoehe wie EUR (ohne)
+  {const kh = id => p.evaluate(async i => { gotoSym(i); await new Promise(r => setTimeout(r, 600));
+      return { h: [...document.querySelectorAll('#zbKarte .zb-s-hd')].map(x => Math.round(x.getBoundingClientRect().height)), imKopf: document.querySelectorAll('#zbKarte .zb-s-hd .zb-s-inv').length, imFuss: document.querySelectorAll('#zbKarte .zb-fuss .zb-s-inv').length }; }, id);
+   const kg = await kh('GOLD'), ke = await kh('EUR');
+   if (kg.imKopf) rot('A3 INVERSE', `GOLD: ${kg.imKopf} inverse-Chip(s) im Saeulenkopf (gehoert in den Fuss)`);
+   if (!kg.imFuss) rot('A3 INVERSE', 'GOLD: kein inverse im Saeulenfuss');
+   if (Math.max(...kg.h) > Math.max(...ke.h) + 1) rot('A3 INVERSE', `GOLD-Kopf ${Math.max(...kg.h)} px hoeher als EUR ${Math.max(...ke.h)} px - inverse nimmt eine Zeile ein`); }
   if (g4.breiter.length) rot('A3 SCHAFT', `GOLD 1024 px: Schaft breiter als die Saeule bei ${g4.breiter.join(', ')}`);
   if (g4.titel.length > 1 || g4.linie.length > 1) rot('A3 KOPF', `GOLD 1024 px: Titel auf ${g4.titel.join('/')} px, Farblinien auf ${g4.linie.join('/')} px`);
   if (!g3.chips) rot('A3 TESTAUFBAU', 'GOLD ohne inverse-Chip - Kopfhoehe nicht pruefbar');

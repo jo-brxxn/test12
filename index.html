@@ -7358,7 +7358,7 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
 .zb-saeulen{--zb-kx:0px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(26px,2.4vw,32px);row-gap:0;padding:0 clamp(10px,1.4%,16px)}
 /* mit inverse-Chip ist jeder Kopf eine Zeile hoeher (gemessen +27 px) - die
    Notizflaeche gibt sie ab, die Karte bleibt auf jedem Asset gleich hoch */
-.zb-saeulen:has(.zb-s-inv){--zb-kx:27px}
+.zb-saeulen:has(.zb-s-hd .zb-s-inv){--zb-kx:27px}   /* 935: Chip steht im Fuss - greift nicht mehr */
 /* Jede Saeule belegt vier Zeilen des Rasters (Kapitell | Kopf | Notizen |
    Basis) und reicht sie per subgrid bis in den Schaft durch: so sind die
    Koepfe einer Reihe immer gleich hoch. Ohne das brach "LABOUR MARKET" neben
@@ -7394,19 +7394,17 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
     linear-gradient(90deg,var(--zb-stein2) 0%,var(--zb-stein) 16%,var(--zb-hell) 50%,var(--zb-stein) 84%,var(--zb-stein2) 100%);
   border-left:1px solid var(--zb-kante);border-right:1px solid var(--zb-kante)}
 /* Basis: zwei Wuelste und darunter die Plinthe (bis auf die Stufen) */
-.zb-fuss{position:relative;height:14px;margin:0 -7px 8px;border-radius:8px 8px 2px 2px;border:1px solid var(--zb-kante);
+.zb-fuss{position:relative;height:16px;margin:0 -7px 8px;border-radius:8px 8px 2px 2px;border:1px solid var(--zb-kante);
   background:linear-gradient(var(--zb-hell),var(--zb-stein) 40%,var(--zb-stein2) 60%,var(--zb-stein) 100%)}
 .zb-fuss::after{content:"";position:absolute;left:-3px;right:-3px;top:100%;height:8px;border:1px solid var(--zb-kante);border-top:none;
   background:linear-gradient(var(--zb-stein),var(--zb-stein2))}
 .zb-s-hd{display:flex;align-items:center;align-content:flex-start;flex-wrap:wrap;gap:6px;row-gap:4px;padding:0 1px 6px;border-bottom:2px solid var(--bd2)}
 .zb-s-ic{margin-right:2px} /* Symbol-Kachel .sym-k (2026-12-13), keine Saeulenfarbe mehr */
 .zb-s-t{font:800 var(--fs-xs)/1.2 var(--ff-text);letter-spacing:.14em;text-transform:uppercase;color:var(--t0)}
-.zb-s-inv{font:italic 600 var(--fs-2xs)/1 var(--ff-text);color:var(--t2);border:1px solid var(--bd2);border-radius:999px;padding:3px 7px;background:var(--card)}
+.zb-s-inv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 var(--fs-2xs)/1 var(--ff-text);letter-spacing:.22em;text-transform:uppercase;color:var(--t2);pointer-events:auto}
 /* Kopf immer gleich gebaut: Zeile 1 Symbol · Titel · Zaehler rechts, Zeile 2
    der inverse-Chip unter dem Titel (vorher rutschte je nach Breite mal der
    Chip, mal der Zaehler allein in die zweite Zeile) */
-.zb-s-hd:has(.zb-s-inv)::after{content:"";order:2;flex-basis:100%;height:0}
-.zb-s-inv{order:3;margin-left:34px}
 .zb-s-n{margin-left:auto;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--card);border:1px solid var(--bd);
   display:inline-flex;align-items:center;justify-content:center;font:700 var(--fs-2xs)/1 var(--ff-num);color:var(--t2)}
 /* Saeule = kleine Pinned-notes-Karte: dieselben .ab-nt-Zeilen und derselbe
@@ -9282,11 +9280,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-934 - Reports: Stichpunkt-Vorschlaege je Zentralbank anklicken und in die Central-bank-Karte uebernehmen"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-935 - Central bank: inverse-Etikett in den Saeulenfuss statt eigener Kopfzeile"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-934</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-935</span>
     </span>
   </div>
   <div class="hdr-r">

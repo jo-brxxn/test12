@@ -24792,3 +24792,10 @@ bank card* (Säule + Richtung je Punkt), Auswahl → *Add n to CCY central bank 
 2 Fed-Punkte → 2 Notizen USD/infl+allg/2026-12-09, in der USD-Karte sichtbar, im snap, zweites Add ohne Doppel.
 Vorschläge für Fed, SNB, BoC, RBNZ, RBA (Woche) und ECB, BoE (17.12.). Der Routine-Teil (automatisch nach jeder
 Pressekonferenz) kommt mit T5 (Routinen, nur mit OK).
+
+### 2026-12-17 — Central bank: „inverse“ in den Säulenfuß (935)
+Nutzer (Foto iPad, USD-Karte auf einem Nicht-USD-Asset): *„ich will das nicht einzelne Wörter ganze Zeilen einnehmen also mach
+das invers wo anders hin weil es ist weniger wichtig aber muss gesehen werden“*. Gemessen 1000 px: Kopf mit Chip **61 px**, ohne
+**34 px** — Ursache die bewusst erzwungene zweite Kopfzeile (`.zb-s-hd:has(.zb-s-inv)::after{flex-basis:100%}`). Jetzt im
+Säulenfuß (16 px, Text 11 px/800, gesperrt, wie *FEDERAL RESERVE*); Kopf auf GOLD = EUR = 34 px. Fehlerklasse: keine weitere
+Stelle mit erzwungenem Umbruch für ein Etikett. Wächter `check/zentralbank.js` A3 INVERSE (Gegenprobe mit 934: rot, 3 Befunde).
