@@ -248,6 +248,11 @@
    "mittel": 9,
    "detail": 15
   },
+  "SPCX": {
+   "grob": 1,
+   "mittel": 0,
+   "detail": 15
+  },
   "TSLA": {
    "grob": 2,
    "mittel": 2,
