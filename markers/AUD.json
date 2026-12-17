@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "asset": "AUD",
+ "events": [
+  {
+   "id": "ce_AUD_2026-11-02",
+   "a": "AUD",
+   "b": "bear",
+   "d": "2026-11-02",
+   "st": "grob",
+   "t": "Cautious RBA hike → AUD sell-off for days",
+   "p": [
+    "Basket -1.93%",
+    "Hike to 4.85%, 6–3 vote",
+    "Tightening pledge dropped"
+   ],
+   "src": "StoneX / bestexchangerates, Nov 3–6",
+   "bis": "2026-11-06"
+  },
+  {
+   "id": "ce_AUD_2026-11-19",
+   "a": "AUD",
+   "b": "bear",
+   "d": "2026-11-19",
+   "st": "grob",
+   "t": "Jobs −43.5k → RBA peak-rate fears",
+   "p": [
+    "Basket -1.38%",
+    "Unemployment 4.9%",
+    "Markets see end of RBA hikes"
+   ],
+   "src": "Bloomberg / FXStreet / StoneX, Nov 19",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_AUD_2026-12-01",
+   "a": "AUD",
+   "b": "bull",
+   "d": "2026-12-01",
+   "st": "grob",
+   "t": "Equities + commodities rebound → AUD bounces",
+   "p": [
+    "Basket +0.71%",
+    "Relief rally after worst month since 2022"
+   ],
+   "src": "FXStreet / TMGM, Dec 1",
+   "bis": "2026-12-02"
+  }
+ ]
+}

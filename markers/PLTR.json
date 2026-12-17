@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "asset": "PLTR",
+ "events": [
+  {
+   "id": "ce_PLTR_2026-11-05",
+   "a": "PLTR",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -9.7%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%",
+    "No company news (Trefis)"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_PLTR_2026-11-20",
+   "a": "PLTR",
+   "b": "bear",
+   "d": "2026-11-20",
+   "st": "mittel",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -6.6%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20"
+  },
+  {
+   "id": "ce_PLTR_2026-11-23",
+   "a": "PLTR",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +11.1%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_PLTR_2026-12-01",
+   "a": "PLTR",
+   "b": "bull",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Two Buy initiations → +7.2%",
+   "p": [
+    "Move +7.2%",
+    "Bernstein: Outperform, target $274",
+    "Stifel: Buy, target $205",
+    "Other software stocks barely moved"
+   ],
+   "src": "InsiderFinance / Trefis / Motley Fool, Dec 1"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "asset": "ORCL",
+ "events": [
+  {
+   "id": "ce_ORCL_2026-10-28",
+   "a": "ORCL",
+   "b": "bull",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Investor day: $225bn 2030 revenue goal → +10.7%",
+   "p": [
+    "Move +10.7%",
+    "FCF target ≥ $30bn for FY2029",
+    "New funding capped at $20bn"
+   ],
+   "src": "Gotrade / investingLive, Oct 28"
+  },
+  {
+   "id": "ce_ORCL_2026-10-30",
+   "a": "ORCL",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -6.4%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_ORCL_2026-11-05",
+   "a": "ORCL",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -6.9%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_ORCL_2026-11-16",
+   "a": "ORCL",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -19.3%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_ORCL_2026-11-23",
+   "a": "ORCL",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +12.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_ORCL_2026-12-04",
+   "a": "ORCL",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -9.4%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)",
+    "Oracle among the biggest decliners"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "asset": "NZYIELD",
+ "events": [
+  {
+   "id": "ce_NZYIELD_2026-10-28",
+   "a": "NZYIELD",
+   "b": "bear",
+   "d": "2026-10-28",
+   "st": "grob",
+   "t": "RBNZ surprise hold → yields slide",
+   "p": [
+    "Yield -14 bp",
+    "OCR kept at 2.75% vs ~90% hike priced",
+    "4–3 vote"
+   ],
+   "src": "XTB / FXStreet, Oct 28",
+   "bis": "2026-10-30"
+  }
+ ]
+}

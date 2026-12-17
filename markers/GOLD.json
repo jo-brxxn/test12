@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "asset": "GOLD",
+ "events": [
+  {
+   "id": "ce_GOLD_2026-10-22",
+   "a": "GOLD",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Oil surge + higher yields revive hike bets → gold slides",
+   "p": [
+    "Move -2.8%",
+    "Spot gold −2.4% to a 3-month low",
+    "Haven bid fails despite stock sell-off",
+    "Below $4,000 on Oct 23"
+   ],
+   "src": "Mitrade / 247wallst / Nation Thailand, Oct 22–23"
+  },
+  {
+   "id": "ce_GOLD_2026-10-30",
+   "a": "GOLD",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Fed hike bets + strong US data → gold below $3,900",
+   "p": [
+    "Move -3.6%",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout",
+    "Lowest since Oct 2025"
+   ],
+   "src": "USAGold / economies.com / Political.org, Oct 30"
+  },
+  {
+   "id": "ce_GOLD_2026-11-04",
+   "a": "GOLD",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → weaker USD, lower yields",
+   "p": [
+    "Move +3.3%",
+    "Gold back above $4,000"
+   ],
+   "src": "Political.org / investingLive, Nov 4"
+  },
+  {
+   "id": "ce_GOLD_2026-11-10",
+   "a": "GOLD",
+   "b": "bear",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "Hot US CPI + Fed hike bets + strong USD → gold to 14-month low",
+   "p": [
+    "Move -14.6%",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "Nov 12: −3% to a 1-year low",
+    "Nov 18 minutes: almost all see further hikes"
+   ],
+   "src": "Nation Thailand / Reuters / NST, Nov 10–18",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_GOLD_2026-12-02",
+   "a": "GOLD",
+   "b": "bull",
+   "d": "2026-12-02",
+   "st": "grob",
+   "t": "Soft US labor data → gold rebounds",
+   "p": [
+    "Move +5.2%",
+    "Weak services hiring",
+    "Rally despite Dec hike expectations"
+   ],
+   "src": "Kitco, Dec 2–3",
+   "bis": "2026-12-04"
+  }
+ ]
+}

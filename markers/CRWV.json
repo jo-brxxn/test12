@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "asset": "CRWV",
+ "events": [
+  {
+   "id": "ce_CRWV_2026-10-22",
+   "a": "CRWV",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -10.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_CRWV_2026-10-29",
+   "a": "CRWV",
+   "b": "bear",
+   "d": "2026-10-29",
+   "st": "grob",
+   "t": "AI, rate + debt worries → CoreWeave −42% in a month",
+   "p": [
+    "Move -31.7%",
+    "AI-spending doubts",
+    "Higher rates weigh on a debt-funded build-out"
+   ],
+   "src": "investingLive / IBTimes AU, Nov 10–11",
+   "bis": "2026-11-05"
+  },
+  {
+   "id": "ce_CRWV_2026-11-11",
+   "a": "CRWV",
+   "b": "bull",
+   "d": "2026-11-11",
+   "st": "mittel",
+   "t": "Q3 beat + guidance raised → +24.7%",
+   "p": [
+    "Move +24.7%",
+    "Revenue $3.66bn, +168%",
+    "FY guide $13.0–13.3bn",
+    "Backlog $132.5bn"
+   ],
+   "src": "247wallst / allinvestview / last10k, Nov 10–11"
+  },
+  {
+   "id": "ce_CRWV_2026-11-12",
+   "a": "CRWV",
+   "b": "bear",
+   "d": "2026-11-12",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -35.0%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_CRWV_2026-11-23",
+   "a": "CRWV",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +22.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_CRWV_2026-12-04",
+   "a": "CRWV",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -12.2%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  }
+ ]
+}

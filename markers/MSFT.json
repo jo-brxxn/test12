@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "asset": "MSFT",
+ "events": [
+  {
+   "id": "ce_MSFT_2026-11-04",
+   "a": "MSFT",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → Big Tech rally",
+   "p": [
+    "Move +6.7%",
+    "+6.7% to a 52-week high"
+   ],
+   "src": "Gotrade / IndMoney, Nov 4"
+  },
+  {
+   "id": "ce_MSFT_2026-11-05",
+   "a": "MSFT",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -3.6%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_MSFT_2026-12-04",
+   "a": "MSFT",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -3.7%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  }
+ ]
+}

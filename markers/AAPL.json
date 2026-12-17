@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "asset": "AAPL",
+ "events": [
+  {
+   "id": "ce_AAPL_2026-11-04",
+   "a": "AAPL",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Record Sept-quarter revenue + midterm relief → record high",
+   "p": [
+    "Move +5.3%",
+    "+5.3% on ~2× volume"
+   ],
+   "src": "Gotrade / Stocktwits, Nov 4"
+  }
+ ]
+}

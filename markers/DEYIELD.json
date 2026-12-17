@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "asset": "DEYIELD",
+ "events": [
+  {
+   "id": "ce_DEYIELD_2026-11-10",
+   "a": "DEYIELD",
+   "b": "bull",
+   "d": "2026-11-10",
+   "st": "mittel",
+   "t": "Hot US CPI + hawkish Fed → Bund yields jump",
+   "p": [
+    "Yield +6 bp",
+    "Fed Governor Waller hawkish",
+    "10Y near 3.28% next day"
+   ],
+   "src": "Trading Economics, Nov 11"
+  }
+ ]
+}

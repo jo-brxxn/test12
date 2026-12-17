@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "asset": "GOOGL",
+ "events": [
+  {
+   "id": "ce_GOOGL_2026-10-22",
+   "a": "GOOGL",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -3.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_GOOGL_2026-10-29",
+   "a": "GOOGL",
+   "b": "bear",
+   "d": "2026-10-29",
+   "st": "mittel",
+   "t": "Q3 EPS miss + negative free cash flow → worst day ever",
+   "p": [
+    "Move -12.6%",
+    "EPS $2.12 vs $3.02 expected",
+    "FCF −$9.1bn; 2026 capex raised to $195–205bn",
+    "≈ $500bn market value lost"
+   ],
+   "src": "Trefis / political.org / Star-Advertiser, Oct 29"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-16",
+   "a": "GOOGL",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -10.3%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-23",
+   "a": "GOOGL",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +6.3%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_GOOGL_2026-11-30",
+   "a": "GOOGL",
+   "b": "bull",
+   "d": "2026-11-30",
+   "st": "mittel",
+   "t": "Jefferies reiterates Buy + AI rebound → best day since July",
+   "p": [
+    "Move +7.3%",
+    "Jefferies: recent weakness = attractive entry",
+    "S&P 500 only +0.7% that day"
+   ],
+   "src": "Trefis / InsiderFinance / aktiencheck, Nov 30"
+  }
+ ]
+}

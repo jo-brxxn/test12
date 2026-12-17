@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "asset": "GBYIELD",
+ "events": [
+  {
+   "id": "ce_GBYIELD_2026-10-29",
+   "a": "GBYIELD",
+   "b": "bear",
+   "d": "2026-10-29",
+   "st": "grob",
+   "t": "Budget keeps fiscal discipline + Treasury rally → gilts rally",
+   "p": [
+    "Yield -19 bp",
+    "10Y at 5.14% on Nov 4, lowest in 2 months"
+   ],
+   "src": "Trading Economics, Oct 28–Nov 4",
+   "bis": "2026-11-04"
+  },
+  {
+   "id": "ce_GBYIELD_2026-11-10",
+   "a": "GBYIELD",
+   "b": "bull",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "BoE hike bets → gilt yields climb",
+   "p": [
+    "Yield +25 bp",
+    "BoE hiked to 4% on Nov 5",
+    "2Y above 5%, 3-year high"
+   ],
+   "src": "Trading Economics / Morningstar, Nov 13–16",
+   "bis": "2026-11-17"
+  },
+  {
+   "id": "ce_GBYIELD_2026-11-18",
+   "a": "GBYIELD",
+   "b": "bear",
+   "d": "2026-11-18",
+   "st": "mittel",
+   "t": "Softer UK CPI → BoE hike bets cut",
+   "p": [
+    "Yield -9 bp",
+    "Dec hike odds down to ~80%"
+   ],
+   "src": "Bloomberg / economies.com, Nov 18"
+  }
+ ]
+}

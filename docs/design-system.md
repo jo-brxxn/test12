@@ -2278,7 +2278,9 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
   - **Raster läuft rechts vom Preis weiter:** senkrechte Linien + Datums-Etiketten auch in der leeren Zukunft (`datumAb()`: Handelstage, Krypto mit Wochenende).
 - **Enge Charts (856):** passt nicht jeder Kasten, werden **alle** Marker des Charts zu Punkten (Tipp klappt auf); die Legende sperrt nur Kästen, Striche dürfen unter ihr beginnen.
 - **Phasen statt Marker-Ketten (Dauerregel seit 2026-12-05, 856):** Nutzer: *„Wenn an manchen Tagen immer noch der Faktor den Preis bewegt wie an anderen Tagen, dann lass dir eine Möglichkeit einfallen, wie du das dann nicht noch einen Marker machen musst … dass du nicht extrem viele Marker hast“*
-  - Derselbe Treiber über mehrere Tage = **ein** Eintrag mit `bis` in `chart_events.json` → `pm.bis`.
+  - Derselbe Treiber über mehrere Tage = **ein** Eintrag mit `bis` (seit 931 in `markers/quelle/`) → `pm.bis`.
+  - **Ebenen (931, Nutzer 2026-12-17):** Segment *Coarse · Medium · Detail* im Chart-Kopf (`.gc-seg.gc-ebene`, neben der Zeit). Coarse = ein Marker je längerem Move (Schwung/Rücksetzer, meist Phase mit `bis`), Medium ≈ alle 4 Tage, Detail = täglich. Jede Ebene zeigt nur ihre Marker; eigene Marker (ohne Ebene) überall. **Höchstens 2 Marker je Asset, Tag und Ebene.**
+  - **Gruppen-Marker:** gemeinsamer Treiber (z. B. Risk-on) = EIN Eintrag mit `g` und `a:{AUD:'bull',JPY:'bear',…}`; jedes Mitglied bekommt ihn mit eigener Richtung + Zeile *Same driver: AUD ▲ · JPY ▼*; im Paar-Chart einmal. Gilt auch für Aktien-Gruppen (Chips, Mag 7 …).
   - Im Chart: **eine Klammer** über allen Kerzen der Phase (über dem höchsten Docht, sonst unter dem tiefsten), Kasten an ihrer Mitte. Die Klammer liegt nie auf einer Kerze und ist Hindernis für jeden Kasten.
   - Text: erster Stichpunkt `Period: 10 Nov – 20 Nov`, danach `Move` / `Basket` / `Yield` aus den Kursen (nicht geschätzt).
   - Gilt für **alle Assets mit Historie**, Rückblick 45 Tage. Indizes/Aktien: Treiber des eigenen Markts. Ohne Beleg kein Marker.

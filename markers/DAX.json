@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "asset": "DAX",
+ "events": [
+  {
+   "id": "ce_DAX_2026-11-20",
+   "a": "DAX",
+   "b": "bear",
+   "d": "2026-11-20",
+   "st": "mittel",
+   "t": "Global tech sell-off → European stocks slide",
+   "p": [
+    "Move -2.6%",
+    "STOXX 600 −2%",
+    "Rising-rate worries add pressure"
+   ],
+   "src": "Kotak Neo, Nov 20"
+  }
+ ]
+}

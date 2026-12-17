@@ -1,0 +1,64 @@
+{
+ "v": 1,
+ "asset": "AMZN",
+ "events": [
+  {
+   "id": "ce_AMZN_2026-10-22",
+   "a": "AMZN",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -4.6%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_AMZN_2026-11-04",
+   "a": "AMZN",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → relief rally",
+   "p": [
+    "Move +6.1%",
+    "Political uncertainty eases",
+    "Lower oil + Treasury yields",
+    "Amazon named among the biggest winners"
+   ],
+   "src": "Stocktwits / IndMoney / Pandaforecast, Nov 4"
+  },
+  {
+   "id": "ce_AMZN_2026-11-16",
+   "a": "AMZN",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -7.4%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_AMZN_2026-11-27",
+   "a": "AMZN",
+   "b": "bull",
+   "d": "2026-11-27",
+   "st": "mittel",
+   "t": "Black Friday kicks off holiday shopping → Amazon +4%",
+   "p": [
+    "Move +4.0%",
+    "AI-linked stocks rebound"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  }
+ ]
+}

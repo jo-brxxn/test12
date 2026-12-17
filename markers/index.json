@@ -1,0 +1,217 @@
+{
+ "v": 1,
+ "stand": "2026-12-05",
+ "regel": "Je Asset eine Datei, geladen erst beim Oeffnen des Charts. st = grob | mittel | detail. Gebaut von tools/marker.mjs aus markers/quelle/.",
+ "assets": {
+  "AAPL": {
+   "grob": 0,
+   "mittel": 1,
+   "detail": 0
+  },
+  "AMD": {
+   "grob": 2,
+   "mittel": 5,
+   "detail": 0
+  },
+  "AMZN": {
+   "grob": 1,
+   "mittel": 3,
+   "detail": 0
+  },
+  "AUD": {
+   "grob": 3,
+   "mittel": 0,
+   "detail": 0
+  },
+  "AUYIELD": {
+   "grob": 0,
+   "mittel": 2,
+   "detail": 0
+  },
+  "AVGO": {
+   "grob": 2,
+   "mittel": 3,
+   "detail": 0
+  },
+  "BTC": {
+   "grob": 2,
+   "mittel": 4,
+   "detail": 0
+  },
+  "CAD": {
+   "grob": 0,
+   "mittel": 10,
+   "detail": 0
+  },
+  "CAYIELD": {
+   "grob": 0,
+   "mittel": 2,
+   "detail": 0
+  },
+  "CHF": {
+   "grob": 2,
+   "mittel": 2,
+   "detail": 0
+  },
+  "COPPER": {
+   "grob": 1,
+   "mittel": 2,
+   "detail": 0
+  },
+  "CRWV": {
+   "grob": 2,
+   "mittel": 4,
+   "detail": 0
+  },
+  "DAX": {
+   "grob": 0,
+   "mittel": 1,
+   "detail": 0
+  },
+  "DEYIELD": {
+   "grob": 0,
+   "mittel": 1,
+   "detail": 0
+  },
+  "EUR": {
+   "grob": 0,
+   "mittel": 2,
+   "detail": 0
+  },
+  "GBP": {
+   "grob": 1,
+   "mittel": 1,
+   "detail": 0
+  },
+  "GBYIELD": {
+   "grob": 2,
+   "mittel": 1,
+   "detail": 0
+  },
+  "GOLD": {
+   "grob": 2,
+   "mittel": 3,
+   "detail": 0
+  },
+  "GOOGL": {
+   "grob": 1,
+   "mittel": 4,
+   "detail": 0
+  },
+  "INTC": {
+   "grob": 0,
+   "mittel": 6,
+   "detail": 0
+  },
+  "IRONORE": {
+   "grob": 1,
+   "mittel": 1,
+   "detail": 0
+  },
+  "JPY": {
+   "grob": 1,
+   "mittel": 2,
+   "detail": 0
+  },
+  "JPYIELD": {
+   "grob": 1,
+   "mittel": 1,
+   "detail": 0
+  },
+  "META": {
+   "grob": 1,
+   "mittel": 4,
+   "detail": 0
+  },
+  "MSFT": {
+   "grob": 0,
+   "mittel": 3,
+   "detail": 0
+  },
+  "NAS": {
+   "grob": 1,
+   "mittel": 8,
+   "detail": 0
+  },
+  "NATGAS": {
+   "grob": 2,
+   "mittel": 1,
+   "detail": 0
+  },
+  "NIKKEI": {
+   "grob": 0,
+   "mittel": 2,
+   "detail": 0
+  },
+  "NVDA": {
+   "grob": 1,
+   "mittel": 4,
+   "detail": 0
+  },
+  "NZD": {
+   "grob": 0,
+   "mittel": 3,
+   "detail": 0
+  },
+  "NZYIELD": {
+   "grob": 1,
+   "mittel": 0,
+   "detail": 0
+  },
+  "OIL": {
+   "grob": 3,
+   "mittel": 0,
+   "detail": 0
+  },
+  "ORCL": {
+   "grob": 1,
+   "mittel": 5,
+   "detail": 0
+  },
+  "PLATINUM": {
+   "grob": 1,
+   "mittel": 2,
+   "detail": 0
+  },
+  "PLTR": {
+   "grob": 0,
+   "mittel": 4,
+   "detail": 0
+  },
+  "RUSSELL": {
+   "grob": 1,
+   "mittel": 4,
+   "detail": 0
+  },
+  "SILVER": {
+   "grob": 2,
+   "mittel": 3,
+   "detail": 0
+  },
+  "SOL": {
+   "grob": 3,
+   "mittel": 2,
+   "detail": 0
+  },
+  "SP500": {
+   "grob": 1,
+   "mittel": 8,
+   "detail": 0
+  },
+  "TSLA": {
+   "grob": 2,
+   "mittel": 2,
+   "detail": 0
+  },
+  "USD": {
+   "grob": 2,
+   "mittel": 5,
+   "detail": 0
+  },
+  "USYIELD": {
+   "grob": 1,
+   "mittel": 4,
+   "detail": 0
+  }
+ }
+}

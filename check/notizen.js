@@ -68,7 +68,7 @@ const { wartenBisDatenDa } = require('./warten.js');
   if(!t1)add('Notiz ohne Pin/History nicht im Papierkorb',{});
   if(!(research.geloescht||{})['n:wna1'])add('Kein Loesch-Marker fuer die abgeraeumte Notiz',{});
   if((researchFolders||[]).length)add('Es gibt noch Ordner',{anzahl:researchFolders.length});
-  // 848: Analyse-Marker (seed 'ce', chart_events.json) sind gewollt - gemeint sind die alten Beispielnotizen (seed:true)
+  // 848: Analyse-Marker (seed 'ce', markers/) sind gewollt - gemeint sind die alten Beispielnotizen (seed:true)
   if(research.notes.some(n=>n&&n.seed&&n.seed!=='ce'))add('Beispielnotizen werden noch erzeugt',{});
   if(t1){
     restoreTrashItem(t1.id);

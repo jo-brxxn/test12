@@ -1,0 +1,35 @@
+{
+ "v": 1,
+ "asset": "NIKKEI",
+ "events": [
+  {
+   "id": "ce_NIKKEI_2026-11-06",
+   "a": "NIKKEI",
+   "b": "bear",
+   "d": "2026-11-06",
+   "st": "mittel",
+   "t": "Wall Street's AI reversal hits Japan chipmakers",
+   "p": [
+    "Move -6.0%",
+    "Nikkei −6%, 5th straight fall",
+    "SoftBank −20.8%",
+    "Biggest weekly drop since March 2020"
+   ],
+   "src": "RTTNews / investingLive / Trading Economics, Nov 6"
+  },
+  {
+   "id": "ce_NIKKEI_2026-11-20",
+   "a": "NIKKEI",
+   "b": "bear",
+   "d": "2026-11-20",
+   "st": "mittel",
+   "t": "Tokyo AI stock rout → 5th-largest point drop ever",
+   "p": [
+    "Move -5.1%",
+    "SoftBank + Advantest lead losses",
+    "Japan + Korea −5%"
+   ],
+   "src": "IBTimes AU / Kotak Neo, Nov 20"
+  }
+ ]
+}

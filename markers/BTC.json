@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "asset": "BTC",
+ "events": [
+  {
+   "id": "ce_BTC_2026-10-22",
+   "a": "BTC",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Tech sell-off spreads → bitcoin below $82k",
+   "p": [
+    "Move -3.2%",
+    "Meta/Tesla earnings revive AI-spending worries",
+    "Spot BTC ETFs: −$635.6m outflows"
+   ],
+   "src": "The Block / economies.com, Oct 22"
+  },
+  {
+   "id": "ce_BTC_2026-10-29",
+   "a": "BTC",
+   "b": "bear",
+   "d": "2026-10-29",
+   "st": "mittel",
+   "t": "Big Tech earnings + Fed decision → bitcoin below $80k",
+   "p": [
+    "Move -4.3%",
+    "Broad risk-off tape",
+    "On track for worst October since 2014"
+   ],
+   "src": "Mitrade / Cointelegraph / KuCoin, Oct 29"
+  },
+  {
+   "id": "ce_BTC_2026-11-04",
+   "a": "BTC",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → bitcoin back to $80k",
+   "p": [
+    "Move +4.0%",
+    "Less election uncertainty",
+    "US stocks rally on the result"
+   ],
+   "src": "Cointelegraph / Forklog, Nov 4"
+  },
+  {
+   "id": "ce_BTC_2026-11-05",
+   "a": "BTC",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Tech stock sell-off drags crypto lower",
+   "p": [
+    "Move -5.5%",
+    "Bitcoin below $76k",
+    "> $950m of long positions liquidated",
+    "ETH, SOL, DOGE −6%+"
+   ],
+   "src": "Bitcoin.com News / Stocktwits, Nov 5"
+  },
+  {
+   "id": "ce_BTC_2026-11-12",
+   "a": "BTC",
+   "b": "bear",
+   "d": "2026-11-12",
+   "st": "grob",
+   "t": "Fed hike bets + ETF outflows + Binance hack → crypto slide",
+   "p": [
+    "Move -20.4%",
+    "Fear & Greed index 13 (extreme fear)",
+    "Bitcoin below $60k by Nov 20"
+   ],
+   "src": "Crypto Briefing / AlphaMaven, Nov 14–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_BTC_2026-12-02",
+   "a": "BTC",
+   "b": "bear",
+   "d": "2026-12-02",
+   "st": "grob",
+   "t": "NSA quantum advisory + liquidations → crypto crash",
+   "p": [
+    "Move -26.9%",
+    "Bitcoin lowest since Aug 2024",
+    "≈ $1.8bn liquidated in 24h",
+    "Stronger USD + hike bets"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 3",
+   "bis": "2026-12-05"
+  }
+ ]
+}

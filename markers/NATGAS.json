@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "asset": "NATGAS",
+ "events": [
+  {
+   "id": "ce_NATGAS_2026-10-19",
+   "a": "NATGAS",
+   "b": "bear",
+   "d": "2026-10-19",
+   "st": "grob",
+   "t": "Mild weather forecasts → gas to $2.60",
+   "p": [
+    "Move -16.5%",
+    "Warmer-than-normal early November seen",
+    "Heating demand delayed"
+   ],
+   "src": "AGA Market Indicators, Oct 29",
+   "bis": "2026-10-26"
+  },
+  {
+   "id": "ce_NATGAS_2026-11-09",
+   "a": "NATGAS",
+   "b": "bull",
+   "d": "2026-11-09",
+   "st": "grob",
+   "t": "Cold-spell forecasts → gas jumps",
+   "p": [
+    "Move +9.9%",
+    "Highest since Oct 15",
+    "Lower output, record LNG flows"
+   ],
+   "src": "Trading Economics / Business Recorder, Nov 9–10",
+   "bis": "2026-11-10"
+  },
+  {
+   "id": "ce_NATGAS_2026-11-24",
+   "a": "NATGAS",
+   "b": "bull",
+   "d": "2026-11-24",
+   "st": "mittel",
+   "t": "Interior cold snap + short covering before Dec expiry",
+   "p": [
+    "Move +14.6%",
+    "Lower-48 gas demand 96.9 bcf/d, 8-month high",
+    "Dec Nymex contract expires Nov 25"
+   ],
+   "src": "Barchart via Yahoo Finance, Nov 24"
+  }
+ ]
+}

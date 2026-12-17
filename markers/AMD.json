@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "asset": "AMD",
+ "events": [
+  {
+   "id": "ce_AMD_2026-10-22",
+   "a": "AMD",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI spending fears → tech sell-off",
+   "p": [
+    "Move -8.1%",
+    "Nasdaq −2.6%, worst day since June",
+    "Doubts on cost + payoff of AI investment"
+   ],
+   "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
+  },
+  {
+   "id": "ce_AMD_2026-10-30",
+   "a": "AMD",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Intel's weak outlook drags AMD",
+   "p": [
+    "Move -10.9%",
+    "AMD −7%+ after Intel guidance"
+   ],
+   "src": "SiliconAngle / Barchart, Oct 30"
+  },
+  {
+   "id": "ce_AMD_2026-11-05",
+   "a": "AMD",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -17.3%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_AMD_2026-11-06",
+   "a": "AMD",
+   "b": "bull",
+   "d": "2026-11-06",
+   "st": "grob",
+   "t": "Chip rebound after the rout",
+   "p": [
+    "Move +44.7%",
+    "Brokers call AI rout overdone"
+   ],
+   "src": "Reuters via Univest / AP, Nov 6–12",
+   "bis": "2026-11-12"
+  },
+  {
+   "id": "ce_AMD_2026-11-19",
+   "a": "AMD",
+   "b": "bear",
+   "d": "2026-11-19",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -19.9%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_AMD_2026-11-23",
+   "a": "AMD",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +6.8%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_AMD_2026-12-04",
+   "a": "AMD",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Payrolls −6k + Nvidia filing delay → AI sell-off",
+   "p": [
+    "Move -8.0%",
+    "Nov NFP −6k vs +90k forecast",
+    "Nvidia to delay its 10-Q (Semafor)",
+    "OpenAI revenue run-rate flat (WSJ)",
+    "AMD −8%"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  }
+ ]
+}

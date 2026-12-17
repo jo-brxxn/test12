@@ -1,0 +1,105 @@
+{
+ "v": 1,
+ "asset": "USD",
+ "events": [
+  {
+   "id": "ce_USD_2026-11-04",
+   "a": "USD",
+   "b": "bear",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → USD to 1-month low",
+   "p": [
+    "Basket -0.40%",
+    "Dollar index lowest since Sep 30"
+   ],
+   "src": "Vantage Markets / EBC, Nov 4"
+  },
+  {
+   "id": "ce_USD_2026-11-06",
+   "a": "USD",
+   "b": "bull",
+   "d": "2026-11-06",
+   "st": "mittel",
+   "t": "Strong payrolls → broad USD rally",
+   "p": [
+    "Basket +0.75%",
+    "Oct NFP +165k, well above forecast",
+    "Treasury yields up"
+   ],
+   "src": "CNBC / FXStreet, Nov 6"
+  },
+  {
+   "id": "ce_USD_2026-11-09",
+   "a": "USD",
+   "b": "bear",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Profit-taking after payroll rally → USD dips",
+   "p": [
+    "Basket -0.66%",
+    "Dollar index −0.5%"
+   ],
+   "src": "FXStreet, Nov 9"
+  },
+  {
+   "id": "ce_USD_2026-11-10",
+   "a": "USD",
+   "b": "bull",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "Hot CPI + hawkish Fed → USD up for days",
+   "p": [
+    "Basket +2.48%",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "Goolsbee: CPI \"borderline disturbing\"",
+    "Goldman adds another Fed hike",
+    "Nov 18 minutes: almost all see further hikes"
+   ],
+   "src": "CBS News / Bloomberg / Nation Thailand, Nov 10–18",
+   "bis": "2026-11-19"
+  },
+  {
+   "id": "ce_USD_2026-11-23",
+   "a": "USD",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Williams: act \"over time\" on inflation → hike bets",
+   "p": [
+    "Basket +0.23%",
+    "Dec 9 hike priced as base case"
+   ],
+   "src": "Reuters / Bloomberg, Nov 23"
+  },
+  {
+   "id": "ce_USD_2026-11-24",
+   "a": "USD",
+   "b": "bear",
+   "d": "2026-11-24",
+   "st": "mittel",
+   "t": "New tariff threat + stock slide → USD slips",
+   "p": [
+    "Basket -0.45%",
+    "Stocks fall as Trump turns to fresh tariffs",
+    "Treasuries rally on cheaper oil"
+   ],
+   "src": "ForexLive / Bloomberg, Nov 24"
+  },
+  {
+   "id": "ce_USD_2026-11-30",
+   "a": "USD",
+   "b": "bull",
+   "d": "2026-11-30",
+   "st": "grob",
+   "t": "Dec hike bets → USD near 21-month high",
+   "p": [
+    "Basket +0.94%",
+    "Dec 9 hike fully priced",
+    "10Y Treasury back above 5%"
+   ],
+   "src": "Forbes / TMGM / Trading Economics, Nov 30–Dec 3",
+   "bis": "2026-12-03"
+  }
+ ]
+}

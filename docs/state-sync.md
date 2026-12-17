@@ -418,7 +418,8 @@ in `seedNoteFlags` — winzig, aber gespeichert.
 - Auf-/Zugeklappt nur Sitzung
 
 ## Analyse-Marker (seed `'ce'`, seit 2026-12-02, 848) — nicht im Zustand
-- Quelle `chart_events.json` (Repo; von Claude recherchiert, später Samstags-Routine). `chartEventsEinsetzen()` setzt sie bei jedem `applySeedNoteFlags()` als Notizen mit `seed:'ce'`, `pm`, `tags:['chart','driver']` neu ein. `researchForSnap()` filtert `n.seed`, damit wächst der gespeicherte Stand nicht.
+- Quelle seit 931: `markers/quelle/*.json` → `node tools/marker.mjs` → `markers/<ASSET>.json` + `markers/index.json` (bis 930 `chart_events.json`). Geladen erst beim Öffnen eines großen Charts (`markerLaden([q])`, Paar: beide Währungen). **Ebene** `st` = `grob`/`mittel`/`detail` → `pm.st`; Gruppen-Marker (`a` = Objekt Asset→Richtung, `g` = Name) stehen in jeder Mitglieds-Datei (`<id>_<ASSET>`, `pm.g`). Gewählte Ebene `gcEbene` (Coarse/Medium/Detail) ist gesynct: `data.gcEbene` in cloudPush + Export, `cd.gcEbene` in cloudPull, `_imp.gcEbene` im Import (`check/markerebenen.js`).
+- Vorher: `chartEventsEinsetzen()` setzt sie bei jedem `applySeedNoteFlags()` als Notizen mit `seed:'ce'`, `pm`, `tags:['chart','driver']` neu ein. `researchForSnap()` filtert `n.seed`, damit wächst der gespeicherte Stand nicht.
 - Nutzer-Änderungen bleiben:
   - **verschoben** (`markerVerschieben`) oder **bearbeitet** (`saveResNote`): `seed` entfällt, es entsteht eine eigene Notiz mit **derselben Id**, die den Seed ersetzt.
   - **gelöscht:** `seedNoteFlags[id].del` bzw. der Lösch-Marker `n:<id>`.

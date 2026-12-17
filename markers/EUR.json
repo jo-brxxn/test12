@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "asset": "EUR",
+ "events": [
+  {
+   "id": "ce_EUR_2026-11-23",
+   "a": "EUR",
+   "b": "bear",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Eurozone flash PMI slows → euro slides",
+   "p": [
+    "Basket -0.43%",
+    "Composite PMI 54.6 vs 55.9",
+    "Growth slows in manufacturing + services"
+   ],
+   "src": "FXStreet / TradingKey, Nov 23"
+  },
+  {
+   "id": "ce_EUR_2026-11-24",
+   "a": "EUR",
+   "b": "bull",
+   "d": "2026-11-24",
+   "st": "mittel",
+   "t": "ECB hawks → EUR rebounds",
+   "p": [
+    "Basket +0.20%",
+    "Simkus: \"prudent\" to hike as inflation broadens"
+   ],
+   "src": "Bloomberg, Nov 24"
+  }
+ ]
+}

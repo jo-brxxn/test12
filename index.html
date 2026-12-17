@@ -9257,11 +9257,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-930 - Reports: Zentralbanken, eigene Analyse, Trade-Setups mit gerechneten Niveaus; Berichte vertieft"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-931 - Chart-Marker: Ebenen Coarse/Medium/Detail, eine Datei je Asset (markers/), erst beim Oeffnen geladen; Gruppen-Marker"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-930</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-931</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -10070,6 +10070,7 @@ window.fxLogoSvg=function(art){
         <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
         <button type="button" class="gc-k gc-k-ema" data-ema="d" onclick="gcEma('d',this)" aria-pressed="true" title="Show or hide the daily EMA20 with its neutral band">EMA 1D</button><button type="button" class="gc-k gc-k-ema" data-ema="h" onclick="gcEma('h',this)" aria-pressed="true" title="Show or hide the 4-hour EMA with its neutral band">EMA 4H</button>
         <button type="button" class="gc-k gc-k-vgl" onclick="gcVgl(this)" aria-haspopup="true" title="Add up to 2 prices as lines - the same list as the price card">＋ Compare</button>
+        <span class="gc-seg gc-ebene" role="group" aria-label="Marker level"><button type="button" data-st="grob" onclick="gcEbeneKlick('grob',this)" title="Markers for the longer moves - one per swing">Coarse</button><button type="button" data-st="mittel" onclick="gcEbeneKlick('mittel',this)" title="About one marker every 4 days">Medium</button><button type="button" data-st="detail" onclick="gcEbeneKlick('detail',this)" title="One marker per day">Detail</button></span>
         <span class="gc-mark-w"><button type="button" class="gc-k gc-k-mark" id="gcMarkBtn" onclick="gcMark(this)" title="Mark a day: move the black line onto a candle, then tap">＋ Mark</button><button type="button" class="gc-k gc-k-span" onclick="gcSpanne(this)" hidden title="Mark a time span: tap the first candle, then the second">Time span</button></span>
         <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
         <button type="button" class="btn gc-zu" onclick="closeM('mPreisGross')">Close</button>

@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "asset": "CAYIELD",
+ "events": [
+  {
+   "id": "ce_CAYIELD_2026-11-10",
+   "a": "CAYIELD",
+   "b": "bull",
+   "d": "2026-11-10",
+   "st": "mittel",
+   "t": "BoC minutes: more hikes may be needed",
+   "p": [
+    "Yield +9 bp",
+    "Decisions meeting by meeting"
+   ],
+   "src": "Bank of Canada / BNN Bloomberg, Nov 10"
+  },
+  {
+   "id": "ce_CAYIELD_2026-12-04",
+   "a": "CAYIELD",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Yields track Treasuries lower after weak US payrolls",
+   "p": [
+    "Yield -9 bp",
+    "Canada added 23,900 jobs, unemployment 6.4%",
+    "10Y −7.2 bp to 3.775%"
+   ],
+   "src": "Reuters via Kitco, Dec 4"
+  }
+ ]
+}

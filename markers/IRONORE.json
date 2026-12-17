@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "asset": "IRONORE",
+ "events": [
+  {
+   "id": "ce_IRONORE_2026-11-11",
+   "a": "IRONORE",
+   "b": "bear",
+   "d": "2026-11-11",
+   "st": "grob",
+   "t": "Weak winter steel outlook → iron ore to 4-year low",
+   "p": [
+    "Move -2.1%",
+    "Nov 16: lowest since Nov 2022",
+    "China Oct steel output −6.9% m/m",
+    "Hot-metal output down 6 weeks"
+   ],
+   "src": "Bloomberg / gmk.center / Wisevoter, Nov 16–25",
+   "bis": "2026-11-17"
+  },
+  {
+   "id": "ce_IRONORE_2026-12-02",
+   "a": "IRONORE",
+   "b": "bull",
+   "d": "2026-12-02",
+   "st": "mittel",
+   "t": "Hot-metal output stabilises → iron ore firmer",
+   "p": [
+    "Move +1.1%",
+    "Dalian I2701 +1.58%",
+    "Mill output steadies at a yearly low"
+   ],
+   "src": "SMM, Dec 2"
+  }
+ ]
+}

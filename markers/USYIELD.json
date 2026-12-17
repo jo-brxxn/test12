@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "asset": "USYIELD",
+ "events": [
+  {
+   "id": "ce_USYIELD_2026-10-22",
+   "a": "USYIELD",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI sell-off → Treasuries rally",
+   "p": [
+    "Yield -17 bp",
+    "Largest daily drop until Nov 20"
+   ],
+   "src": "Mitrade / Kotak Neo, Oct 22"
+  },
+  {
+   "id": "ce_USYIELD_2026-11-10",
+   "a": "USYIELD",
+   "b": "bull",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "Hot CPI → yields surge on hike bets",
+   "p": [
+    "Yield +27 bp",
+    "Oct CPI +0.4% m/m vs 0.3% fc",
+    "2Y +17 bp on Nov 10",
+    "Waller: 50 bp hike on the table"
+   ],
+   "src": "US Treasury / CNN / Yahoo Finance, Nov 10–13",
+   "bis": "2026-11-13"
+  },
+  {
+   "id": "ce_USYIELD_2026-11-20",
+   "a": "USYIELD",
+   "b": "bear",
+   "d": "2026-11-20",
+   "st": "mittel",
+   "t": "Tech rout → flight into Treasuries",
+   "p": [
+    "Yield -12 bp",
+    "10Y −10 bp to 4.95%"
+   ],
+   "src": "Kotak Neo, Nov 20"
+  },
+  {
+   "id": "ce_USYIELD_2026-12-01",
+   "a": "USYIELD",
+   "b": "bull",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Dec Fed + ECB hike bets → 10Y back above 5%",
+   "p": [
+    "Yield +13 bp",
+    "Highest since Nov 19 on Dec 2"
+   ],
+   "src": "Trading Economics / journalarta, Dec 1–2"
+  },
+  {
+   "id": "ce_USYIELD_2026-12-04",
+   "a": "USYIELD",
+   "b": "bear",
+   "d": "2026-12-04",
+   "st": "mittel",
+   "t": "Payrolls −6k → yields fall",
+   "p": [
+    "Yield -6 bp",
+    "50 bp Dec hike off the table"
+   ],
+   "src": "Forbes / Yahoo Finance, Dec 4"
+  }
+ ]
+}

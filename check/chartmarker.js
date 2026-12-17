@@ -1,5 +1,5 @@
 const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
-// ══ WAECHTER: ANALYSE-MARKER (chart_events.json) + KAESTEN NIE AUF KERZEN (848) ══════════════════
+// ══ WAECHTER: ANALYSE-MARKER (markers/<ASSET>.json, bis 930 chart_events.json) + KAESTEN NIE AUF KERZEN (848) ══════════════════
 // Nutzer 2026-12-02: Marker zu den groesseren Moves je Waehrung, gespeichert im Seed-Muster ("Ok mach
 // das so und wenn man Marker Doppel tippt oeffnet sich das Fenster wo man sie komplett bearbeiten und
 // loeschen kann") + "die Notizen muessen sich auch immer so anordnen, dass sie nicht die Kerzen
@@ -20,7 +20,11 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 // --gegenprobe: Baender in die Flaeche + Klammer mitten in die Kerzen (Route) -> D und G rot.
 const {chromium}=require(PW);const fs=require('fs'),path=require('path');
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
-const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'),'utf8')).events;
+// 931: Quelle = markers/<ASSET>.json (gebaut von tools/marker.mjs), geladen erst beim Oeffnen eines Charts
+const MD=path.join(__dirname,'..','markers');
+const CE=[].concat(...Object.keys(JSON.parse(fs.readFileSync(path.join(MD,'index.json'),'utf8')).assets).map(a=>JSON.parse(fs.readFileSync(path.join(MD,a+'.json'),'utf8')).events));
+// je Asset die Ebene mit den meisten Markern - D/G pruefen dort (Ebenen filtern den Chart, 931)
+const EBENE={};{const z={};CE.forEach(e=>{z[e.a]=z[e.a]||{};z[e.a][e.st]=(z[e.a][e.st]||0)+1;});Object.keys(z).forEach(a=>{EBENE[a]=Object.entries(z[a]).sort((x,y)=>y[1]-x[1])[0][0];});}
 (async()=>{
   const F=[];
   // C) statisch
@@ -31,6 +35,7 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
   await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
   await p.goto('http://127.0.0.1:'+PORT+'/index.html');
   const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);
+  await p.evaluate(a=>markerLaden(a),[...new Set(CE.map(e=>e.a))]);
   await p.waitForFunction(()=>resNotes().some(n=>n.seed==='ce'),null,{timeout:20000}).catch(()=>F.push('A: keine Analyse-Marker eingespielt'));
   const a=await p.evaluate(ids=>{const da=new Set(resNotes().filter(n=>n.seed==='ce').map(n=>n.id));const s=snap();return {fehlt:ids.filter(i=>!da.has(i)),imSnap:ids.filter(i=>s.includes('"'+i+'"')).length};},CE.map(e=>e.id));
   if(a.fehlt.length)F.push(`A: ${a.fehlt.length} Eintraege fehlen als Marker (${a.fehlt.slice(0,3).join(', ')})`);
@@ -39,7 +44,7 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
   await p.evaluate(()=>{['introOv','lockScreen'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});showTab('charts');});
   for(const vw of [1180,390]){await p.setViewportSize({width:vw,height:820});await p.waitForTimeout(400);
   for(const c of [...new Set(CE.map(e=>e.a))])for(const r of ['3M','1Y']){
-    await p.evaluate(c=>chartsWahl(c),c);await p.waitForTimeout(500);
+    await p.evaluate(([c,st])=>{gcEbene=st;chartsWahl(c);gcNeu();},[c,EBENE[c]]);await p.waitForTimeout(500);
     await p.evaluate(r=>{const x=[...document.querySelectorAll('#pgCharts button')].find(y=>y.textContent.trim()===r);if(x)x.click();},r);await p.waitForTimeout(500);
     const d=await p.evaluate(()=>{const fl=document.querySelector('#pgCharts .gc-flaeche'),cv=fl.querySelector('canvas'),cx=cv.getContext('2d'),dpr=cv.width/cv.getBoundingClientRect().width,fr=fl.getBoundingClientRect();
       // 888: Kaesten (Text) stehen in Baendern AUSSERHALB der Flaeche - oben ueber, unten unter dem Chart
@@ -67,7 +72,7 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
       return {n:vb.length+pins.length,aussen,kerze,ue,strich,phK,phS,ph:document.querySelectorAll('#pgCharts .gc-marker path.gc-ph').length};});
     d.phK.forEach(x=>F.push(`G ${c} ${r} ${vw}px: Klammer auf Kerzen: ${x}`));
     d.phS.forEach(x=>F.push(`G ${c} ${r} ${vw}px: ${x}`));
-    if(r==='3M'&&vw===1180&&CE.some(e=>e.a===c&&e.bis)&&!d.ph)F.push(`G ${c}: Phase ohne Klammer im Chart`);
+    if(r==='3M'&&vw===1180&&CE.some(e=>e.a===c&&e.bis&&e.st===EBENE[c])&&!d.ph)F.push(`G ${c}: Phase ohne Klammer im Chart`);
     if(!d.n)F.push(`D ${c} ${r} ${vw}px: keine Marker im Chart`);
     d.aussen.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Kasten steht im Chart statt darueber/darunter: ${k}`));
     d.kerze.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Nummer auf Kerzen: ${k}`));
@@ -76,7 +81,7 @@ const CE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','chart_events.json'
   }
   }
   await p.setViewportSize({width:1180,height:820});
-  await p.evaluate(()=>chartsWahl('AUD'));await p.waitForTimeout(600);
+  await p.evaluate(st=>{gcEbene=st;chartsWahl('AUD');gcNeu();},EBENE.AUD);await p.waitForTimeout(600);
   const k=await p.$('#pgCharts .gc-vb');
   if(!k)F.push('E: kein Kasten im Band');
   else{await k.click();await p.waitForTimeout(400);

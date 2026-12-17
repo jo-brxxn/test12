@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "asset": "JPY",
+ "events": [
+  {
+   "id": "ce_JPY_2026-10-22",
+   "a": "JPY",
+   "b": "bull",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI earnings jitters + Mideast risk → haven yen bid",
+   "p": [
+    "Basket +0.85%",
+    "Yen strongest in ~3 weeks",
+    "Risk aversion across markets"
+   ],
+   "src": "Bloomberg / StoneX, Oct 22"
+  },
+  {
+   "id": "ce_JPY_2026-11-05",
+   "a": "JPY",
+   "b": "bull",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Hawkish BoJ minutes + tech rout → yen outperforms",
+   "p": [
+    "Basket +0.76%",
+    "BoJ: underlying inflation at 2% target",
+    "December hike in play"
+   ],
+   "src": "FXStreet via Mitrade, Nov 5"
+  },
+  {
+   "id": "ce_JPY_2026-11-12",
+   "a": "JPY",
+   "b": "bull",
+   "d": "2026-11-12",
+   "st": "grob",
+   "t": "Global equity rout → haven yen bid for days",
+   "p": [
+    "Basket +2.11%",
+    "Nikkei & Kospi −5% on Nov 20, VIX > 30",
+    "Yen carry trades unwind"
+   ],
+   "src": "FXStreet / FinScans, Nov 12–20",
+   "bis": "2026-11-20"
+  }
+ ]
+}

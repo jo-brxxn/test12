@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "asset": "AUYIELD",
+ "events": [
+  {
+   "id": "ce_AUYIELD_2026-10-23",
+   "a": "AUYIELD",
+   "b": "bear",
+   "d": "2026-10-23",
+   "st": "mittel",
+   "t": "Global tech sell-off → haven bid for bonds",
+   "p": [
+    "Yield -9 bp",
+    "10Y below 5.2%, 7-week low",
+    "Nov RBA hike odds 64%"
+   ],
+   "src": "Trading Economics, Oct 23"
+  },
+  {
+   "id": "ce_AUYIELD_2026-11-19",
+   "a": "AUYIELD",
+   "b": "bear",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "Jobs −43.5k → RBA peak-rate fears",
+   "p": [
+    "Yield -11 bp",
+    "Unemployment 4.9%"
+   ],
+   "src": "Bloomberg / FXStreet / StoneX, Nov 19"
+  }
+ ]
+}

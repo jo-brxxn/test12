@@ -1,0 +1,81 @@
+{
+ "v": 1,
+ "asset": "SOL",
+ "events": [
+  {
+   "id": "ce_SOL_2026-10-29",
+   "a": "SOL",
+   "b": "bear",
+   "d": "2026-10-29",
+   "st": "mittel",
+   "t": "Altcoin sell-off + SOL ETF outflows → SOL near $100",
+   "p": [
+    "Move -6.7%",
+    "Largest daily SOL ETF outflow since Dec 2025",
+    "Breaks below its September channel"
+   ],
+   "src": "CoinMarketCap / CoinCentral, Oct 29"
+  },
+  {
+   "id": "ce_SOL_2026-11-05",
+   "a": "SOL",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Tech stock sell-off drags crypto lower",
+   "p": [
+    "Move -6.6%",
+    "Bitcoin below $76k",
+    "> $950m of long positions liquidated",
+    "ETH, SOL, DOGE −6%+"
+   ],
+   "src": "Bitcoin.com News / Stocktwits, Nov 5"
+  },
+  {
+   "id": "ce_SOL_2026-11-08",
+   "a": "SOL",
+   "b": "bear",
+   "d": "2026-11-08",
+   "st": "grob",
+   "t": "ETF outflows + crypto sell-off → SOL to 28-day low",
+   "p": [
+    "Move -7.1%",
+    "SOL ETF outflows Nov 6 + Nov 9",
+    "−22.9% in 28 days, RSI ~27"
+   ],
+   "src": "TechFlow / CoinCentral, Nov 6–10",
+   "bis": "2026-11-10"
+  },
+  {
+   "id": "ce_SOL_2026-11-12",
+   "a": "SOL",
+   "b": "bear",
+   "d": "2026-11-12",
+   "st": "grob",
+   "t": "Fed hike bets + ETF outflows + Binance hack → crypto slide",
+   "p": [
+    "Move -17.5%",
+    "Fear & Greed index 13 (extreme fear)",
+    "Bitcoin below $60k by Nov 20"
+   ],
+   "src": "Crypto Briefing / AlphaMaven, Nov 14–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_SOL_2026-12-02",
+   "a": "SOL",
+   "b": "bear",
+   "d": "2026-12-02",
+   "st": "grob",
+   "t": "NSA quantum advisory + liquidations → crypto crash",
+   "p": [
+    "Move -21.0%",
+    "Bitcoin lowest since Aug 2024",
+    "≈ $1.8bn liquidated in 24h",
+    "Stronger USD + hike bets"
+   ],
+   "src": "Cryptoticker / Babypips, Dec 3",
+   "bis": "2026-12-05"
+  }
+ ]
+}

@@ -24746,3 +24746,18 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Neu:** Karten *Central banks* (Priced / What was said / Market / Read-through), *Analysis* (eigene Verknüpfung), *Trade setups* (These, Trigger, Bestätigung, Invalidierung, Termine; Niveaus gerechnet). `tools/bericht.mjs` nimmt Web-Belege `{t,s,u,d}` und füllt `{last,h10,l10,h20,l20,h60,l60}` aus den Schlusskursen.
 - **Recherche:** WebSearch fand die Ereignisse dieser Woche (vorher für den 17.12. nichts). Belegt u. a.: ECB-Projektion 2027 3,1 % (von 2,5 %), März-Anhebung ~70 % eingepreist; BoE 5–4 bei ~74–80 % eingepreister Anhebung, 2y-Gilt unverändert; Fed-Dots 9/18 zwei, 8/18 drei Anhebungen, Warsh ohne Dot; BoC strich den Hinweis auf weitere Anhebungen (Januar-Halt ~76 %); Micron schlug die Erwartungen, Aktie nachbörslich tiefer.
 - **Gestrichen nach Gegenprüfung:** CAD „50 % Zölle treten am 16.12. in Kraft“ (gelten seit August); Öl-Tankerangriffe 17.12. nur als unbestätigt markiert. Wochen-Rückblick ohne Setups (geschrieben am 17.12. → Rückschau-Verzerrung).
+
+### 2026-12-17 — Chart-Marker: Ebenen + eine Datei je Asset (931)
+Nutzer: *„in einer eigenen Datei speichern mit einer festen Struktur und erst laden, wenn der passende Chart geöffnet wird“*,
+Ebenen *„Grob … Detailliert … Mittel, ungefähr alle 4 Tage … in den Charts umschaltbar“*, gemeinsame Treiber als ein Marker,
+*„zwei Marker an einem Tag ist auch möglich“*.
+- `chart_events.json` (172 Einträge, beim Start immer geladen) → `markers/quelle/2026-basis.json` (Phasen = `grob`, Einzeltage = `mittel`)
+  → `node tools/marker.mjs` → 42 Dateien `markers/<ASSET>.json` + `index.json`. Bauer bricht ab bei fehlender Ebene/Quelle,
+  > 2 Markern je Asset/Tag/Ebene, Paar-Vergleich.
+- Laden: beim Start **nichts** aus `markers/`; `gcAuf`/`gcEinbetten` → `markerLaden([q])` (Paar: beide). Gemessen: AMD öffnen
+  → nur `index.json` + `AMD.json`.
+- Segment *Coarse · Medium · Detail* in beiden Chart-Köpfen (Seite + Fenster `#mPreisGross`, dort statisches HTML — der
+  Wächter fand den fehlenden Schalter im Fenster). Wahl `gcEbene` gesynct (Regel 1).
+- Gruppen-Marker: Feld `g` + `a` als Objekt → in jeder Mitglieds-Datei mit eigener Richtung; im Paar-Chart einmal.
+- Wächter `check/markerebenen.js` (Gegenprobe rot), `check/chartmarker.js` liest jetzt `markers/` und prüft je Asset die
+  Ebene mit den meisten Markern.

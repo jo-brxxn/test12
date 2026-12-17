@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "asset": "GBP",
+ "events": [
+  {
+   "id": "ce_GBP_2026-10-20",
+   "a": "GBP",
+   "b": "bull",
+   "d": "2026-10-20",
+   "st": "mittel",
+   "t": "Strong UK jobs data → BoE hike bets",
+   "p": [
+    "Basket +0.30%",
+    "Case for a November BoE hike firms"
+   ],
+   "src": "Exchange Rates UK, Oct 20"
+  },
+  {
+   "id": "ce_GBP_2026-11-18",
+   "a": "GBP",
+   "b": "bear",
+   "d": "2026-11-18",
+   "st": "grob",
+   "t": "Softer UK CPI → BoE hike bets cut",
+   "p": [
+    "Basket -0.55%",
+    "Dec BoE hike odds down to ~80%"
+   ],
+   "src": "Bloomberg / economies.com, Nov 18",
+   "bis": "2026-11-19"
+  }
+ ]
+}

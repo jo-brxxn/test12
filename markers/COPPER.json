@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "asset": "COPPER",
+ "events": [
+  {
+   "id": "ce_COPPER_2026-11-12",
+   "a": "COPPER",
+   "b": "bear",
+   "d": "2026-11-12",
+   "st": "grob",
+   "t": "AI unwind + strong USD → copper to 7-month low",
+   "p": [
+    "Move -12.6%",
+    "Nov 18: LME −4.6%, steepest in 8 months",
+    "Fund selling; China premiums at record"
+   ],
+   "src": "Latin Times / Crux Investor, Nov 12–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_COPPER_2026-11-24",
+   "a": "COPPER",
+   "b": "bear",
+   "d": "2026-11-24",
+   "st": "mittel",
+   "t": "AI roller coaster → copper slumps again",
+   "p": [
+    "Move -3.9%",
+    "Physical supply still tight"
+   ],
+   "src": "Morningstar / Dow Jones, Nov 25"
+  },
+  {
+   "id": "ce_COPPER_2026-11-27",
+   "a": "COPPER",
+   "b": "bull",
+   "d": "2026-11-27",
+   "st": "mittel",
+   "t": "China profits + stock support pledge → best day since January",
+   "p": [
+    "Move +4.2%",
+    "China Oct industrial profits +20.1% y/y",
+    "Beijing pledges stock market support",
+    "LME intraday +6.5%"
+   ],
+   "src": "XTB / Trading Economics / Crux Investor, Nov 27"
+  }
+ ]
+}

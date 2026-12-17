@@ -36,6 +36,10 @@ let H = null;
 export function gcHelfer(h) { H = h; }
 
 const AX_R = 72, AX_B = 30;
+// 931 Marker-Ebenen (Nutzer 2026-12-17: "Grob ... laengere Bewegungen ... Detailliert ... Mittel, ungefaehr alle 4 Tage
+// ein Marker ... in den Charts umschaltbar"). Eigene Marker (ohne Ebene) stehen auf jeder Ebene.
+const EBENEN = [['grob', 'Coarse', 'Markers for the longer moves - one per swing'], ['mittel', 'Medium', 'About one marker every 4 days'], ['detail', 'Detail', 'One marker per day']];
+const ebeneOk = (n, st) => !n.pm.st || n.pm.st === st;
 const RANGES = [['3M', 63], ['6M', 126], ['1Y', 252], ['3Y', 756], ['MAX', Infinity]];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
 const kl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -66,6 +70,7 @@ export function gcKopfHtml(schliessen) {
       <span class="gc-tools"><button type="button" class="gc-k gc-k-auto on" onclick="gcAuto(this)" aria-pressed="true" title="Price scale follows the candles - tap after stretching it">Auto</button>
       <button type="button" class="gc-k gc-k-ema" data-ema="d" onclick="gcEma('d',this)" aria-pressed="true" title="Show or hide the daily EMA20 with its neutral band">EMA 1D</button><button type="button" class="gc-k gc-k-ema" data-ema="h" onclick="gcEma('h',this)" aria-pressed="true" title="Show or hide the 4-hour EMA with its neutral band">EMA 4H</button>
       <button type="button" class="gc-k gc-k-vgl" onclick="gcVgl(this)" aria-haspopup="true" title="Add up to 2 prices as lines - the same list as the price card">＋ Compare</button>
+      <span class="gc-seg gc-ebene" role="group" aria-label="Marker level">${EBENEN.map(e => `<button type="button" data-st="${e[0]}" onclick="gcEbeneKlick('${e[0]}',this)" title="${e[2]}">${e[1]}</button>`).join('')}</span>
       <span class="gc-mark-w"><button type="button" class="gc-k gc-k-mark" onclick="gcMark(this)" title="Mark a day: move the black line onto a candle, then tap">＋ Mark</button><button type="button" class="gc-k gc-k-span" onclick="gcSpanne(this)" hidden title="Mark a time span: tap the first candle, then the second">Time span</button></span>
       <button type="button" class="gc-k" onclick="gcBild(this)" title="Save the chart as an image (PNG)">Save image</button></span>
       ${schliessen ? `<button type="button" class="btn gc-zu" onclick="closeM('${schliessen}')">Close</button>` : ''}</div>`;
@@ -112,7 +117,11 @@ function erstellen(root) {
       P.forEach(c => { let r = {}; try { r = H.pkReleases(c) || {}; } catch (e) { }
         Object.keys(r).forEach(d => { (rel[d] = rel[d] || []).push(...(r[d] || []).map(x => Object.assign({}, x, { n: c + ' ' + x.n }))); }); });
       S.rel = rel;
-      S.notes = H.resNotes().filter(n => n && n.pm && P.includes(n.pm.a) && n.pm.d);
+      // Gruppen-Marker (gleicher Treiber, pm.g) im Paar nur einmal - als Marker der Basis
+      const st = H.gcEbene(), gs = new Set();
+      S.notes = H.resNotes().filter(n => n && n.pm && P.includes(n.pm.a) && n.pm.d && ebeneOk(n, st))
+        .sort((x, y) => (x.pm.a === P[0] ? 0 : 1) - (y.pm.a === P[0] ? 0 : 1))
+        .filter(n => !n.pm.g || (gs.has(n.pm.g) ? false : (gs.add(n.pm.g), true)));
       S.einheit = '';
     } else {
       S.kz = H.tagesKerzen(H.preisReiheAnzeige(q) || [], q) || [];
@@ -120,7 +129,8 @@ function erstellen(root) {
       try { S.ov = H.abTrendOverlayDaten(q, S.kz, lin) || []; } catch (e) { S.ov = []; }
       try { S.niv = H.gpNiveaus(q) || []; } catch (e) { S.niv = []; }
       try { S.rel = H.pkReleases(q) || {}; } catch (e) { S.rel = {}; }
-      S.notes = H.resNotes().filter(n => n && n.pm && n.pm.a === q && n.pm.d);
+      const st = H.gcEbene();
+      S.notes = H.resNotes().filter(n => n && n.pm && n.pm.a === q && n.pm.d && ebeneOk(n, st));
       S.einheit = H.YIELD_CCY[q] ? '%' : '';
     }
     // 906 Compare: dieselbe Liste wie die Price-Karte (pkVglListe je Asset), als Linien. Nur Einzel-Asset (kein Paar).
@@ -147,6 +157,7 @@ function erstellen(root) {
   function setzen(q, tage) {
     S.q = q; S.paar = paarTeile(q); S.manY = false; S.hov = -1; S.mark = null;
     try { if (!S.paar && !H.FX.includes(q)) H.kerzenArchivBei(q, null); } catch (e) { }
+    try { H.markerLaden(S.paar || [q]); } catch (e) { }   // 931: Marker-Datei(en) erst jetzt holen
     laden();
     const wochenende = !S.paar && S.kz.length > 2 && H.kerzenWochenende(q);
     // Handy (Nutzer 828, per Rueckfrage): Start mit 3M - bei 1Y auf 390 px nur noch Striche statt Kerzen
@@ -172,6 +183,7 @@ function erstellen(root) {
     if (E.auto) { E.auto.classList.toggle('on', !S.manY); E.auto.setAttribute('aria-pressed', String(!S.manY)); }
     // EMA-Schalter (Nutzer 2026-12-02): derselbe gesyncte Zustand wie die Price-Karte (abTrendLinien); im Paar kein EMA
     if (E.leiste) { const an = String(H.abTrendLinien() || '').split(','); E.leiste.querySelectorAll('[data-ema]').forEach(b => { const on = an.includes(b.dataset.ema); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.hidden = !!S.paar; }); }
+    if (E.leiste) { const st = H.gcEbene(); E.leiste.querySelectorAll('[data-st]').forEach(b => { b.classList.toggle('on', b.dataset.st === st); b.setAttribute('aria-pressed', String(b.dataset.st === st)); }); }
     if (E.mark) { E.mark.classList.toggle('on', !!S.mark); E.mark.textContent = S.mark ? '✕ Cancel' : '＋ Mark'; }
     if (E.span) { E.span.hidden = !S.mark; E.span.classList.toggle('on', !!(S.mark && S.mark.span)); E.span.setAttribute('aria-pressed', String(!!(S.mark && S.mark.span))); }
     if (E.vgl) { E.vgl.hidden = !!S.paar || !H.vglMoeglich(S.q); E.vgl.classList.toggle('on', S.vgl.length > 0); }
@@ -622,7 +634,7 @@ function erstellen(root) {
     bereich(r) { const x = RANGES.find(z => z[0] === r); if (!x) return; bereich(x[1]); S.aktiv = r; knoepfe(); zeichnen(); },
     auto() { S.manY = false; knoepfe(); zeichnen(); },
     mark: markUmschalten, spanne: spanneUmschalten,
-    neu() { if (S.q) { laden(); zeichnen(); } },
+    neu() { if (S.q) { laden(); knoepfe(); zeichnen(); } },
     pruef() { if (!S.kz.length) return; const n = S.kz.length - 1; S.mark = { x: xOf(n), span: false, a: null }; markFertig(n, n); },
     zustand() { return { id: S.q, i0: S.i0, i1: S.i1, n: S.kz.length, lo: S.yLo, hi: S.yHi, hov: S.hov, mark: S.mark, markIdx: S.mark ? markIdx() : null, notes: S.notes.length, vgl: S.vgl.map(v => v.k) }; },
   };
@@ -672,6 +684,7 @@ export function gcMarkPruef(wer) { const i = wer ? inst(document.querySelector(`
 export function gcZustand(wer) { const i = wer ? inst(document.querySelector(`[data-gc="${wer}"]`)) : von(null); return i ? i.zustand() : null; }
 /** Nach Datenwechsel (neue Kurse, Notiz geloescht): jede sichtbare Instanz neu laden. */
 export function gcEma(k, btn) { const i = von(btn); if (i) AKTIV = i; try { H.toggleAbTrendLinie(k); } catch (e) { } gcAlleNeu(); INST.forEach(x => { try { x.knoepfe && x.knoepfe(); } catch (e) { } }); }
+export function gcEbeneKlick(st, btn) { const i = von(btn); if (i) AKTIV = i; try { H.gcEbeneSetzen(st); } catch (e) { } }
 export function gcAlleNeu() { INST.forEach(i => { if (i.offen()) i.neu(); }); }
 export function gcStart() {
   if (document.body.dataset.gcTaste) return; document.body.dataset.gcTaste = '1';
@@ -685,4 +698,4 @@ export function gcStart() {
     if (i) i.taste(e);
   }, true);
 }
-Object.assign(window, { gcSpanne, gcVgl, gcNeu: gcAlleNeu, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });
+Object.assign(window, { gcEbeneKlick, gcSpanne, gcVgl, gcNeu: gcAlleNeu, gcMarkPruef, gcAuf, gcBereich, gcAuto, gcEma, gcMark, gcMarkBias, gcMarkAsset, gcMarkSpeichern, gcBild, gcZustand });

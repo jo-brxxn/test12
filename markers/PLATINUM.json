@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "asset": "PLATINUM",
+ "events": [
+  {
+   "id": "ce_PLATINUM_2026-10-30",
+   "a": "PLATINUM",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Tech rout + Fed hike bets → platinum slides with gold",
+   "p": [
+    "Move -3.8%",
+    "Gold to a 1-year low, silver below $50"
+   ],
+   "src": "Political.org, Oct 31"
+  },
+  {
+   "id": "ce_PLATINUM_2026-11-04",
+   "a": "PLATINUM",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → platinum rebounds from 1-year low",
+   "p": [
+    "Move +4.8%",
+    "Futures back above $1,430"
+   ],
+   "src": "Trading Economics, Nov 4"
+  },
+  {
+   "id": "ce_PLATINUM_2026-11-10",
+   "a": "PLATINUM",
+   "b": "bear",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "Hot US CPI + Fed hike bets → platinum to lowest since Sep 2025",
+   "p": [
+    "Move -16.9%",
+    "Precious metals sold with gold",
+    "Strong USD"
+   ],
+   "src": "Nation Thailand / Reuters, Nov 10–20",
+   "bis": "2026-11-20"
+  }
+ ]
+}

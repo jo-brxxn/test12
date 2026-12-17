@@ -1,0 +1,52 @@
+{
+ "v": 1,
+ "asset": "OIL",
+ "events": [
+  {
+   "id": "ce_OIL_2026-11-02",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-11-02",
+   "st": "grob",
+   "t": "Iran peace hopes + Gulf exports recover → oil plunges",
+   "p": [
+    "Move -17.0%",
+    "Nov 4: WTI −$7.97 as midterms lift bets on end of Iran war",
+    "Gulf exports near pre-war levels",
+    "IEA sees Q4 surplus of 1.7 mb/d"
+   ],
+   "src": "Star-Advertiser / Trading Economics / Oilprice.com, Nov 2–10",
+   "bis": "2026-11-09"
+  },
+  {
+   "id": "ce_OIL_2026-11-16",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "Supply returns → oil slides further",
+   "p": [
+    "Move -9.3%",
+    "Nov 16: Middle East exports recover",
+    "Nov 18: US crude stocks +3.4m bbl",
+    "Nov 23: Libya Sharara line reopens"
+   ],
+   "src": "Nation Thailand, Nov 16–23",
+   "bis": "2026-11-23"
+  },
+  {
+   "id": "ce_OIL_2026-12-01",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-12-01",
+   "st": "grob",
+   "t": "Attacks on vessels near Hormuz → oil rebounds",
+   "p": [
+    "Move +5.9%",
+    "Brent > $95, +10% from last week low"
+   ],
+   "src": "FXStreet / iux24, Dec 1–2",
+   "bis": "2026-12-02"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "asset": "RUSSELL",
+ "events": [
+  {
+   "id": "ce_RUSSELL_2026-10-30",
+   "a": "RUSSELL",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Intel outlook shock + AI cash-burn worries → chip sell-off",
+   "p": [
+    "Move -1.7%",
+    "Intel −29% on weak Q4 guidance",
+    "Chip index −7.2%; S&P 500 worst day since June"
+   ],
+   "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-05",
+   "a": "RUSSELL",
+   "b": "bear",
+   "d": "2026-11-05",
+   "st": "mittel",
+   "t": "Post-midterm AI rout → chip crash",
+   "p": [
+    "Move -4.4%",
+    "Nasdaq worst day in 19 months",
+    "Fear of slower AI data-center build-out",
+    "AMD −17.3%, Nvidia −9.3%"
+   ],
+   "src": "IBTimes / NBC News, Nov 5"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-09",
+   "a": "RUSSELL",
+   "b": "bull",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Oil slide cools inflation worries → rebound",
+   "p": [
+    "Move +3.1%",
+    "Brent −5.8%",
+    "Brokers call last week's AI rout overdone"
+   ],
+   "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-16",
+   "a": "RUSSELL",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -7.5%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_RUSSELL_2026-11-23",
+   "a": "RUSSELL",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +3.4%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  }
+ ]
+}

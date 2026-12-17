@@ -1,0 +1,63 @@
+{
+ "v": 1,
+ "asset": "CHF",
+ "events": [
+  {
+   "id": "ce_CHF_2026-10-22",
+   "a": "CHF",
+   "b": "bull",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "AI earnings jitters + Mideast risk → haven franc bid",
+   "p": [
+    "Basket +0.39%",
+    "Risk aversion across markets"
+   ],
+   "src": "StoneX / Bloomberg, Oct 22"
+  },
+  {
+   "id": "ce_CHF_2026-10-23",
+   "a": "CHF",
+   "b": "bear",
+   "d": "2026-10-23",
+   "st": "mittel",
+   "t": "Haven bid fades → franc retreats",
+   "p": [
+    "Basket -0.57%",
+    "Markets turn to next week's Fed decision",
+    "Wide rate gap: SNB at 0%"
+   ],
+   "src": "FXStreet via Mitrade, Oct 23"
+  },
+  {
+   "id": "ce_CHF_2026-11-19",
+   "a": "CHF",
+   "b": "bull",
+   "d": "2026-11-19",
+   "st": "grob",
+   "t": "AI stock rout → haven franc bid for days",
+   "p": [
+    "Basket +1.59%",
+    "Nov 20: tech rout, VIX > 30",
+    "Carry trades unwind",
+    "Franc strong despite new US tariff list"
+   ],
+   "src": "Yahoo Finance / StoneX / Vantage Markets, Nov 20–26",
+   "bis": "2026-11-25"
+  },
+  {
+   "id": "ce_CHF_2026-11-30",
+   "a": "CHF",
+   "b": "bear",
+   "d": "2026-11-30",
+   "st": "grob",
+   "t": "Swiss Q3 GDP contracts → franc weakens",
+   "p": [
+    "Basket -1.13%",
+    "GDP misses estimates"
+   ],
+   "src": "FXStreet / ForexLive, Nov 30",
+   "bis": "2026-12-02"
+  }
+ ]
+}

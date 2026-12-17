@@ -1,0 +1,77 @@
+{
+ "v": 1,
+ "asset": "SILVER",
+ "events": [
+  {
+   "id": "ce_SILVER_2026-10-22",
+   "a": "SILVER",
+   "b": "bear",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Oil rally fuels inflation fears → silver slides with gold",
+   "p": [
+    "Move -5.7%",
+    "Gold to a 2-month low"
+   ],
+   "src": "economies.com / Mitrade, Oct 22"
+  },
+  {
+   "id": "ce_SILVER_2026-10-30",
+   "a": "SILVER",
+   "b": "bear",
+   "d": "2026-10-30",
+   "st": "mittel",
+   "t": "Fed hike bets + strong US data → silver below $50",
+   "p": [
+    "Move -5.9%",
+    "First time below $50 in 11 months",
+    "Q3 GDP 3.4% + firm PCE",
+    "Forced selling amid the tech rout"
+   ],
+   "src": "USAGold / GoldSilver / Political.org, Oct 30"
+  },
+  {
+   "id": "ce_SILVER_2026-11-04",
+   "a": "SILVER",
+   "b": "bull",
+   "d": "2026-11-04",
+   "st": "mittel",
+   "t": "Democrats win Congress → weaker USD lifts metals",
+   "p": [
+    "Move +4.9%",
+    "Dollar + Treasury yields slide"
+   ],
+   "src": "Political.org / Goldinvest, Nov 4"
+  },
+  {
+   "id": "ce_SILVER_2026-11-10",
+   "a": "SILVER",
+   "b": "bear",
+   "d": "2026-11-10",
+   "st": "grob",
+   "t": "Hot US CPI + Fed hike bets → silver to lowest since Sep 2025",
+   "p": [
+    "Move -22.8%",
+    "Nov 18 minutes: almost all see further hikes",
+    "Strong USD"
+   ],
+   "src": "Nation Thailand / Reuters, Nov 10–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_SILVER_2026-12-02",
+   "a": "SILVER",
+   "b": "bull",
+   "d": "2026-12-02",
+   "st": "grob",
+   "t": "Soft US labor data → silver rallies",
+   "p": [
+    "Move +7.3%",
+    "Silver +3% on Dec 2 and Dec 3",
+    "Gold-silver ratio compresses toward 80"
+   ],
+   "src": "Kitco / USAGold, Dec 2–3",
+   "bis": "2026-12-04"
+  }
+ ]
+}

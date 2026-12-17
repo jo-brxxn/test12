@@ -1,0 +1,64 @@
+{
+ "v": 1,
+ "asset": "TSLA",
+ "events": [
+  {
+   "id": "ce_TSLA_2026-11-04",
+   "a": "TSLA",
+   "b": "bear",
+   "d": "2026-11-04",
+   "st": "grob",
+   "t": "Democrats sweep Congress → Tesla −11% over two days",
+   "p": [
+    "Move -13.8%",
+    "SpaceX merger + data-center plans questioned",
+    "Nov 5: −10.8%, the largest fall since July"
+   ],
+   "src": "Gotrade / Trefis / tech-insider, Nov 4–5",
+   "bis": "2026-11-05"
+  },
+  {
+   "id": "ce_TSLA_2026-11-16",
+   "a": "TSLA",
+   "b": "bear",
+   "d": "2026-11-16",
+   "st": "grob",
+   "t": "AI valuation rout + rate-hike fears → sell-off for days",
+   "p": [
+    "Move -11.4%",
+    "S&P 500 10% below its record by Nov 13",
+    "Nov 20: Nasdaq −5.3%, VIX ~36",
+    "Fed officials signal more hikes"
+   ],
+   "src": "AP / Kotak Neo, Nov 13–20",
+   "bis": "2026-11-20"
+  },
+  {
+   "id": "ce_TSLA_2026-11-23",
+   "a": "TSLA",
+   "b": "bull",
+   "d": "2026-11-23",
+   "st": "mittel",
+   "t": "Huang back as Nvidia CEO → AI stocks rebound",
+   "p": [
+    "Move +11.5%",
+    "Nvidia +31.5% on the day",
+    "Erases losses since his resignation"
+   ],
+   "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "ce_TSLA_2026-11-27",
+   "a": "TSLA",
+   "b": "bull",
+   "d": "2026-11-27",
+   "st": "mittel",
+   "t": "Black Friday: battered AI stocks rebound",
+   "p": [
+    "Move +5.2%",
+    "Best week in over a year for the S&P 500"
+   ],
+   "src": "AP / Star-Advertiser, Nov 27"
+  }
+ ]
+}

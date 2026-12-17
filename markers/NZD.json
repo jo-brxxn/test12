@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "asset": "NZD",
+ "events": [
+  {
+   "id": "ce_NZD_2026-10-28",
+   "a": "NZD",
+   "b": "bear",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "RBNZ surprise hold → NZD slumps",
+   "p": [
+    "Basket -1.18%",
+    "OCR kept at 2.75% vs ~90% hike priced",
+    "4–3 vote"
+   ],
+   "src": "XTB / FXStreet, Oct 28"
+  },
+  {
+   "id": "ce_NZD_2026-11-09",
+   "a": "NZD",
+   "b": "bull",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "National leads after election → NZD up",
+   "p": [
+    "Basket +1.17%",
+    "Political uncertainty eases"
+   ],
+   "src": "Bloomberg, Nov 8–9"
+  },
+  {
+   "id": "ce_NZD_2026-11-30",
+   "a": "NZD",
+   "b": "bear",
+   "d": "2026-11-30",
+   "st": "mittel",
+   "t": "Low RBNZ rate + tech rout → NZD slides further",
+   "p": [
+    "Basket -0.40%",
+    "OCR 2.75%, lowest rate among peers",
+    "Risk-off in equities hits the kiwi"
+   ],
+   "src": "TMGM / Trading Economics / 1News, Nov 23–30"
+  }
+ ]
+}

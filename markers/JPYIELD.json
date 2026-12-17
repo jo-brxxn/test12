@@ -1,0 +1,35 @@
+{
+ "v": 1,
+ "asset": "JPYIELD",
+ "events": [
+  {
+   "id": "ce_JPYIELD_2026-11-06",
+   "a": "JPYIELD",
+   "b": "bear",
+   "d": "2026-11-06",
+   "st": "mittel",
+   "t": "Global equity sell-off → haven demand for JGBs",
+   "p": [
+    "Yield -11 bp",
+    "10Y at a 4-month low",
+    "−35 bp in four weeks"
+   ],
+   "src": "Trading Economics, Nov 6"
+  },
+  {
+   "id": "ce_JPYIELD_2026-11-09",
+   "a": "JPYIELD",
+   "b": "bull",
+   "d": "2026-11-09",
+   "st": "grob",
+   "t": "Hawkish BoJ signals → 10Y JGB toward 2.8%",
+   "p": [
+    "Yield +29 bp",
+    "Wages rising at fastest pace in ~3 decades",
+    "December hike priced in"
+   ],
+   "src": "Trading Economics / RTTNews, Nov 6–16",
+   "bis": "2026-11-16"
+  }
+ ]
+}
