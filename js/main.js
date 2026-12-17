@@ -16075,7 +16075,7 @@ function renderCalendarRoh(){
 // Erstes Mal ohne Marke: mit Cloud-Sync (echtes Geraet) geht es auf, ohne (frischer Browser, Pruefskripte) wird
 // nur die Marke gesetzt. Geprueft von check/startkalender.js.
 // Inhalt = dieselben Bausteine wie der Kalender: calToolbarHtml() (Forex Factory, High impact, Alerts, Refresh) +
-// calTableHtml() mit Jetzt-Linie, ab dem Tag des aeltesten neuen Release (hoechstens 7 Tage) bis morgen.
+// calTableHtml() mit Jetzt-Linie, NUR HEUTE (927; vorher aeltester neuer Release bis morgen).
 let calStartSeen=localStorage.getItem('fxpro_calstart_seen')||'';
 let calStartOffen=false,calStartAb='',calStartN=0;
 function evtZeitIso(ev){
@@ -16098,29 +16098,32 @@ function calStartPruefen(){
     const juengster=rel.map(evtZeitIso).filter(Boolean).sort().pop();if(!juengster)return false;
     if(!calStartSeen&&!getCloudCfg()){saveCalStartSeen(juengster,false);return false;}
     if(calStartSeen&&juengster<=calStartSeen)return false;
-    const neue=rel.filter(ev=>{const z=evtZeitIso(ev);return z&&(!calStartSeen||z>calStartSeen);});
-    const frueh=dateAddStr(todayStr(),-6),erst=neue.map(e=>e.date).sort()[0]||todayStr();
-    calStartAb=erst<frueh?frueh:erst;calStartN=neue.length;
+    // 927 (Nutzer: "es soll nur der heutige Tag da drin sein"): Fenster zeigt nur HEUTE, also zaehlt auch nur ein
+    // neuer Release von heute als Anlass (ein neuer von gestern allein wuerde ein Fenster ohne ihn oeffnen).
+    const heute=todayStr();
+    const neue=rel.filter(ev=>{const z=evtZeitIso(ev);return ev.date===heute&&z&&(!calStartSeen||z>calStartSeen);});
+    if(!neue.length)return false;
+    calStartAb=heute;calStartN=neue.length;
     saveCalStartSeen(juengster,true);
     calStartOffen=true;calStartRender();openM('mCalStart');
-    // Die juengsten Releases stehen unten: auf HEUTE springen (Tageskopf oben), aeltere Tage darueber per Scroll.
-    requestAnimationFrame(()=>{try{const m=document.querySelector('#mCalStart .modal'),h=m&&m.querySelector('.cal-day-hdr.today');
-      const k=m&&m.querySelector('.cs-kopf');if(h)m.scrollTop+=h.getBoundingClientRect().top-(k?k.getBoundingClientRect().bottom:m.getBoundingClientRect().top)-4;}catch(e){}});
+    // Juengste Releases stehen direkt ueber der Jetzt-Linie: die Linie ins untere Drittel des Sichtbereichs holen.
+    requestAnimationFrame(()=>{try{const m=document.querySelector('#mCalStart .modal'),l=m&&m.querySelector('.cal-now-line');
+      if(l)m.scrollTop+=l.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight*0.66;}catch(e){}});
     return true;
   }catch(e){return false;}
 }
 function calStartRender(){
   if(!calStartOffen)return;
   const el=document.getElementById('calStartBody');if(!el)return;
-  const bis=dateAddStr(todayStr(),1);
-  let list=calEvts.filter(ev=>ev&&ev.date>=calStartAb&&ev.date<=bis);
+  const heute=todayStr();
+  let list=calEvts.filter(ev=>ev&&ev.date===heute);
   if(calHighOnly)list=list.filter(ev=>evtImpact(ev)==='high');
   list.sort((a,b)=>a.date===b.date?(a.time||'').localeCompare(b.time||''):a.date.localeCompare(b.date));
-  const tage=[];for(let d=calStartAb;d<=bis;d=dateAddStr(d,1))tage.push(d);
+  const tage=[heute];
   const sub=document.getElementById('calStartSub');
-  if(sub)sub.innerHTML=`<b>${calStartN}</b> new release${calStartN===1?'':'s'} · <i>since your last visit</i>`;
+  if(sub)sub.innerHTML=`<b>${calStartN}</b> new release${calStartN===1?'':'s'} today · <i>since your last visit</i>`;
   const leiste=document.getElementById('calStartLeiste');if(leiste)leiste.innerHTML=calToolbarHtml();
-  el.innerHTML=`${list.length?calTableHtml(list,{allDates:tage,showNowLine:true,idPrefix:'cs-'}):`<div class="cal-empty-day">${calHighOnly?'No high-impact events in this range.':'No events in this range.'}</div>`}`;
+  el.innerHTML=`${list.length?calTableHtml(list,{allDates:tage,showNowLine:true,idPrefix:'cs-'}):`<div class="cal-empty-day">${calHighOnly?'No high-impact events today.':'No events today.'}</div>`}`;
 }
 function calStartZu(){calStartOffen=false;closeM('mCalStart');}
 function calStartKalender(){calStartZu();showTab('cal');}
@@ -16498,7 +16501,7 @@ async function fetchFFJson(){
   if(!evts.length)throw new Error('Network error');
   return evts;
 }
-async function fetchFF(silent,btnEl){
+async function fetchFF(silent,btnEl,onBasis){
   // btnEl wird vom Refresh-Button per this übergeben - kein Rückgriff mehr auf
   // das globale event (unter 'use strict' unzuverlässig -> "Button tut nichts").
   const btn=silent?null:(btnEl||null);
@@ -16514,9 +16517,11 @@ async function fetchFF(silent,btnEl){
     // auch wenn die Tageskopie nur die laufende Woche enthält, und (b) damit
     // frische Actual-/revidierte Previous-Werte die einmal täglich erzeugte
     // ff_calendar.json überschreiben.
-    let freshLive=[];
-    try{freshLive=await fetchFFLive();}catch(e){}
-    const evts=mergeFeedEvents(baseEvts,freshLive);
+    // 927 (Nutzer 2026-12-17: "Das neue Fenster ist zu spaet erschienen"): gemessen 51 s bis zum Start-Fenster, wenn
+    // die Live-Quellen nicht antworten (5 Quellen x 10 s Timeout) - die eigene Kopie (ff_calendar.json, mit Actuals)
+    // lag da laengst vor. Beim Auto-Abruf mit onBasis wird die Kopie SOFORT uebernommen und onBasis gerufen, das
+    // Live-Ergebnis danach darueber gelegt (nur wenn es etwas liefert). Manueller Refresh: unveraendert ein Schritt.
+    const uebernehmen=evts=>{
     if(!silent)pushU();
     // Bisherige FF-Importe im Fenster entfernen, damit auch manuell
     // gelöschte Events beim Aktualisieren wieder erscheinen. Die "Previous"-
@@ -16617,6 +16622,14 @@ async function fetchFF(silent,btnEl){
     processCalEvts();
     save();renderSidebar();
     if(silent)rerenderBald();else rerender();
+    return{added,actualsAdded,revisionsUpdated};
+    };
+    const zweiStufen=silent&&typeof onBasis==='function';
+    if(zweiStufen){uebernehmen(baseEvts);try{onBasis();}catch(e){}}
+    let freshLive=[];
+    try{freshLive=await fetchFFLive();}catch(e){}
+    const n=(!zweiStufen||freshLive.length)?uebernehmen(mergeFeedEvents(baseEvts,freshLive)):null;
+    const added=n?n.added:0,actualsAdded=n?n.actualsAdded:0,revisionsUpdated=n?n.revisionsUpdated:0;
     if(!silent){
       alert('✓ '+added+' new high/medium-impact event(s) loaded for the last '+FF_PAST_DAYS+' and next '+FF_WINDOW_DAYS+' days.\n✓ '+actualsAdded+' "Actual" value(s) added or filled in.'+(revisionsUpdated?'\n✓ '+revisionsUpdated+' "Previous" value(s) revised.':''));
     }
@@ -16632,8 +16645,8 @@ async function fetchFF(silent,btnEl){
 // Bei jedem Laden/Öffnen der Seite frische Daten von Forex Factory (+
 // FXStreet/Trading-Economics-Fallbacks via ff_calendar.json) abrufen,
 // damit neu veröffentlichte Actual-Werte (z.B. GDP, CPI) sofort erscheinen.
-function autoFetchFF(){
-  return fetchFF(true);
+function autoFetchFF(onBasis){
+  return fetchFF(true,null,onBasis);
 }
 
 // Daten-Feeds nach js/data-feeds.js ausgekoppelt (docs/module-split.md).
@@ -28874,7 +28887,10 @@ function applyScoreHistServerFeed(){
   // Verbindung konkurrieren.
   purgeRezeptCloudRows();
   // 926: Start-Fenster erst nach dem ersten Abruf - vorher fehlen die frischen Actuals.
-  Promise.resolve(autoFetchFF()).catch(()=>{}).then(()=>calStartPruefen());
+  // 927: sobald die eigene Kalenderkopie da ist (nicht erst nach dem Live-Abruf, gemessen bis 51 s); laeuft der Abruf
+  // ganz ins Leere, prueft es danach mit dem gespeicherten Stand.
+  {let gepr=false;const pr=()=>{if(gepr)return;gepr=true;calStartPruefen();};
+   Promise.resolve(autoFetchFF(pr)).catch(()=>{}).then(pr);}
   bootFetchScoreFeeds();
   autoFetchPriceData();
   autoFetchNewsData();

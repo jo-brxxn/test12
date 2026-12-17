@@ -5980,7 +5980,7 @@ body.no-ui-anim .tgl-track,body.no-ui-anim .tgl-track::after{transition:none}
    Fenster .data-picker, Zentralbank-Entscheid, Firmen-Makro) bekommen fensterEin: nur opacity + scale (eigene
    Eigenschaft, setzt sich nicht ueber ein vorhandenes transform:translate). Geprueft von check/fensteranim.js. */
 /* Start-Fenster "New releases" (926): breit genug fuer die Kalender-Spalten wie auf der Seite Calendar. */
-.cs-modal{max-width:min(980px,96vw)}
+.cs-modal{max-width:min(880px,94vw);max-height:min(78vh,calc(100dvh - var(--ov-t,0px) - 48px))}
 .cs-sub{font-size:var(--fs-sm);color:var(--t2);margin:-4px 0 10px}
 /* Kopf (Titel + Kalenderleiste mit Forex Factory) bleibt beim Scrollen stehen; -22px = padding-top der .modal. */
 .cs-kopf{position:sticky;top:-22px;z-index:3;background:var(--bg2);margin:-22px calc(-1*var(--m-px)) 0;padding:22px var(--m-px) 1px}
@@ -9138,11 +9138,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-926 - Fenster blenden ein, Start-Fenster New releases, Neuladen nach 5 min"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-927 - Start-Fenster sofort nach eigener Kalenderkopie, nur heute, etwas kleiner"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-926</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-927</span>
     </span>
   </div>
   <div class="hdr-r">
