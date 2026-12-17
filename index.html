@@ -5974,9 +5974,19 @@ body.no-ui-anim .tgl-track,body.no-ui-anim .tgl-track::after{transition:none}
 @keyframes biasFlip{0%{transform:rotateX(85deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
 .bias-flip{animation:biasFlip .4s ease;display:inline-block}
 /* ── MODAL-ÜBERGANG (Ein-/Ausblenden) ── */
-/* Einstellungs-Dialoge oeffnen ohne Animation (Nutzer-Wunsch 2026-08-23).
-   Bewusst nur diese, nicht alle Modals. */
-#mAssetCfg,#mAssetCfg .modal,#mCfg,#mCfg .modal,#mSettings,#mSettings .modal{animation:none !important}
+/* 926 (Nutzer 2026-12-17: "jedes Mal, wenn ... sich ein neues Fenster oeffnet ... kleiner ist, sodass man den
+   Hintergrund noch sieht, dass eine kleine kurze Animation beim Erscheinen benutzt wird"): JEDES Fenster blendet ein.
+   Die Ausnahme fuer die Einstellungs-Dialoge (2026-08-23) ist damit aufgehoben. Fenster ohne .modal (Auswahl-
+   Fenster .data-picker, Zentralbank-Entscheid, Firmen-Makro) bekommen fensterEin: nur opacity + scale (eigene
+   Eigenschaft, setzt sich nicht ueber ein vorhandenes transform:translate). Geprueft von check/fensteranim.js. */
+/* Start-Fenster "New releases" (926): breit genug fuer die Kalender-Spalten wie auf der Seite Calendar. */
+.cs-modal{max-width:min(980px,96vw)}
+.cs-sub{font-size:var(--fs-sm);color:var(--t2);margin:-4px 0 10px}
+/* Kopf (Titel + Kalenderleiste mit Forex Factory) bleibt beim Scrollen stehen; -22px = padding-top der .modal. */
+.cs-kopf{position:sticky;top:-22px;z-index:3;background:var(--bg2);margin:-22px calc(-1*var(--m-px)) 0;padding:22px var(--m-px) 1px}
+@keyframes fensterEin{0%{opacity:0;scale:.96}100%{opacity:1;scale:1}}
+.data-picker,.zb-ent-pop,.stk-mk-fenster{animation:fensterEin .18s cubic-bezier(.2,.8,.3,1) both}
+.stk-mk-bg{animation:ovFadeIn .18s ease both}
 @keyframes ovFadeIn{0%{opacity:0}100%{opacity:1}}
 @keyframes modalPopIn{0%{opacity:0;transform:scale(.94) translateY(6px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 /* Popover-Eintritt (Bias-Picker, Tab-Stack-Menue): waechst vom Trigger-Punkt
@@ -9128,11 +9138,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-925 - JPY Terms of Trade: naechster Termin aus Feed-next (handel.mjs)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-926 - Fenster blenden ein, Start-Fenster New releases, Neuladen nach 5 min"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-925</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-926</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9505,6 +9515,21 @@ window.fxLogoSvg=function(art){
      zentriert mittig wo man die Events mit mehr Detail sieht"). Der
      High-Impact-Filter kommt aus calToolbarHtml() - derselbe Knopf wie im
      Hauptkalender, kein zweiter Zustand. -->
+<!-- Start-Fenster (926): neue Releases seit dem letzten Mal - calStartPruefen() in js/main.js -->
+<div class="ov" id="mCalStart" style="display:none" onclick="if(event.target===this)calStartZu()">
+  <div class="modal cs-modal">
+    <div class="cs-kopf">
+      <h3><span class="h-ic" data-ic="calendar"></span>New releases</h3>
+      <div class="cs-sub" id="calStartSub"></div>
+      <div id="calStartLeiste"></div>
+    </div>
+    <div id="calStartBody"></div>
+    <div class="m-btns" style="margin-top:12px">
+      <button class="btn" onclick="calStartKalender()">Open calendar</button>
+      <button class="btn" onclick="calStartZu()">Close</button>
+    </div>
+  </div>
+</div>
 <div class="ov" id="mAssetCal" style="display:none">
   <div class="modal acm-modal">
     <h3><span class="h-ic" data-ic="calendar"></span>Economic events</h3>

@@ -7296,14 +7296,14 @@ function saveSoon(){
 function exportData(){
   const data=JSON.parse(snap());
   data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();data.scoreMode=scoreMode;
-  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
+  data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.calStartSeen=calStartSeen;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
   const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(data,null,2));
   a.download='fx-analyst-'+todayStr()+'.json';a.click();
 }
 function importData(input){
   const f=input.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.appHgKl!==undefined)setHgArt('kl',_imp.appHgKl);if(_imp.appHgKd!==undefined)setHgArt('kd',_imp.appHgKd);if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}{const t=tgArtenAus(_imp);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
+  r.onload=e=>{try{pushU();applySnap(e.target.result);const _imp=JSON.parse(e.target.result);if(Array.isArray(_imp.tabStacks)){tabStacks=_imp.tabStacks;tabStacksOhneEntfernte(tabStacks);saveTabStacks();renderTabBar();}if(_imp.compactLevel!==undefined||_imp.compactView!==undefined){compactView=normCompactLevel(_imp.compactLevel!==undefined?_imp.compactLevel:_imp.compactView);localStorage.setItem('fxpro_compactview',String(compactView));applyCompactView();updCompactSw();}if(_imp.pinEnabled!==undefined){pinEnabled=_imp.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}if(typeof _imp.newsSeenTs==='string'&&_imp.newsSeenTs>newsSeenTs){newsSeenTs=_imp.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}if(typeof _imp.calStartSeen==='string'&&_imp.calStartSeen>calStartSeen)saveCalStartSeen(_imp.calStartSeen,false);if(_imp.assetAnimEnabled!==undefined){assetAnimEnabled=_imp.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}if(_imp.denseMode!==undefined){denseMode=normDense(_imp.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}if(_imp.fxTheme!==undefined){fxTheme=normFxTheme(_imp.fxTheme);try{fxTheme?localStorage.setItem('fxpro_theme',fxTheme):localStorage.removeItem('fxpro_theme');}catch(e){}applyFxTheme();updFxThemeToggleBtn();}if(_imp.appHgKl!==undefined)setHgArt('kl',_imp.appHgKl);if(_imp.appHgKd!==undefined)setHgArt('kd',_imp.appHgKd);if(_imp.uiAnimEnabled!==undefined){uiAnimEnabled=_imp.uiAnimEnabled;try{localStorage.setItem('fxpro_ui_anim_enabled',uiAnimEnabled?'1':'0');}catch(e){}applyUiAnim();updUiAnimToggleBtn();}if(_imp.dataAnimEnabled!==undefined){dataAnimEnabled=_imp.dataAnimEnabled;try{localStorage.setItem('fxpro_data_anim_enabled',dataAnimEnabled?'1':'0');}catch(e){}applyDataAnim();updDataAnimToggleBtn();}if(_imp.telegramEnabled!==undefined){telegramEnabled=_imp.telegramEnabled;try{localStorage.setItem('fxpro_telegram_enabled',telegramEnabled?'1':'0');}catch(e){}updTelegramToggleBtn();}{const t=tgArtenAus(_imp);if(t){tgArten=t;tgArtenLokal();updTgArtenBtns();}}updAllAnimToggleBtn();if(_imp.scoreHist){scoreHist=mergeScoreHist(_imp.scoreHist,scoreHist);try{localStorage.setItem(SCOREHIST_KEY,JSON.stringify(scoreHist));}catch(e){}}if(_imp.scoreJournal){try{jrUebernehmen(_imp.scoreJournal);}catch(e){}}if(Array.isArray(_imp.tradeJournal)){try{tjUebernehmen(_imp.tradeJournal);}catch(e){}}if(Array.isArray(_imp.setupCcyFilter)){setupCcyFilter=_imp.setupCcyFilter.filter(c=>FX.includes(c));saveSetupCcy();}if(_imp.setupFxOnly!==undefined){setupFxOnly=_imp.setupFxOnly;try{localStorage.setItem('fxpro_setup_fxonly',setupFxOnly?'1':'0');}catch(e){}}if(_imp.setupKlasse!==undefined){setupKlasse=setupKlasseOk(_imp.setupKlasse);setupKlasseSpeichern();}if(_imp.dashBiasKat!==undefined){dashBiasKat=dashKatOk(_imp.dashBiasKat);localStorage.setItem('fxpro_dash_bias_kat',dashBiasKat);}if(_imp.dashMktWahl!==undefined){dashMktWahl=dashMktOk(_imp.dashMktWahl);localStorage.setItem('fxpro_dash_mkt',JSON.stringify(dashMktWahl));}if(_imp.dashPerfKat!==undefined){dashPerfKat=dashKatOk(_imp.dashPerfKat);localStorage.setItem('fxpro_dash_perf_kat',dashPerfKat);}if(_imp.abChartRange!==undefined){setAbChartRangeVal(_imp.abChartRange);try{localStorage.setItem('fxpro_ab_range',abChartRange);}catch(e){}}if(_imp.abTrendLinien!==undefined){setAbTrendLinienVal(_imp.abTrendLinien);try{localStorage.setItem('fxpro_ab_trendlines',abTrendLinien);}catch(e){}}if(_imp.kontextSlots!==undefined){setKontextSlotsVal(_imp.kontextSlots);try{localStorage.setItem('fxpro_kontext_slots',JSON.stringify(kontextSlots));}catch(e){}}if(_imp.cotVsPrice!==undefined){setCotVsPriceVal(_imp.cotVsPrice);try{localStorage.setItem('fxpro_cot_vs_price',cotVsPrice?'1':'0');}catch(e){}}if(_imp.pxChartTyp!==undefined){setPxChartTypVal(_imp.pxChartTyp);try{localStorage.setItem('fxpro_px_typ',pxChartTyp);}catch(e){}}if(_imp.pkMarkenAn!==undefined){setPkMarkenAnVal(_imp.pkMarkenAn);try{localStorage.setItem('fxpro_pk_marken',pkMarkenAn?'1':'0');}catch(e){}}if(_imp.regimeCcy!==undefined){setRegimeCcyVal(_imp.regimeCcy);try{localStorage.setItem('fxpro_regime_ccy',regimeCcy);}catch(e){}}if(_imp.chartsQuelle!==undefined){setChartsQuelleVal(_imp.chartsQuelle);try{localStorage.setItem('fxpro_charts_q',chartsQuelle);}catch(e){}}if(_imp.calHighOnly!==undefined){calHighOnly=_imp.calHighOnly;try{localStorage.setItem('fxpro_cal_highonly',calHighOnly?'1':'0');}catch(e){}}if(_imp.calCcyFilter!==undefined){calCcyFilter=_imp.calCcyFilter;try{localStorage.setItem('fxpro_cal_ccy',calCcyFilter);}catch(e){}}processCalEvts();save();renderSidebar();rerender();alert('Imported!');}catch(err){alert('Invalid file.');}};
   r.readAsText(f);input.value='';
 }
 
@@ -7816,7 +7816,7 @@ async function cloudPushRoh(manual){
     // zuruecksetzen - siehe cloudPull-Kommentar).
     const z0=_userEditZaehler;
     const gesendet=snap();
-    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
+    const data=JSON.parse(gesendet);data.tabStacks=tabStacks;data.compactView=compactView>=1;data.compactLevel=compactView;data.pinEnabled=pinEnabled;data.assetAnimEnabled=assetAnimEnabled;data.uiAnimEnabled=uiAnimEnabled;data.dataAnimEnabled=dataAnimEnabled;data.telegramEnabled=telegramEnabled;data.tgArten=tgArten;data.scoreHist=scoreHist;data.scoreJournal=scoreJournal;data.tradeJournal=tjFuerCloud();{const ul=undoFuerCloud();if(ul)data.undoLog=ul;}data.setupCcyFilter=setupCcyFilter;data.setupFxOnly=setupFxOnly;data.setupKlasse=setupKlasse;data.dashBiasKat=dashBiasKat;data.dashMktWahl=dashMktWahl;data.dashPerfKat=dashPerfKat;data.setupNonFxOnly=setupNonFxOnly;data.setupYieldsOnly=setupYieldsOnly;data.abChartRange=abChartRange;data.abTrendLinien=abTrendLinien;data.kontextSlots=kontextSlots;data.pxChartTyp=pxChartTyp;data.pkMarkenAn=pkMarkenAn;data.cotVsPrice=cotVsPrice;data.calHighOnly=calHighOnly;data.calCcyFilter=calCcyFilter;data.regimeCcy=regimeCcy;data.chartsQuelle=chartsQuelle;data.scoreMode=scoreMode;data.newsSeenTs=newsSeenTs;data.calStartSeen=calStartSeen;data.denseMode=denseMode;data.fxTheme=fxTheme;data.appHgKl=appHgKl;data.appHgKd=appHgKd;
     if(APP_VER)data.appVer=APP_VER;
     // Kompakter Score-Schnappschuss fuer serverseitige Reports (weekly-report.yml)
     // UND fuer die serverseitige Score-Historie (update-ff-calendar.yml,
@@ -8007,6 +8007,7 @@ async function cloudPullRoh(manual,forceOverwrite){
       // 'normalized'. Geschrieben wird er weiter (immer 'normalized'), damit
       // ein noch nicht aktualisiertes Geraet beim naechsten Abgleich umschaltet.
       if(!prefPending&&typeof cd.newsSeenTs==='string'&&cd.newsSeenTs>newsSeenTs){newsSeenTs=cd.newsSeenTs;try{localStorage.setItem('fxpro_news_seen',newsSeenTs);}catch(e){}}
+      if(!prefPending&&typeof cd.calStartSeen==='string'&&cd.calStartSeen>calStartSeen)saveCalStartSeen(cd.calStartSeen,false);
       if(!prefPending&&cd.pinEnabled!==undefined){pinEnabled=cd.pinEnabled;try{localStorage.setItem('fxpro_pin_enabled',pinEnabled?'1':'0');}catch(e){}updPinToggleBtn();if(!pinEnabled){try{sessionStorage.setItem('fxpro_unlocked','1');}catch(e){}const ov=document.getElementById('lockScreen');if(ov)ov.style.display='none';}}
       if(!prefPending&&cd.assetAnimEnabled!==undefined){assetAnimEnabled=cd.assetAnimEnabled;try{localStorage.setItem('fxpro_asset_anim_enabled',assetAnimEnabled?'1':'0');}catch(e){}applyAssetAnim();updAssetAnimToggleBtn();}
       if(!prefPending&&cd.denseMode!==undefined){denseMode=normDense(cd.denseMode);try{localStorage.setItem('fxpro_dense',denseSpeicherwert());}catch(e){}applyDenseMode();updDenseToggleBtn();}
@@ -16049,7 +16050,7 @@ function delPair(id){pushU();const pp=pairs.find(x=>x.id===id);if(pp)trashAblege
 // scrollHalten; Fehlerklasse gefunden 2026-09-23 nach dem iPad-Bugreport).
 function renderCalendar(){
   const zurueck=scrollHalten(document.getElementById('pgCal'));
-  try{return renderCalendarRoh.apply(this,arguments);}finally{zurueck();minTaktMerken('cal');}
+  try{return renderCalendarRoh.apply(this,arguments);}finally{zurueck();minTaktMerken('cal');try{calStartRender();}catch(e){}}
 }
 function renderCalendarRoh(){
   const el=document.getElementById('calEvents');if(!el)return;
@@ -16063,6 +16064,66 @@ function renderCalendarRoh(){
   // Lückenloses Tagesfenster: von erstem bis letztem Event-Tag (mind. inkl.
   // heute), damit auch Tage ohne News als leere Tage sichtbar bleiben.
   el.innerHTML=calTableHtml(sorted,{delAction:ev=>`delCalEv('${ev.id}')`,collapsePast:true,allDates:calWindowDatesFor(sorted),showNowLine:true});}
+// ══ START-FENSTER: NEUE RELEASES (926) ═══════════════════════════
+// Nutzer 2026-12-17: "wenn man die App oeffnet, die App direkt auf dem Dashboard ein Fenster offen hat ... Mini-
+// Kalender ... die Events, die geschehen sind ... direkt den Button Forex Factory. Einfach alle Elemente aus dem
+// Kalender ... Wenn ... in der Zeit allerdings kein neues Event ... herausgekommen ist, dann oeffnet sich dieses
+// Fenster nicht."
+// Neu = Termin mit Actual, dessen Zeitpunkt nach calStartSeen liegt. calStartSeen (ISO, UTC) = juengster Release
+// beim letzten Aufgehen; geraeteuebergreifend wie newsSeenTs (vier Ecken: saveCalStartSeen, cloudPush, cloudPull,
+// exportData/importData) - wer es auf dem iPad gesehen hat, bekommt es am PC nicht noch einmal.
+// Erstes Mal ohne Marke: mit Cloud-Sync (echtes Geraet) geht es auf, ohne (frischer Browser, Pruefskripte) wird
+// nur die Marke gesetzt. Geprueft von check/startkalender.js.
+// Inhalt = dieselben Bausteine wie der Kalender: calToolbarHtml() (Forex Factory, High impact, Alerts, Refresh) +
+// calTableHtml() mit Jetzt-Linie, ab dem Tag des aeltesten neuen Release (hoechstens 7 Tage) bis morgen.
+let calStartSeen=localStorage.getItem('fxpro_calstart_seen')||'';
+let calStartOffen=false,calStartAb='',calStartN=0;
+function evtZeitIso(ev){
+  const t=evtTimeValid(ev&&ev.time)?String(ev.time).padStart(5,'0'):'00:00';
+  const d=new Date(ev.date+'T'+t+':00');return isNaN(d)?'':d.toISOString();
+}
+function calStartReleases(){return calEvts.filter(ev=>ev&&ev.date&&String(ev.actual==null?'':ev.actual).trim()!==''&&isEvtPast(ev));}
+function saveCalStartSeen(ts,sync){
+  calStartSeen=ts;
+  try{localStorage.setItem('fxpro_calstart_seen',ts);}catch(e){}
+  if(!sync)return;
+  localStorage.setItem('fxpro_updated',new Date().toISOString());
+  _lsUpdatedSeen=localStorage.getItem('fxpro_updated');
+  markPrefEdit();
+  cloudAutoSync();
+}
+function calStartPruefen(){
+  try{
+    const rel=calStartReleases();if(!rel.length)return false;
+    const juengster=rel.map(evtZeitIso).filter(Boolean).sort().pop();if(!juengster)return false;
+    if(!calStartSeen&&!getCloudCfg()){saveCalStartSeen(juengster,false);return false;}
+    if(calStartSeen&&juengster<=calStartSeen)return false;
+    const neue=rel.filter(ev=>{const z=evtZeitIso(ev);return z&&(!calStartSeen||z>calStartSeen);});
+    const frueh=dateAddStr(todayStr(),-6),erst=neue.map(e=>e.date).sort()[0]||todayStr();
+    calStartAb=erst<frueh?frueh:erst;calStartN=neue.length;
+    saveCalStartSeen(juengster,true);
+    calStartOffen=true;calStartRender();openM('mCalStart');
+    // Die juengsten Releases stehen unten: auf HEUTE springen (Tageskopf oben), aeltere Tage darueber per Scroll.
+    requestAnimationFrame(()=>{try{const m=document.querySelector('#mCalStart .modal'),h=m&&m.querySelector('.cal-day-hdr.today');
+      const k=m&&m.querySelector('.cs-kopf');if(h)m.scrollTop+=h.getBoundingClientRect().top-(k?k.getBoundingClientRect().bottom:m.getBoundingClientRect().top)-4;}catch(e){}});
+    return true;
+  }catch(e){return false;}
+}
+function calStartRender(){
+  if(!calStartOffen)return;
+  const el=document.getElementById('calStartBody');if(!el)return;
+  const bis=dateAddStr(todayStr(),1);
+  let list=calEvts.filter(ev=>ev&&ev.date>=calStartAb&&ev.date<=bis);
+  if(calHighOnly)list=list.filter(ev=>evtImpact(ev)==='high');
+  list.sort((a,b)=>a.date===b.date?(a.time||'').localeCompare(b.time||''):a.date.localeCompare(b.date));
+  const tage=[];for(let d=calStartAb;d<=bis;d=dateAddStr(d,1))tage.push(d);
+  const sub=document.getElementById('calStartSub');
+  if(sub)sub.innerHTML=`<b>${calStartN}</b> new release${calStartN===1?'':'s'} · <i>since your last visit</i>`;
+  const leiste=document.getElementById('calStartLeiste');if(leiste)leiste.innerHTML=calToolbarHtml();
+  el.innerHTML=`${list.length?calTableHtml(list,{allDates:tage,showNowLine:true,idPrefix:'cs-'}):`<div class="cal-empty-day">${calHighOnly?'No high-impact events in this range.':'No events in this range.'}</div>`}`;
+}
+function calStartZu(){calStartOffen=false;closeM('mCalStart');}
+function calStartKalender(){calStartZu();showTab('cal');}
 function addCalEv(){
   const name=document.getElementById('evName').value.trim();
   const date=document.getElementById('evDate').value;
@@ -16572,7 +16633,7 @@ async function fetchFF(silent,btnEl){
 // FXStreet/Trading-Economics-Fallbacks via ff_calendar.json) abrufen,
 // damit neu veröffentlichte Actual-Werte (z.B. GDP, CPI) sofort erscheinen.
 function autoFetchFF(){
-  fetchFF(true);
+  return fetchFF(true);
 }
 
 // Daten-Feeds nach js/data-feeds.js ausgekoppelt (docs/module-split.md).
@@ -28540,8 +28601,22 @@ async function cloudSyncNow(){
   }finally{_syncNowBusy=false;}
 }
 let _hiddenAt=0;
+// 926 (Nutzer 2026-12-17: "wenn ich dann nach mehr als 5 Minuten wieder auf die App drauf gehe, die App sich
+// sozusagen neu laedt"): nach > 5 min im Hintergrund frisch laden - ausser es steht eine ungespeicherte Eingabe
+// offen (Fenster mit Waechter geaendert oder ein Textfeld mit Fokus und Inhalt); dann bleibt es beim Abgleich.
+// Gespeichert ist zu diesem Zeitpunkt alles: beim Verstecken lief flushAndSave(), ein offener Push wird beim
+// Start nachgeholt (pendingLocal !== lastSynced). Geprueft von check/neuladen.js.
+const NEU_LADEN_NACH_MS=5*60*1000;
+function eingabeOffen(){
+  try{if(Object.keys(_guardBase).some(id=>modalIsDirty(id)))return true;}catch(e){}
+  const a=document.activeElement;
+  if(a&&(a.isContentEditable||((a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit|color)$/i.test(a.type)))&&String(a.value||'').trim())))return true;
+  return false;
+}
+function neuLadenFaellig(){return !!(_hiddenAt&&Date.now()-_hiddenAt>NEU_LADEN_NACH_MS&&!eingabeOffen());}
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden'){_hiddenAt=Date.now();return;}
+  if(neuLadenFaellig()){try{flushAndSave();}catch(e){}location.reload();return;}
   if(localStorage.getItem('fxpro_updated')!==_lsUpdatedSeen)adoptExternalState();
   // Cloud-Abgleich nur nach laengerer Abwesenheit (>30s) - kurze App-Wechsel
   // sollen nicht bei jedem Zurueckkommen einen Netz-Roundtrip ausloesen.
@@ -28552,6 +28627,7 @@ document.addEventListener('visibilitychange',()=>{
 // Einfrierens, waehrend localStorage/Cloud laengst weiter sind.
 window.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
+  if(neuLadenFaellig()){location.reload();return;}
   if(localStorage.getItem('fxpro_updated')!==_lsUpdatedSeen)adoptExternalState();
   cloudSyncNow();
 });
@@ -28797,7 +28873,8 @@ function applyScoreHistServerFeed(){
   // soll aber in keinem Fall mit dem eigentlichen Sync um dieselbe
   // Verbindung konkurrieren.
   purgeRezeptCloudRows();
-  autoFetchFF();
+  // 926: Start-Fenster erst nach dem ersten Abruf - vorher fehlen die frischen Actuals.
+  Promise.resolve(autoFetchFF()).catch(()=>{}).then(()=>calStartPruefen());
   bootFetchScoreFeeds();
   autoFetchPriceData();
   autoFetchNewsData();
@@ -29523,7 +29600,7 @@ Object.assign(window,{renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npReca
   seasBiasFor,retailBiasFor,abScoreZeile,applySeasRetailFeed,SEAS_IND_NAME,RETAIL_IND_NAME,
   SEAS_HIT_HOCH,SEAS_HIT_TIEF,SEAS_GRAU_PKT,RETAIL_AB,RETAIL_STIMME,retailAenderung,retailStimme,cotPunkte,cotRegelText,
   setAbChartRange,setAbChartRangeVal,AB_RANGES,AB_INVERS_KLASSEN,AB_INVERS_ARTEN,
-  assetMonthCalHtml,abCalShift,abCalPick,openAssetCal,closeAssetCal,renderAssetCalBody,setAbCalSicht,calpWocheMehr,calpMontag,calpDaten,calVergangen,abCalNachTag,abTagStr,AB_MONATE,AB_WOCHENTAGE,
+  assetMonthCalHtml,abCalShift,abCalPick,openAssetCal,closeAssetCal,calStartZu,calStartKalender,calStartPruefen,renderAssetCalBody,setAbCalSicht,calpWocheMehr,calpMontag,calpDaten,calVergangen,abCalNachTag,abTagStr,AB_MONATE,AB_WOCHENTAGE,
   openRecoverM,recoverNotiz,recoverAlle,notizenAusSicherungen,
   AI_GLYPH_FRAME,_gPunkte,_gSterne,AI_GLYPHS,AI_GLYPH_BOND_BADGE,AI_GLYPH_INDEX,assetGlyphHtml,aiDefsSvg,AI_FLAG_WHITE,WISCH_MS,wischFlaggeHtml,flaggenBandHtml,
   AI_FLAG_IDS,aiEnsureDefs,assetIconHtml,SK,DATA_BASE,FEED_TIMEOUT_MS,DATA_LIVE_OK,
