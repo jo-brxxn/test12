@@ -180,7 +180,7 @@ const PRUEFUNGEN = [
   // 926 (Nutzer 2026-12-17): Fenster blenden ein, Start-Fenster New releases, Neuladen nach 5 min im Hintergrund.
   { n: 'fensteranim', s: 20, d: 'Jedes Fenster (Dialog, Auswahl-Fenster) blendet beim Erscheinen ein, Klick darin startet es nicht neu', f: 'check/fensteranim.js', args: [], browser: true },
   { n: 'startkalender', s: 30, d: 'Start-Fenster New releases: nur bei neuem Release seit der Marke, Kalenderleiste mit Forex Factory sichtbar, Marke synchron', f: 'check/startkalender.js', args: [], browser: true },
-  { n: 'berichte', s: 25, d: 'Reports: jede Zeile belegt (Quelle mit URL oder ohneQuelle), bericht.mjs bricht ohne Quelle ab, laedt erst beim Oeffnen, direkt unter Dashboard, Wortmarke, 390 px', f: 'check/berichte.js', args: [], browser: true },
+  { n: 'berichte', s: 25, d: 'Reports: jede Zeile belegt (Quelle mit URL oder ohneQuelle), bericht.mjs bricht ohne Quelle ab, laedt erst beim Oeffnen, Tab hinter Calendar, Wortmarke, 390 px', f: 'check/berichte.js', args: [], browser: true },
   { n: 'neuladen', s: 20, d: 'Nach > 5 min im Hintergrund laedt die App neu, nicht nach 2 min und nicht bei offener Eingabe', f: 'check/neuladen.js', args: [], browser: true },
   { n: 'csskomm',   s: 1,   d: 'Kein CSS-Kommentar verschluckt Regeln', f: 'check/csskommentar.js', args: [], browser: false },
   { n: 'inlinest',  s: 1,   d: 'Kein Inline-style, der eine Zustandsregel aushebelt', f: 'check/inlinestyle.js', args: [], browser: false },

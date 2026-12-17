@@ -2106,7 +2106,9 @@ function symScoreCmp(sym){
 // 54 -> 55 (2026-12-15, Nutzer: "bei Euro das GDP wieder in den Score rein. Retail Sales bei Euro und GBP ebenfalls"):
 // EUR GDP Growth QoQ, EUR + GBP Retail Sales YoY zaehlen wieder (aus M28_NUR_ANZEIGE entfernt). MPC Vote Split bleibt
 // Anzeige, aufgeklappt mit Hinweis "display only, not in the score".
-const SCORE_MODEL_VERSION=55;
+// 55 -> 56 (2026-12-17, Nutzer: CHF "Employment und Wages" entfernen, wenn keine regelmaessigen Werte): beide Zeilen
+// hatten nur feste Startwerte (Juni/April 2026), zaehlten seit Monaten 0 (veraltet) - jetzt ganz raus (applicable:false).
+const SCORE_MODEL_VERSION=56;
 function SCORE_MODEL_TAG(){return SCORE_MODEL_VERSION+':'+scoreMode;}
 // Stammt ein scoreHist-Eintrag aus DIESER Rechnung? Eintraege ohne Tag sind
 // alt (der Tag kam erst 2026-08-08 dazu) und zaehlen daher als fremd.
