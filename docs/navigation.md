@@ -7,7 +7,9 @@ Layout-Bugs und Waechter-Erweiterungen. Für Schrift/Typo-Skala/generische
 UI-Bausteine siehe `docs/design-system.md`.
 
 ## Reports (seit 928, 2026-12-17)
-- **Tab `reports`** direkt unter Dashboard (Kürzel `r`), Seite `#pgReports`, Aufbau `renderBerichte()` in `js/berichte.js`.
+- **Tab `reports`** seit 932 direkt hinter Calendar (vorher unter Dashboard; Nutzer: *„weiter nach unten“*) (Kürzel `r`), Seite `#pgReports`, Aufbau `renderBerichte()` in `js/berichte.js`.
+- **Quellen (932):** nie zwischen den Zeilen — je Karte ein zugeklappter Fuß *Sources n* (`details.rep-qf`), doppelte URLs einmal.
+- **Watchlist (932):** Zeilen mit einem Watchlist-Asset (FX-Paar = beide Währungen, z. B. EUR/USD → EUR + USD; XAU/USD → GOLD) stehen in der Karte *On your watchlist* ganz oben, nicht mehr in ihrer Kategorie; Zentralbanken + Set-ups der Watchlist zuerst mit Marke *Watchlist*.
 - **Berichtsarten:** `daily` (Tagesbericht), `weekly` (Samstag Rückblick), `outlook` (Samstag Ausblick), `weekend` (Sonntag).
 - **Aufbau je Bericht (feste Reihenfolge):** Navy-Kopf mit Wortmarke + Ton (Risk-on/Risk-off/Mixed) → Key points → Key moves → FX strength → Day by day (nur Woche) → Kategorien FX · Metals & Energy · Indices · Stocks · Crypto (Akzentkante `--a-*`) → Releases → Next up/Next week → Watch.
 - **Daten:** `reports/index.json` + `reports/<id>.json`, nur beim Öffnen geladen. Gebaut mit `node tools/bericht.mjs reports/entwurf/<id>.json` — Zahlen, Termine, Quellen kommen aus den Dateien, nie aus dem Entwurfstext.

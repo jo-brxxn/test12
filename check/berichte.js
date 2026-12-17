@@ -4,7 +4,7 @@
 //   A) statisch: jeder Bericht in reports/index.json existiert, hat Pflichtfelder, jede Zeile hat eine Quelle mit URL
 //      oder sagt ausdruecklich ohneQuelle; jede Bewegung ist eine Zahl (kommt aus price_data, nicht aus dem Text)
 //   B) tools/bericht.mjs bricht bei einer unbekannten Quelle ab (kein Bericht ohne Beleg)
-//   C) App: Reports steht in der Leiste direkt unter Dashboard; vor dem Oeffnen wird KEINE Datei aus reports/ geladen;
+//   C) App: Reports steht in der Leiste direkt hinter Calendar (932, vorher unter Dashboard); vor dem Oeffnen wird KEINE Datei aus reports/ geladen;
 //      nach dem Oeffnen Kopf mit Wortmarke FX Analyst Pro, so viele Zeilen wie im neuesten Bericht, keine JS-Fehler,
 //      bei 390 px kein seitliches Scrollen
 //   node check/berichte.js [--gegenprobe]  (Gegenprobe: Zeile ohne Quelle in A, unbekannte Quelle muss in B abbrechen,
@@ -83,12 +83,26 @@ if (idx) {
     await p.waitForTimeout(2500);
     if (geladen.length) fail(`C LAZY ${w}`, `vor dem Oeffnen geladen: ${geladen.length} Datei(en) aus reports/`);
     const leiste = await p.evaluate(() => [...document.querySelectorAll('#navSidebar > .np, #navSidebar > .np-stack')].map(x => x.dataset.tab || x.dataset.stack));
-    if (leiste.indexOf('reports') !== leiste.indexOf('dash') + 1) fail(`C LEISTE ${w}`, `Reports nicht direkt unter Dashboard: ${leiste.join(',')}`);
+    if (leiste.indexOf('reports') !== leiste.indexOf('cal') + 1) fail(`C LEISTE ${w}`, `Reports nicht direkt hinter Calendar: ${leiste.join(',')}`);
+    // 932: EUR/USD auf die Watchlist (nur in diesem Test-Profil) - EUR- und USD-Zeilen muessen nach oben
+    await p.evaluate(() => { try { setWatched('EUR/USD', true); } catch (e) { } });
     await p.evaluate(() => { document.querySelectorAll('.modal-bg').forEach(m => { m.style.display = 'none'; }); showTab('reports'); });
     await p.waitForFunction(() => document.querySelector('#repLeser .rep-hero'), null, { timeout: 15000 }).catch(() => {});
+    // 932: Quellen nur im zugeklappten Fuss je Karte; Watchlist-Zeilen in "On your watchlist" (nicht doppelt)
     const r = await p.evaluate(() => ({ logo: !!document.querySelector('.rep-hero .logo-fx'), zeilen: document.querySelectorAll('#repLeser .rep-z').length,
+      qFrei: [...document.querySelectorAll('#repLeser .rep-q')].filter(q => !q.closest('details.rep-qf')).length,
+      qOffen: [...document.querySelectorAll('#repLeser details.rep-qf')].filter(d => d.open).length, qFuss: document.querySelectorAll('#repLeser details.rep-qf').length,
+      wl: (() => { const w = new Set(); try { watchlistPairs().forEach(x => watchInvolvedAssets(x.name).forEach(a => w.add(a))); } catch (e) { } return [...w]; })(),
+      wlZ: [...document.querySelectorAll('#repLeser .rep-wlk .rep-z')].map(z => [...z.querySelectorAll('.rep-chip-n')].map(c => c.textContent)),
+      fremd: [...document.querySelectorAll('#repLeser .rep-kat .rep-z')].map(z => [...z.querySelectorAll('.rep-chip-n')].map(c => c.textContent)),
       sw: document.documentElement.scrollWidth, vw: innerWidth }));
     if (!r.logo) fail(`C LOGO ${w}`, 'Kopf ohne Wortmarke FX Analyst Pro');
+    if (r.qFrei) fail(`C QUELLEN ${w}`, `${r.qFrei} Quellenliste(n) ausserhalb des Karten-Fusses`);
+    if (r.qOffen || !r.qFuss) fail(`C QUELLEN ${w}`, `Fuss: ${r.qFuss} Karten, ${r.qOffen} aufgeklappt (erwartet zu)`);
+    if (r.wlZ.some(z => !z.some(a => r.wl.includes(a)))) fail(`C WATCHLIST ${w}`, 'Zeile ohne Watchlist-Asset in "On your watchlist"');
+    if (!r.wl.includes('EUR')) fail(`C WATCHLIST ${w}`, 'Test-Watchlist EUR/USD nicht gesetzt: ' + r.wl.join(','));
+    if (r.fremd.some(z => z.some(a => r.wl.includes(a)))) fail(`C WATCHLIST ${w}`, 'Watchlist-Zeile steht noch in ihrer Kategorie-Karte');
+    if (r.wl.length && neuester && neuester.abschnitte.some(a => a.zeilen.some(z => z.a.some(x => r.wl.includes(x.a)))) && !r.wlZ.length) fail(`C WATCHLIST ${w}`, 'Karte "On your watchlist" fehlt');
     const soll = neuester ? neuester.abschnitte.reduce((s, a) => s + a.zeilen.length, 0) : -1;
     if (r.zeilen !== soll) fail(`C ZEILEN ${w}`, `${r.zeilen} gezeigt, ${soll} im neuesten Bericht`);
     if (r.sw > r.vw + 1) fail(`C BREITE ${w}`, `seitliches Scrollen: ${r.sw} > ${r.vw}`);

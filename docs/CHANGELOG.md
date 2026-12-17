@@ -24761,3 +24761,10 @@ Ebenen *„Grob … Detailliert … Mittel, ungefähr alle 4 Tage … in den Cha
 - Gruppen-Marker: Feld `g` + `a` als Objekt → in jeder Mitglieds-Datei mit eigener Richtung; im Paar-Chart einmal.
 - Wächter `check/markerebenen.js` (Gegenprobe rot), `check/chartmarker.js` liest jetzt `markers/` und prüft je Asset die
   Ebene mit den meisten Markern.
+
+### 2026-12-17 — Reports: Leiste, Quellen-Fuß, Watchlist oben (932)
+Nutzer: *„verschiebe die Kategorie Reports weiter nach unten“* → hinter Calendar (Wahl Claude: Berichte gehören zu Kalender/News).
+*„die Quellen … unten in die Leiste der Karte, und dann kann man diese ausklappen“* → `quellenFuss()` je Karte.
+*„wenn ich bestimmte Assets auf der Watchlist habe … müssen die Nachrichten … weiter oben ein bisschen separiert stehen“* →
+Karte *On your watchlist* (`H.watchIds()` = `watchlistPairs()` → `watchInvolvedAssets`). Wächter `check/berichte.js` C:
+Leiste hinter Calendar, keine Quellen außerhalb des Fußes, Fuß zu, Watchlist-Zeilen nur oben (Test-Watchlist EUR/USD).

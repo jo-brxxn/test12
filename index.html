@@ -2380,6 +2380,19 @@ body.compact-view .rub-summary{display:block}
 .rep-q a{color:var(--t2);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
 .rep-q a span{font-weight:800;color:var(--accent);margin-right:6px}
 @media (hover:hover){.rep-q a:hover{color:var(--t0);text-decoration:underline}}
+/* 932: Quellen je Karte unten, zugeklappt; Watchlist-Karte + Marke */
+.rep-qf{margin-top:4px;border-top:1px solid var(--bd);padding-top:8px}
+.rep-qf>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
+.rep-qf>summary::-webkit-details-marker{display:none}
+.rep-qf>summary::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.rep-qf[open]>summary::before{transform:rotate(45deg)}
+.rep-qf>summary b{font-weight:800;color:var(--t1)}
+.rep-qf .rep-q{border-top:0;padding-top:4px}
+.rep-oq{font-size:var(--fs-xs);color:var(--t2)}
+.rep-wl{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:800 var(--fs-xs)/1 var(--ff-text)}
+.rep-wlk{border-top:2px solid var(--accent)}
+.rep-z-kat{align-self:flex-start;font:800 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.05em;color:var(--kc)}
+.rep-zb-b.wl,.rep-su-b.wl{border-color:color-mix(in srgb,var(--accent) 45%,var(--bd))}
 .rep-tage{display:flex;flex-direction:column}
 .rep-tag{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--bd)}
 .rep-tag:first-child{border-top:0;padding-top:0}
@@ -9257,11 +9270,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-931 - Chart-Marker: Ebenen Coarse/Medium/Detail, eine Datei je Asset (markers/), erst beim Oeffnen geladen; Gruppen-Marker"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-932 - Reports: Tab hinter Calendar, Quellen je Karte ausklappbar, Watchlist-Nachrichten oben"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-931</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-932</span>
     </span>
   </div>
   <div class="hdr-r">

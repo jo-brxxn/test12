@@ -27368,8 +27368,9 @@ const PAGE_IDS={notiz:'pgNotiz',charts:'pgCharts',regime:'pgRegime',news:'pgNews
 // 2026-12-03 (Nutzer): "Pack die Kategorien Gameplan und Economy in Insights" + neue Kategorie Notes ('notiz', Schluessel
 // 'notes' gehoert seit 755 dem Papierkorb) direkt nach dem Journal.
 // 'gameplan' (890): steht nicht mehr in der Leiste - Gameplan wohnt in Notes (Umschalter Market map | Gameplan).
-// 'reports' (928, Nutzer 2026-12-17: "neue Kategorie Reports ... schnell oeffnen") direkt unter dem Dashboard.
-const TAB_ORDER=['dash','reports','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','econ','journal','notiz','cal','chk'];
+// 'reports' (928, Nutzer 2026-12-17: "neue Kategorie Reports ... schnell oeffnen"), seit 932 hinter Calendar.
+// 932 (Nutzer 2026-12-17: "verschiebe die Kategorie Reports weiter nach unten"): hinter Calendar
+const TAB_ORDER=['dash','fx','mx','trends','cot','sent','seas','data','rate','news','carry','pairs','watch','econ','journal','notiz','cal','reports','chk'];
 const TABS={
   dash:{label:'Dashboard',tab:'dash'},
   // Label 2026-08-03 von 'FX' auf 'Assets' umbenannt (Nutzer-Wunsch, per Foto):
@@ -28708,7 +28709,7 @@ document.addEventListener('visibilitychange',()=>{
 try{sprungtestStart();}catch(e){}
 // Notes-Ordner (813).
 try{risikoHelfer({DATA_BASE,FEED_TIMEOUT_MS,BC,escH,achsenTicks,fmtDayHdr,chartHoverWrap,chartAchsenHtml,chartPunkteHtml,attachChartHovers});}catch(e){}
-try{berHelfer({DATA_BASE,FEED_TIMEOUT_MS,escH,escJH,abInfoBtn,curPage:()=>curPage});}catch(e){}
+try{berHelfer({DATA_BASE,FEED_TIMEOUT_MS,escH,escJH,abInfoBtn,watchIds:()=>{const w=new Set();try{watchlistPairs().forEach(p=>watchInvolvedAssets(p.name).forEach(x=>w.add(x)));}catch(e){}return w;},curPage:()=>curPage});}catch(e){}
 try{chkHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,curPage:()=>curPage});}catch(e){}
 try{themenHelfer({pushU,save,escH,escJH,icn,openM,closeM,guardArm,trashAblegen,abInfoBtn,BC,syms:()=>syms,curPage:()=>curPage});}catch(e){}
 try{mmHelfer({pushU,save,escH,icn,openM,closeM,guardArm,trashAblegen,fmtDayShort,countdownHtml,daysUntil,getSymEventsAll,evtImpact,syms:()=>syms,curPage:()=>curPage});}catch(e){}
