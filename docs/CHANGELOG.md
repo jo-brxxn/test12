@@ -24811,3 +24811,4 @@ Nutzer: *„einen neuen Stapel … Stocks … deutlich mehr Aktien … oben erst
 - **Nebenbei (Fehlerklasse Flex-Text):** „No daily series … Try**MAX**—“ ohne Leerzeichen — `.ab-nodata` ist `display:flex`, Text und `<b>` wurden einzelne Flex-Elemente. Text jetzt in einem `<span>`; ohne jede Reihe (neues Asset) ehrlicher Hinweis „arrive with the next hourly data update“ statt „Try MAX“.
 - **Marker-Wächter:** `check/chartmarker.js` D misst seit 935 gegen die Kerzenzone (`root.__gcZone`) statt den Flächenrand (seit 902 liegen die Bänder in der Fläche → 458 Fehlalarme). Gegenprobe verschiebt die Bänder 140 px in die Kerzen.
 
+- **TSMC-Kennzahlen (Sonde 936):** Yahoo liefert für das ADR P/S **0.37** (USD-Marktwert ÷ TWD-Umsatz). `tools/aktien.mjs`: weicht `financialCurrency` von der Kurswährung ab, fallen P/S, P/B, EV/EBITDA weg (leer statt falsch); P/E (je Aktie in USD) und Verhältnisse innerhalb des Abschlusses bleiben. SEC: TSMC ohne us-gaap → 3J-Schnitt leer.

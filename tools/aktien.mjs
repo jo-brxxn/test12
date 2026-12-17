@@ -52,11 +52,16 @@ async function yahooStand(t,Y){
   const sd=q.summaryDetail||{},ks=q.defaultKeyStatistics||{},fd=q.financialData||{},ap=q.assetProfile||{};
   const rt=((q.recommendationTrend||{}).trend||[]).find(x=>x.period==='0m')||null;
   const ne=(((q.calendarEvents||{}).earnings||{}).earningsDate||[]).map(x=>x&&x.fmt).filter(Boolean);
-  return{
+  // 936: ADRs (TSMC) - Kurs/Marktwert in USD, Abschluss in TWD. Yahoo teilt dann USD-Marktwert durch TWD-Umsatz
+  // (gemessen auf dem Runner 2026-12-17: TSM P/S 0.37 statt ~12). Kennzahlen, die Kurs und Abschluss MISCHEN,
+  // fallen weg (Regel 4: lieber leer als falsch). Verhaeltnisse innerhalb des Abschlusses (Margen, D/E,
+  // Nettoschulden/EBITDA) und je Aktie in Kurswaehrung (P/E) bleiben.
+  const fw=fd.financialCurrency||null,kw=sd.currency||null,gemischt=!!(fw&&kw&&fw!==kw);
+  return{waehrungAbschluss:fw,
     sector:ap.sector||null,industry:ap.industry||null,mitarbeiter:raw(ap.fullTimeEmployees),
     kurs:raw(fd.currentPrice),mcap:raw(sd.marketCap),
     fpe:r2(raw(sd.forwardPE)??raw(ks.forwardPE)),tpe:r2(raw(sd.trailingPE)),peg:r2(raw(ks.pegRatio)),
-    ps:r2(raw(sd.priceToSalesTrailing12Months)),pb:r2(raw(ks.priceToBook)),evEbitda:r2(raw(ks.enterpriseToEbitda)),
+    ps:gemischt?null:r2(raw(sd.priceToSalesTrailing12Months)),pb:gemischt?null:r2(raw(ks.priceToBook)),evEbitda:gemischt?null:r2(raw(ks.enterpriseToEbitda)),
     revG:pct(raw(fd.revenueGrowth)),epsG:pct(raw(fd.earningsGrowth)),
     gm:pct(raw(fd.grossMargins)),om:pct(raw(fd.operatingMargins)),nm:pct(raw(fd.profitMargins)),
     roe:pct(raw(fd.returnOnEquity)),de:raw(fd.debtToEquity)!=null?r2(raw(fd.debtToEquity)/100):null,
