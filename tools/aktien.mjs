@@ -20,7 +20,12 @@ const SEC_UA='FXAnalystPro research tool';   // ohne persoenliche Angaben (Daten
 // 2026-11-13 (Nutzer: "alle großen Aktien ... wie diese big 7 ... und auch corewieve"):
 // die "Magnificent 7" + Broadcom, Oracle, AMD, Intel, Palantir, CoreWeave.
 export const AKTIEN={AAPL:{cik:320193},MSFT:{cik:789019},GOOGL:{cik:1652044},AMZN:{cik:1018724},NVDA:{cik:1045810},META:{cik:1326801},TSLA:{cik:1318605},
-  AVGO:{cik:1730168},ORCL:{cik:1341439},AMD:{cik:2488},INTC:{cik:50863},PLTR:{cik:1321655},CRWV:{cik:1769628}};
+  AVGO:{cik:1730168},ORCL:{cik:1341439},AMD:{cik:2488},INTC:{cik:50863},PLTR:{cik:1321655},CRWV:{cik:1769628},
+  // 2026-12-17 (Nutzer: "Chip-Hersteller ... Financials, also Banken ... Raumindustrie"): Micron, TSMC (ADR, meldet
+  // nach IFRS per 20-F -> keine us-gaap-Quartale, SEC-Teil bleibt leer statt geschaetzt), vier US-Grossbanken,
+  // vier Raumfahrtwerte. CIK = Rueckfall, massgeblich ist die SEC-Tickerliste.
+  MU:{cik:723125},TSM:{cik:1046179},JPM:{cik:19617},BAC:{cik:70858},GS:{cik:886982},MS:{cik:895421},
+  RKLB:{cik:1819994},ASTS:{cik:1780312},LUNR:{cik:1844452},PL:{cik:1836935}};
 const PRUEFEN=process.argv.includes('--pruefen');
 const TAG=864e5;
 const warte=ms=>new Promise(r=>setTimeout(r,ms));
@@ -121,7 +126,7 @@ async function secQuartale(cik){
   const d=await holeJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10,'0')}.json`,{'User-Agent':SEC_UA,Accept:'application/json'});
   const g=d&&d.facts&&d.facts['us-gaap'];if(!g)return null;
   const dei=(d.facts.dei)||{};
-  const umsatz=quartale(factEintraege(g,['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet'],'USD'));
+  const umsatz=quartale(factEintraege(g,['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','RevenuesNetOfInterestExpense','SalesRevenueNet'],'USD'));
   const gewinn=quartale(factEintraege(g,['NetIncomeLoss'],'USD'));
   const ocf=quartale(factEintraege(g,['NetCashProvidedByUsedInOperatingActivities'],'USD'));
   const capex=quartale(factEintraege(g,['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets'],'USD'));

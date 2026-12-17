@@ -12,6 +12,7 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 //      + kein Strich laeuft unter/durch einen fremden Kasten; alles auch bei 390 px (zur Not Kasten -> Punkt)
 //   E) Tipp auf einen Kasten = Notizfenster (888: Variante 4 fest)
 //   D seit 888: Kaesten in Baendern ueber/unter der Flaeche (nie im Chart), Nummern-Kreise nicht auf Kerzen/aufeinander
+//   D seit 935: Baender liegen seit 902 IN der Flaeche - Kasten darf nicht in die Kerzenzone (root.__gcZone) ragen
 //   F) EMA 1D / 4H im Chart-Kopf schalten den gesyncten Zustand abTrendLinien
 //   G) 854 PHASEN (Nutzer 2026-12-05: "Wenn an manchen Tagen immer noch der Faktor den Preis bewegt ...
 //      nicht noch einen Marker ... sondern ebenfalls so kennzeichnest"): jeder Eintrag mit bis steht als EINE
@@ -49,7 +50,10 @@ const EBENE={};{const z={};CE.forEach(e=>{z[e.a]=z[e.a]||{};z[e.a][e.st]=(z[e.a]
     const d=await p.evaluate(()=>{const fl=document.querySelector('#pgCharts .gc-flaeche'),cv=fl.querySelector('canvas'),cx=cv.getContext('2d'),dpr=cv.width/cv.getBoundingClientRect().width,fr=fl.getBoundingClientRect();
       // 888: Kaesten (Text) stehen in Baendern AUSSERHALB der Flaeche - oben ueber, unten unter dem Chart
       const vb=[...document.querySelectorAll('#pgCharts .gc-vb')],aussen=[];
-      vb.forEach(b=>{const r=b.getBoundingClientRect();if(fl.contains(b)||(r.bottom>fr.top+1&&r.top<fr.bottom-1))aussen.push(b.textContent.slice(0,30));});
+      // 935: seit 902 liegen die Baender IN der Flaeche (oben/unten), die Kerzen dazwischen - Massstab ist die Kerzenzone
+      // root.__gcZone {o,u} (px ab Flaeche oben), nicht mehr der Flaechenrand
+      const zr=fl.closest('[data-gc]'),z=zr&&zr.__gcZone;
+      vb.forEach(b=>{const r=b.getBoundingClientRect();const inZone=z?(r.bottom>fr.top+z.o+1&&r.top<fr.top+z.u-1):(fl.contains(b)||(r.bottom>fr.top+1&&r.top<fr.bottom-1));if(inZone)aussen.push(b.textContent.slice(0,30));});
       // Nummern-Kreise in der Flaeche: nicht auf Kerzen, nicht aufeinander
       const pins=[...fl.querySelectorAll('.gc-vpin')],kerze=[];
       pins.forEach(b=>{const r=b.getBoundingClientRect(),x0=Math.max(0,Math.round((r.left-fr.left)*dpr)),y0=Math.max(0,Math.round((r.top-fr.top)*dpr)),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w<4||h<4||x0+w>cv.width||y0+h>cv.height)return;
@@ -74,7 +78,7 @@ const EBENE={};{const z={};CE.forEach(e=>{z[e.a]=z[e.a]||{};z[e.a][e.st]=(z[e.a]
     d.phS.forEach(x=>F.push(`G ${c} ${r} ${vw}px: ${x}`));
     if(r==='3M'&&vw===1180&&CE.some(e=>e.a===c&&e.bis&&e.st===EBENE[c])&&!d.ph)F.push(`G ${c}: Phase ohne Klammer im Chart`);
     if(!d.n)F.push(`D ${c} ${r} ${vw}px: keine Marker im Chart`);
-    d.aussen.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Kasten steht im Chart statt darueber/darunter: ${k}`));
+    d.aussen.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Kasten steht in der Kerzenzone statt im Band oben/unten: ${k}`));
     d.kerze.forEach(k=>F.push(`D ${c} ${r} ${vw}px: Nummer auf Kerzen: ${k}`));
     if(d.ue.length)F.push(`D ${c} ${r} ${vw}px: Kaesten ueberlappen ${d.ue.join(',')}`);
     d.strich.forEach(x=>F.push(`D ${c} ${r} ${vw}px: Strich ${x}`));

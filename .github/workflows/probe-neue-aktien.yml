@@ -1,0 +1,16 @@
+# Neue Aktien (2026-12-17): Micron, TSMC, JPMorgan, Bank of America, Goldman Sachs, Morgan Stanley,
+# Rocket Lab, AST SpaceMobile, Intuitive Machines, Planet Labs - welche Quellen liefern was? Schreibt NICHTS.
+name: Probe new stock sources
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kurse (TradingView, Yahoo)
+        run: node tools/neue-aktien-sonde.mjs || true
+      - name: Kennzahlen (tools/aktien.mjs im Pruefmodus, schreibt nichts)
+        run: node tools/aktien.mjs --pruefen || true
