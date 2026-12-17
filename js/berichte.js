@@ -77,6 +77,9 @@ const INFO = {
   'Next up': ['<b>What comes next</b> | events that can extend or break the moves above'],
   'Next week': ['<b>What comes next week</b> | events that can extend or break the moves above'],
   'Watch': ['<b>Open questions</b> | what decides whether the move continues'],
+  'Central banks': ['<b>Priced</b> | what the market expected before the decision', '<b>What was said</b> | statement, projections, dots, press conference', '<b>Market</b> | repricing of rates and the currency', '<b>Read-through</b> | what it means for the currency', 'Badge = reading for the currency: <b>Hawkish</b> supportive, <b>Dovish</b> negative'],
+  'Analysis': ['<b>Own analysis</b> | links the day\'s data, decisions and price action', 'Colour = direction of the conclusion', 'Each point with its sources'],
+  'Trade setups': ['<b>Ideas, not signals</b> | thesis, trigger, confirmation, invalidation', '<b>Levels</b> | computed from closing prices up to the report date (10/20/60-day range)', 'No setup without an invalidation level'],
 };
 const INFO_KAT = ['<b>One card per asset category</b> | the line title says why it moved', 'Chips = move of each asset (FX vs basket, others close to close)', '<b>Sources</b> | headline + outlet, opens the article', '<i>No dedicated headline</i> = moved with its group'];
 const karte = (titel, inhalt, extra = '', stil = '', info = null) => `<div class="ab-tile rep-karte${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><div class="ab-tile-hd"><span class="ab-tile-t">${titel}</span>${H.abInfoBtn ? H.abInfoBtn(String(titel).split('<span')[0].trim(), info || INFO[titel] || INFO_KAT) : ''}</div>${inhalt}</div>`;
@@ -127,6 +130,17 @@ function leserHtml(id) {
   const max = Math.max(0.01, ...(r.staerke || []).map(x => Math.abs(x.m)));
   const st = (r.staerke || []).length ? karte('FX strength', `<div class="rep-st">${r.staerke.map(x => `<div class="rep-st-z"><span class="rep-st-c">${esc(x.a)}</span><span class="rep-st-bahn"><i class="${bias(x.m)}" style="width:${(Math.abs(x.m) / max * 50).toFixed(1)}%;${x.m >= 0 ? 'left:50%' : 'right:50%'}"></i></span><b class="${bias(x.m)}">${zahl(x.m, 'basket')}</b></div>`).join('')}</div><div class="rep-fuss"><i>vs basket of 8 majors</i></div>`) : '';
   const tage = (r.tage || []).length ? karte('Day by day', `<div class="rep-tage">${r.tage.map(d => `<div class="rep-tag"><div class="rep-tag-d">${dat(d.d, true)}</div><div class="rep-tag-i"><b>${md(d.t)}</b>${(d.p || []).length ? `<ul class="rep-p">${d.p.map(p => `<li>${md(p)}</li>`).join('')}</ul>` : ''}<div class="rep-chips">${(d.a || []).map(chip).join('')}</div>${quellen(d.q)}</div></div>`).join('')}</div>`, 'rep-voll') : '';
+  const LES = { hawkish: ['Hawkish', 'bull'], dovish: ['Dovish', 'bear'], 'in line': ['In line', 'neutral'] };
+  const liste = (k, arr) => (arr || []).length ? `<div class="rep-zb-z"><span class="rep-zb-k">${k}</span><ul class="rep-p">${arr.map(p => `<li>${md(p)}</li>`).join('')}</ul></div>` : '';
+  const zb = (r.zentralbanken || []).length ? karte('Central banks', `<div class="rep-zb">${r.zentralbanken.map(z => { const l = LES[z.lesart] || LES['in line'];
+    return `<div class="rep-zb-b"><div class="rep-zb-kopf"><span class="rep-zb-ccy">${esc(z.ccy)}</span><b>${esc(z.bank)}</b>${z.tag ? `<span class="rep-zb-tag">${esc(z.tag)}</span>` : ''}<span class="rep-ton ${l[1]}">${l[0]}</span></div>
+      <div class="rep-zb-ent">${md(z.entscheid)}</div>${liste('Priced', z.erwartet)}${liste('What was said', z.gesagt)}${liste('Market', z.markt)}${liste('Read-through', z.folge)}${quellen(z.q)}</div>`; }).join('')}</div>`, 'rep-voll') : '';
+  const ana = (r.analyse || []).length ? karte('Analysis', `<div class="rep-ana">${r.analyse.map(x => `<div class="rep-ana-p ${esc(x.b)}"><b class="rep-ana-t">${md(x.titel)}</b><ul class="rep-p">${x.p.map(p => `<li>${md(p)}</li>`).join('')}</ul>${quellen(x.q)}</div>`).join('')}</div>`, 'rep-voll') : '';
+  const nvz = (k, v) => v == null ? '' : `<span><i>${k}</i><b>${esc(v)}</b></span>`;
+  const setups = (r.setups || []).length ? karte('Trade setups', `<div class="rep-su">${r.setups.map(x => { const n = x.niveau || {}, b = x.richtung === 'long' ? 'bull' : 'bear';
+    return `<div class="rep-su-b ${b}"><div class="rep-su-kopf"><b class="rep-su-paar">${esc(x.paar)}</b><span class="rep-ton ${b}">${x.richtung === 'long' ? 'Long' : 'Short'}</span><span class="rep-su-t">${md(x.titel)}</span></div>
+      <div class="rep-su-nv">${nvz('Last', n.last)}${nvz('10d', n.l10 != null ? n.l10 + ' – ' + n.h10 : null)}${nvz('20d', n.l20 != null ? n.l20 + ' – ' + n.h20 : null)}${nvz('60d', n.l60 != null ? n.l60 + ' – ' + n.h60 : null)}</div>
+      ${liste('Thesis', x.these)}${liste('Trigger', x.trigger)}${liste('Confirmation', x.bestaetigung)}${liste('Invalidation', x.ungueltig)}${liste('Events', x.termine)}${quellen(x.q)}</div>`; }).join('')}</div><div class="rep-fuss"><i>Ideas, not signals · levels on closing basis up to ${esc(dat(r.bis))}</i></div>`, 'rep-voll') : '';
   const abschnitte = (r.abschnitte || []).map(ab => karte(`${esc(ab.titel)}${ab.kurz ? `<span class="rep-kurz">${md(ab.kurz)}</span>` : ''}`,
     `<div class="rep-zeilen">${ab.zeilen.map(z => `<div class="rep-z">
       <div class="rep-z-kopf"><span class="rep-z-t ${esc(z.b)}">${md(z.t)}</span><span class="rep-chips">${z.a.map(chip).join('')}</span></div>
@@ -136,7 +150,7 @@ function leserHtml(id) {
   const termine = (r.termine || []).length ? karte('Releases', `<div class="rep-tab-wrap"><table class="rep-tab"><thead><tr><th>Time</th><th>Ccy</th><th>Event</th><th>Actual</th><th>Fcst</th><th>Prev</th></tr></thead><tbody>${r.termine.map(e => `<tr><td>${esc(zeitLokal(e.zeit))}</td><td><b>${esc(e.ccy)}</b></td><td>${esc(e.name)}${e.note ? `<i> · ${esc(e.note)}</i>` : ''}</td><td class="rep-akt ${esc(e.b || 'neutral')}">${esc(e.a)}</td><td>${esc(e.f || '—')}</td><td>${esc(e.p || '—')}</td></tr>`).join('')}</tbody></table></div>`, 'rep-voll') : '';
   const weiter = (r.weiter || []).length ? karte(r.typ === 'daily' ? 'Next up' : 'Next week', `<div class="rep-weiter">${r.weiter.map(w => `<div class="rep-w"><b>${esc(w.ccy)}</b><span>${md(w.t)}</span>${w.note ? `<i>${md(w.note)}</i>` : ''}</div>`).join('')}</div>`) : '';
   const beob = (r.beobachten || []).length ? karte('Watch', `<ul class="rep-punkte">${r.beobachten.map(p => `<li>${md(p)}</li>`).join('')}</ul>`) : '';
-  return `${hero}<div class="rep-raster">${punkte}${kz}${st}${tage}${abschnitte}${termine}${weiter}${beob}</div>`;
+  return `${hero}<div class="rep-raster">${punkte}${kz}${st}${zb}${ana}${setups}${tage}${abschnitte}${termine}${weiter}${beob}</div>`;
 }
 
 // ── Bedienung (window-Bruecke in js/main.js) ────────────────────────────────

@@ -44,7 +44,28 @@ const tagBewegung = (a, d) => { const v = vortag(a, d); if (!v) return { m: null
 const N1 = LESEN('news_archiv.json'), N2 = LESEN('news_data.json');
 const NEWS = [].concat(Array.isArray(N1.headlines) ? N1.headlines : Object.values(N1.headlines || {}), N2.items || N2.headlines || N2);
 const fehlt = [];
-const quelle = t => { const x = NEWS.find(n => n.t.startsWith(t)); if (!x) { fehlt.push(t); return null; } return { t: x.t, s: x.s, d: String(x.d).slice(0, 10), u: x.u }; };
+// Quelle = Titel-Anfang einer Feed-Schlagzeile ODER (seit 930) ein Web-Beleg {t,s,u,d} aus der Recherche - immer mit URL + Datum
+const quelle = t => {
+  if (t && typeof t === 'object') { if (!/^https?:\/\//.test(t.u || '') || !t.t || !t.s || !/^\d{4}-\d{2}-\d{2}$/.test(t.d || '')) { fehlt.push('Web-Quelle unvollstaendig: ' + JSON.stringify(t)); return null; } return { t: t.t, s: t.s, d: t.d, u: t.u, web: true }; }
+  const x = NEWS.find(n => n.t.startsWith(t)); if (!x) { fehlt.push(t); return null; } return { t: x.t, s: x.s, d: String(x.d).slice(0, 10), u: x.u }; };
+// Niveaus fuer Setups (930): Kurs in Marktnotierung, Kreuzkurse aus den USD-Reihen, Schlusskurs-Basis bis E.bis
+const usdWert = k => { const m = new Map(); for (const z of P[k].series) m.set(z[0], P[k].invert ? 1 / z[1] : z[1]); return m; };
+function kursReihe(spec) {
+  if (!spec.includes('/')) { if (!P[spec]) return null; return new Map(P[spec].series.map(z => [z[0], z[1]])); }
+  const [b, q] = spec.split('/'); if ((b !== 'USD' && !P[b]) || (q !== 'USD' && !P[q])) return null;
+  const B = b === 'USD' ? null : usdWert(b), Q = q === 'USD' ? null : usdWert(q), m = new Map();
+  for (const d of (B || Q).keys()) { const vb = B ? B.get(d) : 1, vq = Q ? Q.get(d) : 1; if (vb && vq) m.set(d, vb / vq); }
+  return m;
+}
+const stellen = x => x >= 1000 ? 0 : x >= 100 ? 2 : x >= 10 ? 3 : x >= 2 ? 4 : 5;
+function niveaus(spec) {
+  const m = kursReihe(spec); if (!m) { fehlt.push('Kursreihe fehlt: ' + spec); return null; }
+  const d = [...m.keys()].filter(x => x <= E.bis).sort(), v = d.map(x => m.get(x)), n = v.length; if (n < 61) { fehlt.push('Kursreihe zu kurz: ' + spec); return null; }
+  const st = stellen(v[n - 1]), f = x => +x.toFixed(st), w = k => v.slice(-k), pc = k => +((v[n - 1] / v[n - 1 - k] - 1) * 100).toFixed(2);
+  return { stand: d[n - 1], last: f(v[n - 1]), d1: pc(1), d5: pc(5), d20: pc(20), l10: f(Math.min(...w(10))), h10: f(Math.max(...w(10))), l20: f(Math.min(...w(20))), h20: f(Math.max(...w(20))), l60: f(Math.min(...w(60))), h60: f(Math.max(...w(60))) };
+}
+// {h20} {l10} {last} ... im Setup-Text -> gerechneter Wert (kein getipptes Niveau)
+const fuell = (t, nv) => String(t).replace(/\{(last|h10|l10|h20|l20|h60|l60)\}/g, (a, k) => { if (!nv || nv[k] == null) { fehlt.push('Platzhalter ' + a); return a; } return String(nv[k]); });
 // Termine: Waehrung + Name (+ optional Tag) -> Werte
 const KAL = (() => { const out = []; try { LESEN('ff_calendar.json').forEach(e => out.push({ t: e.date, c: e.country, n: e.title, a: e.actual, f: e.forecast, p: e.previous })); } catch (e) {}
   for (const j of new Set([E.von.slice(0, 4), E.bis.slice(0, 4)])) { try { LESEN(`cal_hist/${j}.json`).ev.forEach(z => out.push({ t: z[0], c: z[1], n: z[2], a: z[4], f: z[5], p: z[6] })); } catch (e) {} }
@@ -70,11 +91,19 @@ const out = {
       return { a: as.map(a => ({ a, name: NAME[a] || a, ...bewegung(a) })), b: z.b, t: z.t, p: z.p || [], q: (z.q || []).map(quelle).filter(Boolean), ohneQuelle: !!z.ohneQuelle };
     }),
   })),
+  zentralbanken: (E.zentralbanken || []).map(z => ({ bank: z.bank, ccy: z.ccy, tag: z.tag || '', entscheid: z.entscheid, lesart: z.lesart || 'in line',
+    erwartet: z.erwartet || [], gesagt: z.gesagt || [], markt: z.markt || [], folge: z.folge || [], q: (z.q || []).map(quelle).filter(Boolean) })),
+  analyse: (E.analyse || []).map(x => ({ titel: x.titel, b: x.b || 'neutral', p: x.p || [], q: (x.q || []).map(quelle).filter(Boolean) })),
+  setups: (E.setups || []).map(x => { const nv = niveaus(x.paar); const f = arr => (arr || []).map(t => fuell(t, nv));
+    return { paar: x.paar, richtung: x.richtung, titel: x.titel, niveau: nv, these: f(x.these), trigger: f(x.trigger), bestaetigung: f(x.bestaetigung), ungueltig: f(x.ungueltig), termine: f(x.termine), q: (x.q || []).map(quelle).filter(Boolean) }; }),
   termine: (E.termine || []).map(termin).filter(Boolean),
   weiter: E.weiter || [], beobachten: E.beobachten || [],
 };
 // Jede Zeile braucht einen Beleg - ausser sie sagt ausdruecklich, dass es keinen gibt (ohneQuelle: Bewegung im Sog der Gruppe)
 out.abschnitte.forEach(ab => ab.zeilen.forEach(z => { if (!z.q.length && !z.ohneQuelle) fehlt.push(`Zeile ohne Quelle: ${ab.titel} / ${z.t}`); }));
+out.zentralbanken.forEach(z => { if (!z.q.length) fehlt.push(`Zentralbank ohne Quelle: ${z.bank}`); });
+out.analyse.forEach(x => { if (!x.q.length) fehlt.push(`Analyse ohne Quelle: ${x.titel}`); });
+out.setups.forEach(x => { if (!['long', 'short'].includes(x.richtung)) fehlt.push(`Setup ohne Richtung: ${x.paar}`); if (!x.ungueltig.length) fehlt.push(`Setup ohne Invalidierung: ${x.paar}`); });
 if (fehlt.length) { console.error('ABBRUCH - nicht gefunden:\n  ' + fehlt.join('\n  ')); process.exit(1); }
 fs.mkdirSync('reports', { recursive: true });
 fs.writeFileSync(`reports/${E.id}.json`, JSON.stringify(out));

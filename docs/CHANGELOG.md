@@ -24740,3 +24740,9 @@ Nutzer: *„im Kalender, wenn ich auf Refresh drücke, dann … bewegt sich komp
 - **Speicher:** `reports/index.json` + je Bericht eine Datei, geladen erst beim Öffnen der Seite bzw. beim Wählen des Berichts.
 - **Erste Berichte:** Daily 17.12. (BoE-Halt 5–4, EZB 3. Anhebung, Chip-Rally vor Micron; Stand 20:22 UTC, US-Schluss noch offen) und Weekly recap 7.–11.12. (Fed/BoC/RBNZ-Anhebungen, US-Kern-CPI, NScale-Pause). Ohne Schlagzeile im Feed: TSLA 7.12., META/AVGO 11.12., NATGAS, Krypto 17.12. → `ohneQuelle`.
 - Wächter `check/berichte.js` (A Belege, B Abbruch, C lazy/Leiste/Logo/Zeilen/390 px; Gegenprobe alle drei rot).
+
+### 2026-12-17 — Reports vertieft (930)
+- **Nutzer:** *„deutlich tiefere Analyse … Wörter, die gefallen sind in den Statements … der Dot-Plot … sonst könnte ich mir auch einfach nur Forex Factory ansehen … die ganzen einzelnen Daten auch mal selber verknüpfst … im Outlook mögliche Trade-Setups … klassische Marktsprache“.*
+- **Neu:** Karten *Central banks* (Priced / What was said / Market / Read-through), *Analysis* (eigene Verknüpfung), *Trade setups* (These, Trigger, Bestätigung, Invalidierung, Termine; Niveaus gerechnet). `tools/bericht.mjs` nimmt Web-Belege `{t,s,u,d}` und füllt `{last,h10,l10,h20,l20,h60,l60}` aus den Schlusskursen.
+- **Recherche:** WebSearch fand die Ereignisse dieser Woche (vorher für den 17.12. nichts). Belegt u. a.: ECB-Projektion 2027 3,1 % (von 2,5 %), März-Anhebung ~70 % eingepreist; BoE 5–4 bei ~74–80 % eingepreister Anhebung, 2y-Gilt unverändert; Fed-Dots 9/18 zwei, 8/18 drei Anhebungen, Warsh ohne Dot; BoC strich den Hinweis auf weitere Anhebungen (Januar-Halt ~76 %); Micron schlug die Erwartungen, Aktie nachbörslich tiefer.
+- **Gestrichen nach Gegenprüfung:** CAD „50 % Zölle treten am 16.12. in Kraft“ (gelten seit August); Öl-Tankerangriffe 17.12. nur als unbestätigt markiert. Wochen-Rückblick ohne Setups (geschrieben am 17.12. → Rückschau-Verzerrung).

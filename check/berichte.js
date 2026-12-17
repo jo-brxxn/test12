@@ -27,6 +27,15 @@ function pruefeBericht(r, id) {
     (z.q || []).forEach(q => { if (!/^https?:\/\//.test(q.u || '')) fail('A URL', `${id} / ${z.t}: Quelle ohne URL`); });
     (z.a || []).forEach(x => { if (typeof x.m !== 'number') fail('A ZAHL', `${id} / ${z.t}: Bewegung ${x.a} keine Zahl`); });
   }));
+  // 930: Zentralbanken + Analyse mit Beleg, Setups mit Richtung, Invalidierung und gerechneten Niveaus, kein offener Platzhalter
+  (r.zentralbanken || []).forEach(z => { if (!(z.q || []).length) fail('A ZB', `${id} / ${z.bank}: keine Quelle`); });
+  (r.analyse || []).forEach(x => { if (!(x.q || []).length) fail('A ANALYSE', `${id} / ${x.titel}: keine Quelle`); });
+  (r.setups || []).forEach(x => {
+    if (!['long', 'short'].includes(x.richtung)) fail('A SETUP', `${id} / ${x.paar}: Richtung fehlt`);
+    if (!(x.ungueltig || []).length) fail('A SETUP', `${id} / ${x.paar}: keine Invalidierung`);
+    if (!x.niveau || typeof x.niveau.last !== 'number') fail('A SETUP', `${id} / ${x.paar}: Niveaus nicht gerechnet`);
+    if (/\{(last|[hl](10|20|60))\}/.test(JSON.stringify(x))) fail('A SETUP', `${id} / ${x.paar}: offener Platzhalter`);
+  });
 }
 let idx = null;
 try { idx = lies('reports/index.json'); } catch (e) { fail('A INDEX', 'reports/index.json fehlt'); }
@@ -35,7 +44,7 @@ if (idx) {
   if (!(idx.berichte || []).length) fail('A INDEX', 'keine Berichte');
   (idx.berichte || []).forEach((b, i) => {
     let r; try { r = lies(`reports/${b.id}.json`); } catch (e) { fail('A DATEI', `reports/${b.id}.json fehlt`); return; }
-    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; }
+    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; }
     pruefeBericht(r, b.id); if (i === 0) neuester = r;
   });
 }

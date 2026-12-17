@@ -7,9 +7,9 @@
    "datum": "2026-12-17",
    "von": "2026-12-16",
    "bis": "2026-12-17",
-   "titel": "Central bank Thursday: ECB hikes, BoE blinks, tech rips",
+   "titel": "ECB hikes, BoE holds — EUR/GBP at the top of its range, semis lead equities",
    "ton": "risk-on",
-   "kernsatz": "Broad risk-on — **chips lead**, **USD weakest**, **GBP hit** by the surprise BoE hold, **EUR** firm after the third ECB hike."
+   "kernsatz": "**Policy divergence in Europe** drove FX: ECB hiked and lifted its inflation path, BoE held against market pricing. **USD weakest** despite hawkish Fed speakers. **Semis led** a broad equity rally into Micron — Micron beat, but the stock **traded lower after hours**."
   },
   {
    "id": "2026-12-12-weekly",
@@ -17,10 +17,10 @@
    "datum": "2026-12-12",
    "von": "2026-12-04",
    "bis": "2026-12-11",
-   "titel": "Hiking week: Fed, BoC, RBNZ up — AI spending scare hits stocks",
+   "titel": "Five central banks, one theme: guidance moved FX, not the decisions",
    "ton": "risk-off",
-   "kernsatz": "Three hikes (**Fed, BoC, RBNZ**), sticky **US core CPI**, then an **AI data-center scare** — stocks, metals and oil lower, **USD + NZD** strongest."
+   "kernsatz": "Fed, BoC and RBNZ hiked as priced — **guidance** set the moves: RBNZ signalled a higher path (**NZD best**), BoC dropped its tightening bias (**CAD weak**), SNB stayed at 0% (**CHF weakest**). Thursday's **core CPI** and the **Nscale funding pause** lifted USD and hit equities."
   }
  ],
- "stand": "2026-12-17T21:10:52.885Z"
+ "stand": "2026-12-17T21:53:55.630Z"
 }

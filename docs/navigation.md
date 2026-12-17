@@ -11,6 +11,12 @@ UI-Bausteine siehe `docs/design-system.md`.
 - **Berichtsarten:** `daily` (Tagesbericht), `weekly` (Samstag Rückblick), `outlook` (Samstag Ausblick), `weekend` (Sonntag).
 - **Aufbau je Bericht (feste Reihenfolge):** Navy-Kopf mit Wortmarke + Ton (Risk-on/Risk-off/Mixed) → Key points → Key moves → FX strength → Day by day (nur Woche) → Kategorien FX · Metals & Energy · Indices · Stocks · Crypto (Akzentkante `--a-*`) → Releases → Next up/Next week → Watch.
 - **Daten:** `reports/index.json` + `reports/<id>.json`, nur beim Öffnen geladen. Gebaut mit `node tools/bericht.mjs reports/entwurf/<id>.json` — Zahlen, Termine, Quellen kommen aus den Dateien, nie aus dem Entwurfstext.
+- **Qualität (Nutzer-Regel 2026-12-17, 930):** *„deutlich tiefere Analyse … Wörter, die gefallen sind in den Statements … der Dot-Plot … sonst könnte ich mir auch einfach nur Forex Factory ansehen“*. Pflicht je Bericht:
+  - **Central banks:** je Entscheid *Priced* (was eingepreist war) · *What was said* (Statement-Wortlaut, Projektionen, Dots, Pressekonferenz, Abstimmung) · *Market* (Umpreisung Zinsen + Währung) · *Read-through*; Lesart Hawkish/Dovish/In line **gegen die Erwartung**, nicht gegen den letzten Zins.
+  - **Analysis:** eigene Verknüpfung der Daten (Entscheid × Daten × Kursreaktion × Positionierung) — Thesen, nicht Nacherzählung.
+  - **Trade setups** (Daily + Week ahead; NICHT im Rückblick, sonst Rückschau-Verzerrung): These · Trigger · Bestätigung · **Invalidierung (Pflicht)** · Termine; Niveaus nur als Platzhalter `{h20}` `{l10}` … → `tools/bericht.mjs` rechnet sie aus den Schlusskursen (Kreuzkurse aus den USD-Reihen).
+  - **Recherche im Netz** (WebSearch) zusätzlich zu den Feeds; Web-Belege mit Titel, Quelle, URL, Datum. Feed-Schlagzeilen gegenprüfen — Beispiel 17.12.: Feed meldete „50 % Zölle auf Kanada treten in Kraft“ (16.12.), laut Netz seit **August** in Kraft → gestrichen.
+- **Sprache (Nutzer-Regel 2026-12-17):** *„klassische Marktsprache … ganz natürlich, wie es auch in den Berichten immer ist“* — nüchtern wie Reuters/Bloomberg-Wraps: *higher/lower, gains/losses, held, hiked, priced, underperformed, weakest/strongest*. **Keine** bildhaften Verben/Adjektive (*rips, blinks, flush, rides, scare, bonanza*).
 - Bericht/Filter = Sitzungsansicht (`sessionStorage`), kein Sync (nur lesen). Wächter `check/berichte.js`.
 
 ## ⚠⚠ STAND SEIT 2026-09-22: feste Icon-Leiste + Asset-Panel (Bild-Design)
