@@ -25,7 +25,7 @@ const NAME = { USD: 'US dollar', EUR: 'Euro', GBP: 'British pound', CHF: 'Swiss 
   NVDA: 'Nvidia', AMD: 'AMD', INTC: 'Intel', AAPL: 'Apple', GOOGL: 'Alphabet', MSFT: 'Microsoft', AMZN: 'Amazon', META: 'Meta', TSLA: 'Tesla',
   AVGO: 'Broadcom', ORCL: 'Oracle', PLTR: 'Palantir', CRWV: 'CoreWeave',
   MU: 'Micron', TSM: 'TSMC', JPM: 'JPMorgan', BAC: 'Bank of America', GS: 'Goldman Sachs', MS: 'Morgan Stanley',
-  RKLB: 'Rocket Lab', ASTS: 'AST SpaceMobile', LUNR: 'Intuitive Machines', PL: 'Planet Labs' };
+  SPCX: 'SpaceX', RKLB: 'Rocket Lab', ASTS: 'AST SpaceMobile', LUNR: 'Intuitive Machines', PL: 'Planet Labs' };
 const reihe = {}; Object.keys(P).forEach(k => { const m = new Map(); (P[k].series || []).forEach(z => m.set(z[0], z[1])); reihe[k] = m; });
 // letzter Schluss bis einschliesslich Tag d
 const schluss = (k, d) => { const m = reihe[k]; if (!m) return null; let best = null; for (const [t, v] of m) if (t <= d && (!best || t > best[0])) best = [t, v]; return best; };
@@ -46,10 +46,15 @@ const tagBewegung = (a, d) => { const v = vortag(a, d); if (!v) return { m: null
 const N1 = LESEN('news_archiv.json'), N2 = LESEN('news_data.json');
 const NEWS = [].concat(Array.isArray(N1.headlines) ? N1.headlines : Object.values(N1.headlines || {}), N2.items || N2.headlines || N2);
 const fehlt = [];
+// 938: Beim Neubau eines Berichts sind manche Schlagzeilen schon aus dem rollenden Feed gefallen (17.12.: "Tech rally lifts
+// shares ..." am 18.12. weg -> Abbruch, Bericht nicht mehr baubar). Quellen, die beim ersten Bau belegt wurden (stehen im
+// gebauten reports/<id>.json mit URL + Datum), gelten weiter - neue Zeilen brauchen weiterhin einen Feed-/Web-Beleg.
+const ALT = (() => { const o = []; try { const alt = JSON.parse(fs.readFileSync('reports/' + E.id + '.json', 'utf8'));
+  JSON.stringify(alt, (k, v) => { if (v && typeof v === 'object' && typeof v.t === 'string' && typeof v.u === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v.d || '')) o.push(v); return v; }); } catch (e) {} return o; })();
 // Quelle = Titel-Anfang einer Feed-Schlagzeile ODER (seit 930) ein Web-Beleg {t,s,u,d} aus der Recherche - immer mit URL + Datum
 const quelle = t => {
   if (t && typeof t === 'object') { if (!/^https?:\/\//.test(t.u || '') || !t.t || !t.s || !/^\d{4}-\d{2}-\d{2}$/.test(t.d || '')) { fehlt.push('Web-Quelle unvollstaendig: ' + JSON.stringify(t)); return null; } return { t: t.t, s: t.s, d: t.d, u: t.u, web: true }; }
-  const x = NEWS.find(n => n.t.startsWith(t)); if (!x) { fehlt.push(t); return null; } return { t: x.t, s: x.s, d: String(x.d).slice(0, 10), u: x.u }; };
+  const x = NEWS.find(n => n.t.startsWith(t)) || ALT.find(n => n.t.startsWith(t)); if (!x) { fehlt.push(t); return null; } return { t: x.t, s: x.s, d: String(x.d).slice(0, 10), u: x.u }; };
 // Niveaus fuer Setups (930): Kurs in Marktnotierung, Kreuzkurse aus den USD-Reihen, Schlusskurs-Basis bis E.bis
 const usdWert = k => { const m = new Map(); for (const z of P[k].series) m.set(z[0], P[k].invert ? 1 / z[1] : z[1]); return m; };
 function kursReihe(spec) {
@@ -84,7 +89,8 @@ const termin = x => {
 // dann bitte ganz kurz in Klammern Actual, Forecast, Previous ... Oder wenn Yields fallen oder steigen ... den Eintageswert")
 // Der Entwurf schreibt Platzhalter, das Skript setzt die echten Werte ein (Regel 4 - nichts getippt):
 //   {rel:USD|CPI y/y}            -> (A 3.7% · F 3.6% · P 3.5%)     letzter Termin im Berichtszeitraum; |YYYY-MM-DD = genau der Tag
-//   {y:USD|10Y}  {y:GBP|2Y}      -> (4.94%, −6 bp)                 Rendite am Tag + Veraenderung zum Vortag in Basispunkten
+//   {y:USD|10Y}  {y:GBP|2Y}      -> (4.94%, 1D −1.20%)             Rendite am Tag + Veraenderung zum Vortag in % des Werts
+//                                  (938, Nutzer 2026-12-17: "yields in Prozent die Änderung so ist es auch auf trading view")
 //   {mv:EUR/GBP} {mv:GOLD}       -> (+0.31%)                       Schluss zu Vortags-Schluss; Waehrung allein = vs Korb
 // Tag = Berichtsende (E.bis), mit |YYYY-MM-DD ein anderer.
 const BOND = (() => { try { return LESEN('bond_data.json'); } catch (e) { return {}; } })();
@@ -99,7 +105,7 @@ function yWert(ccy, lz, tag) {
   const r = BOND[ccy] && BOND[ccy][lz + ' Bond Yield']; if (!r || !Array.isArray(r.series)) return null;
   const z = r.series.filter(x => x[0] <= (tag || E.bis)).sort((a, b) => a[0] < b[0] ? -1 : 1); if (z.length < 2) return null;
   const [d1, v1] = z[z.length - 1], v0 = z[z.length - 2][1]; if (tag && d1 !== tag) return null;
-  return `(${(+v1).toFixed(2)}%, ${vz((v1 - v0) * 100, 0)} bp)`;
+  return `(${(+v1).toFixed(2)}%, 1D ${vz((v1 / v0 - 1) * 100)}%)`;
 }
 function mvWert(spec, tag) {
   const d = tag || E.bis;

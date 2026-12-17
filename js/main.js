@@ -12711,11 +12711,10 @@ function assetPreisKarteHtml(c){
     ${abTileIcon('Price')}<span class="ab-tile-t">Price</span>
     ${/* 905 (Nutzer 2026-12-11: "USD Basket steht komplett allein in einer Zeile. Schreib das direkt neben den Preis") */''}${FX.includes(c.id)?`<span class="ab-tile-sub ab-korb" title="${escH(KORB_NAME[c.id]+': '+c.id+' against the other seven major currencies, equal weight (geometric mean). Not the rate against the US dollar - a dollar move alone does not move it. Closes only, so the candles have no wicks.')}">${escH(KORB_NAME[c.id])}</span>`:''}
     ${ch.leer?'':YIELD_CCY[c.id]?(()=>{
-      // Rendite: Aenderung im Fenster in Basispunkten (letzter Schluss minus
-      // Vortagesschluss vor dem Fenster, aus ch.pct zurueckgerechnet).
-      const rr=renditePreisReihe(c.id),last=rr?+rr[rr.length-1][1]:null;
-      const bp=last!=null?(last-last/(1+ch.pct/100))*100:null;
-      return bp==null?'':`<span class="ab-tile-s" style="color:${bp>0.5?'var(--green)':bp<-0.5?'var(--red)':'var(--t2)'}">${bp>0?'+':''}${Math.round(bp)} bp</span>`;
+      // Rendite: Aenderung im Fenster in % des Werts wie TradingView (938, Nutzer 2026-12-17:
+      // "yields in Prozent die Änderung so ist es auch auf trading view"; vorher Basispunkte).
+      const p=ch.pct;
+      return !isFinite(p)?'':`<span class="ab-tile-s" style="color:${p>0.15?'var(--green)':p<-0.15?'var(--red)':'var(--t2)'}">${p>0?'+':''}${p.toFixed(2)}%</span>`;
     })():`<span class="ab-tile-s" style="color:${biasCss(ch.pct>0.15?'bull':ch.pct<-0.15?'bear':'neu')}">${ch.pct>0?'+':''}${ch.pct.toFixed(2)}%</span>`}${abInfoBtn('Price',[
       FX.includes(c.id)?`For a currency this is the <b>${escH(KORB_NAME[c.id])}</b>: ${escH(c.id)} against the other seven majors with equal weight, built from the daily closes of the seven pairs — not the rate against the US dollar.`:'Daily price of this asset over the chosen range.',
       '<b>Candles | Line</b> switches every price chart; the time range applies to every chart on this page. A wick is only drawn where the source delivers a real high and low.',

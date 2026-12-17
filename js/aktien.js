@@ -22,21 +22,22 @@ export function aktienHelfer(h){H=h;}
 // grosse KI-/Tech-Werte. Reihenfolge = Seitenleiste.
 // 2026-12-17 (Nutzer: "einen neuen Stapel ... Stocks ... oben erstmal die Mag 7 ... Chip-Hersteller ... CoreWeave,
 // Intel, AMD ... Financials, also Banken ... Raumindustrie wie SpaceX ... aber auch Tesla"): Gruppen statt einer
-// Liste. SpaceX ist nicht boersennotiert -> Rocket Lab, AST SpaceMobile, Intuitive Machines, Planet Labs.
+// Liste. 938: SpaceX IST seit 12.06.2026 an der Nasdaq (SPCX) - die Annahme "nicht boersennotiert" (936) war falsch.
+// Space = SpaceX, Rocket Lab, AST SpaceMobile, Intuitive Machines, Planet Labs.
 // Tesla bleibt in den Mag 7. Reihenfolge der Gruppen = Seitenleiste (Zwischentitel .np-subcat).
 export const STOCK_GRUPPEN=[
   {l:'Mag 7',ids:['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']},
   {l:'Chips & AI infrastructure',ids:['AVGO','AMD','INTC','MU','TSM','CRWV']},
   {l:'Software & cloud',ids:['ORCL','PLTR']},
   {l:'Financials',ids:['JPM','BAC','GS','MS']},
-  {l:'Space',ids:['RKLB','ASTS','LUNR','PL']}
+  {l:'Space',ids:['SPCX','RKLB','ASTS','LUNR','PL']}
 ];
 export const STOCK_IDS=STOCK_GRUPPEN.flatMap(g=>g.ids);
 export const STOCK_GRUPPE_VON=Object.fromEntries(STOCK_GRUPPEN.flatMap(g=>g.ids.map(id=>[id,g.l])));
 // Akzentfarbe des Symbols (Kursverlauf im Rahmen wie bei den Indizes).
 // ⚠ Kein Rot (Design-Regel: Rot nur bearish/Warnung).
 export const STOCK_ACCENT={NVDA:'#76B900',AMD:'#F08A24',INTC:'#2A8DE0',AAPL:'#A9B3BD',GOOGL:'#5B8DEF',MSFT:'#00A4EF',AMZN:'#FF9900',META:'#0866FF',TSLA:'#B8C0C8',AVGO:'#CC9A32',ORCL:'#C77A4E',PLTR:'#9AA4B0',CRWV:'#6E5BFF',
-  MU:'#3D9BE9',TSM:'#D9A441',JPM:'#B08A62',BAC:'#5C7FE0',GS:'#7FA7D6',MS:'#4FB3C8',RKLB:'#D5DAE0',ASTS:'#33C2A0',LUNR:'#B49CFF',PL:'#8FD14F'};
+  MU:'#3D9BE9',TSM:'#D9A441',JPM:'#B08A62',BAC:'#5C7FE0',GS:'#7FA7D6',MS:'#4FB3C8',SPCX:'#9FB4C8',RKLB:'#D5DAE0',ASTS:'#33C2A0',LUNR:'#B49CFF',PL:'#8FD14F'};
 
 // ── Feste Firmenprofile ──────────────────────────────────────────────────
 // Struktur, keine Tageszahlen: was die Firma macht, womit sie Geld verdient,
@@ -176,10 +177,17 @@ export const STOCK_PROFIL={
     partner:[['Shareholder','Mitsubishi UFJ Financial Group (large stake, joint ventures in Japan)'],['Regulators','Federal Reserve']],
     risiko:['Wealth fees fall with stock prices','Investment banking and trading are cyclical','Capital requirements'],
     treiber:['Net new assets in wealth management','Equity trading and investment-banking fees','Wealth management pre-tax margin']},
+  SPCX:{name:'SpaceX',full:'Space Exploration Technologies Corp.',ticker:'NASDAQ: SPCX',
+    was:'Rocket launches (Falcon 9, Falcon Heavy, Starship in development), crewed and cargo spaceflight (Dragon) and Starlink satellite internet.',
+    geld:[['Starlink','satellite broadband for homes, ships, planes and governments – the largest part of revenue'],['Launch','commercial, NASA and US national-security launches'],['Human spaceflight','Dragon crew and cargo missions']],
+    vorteil:['Reusable boosters – lowest cost per launch','Most launches worldwide','Largest satellite constellation (Starlink)'],
+    partner:[['Customers','NASA (crew, cargo, Artemis lunar lander), US Space Force, commercial satellite operators'],['Direct-to-cell','T-Mobile']],
+    risiko:['Starship development cost and delays','Key-person risk (Elon Musk)','High valuation and small free float after the June 2026 IPO','Regulation and launch licensing'],
+    treiber:['Starlink subscriber growth','Starship test flights','Government contracts']},
   RKLB:{name:'Rocket Lab',full:'Rocket Lab Corporation',ticker:'NASDAQ: RKLB',
     was:'Launch provider (Electron; Neutron in development) and maker of spacecraft and satellite parts.',
     geld:[['Launch services','Electron small rockets and HASTE suborbital tests; Neutron medium rocket in development'],['Space systems','satellite buses, solar panels, reaction wheels, software – the larger part of revenue']],
-    vorteil:['Most frequent US launcher after SpaceX','Vertically integrated – builds most satellite parts itself','Growing backlog incl. US government constellations'],
+    vorteil:['Second most frequent US launcher after SpaceX','Vertically integrated – builds most satellite parts itself','Growing backlog incl. US government constellations'],
     partner:[['Customers','NASA, US Space Force, Space Development Agency, commercial operators'],['Competitor','SpaceX (launch)']],
     risiko:['Neutron delays and development cost','Losses and share dilution','Competition from SpaceX','Dependence on government contracts'],
     treiber:['Neutron first-launch timing','Backlog and new contracts','Launch cadence']},

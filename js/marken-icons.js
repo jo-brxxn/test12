@@ -55,6 +55,8 @@ export const AI_MARKEN={
   GS: P('#7FA7D6',`<path d="M10,6 V18 M18,5 V17 M26,8 V19" stroke="#7FA7D6" stroke-width="1"/><rect x="8.4" y="9" width="3.2" height="6" rx=".4" fill="#7FA7D6"/><rect x="16.4" y="7.4" width="3.2" height="5.4" rx=".4" fill="#2a3b55" stroke="#7FA7D6" stroke-width=".9"/><rect x="24.4" y="10" width="3.2" height="6.4" rx=".4" fill="#7FA7D6"/>`),
   // Morgan Stanley: wealth – stacked coins
   MS: P('#4FB3C8',`${[0,1,2].map(i=>`<ellipse cx="14" cy="${17-i*3.2}" rx="5.4" ry="1.8" fill="${i===2?'#4FB3C8':'#2a6f7e'}" stroke="#4FB3C8" stroke-width=".8"/>`).join('')}${[0,1].map(i=>`<ellipse cx="23.5" cy="${17-i*3.2}" rx="4.4" ry="1.6" fill="${i===1?'#4FB3C8':'#2a6f7e'}" stroke="#4FB3C8" stroke-width=".8"/>`).join('')}`),
+  // SpaceX (938): slim reusable booster + orbit arc (generic, no logo)
+  SPCX: P('#9FB4C8',`<path d="M6,15.5 Q18,4.5 30,9" fill="none" stroke="#9FB4C8" stroke-width="1.2" stroke-linecap="round"/><path d="M18,3.6 Q20,5.6 20,9 V18.4 H16 V9 Q16,5.6 18,3.6 Z" fill="#E6EBF0"/><path d="M16,15.6 L14,19.4 H16 Z M20,15.6 L22,19.4 H20 Z" fill="#9FB4C8"/><rect x="16" y="11.4" width="4" height="1.2" fill="#121924"/><path d="M16.8,18.6 L18,21 L19.2,18.6 Z" fill="#F0A040"/>`),
   // Rocket Lab: rocket
   RKLB: P('#D5DAE0',`<path d="M18,3.8 Q21.6,7.4 21.6,13 V16.4 H14.4 V13 Q14.4,7.4 18,3.8 Z" fill="#D5DAE0"/><circle cx="18" cy="10" r="1.5" fill="#121924"/><path d="M14.4,13.6 L11.6,17.6 H14.4 Z M21.6,13.6 L24.4,17.6 H21.6 Z" fill="#9aa3ad"/><path d="M16.2,17.2 L18,20.6 L19.8,17.2 Z" fill="#F0A040"/>`),
   // AST SpaceMobile: satellite array beaming to a phone

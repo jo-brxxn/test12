@@ -226,7 +226,7 @@
    "b": "bear",
    "t": "Global tech sell-off → haven bid for bonds",
    "p": [
-    "Yield -9 bp",
+    "Yield −1.7%",
     "10Y below 5.2%, 7-week low",
     "Nov RBA hike odds 64%"
    ],
@@ -240,7 +240,7 @@
    "b": "bear",
    "t": "Jobs −43.5k → RBA peak-rate fears",
    "p": [
-    "Yield -11 bp",
+    "Yield −2.2%",
     "Unemployment 4.9%"
    ],
    "src": "Bloomberg / FXStreet / StoneX, Nov 19",
@@ -558,7 +558,7 @@
    "b": "bull",
    "t": "BoC minutes: more hikes may be needed",
    "p": [
-    "Yield +9 bp",
+    "Yield +2.5%",
     "Decisions meeting by meeting"
    ],
    "src": "Bank of Canada / BNN Bloomberg, Nov 10",
@@ -571,9 +571,9 @@
    "b": "bear",
    "t": "Yields track Treasuries lower after weak US payrolls",
    "p": [
-    "Yield -9 bp",
+    "Yield −1.8%",
     "Canada added 23,900 jobs, unemployment 6.4%",
-    "10Y −7.2 bp to 3.775%"
+    "10Y −1.9% to 3.775%"
    ],
    "src": "Reuters via Kitco, Dec 4",
    "st": "mittel"
@@ -788,7 +788,7 @@
    "b": "bull",
    "t": "Hot US CPI + hawkish Fed → Bund yields jump",
    "p": [
-    "Yield +6 bp",
+    "Yield +1.8%",
     "Fed Governor Waller hawkish",
     "10Y near 3.28% next day"
    ],
@@ -857,7 +857,7 @@
    "b": "bear",
    "t": "Budget keeps fiscal discipline + Treasury rally → gilts rally",
    "p": [
-    "Yield -19 bp",
+    "Yield −3.5%",
     "10Y at 5.14% on Nov 4, lowest in 2 months"
    ],
    "src": "Trading Economics, Oct 28–Nov 4",
@@ -871,7 +871,7 @@
    "b": "bull",
    "t": "BoE hike bets → gilt yields climb",
    "p": [
-    "Yield +25 bp",
+    "Yield +4.9%",
     "BoE hiked to 4% on Nov 5",
     "2Y above 5%, 3-year high"
    ],
@@ -885,7 +885,7 @@
    "b": "bear",
    "t": "Softer UK CPI → BoE hike bets cut",
    "p": [
-    "Yield -9 bp",
+    "Yield −1.6%",
     "Dec hike odds down to ~80%"
    ],
    "src": "Bloomberg / economies.com, Nov 18",
@@ -1206,9 +1206,9 @@
    "b": "bear",
    "t": "Global equity sell-off → haven demand for JGBs",
    "p": [
-    "Yield -11 bp",
+    "Yield −3.9%",
     "10Y at a 4-month low",
-    "−35 bp in four weeks"
+    "−10.9% in four weeks"
    ],
    "src": "Trading Economics, Nov 6",
    "st": "mittel"
@@ -1221,7 +1221,7 @@
    "b": "bull",
    "t": "Hawkish BoJ signals → 10Y JGB toward 2.8%",
    "p": [
-    "Yield +29 bp",
+    "Yield +11.2%",
     "Wages rising at fastest pace in ~3 decades",
     "December hike priced in"
    ],
@@ -1666,7 +1666,7 @@
    "b": "bear",
    "t": "RBNZ surprise hold → yields slide",
    "p": [
-    "Yield -14 bp",
+    "Yield −2.8%",
     "OCR kept at 2.75% vs ~90% hike priced",
     "4–3 vote"
    ],
@@ -2421,7 +2421,7 @@
    "b": "bear",
    "t": "AI sell-off → Treasuries rally",
    "p": [
-    "Yield -17 bp",
+    "Yield −3.3%",
     "Largest daily drop until Nov 20"
    ],
    "src": "Mitrade / Kotak Neo, Oct 22",
@@ -2435,9 +2435,9 @@
    "b": "bull",
    "t": "Hot CPI → yields surge on hike bets",
    "p": [
-    "Yield +27 bp",
+    "Yield +5.5%",
     "Oct CPI +0.4% m/m vs 0.3% fc",
-    "2Y +17 bp on Nov 10",
+    "2Y +3.7% on Nov 10",
     "Waller: 50 bp hike on the table"
    ],
    "src": "US Treasury / CNN / Yahoo Finance, Nov 10–13",
@@ -2450,8 +2450,8 @@
    "b": "bear",
    "t": "Tech rout → flight into Treasuries",
    "p": [
-    "Yield -12 bp",
-    "10Y −10 bp to 4.95%"
+    "Yield −2.4%",
+    "10Y −2.0% to 4.95%"
    ],
    "src": "Kotak Neo, Nov 20",
    "st": "mittel"
@@ -2463,7 +2463,7 @@
    "b": "bull",
    "t": "Dec Fed + ECB hike bets → 10Y back above 5%",
    "p": [
-    "Yield +13 bp",
+    "Yield +2.6%",
     "Highest since Nov 19 on Dec 2"
    ],
    "src": "Trading Economics / journalarta, Dec 1–2",
@@ -2476,7 +2476,7 @@
    "b": "bear",
    "t": "Payrolls −6k → yields fall",
    "p": [
-    "Yield -6 bp",
+    "Yield −1.4%",
     "50 bp Dec hike off the table"
    ],
    "src": "Forbes / Yahoo Finance, Dec 4",

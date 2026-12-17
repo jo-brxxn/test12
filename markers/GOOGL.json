@@ -14,8 +14,8 @@
    "p": [
     "Nov 5: darkest tech day in a year, ~$2.5T off the Nasdaq 100",
     "Midterm result adds AI-infrastructure policy risk",
-    "MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%",
-    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ■ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+    "MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · TSM -31.2% · MU -46.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ■ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼ · MU ▼ · TSM ▼"
    ],
    "src": "Korea Times / Bloomberg, Nov 6",
    "bis": "2026-11-05"
@@ -60,8 +60,8 @@
    "t": "Darkest tech day in a year: AI capex doubts",
    "p": [
     "AMD −17%, Nvidia ~−9%",
-    "NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · AMD -19.0%",
-    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+    "NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · TSM -11.4% · AMD -19.0% · MU -19.2%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ▼ · AMD ▼ · INTC ▼ · ORCL ▼ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▼ · PLTR ▼ · NIKKEI ▼ · SP500 ▼ · MU ▼ · TSM ▼"
    ],
    "src": "Korea Times / Bloomberg, Nov 5–6"
   },
@@ -92,8 +92,8 @@
    "t": "Battered AI stocks rebound",
    "p": [
     "Black Friday rebound, Alphabet best day since July",
-    "CRWV +32.4% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%",
-    "Same driver: NAS ▲ · NVDA ▲ · AVGO ▲ · AMD ▲ · INTC ▲ · ORCL ▲ · CRWV ▲ · MSFT ▼ · GOOGL ▲ · META ▲ · PLTR ▲ · NIKKEI ▲ · SP500 ▲"
+    "CRWV +32.4% · MU +24.7% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · TSM +16.5% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%",
+    "Same driver: NAS ▲ · NVDA ▲ · AVGO ▲ · AMD ▲ · INTC ▲ · ORCL ▲ · CRWV ▲ · MSFT ▼ · GOOGL ▲ · META ▲ · PLTR ▲ · NIKKEI ▲ · SP500 ▲ · MU ▲ · TSM ▲"
    ],
    "src": "AP / Trefis / ForexLive, Nov 27–30",
    "bis": "2026-12-03"
@@ -122,8 +122,8 @@
    "st": "detail",
    "t": "Black Friday: battered AI stocks rebound",
    "p": [
-    "INTC +5.2% · PLTR +5.1% · TSLA +5.1% · AMD +4.5% · AMZN +3.9% · AVGO +3.7% · CRWV +3.6% · ORCL +3.1% · META +3.1% · NAS +2.6% · NIKKEI +2.1% · RUSSELL +1.7% · SP500 +1.6% · DAX +0.9% · AAPL +0.8% · NVDA +0.8% · GOOGL +0.7% · MSFT +0.6%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+    "LUNR +9.0% · RKLB +7.9% · MU +7.3% · PL +5.4% · INTC +5.2% · PLTR +5.1% · TSLA +5.1% · AMD +4.5% · AMZN +3.9% · AVGO +3.7% · CRWV +3.6% · TSM +3.2% · ASTS +3.1% · ORCL +3.1% · META +3.1% · NAS +2.6% · NIKKEI +2.1% · MS +2.0% · JPM +1.9% · RUSSELL +1.7% · SP500 +1.6% · GS +1.5% · BAC +1.1% · DAX +0.9% · AAPL +0.8% · NVDA +0.8% · GOOGL +0.7% · MSFT +0.6%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "AP / Star-Advertiser, Nov 27"
   },
@@ -152,8 +152,8 @@
    "t": "AI stocks lift Nasdaq as yields rise",
    "p": [
     "Alphabet best day since July (Jefferies Buy)",
-    "CRWV +8.3% · GOOGL +7.1% · AVGO +3.8% · TSLA +3.4% · INTC +3.1% · ORCL +3.0% · NIKKEI +2.3% · AMZN +1.8% · NVDA +1.4% · NAS +1.3% · AMD +0.8% · META +0.7% · SP500 +0.6% · RUSSELL +0.0% · DAX -0.3% · MSFT -1.2% · AAPL -1.3% · PLTR -2.2%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲"
+    "LUNR +9.2% · CRWV +8.3% · GOOGL +7.1% · MU +6.5% · RKLB +6.5% · ASTS +6.3% · PL +4.8% · AVGO +3.8% · TSLA +3.4% · TSM +3.3% · INTC +3.1% · ORCL +3.0% · NIKKEI +2.3% · GS +2.1% · AMZN +1.8% · NVDA +1.4% · NAS +1.3% · AMD +0.8% · MS +0.7% · META +0.7% · SP500 +0.6% · RUSSELL +0.0% · JPM -0.2% · DAX -0.3% · BAC -0.9% · MSFT -1.2% · AAPL -1.3% · PLTR -2.2%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ■ · BAC ▼ · GS ▲ · MS ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "ForexLive / Trefis, Nov 30"
   },
@@ -168,10 +168,26 @@
    "t": "AMD, Intel, Palantir lead tech higher",
    "p": [
     "Palantir: two Buy initiations",
-    "AMD +8.1% · PLTR +7.0% · CRWV +6.2% · INTC +5.5% · AVGO +5.3% · NVDA +2.7% · TSLA +2.6% · META +2.3% · NAS +1.7% · GOOGL +1.6% · AMZN +1.4% · SP500 +0.8% · DAX +0.7% · RUSSELL +0.5% · NIKKEI +0.5% · AAPL -0.8% · ORCL -1.1% · MSFT -2.4%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▼ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+    "AMD +8.1% · RKLB +7.0% · PLTR +7.0% · CRWV +6.2% · MU +5.8% · INTC +5.5% · AVGO +5.3% · LUNR +4.1% · TSM +3.5% · ASTS +3.3% · NVDA +2.7% · PL +2.6% · TSLA +2.6% · META +2.3% · GS +2.2% · NAS +1.7% · GOOGL +1.6% · MS +1.6% · AMZN +1.4% · SP500 +0.8% · DAX +0.7% · JPM +0.6% · RUSSELL +0.5% · NIKKEI +0.5% · BAC +0.1% · AAPL -0.8% · ORCL -1.1% · MSFT -2.4%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▼ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ■ · GS ▲ · MS ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "InsiderFinance / Trefis, Dec 1"
+  },
+  {
+   "id": "dt_2026-12-02_risk2_GOOGL",
+   "a": "GOOGL",
+   "b": "bear",
+   "grp": "dt_2026-12-02_risk2",
+   "g": "Tech lags",
+   "d": "2026-12-02",
+   "st": "detail",
+   "t": "Tech stocks lag as traders weigh AI trade and Fed path",
+   "p": [
+    "Dow up a seventh day, Nasdaq slips",
+    "CRWV +2.1% · ASTS +1.9% · PLTR +1.8% · DAX +0.9% · RKLB +0.6% · RUSSELL +0.5% · NIKKEI +0.5% · JPM +0.3% · MSFT +0.2% · TSLA +0.0% · AMZN -0.0% · MS -0.0% · SP500 -0.0% · AAPL -0.1% · PL -0.2% · GS -0.2% · META -0.3% · BAC -0.4% · AVGO -0.4% · NAS -0.6% · AMD -1.3% · LUNR -1.3% · MU -1.7% · ORCL -1.9% · TSM -2.1% · GOOGL -2.8% · NVDA -3.2% · INTC -3.3%",
+    "Same driver: SP500 ■ · NAS ▼ · RUSSELL ▲ · DAX ▲ · NIKKEI ■ · AAPL ■ · MSFT ■ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ■ · TSLA ■ · AVGO ■ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▲ · MU ▼ · TSM ▼ · JPM ■ · BAC ■ · GS ■ · MS ■ · RKLB ▲ · ASTS ▲ · LUNR ▼ · PL ■"
+   ],
+   "src": "Reuters, Dec 2"
   },
   {
    "id": "bf_g_2026-12-03_ai2_GOOGL",
@@ -184,11 +200,27 @@
    "t": "Payrolls −6k + Nvidia 10-Q delay → second leg lower",
    "p": [
     "Goldman cuts 2027 US growth; banks cut S&P targets",
-    "META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%",
-    "Same driver: NAS ▼ · NVDA ▼ · AVGO ■ · AMD ▼ · INTC ▼ · ORCL ■ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▲ · PLTR ▼ · NIKKEI ▼ · SP500 ▼"
+    "META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · MU -2.4% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · TSM -17.0% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%",
+    "Same driver: NAS ▼ · NVDA ▼ · AVGO ■ · AMD ▼ · INTC ▼ · ORCL ■ · CRWV ▼ · MSFT ▼ · GOOGL ▼ · META ▲ · PLTR ▼ · NIKKEI ▼ · SP500 ▼ · MU ▼ · TSM ▼"
    ],
    "src": "Forbes / Bloomberg / MarketWatch, Dec 4–15",
    "bis": "2026-12-15"
+  },
+  {
+   "id": "dt_2026-12-03_risk3_GOOGL",
+   "a": "GOOGL",
+   "b": "neu",
+   "grp": "dt_2026-12-03_risk3",
+   "g": "Chips rebound",
+   "d": "2026-12-03",
+   "st": "detail",
+   "t": "US stocks rebound, chips lead",
+   "p": [
+    "Bitcoin breaks November low",
+    "AMD +6.9% · MU +5.6% · CRWV +4.7% · INTC +4.1% · RKLB +2.6% · NIKKEI +1.6% · TSM +1.5% · PL +1.2% · AVGO +1.1% · NAS +0.9% · ASTS +0.9% · ORCL +0.5% · SP500 +0.1% · DAX +0.0% · TSLA +0.0% · GOOGL +0.0% · RUSSELL -0.1% · LUNR -0.3% · GS -0.5% · MS -0.6% · NVDA -0.8% · PLTR -1.1% · AAPL -1.2% · JPM -1.3% · AMZN -1.4% · MSFT -2.0% · BAC -2.1% · META -3.0%",
+    "Same driver: SP500 ■ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ■ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · RKLB ▲ · ASTS ▲ · LUNR ■ · PL ▲"
+   ],
+   "src": "ForexLive, Dec 3"
   },
   {
    "id": "dt_2026-12-04_risk0_GOOGL",
@@ -200,8 +232,8 @@
    "st": "detail",
    "t": "Payrolls −6k + Nvidia 10-Q delay → AI sell-off",
    "p": [
-    "DAX +0.4% · RUSSELL -0.2% · AAPL -0.3% · META -0.3% · SP500 -1.5% · AMZN -1.7% · PLTR -2.1% · GOOGL -2.3% · NAS -2.6% · NIKKEI -2.7% · TSLA -3.4% · MSFT -3.7% · INTC -7.5% · NVDA -8.1% · AVGO -8.1% · AMD -8.4% · ORCL -9.9% · CRWV -13.0%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ■ · DAX ■ · NIKKEI ▼ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+    "DAX +0.4% · RUSSELL -0.2% · AAPL -0.3% · META -0.3% · JPM -1.0% · BAC -1.5% · SP500 -1.5% · AMZN -1.7% · PLTR -2.1% · MS -2.2% · GOOGL -2.3% · NAS -2.6% · NIKKEI -2.7% · GS -2.8% · TSLA -3.4% · MSFT -3.7% · MU -4.6% · TSM -4.8% · LUNR -7.1% · RKLB -7.2% · INTC -7.5% · PL -7.5% · NVDA -8.1% · AVGO -8.1% · AMD -8.4% · ASTS -8.4% · ORCL -9.9% · CRWV -13.0%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ■ · DAX ■ · NIKKEI ▼ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Forbes / Semafor via Yahoo Finance, Dec 4"
   },
@@ -215,10 +247,42 @@
    "st": "detail",
    "t": "Tesla −10% drags; S&P 500 −1%",
    "p": [
-    "META +3.9% · MSFT +1.9% · AAPL +1.0% · GOOGL +0.9% · AMZN +0.3% · PLTR -0.2% · DAX -0.5% · NIKKEI -0.5% · SP500 -1.0% · NAS -1.7% · RUSSELL -1.7% · AVGO -2.2% · ORCL -2.8% · INTC -5.0% · AMD -5.1% · CRWV -5.8% · NVDA -5.9% · TSLA -10.9%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▼ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ■ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ■ · CRWV ▼"
+    "META +3.9% · MSFT +1.9% · AAPL +1.0% · GOOGL +0.9% · AMZN +0.3% · PLTR -0.2% · DAX -0.5% · NIKKEI -0.5% · BAC -0.6% · JPM -1.0% · SP500 -1.0% · MS -1.5% · NAS -1.7% · RUSSELL -1.7% · AVGO -2.2% · GS -2.2% · RKLB -2.6% · ORCL -2.8% · ASTS -3.8% · INTC -5.0% · TSM -5.0% · PL -5.1% · AMD -5.1% · CRWV -5.8% · NVDA -5.9% · LUNR -5.9% · MU -7.0% · TSLA -10.9%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▼ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ■ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ■ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Motley Fool / Trefis, Dec 7"
+  },
+  {
+   "id": "dt_2026-12-08_risk2_GOOGL",
+   "a": "GOOGL",
+   "b": "bear",
+   "grp": "dt_2026-12-08_risk2",
+   "g": "Stocks up with tech",
+   "d": "2026-12-08",
+   "st": "detail",
+   "t": "Stocks rise along with tech shares before Fed decision",
+   "p": [
+    "Morgan Stanley’s Wilson: new bull market began",
+    "RKLB +4.7% · MSFT +3.9% · PLTR +3.8% · ORCL +2.5% · AMZN +1.6% · META +1.5% · AAPL +1.3% · LUNR +1.2% · ASTS +1.1% · NAS +0.9% · MS +0.7% · NIKKEI +0.7% · GS +0.6% · AVGO +0.6% · SP500 +0.5% · PL +0.5% · BAC +0.0% · DAX -0.2% · RUSSELL -0.3% · INTC -0.5% · NVDA -0.8% · CRWV -0.8% · TSM -0.9% · TSLA -0.9% · JPM -1.0% · GOOGL -1.1% · MU -1.9% · AMD -2.3%",
+    "Same driver: SP500 ■ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▼ · AMZN ▲ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▲ · ORCL ▲ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ■ · GS ▲ · MS ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ■"
+   ],
+   "src": "Reuters, Dec 8"
+  },
+  {
+   "id": "dt_2026-12-09_risk3_GOOGL",
+   "a": "GOOGL",
+   "b": "bear",
+   "grp": "dt_2026-12-09_risk3",
+   "g": "Stocks recover late",
+   "d": "2026-12-09",
+   "st": "detail",
+   "t": "US stocks end flat, recover late after Fed hike",
+   "p": [
+    "Nvidia up after hours",
+    "MU +10.5% · PL +9.0% · CRWV +4.5% · AMD +4.4% · INTC +3.9% · LUNR +2.6% · NVDA +2.3% · ORCL +2.2% · PLTR +2.1% · RKLB +1.6% · AVGO +1.4% · GS +1.2% · TSM +1.1% · DAX +0.8% · RUSSELL +0.7% · NAS +0.6% · JPM +0.4% · SP500 +0.0% · MS -0.0% · BAC -0.2% · AAPL -0.5% · GOOGL -0.7% · AMZN -0.7% · ASTS -1.0% · NIKKEI -1.1% · META -1.4% · MSFT -4.1% · TSLA -4.4%",
+    "Same driver: SP500 ■ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▲ · META ▼ · TSLA ▼ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ■ · BAC ■ · GS ▲ · MS ■ · RKLB ▲ · ASTS ▼ · LUNR ▲ · PL ▲"
+   ],
+   "src": "Reuters, Dec 9"
   },
   {
    "id": "dt_2026-12-10_risk2_GOOGL",
@@ -230,10 +294,25 @@
    "st": "detail",
    "t": "Hawkish Fed → broad equity sell-off",
    "p": [
-    "AVGO +2.0% · NIKKEI +0.8% · META -0.3% · TSLA -0.3% · DAX -1.4% · ORCL -2.6% · SP500 -3.0% · AMZN -3.0% · RUSSELL -3.0% · AAPL -3.1% · NAS -3.3% · MSFT -3.6% · GOOGL -3.8% · PLTR -4.1% · NVDA -5.6% · CRWV -6.6% · AMD -7.2% · INTC -7.7%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ■ · AVGO ▲ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+    "PL +4.5% · AVGO +2.0% · NIKKEI +0.8% · META -0.3% · TSLA -0.3% · DAX -1.4% · RKLB -2.4% · BAC -2.4% · ORCL -2.6% · SP500 -3.0% · AMZN -3.0% · RUSSELL -3.0% · JPM -3.1% · AAPL -3.1% · GS -3.2% · NAS -3.3% · MSFT -3.6% · MS -3.7% · LUNR -3.8% · GOOGL -3.8% · MU -4.0% · PLTR -4.1% · TSM -5.2% · NVDA -5.6% · CRWV -6.6% · AMD -7.2% · ASTS -7.7% · INTC -7.7%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ■ · AVGO ▲ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▲"
    ],
    "src": "Kitco / Reuters, Dec 10"
+  },
+  {
+   "id": "dt_2026-12-11_risk3_GOOGL",
+   "a": "GOOGL",
+   "b": "bear",
+   "grp": "dt_2026-12-11_risk3",
+   "g": "Broadcom leads chips",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Chips lead, no single headline found",
+   "p": [
+    "AVGO +8.4% · MU +6.4% · META +5.6% · AMD +3.1% · INTC +2.5% · TSM +2.0% · NVDA +1.5% · NAS +1.3% · AMZN +1.0% · ORCL +0.4% · TSLA +0.4% · SP500 +0.3% · GS +0.2% · BAC +0.0% · JPM -0.1% · MS -0.1% · RUSSELL -0.3% · MSFT -0.4% · PLTR -0.6% · AAPL -0.8% · DAX -1.1% · GOOGL -1.2% · RKLB -1.5% · NIKKEI -3.8% · ASTS -4.2% · PL -4.2% · LUNR -4.8% · CRWV -7.5%",
+    "Same driver: SP500 ■ · NAS ▲ · RUSSELL ■ · DAX ▼ · NIKKEI ▼ · AAPL ▼ · MSFT ■ · GOOGL ▼ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▼ · MU ▲ · TSM ▲ · JPM ■ · BAC ■ · GS ■ · MS ■ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "TradingView price data, Dec 11"
   },
   {
    "id": "dt_2026-12-14_risk2_GOOGL",
@@ -245,8 +324,8 @@
    "st": "detail",
    "t": "Goldman cuts 2027 US growth → equities slip",
    "p": [
-    "TSLA +3.8% · NIKKEI +1.9% · ORCL +1.5% · AMZN +0.4% · DAX +0.2% · AVGO -0.8% · GOOGL -0.8% · RUSSELL -1.0% · SP500 -1.2% · NAS -1.4% · AAPL -1.8% · PLTR -2.2% · MSFT -2.7% · AMD -2.8% · CRWV -3.0% · NVDA -3.1% · META -4.1% · INTC -5.2%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ▼ · ORCL ▲ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼"
+    "TSLA +3.8% · NIKKEI +1.9% · RKLB +1.9% · ORCL +1.5% · AMZN +0.4% · DAX +0.2% · PL -0.6% · AVGO -0.8% · GOOGL -0.8% · RUSSELL -1.0% · MS -1.1% · SP500 -1.2% · NAS -1.4% · AAPL -1.8% · GS -1.8% · ASTS -2.0% · PLTR -2.2% · MU -2.3% · TSM -2.4% · BAC -2.4% · MSFT -2.7% · AMD -2.8% · JPM -3.0% · CRWV -3.0% · NVDA -3.1% · LUNR -3.7% · META -4.1% · INTC -5.2%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ▼ · ORCL ▲ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Bloomberg, Dec 14"
   },
@@ -261,8 +340,8 @@
    "t": "Banks cut S&P targets; BoC flags tech-sell-off risk",
    "p": [
     "JPMorgan, Jefferies cut 2027 S&P targets",
-    "ORCL +9.4% · CRWV +4.2% · AMD +1.8% · PLTR +1.2% · TSLA +1.0% · AVGO +0.5% · META -0.2% · NIKKEI -0.8% · DAX -0.9% · NAS -0.9% · AMZN -1.0% · INTC -1.0% · SP500 -1.3% · RUSSELL -1.3% · MSFT -1.4% · AAPL -1.5% · GOOGL -1.5% · NVDA -3.6%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▼ · PLTR ▲ · CRWV ▲"
+    "ORCL +9.4% · CRWV +4.2% · AMD +1.8% · PLTR +1.2% · TSLA +1.0% · AVGO +0.5% · MU +0.5% · PL +0.4% · RKLB +0.2% · BAC -0.1% · META -0.2% · GS -0.6% · NIKKEI -0.8% · DAX -0.9% · NAS -0.9% · AMZN -1.0% · INTC -1.0% · JPM -1.3% · SP500 -1.3% · RUSSELL -1.3% · MS -1.4% · MSFT -1.4% · AAPL -1.5% · GOOGL -1.5% · TSM -1.8% · ASTS -1.9% · NVDA -3.6% · LUNR -4.1%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▼ · PLTR ▲ · CRWV ▲ · MU ■ · TSM ▼ · JPM ▼ · BAC ■ · GS ▼ · MS ▼ · RKLB ■ · ASTS ▼ · LUNR ▼ · PL ■"
    ],
    "src": "MarketWatch / Bloomberg, Dec 15"
   },
@@ -276,8 +355,8 @@
    "st": "detail",
    "t": "AI and chip stocks rebound",
    "p": [
-    "CRWV +13.4% · AMD +8.9% · INTC +4.4% · ORCL +3.7% · NVDA +3.3% · META +3.0% · AVGO +3.0% · PLTR +2.8% · NAS +2.0% · GOOGL +1.3% · SP500 +1.2% · RUSSELL +0.8% · MSFT +0.0% · AMZN -0.2% · NIKKEI -0.3% · AAPL -0.3% · TSLA -0.7% · DAX -1.3%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▼ · NIKKEI ■ · AAPL ■ · MSFT ■ · GOOGL ▲ · AMZN ■ · NVDA ▲ · META ▲ · TSLA ▼ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+    "CRWV +13.4% · AMD +8.9% · MU +7.6% · TSM +4.9% · INTC +4.4% · ORCL +3.7% · NVDA +3.3% · META +3.0% · AVGO +3.0% · PLTR +2.8% · GS +2.4% · NAS +2.0% · MS +2.0% · GOOGL +1.3% · BAC +1.3% · SP500 +1.2% · RUSSELL +0.8% · JPM +0.5% · ASTS +0.2% · MSFT +0.0% · AMZN -0.2% · PL -0.3% · NIKKEI -0.3% · AAPL -0.3% · TSLA -0.7% · LUNR -1.0% · DAX -1.3% · RKLB -5.8%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▼ · NIKKEI ■ · AAPL ■ · MSFT ■ · GOOGL ▲ · AMZN ■ · NVDA ▲ · META ▲ · TSLA ▼ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · RKLB ▼ · ASTS ■ · LUNR ▼ · PL ■"
    ],
    "src": "TradingView price data, Dec 16 (no single headline found)"
   },
@@ -291,8 +370,8 @@
    "st": "detail",
    "t": "Equities surge; no single trigger found",
    "p": [
-    "NVDA +11.1% · AMD +9.8% · CRWV +9.0% · INTC +7.7% · ORCL +7.1% · AVGO +6.5% · PLTR +6.1% · GOOGL +5.1% · MSFT +4.0% · NAS +3.9% · META +3.9% · AMZN +3.6% · SP500 +3.0% · NIKKEI +2.9% · TSLA +2.9% · RUSSELL +2.3% · DAX +1.4% · AAPL +0.8%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲"
+    "ASTS +12.0% · NVDA +11.1% · AMD +11.0% · CRWV +9.0% · INTC +8.8% · LUNR +8.3% · AVGO +7.6% · MU +7.0% · TSM +6.9% · ORCL +6.5% · PLTR +6.3% · RKLB +5.4% · GOOGL +5.1% · NAS +4.3% · PL +4.1% · MSFT +3.9% · MS +3.9% · META +3.7% · AMZN +3.6% · TSLA +3.4% · SP500 +3.1% · JPM +3.0% · NIKKEI +2.9% · BAC +2.9% · GS +2.7% · RUSSELL +2.3% · DAX +1.4% · AAPL +0.7%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "TradingView price data, Dec 17"
   }

@@ -25,7 +25,7 @@ export const AKTIEN={AAPL:{cik:320193},MSFT:{cik:789019},GOOGL:{cik:1652044},AMZ
   // nach IFRS per 20-F -> keine us-gaap-Quartale, SEC-Teil bleibt leer statt geschaetzt), vier US-Grossbanken,
   // vier Raumfahrtwerte. CIK = Rueckfall, massgeblich ist die SEC-Tickerliste.
   MU:{cik:723125},TSM:{cik:1046179},JPM:{cik:19617},BAC:{cik:70858},GS:{cik:886982},MS:{cik:895421},
-  RKLB:{cik:1819994},ASTS:{cik:1780312},LUNR:{cik:1844452},PL:{cik:1836935}};
+  SPCX:{cik:1181412},RKLB:{cik:1819994},ASTS:{cik:1780312},LUNR:{cik:1844452},PL:{cik:1836935}};
 const PRUEFEN=process.argv.includes('--pruefen');
 const TAG=864e5;
 const warte=ms=>new Promise(r=>setTimeout(r,ms));

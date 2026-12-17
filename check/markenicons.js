@@ -11,9 +11,9 @@ const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
 const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
-// 936: + 10 neue Aktien (MU, TSM, JPM, BAC, GS, MS, RKLB, ASTS, LUNR, PL)
+// 936: + 10 neue Aktien (MU, TSM, JPM, BAC, GS, MS, RKLB, ASTS, LUNR, PL); 938: + SpaceX (SPCX, Nasdaq seit 12.06.2026)
 const IDS = ['SP500', 'NAS', 'DAX', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'AVGO', 'ORCL', 'AMD', 'INTC', 'PLTR', 'CRWV',
-  'MU', 'TSM', 'JPM', 'BAC', 'GS', 'MS', 'RKLB', 'ASTS', 'LUNR', 'PL'];
+  'MU', 'TSM', 'JPM', 'BAC', 'GS', 'MS', 'SPCX', 'RKLB', 'ASTS', 'LUNR', 'PL'];
 const N_AKTIEN = IDS.length - 3;
 (async () => {
   const b = await chromium.launch(); const F = [];

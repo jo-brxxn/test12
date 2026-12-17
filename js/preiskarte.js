@@ -359,8 +359,8 @@ function pkUmfeld(id,d0,d1){
   if(id!=='SP500'){const b=pkBewegung('SP500',d0,d1);if(b.tag!=null)out.push(['S&P 500',pct(b.tag),b.tag]);}
   const ry=PK_RENDITE[macroCcyFor(id)]||'USYIELD';
   if(ry!==id){const k=pkSchluesse(ry),i0=naechsterTag(k.map(x=>x.d),d0);
-    if(i0>0&&k[i0].d===d0){let i1=i0;while(i1+1<k.length&&k[i1+1].d<=d1)i1++;const bp=(k[i1].c-k[i0-1].c)*100;
-      if(isFinite(bp)){const nm=(syms.find(x=>x.id===ry)||{}).name||ry;out.push([nm,(bp>0?'+':'')+bp.toFixed(1)+' bp',bp]);}}}
+    if(i0>0&&k[i0].d===d0){let i1=i0;while(i1+1<k.length&&k[i1+1].d<=d1)i1++;const v=k[i1].c/k[i0-1].c-1; // 938: % des Werts wie TradingView, vorher bp
+      if(isFinite(v)){const nm=(syms.find(x=>x.id===ry)||{}).name||ry;out.push([nm,pct(v),v]);}}}
   return out;
 }
 // Event-Liste der Price-Karte scrollt erst nach einem Tipp (762, Nutzer 2026-11-18: "mach das man

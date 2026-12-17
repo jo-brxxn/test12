@@ -27,7 +27,7 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPR=p
 // 936 (Nutzer 2026-12-17: Stapel Stocks mit Mag 7, Chips, Financials, Space): 23 Aktien in 5 Gruppen.
 //   G) Seitenleiste: Zwischentitel in Gruppenreihenfolge, jede Aktie unter ihrem Titel (--gegenprobe-gruppen: Titel weg -> rot)
 const GRUPPEN=[['Mag 7',['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']],['Chips & AI infrastructure',['AVGO','AMD','INTC','MU','TSM','CRWV']],
-  ['Software & cloud',['ORCL','PLTR']],['Financials',['JPM','BAC','GS','MS']],['Space',['RKLB','ASTS','LUNR','PL']]];
+  ['Software & cloud',['ORCL','PLTR']],['Financials',['JPM','BAC','GS','MS']],['Space',['SPCX','RKLB','ASTS','LUNR','PL']]];
 const AKTIEN=GRUPPEN.flatMap(g=>g[1]);
 const GPG=process.argv.includes('--gegenprobe-gruppen');
 (async()=>{

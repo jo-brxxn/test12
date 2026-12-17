@@ -83,6 +83,22 @@
    "src": "Bloomberg / Reuters, Nov 26"
   },
   {
+   "id": "dt_2026-11-27_fx2_AUD",
+   "a": "AUD",
+   "b": "bull",
+   "grp": "dt_2026-11-27_fx2",
+   "g": "Dollar weekly gain",
+   "d": "2026-11-27",
+   "st": "detail",
+   "t": "Dollar set for weekly gain as risk appetite returns",
+   "p": [
+    "CAD holds weekly gain on Dec hike bets",
+    "Vs basket: AUD +0.29% · USD +0.09% · CAD +0.08% · NZD +0.02% · GBP +0.01% · CHF -0.12% · JPY -0.13% · EUR -0.24%",
+    "Same driver: USD ■ · EUR ▼ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
+   ],
+   "src": "Reuters, Nov 27"
+  },
+  {
    "id": "dt_2026-11-30_fx0_AUD",
    "a": "AUD",
    "b": "neu",
@@ -183,6 +199,38 @@
    "src": "TradingView price data / Forbes, Dec 4"
   },
   {
+   "id": "dt_2026-12-04_fx3_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "dt_2026-12-04_fx3",
+   "g": "Payrolls miss",
+   "d": "2026-12-04",
+   "st": "detail",
+   "t": "US payrolls unexpectedly decline",
+   "p": [
+    "CAD weekly gain as jobs data supports hike bets (Reuters)",
+    "Vs basket: CAD +0.30% · GBP +0.17% · JPY +0.15% · EUR +0.13% · USD +0.04% · CHF +0.01% · NZD -0.22% · AUD -0.58%",
+    "Same driver: USD ■ · EUR ■ · GBP ▲ · CHF ■ · JPY ■ · CAD ▲ · AUD ▼ · NZD ▼"
+   ],
+   "src": "Kitco, Dec 4"
+  },
+  {
+   "id": "dt_2026-12-07_fx2_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "dt_2026-12-07_fx2",
+   "g": "Dollar eases pre-Fed",
+   "d": "2026-12-07",
+   "st": "detail",
+   "t": "Dollar eases before likely Fed rate hike this week",
+   "p": [
+    "Sterling steadies, markets focus on Fed",
+    "Vs basket: EUR +0.29% · NZD +0.25% · JPY +0.11% · GBP -0.04% · USD -0.11% · CHF -0.13% · AUD -0.14% · CAD -0.24%",
+    "Same driver: USD ■ · EUR ▲ · GBP ■ · CHF ■ · JPY ■ · CAD ▼ · AUD ■ · NZD ▲"
+   ],
+   "src": "Reuters, Dec 7"
+  },
+  {
    "id": "dt_2026-12-08_AUD_0",
    "a": "AUD",
    "b": "neu",
@@ -195,6 +243,21 @@
    "src": "WSJ / TradingView calendar, Dec 8"
   },
   {
+   "id": "dt_2026-12-08_fx1_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "dt_2026-12-08_fx1",
+   "g": "Dollar near 21-month high",
+   "d": "2026-12-08",
+   "st": "detail",
+   "t": "Dollar holds near 21-month peak as markets brace for Fed hike",
+   "p": [
+    "Vs basket: NZD +0.26% · GBP +0.20% · USD +0.05% · CAD +0.05% · EUR -0.02% · AUD -0.03% · JPY -0.19% · CHF -0.32%",
+    "Same driver: USD ■ · EUR ■ · GBP ▲ · CHF ▼ · JPY ▼ · CAD ■ · AUD ■ · NZD ▲"
+   ],
+   "src": "Reuters, Dec 8"
+  },
+  {
    "id": "dt_2026-12-09_fx0_AUD",
    "a": "AUD",
    "b": "bull",
@@ -205,7 +268,7 @@
    "t": "Fed hikes to 4.25%, USD and yields fall",
    "p": [
     "Dot plot signals more hikes",
-    "US 10Y −9 bp",
+    "US 10Y −1.80%",
     "Vs basket: NZD +0.28% · AUD +0.20% · CHF +0.19% · GBP +0.13% · EUR +0.10% · USD -0.14% · JPY -0.32% · CAD -0.45%",
     "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ▲ · JPY ▼ · CAD ▼ · AUD ▲ · NZD ▲"
    ],
@@ -228,6 +291,22 @@
    "src": "Reuters / Yahoo Finance, Dec 10"
   },
   {
+   "id": "dt_2026-12-11_fx2_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "dt_2026-12-11_fx2",
+   "g": "Dollar eases, weekly gain",
+   "d": "2026-12-11",
+   "st": "detail",
+   "t": "Dollar heads for eighth weekly gain versus euro",
+   "p": [
+    "RBNZ’s Williams: weak kiwi likely to lift inflation",
+    "Vs basket: NZD +0.33% · AUD +0.10% · CHF +0.09% · EUR -0.00% · CAD -0.08% · JPY -0.09% · GBP -0.15% · USD -0.20%",
+    "Same driver: USD ▼ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ▲"
+   ],
+   "src": "Reuters, Dec 11"
+  },
+  {
    "id": "dt_2026-12-14_fx0_AUD",
    "a": "AUD",
    "b": "bear",
@@ -244,6 +323,22 @@
    "src": "Bloomberg / Trading Economics, Dec 14"
   },
   {
+   "id": "dt_2026-12-15_fx2_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "dt_2026-12-15_fx2",
+   "g": "Dollar near 1-year high",
+   "d": "2026-12-15",
+   "st": "detail",
+   "t": "Dollar hovers around one-year high ahead of central bank meetings",
+   "p": [
+    "Dow and Nasdaq erase 2026 gains (ForexLive)",
+    "Vs basket: NZD +0.33% · EUR +0.16% · CAD +0.00% · USD -0.01% · JPY -0.02% · GBP -0.04% · CHF -0.11% · AUD -0.30%",
+    "Same driver: USD ■ · EUR ▲ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ▼ · NZD ▲"
+   ],
+   "src": "Reuters, Dec 15"
+  },
+  {
    "id": "dt_2026-12-16_fx0_AUD",
    "a": "AUD",
    "b": "bear",
@@ -258,6 +353,21 @@
     "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ■ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
    ],
    "src": "Bloomberg / ForexLive, Dec 16"
+  },
+  {
+   "id": "dt_2026-12-17_fx3_AUD",
+   "a": "AUD",
+   "b": "bull",
+   "grp": "dt_2026-12-17_fx3",
+   "g": "Dollar retreats",
+   "d": "2026-12-17",
+   "st": "detail",
+   "t": "Dollar retreats, pound falls after BoE hold",
+   "p": [
+    "Vs basket: AUD +0.47% · CHF +0.24% · EUR +0.08% · NZD +0.06% · JPY -0.03% · CAD -0.16% · GBP -0.20% · USD -0.46%",
+    "Same driver: USD ▼ · EUR ■ · GBP ▼ · CHF ▲ · JPY ■ · CAD ▼ · AUD ▲ · NZD ■"
+   ],
+   "src": "Reuters, Dec 17"
   }
  ]
 }

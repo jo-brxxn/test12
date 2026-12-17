@@ -18,7 +18,9 @@
 "META": "bear",
 "PLTR": "bear",
 "NIKKEI": "bear",
-"SP500": "bear"
+"SP500": "bear",
+"MU": "bear",
+"TSM": "bear"
 },
 "d": "2026-10-06",
 "st": "grob",
@@ -26,7 +28,7 @@
 "p": [
 "Nov 5: darkest tech day in a year, ~$2.5T off the Nasdaq 100",
 "Midterm result adds AI-infrastructure policy risk",
-"MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%"
+"MSFT +1.2% · SP500 -6.1% · NIKKEI -14.6% · NAS -15.9% · META -20.0% · GOOGL -20.7% · PLTR -21.4% · ORCL -22.9% · AVGO -25.4% · NVDA -27.6% · TSM -31.2% · MU -46.6% · AMD -47.4% · CRWV -74.2% · INTC -76.7%"
 ],
 "src": "Korea Times / Bloomberg, Nov 6",
 "bis": "2026-11-05"
@@ -47,14 +49,16 @@
 "META": "bull",
 "PLTR": "bull",
 "NIKKEI": "bull",
-"SP500": "bull"
+"SP500": "bull",
+"MU": "bull",
+"TSM": "bull"
 },
 "d": "2026-11-20",
 "st": "grob",
 "t": "Battered AI stocks rebound",
 "p": [
 "Black Friday rebound, Alphabet best day since July",
-"CRWV +32.4% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%"
+"CRWV +32.4% · MU +24.7% · PLTR +23.6% · INTC +20.7% · NVDA +18.2% · TSM +16.5% · AMD +14.5% · AVGO +12.2% · META +11.2% · NAS +9.8% · GOOGL +9.5% · NIKKEI +8.8% · SP500 +6.9% · ORCL +6.2% · MSFT -3.7%"
 ],
 "src": "AP / Trefis / ForexLive, Nov 27–30",
 "bis": "2026-12-03"
@@ -75,14 +79,16 @@
 "META": "bull",
 "PLTR": "bear",
 "NIKKEI": "bear",
-"SP500": "bear"
+"SP500": "bear",
+"MU": "bear",
+"TSM": "bear"
 },
 "d": "2026-12-03",
 "st": "grob",
 "t": "Payrolls −6k + Nvidia 10-Q delay → second leg lower",
 "p": [
 "Goldman cuts 2027 US growth; banks cut S&P targets",
-"META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%"
+"META +4.7% · AVGO +1.7% · ORCL +0.6% · PLTR -2.1% · MU -2.4% · NIKKEI -5.7% · NAS -7.1% · SP500 -7.2% · MSFT -10.1% · GOOGL -10.5% · AMD -16.5% · TSM -17.0% · INTC -20.6% · NVDA -23.3% · CRWV -28.1%"
 ],
 "src": "Forbes / Bloomberg / MarketWatch, Dec 4–15",
 "bis": "2026-12-15"
@@ -254,7 +260,7 @@
 "st": "grob",
 "t": "Payrolls −6k → yields drop, Fed hike read dovish",
 "p": [
-"10Y: EUR -15 bp · JPY -17 bp · NZD -19 bp · CHF -19 bp · USD -24 bp · AUD -25 bp · GBP -28 bp · CAD -28 bp"
+"10Y: NZD -3.9% · EUR -4.5% · USD -4.7% · AUD -5.1% · GBP -5.3% · JPY -6.1% · CAD -7.3% · CHF -30.1%"
 ],
 "src": "Reuters via Kitco Dec 4 / Bloomberg Dec 9",
 "bis": "2026-12-15"
@@ -345,14 +351,16 @@
 "META": "bear",
 "PLTR": "bear",
 "NIKKEI": "bear",
-"SP500": "bear"
+"SP500": "bear",
+"MU": "bear",
+"TSM": "bear"
 },
 "d": "2026-11-05",
 "st": "mittel",
 "t": "Darkest tech day in a year: AI capex doubts",
 "p": [
 "AMD −17%, Nvidia ~−9%",
-"NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · AMD -19.0%"
+"NIKKEI -1.8% · GOOGL -2.2% · MSFT -3.6% · META -4.0% · SP500 -4.5% · NAS -6.6% · ORCL -7.2% · NVDA -9.7% · PLTR -10.2% · CRWV -10.3% · INTC -10.9% · AVGO -11.0% · TSM -11.4% · AMD -19.0% · MU -19.2%"
 ],
 "src": "Korea Times / Bloomberg, Nov 5–6"
 }
