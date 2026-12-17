@@ -521,3 +521,8 @@ Nutzer-Regel: *„wenn du einen Indikator einbaust, der auch in den Score zählt
 - **B** eigene Kalendertitel aus `tools/handel.mjs` treffen das Muster; TVs CAD „Commodity Prices YoY“ nicht.
 - **C** `datumArt:'release'`-Reihen: letzte 6 Release-Tage stehen in `cal_hist/`.
 - Gegenprobe `--gegenprobe` (NZD-PMI-Muster raus → A rot).
+
+## fensteranim / startkalender / neuladen (926)
+- **fensteranim** — jedes Fenster blendet ein (Nutzer 2026-12-17). A statisch: Fenster-Klassen mit `animation`, kein `animation:none` an Fenstern. B Browser: alle `.ov` per `openM()` (Hintergrund + Fenster), Auswahl-Fenster `gwAuf()`; Klick darin startet nicht neu. Gegenprobe: `.data-picker{animation:none}`.
+- **startkalender** — Start-Fenster *New releases*: A alte Marke → offen, Kalenderleiste mit sichtbarem Forex Factory, Zeilen, Marke weiter. B gleiche Marke → zu. C frischer Browser ohne Cloud → zu, Marke gesetzt. D Sync-Ecken. Gegenprobe: Markenvergleich raus → B rot.
+- **neuladen** — 6 min versteckt → Neuladen, 2 min → nicht, offene Eingabe → nicht. Gegenprobe: Schwelle unendlich → A rot.

@@ -1851,3 +1851,16 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - **Pillen** in gemessener Textbreite (Canvas), 12 px Innenabstand (882). **Speichern/Neu/Verschieben halten die Scroll-Lage** (Baum steht gleich im HTML, kein leerer Zwischenstand).
 - **Tipp auf einen Titel** → Karte, 1,8 s hervorgehoben. **Tipp auf Karte/Event** → Fenster `#mMarkt`, Layout *Bullet list* (fest): Titel · Type + Place · Stichpunkte je Feld · Assets; Delete → Papierkorb.
 - **Startinhalt:** 14 Platzhalter als bearbeitbarer Inhalt, ohne Datum/Zahlen. Daten/Sync: `docs/state-sync.md` „Market map“. Wächter `check/marktmap.js`.
+
+## Start-Fenster „New releases“ (seit 2026-12-17, 926) — `calStartPruefen()` in `js/main.js`
+- **Nutzer:** *„wenn man die App öffnet … direkt auf dem Dashboard ein Fenster … Mini-Kalender … Events, die geschehen sind … Button Forex Factory. Einfach alle Elemente aus dem Kalender … kein neues Event … dann öffnet sich dieses Fenster nicht“*.
+- **Wann:** beim Start, nach Cloud-Abgleich + erstem Kalender-Abruf. Nur wenn ein Termin **mit Actual** jünger ist als die Marke `calStartSeen` (synchron, `docs/state-sync.md`).
+- **Erstes Mal ohne Marke:** mit Cloud-Sync geht es auf; ohne (frischer Browser, Prüfskripte) wird nur die Marke gesetzt.
+- **Inhalt:** fester Kopf (Titel, *N new releases*, `calToolbarHtml()` = Forex Factory · High impact · Alerts · Refresh) + `calTableHtml()` mit Jetzt-Linie, vom Tag des ältesten neuen Release (max. 7 Tage) bis morgen; öffnet auf HEUTE.
+- Knöpfe: **Open calendar** (Seite Calendar) · **Close**. Filter *High impact* = derselbe Zustand wie im Kalender.
+
+## Neu laden nach > 5 min im Hintergrund (seit 2026-12-17, 926)
+- **Nutzer:** *„wenn ich dann nach mehr als 5 Minuten wieder auf die App drauf gehe, die App sich sozusagen neu lädt“*.
+- `visibilitychange`/`pageshow` (bfcache): versteckt > `NEU_LADEN_NACH_MS` (5 min) → `location.reload()`.
+- **Nicht** bei offener ungespeicherter Eingabe (`eingabeOffen()`: geändertes Fenster mit Wächter oder Textfeld mit Fokus und Inhalt) — dann nur der bisherige Abgleich.
+- Datenverlust ausgeschlossen: beim Verstecken läuft `flushAndSave()`, ein offener Push wird beim Start nachgeholt. Wächter `check/neuladen.js`.

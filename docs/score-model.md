@@ -1015,6 +1015,7 @@ ließ gestern weg. Geprüft von `check/scorenachrechnung.js` (D, E).
   - Regel wie GDT (`NULLLINIE_RE`): > 0 % bullish, < 0 % bearish, **halbes Gewicht** → max ±0,5 = Höchstwert der alten Ölzeile.
 - **Terms of Trade** neu bei **AUD** (RBA H1 `GOPITT`, q/q) und **JPY** (BoJ Exportpreisindex ÷ Importpreisindex, Yen, m/m).
   - Regel wie jede Zeile ohne Prognose: besser/schlechter als der Vorwert, volles Gewicht. NZD unverändert (mit Prognose).
+  - **Bleibt so** (Nutzer 2026-12-17 auf die Frage nach der Vorzeichen-Regel: *„JPY nicht umstellen … es kommt ja auf die Entwicklung drauf an“*) — ein weniger starker Rückgang (−2,4 % nach −3,4 %) zählt bullish. Nicht erneut vorschlagen.
 - **Nicht getestet** (Nutzer-Entscheid, Aufnahme ohne Messung wie Modell 29).
 - Country Profile zeigt Öl weiter als Kurve (nur Anzeige, kein Score).
 

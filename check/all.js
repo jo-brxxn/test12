@@ -176,6 +176,10 @@ const PRUEFUNGEN = [
   { n: 'nuranzeige', s: 1,  d: 'Makro-Karten: keine neue Nur-Anzeige-Zeile (SCORE_ZERO/M28_NUR_ANZEIGE nur die offenen von 2026-12-15)', f: 'check/nuranzeige.js', args: [], browser: false },
   // scorekalender: Nutzer-Regel 2026-12-15 - jede Score-Zeile im Kalender (Feed-Titel = App-Muster, eigene Zeilen, Archiv).
   { n: 'scorekalender', s: 1,  d: 'Score-Zeilen im Kalender: Feed-Titel trifft App-Muster, eigene Kalenderzeilen, Release-Tage in cal_hist', f: 'check/scorekalender.js', args: [], browser: false },
+  // 926 (Nutzer 2026-12-17): Fenster blenden ein, Start-Fenster New releases, Neuladen nach 5 min im Hintergrund.
+  { n: 'fensteranim', s: 20, d: 'Jedes Fenster (Dialog, Auswahl-Fenster) blendet beim Erscheinen ein, Klick darin startet es nicht neu', f: 'check/fensteranim.js', args: [], browser: true },
+  { n: 'startkalender', s: 30, d: 'Start-Fenster New releases: nur bei neuem Release seit der Marke, Kalenderleiste mit Forex Factory sichtbar, Marke synchron', f: 'check/startkalender.js', args: [], browser: true },
+  { n: 'neuladen', s: 20, d: 'Nach > 5 min im Hintergrund laedt die App neu, nicht nach 2 min und nicht bei offener Eingabe', f: 'check/neuladen.js', args: [], browser: true },
   { n: 'csskomm',   s: 1,   d: 'Kein CSS-Kommentar verschluckt Regeln', f: 'check/csskommentar.js', args: [], browser: false },
   { n: 'inlinest',  s: 1,   d: 'Kein Inline-style, der eine Zustandsregel aushebelt', f: 'check/inlinestyle.js', args: [], browser: false },
   { n: 'kartenlook', s: 34, d: 'Kartenoptik und Kopfleiste der Asset-Seite', f: 'check/kartenlook.js', args: [], browser: true },

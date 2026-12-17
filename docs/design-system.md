@@ -2310,3 +2310,10 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 ## Veraltete Indikatorzeile = neutral (2026-12-15, 919)
 - Zeile mit **OUT OF DATE** zählt 0 im Score → **kein Bias-Leuchten** (`glowClass`), Actual ohne Beat/Miss-Farbe, Name 55 % Deckkraft. Wert bleibt sichtbar.
 - Marken `.ir-stale`/`.ir-await`: `max-width:calc(100% - 6px)` (sonst ragen sie beim Umbruch 4–5 px aus der Zelle). Wächter `check/scorekalender.js` D.
+
+## Jedes Fenster blendet ein (Dauerregel seit 2026-12-17, 926)
+- **Nutzer:** *„jedes Mal, wenn man irgendwo draufklickt und sich dann ein neues Fenster öffnet … das kleiner ist, sodass man den Hintergrund noch sieht, dass eine kleine kurze Animation beim Erscheinen benutzt wird“*.
+- **Dialog** `.ov`/`.modal`: Hintergrund `ovFadeIn` 0,18 s + Fenster `modalPopIn` 0,22 s. Ausnahme für die Einstellungs-Dialoge (2026-08-23) **aufgehoben**.
+- **Auswahl-/Schwebefenster** `.data-picker` (alle Varianten), `.zb-ent-pop`, `.stk-mk-fenster` (+ `.stk-mk-bg`): `fensterEin` 0,18 s — nur `opacity` + `scale` (eigene Eigenschaft, verträgt `transform:translate`).
+- **Neues Fenster** = eine dieser Klassen verwenden oder in `check/fensteranim.js` `FENSTER` eintragen; kein `animation:none` an einem Fenster.
+- Einblenden nur beim Erscheinen: Klick/Neuzeichnen im offenen Fenster startet es nicht neu (gemessen, Wächter B FLACKERN).
