@@ -101,6 +101,7 @@ const out = {
 };
 // Jede Zeile braucht einen Beleg - ausser sie sagt ausdruecklich, dass es keinen gibt (ohneQuelle: Bewegung im Sog der Gruppe)
 out.abschnitte.forEach(ab => ab.zeilen.forEach(z => { if (!z.q.length && !z.ohneQuelle) fehlt.push(`Zeile ohne Quelle: ${ab.titel} / ${z.t}`); }));
+if (String(E.kernsatz || '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length > 25) fehlt.push('Kernsatz > 25 Woerter (kein Fliesstext, Regel 10)');
 out.zentralbanken.forEach(z => { if (!z.q.length) fehlt.push(`Zentralbank ohne Quelle: ${z.bank}`); });
 out.analyse.forEach(x => { if (!x.q.length) fehlt.push(`Analyse ohne Quelle: ${x.titel}`); });
 out.setups.forEach(x => { if (!['long', 'short'].includes(x.richtung)) fehlt.push(`Setup ohne Richtung: ${x.paar}`); if (!x.ungueltig.length) fehlt.push(`Setup ohne Invalidierung: ${x.paar}`); });
