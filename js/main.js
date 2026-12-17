@@ -41,7 +41,7 @@ import {gcHelfer,gcAuf,gcStart,gcMarkSpeichern,gcMarkZustand,gcEinbetten,gcBoxHt
 import {srHelfer,openScoreRegeln,srZahnrad,srTyp,srMax} from './scoreregeln.js';
 import {AI_MARKEN,aiMarkeMono} from './marken-icons.js';
 import {sprungLog,sprungtestStart} from './sprungtest.js';
-import {STOCK_IDS,STOCK_ACCENT,STOCK_DEF,aktienHelfer,aktienDatenHolen,karteProfil,karteBewertung,karteQualitaet,karteAnalysten,karteZahlen} from './aktien.js';
+import {STOCK_IDS,STOCK_GRUPPE_VON,STOCK_ACCENT,STOCK_DEF,aktienHelfer,aktienDatenHolen,karteProfil,karteBewertung,karteQualitaet,karteAnalysten,karteZahlen} from './aktien.js';
 // Sektoren-Katalog der MACRO-Zeile (2026-11-12, nur Anzeige) - dieselbe Liste baut sektor_data.json.
 import {SEKTOREN,SEKTOR_FRISCH_TAGE,sektorTitelBasis} from './sektoren-katalog.js';
 import {kachelBildHtml,kachelLaender,kachelFormenLaden,kachelFormenDa} from './kachelbild.js';
@@ -8669,7 +8669,14 @@ function renderSidebar(){
         <button class="np-mv" onclick="event.stopPropagation();moveSbCat('${escJs(cat.l)}',1)" ${ci===allCats.length-1?'disabled':''} aria-label="Kategorie nach unten">▼</button>
       </span>`:''}
     </div>`;
+    // 936: Zwischentitel im Stocks-Stapel, wo die Gruppe wechselt (auch nach eigener Sortierung)
+    let _grp=null;
     return kopf+ids.map((id,idx)=>{
+      const g=cat.l==='Stocks'?STOCK_GRUPPE_VON[id]:null;
+      const zt=g&&g!==_grp?`<div class="np-subcat">${escH(g)}</div>`:'';if(g)_grp=g;
+      return zt+sbZeile(id,idx);
+    }).join('');
+    function sbZeile(id,idx){
       const c=syms.find(d=>d.id===id);const on=selId===id&&curPage==='cur';
       const isCustom=customCatIds.includes(id);
       const sc=symScoreCmp(c);
@@ -8703,7 +8710,8 @@ function renderSidebar(){
           <button class="np-mv" onclick="event.stopPropagation();moveSbSym('${escJs(cat.l)}','${escJs(id)}',1)" ${idx===ids.length-1?'disabled':''} aria-label="Nach unten">▼</button>
           ${isCustom?`<button class="np-mv del" onclick="event.stopPropagation();openDelSym('${escJs(id)}')" aria-label="Entfernen">×</button>`:''}
         </span>`:''}
-      </div>`;}).join('');}).join('');
+      </div>`;}
+  }).join('');
   // ⚠ Nur im Bearbeitungsmodus (und wenn gar kein Asset da ist, sonst kaeme
   // man nie wieder an ein neues heran).
   if(bearb||!syms.length){
@@ -10379,8 +10387,11 @@ function abKerzenBlock(reihe,titel,einheit,assetId,achse,feed,opt){
   // "der Markt stand still" - er heisst aber "wir haben keine Daten".
   if(k.length<2){
     const fehlt=abFeedFehltHinweis(feed);
-    return{leer:true,html:fehlt||`<div class="ab-nodata">No daily series for this window yet.${
-      abChartRange!=='MAX'?' Try <b>MAX</b> — the feed may start later than the selected range.':''}</div>`};
+    // 936: .ab-nodata ist flex - Text in EINEN span, sonst fallen die Leerzeichen um <b>MAX</b> weg ("TryMAX—").
+    // Ganz ohne Reihe (neu aufgenommenes Asset) hilft MAX nicht - dann ehrlich "kommt mit dem naechsten Lauf".
+    const garNix=!(reihe&&reihe.length);
+    return{leer:true,html:fehlt||`<div class="ab-nodata"><span>${garNix?'No prices for this asset yet — they arrive with the next hourly data update.':`No daily series for this window yet.${
+      abChartRange!=='MAX'?' Try <b>MAX</b> — the feed may start later than the selected range.':''}`}</span></div>`};
   }
   // Trend-Overlay (nur Price-Karte, Nutzer 2026-09-25): EMA20-Linien 1D/4H,
   // Neutralband +-0,25 x ATR14, Flaeche Kurs<->EMA in Bias-Farbe.

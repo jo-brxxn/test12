@@ -23,7 +23,9 @@ const NAME = { USD: 'US dollar', EUR: 'Euro', GBP: 'British pound', CHF: 'Swiss 
   GOLD: 'Gold', SILVER: 'Silver', PLATINUM: 'Platinum', COPPER: 'Copper', IRONORE: 'Iron ore', OIL: 'Crude oil', NATGAS: 'Natural gas',
   SP500: 'S&P 500', NAS: 'Nasdaq 100', RUSSELL: 'Russell 2000', DAX: 'DAX', NIKKEI: 'Nikkei 225', BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana',
   NVDA: 'Nvidia', AMD: 'AMD', INTC: 'Intel', AAPL: 'Apple', GOOGL: 'Alphabet', MSFT: 'Microsoft', AMZN: 'Amazon', META: 'Meta', TSLA: 'Tesla',
-  AVGO: 'Broadcom', ORCL: 'Oracle', PLTR: 'Palantir', CRWV: 'CoreWeave' };
+  AVGO: 'Broadcom', ORCL: 'Oracle', PLTR: 'Palantir', CRWV: 'CoreWeave',
+  MU: 'Micron', TSM: 'TSMC', JPM: 'JPMorgan', BAC: 'Bank of America', GS: 'Goldman Sachs', MS: 'Morgan Stanley',
+  RKLB: 'Rocket Lab', ASTS: 'AST SpaceMobile', LUNR: 'Intuitive Machines', PL: 'Planet Labs' };
 const reihe = {}; Object.keys(P).forEach(k => { const m = new Map(); (P[k].series || []).forEach(z => m.set(z[0], z[1])); reihe[k] = m; });
 // letzter Schluss bis einschliesslich Tag d
 const schluss = (k, d) => { const m = reihe[k]; if (!m) return null; let best = null; for (const [t, v] of m) if (t <= d && (!best || t > best[0])) best = [t, v]; return best; };

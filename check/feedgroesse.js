@@ -67,7 +67,11 @@ const EINZELN = ['btc_sentiment.json', 'price_ohlc.json', 'news_archiv.json', 'p
 // price_data.json 1000 KB (767): hochgerechnet auf das volle Fenster (1100 Punkte je Asset) mit Nikkei,
 // Russell, Platin, Eisenerz 991 KB. Nach der Rechnung oben bestimmt die GESAMTmenge, wann die letzte
 // Start-Datei ankommt (alle teilen die Leitung) - und die sinkt mit 767 um ~370 KB (News 30 h).
-const DECKEL_JE = { 'price_data.json': 1000 };
+// 936 (Nutzer 2026-12-17: 10 neue Aktien - Micron, TSMC, 4 Banken, 4 Raumfahrt): je Aktie 3 Jahre Tageskurse
+// ~21 KB (AAPL gemessen 20,7 KB bei 777 Punkten) -> price_data.json ~990 KB; Deckel 1100. Massgeblich bleibt
+// GESAMT_KB (alle Start-Feeds teilen die Leitung): +~260 KB -> ~3500/3700. price_ohlc.json (nur Charts > 183 Tage,
+// einzeln geladen) +~230 KB -> Deckel 1200: 1,2 MB bei 200 KB/s = 6 s, weit unter FEED_TIMEOUT_MS (20 s).
+const DECKEL_JE = { 'price_data.json': 1100, 'price_ohlc.json': 1200 };
 
 const F = [];
 const fail = (t, x) => F.push(`${t}: ${x}`);

@@ -42,6 +42,27 @@ export const AI_MARKEN={
   PLTR: P('#9AA4B0',`<path d="M9,16 L15,8 L22,13 L28,6.5 M15,8 L18,18 L22,13 M9,16 L18,18" fill="none" stroke="#9AA4B0" stroke-width="1"/><circle cx="9" cy="16" r="1.7" fill="#C9D1D9"/><circle cx="15" cy="8" r="1.7" fill="#C9D1D9"/><circle cx="22" cy="13" r="2.2" fill="#E8EDF2"/><circle cx="28" cy="6.5" r="1.7" fill="#C9D1D9"/><circle cx="18" cy="18" r="1.5" fill="#9AA4B0"/>`),
   // CoreWeave: AI server rack
   CRWV: P('#6E5BFF',`<rect x="11" y="4.5" width="14" height="15" rx="1.4" fill="#211c4a" stroke="#6E5BFF" stroke-width="1"/><rect x="13" y="6.5" width="10" height="2.6" rx=".5" fill="#6E5BFF"/><rect x="13" y="10.7" width="10" height="2.6" rx=".5" fill="#6E5BFF"/><rect x="13" y="14.9" width="10" height="2.6" rx=".5" fill="#6E5BFF"/><circle cx="21.4" cy="7.8" r=".6" fill="#7CF0B0"/><circle cx="21.4" cy="12" r=".6" fill="#7CF0B0"/><circle cx="21.4" cy="16.2" r=".6" fill="#7CF0B0"/>`),
+  // ── 2026-12-17 neue Aktien (Nutzer: Chips, Financials, Space) ──
+  // Micron: memory module (DRAM stick)
+  MU: P('#3D9BE9',`<rect x="6" y="8" width="24" height="8.5" rx="1" fill="#14304a" stroke="#3D9BE9" stroke-width="1"/>${[0,1,2,3].map(i=>`<rect x="${8+i*5.4}" y="9.8" width="3.8" height="4.4" rx=".4" fill="#3D9BE9"/>`).join('')}${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${7.6+i*2.5}" y="16.5" width="1.2" height="2" fill="#3D9BE9" opacity=".8"/>`).join('')}`),
+  // TSMC: stacked chip packaging (CoWoS)
+  TSM: P('#D9A441',`<rect x="8" y="14" width="20" height="4" rx=".8" fill="#5a4520"/><rect x="10" y="10.2" width="16" height="3.6" rx=".7" fill="#9a7630"/><rect x="12.5" y="6.4" width="5" height="3.6" rx=".6" fill="#D9A441"/><rect x="18.5" y="6.4" width="5" height="3.6" rx=".6" fill="#D9A441"/>`),
+  // JPMorgan: bank building with columns
+  JPM: P('#B08A62',`<path d="M8,9 L18,4.6 L28,9 Z" fill="#B08A62"/><rect x="8.6" y="9.6" width="18.8" height="1.4" fill="#B08A62"/>${[0,1,2,3].map(i=>`<rect x="${10.2+i*4.6}" y="11.6" width="2" height="5.6" fill="#B08A62" opacity=".85"/>`).join('')}<rect x="7.6" y="17.6" width="20.8" height="1.8" rx=".4" fill="#B08A62"/>`),
+  // Bank of America: payment card
+  BAC: P('#5C7FE0',`<rect x="8" y="6" width="20" height="12.6" rx="1.8" fill="#1c2a55" stroke="#5C7FE0" stroke-width="1.1"/><rect x="8" y="8.6" width="20" height="2.2" fill="#5C7FE0"/><rect x="10.4" y="13" width="4.2" height="3" rx=".6" fill="#C9D1D9"/><rect x="17" y="14.6" width="8.6" height="1.2" rx=".5" fill="#5C7FE0" opacity=".8"/>`),
+  // Goldman Sachs: trading candles
+  GS: P('#7FA7D6',`<path d="M10,6 V18 M18,5 V17 M26,8 V19" stroke="#7FA7D6" stroke-width="1"/><rect x="8.4" y="9" width="3.2" height="6" rx=".4" fill="#7FA7D6"/><rect x="16.4" y="7.4" width="3.2" height="5.4" rx=".4" fill="#2a3b55" stroke="#7FA7D6" stroke-width=".9"/><rect x="24.4" y="10" width="3.2" height="6.4" rx=".4" fill="#7FA7D6"/>`),
+  // Morgan Stanley: wealth – stacked coins
+  MS: P('#4FB3C8',`${[0,1,2].map(i=>`<ellipse cx="14" cy="${17-i*3.2}" rx="5.4" ry="1.8" fill="${i===2?'#4FB3C8':'#2a6f7e'}" stroke="#4FB3C8" stroke-width=".8"/>`).join('')}${[0,1].map(i=>`<ellipse cx="23.5" cy="${17-i*3.2}" rx="4.4" ry="1.6" fill="${i===1?'#4FB3C8':'#2a6f7e'}" stroke="#4FB3C8" stroke-width=".8"/>`).join('')}`),
+  // Rocket Lab: rocket
+  RKLB: P('#D5DAE0',`<path d="M18,3.8 Q21.6,7.4 21.6,13 V16.4 H14.4 V13 Q14.4,7.4 18,3.8 Z" fill="#D5DAE0"/><circle cx="18" cy="10" r="1.5" fill="#121924"/><path d="M14.4,13.6 L11.6,17.6 H14.4 Z M21.6,13.6 L24.4,17.6 H21.6 Z" fill="#9aa3ad"/><path d="M16.2,17.2 L18,20.6 L19.8,17.2 Z" fill="#F0A040"/>`),
+  // AST SpaceMobile: satellite array beaming to a phone
+  ASTS: P('#33C2A0',`<rect x="6" y="4.6" width="13" height="7" rx=".6" fill="#16443a" stroke="#33C2A0" stroke-width=".9"/><path d="M8.6,4.6 V11.6 M11.2,4.6 V11.6 M13.8,4.6 V11.6 M16.4,4.6 V11.6 M6,8.1 H19" stroke="#33C2A0" stroke-width=".5"/><rect x="24" y="12" width="5" height="8.4" rx="1" fill="#2a323d" stroke="#C9D1D9" stroke-width=".9"/><path d="M19.6,12.6 Q22,13.6 23,15.6 M19.2,14.8 Q20.8,15.4 21.6,16.8" fill="none" stroke="#33C2A0" stroke-width="1" stroke-linecap="round"/>`),
+  // Intuitive Machines: moon + lander
+  LUNR: P('#B49CFF',`<circle cx="11.5" cy="9.5" r="4.6" fill="#B49CFF"/><circle cx="13.4" cy="8.4" r="4.2" fill="#121924"/><rect x="19" y="9.4" width="6.4" height="4.4" rx=".8" fill="#C9D1D9"/><path d="M19.6,13.8 L17.4,18.4 M24.8,13.8 L27,18.4 M22.2,13.8 V18.4" stroke="#B49CFF" stroke-width="1.1" stroke-linecap="round"/><path d="M6,19.4 H30" stroke="#6b5fa0" stroke-width="1"/>`),
+  // Planet Labs: Earth with orbit + satellite
+  PL: P('#8FD14F',`<circle cx="16" cy="13" r="5.6" fill="#1d3a5a"/><path d="M12.6,10.6 Q15,9.4 16.4,11.6 Q15.6,13.8 13.2,13.4 Z M17.6,14.4 Q19.6,13.8 20.4,15.6 Q18.6,17.6 17,16.4 Z" fill="#8FD14F"/><ellipse cx="18" cy="12" rx="12" ry="4.2" fill="none" stroke="#8FD14F" stroke-width=".8" opacity=".7" transform="rotate(-14 18 12)"/><rect x="26.4" y="5.6" width="3" height="2.2" rx=".4" fill="#8FD14F"/>`)
 };
 
 // Einfarbige Fassung (assetGlyphHtml): Plakette leer, jede Farbe = currentColor.

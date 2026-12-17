@@ -24799,3 +24799,15 @@ das invers wo anders hin weil es ist weniger wichtig aber muss gesehen werden“
 **34 px** — Ursache die bewusst erzwungene zweite Kopfzeile (`.zb-s-hd:has(.zb-s-inv)::after{flex-basis:100%}`). Jetzt im
 Säulenfuß (16 px, Text 11 px/800, gesperrt, wie *FEDERAL RESERVE*); Kopf auf GOLD = EUR = 34 px. Fehlerklasse: keine weitere
 Stelle mit erzwungenem Umbruch für ein Etikett. Wächter `check/zentralbank.js` A3 INVERSE (Gegenprobe mit 934: rot, 3 Befunde).
+
+## 936 — Stocks: 10 neue Aktien in 5 Gruppen (2026-12-17)
+
+Nutzer: *„einen neuen Stapel … Stocks … deutlich mehr Aktien … oben erstmal die Mag 7 … Chip-Hersteller … CoreWeave, Intel, AMD … Financials, also Banken … Raumindustrie wie SpaceX … aber auch Tesla … Binde die auch alle in den Score … alles anbinden.“*
+
+- **Neu:** MU, TSM (Chips & AI infrastructure), JPM, BAC, GS, MS (Financials), RKLB, ASTS, LUNR, PL (Space). SpaceX nicht börsennotiert → vier gelistete Raumfahrtwerte. Tesla bleibt in den Mag 7. ORCL/PLTR als eigene Gruppe *Software & cloud*.
+- **Angebunden wie die 13 bestehenden:** Profil + Symbol + Akzentfarbe, Score wie S&P 500 (automatisch über `STOCK_IDS`), TradingView live (Ticker/MAP/SRC), Yahoo 3 Jahre Tageskurse, 4H-Trend, Saisonalität, Kerzen-Nachtrag (`backfill-ohlc.yml`), Kennzahlen (`tools/aktien.mjs`, Bank-Umsatz zusätzlich `RevenuesNetOfInterestExpense`), Kalender-/Trade-/Bericht-Aliasse. Kein COT/Retail/Put-Call (gibt es für Einzelaktien hier nicht, wie bei den 13).
+- **Sonde:** `probe-neue-aktien.yml` (`tools/neue-aktien-sonde.mjs`) auf dem Runner.
+- **Feed-Größe (`check/feedgroesse.js`):** gemessen AAPL 20,7 KB je 3 Jahre → price_data.json ~990 KB; Deckel 1000 → 1100, price_ohlc.json (einzeln, nur > 183 Tage) 900 → 1200. Gesamt-Startlast ~3500/3700 KB bleibt die bindende Grenze.
+- **Nebenbei (Fehlerklasse Flex-Text):** „No daily series … Try**MAX**—“ ohne Leerzeichen — `.ab-nodata` ist `display:flex`, Text und `<b>` wurden einzelne Flex-Elemente. Text jetzt in einem `<span>`; ohne jede Reihe (neues Asset) ehrlicher Hinweis „arrive with the next hourly data update“ statt „Try MAX“.
+- **Marker-Wächter:** `check/chartmarker.js` D misst seit 935 gegen die Kerzenzone (`root.__gcZone`) statt den Flächenrand (seit 902 liegen die Bänder in der Fläche → 458 Fehlalarme). Gegenprobe verschiebt die Bänder 140 px in die Kerzen.
+

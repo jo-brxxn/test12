@@ -11,7 +11,10 @@ const PW = process.env.PW_PATH || '/opt/node22/lib/node_modules/playwright';
 const { chromium } = require(PW);
 const { wartenBisDatenDa } = require('./warten.js');
 const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe');
-const IDS = ['SP500', 'NAS', 'DAX', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'AVGO', 'ORCL', 'AMD', 'INTC', 'PLTR', 'CRWV'];
+// 936: + 10 neue Aktien (MU, TSM, JPM, BAC, GS, MS, RKLB, ASTS, LUNR, PL)
+const IDS = ['SP500', 'NAS', 'DAX', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'AVGO', 'ORCL', 'AMD', 'INTC', 'PLTR', 'CRWV',
+  'MU', 'TSM', 'JPM', 'BAC', 'GS', 'MS', 'RKLB', 'ASTS', 'LUNR', 'PL'];
+const N_AKTIEN = IDS.length - 3;
 (async () => {
   const b = await chromium.launch(); const F = [];
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
@@ -31,14 +34,14 @@ const IDS = ['SP500', 'NAS', 'DAX', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'ME
   }, IDS);
   const inhalte = IDS.map(id => R.sym[id]);
   IDS.forEach(id => { const h = R.sym[id]; if (!h) F.push('A: kein Symbol #ai-' + id); else if (/ai-tick/.test(h)) F.push('A: ' + id + ' hat noch die alte Index-Karte'); });
-  if (new Set(inhalte).size !== IDS.length) F.push('A: nicht alle 16 Symbole verschieden (' + new Set(inhalte).size + ')');
+  if (new Set(inhalte).size !== IDS.length) F.push('A: nicht alle ' + IDS.length + ' Symbole verschieden (' + new Set(inhalte).size + ')');
   const aktien = R.dash.filter(d => IDS.includes(d.id));
-  if (aktien.length < 13) F.push('B: nur ' + aktien.length + ' Aktien in Bias scores (Filter Stocks)');
+  if (aktien.length < N_AKTIEN) F.push('B: nur ' + aktien.length + ' Aktien in Bias scores (Filter Stocks)');
   aktien.forEach(d => { if (d.href !== '#ai-' + d.id || !(d.w > 0)) F.push(`B: ${d.id} Symbol ${d.href} Breite ${d.w}`); });
   if (R.mono.length) F.push('C: ohne einfarbige Fassung: ' + R.mono.join(', '));
   err.forEach(e => F.push('JS-Fehler: ' + e));
   await b.close();
   if (GP) { const ok = F.some(f => /alte Index-Karte/.test(f)); console.log(ok ? 'markenicons --gegenprobe: ok (alte Karte gemeldet)' : 'markenicons --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('markenicons: ' + F.length + ' Befund(e)\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log('markenicons: ok (16 eigene, verschiedene Symbole, alle 13 Aktien im Dashboard mit ihrem Symbol, einfarbige Fassung)');
+  console.log('markenicons: ok (' + IDS.length + ' eigene, verschiedene Symbole, alle ' + N_AKTIEN + ' Aktien im Dashboard mit ihrem Symbol, einfarbige Fassung)');
 })().catch(e => { console.log('markenicons: ABBRUCH ' + e.message); process.exit(1); });

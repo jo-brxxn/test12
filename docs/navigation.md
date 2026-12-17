@@ -1682,6 +1682,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 ## Kategorie Stocks (2026-11-13)
 
 - **Assets** (seit 719, Nutzer: *„alle großen Aktien … wie diese big 7 … und auch corewieve“*): AAPL, MSFT, GOOGL, AMZN, NVDA, META, TSLA (Magnificent 7), AVGO, ORCL, AMD, INTC, PLTR, CRWV (`js/aktien.js`, `STOCK_IDS`), Klasse `stock`, Makro = USD.
+- **Gruppen** (seit 936, Nutzer 2026-12-17: *„oben erstmal die Mag 7 … Chip-Hersteller … Financials, also Banken … Raumindustrie wie SpaceX“*): `STOCK_GRUPPEN` (js/aktien.js) = Reihenfolge der Leiste, Zwischentitel `.np-subcat` wo die Gruppe wechselt (auch nach eigener Sortierung). **Mag 7** AAPL MSFT GOOGL AMZN NVDA META TSLA · **Chips & AI infrastructure** AVGO AMD INTC MU TSM CRWV · **Software & cloud** ORCL PLTR · **Financials** JPM BAC GS MS · **Space** RKLB ASTS LUNR PL. SpaceX ist nicht börsennotiert. TSMC = NYSE-ADR in USD; meldet nach IFRS (20-F) → SEC-Quartale leer, nicht geschätzt. Wächter `check/aktien.js` G.
 - **Risiko-Markierung** (seit 719, Nutzer: *„wenn es große Risikos wie hohe Verschuldung gibt dann das kennzeichnen“*): oben in der Firmenkarte jede Flagge mit Wert (`STK_RISIKO_REGELN`); in der Seitenleiste ein rotes „!“ nur bei schweren Finanzrisiken (Schulden, Zinsdeckung, Verlust, Cash-Abfluss).
 - **Score:** wie der S&P 500 — dieselben Ableitungsregeln (`MACRO_DERIVE_RULES`), VIX/AAII (`SENT_MAP`). Kennzahlen zählen NICHT.
 - **Seite:** wie jedes Asset, plus

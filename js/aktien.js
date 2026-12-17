@@ -20,10 +20,23 @@ export function aktienHelfer(h){H=h;}
 // 2026-11-13 zweiter Schritt (Nutzer: "Füg auch noch alle großen Aktien hinzu
 // wie diese big 7 oder so und auch corewieve"): Magnificent 7 zuerst, dann
 // grosse KI-/Tech-Werte. Reihenfolge = Seitenleiste.
-export const STOCK_IDS=['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA','AVGO','ORCL','AMD','INTC','PLTR','CRWV'];
+// 2026-12-17 (Nutzer: "einen neuen Stapel ... Stocks ... oben erstmal die Mag 7 ... Chip-Hersteller ... CoreWeave,
+// Intel, AMD ... Financials, also Banken ... Raumindustrie wie SpaceX ... aber auch Tesla"): Gruppen statt einer
+// Liste. SpaceX ist nicht boersennotiert -> Rocket Lab, AST SpaceMobile, Intuitive Machines, Planet Labs.
+// Tesla bleibt in den Mag 7. Reihenfolge der Gruppen = Seitenleiste (Zwischentitel .np-subcat).
+export const STOCK_GRUPPEN=[
+  {l:'Mag 7',ids:['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']},
+  {l:'Chips & AI infrastructure',ids:['AVGO','AMD','INTC','MU','TSM','CRWV']},
+  {l:'Software & cloud',ids:['ORCL','PLTR']},
+  {l:'Financials',ids:['JPM','BAC','GS','MS']},
+  {l:'Space',ids:['RKLB','ASTS','LUNR','PL']}
+];
+export const STOCK_IDS=STOCK_GRUPPEN.flatMap(g=>g.ids);
+export const STOCK_GRUPPE_VON=Object.fromEntries(STOCK_GRUPPEN.flatMap(g=>g.ids.map(id=>[id,g.l])));
 // Akzentfarbe des Symbols (Kursverlauf im Rahmen wie bei den Indizes).
 // ⚠ Kein Rot (Design-Regel: Rot nur bearish/Warnung).
-export const STOCK_ACCENT={NVDA:'#76B900',AMD:'#F08A24',INTC:'#2A8DE0',AAPL:'#A9B3BD',GOOGL:'#5B8DEF',MSFT:'#00A4EF',AMZN:'#FF9900',META:'#0866FF',TSLA:'#B8C0C8',AVGO:'#CC9A32',ORCL:'#C77A4E',PLTR:'#9AA4B0',CRWV:'#6E5BFF'};
+export const STOCK_ACCENT={NVDA:'#76B900',AMD:'#F08A24',INTC:'#2A8DE0',AAPL:'#A9B3BD',GOOGL:'#5B8DEF',MSFT:'#00A4EF',AMZN:'#FF9900',META:'#0866FF',TSLA:'#B8C0C8',AVGO:'#CC9A32',ORCL:'#C77A4E',PLTR:'#9AA4B0',CRWV:'#6E5BFF',
+  MU:'#3D9BE9',TSM:'#D9A441',JPM:'#B08A62',BAC:'#5C7FE0',GS:'#7FA7D6',MS:'#4FB3C8',RKLB:'#D5DAE0',ASTS:'#33C2A0',LUNR:'#B49CFF',PL:'#8FD14F'};
 
 // ── Feste Firmenprofile ──────────────────────────────────────────────────
 // Struktur, keine Tageszahlen: was die Firma macht, womit sie Geld verdient,
@@ -120,7 +133,77 @@ export const STOCK_PROFIL={
     vorteil:['Search scale and data','Own AI models (Gemini) and own AI chips (TPU)','Android and Chrome distribution'],
     partner:[['Distribution','Apple (default search in Safari), Samsung and Android phone makers'],['AI chips','TPU co-design with Broadcom; also buys NVIDIA GPUs'],['Cloud customers','enterprises and AI labs (e.g. Anthropic)']],
     risiko:['Antitrust: US search and ad-tech cases, EU rules','AI chat assistants may shift search traffic','Advertising depends on the economic cycle','Very high AI capex'],
-    treiber:['Search and YouTube ad growth','Cloud growth and margin','Antitrust rulings']}
+    treiber:['Search and YouTube ad growth','Cloud growth and margin','Antitrust rulings']},
+  MU:{name:'Micron',full:'Micron Technology, Inc.',ticker:'NASDAQ: MU',
+    was:'Makes memory chips (DRAM, NAND) in its own fabs – one of three large DRAM makers worldwide.',
+    geld:[['Data center','HBM for AI accelerators, server DRAM and SSDs – the growth driver'],['Mobile & client','DRAM and NAND for phones and PCs'],['Automotive & embedded','memory for cars and industrial devices']],
+    vorteil:['One of only three large DRAM makers (with Samsung and SK Hynix)','HBM supplier for NVIDIA and AMD accelerators','Own fabs in the US, Japan, Taiwan and Singapore'],
+    partner:[['Customers','NVIDIA and AMD (HBM), hyperscalers, PC and phone makers'],['Government','US CHIPS Act grants for new fabs in Idaho and New York'],['Competitors','Samsung, SK Hynix']],
+    risiko:['Memory is cyclical – prices swing with supply and demand','Very high capex for new fabs','China restricts Micron chips in critical infrastructure (since 2023)','HBM share battle with SK Hynix and Samsung'],
+    treiber:['DRAM and NAND prices','HBM revenue and share','Gross margin guidance']},
+  TSM:{name:'TSMC',full:'Taiwan Semiconductor Manufacturing Co. (ADR)',ticker:'NYSE: TSM',
+    was:'The largest contract chip manufacturer (foundry) – builds the chips others design. Trades in New York as ADR in USD.',
+    geld:[['High-performance computing','AI accelerators and CPUs for NVIDIA, AMD, Broadcom and hyperscalers – the largest platform'],['Smartphone','chips for Apple, Qualcomm, MediaTek'],['IoT, automotive, other','chips for cars, devices and industry']],
+    vorteil:['Lead in leading-edge processes (3 nm, 2 nm)','Advanced packaging (CoWoS) – the bottleneck for AI chips','Majority share of the global foundry market'],
+    partner:[['Customers','Apple, NVIDIA, AMD, Broadcom, Qualcomm, MediaTek, Intel (some products)'],['Equipment','ASML (lithography), Applied Materials, Tokyo Electron'],['Sites','Taiwan; new fabs in Arizona, Japan and Germany']],
+    risiko:['Geopolitics: most capacity sits in Taiwan','US tariffs on chips and export controls','Customer concentration (Apple, NVIDIA)','Higher cost of overseas fabs'],
+    treiber:['Monthly revenue report (around the 10th)','AI demand and CoWoS capacity','Gross margin guidance at quarterly results']},
+  JPM:{name:'JPMorgan',full:'JPMorgan Chase & Co.',ticker:'NYSE: JPM',
+    was:'The largest US bank: retail banking, investment banking, trading and asset management.',
+    geld:[['Consumer & Community Banking','Chase deposits, cards, mortgages, auto loans'],['Commercial & Investment Bank','advisory, underwriting, trading (Markets), payments, corporate lending'],['Asset & Wealth Management','J.P. Morgan asset management and private bank']],
+    vorteil:['Largest deposit base and balance sheet of the US banks','Leader in investment-banking fees and trading','Earnings spread across many businesses'],
+    partner:[['Regulators','Federal Reserve (stress tests, capital rules), OCC, FDIC'],['Customers','households, companies, governments, investors'],['Key person','CEO Jamie Dimon – succession question']],
+    risiko:['Net interest income falls when the Fed cuts','Credit losses in a recession (cards, commercial real estate)','Capital rules can tie up capital','Succession risk at the top'],
+    treiber:['Net interest income guidance','Trading and investment-banking fees','Credit provisions and charge-offs']},
+  BAC:{name:'Bank of America',full:'Bank of America Corporation',ticker:'NYSE: BAC',
+    was:'Second-largest US bank: very large deposit base, consumer banking, wealth management (Merrill) and investment banking.',
+    geld:[['Consumer Banking','deposits, cards, mortgages'],['Global Wealth & Investment Management','Merrill and the private bank'],['Global Banking','corporate lending, investment banking'],['Global Markets','trading']],
+    vorteil:['Large low-cost deposit base','Strong digital banking','Wealth management scale (Merrill)'],
+    partner:[['Regulators','Federal Reserve, OCC, FDIC'],['Shareholder','Berkshire Hathaway (large stake, reduced since 2024)']],
+    risiko:['Most rate-sensitive of the big banks – large bond book with unrealized losses','Net interest income depends on the Fed path','Credit losses in a downturn'],
+    treiber:['Net interest income','Deposit growth and deposit costs','Bond-book losses and capital ratios']},
+  GS:{name:'Goldman Sachs',full:'The Goldman Sachs Group, Inc.',ticker:'NYSE: GS',
+    was:'Investment bank: M&A advice, underwriting, trading plus asset and wealth management.',
+    geld:[['Global Banking & Markets','M&A advisory, equity and debt underwriting, trading in rates, FX, commodities and equities'],['Asset & Wealth Management','private wealth, asset management, private credit and equity'],['Platform Solutions','consumer partnerships – being reduced']],
+    vorteil:['Top position in M&A advisory league tables','Leading trading franchise','Growing fee-based wealth and asset management'],
+    partner:[['Clients','companies, governments, institutional investors, wealthy families'],['Regulators','Federal Reserve (stress tests)']],
+    risiko:['Earnings depend on deal and trading activity – very cyclical','Market shocks hit trading and own investments','Capital requirements'],
+    treiber:['M&A and IPO volumes','Trading revenue at quarterly results','Asset and wealth management fees']},
+  MS:{name:'Morgan Stanley',full:'Morgan Stanley',ticker:'NYSE: MS',
+    was:'Investment bank and one of the largest wealth managers (incl. E*TRADE).',
+    geld:[['Wealth Management','advisors, E*TRADE, workplace plans – the largest and most stable part'],['Institutional Securities','investment banking and trading'],['Investment Management','asset management']],
+    vorteil:['Large fee-based wealth business – steadier than trading','Strong equities trading franchise','Client assets grow via E*TRADE and workplace plans'],
+    partner:[['Shareholder','Mitsubishi UFJ Financial Group (large stake, joint ventures in Japan)'],['Regulators','Federal Reserve']],
+    risiko:['Wealth fees fall with stock prices','Investment banking and trading are cyclical','Capital requirements'],
+    treiber:['Net new assets in wealth management','Equity trading and investment-banking fees','Wealth management pre-tax margin']},
+  RKLB:{name:'Rocket Lab',full:'Rocket Lab Corporation',ticker:'NASDAQ: RKLB',
+    was:'Launch provider (Electron; Neutron in development) and maker of spacecraft and satellite parts.',
+    geld:[['Launch services','Electron small rockets and HASTE suborbital tests; Neutron medium rocket in development'],['Space systems','satellite buses, solar panels, reaction wheels, software – the larger part of revenue']],
+    vorteil:['Most frequent US launcher after SpaceX','Vertically integrated – builds most satellite parts itself','Growing backlog incl. US government constellations'],
+    partner:[['Customers','NASA, US Space Force, Space Development Agency, commercial operators'],['Competitor','SpaceX (launch)']],
+    risiko:['Neutron delays and development cost','Losses and share dilution','Competition from SpaceX','Dependence on government contracts'],
+    treiber:['Neutron first-launch timing','Backlog and new contracts','Launch cadence']},
+  ASTS:{name:'AST SpaceMobile',full:'AST SpaceMobile, Inc.',ticker:'NASDAQ: ASTS',
+    was:'Building a satellite network that connects directly to normal smartphones (space-based cellular broadband).',
+    geld:[['Pre-revenue','first BlueBird satellites in orbit; revenue to come from shares of operator fees and government contracts']],
+    vorteil:['Very large antenna arrays – broadband to unmodified phones','Agreements with many mobile operators','Large patent portfolio'],
+    partner:[['Operators and investors','AT&T, Verizon, Vodafone, Rakuten'],['Investors','Google, American Tower'],['Launch','SpaceX, Blue Origin, ISRO']],
+    risiko:['Pre-revenue: depends on launching the constellation on time','Very high capex and share dilution','Competition: SpaceX Starlink direct-to-cell','Spectrum and FCC approvals'],
+    treiber:['Satellite launch schedule','Start of commercial service','Financing and spectrum deals']},
+  LUNR:{name:'Intuitive Machines',full:'Intuitive Machines, Inc.',ticker:'NASDAQ: LUNR',
+    was:'Lunar landers and space infrastructure: Moon missions, lunar data relay, NASA services.',
+    geld:[['Delivery services','landing payloads on the Moon (NASA CLPS)'],['Data transmission','Near Space Network contract for lunar communications'],['Infrastructure','lunar terrain vehicle, engineering services']],
+    vorteil:['First commercial lander on the Moon (IM-1, February 2024)','NASA contracts across several programs'],
+    partner:[['Customer','NASA (CLPS, Near Space Network, lunar terrain vehicle)'],['Launch','SpaceX']],
+    risiko:['Mission risk: IM-1 and IM-2 tipped over on landing','Almost fully dependent on NASA budgets','Small, loss-making company'],
+    treiber:['Mission outcomes','NASA contract awards','NASA budget']},
+  PL:{name:'Planet Labs',full:'Planet Labs PBC',ticker:'NYSE: PL',
+    was:'Runs the largest fleet of Earth-imaging satellites and sells daily imagery and analytics.',
+    geld:[['Data subscriptions','imagery and analytics for governments (defense, intelligence) and companies (agriculture, insurance)'],['Satellite services','building and operating satellites for governments']],
+    vorteil:['Images the whole land surface of the Earth every day','Large image archive for change detection and AI'],
+    partner:[['Customers','US and European governments (defense), NATO, agriculture and insurance companies'],['Launch','SpaceX'],['Google','shareholder since the Terra Bella deal (2017), partner on satellites']],
+    risiko:['Government budgets are a large share of revenue','Not consistently profitable','Competition from other imaging providers'],
+    treiber:['Government contract wins','Backlog growth','Path to profitability']}
 };
 export const STOCK_DEF=STOCK_IDS.map(id=>{const p=STOCK_PROFIL[id];return{id,name:p.name,full:p.full,bias:'neu',
   genBull:p.vorteil.slice(0,2),genBear:p.risiko.slice(0,2)};});

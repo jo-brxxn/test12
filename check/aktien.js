@@ -24,13 +24,19 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 const {chromium}=require(PW);const path=require('path');
 const { wartenBisDatenDa } = require('./warten.js');
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPR=process.argv.includes('--gegenprobe-risiko');
-const AKTIEN=['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA','AVGO','ORCL','AMD','INTC','PLTR','CRWV'];
+// 936 (Nutzer 2026-12-17: Stapel Stocks mit Mag 7, Chips, Financials, Space): 23 Aktien in 5 Gruppen.
+//   G) Seitenleiste: Zwischentitel in Gruppenreihenfolge, jede Aktie unter ihrem Titel (--gegenprobe-gruppen: Titel weg -> rot)
+const GRUPPEN=[['Mag 7',['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']],['Chips & AI infrastructure',['AVGO','AMD','INTC','MU','TSM','CRWV']],
+  ['Software & cloud',['ORCL','PLTR']],['Financials',['JPM','BAC','GS','MS']],['Space',['RKLB','ASTS','LUNR','PL']]];
+const AKTIEN=GRUPPEN.flatMap(g=>g[1]);
+const GPG=process.argv.includes('--gegenprobe-gruppen');
 (async()=>{
   const b=await chromium.launch();const F=[];
   for(const [W,H] of [[1440,900],[390,844]]){
     const ctx=await b.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});
     await ctx.route(/stock_data\.json/,r=>r.fulfill({path:path.join(__dirname,'fixtures','stock_test.json'),contentType:'application/json'}));
     if(GP)await ctx.route(/\/js\/main\.js/,async r=>{const res=await r.fetch();let t=await res.text();t=t.replace("${aktie?`${abReihenTitel('Company')}","${false?`${abReihenTitel('Company')}");r.fulfill({response:res,body:t});});
+    if(GPG)await ctx.route(/\/js\/main\.js/,async r=>{const res=await r.fetch();let t=await res.text();t=t.replace('`<div class="np-subcat">${escH(g)}</div>`',"''");r.fulfill({response:res,body:t});});
     if(GPR)await ctx.route(/\/js\/aktien\.js/,async r=>{const res=await r.fetch();let t=await res.text();t=t.replace("return (s.de!=null&&s.de>1.5)","return false&&(s.de!=null&&s.de>1.5)");r.fulfill({response:res,body:t});});
     const p=await ctx.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
     await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
@@ -40,6 +46,12 @@ const AKTIEN=['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA','AVGO','ORCL','A
     const A=await p.evaluate(ids=>({kat:[...document.querySelectorAll('#sidebar *')].some(e=>e.textContent.trim()==='Stocks'),
       s:ids.map(id=>{const s=syms.find(x=>x.id===id);return s?id+':'+assetCls(id)+':'+macroCcyFor(id):id+':fehlt';})}),AKTIEN);
     if(!A.kat)F.push(o+' A: keine Kategorie "Stocks" in der Seitenleiste');
+    // G) Gruppen-Zwischentitel: Reihenfolge der Leiste ablesen (Titel und Aktien-Zeilen in DOM-Reihenfolge)
+    const G=await p.evaluate(ids=>[...document.querySelectorAll('#sidebar .np-subcat, #sidebar [data-sym]')].map(e=>e.classList.contains('np-subcat')?'#'+e.textContent.trim():e.dataset.sym).filter(x=>x[0]==='#'||ids.includes(x)),AKTIEN);
+    let akt=null;const unter={};G.forEach(x=>{if(x[0]==='#')akt=x.slice(1);else unter[x]=akt;});
+    const titel=G.filter(x=>x[0]==='#').map(x=>x.slice(1));
+    if(titel.join('|')!==GRUPPEN.map(g=>g[0]).join('|'))F.push(o+' G: Zwischentitel '+JSON.stringify(titel)+' statt '+GRUPPEN.map(g=>g[0]).join(', '));
+    GRUPPEN.forEach(([l,ids])=>ids.forEach(id=>{if(unter[id]!==l)F.push(o+' G: '+id+' steht unter '+(unter[id]||'keinem Titel')+' statt '+l);}));
     A.s.forEach(x=>{if(!/:stock:USD$/.test(x))F.push(o+' A: '+x+' (erwartet Klasse stock, Makro USD)');});
     // F) Warnzeichen in der Seitenleiste (Daten laden nach ~2,5 s)
     await p.waitForTimeout(3500);
@@ -70,8 +82,9 @@ const AKTIEN=['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA','AVGO','ORCL','A
     await ctx.close();
   }
   await b.close();
+  if(GPG){const ok=F.some(f=>/ G: Zwischentitel/.test(f));console.log(ok?'aktien --gegenprobe-gruppen: ok (fehlende Zwischentitel gemeldet)':'aktien --gegenprobe-gruppen: FEHLER');process.exit(ok?0:1);}
   if(GPR){const ok=F.some(f=>/F: CoreWeave-Firmenkarte/.test(f));console.log(ok?'aktien --gegenprobe-risiko: ok (fehlende Risiko-Markierung gemeldet)':'aktien --gegenprobe-risiko: FEHLER');process.exit(ok?0:1);}
   if(GP){const ok=F.some(f=>/C: Karte "Company" fehlt/.test(f));console.log(ok?'aktien --gegenprobe: ok (fehlende Company-Reihe gemeldet)':'aktien --gegenprobe: FEHLER\n  '+F.join('\n  '));process.exit(ok?0:1);}
   if(F.length){console.log('aktien: '+F.length+' Befund(e)\n  '+F.slice(0,30).join('\n  '));process.exit(1);}
-  console.log('aktien: ok (Kategorie Stocks mit 13 Aktien, Risiko-Markierung, Makro wie S&P 500, Company/Valuation/Growth & quality + Analysts/Earnings/Seasonality, Werte = Datei)');
+  console.log('aktien: ok (Kategorie Stocks mit '+AKTIEN.length+' Aktien in '+GRUPPEN.length+' Gruppen, Risiko-Markierung, Makro wie S&P 500, Company/Valuation/Growth & quality + Analysts/Earnings/Seasonality, Werte = Datei)');
 })().catch(e=>{console.log('aktien: ABBRUCH '+e.message);process.exit(1);});

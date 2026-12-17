@@ -18,7 +18,7 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 //      nicht noch einen Marker ... sondern ebenfalls so kennzeichnest"): jeder Eintrag mit bis steht als EINE
 //      Klammer (path.gc-ph) ueber/unter den Kerzen der Phase - keine Kerzenfarbe auf der Klammerzeile, kein
 //      Kasten auf einer Klammer; Stichpunkt "Period: ..." im Text. Alle Assets mit Markern, 3M/1Y, 1180 + 390 px.
-// --gegenprobe: Baender in die Flaeche + Klammer mitten in die Kerzen (Route) -> D und G rot.
+// --gegenprobe: Baender 140 px in die Kerzenzone verschoben (935; vorher: Baender in die Flaeche, seit 902 Normalfall) + Klammer mitten in die Kerzen (Route) -> D und G rot.
 const {chromium}=require(PW);const fs=require('fs'),path=require('path');
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
 // 931: Quelle = markers/<ASSET>.json (gebaut von tools/marker.mjs), geladen erst beim Oeffnen eines Charts
@@ -31,7 +31,7 @@ const EBENE={};{const z={};CE.forEach(e=>{z[e.a]=z[e.a]||{};z[e.a][e.st]=(z[e.a]
   // C) statisch
   CE.forEach(e=>{const t=[e.t,...(e.p||[])].join(' ');if(e.bis&&!(e.bis>e.d))F.push(`G ${e.id}: bis vor d`);if(/\b[A-Z]{3}\/[A-Z]{3}\b|\bvs\.? USD\b|US cents|against the (US )?dollar/i.test(t)&&e.a!=='USD')F.push(`C ${e.id}: Paar-Vergleich im Text "${t}"`);});
   const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});
-  if(GP)await ctx.route(/\/js\/grosschart\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace("d.hidden = true; E.f.parentNode.insertBefore(d, E.f);","d.hidden = true; E.f.appendChild(d);").replace("yk = ext(it, !unten);","yk = (ext(it, true) + ext(it, false)) / 2;")});});
+  if(GP)await ctx.route(/\/js\/grosschart\.js(\?|$)/,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace("el.style.top = r.top + 'px';","el.style.top = (r.top + (el.classList.contains('gc-bo') ? 140 : -140)) + 'px';").replace("yk = ext(it, !unten);","yk = (ext(it, true) + ext(it, false)) / 2;")});});
   const p=await ctx.newPage();const E=[];p.on('pageerror',e=>E.push(e.message));
   await p.addInitScript(()=>{try{localStorage.setItem('fxpro_help_seen','1');localStorage.setItem('fxpro_intro_anim_enabled','0');}catch(e){}});
   await p.goto('http://127.0.0.1:'+PORT+'/index.html');
