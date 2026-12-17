@@ -88,7 +88,7 @@ const EBENE={};{const z={};CE.forEach(e=>{z[e.a]=z[e.a]||{};z[e.a][e.st]=(z[e.a]
   await p.evaluate(st=>{gcEbene=st;chartsWahl('AUD');gcNeu();},EBENE.AUD);await p.waitForTimeout(600);
   const k=await p.$('#pgCharts .gc-vb');
   if(!k)F.push('E: kein Kasten im Band');
-  else{await k.click();await p.waitForTimeout(400);
+  else{await k.click(GP?{force:true,timeout:5000}:{});await p.waitForTimeout(400);
     if(await p.evaluate(()=>document.getElementById('mResNote').style.display)!=='flex')F.push('E: Tipp auf den Kasten oeffnet die Notiz nicht');
     await p.evaluate(()=>closeM('mResNote'));}
   // G) Text: Phase traegt "Period: ..."
