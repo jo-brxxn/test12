@@ -2328,7 +2328,7 @@ body.compact-view .rub-summary{display:block}
 .rep-leer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--t2);font-size:var(--fs-sm)}
 .rep-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);padding:18px 22px 20px;margin-bottom:14px;color:#E8EEF8;
   background:radial-gradient(120% 140% at 100% 0%,var(--rail-on) 0%,transparent 55%),linear-gradient(135deg,var(--rail-bg) 0%,var(--rail-edge) 100%);
-  box-shadow:inset 0 -3px 0 var(--tonk,var(--t3))}
+  border-bottom:3px solid var(--tonk,var(--t3))}   /* Kante als Rand, nicht als Schatten: der Kopf ist ein Band, keine Karte (hierarchie) */
 .rep-hero.ton-bull{--tonk:var(--green)}.rep-hero.ton-bear{--tonk:var(--red)}
 .rep-hero-zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .rep-logo{font-size:17px}
@@ -2349,7 +2349,7 @@ body.compact-view .rub-summary{display:block}
 .rep-kz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rep-kz-k{display:flex;flex-direction:column;gap:4px;padding:9px 10px;border-radius:var(--rss);background:var(--ctl-bg)}
 .rep-kz-k span{font:700 var(--fs-xs)/1.2 var(--ff-text);color:var(--t2)}
-.rep-kz-k b{font:800 var(--fs-lg)/1 var(--ff-text);font-variant-numeric:tabular-nums;color:var(--t1)}
+.rep-kz-k b{font:800 var(--fs-md)/1 var(--ff-text);font-variant-numeric:tabular-nums;color:var(--t1)}
 .rep-kz-k.bull b,.rep-st b.bull,.rep-chip.bull b{color:var(--green)}
 .rep-kz-k.bear b,.rep-st b.bear,.rep-chip.bear b{color:var(--red)}
 .rep-st{display:flex;flex-direction:column;gap:7px}
@@ -9233,11 +9233,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-928 - Neue Seite Reports: Tagesbericht + Wochenrueckblick je Asset-Kategorie"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-929 - Reports: jede Karte mit Info-Knopf, Kopf als Band, Kennzahlen 15 px"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-928</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-929</span>
     </span>
   </div>
   <div class="hdr-r">

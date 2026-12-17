@@ -67,7 +67,19 @@ function quellen(q) {
   if (!q || !q.length) return '';
   return `<div class="rep-q">${q.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener" title="${esc(s.t)}"><span>${esc(s.s)}</span>${esc(s.t)}</a>`).join('')}</div>`;
 }
-const karte = (titel, inhalt, extra = '', stil = '') => `<div class="ab-tile rep-karte${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><div class="ab-tile-hd"><span class="ab-tile-t">${titel}</span></div>${inhalt}</div>`;
+// jede Karte mit Titel bekommt ihr ⓘ (Nutzer 2026-09-26, check/hierarchie.js)
+const INFO = {
+  'Key points': ['<b>The day in five lines</b> | most important first', '<b>Bold</b> = what moved, <i>italic</i> = context'],
+  'Key moves': ['<b>Close to close</b> | from the reference close to the last close in the report', 'Numbers come from the price feed, not from the text'],
+  'FX strength': ['<b>Basket strength</b> | log return vs USD, minus the average of all 8 majors', 'Blue = stronger than the basket, red = weaker'],
+  'Day by day': ['<b>One line per trading day</b> | the driver + the biggest moves of that day', 'Moves = that day vs the previous close'],
+  'Releases': ['<b>Actual / Forecast / Previous</b> | from the calendar feed', 'Colour of the actual = effect on that currency', 'Times in your local time'],
+  'Next up': ['<b>What comes next</b> | events that can extend or break the moves above'],
+  'Next week': ['<b>What comes next week</b> | events that can extend or break the moves above'],
+  'Watch': ['<b>Open questions</b> | what decides whether the move continues'],
+};
+const INFO_KAT = ['<b>One card per asset category</b> | the line title says why it moved', 'Chips = move of each asset (FX vs basket, others close to close)', '<b>Sources</b> | headline + outlet, opens the article', '<i>No dedicated headline</i> = moved with its group'];
+const karte = (titel, inhalt, extra = '', stil = '', info = null) => `<div class="ab-tile rep-karte${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><div class="ab-tile-hd"><span class="ab-tile-t">${titel}</span>${H.abInfoBtn ? H.abInfoBtn(String(titel).split('<span')[0].trim(), info || INFO[titel] || INFO_KAT) : ''}</div>${inhalt}</div>`;
 
 // ── Seite ───────────────────────────────────────────────────────────────────
 export function renderBerichte() {
