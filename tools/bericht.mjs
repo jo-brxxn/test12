@@ -78,7 +78,49 @@ const termin = x => {
   return { ccy: x.ccy, name: x.name, zeit: String(e.t).slice(0, 16).replace('Z', ''), a: e.a, f: e.f || '', p: e.p || '', b: x.b || '', note: x.note || '' };
 };
 
-const out = {
+// ── 932 ZAHLEN IN KLAMMERN (Nutzer 2026-12-17: "wenn du da in den Berichten Bewegungen beschreibst, beziehungsweise Daten,
+// dann bitte ganz kurz in Klammern Actual, Forecast, Previous ... Oder wenn Yields fallen oder steigen ... den Eintageswert")
+// Der Entwurf schreibt Platzhalter, das Skript setzt die echten Werte ein (Regel 4 - nichts getippt):
+//   {rel:USD|CPI y/y}            -> (A 3.7% · F 3.6% · P 3.5%)     letzter Termin im Berichtszeitraum; |YYYY-MM-DD = genau der Tag
+//   {y:USD|10Y}  {y:GBP|2Y}      -> (4.94%, −6 bp)                 Rendite am Tag + Veraenderung zum Vortag in Basispunkten
+//   {mv:EUR/GBP} {mv:GOLD}       -> (+0.31%)                       Schluss zu Vortags-Schluss; Waehrung allein = vs Korb
+// Tag = Berichtsende (E.bis), mit |YYYY-MM-DD ein anderer.
+const BOND = (() => { try { return LESEN('bond_data.json'); } catch (e) { return {}; } })();
+const vz = (x, st = 2) => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(st);
+function relWert(ccy, name, tag) {
+  const k = KAL.filter(e => e.c === ccy && e.n === name && (tag ? String(e.t).slice(0, 10) === tag : String(e.t).slice(0, 10) >= E.von && String(e.t).slice(0, 10) <= E.bis) && e.a !== '' && e.a != null);
+  if (!k.length) return null;
+  const e = k.sort((p, q) => String(q.t).localeCompare(String(p.t)))[0];
+  return `(A ${e.a} · F ${e.f || '—'} · P ${e.p || '—'})`;
+}
+function yWert(ccy, lz, tag) {
+  const r = BOND[ccy] && BOND[ccy][lz + ' Bond Yield']; if (!r || !Array.isArray(r.series)) return null;
+  const z = r.series.filter(x => x[0] <= (tag || E.bis)).sort((a, b) => a[0] < b[0] ? -1 : 1); if (z.length < 2) return null;
+  const [d1, v1] = z[z.length - 1], v0 = z[z.length - 2][1]; if (tag && d1 !== tag) return null;
+  return `(${(+v1).toFixed(2)}%, ${vz((v1 - v0) * 100, 0)} bp)`;
+}
+function mvWert(spec, tag) {
+  const d = tag || E.bis;
+  if (spec === 'USD' || FX.includes(spec)) { const v = vortag(spec, d); const st = v && staerke(v, d); return st ? `(${vz(st[spec])}% vs basket)` : null; }
+  const m = kursReihe(spec); if (!m) return null;
+  const t = [...m.keys()].filter(x => x <= d).sort(); if (t.length < 2 || t[t.length - 1] !== d) return null;
+  return `(${vz((m.get(t[t.length - 1]) / m.get(t[t.length - 2]) - 1) * 100)}%)`;
+}
+const zahlenEin = t => typeof t !== 'string' ? t : t.replace(/\{(rel|y|mv):([^}|]+)(?:\|([^}|]+))?(?:\|(\d{4}-\d{2}-\d{2}))?\}/g, (a, art, x, y, tag) => {
+  // rel: x=Waehrung, y=Name; y: x=Waehrung, y=Laufzeit; mv: x=Asset/Paar, y=Tag
+  let w = null;
+  if (art === 'rel') w = relWert(x, y, tag);
+  else if (art === 'y') w = yWert(x, y, tag);
+  else w = mvWert(x, /^\d{4}-\d{2}-\d{2}$/.test(y || '') ? y : tag);
+  if (!w) { fehlt.push('Platzhalter ohne Wert: ' + a); return a; }
+  return w;
+});
+const tief = o => Array.isArray(o) ? o.map(tief) : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'q' ? v : tief(v)])) : zahlenEin(o);
+// Handgetippte Daten-Vergleiche ("4.8% vs 4.9% expected") sind verboten -> {rel:...}
+const GETIPPT = /\d(?:\.\d+)?\s*%?\*{0,2}\s+vs\.?\s+[−-]?\d/;
+JSON.stringify(E, (k, v) => { if (typeof v === 'string' && k !== 'u' && GETIPPT.test(v)) fehlt.push('Getippter Daten-Vergleich (statt {rel:...}): ' + v); return v; });
+
+const out0 = {
   v: 1, id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, stand: E.stand, erstellt: new Date().toISOString(),
   titel: E.titel, ton: E.ton, kernsatz: E.kernsatz, punkte: E.punkte || [],
   kennzahlen: (E.kennzahlen || []).map(a => ({ a, name: NAME[a] || a, ...bewegung(a) })),
@@ -99,6 +141,7 @@ const out = {
   termine: (E.termine || []).map(termin).filter(Boolean),
   weiter: E.weiter || [], beobachten: E.beobachten || [],
 };
+const out = tief(out0);
 // Jede Zeile braucht einen Beleg - ausser sie sagt ausdruecklich, dass es keinen gibt (ohneQuelle: Bewegung im Sog der Gruppe)
 out.abschnitte.forEach(ab => ab.zeilen.forEach(z => { if (!z.q.length && !z.ohneQuelle) fehlt.push(`Zeile ohne Quelle: ${ab.titel} / ${z.t}`); }));
 if (String(E.kernsatz || '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length > 25) fehlt.push('Kernsatz > 25 Woerter (kein Fliesstext, Regel 10)');

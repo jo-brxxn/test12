@@ -24768,3 +24768,19 @@ Nutzer: *„verschiebe die Kategorie Reports weiter nach unten“* → hinter Ca
 *„wenn ich bestimmte Assets auf der Watchlist habe … müssen die Nachrichten … weiter oben ein bisschen separiert stehen“* →
 Karte *On your watchlist* (`H.watchIds()` = `watchlistPairs()` → `watchInvolvedAssets`). Wächter `check/berichte.js` C:
 Leiste hinter Calendar, keine Quellen außerhalb des Fußes, Fuß zu, Watchlist-Zeilen nur oben (Test-Watchlist EUR/USD).
+
+### 2026-12-17 — Reports: Zahlen in Klammern, Pricing in %, Reaktionen geprüft (933)
+Nutzer: *„in Klammern Actual Data, dann den Forecast und den Previous … Yields … den Eintageswert“*, *„17% … für einen Hike
+gepreist … enttäuscht … Hike-Priced … zu wie viel Prozent … analysiere wirklich in Tiefe … Walsh … Formulierung brauche ich …
+hinterfrage alles“*.
+- `tools/bericht.mjs`: Platzhalter `{rel:}` `{y:}` `{mv:}` (Kalender, `bond_data.json`, Kurse); Abbruch bei getipptem
+  Vergleich und Platzhalter ohne Wert. Gefunden und ersetzt: GBP GDP, AUD Arbeitsmarkt, CAD PPI.
+- Wochenbericht neu recherchiert: Pricing je Bank in % (Fed ~98 %, RBA ~97 %, RBNZ ~88 %, BoC >80–90 %, SNB 17 %),
+  Warsh-Wortlaut (*„I do not, in my judgment, think inflation's gotten worse“*, per CNBC/KPMG — federalreserve.gov im Netz
+  der Sitzung gesperrt), BoC Januar ~60 % → ~24 %, RBNZ-Pfad 3,42 % unter Markt ~3,6 %.
+- **Zwei frühere Aussagen widerlegt** durch die Tagesdaten: Fed-Tag 2y −5 bp/10y −9 bp, USD −0,14 vs Korb (nicht
+  „hawkish → USD hoch“); USD-Bestag 10.12. bei 2y ±0 bp mit JPY +0,62 → Haven-Flow, nicht CPI. NZD-Wochenplus entstand
+  Mo/Di/Fr, nicht am RBNZ-Tag.
+- SNB: Nutzer-These teils bestätigt (17 % ausgepreist, Prognose ohne Hike), teils nicht (März blieb ~66 % eingepreist).
+- DE 2y am 17.12. (+21 bp) nicht gedruckt: Tagesbalken öffnet 12 bp über dem Vortagesschluss → Feed prüfen.
+- Wächter `check/berichte.js`: A kein offener Platzhalter/kein getippter Vergleich, B Abbruch; Gegenprobe rot.

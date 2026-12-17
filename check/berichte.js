@@ -36,6 +36,12 @@ function pruefeBericht(r, id) {
     if (!x.niveau || typeof x.niveau.last !== 'number') fail('A SETUP', `${id} / ${x.paar}: Niveaus nicht gerechnet`);
     if (/\{(last|[hl](10|20|60))\}/.test(JSON.stringify(x))) fail('A SETUP', `${id} / ${x.paar}: offener Platzhalter`);
   });
+  // 932 (Nutzer: Daten mit Actual/Forecast/Previous, Bewegungen mit Tageswert in Klammern): kein offener Platzhalter,
+  // kein getippter Daten-Vergleich "4.8% vs 4.9%" - Zahlen kommen ueber {rel:} {y:} {mv:} aus den Dateien
+  const roh = JSON.stringify(r, (k, v) => k === 'q' ? undefined : v);
+  if (/\{(rel|y|mv):/.test(roh)) fail('A PLATZHALTER', `${id}: offener Zahlen-Platzhalter`);
+  const get = roh.match(/\d(?:\.\d+)?\s*%?\*{0,2}\s+vs\.?\s+[−-]?\d[^"]{0,30}/);
+  if (get) fail('A GETIPPT', `${id}: getippter Daten-Vergleich "${get[0]}"`);
 }
 let idx = null;
 try { idx = lies('reports/index.json'); } catch (e) { fail('A INDEX', 'reports/index.json fehlt'); }
@@ -44,7 +50,7 @@ if (idx) {
   if (!(idx.berichte || []).length) fail('A INDEX', 'keine Berichte');
   (idx.berichte || []).forEach((b, i) => {
     let r; try { r = lies(`reports/${b.id}.json`); } catch (e) { fail('A DATEI', `reports/${b.id}.json fehlt`); return; }
-    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; }
+    if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; r.punkte.push('CPI 3.7% vs 3.6% expected {rel:USD|X}'); }
     pruefeBericht(r, b.id); if (i === 0) neuester = r;
   });
 }
@@ -56,10 +62,15 @@ if (idx) {
   entw.id = 'check-tmp'; entw.abschnitte = [{ kat: 'fx', titel: 'FX', zeilen: [{ a: 'EUR', b: 'bull', t: 'x', q: [GEGENPROBE ? 'ECB Hikes for Third Time' : 'Diese Schlagzeile gibt es nicht 4711'] }] }];
   entw.termine = []; const f = path.join(tmp, 'e.json'); fs.writeFileSync(f, JSON.stringify(entw));
   // in einer Kopie arbeiten: das Skript schreibt nach reports/ - nur bei Erfolg, darum Kopie der Eingabedateien
-  for (const d of ['price_data.json', 'news_archiv.json', 'news_data.json', 'ff_calendar.json']) fs.copyFileSync(path.join(ROOT, d), path.join(tmp, d));
+  for (const d of ['price_data.json', 'news_archiv.json', 'news_data.json', 'ff_calendar.json', 'bond_data.json']) fs.copyFileSync(path.join(ROOT, d), path.join(tmp, d));
   fs.mkdirSync(path.join(tmp, 'cal_hist')); fs.copyFileSync(path.join(ROOT, 'cal_hist/2026.json'), path.join(tmp, 'cal_hist/2026.json'));
   const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/bericht.mjs'), f], { cwd: tmp, encoding: 'utf8' });
   if (r.status === 0) fail('B ABBRUCH', 'bericht.mjs baut einen Bericht mit unbekannter Quelle');
+  // 932: getippter Vergleich + Platzhalter ohne Wert muessen ebenfalls abbrechen
+  entw.abschnitte[0].zeilen[0].q = ['ECB Hikes for Third Time']; entw.punkte = [GEGENPROBE ? 'ok' : 'CPI 3.7% vs 3.6% expected', GEGENPROBE ? 'ok' : '{rel:USD|Gibt es nicht}']; fs.writeFileSync(f, JSON.stringify(entw));
+  for (const d of ['bond_data.json']) fs.copyFileSync(path.join(ROOT, d), path.join(tmp, d));
+  const r2 = spawnSync(process.execPath, [path.join(ROOT, 'tools/bericht.mjs'), f], { cwd: tmp, encoding: 'utf8' });
+  if (r2.status === 0 || !/Getippter/.test(r2.stderr) || !/Platzhalter ohne Wert/.test(r2.stderr)) fail('B ABBRUCH', 'bericht.mjs baut trotz getipptem Vergleich / Platzhalter ohne Wert');
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 

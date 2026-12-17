@@ -18,6 +18,13 @@ UI-Bausteine siehe `docs/design-system.md`.
   - **Analysis:** eigene Verknüpfung der Daten (Entscheid × Daten × Kursreaktion × Positionierung) — Thesen, nicht Nacherzählung.
   - **Trade setups** (Daily + Week ahead; NICHT im Rückblick, sonst Rückschau-Verzerrung): These · Trigger · Bestätigung · **Invalidierung (Pflicht)** · Termine; Niveaus nur als Platzhalter `{h20}` `{l10}` … → `tools/bericht.mjs` rechnet sie aus den Schlusskursen (Kreuzkurse aus den USD-Reihen).
   - **Recherche im Netz** (WebSearch) zusätzlich zu den Feeds; Web-Belege mit Titel, Quelle, URL, Datum. Feed-Schlagzeilen gegenprüfen — Beispiel 17.12.: Feed meldete „50 % Zölle auf Kanada treten in Kraft“ (16.12.), laut Netz seit **August** in Kraft → gestrichen.
+- **Zahlen in Klammern (Nutzer-Regel 2026-12-17, 932):** *„Daten … in Klammern Actual, Forecast, Previous … Yields … den Eintageswert“*. Nie tippen, immer Platzhalter: `{rel:USD|Core Inflation Rate YoY}` → *(A 2.9% · F 2.9% · P 2.6%)*, `{y:USD|2Y}` → *(4.78%, −5 bp)* (Yields in **bp**, Marktstandard — Abweichung vom Wortlaut „in Prozent“ dem Nutzer gemeldet), `{mv:EUR/GBP}` → *(+0.24%)*, Währung allein → *vs basket*; `|YYYY-MM-DD` = anderer Tag. Getippte Vergleiche („4.8% vs 4.9%“) → Builder-Abbruch.
+- **Tiefe (Nutzer-Regel 2026-12-17, 932):** *„Hike-Priced, Hold-Priced … zu wie viel Prozent … analysiere wirklich in Tiefe, wie der Markt reagiert … hinterfrage alles“*:
+  - Pricing **immer in %** mit Quelle/Datum (FedWatch, OIS, Swaps, Umfrage) — auch für das nächste Meeting vor/nach dem Entscheid.
+  - **Reaktion gegen die Tagesdaten prüfen** (Währung vs Korb, 2y/10y, Aktien, JPY als Haven-Gegenprobe), bevor eine Ursache behauptet wird. Beispiele: Fed 9.12. Dots hawkish, aber 2y −5 bp/USD schwächer → Markt folgte Warsh; USD-Bestag 10.12. mit 2y ±0 bp → Haven-Flow, nicht CPI; SNB 10.12. CHF schwächer an einem Risk-off-Tag, JPY fester → Prämie (17 %) ausgepreist.
+  - **Wortlaut** der Notenbanker wörtlich in Anführungszeichen mit Quelle.
+  - Behauptungen des Nutzers ebenfalls prüfen (SNB: März-Hike blieb ~66 % eingepreist → Erwartung nicht „weggenommen“).
+  - Unplausible Feed-Werte weglassen statt drucken (17.12. DE 2y +21 bp: Tagesbalken öffnet 12 bp über dem Vortagesschluss).
 - **Sprache (Nutzer-Regel 2026-12-17):** *„klassische Marktsprache … ganz natürlich, wie es auch in den Berichten immer ist“* — nüchtern wie Reuters/Bloomberg-Wraps: *higher/lower, gains/losses, held, hiked, priced, underperformed, weakest/strongest*. **Keine** bildhaften Verben/Adjektive (*rips, blinks, flush, rides, scare, bonanza*).
 - Bericht/Filter = Sitzungsansicht (`sessionStorage`), kein Sync (nur lesen). Wächter `check/berichte.js`.
 
