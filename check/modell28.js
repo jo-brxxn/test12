@@ -43,7 +43,7 @@ function kurveSoll(c, gestern) {
   const ist = await p.evaluate(async F8 => {
     const SC = await import('/js/score.js'), indIsStale = SC.indIsStale, symTrackedCount = SC.symTrackedCount, indScoreParts = SC.indScoreParts, indScore = SC.indScore;
     const o = { heute: todayStr(), kurve: {}, zehn: [], nonfx10: 0, divisor: [], deckel: [], fenster: '' };
-    const NA = { _: ['PCE', 'ZEW Economic Sentiment'], EUR: ['GDP Growth QoQ', 'Retail Sales'], GBP: ['Retail Sales'] };
+    const NA = { _: ['PCE', 'ZEW Economic Sentiment'] };   // seit Modell 55 zaehlen EUR GDP + EUR/GBP Retail Sales wieder
     syms.forEach(s => {
       const fx = F8.includes(s.id);
       let n = 0;
