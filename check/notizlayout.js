@@ -47,14 +47,16 @@ const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe'),GPB=p
           if(n==='unten'&&q.top<f.top+z.u-1)aus.push('Band unten ragt in die Kerzen ('+Math.round(q.top-f.top)+' < '+Math.round(z.u)+')');});
         // D) Raster: Kaesten je Band (gleiche Hoehe = gleiche Zeile) gleich gross, Spalten-Kanten gemeinsam
         const kast=[...box.querySelectorAll('.gc-vb,.gc-vw')].map(R),groesse=new Set(kast.map(a=>Math.round(a.w)+'x'+Math.round(a.h)));
-        return {ov,aus,sw:box.scrollWidth-box.clientWidth,pins:box.querySelectorAll('.gc-vpin').length,liste:box.querySelectorAll('.gc-nl-z').length,groesse:[...groesse],kast:kast.length};
+        return {ov,aus,sw:box.scrollWidth-box.clientWidth,pins:box.querySelectorAll('.gc-vpin').length,mehr:[...box.querySelectorAll('.gc-vmehr')].reduce((s,e)=>s+(+((e.textContent.match(/\+(\d+)/)||[])[1]||0)),0),liste:box.querySelectorAll('.gc-nl-z').length,groesse:[...groesse],kast:kast.length};
       });
       const soll=await p.evaluate(()=>{const s=document.querySelector('#pgCharts [data-gc]');return s&&s.__gcN!=null?s.__gcN:null;});
       n++;const w=`${vw}px ${r} Layout ${v}`;
       if(m.ov.length)F.push(`A ${w}: ${m.ov.length} Ueberlappungen (${m.ov.slice(0,2).join('; ')})`);
       if(m.aus.length)F.push(`B ${w}: ${m.aus.length} ausserhalb der Flaeche (${m.aus[0]})`);
       if(m.sw>0)F.push(`B ${w}: Querscrollen ${m.sw}px`);
-      if(soll!=null&&vw>500&&m.pins!==soll)F.push(`C ${w}: ${m.pins} Kreise fuer ${soll} Notizen im Bild`);
+      // 940: zu viele Notizen fuer die Baender -> die neuesten mit Kreis + Kachel "+N earlier · zoom in" (Regel 936). Soll:
+      // Kreise + N = alle Notizen im Bild (gemessen EUR/USD Medium 3M: 12 + 5 = 17, 1Y: 12 + 12 = 24).
+      if(soll!=null&&vw>500&&m.pins+m.mehr!==soll)F.push(`C ${w}: ${m.pins} Kreise + ${m.mehr} earlier fuer ${soll} Notizen im Bild`);
             if(m.groesse.length>2)F.push(`D ${w}: Kaesten in ${m.groesse.length} Groessen (${m.groesse.join(', ')})`);
     }}
   // E) Tipp oeffnet die Notiz

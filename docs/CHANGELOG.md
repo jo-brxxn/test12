@@ -24868,3 +24868,6 @@ machen und mach den backfill“*.
   im Lauf mit Live-Kurs auf der Zeile. Ursache: Klammerhöhe kannte die waagrechten Striche nicht. Fix
   `js/grosschart.js` `frei()`: Klammer weicht Kurslinie + Gameplan-Niveaus um ≥ 3 px nach außen aus → NAS 287,5,
   0 Treffer. Fehlerklasse: nur Klammern (Kästen haben eigene Strich-Regel, 848).
+- **notizlayout C** rot nach dem Backfill: EUR/USD Medium 3M 12 Kreise für 17 Notizen, 1Y 12 für 24. Gemessen: Rest
+  steht in der Kachel „+5 / +12 earlier · zoom in“ (Regel 936: Bänder zeigen die neuesten). Wächter zählt jetzt
+  Kreise + N = Notizen im Bild; Gegenprobe rot.
