@@ -8542,7 +8542,7 @@ function moveSbSym(catL,id,d){
 // gleichzeitig sichtbar (kein Modus-Filter mehr), daher direkt auf der
 // vollstaendigen Liste.
 function moveSbCat(catL,d){
-  const all=computeSbCats();
+  const all=computeSbCats().filter(c=>c.l!=='Stocks');   // 943: Stocks hat einen eigenen Stapel
   const i=all.findIndex(c=>c.l===catL);if(i<0)return;
   const n=i+d;if(n<0||n>=all.length)return;
   pushU();
@@ -8584,7 +8584,7 @@ function sbPressStart(id){
     // 2026-08-24: "man kommt schnell in den Bearbeitungsmodus aber den
     // sieht man nicht richtig"). #sidebar statt eines CSS-Attributselektors,
     // um bei Sonderzeichen in der id nichts falsch zu escapen.
-    const row=[...document.querySelectorAll('#sidebar [data-sym]')].find(x=>x.getAttribute('data-sym')===id);
+    const row=[...document.querySelectorAll('.np-assets [data-sym]')].find(x=>x.getAttribute('data-sym')===id);
     if(row){
       scrollIntoNav(row);
       // War der Stapel schon offen (Normalfall: man ist bereits auf der
@@ -8611,8 +8611,8 @@ function sbClick(id){
   // Nur mit Wisch - ohne Animationen bleibt es synchron wie vorher.
   if(curPage==='cur'&&id!==selId&&!sbEditMode&&wischErlaubt()){
     const t=++_sbWahl;
-    if(expandedStack===ASSET_STACK_ID){expandedStack=null;syncNavExpanded();}
-    document.querySelectorAll('#sidebar .ab[data-sym]').forEach(b=>sbZeileMarkieren(b,b.dataset.sym===id));
+    if(istAssetStapel(expandedStack)){expandedStack=null;syncNavExpanded();}
+    document.querySelectorAll('.np-assets .ab[data-sym]').forEach(b=>sbZeileMarkieren(b,b.dataset.sym===id));
     requestAnimationFrame(()=>setTimeout(()=>{
       if(t!==_sbWahl||curPage!=='cur')return;   // inzwischen anders gewaehlt/weg
       selSym(id);
@@ -8628,7 +8628,7 @@ function sbClick(id){
   // schon auf der Asset-Seite war (dann laeuft showTab() nicht durch und
   // schliesst es nicht). Im Bearbeitungsmodus bleibt es offen, damit man
   // mehrere Eintraege nacheinander sortieren kann.
-  if(!sbEditMode&&expandedStack===ASSET_STACK_ID){expandedStack=null;syncNavExpanded();}
+  if(!sbEditMode&&istAssetStapel(expandedStack)){expandedStack=null;syncNavExpanded();}
 }
 // Lang-Druck auf eine KATEGORIE-Überschrift blendet ▲/▼-Buttons ein, mit denen
 // die gesamte Kategorie (inkl. aller Assets) verschoben werden kann.
@@ -8690,12 +8690,25 @@ function indSparklineSvg(ind,col){
 // ⚠ Hinzufuegen/Umsortieren/Loeschen erscheinen NUR im Bearbeitungsmodus
 // (sbEditMode, Nutzer-Wunsch 2026-08-23: "das kommt erst in der
 // Bearbeitungsfunktion"). Ohne ihn ist die Liste reine Navigation.
+// 943: welcher System-Stapel ist markiert (Assets oder Stocks) - haengt am offenen Asset, nicht nur am Tab.
+function syncNavActiveStapel(){
+  document.querySelectorAll('#navSidebar .np-stack[data-stack]').forEach(b=>{if(istAssetStapel(b.dataset.stack))b.classList.toggle('has-active',curPage==='cur'&&(b.dataset.stack===STOCK_STACK_ID)===istAktie(selId));});
+}
 function renderSidebar(){
   const _sbEl=document.getElementById('sidebar');
   if(!_sbEl)return;                 // Stapel noch nicht gezeichnet
   beginRenderPass();
+  const _stEl=document.getElementById('sidebarStocks');
+  if(_stEl)_stEl.innerHTML=sidebarPanelHtml(computeSbCats().filter(c=>c.l==='Stocks'),true);
+  _sbEl.innerHTML=sidebarPanelHtml(computeSbCats().filter(c=>!_stEl||c.l!=='Stocks'),false);
+  // Die Hoehe des aufgeklappten Stapels wird als Inline-Wert gesetzt und
+  // muss nach JEDER Inhaltsaenderung neu gemessen werden - sonst bleibt sie
+  // auf dem alten Stand und schneidet die Liste ab (z.B. sobald der
+  // Bearbeitungsmodus zwei Knoepfe ergaenzt).
+  if(typeof syncNavExpanded==='function')syncNavExpanded();
+}
+function sidebarPanelHtml(allCats,nurAktien){
   const customCatIds=customIds.map(c=>c.id);
-  const allCats=computeSbCats();
   const bearb=!!sbEditMode;
   // Die Kategorien (FX, Crypto, ...) sind wieder IMMER sichtbar (Nutzer-
   // Wunsch 2026-08-24: "Füg doch wieder die Kategorien hinzu" - kehrt die
@@ -8708,7 +8721,7 @@ function renderSidebar(){
     const kopf=`
     <div class="np-cat">
       <span class="np-cat-l">${escH(cat.l)}</span>
-      ${bearb&&allCats.length>1?`<span class="np-cat-mv">
+      ${bearb&&!nurAktien&&allCats.length>1?`<span class="np-cat-mv">
         <button class="np-mv" onclick="event.stopPropagation();moveSbCat('${escJs(cat.l)}',-1)" ${ci===0?'disabled':''} aria-label="Kategorie nach oben">▲</button>
         <button class="np-mv" onclick="event.stopPropagation();moveSbCat('${escJs(cat.l)}',1)" ${ci===allCats.length-1?'disabled':''} aria-label="Kategorie nach unten">▼</button>
       </span>`:''}
@@ -8758,18 +8771,13 @@ function renderSidebar(){
   }).join('');
   // ⚠ Nur im Bearbeitungsmodus (und wenn gar kein Asset da ist, sonst kaeme
   // man nie wieder an ein neues heran).
-  if(bearb||!syms.length){
+  if(!nurAktien&&(bearb||!syms.length)){
     html+=`<button class="np np-addsym" onclick="openAddSym()" data-tip="Add symbol" aria-label="Add symbol"><span class="np-ic">＋</span><span class="np-lbl">Add symbol</span></button>`;
   }
   if(bearb){
     html+=`<button class="np np-editdone" onclick="setSbEdit(false)" data-tip="Fertig" aria-label="Bearbeiten beenden"><span class="np-ic">✓</span><span class="np-lbl">Done</span></button>`;
   }
-  _sbEl.innerHTML=html;
-  // Die Hoehe des aufgeklappten Stapels wird als Inline-Wert gesetzt und
-  // muss nach JEDER Inhaltsaenderung neu gemessen werden - sonst bleibt sie
-  // auf dem alten Stand und schneidet die Liste ab (z.B. sobald der
-  // Bearbeitungsmodus zwei Knoepfe ergaenzt).
-  if(typeof syncNavExpanded==='function')syncNavExpanded();
+  return html;
 }
 // Bearbeitungsmodus der Asset-Liste. Bewusst NICHT persistiert: es ist ein
 // temporaerer Zustand wie der Dashboard-Bearbeitungsmodus, kein Nutzer-Inhalt.
@@ -13106,7 +13114,8 @@ function sbZeileMarkieren(b,on){
 }
 function updateSidebarSelection(){
   const active=curPage==='cur';
-  document.querySelectorAll('#sidebar .ab[data-sym]').forEach(b=>sbZeileMarkieren(b,active&&b.dataset.sym===selId));
+  document.querySelectorAll('.np-assets .ab[data-sym]').forEach(b=>sbZeileMarkieren(b,active&&b.dataset.sym===selId));
+  try{syncNavActiveStapel();}catch(e){}
 }
 // ══ WISCH-UEBERGANG BEIM SEITENWECHSEL (Nutzer-Wunsch 2026-09-23) ════════
 // Woertlich: "Wenn man ein Fenster wechselt zB von usd auf gbp oder Gold dann
@@ -27581,6 +27590,8 @@ function selectTab(id){const d=TABS[id];if(!d)return;showTab(d.tab,null,d.mode);
 // 2026-08-21). Feather/Lucide-Stroke-Stil, identisch zu den Icons im
 // Header (stroke-width 1.75, currentColor) - keine neue Bibliothek.
 const TAB_ICONS={
+  // 943 Stocks-Stapel: Aktentasche (Unternehmen), unterscheidbar von Trends (Linie) und Charts (Kerzen)
+  stocks:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   // Globus: Kreis plus Meridian und Aequator - dasselbe Strichgewicht wie
   // die uebrigen Symbole, damit die Leiste ruhig bleibt.
   dash:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
@@ -27652,7 +27663,7 @@ function syncNavActive(){
     // (hasActive=activeTabId==='fx'). Fehlte hier zuerst (Nutzer-Bugreport/
     // Wächter-Fund 2026-08-31: "Assets-Stapel wird auf der Assets-Seite
     // nicht hervorgehoben").
-    if(b.dataset.stack===ASSET_STACK_ID){b.classList.toggle('has-active',activeTabId==='fx');return;}
+    if(istAssetStapel(b.dataset.stack)){b.classList.toggle('has-active',activeTabId==='fx'&&(b.dataset.stack===STOCK_STACK_ID)===istAktie(selId));return;}
     const st=tabStacks.find(s=>s.id===b.dataset.stack);
     b.classList.toggle('has-active',!!st&&st.members.includes(activeTabId));
   });
@@ -27737,17 +27748,25 @@ function syncNavExpanded(){
 // (kein "Umbenennen"/"Aufloesen" fuer eine Systemkategorie) und
 // addTabToStack/dissolveStack koennen sie nie versehentlich anfassen.
 const ASSET_STACK_ID='__assets';
+// 943 (Nutzer 2026-12-17: "einen neuen Stapel ... Stocks"; 2026-12-18: "Du hast doch immer noch nicht die neue
+// Kategorie Stocks gemacht"): eigener System-Stapel in der Leiste, direkt unter Assets, mit allen Aktien in ihren
+// Gruppen. Bis 942 standen sie nur als Unterkategorie IM Assets-Panel (unter Indices) - das war nicht verlangt.
+// Gleicher Mechanismus wie Assets (Panel = .np-assets, Zeilen = renderSidebar), Aktien stehen nicht mehr doppelt.
+const STOCK_STACK_ID='__stocks';
+const istAssetStapel=id=>id===ASSET_STACK_ID||id===STOCK_STACK_ID;
+const istAktie=id=>STOCK_IDS.includes(id);
 function renderTabBar(){
   const bar=document.getElementById('navSidebar');if(!bar)return;
   let html='';const done=new Set();
   TAB_ORDER.forEach(id=>{
     if(id==='fx'){
-      const open=expandedStack===ASSET_STACK_ID,hasActive=activeTabId==='fx';
-      html+=`<button class="np np-stack np-assetstack${open?' open':''}${hasActive?' has-active':''}" data-stack="${ASSET_STACK_ID}" onpointerdown="tabPressStart(event,'assets','${ASSET_STACK_ID}')" onpointerup="tabPressEnd()" onpointerleave="tabPressEnd()" onpointercancel="tabPressEnd()" oncontextmenu="return false" onclick="onStackClick(event,'${ASSET_STACK_ID}')" data-tip="Assets" aria-label="Assets">${npIconSvg(TAB_ICONS.fx)}<span class="np-lbl">Assets</span><span class="np-arrow">▸</span></button>`;
-      // Leer erzeugt, gefuellt von renderSidebar() - die id bleibt "sidebar",
-      // damit updateSidebarSelection() und die Score-Auffrischung unveraendert
-      // weiterlaufen.
-      html+=`<div class="np-sub-wrap np-assets${open?' open':''}" data-stack="${ASSET_STACK_ID}" id="sidebar"></div>`;
+      // Assets + Stocks: zwei System-Stapel, je Knopf + Panel. Markiert ist der Stapel des offenen Assets.
+      [[ASSET_STACK_ID,'Assets','np-assetstack',TAB_ICONS.fx,'sidebar',''],[STOCK_STACK_ID,'Stocks','np-assetstack np-stockstack',TAB_ICONS.stocks,'sidebarStocks',' np-stocks']].forEach(([sid,lbl,kl,ic,pid,pk])=>{
+        const open=expandedStack===sid,hasActive=activeTabId==='fx'&&(sid===STOCK_STACK_ID)===istAktie(selId);
+        html+=`<button class="np np-stack ${kl}${open?' open':''}${hasActive?' has-active':''}" data-stack="${sid}" onpointerdown="tabPressStart(event,'assets','${sid}')" onpointerup="tabPressEnd()" onpointerleave="tabPressEnd()" onpointercancel="tabPressEnd()" oncontextmenu="return false" onclick="onStackClick(event,'${sid}')" data-tip="${lbl}" aria-label="${lbl}">${npIconSvg(ic)}<span class="np-lbl">${lbl}</span><span class="np-arrow">▸</span></button>`;
+        // Leer erzeugt, gefuellt von renderSidebar() - die id "sidebar" bleibt fuer das Assets-Panel.
+        html+=`<div class="np-sub-wrap np-assets${pk}${open?' open':''}" data-stack="${sid}" id="${pid}"></div>`;
+      });
       return;
     }
     const st=stackOf(id);

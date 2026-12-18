@@ -47,6 +47,21 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
   else { const ws = r.map(x => x[1]); const d = Math.max(...ws) - Math.min(...ws); if (d > 0.5) fail('BREITE SPRINGT', r.map(x => `${x[0]}→${x[1]}px`).join(', ')); }
   // ── Jedes Bild des Aufklappens ────────────────────────────────────────
   if (GP_AUF) await p.addStyleTag({ content: '#navSidebar .np-sub-wrap{clip-path:none!important;transform:translateX(-10px);transition:transform .18s cubic-bezier(.4,0,.2,1),opacity .14s ease,visibility .18s!important}#navSidebar .np-sub-wrap.open{transform:none}' });
+  // ── 943: Stocks ist ein EIGENER Stapel (Nutzer 2026-12-17 "einen neuen Stapel ... Stocks"), nicht eine Kategorie
+  // im Assets-Panel. Jede Aktie steht im Stocks-Panel, keine im Assets-Panel.
+  const GP_STOCKS = process.argv.includes('--gegenprobe-stocks');
+  if (GP_STOCKS) await p.evaluate(() => { const a = document.querySelector('#sidebarStocks .ab[data-sym]'); if (a) document.getElementById('sidebar').appendChild(a.cloneNode(true)); });
+  const aktien = await p.evaluate(() => import('./js/aktien.js').then(m => m.STOCK_IDS));
+  const sk = await p.evaluate(ids => ({
+    knopf: !!document.querySelector('#navSidebar .np-stack[data-stack="__stocks"]'),
+    imStapel: [...document.querySelectorAll('#sidebarStocks .ab[data-sym]')].map(e => e.dataset.sym),
+    inAssets: [...document.querySelectorAll('#sidebar .ab[data-sym]')].map(e => e.dataset.sym).filter(x => ids.includes(x)),
+  }), aktien);
+  if (!sk.knopf) fail('STOCKS-STAPEL', 'kein eigener Stapel __stocks in der Leiste');
+  const fehlt = aktien.filter(x => !sk.imStapel.includes(x));
+  if (fehlt.length) fail('STOCKS-STAPEL', `nicht im Stocks-Panel: ${fehlt.join(', ')}`);
+  if (sk.inAssets.length) fail('STOCKS-STAPEL', `Aktien im Assets-Panel: ${sk.inAssets.join(', ')}`);
+  if (GP_STOCKS) { if (F.some(f => f.startsWith('STOCKS'))) { console.log('stapel --gegenprobe-stocks: ok (rot wie erwartet)'); process.exit(0); } console.log('stapel --gegenprobe-stocks: FEHLER - Waechter bleibt gruen'); process.exit(1); }
   const stapel = await p.evaluate(() => [...document.querySelectorAll('#navSidebar .np-stack[data-stack]')].map(b => b.dataset.stack));
   let bilder = 0;
   for (const id of stapel) {

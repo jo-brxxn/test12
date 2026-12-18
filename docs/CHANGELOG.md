@@ -24935,3 +24935,15 @@ Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routi
 - Ihre Abläufe rufen `tools/bericht.mjs` auf, das jetzt auch die PDF baut. Die Prompts wurden um den PDF-Commit ergänzt.
 - **namen B (Fehlalarm nach 942):** 66/66 Chips „ragten in die Δ-Zelle“ bei 375/360 px. Gemessen: die Δ-Zelle ist dort `display:none`, ihre Box liegt bei x = 0. Fix: der Nachbar ist die nächste **sichtbare** Zelle. namen grün, Gegenprobe rot (5 Befunde).
 - `eingaben` bleibt rot wegen `mMarkt` (Market map: ohne Öffner im Wächter, Escape umgeht den Schutz). Das war schon vor dieser Sitzung rot und wurde hier nicht angefasst.
+
+## 943 — Stocks als eigener Stapel in der Leiste (2026-12-18)
+
+- **Nutzer 2026-12-18:** *„Du hast doch immer noch nicht die neue Kategorie Stocks gemacht, also nicht die ganzen Stocks da reingepackt. Warum?“*
+- **Ursache (eigener Fehler):** am 2026-12-17 (936) war *„einen neuen Stapel … Stocks“* verlangt — gebaut wurde nur eine Kategorie „STOCKS“ **im** Assets-Panel unter Indices. Kein eigener Knopf in der Leiste.
+- **Jetzt:** System-Stapel **Stocks** (`__stocks`, Aktentaschen-Symbol) direkt unter Assets, eigenes Panel `#sidebarStocks` (Klassen `np-assets np-stocks`) mit allen 24 Aktien in den Gruppen Mag 7 · Chips & AI infrastructure · Software & cloud · Financials · Space. Das Assets-Panel enthält keine Aktien mehr.
+  - `renderTabBar`: beide System-Stapel aus einer Liste; `has-active` = Stapel des offenen Assets (`istAktie(selId)`).
+  - `renderSidebar` → `sidebarPanelHtml(cats, nurAktien)`; im Stocks-Panel kein Kategorie-Verschieben und kein *Add symbol*. `moveSbCat` ignoriert Stocks.
+  - CSS `#sidebar .ab …` → `:is(#sidebar,#sidebarStocks) .ab …`.
+- **Gemessen** (Playwright, Tippen, 1400 + 390 px): Panel offen bei x = 76/64, 240 px breit, 24 Zeilen; Tippen auf GOOGL → `selId` GOOGL, Panel zu, markiert `__stocks`; keine JS-Fehler.
+- **Wächter:** `check/stapel.js` — Knopf `__stocks` da, jede `STOCK_IDS` im Stocks-Panel, keine im Assets-Panel. Gegenprobe `--gegenprobe-stocks` (eine Aktie zusätzlich ins Assets-Panel) rot.
+- Grün: nav, stapel, uebergang, namen, setupfilter.
