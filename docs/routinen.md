@@ -21,6 +21,8 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
    `{mv:…}` `{h20}`…, Yields-Änderung in % wie TradingView, klassische Marktsprache, Quellen je Zeile).
    Vorlage: `reports/entwurf/2026-12-17-daily.json`. Entwurf nach `reports/entwurf/<id>.json`, bauen mit
    `node tools/bericht.mjs reports/entwurf/<id>.json` (bricht ohne Beleg ab → Beleg suchen, nie Zeile erfinden).
+   Baut seit 942 auch **`reports/<id>.pdf`** (A4, Logo je Seite). Exit 2 = PDF fehlt → `node tools/bericht-pdf.mjs <id>`
+   erneut; die PDF gehört in denselben Commit.
 4. **Prüfen:** `node check/all.js --static` und `node check/all.js --nur berichte,markerebenen`. Rot → beheben.
 5. **Commit + Push auf `main`** (Commit-Footer wie in den bisherigen Commits). Kein VERSION-CHECK nötig, solange
    `index.html` unverändert bleibt.

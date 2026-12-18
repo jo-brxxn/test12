@@ -7,6 +7,11 @@ Layout-Bugs und Waechter-Erweiterungen. Für Schrift/Typo-Skala/generische
 UI-Bausteine siehe `docs/design-system.md`.
 
 ## Reports (seit 928, 2026-12-17)
+- **Seit 942 (Nutzer 2026-12-18: *„mehr als ein Bericht aussehen lassen … draufklickt, soll sich ein Fenster öffnen … darunter scrollen … als PDF-Datei direkt runterzuladen … mehrere Seiten … auf jeder Seite einheitliches Design mit dem Logo“*):**
+  - Seite = **Bibliothek aus Deckblättern** je Monat (Band mit Wortmarke + Berichtsart, Zeitraum, Titel, Kernsatz, Ton, *PDF · n pages*), Filter `.zp` in `.chart-leiste`.
+  - Klick → Fenster **`#mReport`** (openM, feste Knopfleiste *Download PDF · n pages* | *Close*), scrollt. Inhalt = **Dokument** `.rdoc`: weißes Blatt (auch im dunklen Theme), Kopfband, *Contents*, nummerierte Abschnitte `01 …`, Quellen je Abschnitt zugeklappt, Fußzeile.
+  - **PDF = dieselbe Ansicht** (`berDruckSeite` im Druckmodus `html.druck`, Quellen ausgeschrieben, ohne Bedienelemente), gedruckt von `tools/bericht-pdf.mjs` mit Chromium: **A4, Kopfzeile Wortmarke FX Analyst Pro + Art · Zeitraum + Verlaufslinie, Fußzeile Titel + Page n / N — auf jeder Seite**. Datei `reports/<id>.pdf`, `index.json` → `pdf:{seiten,kb}`. `tools/bericht.mjs` ruft den Druck am Ende selbst auf (Exit 2 = PDF fehlt). Download in der App: Blob holen + speichern (fremd-origin auf der Produktivadresse).
+  - Geprüft: `check/berichte.js` (A PDF/Deckblatt, C Fenster, D Download).
 - **Tab `reports`** seit 932 direkt hinter Calendar (vorher unter Dashboard; Nutzer: *„weiter nach unten“*) (Kürzel `r`), Seite `#pgReports`, Aufbau `renderBerichte()` in `js/berichte.js`.
 - **Quellen (932):** nie zwischen den Zeilen — je Karte ein zugeklappter Fuß *Sources n* (`details.rep-qf`), doppelte URLs einmal.
 - **Watchlist (932):** Zeilen mit einem Watchlist-Asset (FX-Paar = beide Währungen, z. B. EUR/USD → EUR + USD; XAU/USD → GOLD) stehen in der Karte *On your watchlist* ganz oben, nicht mehr in ihrer Kategorie; Zentralbanken + Set-ups der Watchlist zuerst mit Marke *Watchlist*.

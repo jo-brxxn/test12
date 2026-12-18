@@ -24905,3 +24905,31 @@ Nutzer: *„Ja nimm die aus dem lokalen Speicher und nimm Variante a bei den set
 - Gemessen: der Quellen-Link liegt in einem **zugeklappten** `<details>` (open=false, `checkVisibility()` false). Seine Box ragte geometrisch über das (i) der nächsten Karte, er ist aber weder sichtbar noch antippbar.
 - Fix: `sicht()` verlangt zusätzlich `checkVisibility()`.
 - Gegenprobe: der Filter schließt auf dash/reports/cal/notes/pairs nur die 50 Links in zugeklappten Karten aus (reports), sonst nichts. designregeln grün.
+
+## 942 — Reports als Dokument + PDF, Set-ups ohne Δ am Handy (2026-12-18)
+
+Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routinen ein … die Report-Seite überarbeitest und die Berichte wirklich mehr als ein Bericht aussehen lässt … Fenster … scrollen … PDF-Datei direkt runterzuladen … mehrere Seiten … auf jeder Seite einheitliches Design mit dem Logo“*.
+
+**Set-ups**
+- Unter 420 px fällt die Δ-Zelle weg (Spalten 5 → 4).
+- Gemessen vorher (941): 10,6 / 9,7 / 8,8 px bei 390 / 375 / 360 px; mit breiter Schrift bis 8,4 px.
+- Danach überall **11 px ungekürzt**, ohne seitliches Scrollen.
+
+**Reports**
+- Seite: Deckblätter je Monat. Klick öffnet `#mReport` mit dem Bericht als Dokument `.rdoc` (weißes Blatt, Contents, nummerierte Abschnitte).
+- `tools/bericht-pdf.mjs` druckt dieselbe Ansicht (`berDruckSeite`) mit Chromium zu A4. Kopfzeile: Wortmarke + Art/Zeitraum + Verlaufslinie. Fußzeile: Titel + Seite n / N.
+- 14 PDFs gebaut: Tagesbericht 17.12. **9 Seiten**, Wochenberichte 3–9 Seiten, zusammen 4,0 MB. `tools/bericht.mjs` baut die PDF am Ende mit.
+- Fehler beim ersten Druck, gemessen: nur **1 Seite**, weil `body` `position:fixed` war (1200 px hoch, `html` 0 px). Fix: `html.druck body{position:static}`.
+
+**Bibliotheks-Platzhalter (Fehler)**
+- Deckblatt 30.11.–04.12. zeigte `{rel:USD|Non Farm Payrolls}`.
+- Ursache: `bericht.mjs` schrieb Titel und Kernsatz des Entwurfs **roh** in `index.json`; nur der Bericht selbst war aufgelöst.
+- Fix: der Index nimmt den gebauten Text, der Eintrag ist repariert.
+- Wächter: `check/berichte.js` A DECKBLATT + C DECKBLATT, Gegenprobe hängt einen Platzhalter an.
+
+**structure**
+- Der Wächter erkennt nur eine ausgeschriebene `Object.assign(window, { … })`-Liste, keine Variable. Brücke deshalb wieder als Liste geschrieben.
+
+**Routinen**
+- Die vier Routinen (Mo–Fr 23:10, Sa 08:40 + 11:40, So 19:40) bestehen seit 938.
+- Ihre Abläufe rufen `tools/bericht.mjs` auf, das jetzt auch die PDF baut. Die Prompts wurden um den PDF-Commit ergänzt.

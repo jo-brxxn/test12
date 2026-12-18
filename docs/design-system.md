@@ -1967,6 +1967,10 @@ der Ticker (LUNR, ASTS, BAC), der Firmenname im `title`. Grund: Konflikt aus dre
 Namen nie gekürzt, Mindestschrift 11 px) — „Intuitive Machines“ (103 px) bestimmte die Namensspalte. Der Ticker
 ist der Name der Aktie, kein Kürzen. Gilt nur für die Set-ups-Liste.
 
+**Set-ups: Δ-Spalte unter 420 px aus** (Nutzer 2026-12-18, 942). Die 2Y-Renditedifferenz fällt am Handy weg (3. Zelle,
+Spalten 5 → 4); gemessen danach 11 px ungekürzt bei 390/375/360 px, auch mit breiter Schrift. Die Zahl bleibt im
+Carry-Fenster der Paar-Übersicht.
+
 ## Schlagzeilen-Zeile: schmal = Quelle/Zeit UNTER dem Titel (Dauerregel seit 2026-11-02, 669)
 
 Nutzer-Wahl Option A (CI 675: Titel **29/231 px** bei 360 px). Jede

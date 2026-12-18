@@ -280,4 +280,4 @@ export async function berDruckSeite(id) {
 }
 export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
 export const BER_WINDOW = { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen };
-Object.assign(window, BER_WINDOW);
+Object.assign(window, { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen });
