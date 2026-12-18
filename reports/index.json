@@ -9,7 +9,11 @@
    "bis": "2026-12-17",
    "titel": "ECB hikes, BoE holds — EUR/GBP at the top of its range, semis lead equities",
    "ton": "risk-on",
-   "kernsatz": "**ECB** hawkish, **BoE** held against pricing → EUR/GBP higher · **USD** weakest · **semis** lead, Micron lower after hours"
+   "kernsatz": "**ECB** hawkish, **BoE** held against pricing → EUR/GBP higher · **USD** weakest · **semis** lead, Micron lower after hours",
+   "pdf": {
+    "seiten": 9,
+    "kb": 439
+   }
   },
   {
    "id": "2026-12-12-weekly",
@@ -19,7 +23,11 @@
    "bis": "2026-12-11",
    "titel": "Five central banks, one theme: guidance moved FX, not the decisions",
    "ton": "risk-off",
-   "kernsatz": "Decisions priced, **guidance** moved FX: **BoC** path cut → CAD down · **SNB** no hike premium → CHF last · **USD** up on risk-off"
+   "kernsatz": "Decisions priced, **guidance** moved FX: **BoC** path cut → CAD down · **SNB** no hike premium → CHF last · **USD** up on risk-off",
+   "pdf": {
+    "seiten": 9,
+    "kb": 435
+   }
   },
   {
    "id": "2026-12-05-weekly",
@@ -29,7 +37,11 @@
    "bis": "2026-12-04",
    "titel": "Bitcoin −24% on quantum fears, payrolls negative, metals rally off support",
    "ton": "risk-off",
-   "kernsatz": "**Bitcoin** below $50k on encryption fears · payrolls {rel:USD|Non Farm Payrolls} · gold toward **$3,800** · **CAD** strongest, **CHF** weakest"
+   "kernsatz": "**Bitcoin** below $50k on encryption fears · payrolls (A -6K · F 90K · P 144K) · gold toward **$3,800** · **CAD** strongest, **CHF** weakest",
+   "pdf": {
+    "seiten": 3,
+    "kb": 242
+   }
   },
   {
    "id": "2026-11-28-weekly",
@@ -39,7 +51,11 @@
    "bis": "2026-11-27",
    "titel": "Huang returns: best day since April 2025, then a hot PCE caps the rebound",
    "ton": "risk-on",
-   "kernsatz": "**Nvidia** reinstates Huang → stocks' best day since April 2025 · **PCE 3.8%** seals a December hike · **JPY** weakest"
+   "kernsatz": "**Nvidia** reinstates Huang → stocks' best day since April 2025 · **PCE 3.8%** seals a December hike · **JPY** weakest",
+   "pdf": {
+    "seiten": 3,
+    "kb": 232
+   }
   },
   {
    "id": "2026-11-21-weekly",
@@ -49,7 +65,11 @@
    "bis": "2026-11-20",
    "titel": "Worst week in over a year: S&P 500 in correction, Nvidia under SEC review, gold at $3,500",
    "ton": "risk-off",
-   "kernsatz": "S&P 500 **−8.6%**, into correction · Nvidia CEO gone + SEC accounting review · hawkish **Fed minutes** · **JPY** up, **AUD** down"
+   "kernsatz": "S&P 500 **−8.6%**, into correction · Nvidia CEO gone + SEC accounting review · hawkish **Fed minutes** · **JPY** up, **AUD** down",
+   "pdf": {
+    "seiten": 3,
+    "kb": 250
+   }
   },
   {
    "id": "2026-11-14-weekly",
@@ -59,7 +79,11 @@
    "bis": "2026-11-13",
    "titel": "Rebound Monday, hot CPI Tuesday: December hike fully priced, Nvidia loses its CEO",
    "ton": "mixed",
-   "kernsatz": "Tech **rebound** · hot core **CPI** + Waller → December hike fully priced, 50 bp odds up · **USD** strongest · Nvidia CEO resigns"
+   "kernsatz": "Tech **rebound** · hot core **CPI** + Waller → December hike fully priced, 50 bp odds up · **USD** strongest · Nvidia CEO resigns",
+   "pdf": {
+    "seiten": 3,
+    "kb": 244
+   }
   },
   {
    "id": "2026-11-07-weekly",
@@ -69,7 +93,11 @@
    "bis": "2026-11-06",
    "titel": "Midterms trigger the AI meltdown: Nasdaq 100 −6.4% in a day, oil −13% on Hormuz talks",
    "ton": "risk-off",
-   "kernsatz": "Midterm sweep → data-center regulation fears → Nasdaq 100 **−6.36%** · **Hormuz** plan → oil **−13%** · havens + gold up"
+   "kernsatz": "Midterm sweep → data-center regulation fears → Nasdaq 100 **−6.36%** · **Hormuz** plan → oil **−13%** · havens + gold up",
+   "pdf": {
+    "seiten": 4,
+    "kb": 277
+   }
   },
   {
    "id": "2026-10-31-weekly",
@@ -79,7 +107,11 @@
    "bis": "2026-10-30",
    "titel": "Five central banks, then an earnings bloodbath: Alphabet, Intel and a record crypto hack",
    "ton": "risk-off",
-   "kernsatz": "**Fed** hold with two hike votes · **RBNZ** surprise hold → **NZD** weakest · **BoC** hikes · Alphabet, Intel crash · Binance hack"
+   "kernsatz": "**Fed** hold with two hike votes · **RBNZ** surprise hold → **NZD** weakest · **BoC** hikes · Alphabet, Intel crash · Binance hack",
+   "pdf": {
+    "seiten": 5,
+    "kb": 286
+   }
   },
   {
    "id": "2026-10-24-weekly",
@@ -89,7 +121,11 @@
    "bis": "2026-10-23",
    "titel": "Meta's capex floor hits AI, 10Y below 5%, French unrest weighs on the euro",
    "ton": "risk-off",
-   "kernsatz": "**Meta** capex up, FCF negative → Nasdaq worst day since June · **10Y** below 5% · **France** unrest → **EUR** weakest"
+   "kernsatz": "**Meta** capex up, FCF negative → Nasdaq worst day since June · **10Y** below 5% · **France** unrest → **EUR** weakest",
+   "pdf": {
+    "seiten": 3,
+    "kb": 247
+   }
   },
   {
    "id": "2026-10-17-weekly",
@@ -99,7 +135,11 @@
    "bis": "2026-10-16",
    "titel": "Hot CPI meets an AI sell-off: Nasdaq's worst week since June, oil back at $110",
    "ton": "risk-off",
-   "kernsatz": "Hot **CPI** + AI-infrastructure sell-off → Nasdaq **−4.5%** · **Hormuz** attacks → Brent **$110** · Rocket Lab delay hits space"
+   "kernsatz": "Hot **CPI** + AI-infrastructure sell-off → Nasdaq **−4.5%** · **Hormuz** attacks → Brent **$110** · Rocket Lab delay hits space",
+   "pdf": {
+    "seiten": 3,
+    "kb": 263
+   }
   },
   {
    "id": "2026-10-10-weekly",
@@ -109,7 +149,11 @@
    "bis": "2026-10-09",
    "titel": "OpenAI revenue scare splits AI, French riots keep the euro under pressure",
    "ton": "mixed",
-   "kernsatz": "**OpenAI** run-rate ~$50bn vs $68bn reported → AI infrastructure down · **France** riots → **EUR** weakest · Fed minutes hawkish"
+   "kernsatz": "**OpenAI** run-rate ~$50bn vs $68bn reported → AI infrastructure down · **France** riots → **EUR** weakest · Fed minutes hawkish",
+   "pdf": {
+    "seiten": 3,
+    "kb": 245
+   }
   },
   {
    "id": "2026-10-03-weekly",
@@ -119,7 +163,11 @@
    "bis": "2026-10-02",
    "titel": "Hormuz stalemate hits metals, French budget hits the euro, soft payrolls lift tech",
    "ton": "mixed",
-   "kernsatz": "**Hormuz** deadlock → yields + USD up, metals down · **French** budget → **EUR** weakest · soft **payrolls** → Nasdaq 100 record"
+   "kernsatz": "**Hormuz** deadlock → yields + USD up, metals down · **French** budget → **EUR** weakest · soft **payrolls** → Nasdaq 100 record",
+   "pdf": {
+    "seiten": 4,
+    "kb": 270
+   }
   },
   {
    "id": "2026-09-26-weekly",
@@ -129,7 +177,11 @@
    "bis": "2026-09-25",
    "titel": "Nasdaq record, then 10Y at a 19-year high: October hike gets priced",
    "ton": "mixed",
-   "kernsatz": "**Nasdaq** record Monday · strong PMIs + weak auction → **10Y** highest since 2007 · October hike **~73%** → **USD** up, metals down"
+   "kernsatz": "**Nasdaq** record Monday · strong PMIs + weak auction → **10Y** highest since 2007 · October hike **~73%** → **USD** up, metals down",
+   "pdf": {
+    "seiten": 4,
+    "kb": 282
+   }
   },
   {
    "id": "2026-09-19-weekly",
@@ -139,7 +191,11 @@
    "bis": "2026-09-18",
    "titel": "First Fed hike of the cycle: USD on top, yen sold into the BoJ hike",
    "ton": "mixed",
-   "kernsatz": "**Fed** hikes to 3.75–4.00% → **USD** strongest · **BoJ** hike without guidance → **JPY** weakest · oil off $106"
+   "kernsatz": "**Fed** hikes to 3.75–4.00% → **USD** strongest · **BoJ** hike without guidance → **JPY** weakest · oil off $106",
+   "pdf": {
+    "seiten": 4,
+    "kb": 306
+   }
   }
  ],
  "stand": "2026-12-18T06:44:33.705Z"

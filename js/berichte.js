@@ -10,6 +10,14 @@
 // GELADEN wird erst, wenn die Seite Reports geoeffnet wird; jeder Bericht erst, wenn er gewaehlt ist (Speicher, Nutzer:
 // "nicht immer im Speicher").
 // ZUSTAND: nur gelesen. Gewaehlter Bericht + Filter sind Ansichtswahl der Sitzung (sessionStorage), kein Sync noetig.
+//
+// 942 (Nutzer 2026-12-18: "die Berichte wirklich mehr als ein Bericht aussehen lassen ... wenn man draufklickt, soll
+// sich ein Fenster oeffnen und dann kann man darunter scrollen ... als PDF-Datei direkt runterzuladen ... mehrere
+// Seiten ... auf jeder Seite einheitliches Design mit dem Logo"):
+//   - Seite = Bibliothek aus Deckblaettern (je Monat), Klick oeffnet #mReport (openM, feste Knopfleiste).
+//   - Fenster = der Bericht als Dokument (weisses Blatt, nummerierte Abschnitte) - dokHtml().
+//   - PDF = DERSELBE dokHtml() im Druckmodus (berDruckSeite), von tools/bericht-pdf.mjs mit Chromium zu A4 gedruckt
+//     (Logo-Kopf + Seitenzahl auf jeder Seite), liegt als reports/<id>.pdf neben dem JSON. Ein Muster, zwei Ausgaben.
 
 let H = null;
 export function berHelfer(h) { H = h; }
@@ -23,6 +31,7 @@ let _index = null, _indexFehler = '', _laedt = false;
 const _cache = new Map(), _fehler = new Map();
 const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
 let _wahl = SS('fxpro_rep_wahl') || '', _filter = SS('fxpro_rep_filter') || 'all';
+let _druck = false;   // berDruckSeite: Dokument ohne Bedienelemente, Quellen ausgeschrieben
 
 // ── Laden ───────────────────────────────────────────────────────────────────
 async function holeJson(pfad) {
@@ -42,7 +51,7 @@ async function berichtLaden(id) {
   _fehler.set(id, '');   // laeuft
   try { _cache.set(id, await holeJson('reports/' + encodeURIComponent(id) + '.json')); _fehler.delete(id); }
   catch (e) { _fehler.set(id, 'Report could not be loaded (' + (e && e.message || e) + ')'); }
-  if (H.curPage() === 'reports') renderBerichte();
+  if (id === _wahl) fensterZeichnen();
 }
 
 // ── Helfer ──────────────────────────────────────────────────────────────────
@@ -68,6 +77,7 @@ function chip(x) {
 function quellenFuss(q) {
   const m = new Map(); (q || []).forEach(s => { if (s && s.u && !m.has(s.u)) m.set(s.u, s); });
   if (!m.size) return '';
+  if (_druck) return `<div class="rdoc-qd"><b>Sources</b><ol>${[...m.values()].map(s => `<li><a href="${esc(s.u)}"><span>${esc(s.s)}</span>${esc(s.t)}</a></li>`).join('')}</ol></div>`;
   return `<details class="rep-qf"><summary>Sources <b>${m.size}</b></summary><div class="rep-q">${[...m.values()].map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener" title="${esc(s.t)}"><span>${esc(s.s)}</span>${esc(s.t)}</a>`).join('')}</div></details>`;
 }
 const alleQ = arr => [].concat(...(arr || []).map(x => (x && x.q) || []));
@@ -87,7 +97,9 @@ const INFO = {
   'Trade setups': ['<b>Ideas, not signals</b> | thesis, trigger, confirmation, invalidation', '<b>Levels</b> | computed from closing prices up to the report date (10/20/60-day range)', 'No setup without an invalidation level'],
 };
 const INFO_KAT = ['<b>One card per asset category</b> | the line title says why it moved', 'Chips = move of each asset (FX vs basket, others close to close)', '<b>Sources</b> | headline + outlet, opens the article', '<i>No dedicated headline</i> = moved with its group'];
-const karte = (titel, inhalt, extra = '', stil = '', info = null, q = null) => `<div class="ab-tile rep-karte${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><div class="ab-tile-hd"><span class="ab-tile-t">${titel}</span>${H.abInfoBtn ? H.abInfoBtn(String(titel).split('<span')[0].trim(), info || INFO[titel] || INFO_KAT) : ''}</div>${inhalt}${quellenFuss(q)}</div>`;
+// 942: aus der Kachel wird ein Abschnitt des Dokuments - Nummer + Titel + Inhalt + Quellen. Die Nummer setzt dokHtml().
+// Kein (i) mehr: ein Bericht ist ein Dokument, die Erklaerung steht im Abschnitt selbst (Etiketten, Fussnoten).
+const karte = (titel, inhalt, extra = '', stil = '', info = null, q = null) => `<section class="rdoc-s${extra ? ' ' + extra : ''}"${stil ? ` style="${stil}"` : ''}><h2 class="rdoc-h"><span class="rdoc-nr">§</span><span class="rdoc-ht">${titel}</span></h2>${inhalt}${quellenFuss(q)}</section>`;
 // 932 Watchlist (Nutzer 2026-12-17: "wenn ich bestimmte Assets auf der Watchlist habe ... muessen die Nachrichten ...
 // weiter oben ein bisschen separiert stehen"): Zeilen mit einem Watchlist-Asset wandern in die Karte "On your watchlist"
 // ganz oben; Zentralbanken und Set-ups der Watchlist stehen in ihrer Karte zuerst, mit Marke.
@@ -97,7 +109,7 @@ const WL_MARKE = '<span class="rep-wl">Watchlist</span>';
 const _vsWahl = new Set();
 const SAEULE = { infl: 'Inflation', arb: 'Labour market', wirt: 'Economy', allg: 'General' };
 function vorschlagHtml(z, rid) {
-  const v = z.vorschlaege || []; if (!v.length) return '';
+  const v = z.vorschlaege || []; if (!v.length || _druck) return '';
   let da = new Set(); try { da = H.zbVorhanden ? H.zbVorhanden() : new Set(); } catch (e) { }
   const offen = v.filter(x => !da.has(x.id)), gew = offen.filter(x => _vsWahl.has(x.id)).length;
   return `<div class="rep-vs-w"><span class="rep-zb-k">For your central bank card</span>
@@ -107,7 +119,17 @@ function vorschlagHtml(z, rid) {
   </div>`;
 }
 
-// ── Seite ───────────────────────────────────────────────────────────────────
+// ── Seite: Bibliothek aus Deckblaettern (942) ───────────────────────────────
+const MONAT = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const seitenText = b => b.pdf && b.pdf.seiten ? `PDF · ${b.pdf.seiten} page${b.pdf.seiten === 1 ? '' : 's'}` : '';
+function deckblatt(b) {
+  const t = TON[b.ton] || TON.mixed, pdf = seitenText(b);
+  return `<button type="button" class="rep-cover t-${esc(b.typ)}${b.id === _wahl ? ' zuletzt' : ''}" onclick="berOeffnen('${H.escJH(b.id)}')" title="Open the report">
+    <span class="rep-cv-band"><span class="logo rep-cv-logo"><span class="logo-fx">FX</span><span class="logo-rest">Analyst Pro</span></span><span class="rep-typ t-${esc(b.typ)}">${esc(TYPEN[b.typ] || b.typ)}</span></span>
+    <span class="rep-cv-body"><span class="rep-cv-dat">${spanne(b)}</span><span class="rep-cv-titel">${esc(b.titel)}</span>${b.kernsatz ? `<span class="rep-cv-kern">${md(b.kernsatz)}</span>` : ''}</span>
+    <span class="rep-cv-fuss"><span class="rep-ton ${t[1]}">${t[0]}</span>${pdf ? `<span class="rep-cv-pdf">${pdf}</span>` : ''}</span>
+  </button>`;
+}
 export function renderBerichte() {
   const el = document.getElementById('repBody'); if (!el) return;
   if (!_index) {
@@ -117,17 +139,26 @@ export function renderBerichte() {
   }
   const alle = (_index.berichte || []);
   const liste = alle.filter(b => _filter === 'all' || b.typ === _filter);
-  if (!_wahl || !liste.some(b => b.id === _wahl)) _wahl = liste[0] ? liste[0].id : '';
   const seg = `<span class="zp rep-zp" role="group" aria-label="Report type">${FILTER.map(([k, l]) => `<button type="button" class="${_filter === k ? 'on' : ''}" onclick="berFilter('${k}')">${l}</button>`).join('')}</span>`;
-  const eintraege = liste.length ? liste.map(b => {
-    const t = TON[b.ton] || TON.mixed;
-    return `<button type="button" class="rep-eintrag${b.id === _wahl ? ' on' : ''}" onclick="berWahl('${H.escJH(b.id)}')">
-      <span class="rep-e-kopf"><span class="rep-typ t-${esc(b.typ)}">${esc(TYPEN[b.typ] || b.typ)}</span><span class="rep-e-dat">${spanne(b)}</span></span>
-      <span class="rep-e-titel">${esc(b.titel)}</span>
-      <span class="rep-ton ${t[1]}">${t[0]}</span></button>`;
-  }).join('') : `<div class="rep-e-leer">No reports of this type yet</div>`;
-  const links = `<aside class="ab-tile rep-liste"><div class="ab-tile-hd"><span class="ab-tile-t">Library</span><span class="rep-anz">${alle.length}</span></div>${seg}<div class="rep-eintraege">${eintraege}</div></aside>`;
-  el.innerHTML = `<div class="rep-wrap">${links}<div class="rep-leser" id="repLeser">${leserHtml(_wahl)}</div></div>`;
+  // je Monat ein Abschnitt, neueste zuerst (index.json ist schon so sortiert)
+  const gruppen = []; liste.forEach(b => { const d = new Date((b.bis || b.datum) + 'T12:00:00Z'), k = isNaN(d) ? '' : MONAT[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); const g = gruppen[gruppen.length - 1]; if (g && g[0] === k) g[1].push(b); else gruppen.push([k, [b]]); });
+  const inhalt = liste.length ? gruppen.map(([k, l]) => `<div class="rep-monat"><div class="rep-monat-k"><span>${esc(k)}</span><i>${l.length}</i></div><div class="rep-covers">${l.map(deckblatt).join('')}</div></div>`).join('')
+    : `<div class="ab-tile rep-leer">No reports of this type yet</div>`;
+  el.innerHTML = `<div class="chart-leiste rep-leiste">${seg}<span class="rep-anz">${alle.length} reports</span></div>${inhalt}`;
+}
+
+// ── Fenster (942) ───────────────────────────────────────────────────────────
+function fensterZeichnen() {
+  const el = document.getElementById('repLeser'), ov = document.getElementById('mReport');
+  if (!el || !ov || ov.style.display === 'none' || !_wahl) return;
+  const m = el.closest('.modal'), st = m ? m.scrollTop : 0;
+  el.innerHTML = leserHtml(_wahl);
+  if (m) m.scrollTop = st;
+  const b = (_index && _index.berichte || []).find(x => x.id === _wahl), r = _cache.get(_wahl);
+  const t = document.getElementById('mReportTitle'); if (t) t.textContent = b ? `${TYPEN[b.typ] || b.typ} · ${b.titel}` : 'Report';
+  const k = document.getElementById('repPdfBtn');
+  if (k) { const n = b && b.pdf && b.pdf.seiten; k.disabled = !n || !r; k.textContent = n ? `Download PDF · ${n} page${n === 1 ? '' : 's'}` : 'PDF not built yet'; }
+  const f = document.getElementById('repPdfMsg'); if (f) f.textContent = '';
 }
 
 function leserHtml(id) {
@@ -140,17 +171,17 @@ function leserHtml(id) {
     return `<div class="ab-tile rep-leer">Loading report …</div>`;
   }
   const t = TON[r.ton] || TON.mixed;
-  let wl = new Set(); try { wl = H.watchIds ? H.watchIds() : new Set(); } catch (e) { }
+  let wl = new Set(); if (!_druck) try { wl = H.watchIds ? H.watchIds() : new Set(); } catch (e) { }
   const istWl = ids => ids.some(a => wl.has(a));
   const wlZuerst = (arr, f) => (arr || []).map((x, i) => [x, i]).sort((a, b) => (istWl(f(b[0])) - istWl(f(a[0]))) || a[1] - b[1]).map(x => x[0]);
-  const hero = `<div class="rep-hero ton-${t[1]}">
-    <div class="rep-hero-zeile"><div class="logo rep-logo"><span class="logo-fx">FX</span><span class="logo-rest">Analyst Pro</span></div><span class="rep-hero-typ">${esc(TYPEN[r.typ] || r.typ)}</span></div>
+  const hero = `<header class="rep-hero rdoc-kopf ton-${t[1]}">
+    <div class="rep-hero-zeile">${_druck ? '' : '<div class="logo rep-logo"><span class="logo-fx">FX</span><span class="logo-rest">Analyst Pro</span></div>'}<span class="rep-hero-typ">${esc(TYPEN[r.typ] || r.typ)}</span></div>
     <div class="rep-hero-dat">${spanne(r)}<span>· data until ${esc(zeitLokal(r.stand))}</span></div>
     <div class="rep-hero-titel">${esc(r.titel)}</div>
     <div class="rep-hero-kern">${md(r.kernsatz)}</div>
     <span class="rep-ton gross ${t[1]}">${t[0]}</span>
     <svg class="rep-hero-wm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-  </div>`;
+  </header>`;
   const punkte = (r.punkte || []).length ? karte('Key points', `<ul class="rep-punkte">${r.punkte.map(p => `<li>${md(p)}</li>`).join('')}</ul>`) : '';
   const kz = (r.kennzahlen || []).length ? karte('Key moves', `<div class="rep-kz">${r.kennzahlen.map(x => `<div class="rep-kz-k ${bias(x.m)}" title="${tipArt(x.art)}"><span>${esc(x.name)}</span><b>${zahl(x.m, x.art)}</b></div>`).join('')}</div>`) : '';
   const max = Math.max(0.01, ...(r.staerke || []).map(x => Math.abs(x.m)));
@@ -186,13 +217,30 @@ function leserHtml(id) {
   const termine = (r.termine || []).length ? karte('Releases', `<div class="rep-tab-wrap"><table class="rep-tab"><thead><tr><th>Time</th><th>Ccy</th><th>Event</th><th>Actual</th><th>Fcst</th><th>Prev</th></tr></thead><tbody>${r.termine.map(e => `<tr><td>${esc(zeitLokal(e.zeit))}</td><td><b>${esc(e.ccy)}</b></td><td>${esc(e.name)}${e.note ? `<i> · ${esc(e.note)}</i>` : ''}</td><td class="rep-akt ${esc(e.b || 'neutral')}">${esc(e.a)}</td><td>${esc(e.f || '—')}</td><td>${esc(e.p || '—')}</td></tr>`).join('')}</tbody></table></div>`, 'rep-voll') : '';
   const weiter = (r.weiter || []).length ? karte(r.typ === 'daily' ? 'Next up' : 'Next week', `<div class="rep-weiter">${r.weiter.map(w => `<div class="rep-w"><b>${esc(w.ccy)}</b><span>${md(w.t)}</span>${w.note ? `<i>${md(w.note)}</i>` : ''}</div>`).join('')}</div>`) : '';
   const beob = (r.beobachten || []).length ? karte('Watch', `<ul class="rep-punkte">${r.beobachten.map(p => `<li>${md(p)}</li>`).join('')}</ul>`) : '';
-  return `${hero}<div class="rep-raster">${wlKarte}${punkte}${kz}${st}${zb}${ana}${setups}${tage}${abschnitte}${termine}${weiter}${beob}</div>`;
+  // Nummern + Inhaltsverzeichnis: Reihenfolge = Lesereihenfolge des Dokuments
+  const teile = [wlKarte, punkte, kz, st, zb, ana, setups, tage, abschnitte, termine, weiter, beob].join('');
+  let nr = 0; const inh = [];
+  const nummeriert = teile.replace(/<span class="rdoc-nr">§<\/span><span class="rdoc-ht">([\s\S]*?)<\/span><\/h2>/g, (_, ht) => {
+    nr++; const n = String(nr).padStart(2, '0'); inh.push(`<li><span>${n}</span>${ht.split('<span')[0]}</li>`);
+    return `<span class="rdoc-nr">${n}</span><span class="rdoc-ht">${ht}</span></h2>`; });
+  const inhalt = inh.length > 2 ? `<nav class="rdoc-inh" aria-label="Contents"><b>Contents</b><ol>${inh.join('')}</ol></nav>` : '';
+  const ende = `<footer class="rdoc-ende"><span><b>FX Analyst Pro</b> · ${esc(TYPEN[r.typ] || r.typ)} · ${spanne(r)}</span><span><i>Moves from the price feed, releases from the calendar feed · ideas, not signals</i></span></footer>`;
+  return `<article class="rdoc">${hero}<div class="rdoc-inhalt">${inhalt}${nummeriert}</div>${ende}</article>`;
 }
 
 // ── Bedienung (window-Bruecke in js/main.js) ────────────────────────────────
-export function berWahl(id) { _wahl = id; SS('fxpro_rep_wahl', id); renderBerichte(); const l = document.getElementById('repLeser'); if (l && window.innerWidth < 900) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-export function berFilter(k) { _filter = k; SS('fxpro_rep_filter', k); const l = (_index && _index.berichte || []).filter(b => k === 'all' || b.typ === k); if (l.length && !l.some(b => b.id === _wahl)) { _wahl = l[0].id; SS('fxpro_rep_wahl', _wahl); } renderBerichte(); }
-export function berVsWahl(vid) { _vsWahl.has(vid) ? _vsWahl.delete(vid) : _vsWahl.add(vid); renderBerichte(); }
+export function berOeffnen(id) {
+  _wahl = id; SS('fxpro_rep_wahl', id);
+  const el = document.getElementById('repLeser'); if (!el) return;
+  el.innerHTML = ''; H.openM('mReport');
+  const m = el.closest('.modal'); if (m) m.scrollTop = 0;
+  fensterZeichnen();
+  document.querySelectorAll('.rep-cover.zuletzt').forEach(x => x.classList.remove('zuletzt'));
+}
+export function berZu() { H.closeM('mReport'); renderBerichte(); }
+export function berWahl(id) { berOeffnen(id); }
+export function berFilter(k) { _filter = k; SS('fxpro_rep_filter', k); renderBerichte(); }
+export function berVsWahl(vid) { _vsWahl.has(vid) ? _vsWahl.delete(vid) : _vsWahl.add(vid); fensterZeichnen(); }
 export function berVsUebernehmen(rid, ccy) {
   const r = _cache.get(rid); if (!r) return;
   const z = (r.zentralbanken || []).find(x => x.ccy === ccy && (x.vorschlaege || []).some(v => _vsWahl.has(v.id))); if (!z) return;
@@ -200,8 +248,36 @@ export function berVsUebernehmen(rid, ccy) {
   try { H.zbUebernehmen(liste); }
   catch (e) { alert('The points could not be added: ' + (e && e.message || e)); return; }
   liste.forEach(v => _vsWahl.delete(v.id));
-  renderBerichte();
+  fensterZeichnen();
+}
+// PDF: fertige Datei reports/<id>.pdf (tools/bericht-pdf.mjs) als Blob holen und speichern - ein a[download] allein
+// wirkt fremd-origin nicht (Produktivadresse laedt Daten von raw.githubusercontent.com).
+export async function berPdf() {
+  const id = _wahl, k = document.getElementById('repPdfBtn'), f = document.getElementById('repPdfMsg');
+  const b = (_index && _index.berichte || []).find(x => x.id === id); if (!id || !b) return;
+  const alt = k ? k.textContent : '';
+  try {
+    if (k) { k.disabled = true; k.textContent = 'Preparing PDF …'; }
+    const r = await fetch(H.DATA_BASE + 'reports/' + encodeURIComponent(id) + '.pdf?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const blob = await r.blob(); if (!blob.size) throw new Error('empty file');
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `FX-Analyst-Pro_${(TYPEN[b.typ] || b.typ).replace(/\s+/g, '-')}_${id}.pdf`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    if (f) f.textContent = 'Saved';
+  } catch (e) { if (f) f.textContent = 'PDF could not be loaded (' + (e && e.message || e) + ')'; }
+  finally { if (k) { k.disabled = false; k.textContent = alt; } }
+}
+// Druckmodus fuer tools/bericht-pdf.mjs: die Seite zeigt NUR das Dokument (hell, ohne Bedienelemente, Quellen
+// ausgeschrieben). Liefert Titel/Typ/Spanne fuer Kopf- und Fusszeile der PDF.
+export async function berDruckSeite(id) {
+  _cache.delete(id); _fehler.delete(id); await berichtLaden(id);
+  const r = _cache.get(id); if (!r) throw new Error(_fehler.get(id) || 'report missing');
+  _druck = true; const html = leserHtml(id); _druck = false;
+  document.documentElement.classList.add('druck'); document.documentElement.removeAttribute('data-fx-theme');
+  document.body.innerHTML = `<div class="rdoc-druck">${html}</div>`;
+  return { titel: r.titel, typ: TYPEN[r.typ] || r.typ, spanne: spanne(r).replace(/<[^>]+>/g, '') };
 }
 export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
-export const BER_WINDOW = { berWahl, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen };
-Object.assign(window, { berWahl, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen });
+export const BER_WINDOW = { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen };
+Object.assign(window, BER_WINDOW);

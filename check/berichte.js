@@ -7,6 +7,10 @@
 //   C) App: Reports steht in der Leiste direkt hinter Calendar (932, vorher unter Dashboard); vor dem Oeffnen wird KEINE Datei aus reports/ geladen;
 //      nach dem Oeffnen Kopf mit Wortmarke FX Analyst Pro, so viele Zeilen wie im neuesten Bericht, keine JS-Fehler,
 //      bei 390 px kein seitliches Scrollen
+//   D) 942 PDF + Fenster (Nutzer 2026-12-18: "Fenster ... darunter scrollen ... als PDF-Datei direkt runterzuladen ...
+//      mehrere Seiten ... auf jeder Seite ... das Logo"): jeder Bericht hat reports/<id>.pdf (beginnt mit %PDF, Seitenzahl
+//      wie in index.json), Deckblatt-Text ohne offenen Platzhalter; Klick auf ein Deckblatt oeffnet #mReport, das
+//      Fenster scrollt, "Download PDF" liefert eine Datei, die mit %PDF beginnt
 //   node check/berichte.js [--gegenprobe]  (Gegenprobe: Zeile ohne Quelle in A, unbekannte Quelle muss in B abbrechen,
 //   Laden beim Start in C -> A und C rot)
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
@@ -57,6 +61,13 @@ if (idx) {
     let r; try { r = lies(`reports/${b.id}.json`); } catch (e) { fail('A DATEI', `reports/${b.id}.json fehlt`); return; }
     if (GEGENPROBE && i === 0) { r = JSON.parse(JSON.stringify(r)); r.abschnitte[0].zeilen[0].q = []; r.abschnitte[0].zeilen[0].ohneQuelle = false; if (r.setups && r.setups[0]) r.setups[0].ungueltig = []; r.punkte.push('CPI 3.7% vs 3.6% expected {rel:USD|X}'); if (r.zentralbanken[0]) r.zentralbanken[0].vorschlaege = [{ id: 'x', s: 'foo', b: 'bull', t: 'x' }]; }
     pruefeBericht(r, b.id); if (i === 0) neuester = r;
+    // 942: Deckblatt (index.json) ohne offenen Platzhalter; PDF vorhanden, Seitenzahl stimmt
+    const bx = GEGENPROBE && i === 0 ? { ...b, kernsatz: b.kernsatz + ' {rel:USD|X}', pdf: { seiten: 99 } } : b;
+    if (/\{(rel|y|mv):/.test((bx.titel || '') + (bx.kernsatz || ''))) fail('A DECKBLATT', `${b.id}: offener Platzhalter im Deckblatt`);
+    let pdf = null; try { pdf = fs.readFileSync(path.join(ROOT, `reports/${b.id}.pdf`)); } catch (e) { }
+    if (!pdf || pdf.slice(0, 4).toString() !== '%PDF') fail('A PDF', `reports/${b.id}.pdf fehlt oder ist keine PDF`);
+    else { const n = (pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+      if (!bx.pdf || bx.pdf.seiten !== n) fail('A PDF', `${b.id}: ${n} Seiten in der Datei, index.json sagt ${bx.pdf && bx.pdf.seiten}`); }
   });
 }
 
@@ -103,15 +114,24 @@ if (idx) {
     // 932: EUR/USD auf die Watchlist (nur in diesem Test-Profil) - EUR- und USD-Zeilen muessen nach oben
     await p.evaluate(() => { try { setWatched('EUR/USD', true); } catch (e) { } });
     await p.evaluate(() => { document.querySelectorAll('.modal-bg').forEach(m => { m.style.display = 'none'; }); showTab('reports'); });
-    await p.waitForFunction(() => document.querySelector('#repLeser .rep-hero'), null, { timeout: 15000 }).catch(() => {});
+    // 942: Bibliothek aus Deckblaettern - das neueste antippen oeffnet das Fenster mit dem Dokument
+    await p.waitForFunction(() => document.querySelector('#repBody .rep-cover'), null, { timeout: 15000 }).catch(() => {});
+    const dk = await p.evaluate(() => ({ n: document.querySelectorAll('#repBody .rep-cover').length, roh: [...document.querySelectorAll('#repBody .rep-cover')].filter(c => /\{(rel|y|mv):/.test(c.textContent)).length }));
+    if (dk.n !== idx.berichte.length) fail(`C DECKBLATT ${w}`, `${dk.n} Deckblaetter, ${idx.berichte.length} Berichte`);
+    if (dk.roh) fail(`C DECKBLATT ${w}`, `${dk.roh} Deckblatt/Deckblaetter mit offenem Platzhalter`);
+    await p.evaluate(() => { const c = document.querySelector('#repBody .rep-cover'); if (c) c.click(); });
+    await p.waitForFunction(() => document.querySelector('#repLeser .rdoc-kopf'), null, { timeout: 15000 }).catch(() => {});
     // 932: Quellen nur im zugeklappten Fuss je Karte; Watchlist-Zeilen in "On your watchlist" (nicht doppelt)
-    const r = await p.evaluate(() => ({ logo: !!document.querySelector('.rep-hero .logo-fx'), zeilen: document.querySelectorAll('#repLeser .rep-z').length,
+    const r = await p.evaluate(() => ({ logo: !!document.querySelector('#mReport .rdoc-kopf .logo-fx'), offen: getComputedStyle(document.getElementById('mReport')).display !== 'none',
+      scrollt: (() => { const m = document.querySelector('#mReport .modal'); return !!m && m.scrollHeight > m.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(m).overflowY); })(), zeilen: document.querySelectorAll('#repLeser .rep-z').length,
       qFrei: [...document.querySelectorAll('#repLeser .rep-q')].filter(q => !q.closest('details.rep-qf')).length,
       qOffen: [...document.querySelectorAll('#repLeser details.rep-qf')].filter(d => d.open).length, qFuss: document.querySelectorAll('#repLeser details.rep-qf').length,
       wl: (() => { const w = new Set(); try { watchlistPairs().forEach(x => watchInvolvedAssets(x.name).forEach(a => w.add(a))); } catch (e) { } return [...w]; })(),
       wlZ: [...document.querySelectorAll('#repLeser .rep-wlk .rep-z')].map(z => [...z.querySelectorAll('.rep-chip-n')].map(c => c.textContent)),
       fremd: [...document.querySelectorAll('#repLeser .rep-kat .rep-z')].map(z => [...z.querySelectorAll('.rep-chip-n')].map(c => c.textContent)),
       sw: document.documentElement.scrollWidth, vw: innerWidth }));
+    if (!r.offen) fail(`C FENSTER ${w}`, 'Klick auf das Deckblatt oeffnet kein Fenster');
+    if (!r.scrollt) fail(`C FENSTER ${w}`, 'Fenster scrollt nicht');
     if (!r.logo) fail(`C LOGO ${w}`, 'Kopf ohne Wortmarke FX Analyst Pro');
     if (r.qFrei) fail(`C QUELLEN ${w}`, `${r.qFrei} Quellenliste(n) ausserhalb des Karten-Fusses`);
     if (r.qOffen || !r.qFuss) fail(`C QUELLEN ${w}`, `Fuss: ${r.qFuss} Karten, ${r.qOffen} aufgeklappt (erwartet zu)`);
@@ -137,10 +157,20 @@ if (idx) {
       const n2 = await p.evaluate(() => { berZbUebernehmen(resNotes().filter(n => n.rv).map(n => ({ id: n.rv, ccy: n.cb.b, s: n.cb.s, b: n.bias, t: n.title, m: n.cb.m }))); return resNotes().filter(n => n.rv).length; });
       if (n2 !== 2) fail('C VORSCHLAG', `zweites Add legt doppelt an (${n2})`);
     }
+    // 942 Download: Knopf aktiv, liefert eine echte PDF-Datei
+    if (w === 1440) {
+      const k = await p.evaluate(() => { const b = document.getElementById('repPdfBtn'); return b ? { dis: b.disabled, t: b.textContent } : null; });
+      if (!k || k.dis) fail('D DOWNLOAD', `Knopf fehlt oder gesperrt: ${k && k.t}`);
+      else {
+        const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }).catch(() => null), p.click('#repPdfBtn')]);
+        let kopf = ''; if (dl) { try { const f = await dl.path(); kopf = fs.readFileSync(f).slice(0, 4).toString(); } catch (e) { } }
+        if (kopf !== '%PDF') fail('D DOWNLOAD', dl ? `Datei ${dl.suggestedFilename()} ist keine PDF` : 'kein Download nach Klick');
+      }
+    }
     if (errs.length) fail(`C JS ${w}`, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
   await b.close();
   if (F.length) { console.log('REPORTS FEHLER' + (GEGENPROBE ? ' (Gegenprobe)' : '') + ':\n  ' + F.join('\n  ')); process.exit(1); }
-  console.log(`Reports ok: ${idx.berichte.length} Berichte belegt, Abbruch ohne Quelle, laedt erst beim Oeffnen, Leiste, Logo, Zeilen, 390 px`);
+  console.log(`Reports ok: ${idx.berichte.length} Berichte belegt, Abbruch ohne Quelle, laedt erst beim Oeffnen, Leiste, Deckblaetter, Fenster, Logo, Zeilen, PDF + Download, 390 px`);
 })().catch(e => { console.log('REPORTS FEHLER: ' + e.message); process.exit(1); });

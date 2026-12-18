@@ -169,8 +169,17 @@ fs.mkdirSync('reports', { recursive: true });
 fs.writeFileSync(`reports/${E.id}.json`, JSON.stringify(out));
 let idx = { v: 1, berichte: [] }; try { idx = LESEN('reports/index.json'); } catch (e) {}
 idx.berichte = idx.berichte.filter(b => b.id !== E.id);
-idx.berichte.push({ id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, titel: E.titel, ton: E.ton, kernsatz: E.kernsatz });
+// 942: Titel/Kernsatz aus dem GEBAUTEN Bericht (Platzhalter eingesetzt) - bis 941 stand hier der Rohtext des Entwurfs,
+// das Deckblatt 30 Nov - 4 Dec zeigte "{rel:USD|Non Farm Payrolls}" statt (A -6K · F 90K · P 144K).
+idx.berichte.push({ id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, titel: out.titel, ton: E.ton, kernsatz: out.kernsatz });
 idx.berichte.sort((a, b) => (b.datum + b.typ).localeCompare(a.datum + a.typ));
 idx.stand = out.erstellt;
 fs.writeFileSync('reports/index.json', JSON.stringify(idx, null, 1));
 console.log(`[bericht] ${E.id}: ${out.abschnitte.reduce((s, a) => s + a.zeilen.length, 0)} Zeilen, ${out.termine.length} Termine, Quellen ok`);
+// 942: PDF gleich mitbauen (tools/bericht-pdf.mjs, A4, Logo-Kopf + Seitenzahl je Seite). Nur im Repo (index.html da);
+// check/berichte.js B ruft dieses Skript in einem leeren Ordner auf. Schlaegt der Druck fehl: Bericht bleibt, Exit 2.
+if (fs.existsSync('index.html') && !process.env.BERICHT_OHNE_PDF) {
+  const { spawnSync } = await import('child_process');
+  const r = spawnSync(process.execPath, ['tools/bericht-pdf.mjs', E.id], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('[bericht] PDF fehlt - node tools/bericht-pdf.mjs ' + E.id + ' erneut ausfuehren'); process.exit(2); }
+}
