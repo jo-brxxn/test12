@@ -44,6 +44,7 @@ const F = []; const fail = (t, x) => F.push(`${t}: ${x}`);
     if (!offen.length) fail('B FENSTER', 'kein offener Punkt');
     else {
       await offen[0].click(); if (GP) await p.evaluate(() => document.getElementById('zbVsAdd').removeAttribute('onclick')); await p.click('#zbVsAdd'); await p.waitForTimeout(400);
+      await p.evaluate(() => { if (document.getElementById('mZbVs').style.display === 'none') document.querySelector('.zb-card .zb-vs-btn').click(); }); await p.waitForTimeout(400);
       const r = await p.evaluate(() => ({ da: document.querySelectorAll('#zbVsBody .rep-vs.da').length, rv: (window.research && research.notes || []).filter(n => n.rv && n.cb && n.cb.b === 'JPY').length, nach: +document.querySelector('.zb-card .zb-vs-btn b').textContent }));
       if (!r.da) fail('B ADD', 'Punkt nicht als Added markiert');
       if (!GP && !r.rv) fail('B ADD', 'keine Notiz mit rv angelegt');

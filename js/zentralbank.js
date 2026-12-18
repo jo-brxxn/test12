@@ -42,7 +42,7 @@
 import {BC,FX} from './constants.js';
 import {escH,escJH,icn,abInfoBtn,getSym,macroCcyFor,effDeriveRules,invertBias,biasCss,
   resNotes,pushU,save,todayStr,calEvts,evtMatchesSym,IND_EVENT_MATCHERS,curPage,
-  fmtDayHdr,assetIconHtml,openM,zbQuittung,zbEntscheid,syms,resZbNeu,abGoToHtml,DATA_BASE,berZbVorhanden,berZbUebernehmen} from './main.js';
+  fmtDayHdr,assetIconHtml,openM,zbQuittung,zbEntscheid,syms,resZbNeu,abGoToHtml,closeM,DATA_BASE,berZbVorhanden,berZbUebernehmen} from './main.js';
 import {rateSteps} from './score.js';
 import {isEvtPast,daysUntil} from './calendar.js';
 import {CP} from './profil.js';
@@ -241,7 +241,7 @@ function zentralbankKarteHtml(sym,nurKarte,inst){
   // 944 Vorschlaege (zb_vorschlaege.json, aus den Berichten): Knopf nur, wenn es fuer diese Bank welche gibt
   zbVsLaden();
   const vsOffen=zbVsOffen(ccy),vsJetzt=s.letzte?zbVsOffen(ccy,akt):0;
-  const vsBtn=zbVsSitzungen(ccy).length?`<button class="btn zb-arch zb-vs-btn${vsOffen?' hat':''}" onclick="zbVsAuf('${escJH(sym.id)}')" title="Points from decisions, minutes and speeches — tap to add them to the pillars">${icn('list',14)}<span>Suggested</span><b>${vsOffen}</b></button>`:'';
+  const vsBtn=zbVsSitzungen(ccy).length?`<button class="btn zb-vsk zb-vs-btn${vsOffen?' hat':''}" onclick="zbVsAuf('${escJH(sym.id)}')" title="Points from decisions, minutes and speeches — tap to add them to the pillars">${icn('list',14)}<span>Suggested</span><b>${vsOffen}</b></button>`:'';
   const stufe=s.letzte&&!jetzt.length&&!quittiert?`<div class="zb-st zb-st1 zb-banner" role="status">
           <span class="zb-banner-ic">${icn('bell',15)}</span>
           <span class="zb-banner-tx"><b>${h(bank.kurz)} decided</b> · ${h(fmtDayHdr(s.letzte.d))} · ${vsJetzt?`<button type="button" class="zb-banner-vs" onclick="zbVsAuf('${escJH(sym.id)}')"><b>${vsJetzt}</b> suggested points — review</button>`:'<i>add your notes for this meeting</i>'}</span>
@@ -527,7 +527,8 @@ function zbVsUebernehmen(){
   try{berZbUebernehmen(liste);}
   catch(e){alert('The points could not be added: '+(e&&e.message||e));return;}
   liste.forEach(v=>_zbVsWahl.delete(v.id));
-  zbVsZeichnen();zbNeuZeichnen();
+  // Regel speichernzu: Speichern/Add in der Knopfleiste schliesst das Fenster
+  closeM('mZbVs');zbNeuZeichnen();
 }
 
 export {zentralbankKarteHtml,zbFensterKontext,zbSitzungen,zbNotizen,ZB_SAEULEN};

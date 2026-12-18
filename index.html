@@ -2452,7 +2452,7 @@ html.druck .rep-tab-wrap{overflow:visible}
 .rep-vs-t{flex:1 1 auto;min-width:0}
 .rep-vs-add{align-self:flex-start;height:34px}
 /* 944 Vorschlaege in der Central-bank-Karte (Fenster mZbVs) */
-.zb-arch.zb-vs-btn+.zb-arch{margin-left:6px}.zb-vs-btn.hat b{color:var(--accent)}
+.zb-vsk+.zb-arch{margin-left:6px}.zb-vsk.hat b{color:var(--accent)}
 .zb-banner-vs{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:28px}
 .zb-vs-hinweis{font-size:var(--fs-xs);color:var(--t2);margin:4px 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .zb-vs-alle{border:1px solid var(--bd);background:var(--card);border-radius:var(--rs);height:28px;padding:0 10px;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t1);cursor:pointer}
@@ -7324,7 +7324,7 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
 /* Kopf rechts: nur die Verknuepfung (Non-FX), der Bankname steht im Fries */
 .zb-hd-sub{margin-left:auto;font:italic 500 var(--fs-xs)/1.2 var(--ff-text);color:var(--t3)}
 .zb-hd-sub b{font-style:normal;font-weight:700;color:var(--t1)}
-.zb-hd-sub+.zb-arch{margin-left:0}
+.zb-hd-sub+.zb-arch,.zb-hd-sub+.zb-vsk{margin-left:0}
 /* Dach bis in die Titelzeile (Nutzer 2026-10-27, VERSION-CHECK-642: "mit dem
    Dach weiter hoch ... sodass die Spitze des Dachs auf der gleichen Hoehe wie
    der Kartentitel ist"): Kopfzeile fest 34 px und ueber dem Gebaeude, der
@@ -7337,8 +7337,8 @@ body.no-ui-anim #navSidebar .np-sub-wrap{transition:none}
   .zb-card[data-ccy]>.ab-tile-hd{position:relative;z-index:2;height:34px;margin-bottom:0;flex-wrap:nowrap}
   .zb-card[data-ccy] .zb-giebel{margin-top:calc(-17px - var(--zb-gh) / 40)}
 }
-.zb-arch{margin-left:auto;height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);cursor:pointer}
-.zb-arch b{font:700 var(--fs-sm)/1 var(--ff-num);color:var(--t1)}
+.zb-arch,.zb-vsk{margin-left:auto;height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);cursor:pointer}
+.zb-arch b,.zb-vsk b{font:700 var(--fs-sm)/1 var(--ff-num);color:var(--t1)}
 .zb-nolink{font-size:var(--fs-sm);color:var(--t3);padding:4px 2px}
 /* Erinnerung, dass die Bank entschieden hat = oberste Stufe in Rot (Warnung
    -> Rot erlaubt; seit 642 statt eines Banners ueber dem Gebaeude) */
