@@ -472,7 +472,11 @@ function erstellen(root) {
     band(E.BO, vp && vp.oben); band(E.BU, vp && vp.unten);
     if (!vp) { M.innerHTML = ''; return; }
     let svg = '', h = '';
-    const ext = (x, oben) => { let v = oben ? -Infinity : Infinity; for (let i = x.ai; i <= x.bi; i++) { const c = S.kz[i]; if (!c) continue; v = oben ? Math.max(v, c.h != null ? c.h : Math.max(c.o, c.c)) : Math.min(v, c.l != null ? c.l : Math.min(c.o, c.c)); } return yOf(v) + (oben ? -5 : 5); };
+    // 940: waagrechte Striche im Bild (letzter Kurs, Gameplan-Niveaus) - eine Klammer darf nicht auf ihnen liegen
+    // (gemessen NAS 3M: Klammer y 290.5 genau auf der Kurslinie 27406, check/chartmarker.js G "Klammer auf Kerzen").
+    const lastK = S.kz[S.kz.length - 1], striche = [Math.round(yOf(lastK.c)) + 0.5, ...S.niv.map(nv => Math.round(yOf(nv.v)) + 0.5)];
+    const frei = (y, oben) => { for (let k = 0; k < 4; k++) { const s = striche.find(l => Math.abs(l - y) < 3); if (s == null) break; y = oben ? s - 3 : s + 3; } return y; };
+    const ext = (x, oben) => { let v = oben ? -Infinity : Infinity; for (let i = x.ai; i <= x.bi; i++) { const c = S.kz[i]; if (!c) continue; v = oben ? Math.max(v, c.h != null ? c.h : Math.max(c.o, c.c)) : Math.min(v, c.l != null ? c.l : Math.min(c.o, c.c)); } const y = yOf(v) + (oben ? -5 : 5); return x.bi > x.ai ? frei(y, oben) : y; };
     // Nummern-Spuren + gestrichelte Linie zur Kerze (Phase: Klammer ueber/unter ihren Kerzen)
     vp.spuren.forEach(sp => {
       const unten = sp.seite === 'u';

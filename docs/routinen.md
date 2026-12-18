@@ -38,9 +38,15 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
 
 ## Nur Samstag (Recap 08:40)
 
-- **Mittel-/Grob-Marker** pflegen: `markers/spec/phasen.json` — mittlere Stufe etwa alle 4 Handelstage
-  (Wendetag mit Beleg), grobe Phase, wenn eine Bewegung über ≥ 5 Tage endet oder dreht. Richtung wird gemessen.
-  Dann `python3 tools/marker_phasen.py && node tools/marker.mjs`.
+- **Mittel-Marker = festes Raster** (940, Nutzer: *„Such dir ein Intervall aus … es muss Sinn machen“*): Blöcke à
+  **4 Handelstage** (FX-Kalender = Tage der EUR-Reihe in `price_data.json`), Anker **Mo 14.09.2026**, je Block ein
+  Eintrag je Gruppe `fx` `risk` `met` `en` `cry` `yld` mit `d` = erster, `bis` = letzter Blocktag, `st:"mittel"`.
+  Richtung misst `tools/marker_phasen.py` ab dem **Vortagesschluss** über den Block (Schwellen: fx 0,3 · risk/met 1 ·
+  en 1,5 · cry 2 · yld 5 bp). Text = Ursache des Blocks mit Quelle; nichts belegt → *„No single headline found —
+  moved with its group“*. Nächster Block: **17.–22.12.**, danach 23.–29.12. usw. — die Samstag-Routine schließt jeden
+  Block ab, der in der Woche voll geworden ist. Nachträglich fehlende Tage/Blöcke darf jede Routine ergänzen.
+- **Grob-Phase**, wenn eine Bewegung über ≥ 5 Tage endet oder dreht (Wendepunkt, `bis`). Danach
+  `python3 tools/marker_phasen.py && node tools/marker.mjs`.
 - Keine Trade-Setups im Rückblick (Rückschau-Verzerrung).
 
 ## Nur Samstag (Ausblick 11:40) und Sonntag
@@ -48,6 +54,12 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
 - Ausblick: High-Impact-Termine der Woche, Pricing je Notenbank in %, **Trade-Setups** mit Trigger, Bestätigung,
   Invalidierung (Pflicht), Continuation-Kriterien.
 - Sonntag: Was sich am Wochenende getan hat und ob es den Ausblick ändert (Verweis auf den Samstag-Ausblick).
+
+## Backfill (940)
+
+Wochenberichte rückwirkend **14.09.–04.12.2026** (12 Stück, `reports/2026-09-19-weekly` … `2026-12-05-weekly`), dazu
+der vorhandene 07.–11.12. Kein Tagesbericht-Backfill: die Tage stehen als Detail-Marker (26.11.–17.12.) im Chart, ein
+Tagesbericht im Nachhinein bringt dazu wenig. Ältere Wochen bei Bedarf im selben Format nachtragen.
 
 ## Kosten (Limit)
 

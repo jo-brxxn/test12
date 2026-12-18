@@ -24849,3 +24849,22 @@ CI-Lauf 50181182507 (nach 938) rot durch die neuen Aktien. Gemessen:
 - **startrechnung** | Score-Kette 50 546 > 50 000, waechst linear mit den Assets → Budget **1163 je Asset** × `syms.length`.
 - **Offen, Regelkonflikt** | Set-ups-Seite bei 375/360 px mit breiter Schrift 13 px zu breit; `setupsEinpassen()` drueckt die Schrift auf 8,8 px (designregeln: Mindestschrift). Ursache: Namensspalte = „Intuitive Machines“ 103 px. Kollidiert: eine Zeile (2026-10-20) · Namen nie kuerzen · Mindestschrift 11 px. Nutzer-Entscheid noetig.
 - **Offen** | speicherplatz 1798 K > 1700 K: je Aktie ~20 K in `fxpro_v1.syms` (30 Indikatoren, research/valDates/valHist doppeln die USD-Makrozeilen).
+
+## 940 — Backfill: Wochenberichte + mittlere Marker im 4-Tage-Raster (2026-12-18)
+
+Nutzer: *„Such dir ein Intervall aus also es muss Sinn machen du kannst auch nachträglich noch Tage in den marker rein
+machen und mach den backfill“*.
+- **Intervall (Entscheid):** Mittel-Marker in festen Blöcken à **4 Handelstage** ab Mo 14.09. (FX-Kalender), je Block
+  eine Gruppe `fx risk met en cry yld` als Spanne d..bis. Vorher: 125 Einzel-Mittel-Marker (16.10.–04.12., aus
+  chart_events) + 5 Wendetage, 14.09.–15.10. fast leer. Jetzt **98 neue** Block-Marker (17 Blöcke, bestehende
+  Wendetage im Block zählen mit) → jedes Asset hat in jedem Block einen mittleren Marker.
+- `tools/marker_phasen.py`: Mittel-Block misst ab **Vortagesschluss** (vorher ab Schluss des ersten Tags — dessen
+  Bewegung fehlte).
+- **Berichte-Backfill:** 12 Wochenberichte 14.09.–04.12. (Web-Recherche, jede Zeile mit URL-Quelle oder
+  ausdrücklich `ohneQuelle`), Zentralbanken der Woche (Fed, BoE, BoJ, SNB, RBA, RBNZ, BoC, ECB). Kein
+  Tagesbericht-Backfill (Detail-Marker decken die Tage).
+- **Bug (Regel 8):** chartmarker G rot nach dem Backfill (11× „Klammer auf Kerzen“). Gemessen NAS 3M 1180 px: Klammer
+  y 290,5 = gepunktete **Kurslinie** 27406 (Farbe 11/95/204, Muster 2-an/3-aus) — keine Kerze. ASTS einzeln sauber,
+  im Lauf mit Live-Kurs auf der Zeile. Ursache: Klammerhöhe kannte die waagrechten Striche nicht. Fix
+  `js/grosschart.js` `frei()`: Klammer weicht Kurslinie + Gameplan-Niveaus um ≥ 3 px nach außen aus → NAS 287,5,
+  0 Treffer. Fehlerklasse: nur Klammern (Kästen haben eigene Strich-Regel, 848).
