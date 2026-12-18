@@ -6248,7 +6248,50 @@ function researchForSnap(){
 // (VERSION-CHECK-484): was ohnehin im Code oder im Feed steht, gehoert nicht
 // zusaetzlich auf das Geraet.
 const SNAP_REPLACER=(k,v)=>k==='chartHist'?undefined:v;
-function snap(){geloeschtFesthalten();return JSON.stringify({syms,pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen,marktMap,gplan},SNAP_REPLACER);}
+// 941 (Nutzer 2026-12-18: "nimm die aus dem lokalen Speicher"): jede Aktie trug in ihren vier Makro-Karten
+// eine VOLLE Kopie der USD-Zeilen (research/valHist/valDates, ~18K je Aktie, 25 Aktien = ~450K von 1,8 MB) -
+// gemessen check/speicherplatz.js 1798K > 1700K. Gespeichert wird je Zeile nur noch, was von USD abweicht:
+// ist research/valHist/valDates/valDate EXAKT gleich der USD-Zeile gleichen Namens, faellt das Feld weg
+// und wird beim Laden (makroKopienAuffuellen, loadState + applySnapRoh) aus USD wieder eingesetzt.
+// Eigene Werte (andere Zeile, eigene Regel, Handeintrag) weichen ab und bleiben deshalb gespeichert.
+const MAKRO_KOPIE_FELDER=['research','valHist','valDates','valDate'];
+function makroZeileVon(usd,rubName,ind){
+  const r=usd&&(usd.rubrics||[]).find(x=>x&&x.name===rubName);const l=r&&r.indicators;if(!l||!ind)return null;
+  return l.find(x=>x&&x.name===ind.name)||l.find(x=>x&&stripPeriodSuffix(x.name).base===stripPeriodSuffix(ind.name).base)||null;
+}
+function symsFuerSnap(){
+  const usd=syms.find(s=>s.id==='USD');if(!usd)return syms;
+  return syms.map(s=>{
+    if(!STOCK_IDS.includes(s.id)||!Array.isArray(s.rubrics))return s;
+    return{...s,rubrics:s.rubrics.map(r=>{
+      if(!r||!MACRO_DERIVE_RUBS.includes(r.name)||!Array.isArray(r.indicators))return r;
+      return{...r,indicators:r.indicators.map(ind=>{
+        const u=makroZeileVon(usd,r.name,ind);if(!u)return ind;
+        let o=null;
+        MAKRO_KOPIE_FELDER.forEach(f=>{if(f in ind&&JSON.stringify(ind[f])===JSON.stringify(u[f])){if(!o)o={...ind};delete o[f];}});
+        return o||ind;
+      })};
+    })};
+  });
+}
+// Gegenstueck: fehlende Felder einer Aktien-Zeile aus der USD-Zeile gleichen Namens (tiefe Kopie, weil der
+// Feed research teils an Ort und Stelle aendert). Laeuft VOR migrateRubInds/addMacroRub, damit keine
+// Migration eine leere Zeile sieht. Fehlt die USD-Zeile, bleibt die Zeile leer - applyIndDataFeed fuellt.
+function makroKopienAuffuellen(){
+  const usd=(syms||[]).find(s=>s&&s.id==='USD');if(!usd)return;
+  syms.forEach(s=>{
+    if(!s||!STOCK_IDS.includes(s.id)||!Array.isArray(s.rubrics))return;
+    s.rubrics.forEach(r=>{
+      if(!r||!MACRO_DERIVE_RUBS.includes(r.name)||!Array.isArray(r.indicators))return;
+      r.indicators.forEach(ind=>{
+        if(!ind||MAKRO_KOPIE_FELDER.every(f=>f in ind))return;
+        const u=makroZeileVon(usd,r.name,ind);if(!u)return;
+        MAKRO_KOPIE_FELDER.forEach(f=>{if(!(f in ind)&&f in u)ind[f]=u[f]==null?u[f]:JSON.parse(JSON.stringify(u[f]));});
+      });
+    });
+  });
+}
+function snap(){geloeschtFesthalten();return JSON.stringify({syms:symsFuerSnap(),pairCats,pairs,noteCats,research:researchForSnap(),researchFolders,researchAnalysis,calEvts,widgets,dashRemovedTypes,customIds,rubOrder,sbOrder,catOrder,rateWatchCustom,indLinkCustom,btReasons,seedNoteFlags,dashV,eventAlerts,priceAlerts,scoreLog,zbQuittung,zbEntscheid,bsGewichte,gameplans,econThesen,profil,dataSlots,notizOrdner,checklisten,themen,marktMap,gplan},SNAP_REPLACER);}
 // Banner-Quittungen der Zentralbank-Karte: nur Waehrung -> Datum, alles andere faellt raus.
 function zbEntscheidRein(v){
   const o={};
@@ -6483,7 +6526,7 @@ function applySnapRoh(s){const d=sanitizeSnapIds(JSON.parse(s));
   // Overwrite (dort IST das Ersetzen die gewollte Aktion).
   const _mergeSync=_flipCauseTag==='sync';
   const _prevResNotes=research&&research.notes,_prevResFolders=researchFolders,_prevResTrash=research&&research.trash,_prevGel=research&&research.geloescht;
-  syms=d.syms;ensureBuiltinSyms();
+  syms=d.syms;makroKopienAuffuellen();ensureBuiltinSyms();
   // War bisher ein von migrateRubInds() abgeschriebenes Teilstueck (nur die
   // fuenf Sub-Funktionen, OHNE den RUB_IND_REMOVE/Rename/Dedup-Schlussteil) -
   // loadState() (der normale Boot-Pfad) ruft dagegen ueber addMacroRub() die
@@ -7026,6 +7069,7 @@ function loadState(){
       // auf Englisch ("Macro & Risk Environment") und dann auf "Risk
       // Environment" umbenannt - in gespeicherten Profilen den Namen
       // mitziehen, damit keine Dubletten entstehen.
+      makroKopienAuffuellen();
       syms.forEach(stripRiskEnvRub);
       if(Array.isArray(d.rubOrder))d.rubOrder=d.rubOrder.filter(n=>!RISK_ENV_ALTE_NAMEN.includes(n));
       syms.forEach(addMacroRub);
@@ -16043,7 +16087,13 @@ function renderPairsRoh(){
     return`<div class="sym-row ${glowClass(it.bias)}${it.marked?' row-marked':''}">
     ${it.kind==='pair'
       ?`<div class="sym-name dw-pname pov-open" onclick="gotoPairOverview('${escJH(it.name)}')" title="Open the full overview for this pair">${escH(it.name)}</div>`
-      :`<div class="sym-name dw-pname pov-open" onclick="gotoSym('${escJH(it.id)}')" title="Open this asset">${escH(it.name)}</div>`}
+      :STOCK_IDS.includes(it.id)
+        // 941 (Nutzer 2026-12-18, Variante A): Aktien zeigen hier ihren Ticker (LUNR, ASTS, BAC) statt des
+        // Firmennamens - "Intuitive Machines" (103 px) bestimmte die Namensspalte, bei 375/360 px schob die
+        // Seite seitlich und die Schrift fiel auf 8,8 px. Der Ticker IST der Name der Aktie (kein Kuerzen),
+        // der volle Firmenname steht im title. Gilt nur fuer die Set-ups-Liste.
+        ?`<div class="sym-name dw-pname pov-open" onclick="gotoSym('${escJH(it.id)}')" title="${escH(it.name)} — open this stock">${escH(it.id)}</div>`
+        :`<div class="sym-name dw-pname pov-open" onclick="gotoSym('${escJH(it.id)}')" title="Open this asset">${escH(it.name)}</div>`}
     ${chip}
     ${rd}
     ${rowScore(it.score,it.kind==='asset'?'Symbol-Score':'Paar-Score',null,it.kind==='asset'?`openScoreInfoSym('${it.id}')`:`openScoreInfoPair('${escJH(it.name)}')`)}
