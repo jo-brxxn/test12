@@ -1,0 +1,268 @@
+{
+ "id": "2026-10-17-weekly",
+ "typ": "weekly",
+ "datum": "2026-10-17",
+ "von": "2026-10-09",
+ "bis": "2026-10-16",
+ "stand": "2026-10-16T22:00Z",
+ "titel": "Hot CPI meets an AI sell-off: Nasdaq's worst week since June, oil back at $110",
+ "ton": "risk-off",
+ "kernsatz": "Hot **CPI** + AI-infrastructure sell-off → Nasdaq **−4.5%** · **Hormuz** attacks → Brent **$110** · Rocket Lab delay hits space",
+ "punkte": [
+  "US CPI {rel:USD|Inflation Rate YoY} · core {rel:USD|Core Inflation Rate YoY} → October hike odds up to **~37%**",
+  "**AI infrastructure** led the sell-off — CoreWeave, Oracle, chips; Dow **+0.7%** on rotation into healthcare + staples",
+  "PPI **6.3%** on Thursday, but Treasury yields **fell** → gold rebounded",
+  "**Iran** steps up Hormuz attacks → Brent **$109.86** Friday, WTI **+10%** on the week",
+  "**Rocket Lab** pushes Neutron to 2027 → space stocks **−18% to −25%**"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "OIL",
+  "GOLD",
+  "BTC",
+  "CRWV"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "USD lower as yields slip, AUD hit by jobs",
+   "zeilen": [
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "Weakest — September jobs **−39.3k** vs +20k expected",
+     "q": [
+      {
+       "t": "Australian Dollar weakens against Japanese Yen following weak Australian employment data",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/australian-dollar-weakens-against-japanese-yen-following-weak-australian-employment-data-202610150159",
+       "d": "2026-10-15"
+      }
+     ]
+    },
+    {
+     "a": "USD",
+     "b": "bear",
+     "t": "Lower — Treasury yields slid after PPI",
+     "q": [
+      {
+       "t": "Gold defies 6.3% US PPI as Treasury yield slide fuels rally",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/gold-defies-63-us-ppi-as-treasury-yield-slide-fuels-rally-202610151832",
+       "d": "2026-10-15"
+      }
+     ]
+    },
+    {
+     "a": [
+      "GBP",
+      "CAD",
+      "CHF"
+     ],
+     "b": "bull",
+     "t": "Higher against USD and AUD",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — CAD with oil"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil up, silver down",
+   "zeilen": [
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Hormuz attacks + US inventory draw → Brent **$110**",
+     "p": [
+      "At least nine ships attacked since Sunday"
+     ],
+     "q": [
+      {
+       "t": "Brent oil touches $110 as Iran escalates Hormuz attacks, Ukraine vows to hit Russian refineries",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/16/oil-price-today-iran-strait-hormuz-ukraine-russia.html",
+       "d": "2026-10-16"
+      }
+     ]
+    },
+    {
+     "a": [
+      "SILVER",
+      "PLATINUM"
+     ],
+     "b": "bear",
+     "t": "Sold with the risk assets after CPI",
+     "q": [
+      {
+       "t": "Equities: Hot CPI and AI fears drag stocks lower - Deutsche Bank",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/equities-hot-cpi-and-ai-fears-drag-stocks-lower-deutsche-bank-202610150859",
+       "d": "2026-10-15"
+      }
+     ]
+    },
+    {
+     "a": "GOLD",
+     "b": "neutral",
+     "t": "Rebounded Thursday as yields slid",
+     "q": [
+      {
+       "t": "Gold defies 6.3% US PPI as Treasury yield slide fuels rally",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/gold-defies-63-us-ppi-as-treasury-yield-slide-fuels-rally-202610151832",
+       "d": "2026-10-15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Tech down, Europe up",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "NIKKEI",
+      "RUSSELL",
+      "SP500"
+     ],
+     "b": "bear",
+     "t": "Hot CPI + AI fears — Nasdaq worst week since June",
+     "q": [
+      {
+       "t": "S&P 500 drops 1%, dragged down by hot inflation data and sell-off in AI-related stocks",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/13/stock-market-today-live-updates-.html",
+       "d": "2026-10-14"
+      },
+      {
+       "t": "AI stocks plunge. Inflation heats up. Where we're still finding opportunities",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/10/17/ai-stocks-plunge-inflation-heats-up-where-were-still-finding-opportunities.html",
+       "d": "2026-10-17"
+      },
+      {
+       "t": "Equities: Hot CPI and AI fears drag stocks lower - Deutsche Bank",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/equities-hot-cpi-and-ai-fears-drag-stocks-lower-deutsche-bank-202610150859",
+       "d": "2026-10-15"
+      }
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI infrastructure and space crushed",
+   "zeilen": [
+    {
+     "a": [
+      "CRWV",
+      "MU",
+      "INTC",
+      "AMD",
+      "PLTR",
+      "ORCL"
+     ],
+     "b": "bear",
+     "t": "AI-infrastructure sell-off",
+     "q": [
+      {
+       "t": "AI infrastructure stocks tumble. Here's a few reasons for the sell-off",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/10/14/ai-infrastructure-stocks-tumble-heres-a-few-reasons-for-the-sell-off-.html",
+       "d": "2026-10-14"
+      },
+      {
+       "t": "AI stocks plunge. Inflation heats up. Where we're still finding opportunities",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/10/17/ai-stocks-plunge-inflation-heats-up-where-were-still-finding-opportunities.html",
+       "d": "2026-10-17"
+      }
+     ]
+    },
+    {
+     "a": [
+      "RKLB",
+      "ASTS",
+      "PL",
+      "LUNR",
+      "SPCX"
+     ],
+     "b": "bear",
+     "t": "Neutron first flight slips to 2027 → space names sold",
+     "q": [
+      {
+       "t": "Stock Market Today, Oct. 15: Rocket Lab Pushes Neutron Launch to 2027, Stock Falls 7%",
+       "s": "Motley Fool",
+       "u": "https://www.fool.com/coverage/stock-market-today/2026/10/15/stock-market-today-oct-15-rocket-lab-pushes-neutron-launch-to-2027-stock-falls-7/",
+       "d": "2026-10-15"
+      },
+      {
+       "t": "Why Rocket Lab's Recent Fall Is Overblown",
+       "s": "Motley Fool",
+       "u": "https://www.fool.com/investing/2026/10/20/why-rocket-labs-fall-is-overblown/",
+       "d": "2026-10-20"
+      }
+     ]
+    },
+    {
+     "a": [
+      "AAPL",
+      "JPM"
+     ],
+     "b": "bull",
+     "t": "Defensive megacap and the biggest bank held up",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Slightly lower",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "BTC"
+     ],
+     "b": "bear",
+     "t": "Slightly lower with risk",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with risk"
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**AI capex** worries — Meta and Big Tech earnings ahead",
+  "**Hormuz** attacks — oil near wartime highs",
+  "**Fed** October: hike odds rising after CPI"
+ ],
+ "beobachten": []
+}

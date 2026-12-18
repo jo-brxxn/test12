@@ -1,0 +1,412 @@
+{
+ "id": "2026-10-31-weekly",
+ "typ": "weekly",
+ "datum": "2026-10-31",
+ "von": "2026-10-23",
+ "bis": "2026-10-30",
+ "stand": "2026-10-30T22:00Z",
+ "titel": "Five central banks, then an earnings bloodbath: Alphabet, Intel and a record crypto hack",
+ "ton": "risk-off",
+ "kernsatz": "**Fed** hold with two hike votes · **RBNZ** surprise hold → **NZD** weakest · **BoC** hikes · Alphabet, Intel crash · Binance hack",
+ "punkte": [
+  "**Fed** holds **3.75–4.00%**, two dissents for a hike → DXY dipped, then recovered",
+  "**RBNZ** hold at 2.75% (4–3) vs a priced hike → NZD weakest · **BoC** first hike since 2023 → CAD strongest",
+  "**ECB** hawkish pause (December hike ~67% priced) · **BoJ** hold, more hikes signalled",
+  "**Alphabet** worst day on record (FCF −$9.1bn) · **Intel** −29% on guidance → Nasdaq worst day since June",
+  "**Binance** $6.3bn hack — largest crypto theft · gold below **$4,000**"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "GOLD",
+  "SILVER",
+  "BTC",
+  "INTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "tag": "Wed 28 Oct",
+   "entscheid": "Hold at **3.75–4.00%** · 10–2",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Hold expected after soft September payrolls"
+   ],
+   "gesagt": [
+    "**Two dissents** for a hike"
+   ],
+   "markt": [
+    "DXY dipped, then recovered",
+    "USD {mv:USD|2026-10-28}"
+   ],
+   "folge": [
+    "Hike bias inside the committee → USD supported"
+   ],
+   "q": [
+    {
+     "t": "Dollar index dips and recovers as the Fed holds with two hike votes",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/dollar-index-dips-and-recovers-as-the-fed-holds-with-two-hike-votes-202610281808",
+     "d": "2026-10-28"
+    }
+   ]
+  },
+  {
+   "bank": "RBNZ",
+   "ccy": "NZD",
+   "tag": "Wed 28 Oct",
+   "entscheid": "Hold at **2.75%** · 4–3",
+   "lesart": "dovish",
+   "erwartet": [
+    "Hike to **3%** expected"
+   ],
+   "gesagt": [
+    "Narrow **4–3** vote to hold"
+   ],
+   "markt": [
+    "NZD {mv:NZD|2026-10-28} — weakest major on the day"
+   ],
+   "folge": [
+    "Missed hike = dovish surprise → NZD weakest of the week"
+   ],
+   "q": [
+    {
+     "t": "RBNZ leaves interest rate unchanged at 2.75%, surprising markets",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/what-can-we-expect-from-the-rbnz-monetary-policy-decision-202610272058",
+     "d": "2026-10-28"
+    }
+   ]
+  },
+  {
+   "bank": "BoC",
+   "ccy": "CAD",
+   "tag": "Wed 28 Oct",
+   "entscheid": "Hike 25 bp · **2.50%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Hike expected"
+   ],
+   "gesagt": [
+    "First hike since **July 2023**",
+    "Macklem: risk that energy prices *\"spill over and become generalized inflation\"*",
+    "*\"There could be a need to increase the policy rate further\"*"
+   ],
+   "markt": [
+    "CAD {mv:CAD|2026-10-28}"
+   ],
+   "folge": [
+    "Door open to December → CAD strongest of the week"
+   ],
+   "q": [
+    {
+     "t": "Bank of Canada hikes policy rate by 25 bps to 2.5% as expected",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/boc-expected-to-raise-interest-rates-to-250-202610280945",
+     "d": "2026-10-28"
+    },
+    {
+     "t": "Bank of Canada raises key interest rate, says another hike possible",
+     "s": "BNN Bloomberg",
+     "u": "https://www.bnnbloomberg.ca/business/economics/2026/10/28/bank-of-canada-raises-key-interest-rate-says-another-hike-possible/",
+     "d": "2026-10-28"
+    },
+    {
+     "t": "BoC recap: Rates up... and another one on the cards?",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/boc-recap-rates-up-and-another-one-on-the-cards-202610281629",
+     "d": "2026-10-28"
+    }
+   ]
+  },
+  {
+   "bank": "ECB",
+   "ccy": "EUR",
+   "tag": "Thu 29 Oct",
+   "entscheid": "Hold · deposit **2.50%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Hold expected — rising bond yields favoured a pause"
+   ],
+   "gesagt": [
+    "Lagarde: unanimous, *\"well positioned enough at this stage to hold\"*"
+   ],
+   "markt": [
+    "December hike **~67%** priced after the meeting",
+    "EUR {mv:EUR|2026-10-29}"
+   ],
+   "folge": [
+    "Hawkish pause — December still the base case"
+   ],
+   "q": [
+    {
+     "t": "European Central Bank keeps key interest rate on hold at 2.5%",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html",
+     "d": "2026-10-29"
+    },
+    {
+     "t": "ECB review: A no-hike decision",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/ecb-review-a-no-hike-decision-202610291544",
+     "d": "2026-10-29"
+    },
+    {
+     "t": "European Central Bank: December hike still base case",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/european-central-bank-december-hike-still-base-case-uob-202610301403",
+     "d": "2026-10-30"
+    }
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "tag": "Fri 30 Oct",
+   "entscheid": "Hold at **1.25%**",
+   "lesart": "in line",
+   "erwartet": [
+    "Hold expected, next hike seen in December"
+   ],
+   "gesagt": [
+    "Ueda: will **continue to raise** the policy rate"
+   ],
+   "markt": [
+    "JPY {mv:JPY|2026-10-30}"
+   ],
+   "folge": [
+    "December stays live"
+   ],
+   "q": [
+    {
+     "t": "Forex Today: BoJ keeps policy settings unchanged, Gold drops below $4,000",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/forex-today-boj-keeps-policy-settings-unchanged-gold-drops-below-4-000-202610300745",
+     "d": "2026-10-30"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Decisions set the ranking",
+   "zeilen": [
+    {
+     "a": "CAD",
+     "b": "bull",
+     "t": "Strongest — BoC hike, door open to more",
+     "q": [
+      {
+       "t": "Bank of Canada raises key interest rate, says another hike possible",
+       "s": "BNN Bloomberg",
+       "u": "https://www.bnnbloomberg.ca/business/economics/2026/10/28/bank-of-canada-raises-key-interest-rate-says-another-hike-possible/",
+       "d": "2026-10-28"
+      }
+     ]
+    },
+    {
+     "a": "NZD",
+     "b": "bear",
+     "t": "Weakest — RBNZ skipped a priced hike",
+     "q": [
+      {
+       "t": "RBNZ leaves interest rate unchanged at 2.75%, surprising markets",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/what-can-we-expect-from-the-rbnz-monetary-policy-decision-202610272058",
+       "d": "2026-10-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Metals free fall",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "PLATINUM",
+      "GOLD"
+     ],
+     "b": "bear",
+     "t": "Gold below $4,000, silver −9% on the week",
+     "q": [
+      {
+       "t": "Forex Today: BoJ keeps policy settings unchanged, Gold drops below $4,000",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/forex-today-boj-keeps-policy-settings-unchanged-gold-drops-below-4-000-202610300745",
+       "d": "2026-10-30"
+      },
+      {
+       "t": "Gold on a free fall to $3,900 — Bitcoin slides to $76,500 after the largest hack in crypto history",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/gold-on-a-free-fall-to-3-900-bitcoin-slides-to-76-500-after-the-largest-hack-in-crypto-history-202610301536",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "neutral",
+     "t": "Fourth monthly gain on Hormuz tanker attacks",
+     "q": [
+      {
+       "t": "Oil set for fourth monthly gain as Hormuz tanker attack highlights supply risks from war",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/amp/2026/10/30/oil-rises-on-supply-concerns-as-houthis-attack-saudi-arabia.html",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bull",
+     "t": "Rebound",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Promise to despair",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "SP500"
+     ],
+     "b": "bear",
+     "t": "Strong start, then Alphabet + Intel → worst day since June",
+     "p": [
+      "Nasdaq **−5.3%** in October"
+     ],
+     "q": [
+      {
+       "t": "Stocks started the week with promise but ended in despair. Our take on the big reversal",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/10/31/stocks-started-the-week-with-promise-but-ended-in-despair.html",
+       "d": "2026-10-31"
+      },
+      {
+       "t": "Amazon, Intel shares fall after earnings amid AI spending concerns",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/30/amazon-intel-earnings-big-tech-ai-spending-concerns.html",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": [
+      "DAX",
+      "RUSSELL"
+     ],
+     "b": "bull",
+     "t": "Higher — less AI exposure",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI spending punished",
+   "zeilen": [
+    {
+     "a": "INTC",
+     "b": "bear",
+     "t": "−29% Friday — weak guidance, plant shutdown in Israel",
+     "q": [
+      {
+       "t": "Amazon, Intel shares fall after earnings amid AI spending concerns",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/30/amazon-intel-earnings-big-tech-ai-spending-concerns.html",
+       "d": "2026-10-30"
+      },
+      {
+       "t": "Intel -23%, Google -13%: Start of AI crash or rebound near?",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/intel-23-google-13-start-of-ai-crash-or-rebound-near-202610301135",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": "GOOGL",
+     "b": "bear",
+     "t": "Worst day on record — miss + negative FCF",
+     "q": [
+      {
+       "t": "We're downgrading Alphabet after a rough quarter. Where we'd buy again",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/10/29/were-downgrading-alphabet-after-a-rough-quarter-where-wed-buy-again.html",
+       "d": "2026-10-29"
+      },
+      {
+       "t": "Intel -23%, Google -13%: Start of AI crash or rebound near?",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/intel-23-google-13-start-of-ai-crash-or-rebound-near-202610301135",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": "TSLA",
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Record hack",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "ETH",
+      "BTC"
+     ],
+     "b": "bear",
+     "t": "Binance $6.3bn hack → $1.57bn liquidations, BTC ~$76.5k",
+     "q": [
+      {
+       "t": "Why bitcoin held up better after the record Binance hack",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/30/binance-hack-bitcoin-price.html",
+       "d": "2026-10-30"
+      },
+      {
+       "t": "BTC price falls to $76,400 Binance hack triggers $1.57 billion in liquidations: Crypto Markets Today",
+       "s": "CoinDesk",
+       "u": "https://www.coindesk.com/markets/2026/10/30/crypto-liquidations-jump-to-usd1-57-billion-as-binance-hack-sends-bitcoin-ether-lower",
+       "d": "2026-10-30"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**AI capex** vs cash flow after Alphabet",
+  "**RBA** next week",
+  "**US payrolls** Friday"
+ ],
+ "beobachten": []
+}

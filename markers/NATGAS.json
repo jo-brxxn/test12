@@ -3,6 +3,22 @@
  "asset": "NATGAS",
  "events": [
   {
+   "id": "bf_m_2026-10-16_en57_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "bf_m_2026-10-16_en57",
+   "g": "Brent $110 / gas slump",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "Hormuz attacks lift Brent to $110 · mild weather sinks natural gas",
+   "p": [
+    "OIL +1.7% · NATGAS -14.8%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "CNBC, Oct 16",
+   "bis": "2026-10-21"
+  },
+  {
    "id": "ce_NATGAS_2026-10-19",
    "a": "NATGAS",
    "b": "bear",
@@ -149,6 +165,22 @@
     "Same driver: OIL ▼ · NATGAS ▼"
    ],
    "src": "OilPrice, Dec 4"
+  },
+  {
+   "id": "bf_m_2026-12-07_en109_NATGAS",
+   "a": "NATGAS",
+   "b": "bull",
+   "grp": "bf_m_2026-12-07_en109",
+   "g": "Surplus outlook",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "2027 surplus forecasts → oil lower · cold snap lifts gas",
+   "p": [
+    "NATGAS +11.5% · OIL -1.9%",
+    "Same driver: OIL ▼ · NATGAS ▲"
+   ],
+   "src": "Bloomberg (Morgan Stanley), Dec 9",
+   "bis": "2026-12-10"
   },
   {
    "id": "dt_2026-12-07_en3_NATGAS",

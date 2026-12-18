@@ -1,0 +1,320 @@
+{
+ "id": "2026-09-26-weekly",
+ "typ": "weekly",
+ "datum": "2026-09-26",
+ "von": "2026-09-18",
+ "bis": "2026-09-25",
+ "stand": "2026-09-25T22:00Z",
+ "titel": "Nasdaq record, then 10Y at a 19-year high: October hike gets priced",
+ "ton": "mixed",
+ "kernsatz": "**Nasdaq** record Monday · strong PMIs + weak auction → **10Y** highest since 2007 · October hike **~73%** → **USD** up, metals down",
+ "punkte": [
+  "Monday: **Nasdaq** first record close since June — Intel, AMD, Meta led; breadth weak (more 52-week lows than highs)",
+  "Wednesday: PMI at a **5-year high** + weak 5y auction → 10Y {y:USD|10Y|2026-09-23}, highest since **July 2007**",
+  "October hike odds **53% → 73%** → **USD** strongest, **AUD** weakest",
+  "**SNB** hold at 0%, dropped its franc-intervention language",
+  "**Oracle** force majeure on a data center → AI names split Thursday"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "GOLD",
+  "SILVER",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "SNB",
+   "ccy": "CHF",
+   "tag": "Thu 24 Sep",
+   "entscheid": "Hold at **0%**",
+   "lesart": "in line",
+   "erwartet": [
+    "Hold expected — no incentive to move (DBS, ING previews)"
+   ],
+   "gesagt": [
+    "Inflation forecasts **slightly higher** over the horizon",
+    "Dropped the *\"increased willingness\"* to intervene against franc strength",
+    "Martin: inflation likely to stay **elevated for some time**"
+   ],
+   "markt": [
+    "EUR/CHF up to **0.9433** after the decision, pared to ~0.9420",
+    "CHF {mv:CHF|2026-09-24}"
+   ],
+   "folge": [
+    "Less intervention threat, but no hike signal → CHF **flat** on the week"
+   ],
+   "q": [
+    {
+     "t": "Swiss National Bank holds rates at 0% as inflation stays low",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html",
+     "d": "2026-09-24"
+    },
+    {
+     "t": "SNB leaves interest rates unchanged at 0%",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/snb-leaves-interest-rates-unchanged-at-0-202609240732",
+     "d": "2026-09-24"
+    },
+    {
+     "t": "Swiss National Bank's Martin: Inflation likely to remain elevated for some time",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/swiss-national-banks-martin-inflation-likely-to-remain-elevated-for-some-time-202609240816",
+     "d": "2026-09-24"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Yield spike lifts USD",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest — 10Y highest since 2007, October hike priced",
+     "p": [
+      "Euro to **$1.1389**, lowest since 29 July (Wed)"
+     ],
+     "q": [
+      {
+       "t": "10-year Treasury yield rockets to 19-year high. Here's what's driving the spike",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/23/treasury-yields-oil-inflation-fed.html",
+       "d": "2026-09-23"
+      }
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bull",
+     "t": "Higher on Friday",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved against the commodity currencies"
+     ]
+    },
+    {
+     "a": [
+      "AUD",
+      "NZD",
+      "CAD"
+     ],
+     "b": "bear",
+     "t": "Commodity currencies lower as yields rose",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with the USD bid"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "5% yields weigh on metals",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "GOLD",
+      "PLATINUM"
+     ],
+     "b": "bear",
+     "t": "Lower — 5% yields raise the cost of holding metals",
+     "p": [
+      "Silver **−3.9%** on Wednesday"
+     ],
+     "q": [
+      {
+       "t": "Gold, silver slide as dollar rallies and Fed hike bets firm - Kitco AM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-23/gold-silver-slide-dollar-rallies-and-fed-hike-bets-firm-kitco-am-report",
+       "d": "2026-09-23"
+      },
+      {
+       "t": "Gold buckles as 5% yields and Fed hawks take control",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/gold-buckles-as-5-yields-and-fed-hawks-take-control-202609231837",
+       "d": "2026-09-23"
+      },
+      {
+       "t": "Silver price falls as Fed hike bets, US yields hit new highs",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/silver-price-falls-as-fed-hawkish-outlook-drives-us-yields-higher-202609241245",
+       "d": "2026-09-24"
+      },
+      {
+       "t": "Gold rises, but on track for weekly loss as Fed rate hike expectations build",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/off-the-wire/2026-09-25/gold-rises-track-weekly-loss-fed-rate-hike-expectations-build",
+       "d": "2026-09-25"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Slide Monday, back above $103 Brent midweek, lower on the week",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 21 Sept: Nasdaq closes at a record, oil slides, Fed officials discuss more hikes",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-21-sept-nasdaq-closes-at-a-record-oil-slides-fed-officials-discuss-more-hikes/",
+       "d": "2026-09-21"
+      },
+      {
+       "t": "10-year Treasury yield rockets to 19-year high. Here's what's driving the spike",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/23/treasury-yields-oil-inflation-fed.html",
+       "d": "2026-09-23"
+      }
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Tech record, small caps lower",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "NIKKEI",
+      "SP500"
+     ],
+     "b": "bull",
+     "t": "Nasdaq record close on Monday",
+     "p": [
+      "Nasdaq **+2.26%** Monday"
+     ],
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 21 Sept: Nasdaq closes at a record, oil slides, Fed officials discuss more hikes",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-21-sept-nasdaq-closes-at-a-record-oil-slides-fed-officials-discuss-more-hikes/",
+       "d": "2026-09-21"
+      },
+      {
+       "t": "Stocks had a great day on the surface. But something alarming occurred not seen since 1999",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/21/stocks-had-a-great-day-on-the-surface-but-something-alarming-occurred-not-seen-since-1999.html",
+       "d": "2026-09-21"
+      }
+     ]
+    },
+    {
+     "a": "RUSSELL",
+     "b": "bear",
+     "t": "Lower — 19-year-high yields",
+     "q": [
+      {
+       "t": "30-year Treasury yield hits highest level since 2004 as bond market rout continues",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/24/us-treasury-yields-bonds-fed-inflation.html",
+       "d": "2026-09-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Chips and Meta up, Oracle down",
+   "zeilen": [
+    {
+     "a": [
+      "META",
+      "INTC",
+      "AMD"
+     ],
+     "b": "bull",
+     "t": "Led Monday's record — Intel ~+12%, AMD at **$1 trillion**",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 21 Sept: Nasdaq closes at a record, oil slides, Fed officials discuss more hikes",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-21-sept-nasdaq-closes-at-a-record-oil-slides-fed-officials-discuss-more-hikes/",
+       "d": "2026-09-21"
+      },
+      {
+       "t": "Nasdaq hits another record close, AI splits the tape",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/nasdaq-hits-another-record-close-ai-splits-the-tape-chips-surge-inertia-stocks-get-hit-202609231112",
+       "d": "2026-09-23"
+      }
+     ]
+    },
+    {
+     "a": "ORCL",
+     "b": "bear",
+     "t": "Force majeure notice on its New Mexico data center",
+     "q": [
+      {
+       "t": "Oracle's force majeure on New Mexico data center sends AI stocks lower",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/oracles-force-majeure-on-new-mexico-data-center-sends-ai-stocks-lower-202609241424",
+       "d": "2026-09-24"
+      }
+     ]
+    },
+    {
+     "a": [
+      "RKLB",
+      "LUNR"
+     ],
+     "b": "bull",
+     "t": "Space names higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Highest since January",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "BTC"
+     ],
+     "b": "bull",
+     "t": "Bitcoin highest since January on Monday — regulatory news + short covering",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 21 Sept: Nasdaq closes at a record, oil slides, Fed officials discuss more hikes",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-21-sept-nasdaq-closes-at-a-record-oil-slides-fed-officials-discuss-more-hikes/",
+       "d": "2026-09-21"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**October Fed** hike ~73% priced",
+  "**10Y above 5%** — pressure on small caps and metals",
+  "**AI** tape split — infrastructure risk after Oracle"
+ ],
+ "beobachten": []
+}

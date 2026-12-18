@@ -1,6 +1,6 @@
 {
 "v": 1,
-"hinweis": "Grob/Mittel-Backfill 936 (Sep-Dez 2026). Phasen aus Wendepunkten der Kurse (Zickzack), Richtung je Asset gemessen ueber die Phase (FX vs Korb, Renditen 10Y), Text/Quelle aus Recherche und Nachrichten-Archiv.",
+"hinweis": "Grob/Mittel-Backfill 936 (Sep-Dez 2026); Mittel seit 941 in festen Bloecken a 4 Handelstage (FX-Kalender) ab 2026-09-14. Phasen aus Wendepunkten der Kurse (Zickzack), Richtung je Asset gemessen ueber die Phase (FX vs Korb, Renditen 10Y), Text/Quelle aus Recherche und Nachrichten-Archiv.",
 "events": [
 {
 "id": "bf_g_2026-10-06_ai0",
@@ -260,7 +260,7 @@
 "st": "grob",
 "t": "Payrolls −6k → yields drop, Fed hike read dovish",
 "p": [
-"10Y: NZD -3.9% · EUR -4.5% · USD -4.7% · AUD -5.1% · GBP -5.3% · JPY -6.1% · CAD -7.3% · CHF -30.1%"
+"10Y: NZD -3.9% · EUR -4.5% · USD -4.7% · AUD -4.8% · GBP -5.3% · JPY -6.1% · CAD -7.3% · CHF -30.1%"
 ],
 "src": "Reuters via Kitco Dec 4 / Bloomberg Dec 9",
 "bis": "2026-12-15"
@@ -402,6 +402,2216 @@
 ],
 "src": "Motley Fool, Oct 20 / Stocktwits",
 "bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-09-14_fx20",
+"g": "Fed hike",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "bear",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "bear"
+},
+"d": "2026-09-14",
+"st": "mittel",
+"t": "First Fed hike of the cycle + hawkish Warsh → USD bid, JPY sold",
+"p": [
+"Vs basket: USD +1.0% · AUD +0.2% · CAD +0.1% · CHF -0.0% · EUR -0.1% · GBP -0.2% · NZD -0.4% · JPY -0.6%"
+],
+"src": "FXStreet, Sep 16",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-14_risk21",
+"g": "Yields at 5%",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "bear",
+"DAX": "neu",
+"NIKKEI": "neu",
+"AAPL": "bull",
+"MSFT": "neu",
+"GOOGL": "bull",
+"AMZN": "bear",
+"NVDA": "neu",
+"META": "bull",
+"TSLA": "neu",
+"AVGO": "bear",
+"ORCL": "neu",
+"AMD": "bull",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "neu",
+"TSM": "neu",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-09-14",
+"st": "mittel",
+"t": "10Y touches 5% before the Fed → stocks slip, relief after the hike",
+"p": [
+"RKLB +7.5% · INTC +5.5% · AMD +5.5% · PLTR +5.2% · META +5.2% · ASTS +4.7% · PL +3.2% · LUNR +3.0% · GOOGL +2.6% · SPCX +2.4% · AAPL +1.4% · DAX +0.6% · NVDA +0.5% · MSFT +0.4% · NAS +0.3% · MU +0.2% · TSLA +0.2% · ORCL +0.2% · NIKKEI +0.2% · SP500 -0.3% · TSM -0.7% · RUSSELL -1.0% · JPM -2.0% · AMZN -2.2% · AVGO -4.1% · MS -5.2% · BAC -7.5% · GS -7.9% · CRWV -10.8%"
+],
+"src": "CNBC, Sep 13–17",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-14_met22",
+"g": "Fed-hike trade",
+"a": {
+"GOLD": "neu",
+"SILVER": "bull",
+"PLATINUM": "neu",
+"COPPER": "bull"
+},
+"d": "2026-09-14",
+"st": "mittel",
+"t": "Hike bets weigh early, metals rebound as yields and oil ease",
+"p": [
+"COPPER +1.8% · SILVER +1.2% · PLATINUM -0.1% · GOLD -0.1%"
+],
+"src": "Kitco, Sep 14–17",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-14_en23",
+"a": "OIL",
+"b": "bear",
+"d": "2026-09-14",
+"st": "mittel",
+"t": "Oil eases from above $106 after the Fed",
+"p": [
+"OIL -3.6%"
+],
+"src": "Kitco, Sep 15–17",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-14_cry24",
+"g": "Crypto holds",
+"a": {
+"BTC": "neu",
+"SOL": "bull"
+},
+"d": "2026-09-14",
+"st": "mittel",
+"t": "Bitcoin steady through the Fed hike",
+"p": [
+"SOL +2.3% · BTC -0.6%"
+],
+"src": "CoinDesk, Sep 18",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-14_yld25",
+"g": "5% test",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "bear",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-09-14",
+"st": "mittel",
+"t": "10Y briefly at 5%, eases after the hike",
+"p": [
+"10Y: JPY +0.2% · USD -0.6% · EUR -0.8% · AUD -1.1% · NZD -1.6% · GBP -1.8% · CAD -2.8% · CHF -3.8%"
+],
+"src": "CNBC Sep 13 / Kitco Sep 17",
+"bis": "2026-09-17"
+},
+{
+"id": "bf_m_2026-09-18_fx26",
+"g": "Yield spike",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bull",
+"JPY": "bear",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-09-18",
+"st": "mittel",
+"t": "PMI at a 5-year high + weak auction → 10Y highest since 2007, USD bid",
+"p": [
+"Vs basket: USD +0.8% · CHF +0.7% · CAD -0.0% · EUR -0.1% · GBP -0.1% · AUD -0.2% · NZD -0.3% · JPY -0.7%"
+],
+"src": "CNBC, Sep 23",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-18_risk27",
+"g": "Nasdaq record",
+"a": {
+"SP500": "neu",
+"NAS": "bull",
+"RUSSELL": "bear",
+"DAX": "bear",
+"NIKKEI": "bull",
+"AAPL": "neu",
+"MSFT": "neu",
+"GOOGL": "bear",
+"AMZN": "neu",
+"NVDA": "bull",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bear",
+"AMD": "bull",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bull",
+"TSM": "bull",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bull",
+"ASTS": "bear",
+"LUNR": "bull",
+"PL": "bear"
+},
+"d": "2026-09-18",
+"st": "mittel",
+"t": "Chips + Meta lift Nasdaq to its first record since June, breadth weak",
+"p": [
+"AMD +12.0% · INTC +11.9% · MU +9.2% · META +8.7% · PLTR +8.5% · CRWV +8.4% · TSLA +3.7% · TSM +3.7% · RKLB +3.6% · NAS +3.4% · LUNR +3.0% · NVDA +2.8% · AVGO +2.2% · NIKKEI +1.4% · SP500 +0.9% · MSFT +0.6% · AAPL +0.0% · AMZN -0.8% · DAX -1.2% · RUSSELL -1.3% · GS -1.6% · MS -2.6% · GOOGL -2.8% · JPM -3.4% · PL -3.7% · BAC -3.8% · ORCL -4.1% · SPCX -4.3% · ASTS -4.5%"
+],
+"src": "investingLive / CNBC, Sep 21",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-18_met28",
+"g": "5% yields",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bull"
+},
+"d": "2026-09-18",
+"st": "mittel",
+"t": "Rebound fades as 10Y breaks 5% → gold, silver slide",
+"p": [
+"COPPER +1.4% · GOLD -1.2% · SILVER -1.4% · PLATINUM -2.6%"
+],
+"src": "Kitco / FXStreet, Sep 23",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-18_en29",
+"a": "OIL",
+"b": "bear",
+"d": "2026-09-18",
+"st": "mittel",
+"t": "Oil slides below $96 before Middle East risk returns",
+"p": [
+"OIL -4.0%"
+],
+"src": "investingLive Sep 21 / CNBC Sep 23",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-18_cry30",
+"g": "Crypto pop",
+"a": {
+"BTC": "bull",
+"SOL": "bull"
+},
+"d": "2026-09-18",
+"st": "mittel",
+"t": "Bitcoin highest since January on regulatory news + short covering",
+"p": [
+"SOL +12.4% · BTC +10.0%"
+],
+"src": "investingLive, Sep 21",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-18_yld31",
+"g": "19-year high",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "neu",
+"GBYIELD": "bull",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "bull",
+"AUYIELD": "bear",
+"NZYIELD": "bull"
+},
+"d": "2026-09-18",
+"st": "mittel",
+"t": "Strong PMIs + weak 5y auction → 10Y highest since 2007",
+"p": [
+"10Y: CHF +6.3% · USD +3.4% · CAD +3.4% · GBP +2.3% · NZD +1.5% · EUR +1.0% · JPY -0.3% · AUD -1.0%"
+],
+"src": "CNBC, Sep 23",
+"bis": "2026-09-23"
+},
+{
+"id": "bf_m_2026-09-24_fx32",
+"g": "SNB + Hormuz",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-09-24",
+"st": "mittel",
+"t": "SNB drops its intervention language → CHF lower · Hormuz deadlock lifts USD",
+"p": [
+"Vs basket: JPY +1.0% · USD +0.4% · GBP +0.3% · EUR -0.0% · NZD -0.2% · CAD -0.3% · AUD -0.4% · CHF -0.7%"
+],
+"src": "CNBC Sep 24 / Kitco Sep 28",
+"bis": "2026-09-29"
+},
+{
+"id": "bf_m_2026-09-24_risk33",
+"g": "Yields + Oracle",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "bear",
+"DAX": "neu",
+"NIKKEI": "neu",
+"AAPL": "bear",
+"MSFT": "bull",
+"GOOGL": "neu",
+"AMZN": "bear",
+"NVDA": "neu",
+"META": "neu",
+"TSLA": "bear",
+"AVGO": "neu",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "neu",
+"TSM": "bull",
+"JPM": "neu",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "neu",
+"RKLB": "neu",
+"ASTS": "neu",
+"LUNR": "bear",
+"PL": "neu"
+},
+"d": "2026-09-24",
+"st": "mittel",
+"t": "10Y at 5.2% + Oracle force majeure → stocks slip",
+"p": [
+"TSM +2.3% · MSFT +1.7% · GOOGL +0.9% · NVDA +0.8% · NIKKEI +0.7% · SPCX +0.6% · AVGO +0.0% · PL +0.0% · DAX -0.0% · NAS -0.4% · SP500 -0.5% · MU -0.6% · META -0.7% · JPM -0.8% · RKLB -0.9% · ASTS -1.0% · AMZN -1.0% · RUSSELL -1.1% · CRWV -1.1% · AMD -1.2% · BAC -1.9% · GS -2.2% · AAPL -2.3% · PLTR -2.5% · MS -2.9% · LUNR -4.6% · ORCL -4.8% · INTC -5.6% · TSLA -7.4%"
+],
+"src": "FXStreet / CNBC, Sep 24",
+"bis": "2026-09-29"
+},
+{
+"id": "bf_m_2026-09-24_en34",
+"a": "OIL",
+"b": "bear",
+"d": "2026-09-24",
+"st": "mittel",
+"t": "Oil spike on the Hormuz deadlock pared on Qatari mediation",
+"p": [
+"OIL -4.1%"
+],
+"src": "Kitco, Sep 28",
+"bis": "2026-09-29"
+},
+{
+"id": "bf_m_2026-09-24_cry35",
+"g": "Crypto flat",
+"a": {
+"BTC": "neu",
+"SOL": "bull"
+},
+"d": "2026-09-24",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"SOL +3.5% · BTC -0.9%"
+],
+"src": "TradingView price data, Sep 29",
+"bis": "2026-09-29"
+},
+{
+"id": "bf_m_2026-09-24_yld36",
+"g": "Bond rout",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "bull",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bull",
+"CAYIELD": "neu",
+"AUYIELD": "bull",
+"NZYIELD": "bull"
+},
+"d": "2026-09-24",
+"st": "mittel",
+"t": "30Y highest since 2004, 10Y to 5.23%",
+"p": [
+"10Y: CHF +4.6% · JPY +3.3% · USD +2.9% · EUR +2.4% · AUD +2.4% · NZD +1.3% · GBP +0.8% · CAD +0.8%"
+],
+"src": "CNBC Sep 24 / Kitco Sep 28",
+"bis": "2026-09-29"
+},
+{
+"id": "bf_m_2026-09-30_fx37",
+"g": "French budget",
+"a": {
+"USD": "bull",
+"EUR": "bear",
+"GBP": "neu",
+"CHF": "bull",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "bear"
+},
+"d": "2026-09-30",
+"st": "mittel",
+"t": "2027 budget widens the OAT spread past 140 bp → EUR lower, CHF bid",
+"p": [
+"Vs basket: CHF +0.7% · USD +0.3% · GBP +0.2% · AUD +0.1% · JPY -0.1% · CAD -0.2% · NZD -0.4% · EUR -0.7%"
+],
+"src": "FXStreet, Oct 6–9",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-09-30_risk38",
+"g": "Soft payrolls",
+"a": {
+"SP500": "bull",
+"NAS": "bull",
+"RUSSELL": "bull",
+"DAX": "neu",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bull",
+"META": "neu",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bull",
+"AMD": "bull",
+"INTC": "neu",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "neu",
+"TSM": "bull",
+"JPM": "neu",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bull"
+},
+"d": "2026-09-30",
+"st": "mittel",
+"t": "Payrolls +29k → October hold odds 78% → Nasdaq 100 record",
+"p": [
+"SPCX +13.7% · TSLA +7.1% · NIKKEI +6.6% · TSM +6.1% · PL +5.8% · NVDA +5.0% · RKLB +4.7% · AMD +3.9% · ORCL +3.3% · MSFT +3.1% · NAS +2.4% · AVGO +2.1% · AMZN +1.9% · CRWV +1.7% · GOOGL +1.6% · RUSSELL +1.4% · SP500 +1.3% · PLTR +1.3% · AAPL +1.1% · META +0.4% · INTC +0.2% · MU -0.1% · DAX -0.6% · JPM -0.8% · MS -1.3% · ASTS -1.6% · BAC -1.8% · LUNR -1.8% · GS -2.5%"
+],
+"src": "CNBC / investingLive, Oct 2",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-09-30_met39",
+"g": "Metals soft",
+"a": {
+"GOLD": "bear",
+"SILVER": "neu",
+"PLATINUM": "bull",
+"COPPER": "neu"
+},
+"d": "2026-09-30",
+"st": "mittel",
+"t": "Soft payrolls, but yields reverse higher → metals drift lower",
+"p": [
+"PLATINUM +1.6% · COPPER +0.6% · SILVER -0.7% · GOLD -1.0%"
+],
+"src": "investingLive, Oct 2",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-09-30_en40",
+"a": "OIL",
+"b": "neu",
+"d": "2026-09-30",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"OIL +0.3%"
+],
+"src": "TradingView price data, Oct 5",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-09-30_cry41",
+"g": "Crypto firmer",
+"a": {
+"BTC": "bull",
+"SOL": "neu"
+},
+"d": "2026-09-30",
+"st": "mittel",
+"t": "No single headline found — moved with risk",
+"p": [
+"BTC +2.5% · SOL +1.4%"
+],
+"src": "TradingView price data, Oct 5",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-09-30_yld42",
+"g": "Yields reverse",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "bear",
+"GBYIELD": "neu",
+"CHYIELD": "bear",
+"JPYIELD": "neu",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-09-30",
+"st": "mittel",
+"t": "Soft payrolls, yields reverse higher",
+"p": [
+"10Y: USD +1.0% · AUD +0.6% · GBP +0.3% · JPY +0.1% · CAD -0.8% · NZD -0.9% · EUR -2.9% · CHF -11.2%"
+],
+"src": "investingLive, Oct 2",
+"bis": "2026-10-05"
+},
+{
+"id": "bf_m_2026-10-06_fx43",
+"g": "French riots",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-10-06",
+"st": "mittel",
+"t": "Student riots + budget risk in France → EUR lower, CHF firm",
+"p": [
+"Vs basket: NZD +0.2% · AUD +0.1% · CHF +0.1% · CAD +0.0% · GBP +0.0% · USD -0.0% · EUR -0.2% · JPY -0.2%"
+],
+"src": "CNBC / FXStreet, Oct 6–7",
+"bis": "2026-10-09"
+},
+{
+"id": "bf_m_2026-10-06_risk44",
+"g": "OpenAI revenue scare",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "bear",
+"DAX": "neu",
+"NIKKEI": "bear",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "bull",
+"AVGO": "neu",
+"ORCL": "neu",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "neu",
+"BAC": "neu",
+"GS": "neu",
+"MS": "neu",
+"SPCX": "bear",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-10-06",
+"st": "mittel",
+"t": "OpenAI run-rate ~$50bn vs $68bn reported → AI infrastructure sinks, megacaps hold",
+"p": [
+"PLTR +9.9% · AMZN +4.3% · MSFT +1.9% · GOOGL +1.5% · AAPL +1.1% · TSLA +1.0% · BAC +0.6% · SP500 +0.5% · GS +0.2% · JPM +0.2% · MS -0.1% · AVGO -0.3% · NAS -0.6% · DAX -0.7% · ORCL -0.8% · PL -1.0% · NIKKEI -1.3% · RUSSELL -1.4% · META -3.2% · MU -3.3% · AMD -3.8% · NVDA -4.1% · SPCX -5.1% · CRWV -6.3% · RKLB -6.8% · TSM -6.9% · LUNR -8.0% · INTC -10.4% · ASTS -13.7%"
+],
+"src": "CNBC, Oct 8",
+"bis": "2026-10-09"
+},
+{
+"id": "bf_m_2026-10-06_met45",
+"g": "Hawkish minutes",
+"a": {
+"GOLD": "bull",
+"SILVER": "neu",
+"PLATINUM": "bear",
+"COPPER": "neu"
+},
+"d": "2026-10-06",
+"st": "mittel",
+"t": "FOMC minutes signal more hikes → gold below $4,100, rebound by Friday",
+"p": [
+"GOLD +1.3% · COPPER +0.9% · SILVER -0.4% · PLATINUM -1.6%"
+],
+"src": "FXStreet, Oct 7",
+"bis": "2026-10-09"
+},
+{
+"id": "bf_m_2026-10-06_en46",
+"a": "OIL",
+"b": "bull",
+"d": "2026-10-06",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"OIL +2.8%"
+],
+"src": "TradingView price data, Oct 9",
+"bis": "2026-10-09"
+},
+{
+"id": "bf_m_2026-10-06_yld47",
+"g": "Yields ease",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "neu"
+},
+"d": "2026-10-06",
+"st": "mittel",
+"t": "No single headline found — 10Y off the highs",
+"p": [
+"10Y: CHF +4.9% · EUR +0.3% · GBP +0.2% · NZD +0.2% · AUD -1.3% · USD -1.3% · JPY -1.9% · CAD -2.5%"
+],
+"src": "TradingView price data, Oct 9",
+"bis": "2026-10-09"
+},
+{
+"id": "bf_m_2026-10-12_fx48",
+"g": "Jobs + yields",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-10-12",
+"st": "mittel",
+"t": "AUD hit by a −39k jobs print · USD lower as yields slide after PPI",
+"p": [
+"Vs basket: CAD +0.4% · GBP +0.3% · CHF +0.2% · NZD +0.1% · JPY +0.1% · EUR +0.1% · USD -0.1% · AUD -1.0%"
+],
+"src": "FXStreet, Oct 15",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-12_risk49",
+"g": "Hot CPI + AI",
+"a": {
+"SP500": "neu",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "bull",
+"NIKKEI": "bear",
+"AAPL": "bull",
+"MSFT": "neu",
+"GOOGL": "neu",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bull",
+"TSLA": "bear",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "neu",
+"BAC": "bear",
+"GS": "neu",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-10-12",
+"st": "mittel",
+"t": "Hot CPI + AI-infrastructure sell-off → Nasdaq worst week since June",
+"p": [
+"META +2.5% · AAPL +1.6% · DAX +1.2% · MSFT +0.8% · JPM +0.8% · GS -0.5% · GOOGL -0.7% · SP500 -0.9% · RUSSELL -1.4% · AMZN -3.0% · NAS -3.1% · PLTR -4.2% · MS -4.3% · AVGO -4.9% · BAC -4.9% · ORCL -5.0% · NVDA -5.4% · TSLA -5.4% · NIKKEI -6.9% · TSM -7.1% · AMD -7.8% · SPCX -9.0% · INTC -9.3% · MU -10.0% · LUNR -13.1% · ASTS -13.7% · CRWV -16.4% · PL -16.7% · RKLB -21.1%"
+],
+"src": "CNBC, Oct 14–17",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-12_met50",
+"g": "Silver slides",
+"a": {
+"GOLD": "neu",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-10-12",
+"st": "mittel",
+"t": "Hot CPI hits silver, gold steadies as yields fall after PPI",
+"p": [
+"GOLD -0.5% · COPPER -2.0% · PLATINUM -4.2% · SILVER -5.7%"
+],
+"src": "FXStreet, Oct 15",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-12_en51",
+"a": "OIL",
+"b": "bull",
+"d": "2026-10-12",
+"st": "mittel",
+"t": "Iran steps up Hormuz tanker attacks → oil higher",
+"p": [
+"OIL +4.6%"
+],
+"src": "CNBC, Oct 16",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-12_cry52",
+"g": "Crypto flat",
+"a": {
+"BTC": "neu",
+"SOL": "bear"
+},
+"d": "2026-10-12",
+"st": "mittel",
+"t": "No single headline found — moved with risk",
+"p": [
+"BTC -1.9% · SOL -5.5%"
+],
+"src": "TradingView price data, Oct 15",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-12_yld53",
+"g": "Yields slide",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "bear",
+"GBYIELD": "bear",
+"CHYIELD": "neu",
+"JPYIELD": "bear",
+"CAYIELD": "neu",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-10-12",
+"st": "mittel",
+"t": "Hot CPI, yet yields slide after PPI",
+"p": [
+"10Y: GBP -1.2% · CAD -1.2% · JPY -1.8% · EUR -2.2% · NZD -2.3% · USD -2.7% · AUD -2.8% · CHF -3.2%"
+],
+"src": "FXStreet, Oct 15",
+"bis": "2026-10-15"
+},
+{
+"id": "bf_m_2026-10-16_fx54",
+"g": "French unrest",
+"a": {
+"USD": "bear",
+"EUR": "bear",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "bear",
+"CAD": "bull",
+"AUD": "bull",
+"NZD": "bull"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "Protests compound French debt fears → EUR, CHF lower · commodity FX up",
+"p": [
+"Vs basket: AUD +0.9% · NZD +0.7% · CAD +0.3% · GBP +0.3% · CHF -0.4% · EUR -0.5% · USD -0.6% · JPY -0.7%"
+],
+"src": "CNBC, Oct 19",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-16_risk55",
+"g": "Calm before Meta",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "neu",
+"DAX": "bull",
+"NIKKEI": "neu",
+"AAPL": "neu",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "bull",
+"NVDA": "bull",
+"META": "bear",
+"TSLA": "bull",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "neu",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bull",
+"JPM": "neu",
+"BAC": "bear",
+"GS": "bull",
+"MS": "bull",
+"SPCX": "bull",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "Brief rebound after the CPI week, small caps lead",
+"p": [
+"SPCX +6.9% · TSLA +6.4% · AMZN +2.9% · MS +2.7% · TSM +2.3% · NVDA +2.2% · GS +1.5% · DAX +1.0% · PLTR +0.6% · AAPL +0.6% · RUSSELL +0.5% · NIKKEI +0.3% · SP500 +0.2% · JPM -0.1% · NAS -0.4% · MSFT -1.2% · AMD -1.7% · BAC -1.8% · MU -1.9% · AVGO -1.9% · INTC -2.6% · RKLB -2.9% · ORCL -4.1% · GOOGL -4.2% · META -5.5% · LUNR -5.9% · PL -5.9% · ASTS -8.3% · CRWV -12.0%"
+],
+"src": "TradingView price data, Oct 21",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-16_met56",
+"g": "Metals drift",
+"a": {
+"GOLD": "neu",
+"SILVER": "neu",
+"PLATINUM": "neu",
+"COPPER": "neu"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"PLATINUM +0.9% · SILVER +0.8% · COPPER +0.5% · GOLD -0.7%"
+],
+"src": "TradingView price data, Oct 21",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-16_en57",
+"g": "Brent $110 / gas slump",
+"a": {
+"OIL": "bull",
+"NATGAS": "bear"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "Hormuz attacks lift Brent to $110 · mild weather sinks natural gas",
+"p": [
+"OIL +1.7% · NATGAS -14.8%"
+],
+"src": "CNBC, Oct 16",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-16_cry58",
+"g": "Crypto firmer",
+"a": {
+"BTC": "bull",
+"SOL": "neu"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "No single headline found — moved with risk",
+"p": [
+"BTC +2.3% · SOL +1.4%"
+],
+"src": "TradingView price data, Oct 21",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-16_yld59",
+"g": "Yields steady",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "bull",
+"AUYIELD": "bull",
+"NZYIELD": "bull"
+},
+"d": "2026-10-16",
+"st": "mittel",
+"t": "No single headline found — 10Y holds near 5%",
+"p": [
+"10Y: NZD +1.9% · CAD +1.8% · AUD +1.2% · EUR +1.2% · USD +0.6% · GBP +0.1% · JPY -0.8% · CHF -1.9%"
+],
+"src": "TradingView price data, Oct 21",
+"bis": "2026-10-21"
+},
+{
+"id": "bf_m_2026-10-22_fx60",
+"g": "Meta sell-off",
+"a": {
+"USD": "bull",
+"EUR": "bear",
+"GBP": "bear",
+"CHF": "neu",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-10-22",
+"st": "mittel",
+"t": "Meta capex shock → JPY haven bid · France keeps EUR lower",
+"p": [
+"Vs basket: JPY +0.4% · USD +0.3% · CAD +0.3% · AUD +0.3% · NZD -0.0% · CHF -0.3% · GBP -0.3% · EUR -0.6%"
+],
+"src": "investingLive Oct 22 / FXStreet Oct 22",
+"bis": "2026-10-27"
+},
+{
+"id": "bf_m_2026-10-22_risk61",
+"g": "Meta capex",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "bull",
+"DAX": "neu",
+"NIKKEI": "bear",
+"AAPL": "neu",
+"MSFT": "neu",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bull",
+"AMD": "bull",
+"INTC": "neu",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "bull",
+"TSM": "bull",
+"JPM": "neu",
+"BAC": "neu",
+"GS": "neu",
+"MS": "neu",
+"SPCX": "bear",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-10-22",
+"st": "mittel",
+"t": "Capex floor raised, FCF negative → Nasdaq worst day since June",
+"p": [
+"RKLB +8.3% · LUNR +5.8% · PL +5.5% · TSLA +5.3% · ASTS +2.6% · MU +1.6% · AMD +1.4% · RUSSELL +1.4% · AVGO +1.3% · TSM +1.1% · ORCL +1.1% · AAPL +0.9% · INTC +0.8% · GS +0.8% · JPM +0.2% · MS -0.1% · BAC -0.2% · DAX -0.2% · MSFT -0.3% · SP500 -0.4% · NAS -0.6% · PLTR -1.5% · NVDA -1.8% · NIKKEI -2.1% · AMZN -3.6% · CRWV -3.7% · GOOGL -4.3% · SPCX -7.0% · META -11.8%"
+],
+"src": "CNBC, Oct 22",
+"bis": "2026-10-27"
+},
+{
+"id": "bf_m_2026-10-22_en62",
+"a": "OIL",
+"b": "bull",
+"d": "2026-10-22",
+"st": "mittel",
+"t": "Houthi attacks in Saudi Arabia → Brent highest settlement since April",
+"p": [
+"OIL +2.4%"
+],
+"src": "CNBC, Oct 30",
+"bis": "2026-10-27"
+},
+{
+"id": "bf_m_2026-10-22_cry63",
+"g": "Crypto slips",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-10-22",
+"st": "mittel",
+"t": "Bitcoin lower with the tech sell-off",
+"p": [
+"BTC -3.9% · SOL -5.3%"
+],
+"src": "investingLive, Oct 22",
+"bis": "2026-10-27"
+},
+{
+"id": "bf_m_2026-10-22_yld64",
+"g": "10Y below 5%",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "bear",
+"GBYIELD": "neu",
+"CHYIELD": "bear",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-10-22",
+"st": "mittel",
+"t": "10Y −17 bp in a day, first time below 5% in a month",
+"p": [
+"10Y: GBP -0.6% · NZD -1.7% · EUR -1.7% · CAD -1.8% · AUD -2.4% · USD -2.7% · JPY -3.2% · CHF -13.3%"
+],
+"src": "CNBC / investingLive, Oct 22",
+"bis": "2026-10-27"
+},
+{
+"id": "bf_m_2026-10-28_risk65",
+"g": "Earnings bloodbath",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "neu",
+"DAX": "bull",
+"NIKKEI": "neu",
+"AAPL": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "neu",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bull",
+"BAC": "bear",
+"GS": "bear",
+"MS": "neu",
+"SPCX": "bear",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-10-28",
+"st": "mittel",
+"t": "Alphabet worst day on record + Intel −29% → Nasdaq worst day since June",
+"p": [
+"DAX +1.5% · JPM +1.4% · NIKKEI -0.3% · RUSSELL -0.5% · MS -0.6% · TSLA -0.9% · GS -1.4% · META -2.2% · BAC -2.2% · SP500 -2.4% · AAPL -2.6% · AMZN -3.0% · MSFT -4.7% · NAS -5.8% · AVGO -6.1% · NVDA -7.6% · SPCX -8.6% · ORCL -9.1% · TSM -9.2% · MU -10.8% · PLTR -10.8% · PL -11.2% · RKLB -11.3% · GOOGL -13.9% · ASTS -14.4% · LUNR -15.9% · CRWV -17.2% · AMD -18.2% · INTC -44.7%"
+],
+"src": "CNBC, Oct 29–30",
+"bis": "2026-11-02"
+},
+{
+"id": "bf_m_2026-10-28_met66",
+"g": "Metals free fall",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-10-28",
+"st": "mittel",
+"t": "Gold below $4,000 as metals keep sliding",
+"p": [
+"COPPER -1.2% · GOLD -2.8% · PLATINUM -5.1% · SILVER -7.2%"
+],
+"src": "FXStreet, Oct 30",
+"bis": "2026-11-02"
+},
+{
+"id": "bf_m_2026-10-28_en67",
+"a": "OIL",
+"b": "bear",
+"d": "2026-10-28",
+"st": "mittel",
+"t": "Hormuz tanker attacks → fourth monthly gain",
+"p": [
+"OIL -3.9%"
+],
+"src": "CNBC, Oct 30",
+"bis": "2026-11-02"
+},
+{
+"id": "bf_m_2026-10-28_cry68",
+"g": "Binance hack",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-10-28",
+"st": "mittel",
+"t": "$6.3bn Binance hack → $1.57bn liquidations",
+"p": [
+"BTC -5.2% · SOL -9.8%"
+],
+"src": "CNBC / CoinDesk, Oct 30",
+"bis": "2026-11-02"
+},
+{
+"id": "bf_m_2026-10-28_yld69",
+"g": "Yields lower",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "neu",
+"GBYIELD": "bear",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "bear",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-10-28",
+"st": "mittel",
+"t": "Tech rout pulls yields lower",
+"p": [
+"10Y: CHF +2.4% · JPY -0.4% · AUD -0.4% · NZD -0.8% · EUR -1.3% · USD -1.6% · CAD -2.3% · GBP -2.9%"
+],
+"src": "CNBC, Oct 31",
+"bis": "2026-11-02"
+},
+{
+"id": "bf_m_2026-11-03_fx70",
+"g": "RBA + crash",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bull",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "bear",
+"NZD": "bear"
+},
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Dovish RBA hike + tech crash → AUD weakest, CHF and USD bid",
+"p": [
+"Vs basket: USD +0.7% · CHF +0.5% · JPY +0.3% · GBP +0.3% · EUR +0.3% · CAD -0.3% · NZD -0.6% · AUD -1.2%"
+],
+"src": "FXStreet / investingLive, Nov 3–5",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-03_risk71",
+"g": "Midterm meltdown",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "neu",
+"NIKKEI": "bear",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bear",
+"META": "neu",
+"TSLA": "bear",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bear",
+"BAC": "neu",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bull",
+"ASTS": "bear",
+"LUNR": "bull",
+"PL": "bear"
+},
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Midterm sweep → data-center regulation fears → S&P 500 −4.35% in a day",
+"p": [
+"LUNR +6.0% · AMZN +5.4% · MSFT +4.5% · GOOGL +2.1% · RKLB +1.9% · AAPL +1.2% · META +0.6% · BAC -0.3% · DAX -0.6% · SPCX -1.6% · JPM -1.8% · RUSSELL -1.9% · SP500 -2.2% · MS -2.3% · ORCL -2.7% · PL -3.2% · NAS -3.6% · GS -3.7% · AMD -3.9% · TSM -6.0% · INTC -6.4% · CRWV -7.8% · NVDA -7.9% · AVGO -9.3% · NIKKEI -9.4% · PLTR -10.6% · ASTS -11.7% · TSLA -12.0% · MU -18.9%"
+],
+"src": "investingLive / CNBC, Nov 5",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-03_met72",
+"g": "Gold bid",
+"a": {
+"GOLD": "bull",
+"SILVER": "bull",
+"PLATINUM": "bull",
+"COPPER": "bear"
+},
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Crash eases Fed hike bets → gold higher, copper lower",
+"p": [
+"PLATINUM +5.3% · GOLD +3.1% · SILVER +2.6% · COPPER -5.1%"
+],
+"src": "Kitco, Nov 5",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-03_en73",
+"a": "OIL",
+"b": "bear",
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Qatar-brokered plan could reopen Hormuz → oil slides",
+"p": [
+"OIL -5.8%"
+],
+"src": "investingLive, Nov 2",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-03_cry74",
+"g": "Crypto slips",
+"a": {
+"BTC": "neu",
+"SOL": "neu"
+},
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Bitcoin lower with tech on Thursday",
+"p": [
+"BTC -1.2% · SOL -2.0%"
+],
+"src": "investingLive, Nov 5",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-03_yld75",
+"g": "Haven bid",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-11-03",
+"st": "mittel",
+"t": "Tech crash → Treasuries bid, yields lower",
+"p": [
+"10Y: GBP -0.8% · USD -1.0% · EUR -1.2% · CAD -2.4% · AUD -2.9% · NZD -3.0% · JPY -4.3% · CHF -6.4%"
+],
+"src": "Kitco, Nov 5",
+"bis": "2026-11-06"
+},
+{
+"id": "bf_m_2026-11-09_fx76",
+"g": "Hike repricing",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "bull"
+},
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Hot core CPI + Waller → December hike fully priced → USD bid, CHF lower",
+"p": [
+"Vs basket: NZD +0.8% · USD +0.7% · EUR -0.0% · AUD -0.1% · JPY -0.1% · GBP -0.1% · CAD -0.2% · CHF -1.0%"
+],
+"src": "CNBC / FXStreet, Nov 10–11",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-09_risk77",
+"g": "Rebound",
+"a": {
+"SP500": "bull",
+"NAS": "bull",
+"RUSSELL": "bull",
+"DAX": "bull",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bear",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bear",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bull",
+"AMD": "bull",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bull",
+"TSM": "bull",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "bull",
+"MS": "bull",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Tech rebounds from the midterm sell-off despite hot CPI",
+"p": [
+"AMD +26.5% · LUNR +21.9% · AVGO +21.6% · CRWV +19.9% · RKLB +18.8% · MU +14.6% · TSLA +10.4% · PL +10.2% · ORCL +9.1% · INTC +8.4% · TSM +7.7% · PLTR +6.8% · ASTS +6.5% · NIKKEI +5.7% · GS +5.4% · GOOGL +4.8% · NAS +4.7% · MS +4.2% · SPCX +4.1% · DAX +3.6% · AAPL +3.6% · AMZN +3.1% · SP500 +2.9% · JPM +2.5% · META +2.2% · BAC +2.2% · RUSSELL +1.6% · MSFT -1.4% · NVDA -11.6%"
+],
+"src": "CNBC, Nov 9",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-09_met78",
+"g": "CPI hits metals",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "neu"
+},
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Hot CPI sends 10Y above 5% → gold toward $4,000",
+"p": [
+"COPPER -0.6% · PLATINUM -1.3% · SILVER -3.7% · GOLD -4.9%"
+],
+"src": "FXStreet, Nov 10",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-09_en79",
+"a": "OIL",
+"b": "bear",
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Falling oil helps Monday's rebound",
+"p": [
+"OIL -2.3%"
+],
+"src": "CNBC, Nov 9",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-09_cry80",
+"g": "Crypto lower",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Bitcoin slides as Fed hike bets rise",
+"p": [
+"BTC -4.6% · SOL -5.5%"
+],
+"src": "Kitco, Nov 13",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-09_yld81",
+"g": "Back above 5%",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "bull",
+"GBYIELD": "bull",
+"CHYIELD": "bull",
+"JPYIELD": "bull",
+"CAYIELD": "bull",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-11-09",
+"st": "mittel",
+"t": "Core CPI 0.3% + Waller → 2Y +18 bp, 10Y back above 5%",
+"p": [
+"10Y: CHF +26.3% · JPY +7.9% · USD +5.0% · EUR +3.5% · CAD +3.3% · GBP +2.4% · NZD +0.5% · AUD +0.4%"
+],
+"src": "CNBC, Nov 10",
+"bis": "2026-11-12"
+},
+{
+"id": "bf_m_2026-11-13_fx82",
+"g": "Risk-off",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "bear",
+"NZD": "bear"
+},
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Nvidia CEO exit + hawkish minutes → JPY, USD bid, AUD lower",
+"p": [
+"Vs basket: JPY +0.9% · USD +0.6% · CAD +0.1% · GBP -0.0% · EUR -0.1% · CHF -0.3% · NZD -0.4% · AUD -0.8%"
+],
+"src": "CNBC, Nov 17–18",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-13_risk83",
+"g": "Leaderless Nvidia",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "bear",
+"NIKKEI": "bear",
+"AAPL": "neu",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "neu",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "bear",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bear",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bull",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Nvidia reels from the Huang resignation → AI sell-off resumes",
+"p": [
+"SPCX +2.5% · AMZN +0.1% · AAPL -0.7% · META -1.2% · MSFT -2.9% · AVGO -2.9% · NIKKEI -3.0% · RUSSELL -3.1% · BAC -3.2% · TSLA -3.5% · SP500 -3.6% · DAX -3.9% · NAS -4.2% · MS -4.3% · GS -4.5% · GOOGL -5.6% · JPM -5.6% · PLTR -9.1% · NVDA -9.6% · AMD -9.9% · ORCL -11.0% · TSM -11.2% · INTC -11.3% · MU -12.4% · PL -14.3% · CRWV -16.8% · RKLB -18.8% · LUNR -25.3% · ASTS -30.3%"
+],
+"src": "CNBC, Nov 17",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-13_met84",
+"g": "Hike bets",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Fed hike bets + hawkish minutes → gold, silver slide",
+"p": [
+"GOLD -4.0% · COPPER -9.0% · SILVER -10.3% · PLATINUM -11.0%"
+],
+"src": "Kitco Nov 16 / FXStreet Nov 18",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-13_en85",
+"a": "OIL",
+"b": "bear",
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Oil slides with risk assets",
+"p": [
+"OIL -8.1%"
+],
+"src": "TradingView price data, Nov 18",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-13_cry86",
+"g": "Crypto slide",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Bitcoin extends losses ahead of the Fed minutes",
+"p": [
+"SOL -10.5% · BTC -12.5%"
+],
+"src": "FXStreet, Nov 18",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-13_yld87",
+"g": "Yields edge lower",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bull",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "bull"
+},
+"d": "2026-11-13",
+"st": "mittel",
+"t": "Haven bid offsets hike bets",
+"p": [
+"10Y: CHF +5.6% · JPY +2.6% · EUR +1.3% · NZD +1.1% · AUD +0.8% · CAD +0.5% · GBP +0.4% · USD -0.6%"
+],
+"src": "TradingView price data, Nov 18",
+"bis": "2026-11-18"
+},
+{
+"id": "bf_m_2026-11-19_fx88",
+"g": "Correction + jobs shock",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bull",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-11-19",
+"st": "mittel",
+"t": "S&P 500 into correction → CHF bid · Australia loses 43.5k jobs → AUD weakest",
+"p": [
+"Vs basket: CHF +0.9% · CAD +0.4% · JPY +0.1% · USD +0.0% · EUR -0.1% · NZD -0.2% · GBP -0.2% · AUD -1.1%"
+],
+"src": "CNBC Nov 20 / FXStreet Nov 19",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-19_risk89",
+"g": "Correction, then Huang",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "bear",
+"NIKKEI": "neu",
+"AAPL": "neu",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bull",
+"META": "bear",
+"TSLA": "neu",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "neu",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bear",
+"BAC": "neu",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-11-19",
+"st": "mittel",
+"t": "Nvidia SEC review → S&P 500 correction · Huang's return halves the loss",
+"p": [
+"NVDA +2.9% · PLTR +2.8% · AAPL +0.5% · TSLA +0.2% · INTC +0.2% · NIKKEI -0.6% · BAC -0.7% · RUSSELL -1.1% · GOOGL -1.2% · SP500 -1.7% · JPM -2.2% · MSFT -2.4% · DAX -2.8% · NAS -3.4% · TSM -3.8% · ORCL -3.9% · META -4.4% · AMZN -5.9% · MS -7.1% · ASTS -7.7% · GS -8.0% · MU -11.3% · CRWV -11.6% · PL -12.4% · LUNR -12.5% · SPCX -13.2% · RKLB -14.3% · AVGO -16.2% · AMD -24.9%"
+],
+"src": "CNBC, Nov 20–23",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-19_met90",
+"g": "Gold at $3,500",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-11-19",
+"st": "mittel",
+"t": "Forced selling + hike bets → gold to $3,500, silver ~$41",
+"p": [
+"COPPER -4.6% · GOLD -4.6% · PLATINUM -6.6% · SILVER -9.7%"
+],
+"src": "Kitco, Nov 20",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-19_en91",
+"a": "OIL",
+"b": "neu",
+"d": "2026-11-19",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"OIL -0.2%"
+],
+"src": "TradingView price data, Nov 24",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-19_cry92",
+"g": "Below $60k",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-11-19",
+"st": "mittel",
+"t": "Bitcoin breaks below $60k with the equity rout",
+"p": [
+"BTC -5.3% · SOL -5.5%"
+],
+"src": "FXStreet / Kitco, Nov 18–20",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-19_yld93",
+"g": "Haven bid",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "bear",
+"GBYIELD": "bear",
+"CHYIELD": "bear",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-11-19",
+"st": "mittel",
+"t": "Equity rout → Treasuries bid, yields lower",
+"p": [
+"10Y: GBP -2.1% · NZD -2.6% · EUR -2.9% · USD -3.2% · CAD -3.4% · AUD -4.6% · JPY -4.6% · CHF -9.1%"
+],
+"src": "CNBC, Nov 20",
+"bis": "2026-11-24"
+},
+{
+"id": "bf_m_2026-11-25_fx94",
+"g": "PCE + Canada GDP",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "neu",
+"NZD": "bear"
+},
+"d": "2026-11-25",
+"st": "mittel",
+"t": "PCE 3.8% seals a Fed hike → USD firm · Canada GDP beat backs the BoC",
+"p": [
+"Vs basket: USD +0.4% · CAD +0.4% · JPY +0.2% · AUD +0.1% · GBP -0.1% · CHF -0.2% · EUR -0.3% · NZD -0.5%"
+],
+"src": "FXStreet, Nov 26–30",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-11-25_risk95",
+"g": "Thin rebound",
+"a": {
+"SP500": "bull",
+"NAS": "bull",
+"RUSSELL": "bull",
+"DAX": "bull",
+"NIKKEI": "bull",
+"AAPL": "neu",
+"MSFT": "bear",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bear",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "neu",
+"AMD": "bull",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bull",
+"TSM": "bull",
+"JPM": "bull",
+"BAC": "neu",
+"GS": "bull",
+"MS": "bull",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-11-25",
+"st": "mittel",
+"t": "Thanksgiving trading thin, rebound holds",
+"p": [
+"LUNR +20.5% · ASTS +19.2% · RKLB +16.6% · CRWV +11.8% · PL +9.9% · MU +9.2% · SPCX +9.2% · INTC +7.7% · AVGO +7.4% · TSLA +7.3% · META +7.1% · GOOGL +5.6% · TSM +4.5% · PLTR +4.4% · AMD +3.5% · NAS +3.2% · GS +3.0% · AMZN +2.5% · RUSSELL +2.4% · NIKKEI +2.4% · SP500 +2.0% · MS +2.0% · JPM +1.6% · DAX +1.4% · ORCL +0.9% · BAC +0.2% · AAPL -0.0% · MSFT -1.8% · NVDA -1.8%"
+],
+"src": "FXStreet, Nov 26",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-11-25_met96",
+"g": "Metals bounce",
+"a": {
+"GOLD": "bull",
+"SILVER": "bull",
+"PLATINUM": "bull",
+"COPPER": "bull"
+},
+"d": "2026-11-25",
+"st": "mittel",
+"t": "Metals bounce from the lows into month-end",
+"p": [
+"SILVER +4.8% · COPPER +2.8% · PLATINUM +2.7% · GOLD +2.0%"
+],
+"src": "FXStreet, Nov 24",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-11-25_en97",
+"a": "OIL",
+"b": "neu",
+"d": "2026-11-25",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"OIL +1.1%"
+],
+"src": "TradingView price data, Nov 30",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-11-25_cry98",
+"g": "Crypto flat",
+"a": {
+"BTC": "neu",
+"SOL": "bull"
+},
+"d": "2026-11-25",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"SOL +4.1% · BTC -0.3%"
+],
+"src": "TradingView price data, Nov 30",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-11-25_yld99",
+"g": "PCE 3.8%",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bear",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-11-25",
+"st": "mittel",
+"t": "Hot PCE keeps yields firm",
+"p": [
+"10Y: CHF +4.0% · CAD +0.8% · NZD +0.6% · USD +0.4% · AUD +0.1% · EUR -0.1% · GBP -0.3% · JPY -2.6%"
+],
+"src": "FXStreet, Nov 26",
+"bis": "2026-11-30"
+},
+{
+"id": "bf_m_2026-12-01_fx100",
+"g": "BoC vs SNB",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "neu",
+"NZD": "bear"
+},
+"d": "2026-12-01",
+"st": "mittel",
+"t": "BoC hike bets → CAD strongest · SNB hike only 17% priced → CHF weakest",
+"p": [
+"Vs basket: CAD +0.8% · USD +0.5% · GBP +0.1% · AUD +0.1% · EUR -0.0% · JPY -0.2% · NZD -0.4% · CHF -0.9%"
+],
+"src": "FXStreet Dec 1 / FinScans Dec 2",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-01_risk101",
+"g": "OpenAI + Nvidia",
+"a": {
+"SP500": "neu",
+"NAS": "neu",
+"RUSSELL": "neu",
+"DAX": "bull",
+"NIKKEI": "neu",
+"AAPL": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "neu",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bull",
+"INTC": "bear",
+"PLTR": "bull",
+"CRWV": "neu",
+"MU": "bull",
+"TSM": "bear",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bull",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-12-01",
+"st": "mittel",
+"t": "OpenAI below its Q4 target + Nvidia 10-Q delay → Friday sell-off",
+"p": [
+"PLTR +5.5% · AMD +5.3% · MU +5.2% · RKLB +3.0% · DAX +2.1% · RUSSELL +0.8% · CRWV -0.0% · NIKKEI -0.2% · NAS -0.6% · SP500 -0.7% · TSLA -0.7% · INTC -1.2% · META -1.2% · MS -1.3% · GS -1.3% · JPM -1.4% · AMZN -1.6% · TSM -1.9% · AVGO -2.2% · ASTS -2.3% · AAPL -2.3% · GOOGL -3.4% · PL -3.8% · BAC -3.9% · SPCX -4.4% · LUNR -4.6% · MSFT -7.9% · NVDA -9.4% · ORCL -12.4%"
+],
+"src": "CNBC, Dec 3–4",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-01_met102",
+"g": "Rally off $3,500",
+"a": {
+"GOLD": "bull",
+"SILVER": "bull",
+"PLATINUM": "bull",
+"COPPER": "bull"
+},
+"d": "2026-12-01",
+"st": "mittel",
+"t": "Weak hiring data + shipping risks → gold toward $3,800",
+"p": [
+"SILVER +7.5% · PLATINUM +4.8% · GOLD +4.5% · COPPER +1.8%"
+],
+"src": "Kitco, Dec 2–4",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-01_en103",
+"a": "OIL",
+"b": "neu",
+"d": "2026-12-01",
+"st": "mittel",
+"t": "Gulf shipping attacks lift oil, then gives back",
+"p": [
+"OIL +0.7%"
+],
+"src": "TradingView price data, Dec 4",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-01_cry104",
+"g": "Quantum capitulation",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-12-01",
+"st": "mittel",
+"t": "Post-quantum advisory → record capitulation, BTC below $50k",
+"p": [
+"SOL -23.1% · BTC -27.0%"
+],
+"src": "CNBC / FXStreet, Dec 4",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-01_yld105",
+"g": "Firm, then payrolls",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "neu",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "bull",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-01",
+"st": "mittel",
+"t": "Yields firm into payrolls, −6k jobs pull them back on Friday",
+"p": [
+"10Y: CHF +8.7% · CAD +1.9% · USD +1.6% · JPY +1.3% · AUD +0.7% · NZD +0.6% · GBP -0.0% · EUR -1.3%"
+],
+"src": "CNBC, Dec 4",
+"bis": "2026-12-04"
+},
+{
+"id": "bf_m_2026-12-07_fx106",
+"g": "Central bank week",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "neu",
+"CAD": "bear",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "Fed hike + dots → USD up · SNB hold vs 17% pricing → CHF lower · RBA → AUD down",
+"p": [
+"Vs basket: USD +0.8% · NZD +0.3% · JPY +0.2% · EUR +0.2% · GBP +0.2% · CAD -0.4% · AUD -0.5% · CHF -0.7%"
+],
+"src": "CNBC Dec 9 / Swissinfo Dec 10",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-07_risk107",
+"g": "AI financing",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "bear",
+"NIKKEI": "neu",
+"AAPL": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bull",
+"TSLA": "bear",
+"AVGO": "bull",
+"ORCL": "neu",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bull"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "Nscale pauses an AI data center → AI infrastructure lower",
+"p": [
+"PL +8.9% · SPCX +5.3% · META +3.7% · AVGO +1.7% · PLTR +1.6% · RKLB +1.3% · NIKKEI -0.2% · ORCL -0.8% · DAX -1.2% · AAPL -1.3% · AMZN -1.8% · MSFT -1.9% · MU -2.4% · BAC -3.2% · NAS -3.5% · SP500 -3.5% · GS -3.6% · RUSSELL -4.4% · MS -4.5% · JPM -4.7% · GOOGL -4.7% · LUNR -5.9% · CRWV -8.7% · INTC -9.4% · TSM -10.0% · NVDA -10.0% · AMD -10.2% · ASTS -11.4% · TSLA -16.6%"
+],
+"src": "TechCrunch, Dec 10",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-07_met108",
+"g": "Metals crash",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "Fed hikes, signals more → silver −8% in a day",
+"p": [
+"COPPER -2.7% · GOLD -3.7% · PLATINUM -4.0% · SILVER -7.9%"
+],
+"src": "Kitco, Dec 10",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-07_en109",
+"g": "Surplus outlook",
+"a": {
+"OIL": "bear",
+"NATGAS": "bull"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "2027 surplus forecasts → oil lower · cold snap lifts gas",
+"p": [
+"NATGAS +11.5% · OIL -1.9%"
+],
+"src": "Bloomberg (Morgan Stanley), Dec 9",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-07_cry110",
+"g": "Crypto bounce",
+"a": {
+"BTC": "neu",
+"SOL": "bear"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "Bitcoin back near $50k into the Fed",
+"p": [
+"BTC +1.1% · SOL -5.4%"
+],
+"src": "CoinDesk, Dec 9",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-07_yld111",
+"g": "Warsh not the dots",
+"a": {
+"USYIELD": "bear",
+"DEYIELD": "bear",
+"GBYIELD": "bear",
+"CHYIELD": "bear",
+"JPYIELD": "bear",
+"CAYIELD": "bear",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-12-07",
+"st": "mittel",
+"t": "Dots hawkish, Warsh \"not gotten worse\" → yields lower",
+"p": [
+"10Y: GBP -1.3% · USD -1.6% · EUR -2.0% · NZD -2.5% · AUD -3.0% · JPY -3.9% · CAD -4.8% · CHF -16.5%"
+],
+"src": "CNBC, Dec 9",
+"bis": "2026-12-10"
+},
+{
+"id": "bf_m_2026-12-11_fx112",
+"g": "Haven bid",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "bear",
+"CHF": "neu",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-12-11",
+"st": "mittel",
+"t": "Nvidia at its lowest close since May 2025 → USD, JPY bid · AUD at an 18-month low before jobs",
+"p": [
+"Vs basket: USD +0.8% · JPY +0.4% · CAD +0.2% · NZD +0.1% · EUR -0.1% · CHF -0.1% · GBP -0.4% · AUD -1.0%"
+],
+"src": "CNBC Dec 15 / FXStreet Dec 16",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-11_risk113",
+"g": "Nvidia slide",
+"a": {
+"SP500": "bear",
+"NAS": "bull",
+"RUSSELL": "bear",
+"DAX": "bear",
+"NIKKEI": "bear",
+"AAPL": "bear",
+"MSFT": "bear",
+"GOOGL": "bear",
+"AMZN": "neu",
+"NVDA": "bear",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bull",
+"AMD": "bull",
+"INTC": "neu",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bull",
+"TSM": "bull",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "neu",
+"MS": "neu",
+"SPCX": "bull",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-12-11",
+"st": "mittel",
+"t": "Nvidia lowest close since May 2025 — AI slowdown fears",
+"p": [
+"ORCL +15.0% · MU +12.2% · AVGO +11.1% · AMD +10.9% · CRWV +7.1% · SPCX +5.6% · TSLA +4.4% · META +4.3% · TSM +2.8% · PLTR +1.1% · NAS +1.0% · INTC +0.7% · GS +0.3% · AMZN +0.2% · MS -0.6% · SP500 -1.0% · BAC -1.2% · RUSSELL -1.8% · NVDA -1.8% · GOOGL -2.2% · NIKKEI -3.0% · DAX -3.1% · JPM -3.8% · AAPL -4.4% · MSFT -4.5% · PL -4.6% · RKLB -5.2% · ASTS -8.0% · LUNR -13.5%"
+],
+"src": "CNBC / FXStreet, Dec 15",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-11_met114",
+"g": "Copper lower",
+"a": {
+"GOLD": "neu",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bear"
+},
+"d": "2026-12-11",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"GOLD -0.7% · SILVER -1.7% · PLATINUM -1.9% · COPPER -3.2%"
+],
+"src": "TradingView price data, Dec 16",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-11_en115",
+"a": "OIL",
+"b": "bear",
+"d": "2026-12-11",
+"st": "mittel",
+"t": "Surplus outlook keeps oil heavy",
+"p": [
+"OIL -3.9%"
+],
+"src": "Bloomberg, Dec 9",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-11_cry116",
+"g": "Crypto slide",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-12-11",
+"st": "mittel",
+"t": "AI fears hammer tech → Bitcoin below $47k",
+"p": [
+"BTC -6.4% · SOL -6.8%"
+],
+"src": "CoinDesk, Dec 11",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-11_yld117",
+"g": "Yields drift",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "neu",
+"GBYIELD": "bear",
+"CHYIELD": "bear",
+"JPYIELD": "bear",
+"CAYIELD": "neu",
+"AUYIELD": "bear",
+"NZYIELD": "bear"
+},
+"d": "2026-12-11",
+"st": "mittel",
+"t": "No single headline found — moved with its group",
+"p": [
+"10Y: CAD -0.3% · USD -0.6% · NZD -1.2% · EUR -1.5% · AUD -1.6% · JPY -2.5% · GBP -2.8% · CHF -14.6%"
+],
+"src": "TradingView price data, Dec 16",
+"bis": "2026-12-16"
 }
 ]
 }

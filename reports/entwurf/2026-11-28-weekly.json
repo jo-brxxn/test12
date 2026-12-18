@@ -1,0 +1,201 @@
+{
+ "id": "2026-11-28-weekly",
+ "typ": "weekly",
+ "datum": "2026-11-28",
+ "von": "2026-11-20",
+ "bis": "2026-11-27",
+ "stand": "2026-11-27T22:00Z",
+ "titel": "Huang returns: best day since April 2025, then a hot PCE caps the rebound",
+ "ton": "risk-on",
+ "kernsatz": "**Nvidia** reinstates Huang → stocks' best day since April 2025 · **PCE 3.8%** seals a December hike · **JPY** weakest",
+ "punkte": [
+  "Monday: Huang back as Nvidia CEO → Nvidia **+31%**, S&P 500 and Nasdaq best day since **April 2025**",
+  "Tuesday: Nvidia **−5.9%** — comeback rally cooled",
+  "Wednesday: PCE **3.8%**, core **3.3%** → December hike locked in",
+  "Thanksgiving week — thin trading, rebound held into Friday",
+  "Risk-on FX: **CAD, AUD** up, **JPY** weakest"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "GOLD",
+  "SILVER",
+  "BTC",
+  "NVDA"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Risk-on: havens out",
+   "zeilen": [
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Weakest — haven unwound in the rebound",
+     "q": [
+      {
+       "t": "$2.7 trillion wiped, 30% recovered in one session: Nvidia, Bitcoin and Gold explode higher on Jensen Huang's return",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/27-trillion-wiped-30-recovered-in-one-session-nvidia-bitcoin-and-gold-explode-higher-on-jensen-huangs-return-202611231713",
+       "d": "2026-11-23"
+      }
+     ]
+    },
+    {
+     "a": [
+      "CAD",
+      "AUD"
+     ],
+     "b": "bull",
+     "t": "Higher with risk",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with risk"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Rebound from the lows",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "GOLD",
+      "PLATINUM"
+     ],
+     "b": "bull",
+     "t": "Rebound with risk on Huang's return, again on Friday",
+     "q": [
+      {
+       "t": "$2.7 trillion wiped, 30% recovered in one session: Nvidia, Bitcoin and Gold explode higher on Jensen Huang's return",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/27-trillion-wiped-30-recovered-in-one-session-nvidia-bitcoin-and-gold-explode-higher-on-jensen-huangs-return-202611231713",
+       "d": "2026-11-23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Relief rally",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "RUSSELL",
+      "SP500",
+      "NIKKEI"
+     ],
+     "b": "bull",
+     "t": "Best day since April 2025 — breadth narrow",
+     "q": [
+      {
+       "t": "US stock indices rebound as Nvidia reinstates Jensen Huang",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/us-stock-indices-rebound-as-nvidia-reinstates-jensen-huang-202611232157",
+       "d": "2026-11-23"
+      },
+      {
+       "t": "Wall Street bounces back but how convincing was the rebound really?",
+       "s": "investingLive",
+       "u": "https://investinglive.com/stocks/wall-street-bounces-back-but-how-convincing-was-the-rebound-really",
+       "d": "2026-11-23"
+      },
+      {
+       "t": "Markets attempt to recover as Thanksgiving brings thinner trading",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/markets-attempt-to-recover-as-thanksgiving-brings-thinner-trading-202611260700",
+       "d": "2026-11-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Nvidia leads",
+   "zeilen": [
+    {
+     "a": [
+      "NVDA",
+      "PLTR",
+      "TSLA",
+      "META"
+     ],
+     "b": "bull",
+     "t": "Huang reinstated — Nvidia recovers ~$1 trillion in a day",
+     "q": [
+      {
+       "t": "Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
+       "d": "2026-11-23"
+      },
+      {
+       "t": "Nvidia shares fall more than 5% as Huang comeback rally cools",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/24/nvidia-stock-jensen-huang-return.html",
+       "d": "2026-11-24"
+      }
+     ]
+    },
+    {
+     "a": [
+      "ASTS",
+      "LUNR",
+      "RKLB"
+     ],
+     "b": "bull",
+     "t": "Space names bounce",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with the high-beta group"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Brief bounce",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "BTC"
+     ],
+     "b": "neutral",
+     "t": "Bounced Monday, slid again",
+     "q": [
+      {
+       "t": "$2.7 trillion wiped, 30% recovered in one session: Nvidia, Bitcoin and Gold explode higher on Jensen Huang's return",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/27-trillion-wiped-30-recovered-in-one-session-nvidia-bitcoin-and-gold-explode-higher-on-jensen-huangs-return-202611231713",
+       "d": "2026-11-23"
+      },
+      {
+       "t": "Five reasons stocks soared while Bitcoin and Gold slid",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/five-reasons-stocks-soared-while-bitcoin-and-gold-slid-202611240854",
+       "d": "2026-11-24"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Fed** December: PCE 3.8% seals the hike",
+  "**Payrolls** next Friday",
+  "**Nvidia** governance after the return"
+ ],
+ "beobachten": []
+}

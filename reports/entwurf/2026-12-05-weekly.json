@@ -1,0 +1,233 @@
+{
+ "id": "2026-12-05-weekly",
+ "typ": "weekly",
+ "datum": "2026-12-05",
+ "von": "2026-11-27",
+ "bis": "2026-12-04",
+ "stand": "2026-12-04T22:00Z",
+ "titel": "Bitcoin −24% on quantum fears, payrolls negative, metals rally off support",
+ "ton": "risk-off",
+ "kernsatz": "**Bitcoin** below $50k on encryption fears · payrolls {rel:USD|Non Farm Payrolls} · gold toward **$3,800** · **CAD** strongest, **CHF** weakest",
+ "punkte": [
+  "Thursday: NSA post-quantum advisory → Glassnode's *\"largest capitulation day ever\"*, BTC below **$50k** Friday",
+  "Friday: payrolls {rel:USD|Non Farm Payrolls} · unemployment {rel:USD|Unemployment Rate} → yields lower",
+  "**OpenAI** ~20% below its Q4 revenue target (WSJ) + Nvidia **10-Q delay** → neoclouds, chips plunge Friday",
+  "**Gold** toward $3,800 — weak hiring data + shipping risks",
+  "**CAD** strongest — Q3 GDP **2.2%** backs a BoC hike · **CHF** weakest — SNB hike only **17%** priced"
+ ],
+ "kennzahlen": [
+  "BTC",
+  "NAS",
+  "SP500",
+  "GOLD",
+  "SILVER",
+  "NVDA"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Rate expectations split FX",
+   "zeilen": [
+    {
+     "a": "CAD",
+     "b": "bull",
+     "t": "Strongest — GDP beat backs a December BoC hike",
+     "q": [
+      {
+       "t": "Canadian Dollar: Resilient growth backs BoC hike",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/canadian-dollar-resilient-growth-backs-boc-hike-bbh-202612011237",
+       "d": "2026-12-01"
+      },
+      {
+       "t": "Canadian Dollar: BoC hike expectations underpin outperformance",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/canadian-dollar-boc-hike-expectations-underpin-outperformance-bbh-202612071133",
+       "d": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "bear",
+     "t": "Weakest — markets price only 17% for an SNB hike",
+     "q": [
+      {
+       "t": "Swiss Franc Slips as Markets Price Only 17% Chance of December SNB Hike",
+       "s": "FinScans",
+       "u": "https://finscans.com/news/2026/12/02/swiss-franc-slips-as-markets-price-only-17-chance-of",
+       "d": "2026-12-02"
+      }
+     ]
+    },
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Higher into payrolls",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Metals off the lows",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "GOLD",
+      "PLATINUM"
+     ],
+     "b": "bull",
+     "t": "Rally off support — weak hiring + shipping risks",
+     "q": [
+      {
+       "t": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-12-02/gold-rallies-toward-3700-silver-surges-us-private-hiring-remains-subdued",
+       "d": "2026-12-02"
+      },
+      {
+       "t": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-12-03/gold-and-silver-rally-weak-services-hiring-offsets-resilient-us-growth",
+       "d": "2026-12-03"
+      },
+      {
+       "t": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco",
+       "d": "2026-12-04"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Flat, Friday sell-off",
+   "zeilen": [
+    {
+     "a": [
+      "NIKKEI",
+      "DAX"
+     ],
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    },
+    {
+     "a": [
+      "NAS",
+      "SP500"
+     ],
+     "b": "neutral",
+     "t": "Flat — Friday's OpenAI report erased the gains",
+     "q": [
+      {
+       "t": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+       "d": "2026-12-04"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Nvidia, Microsoft, Oracle down",
+   "zeilen": [
+    {
+     "a": [
+      "NVDA",
+      "ORCL",
+      "MSFT"
+     ],
+     "b": "bear",
+     "t": "Huang testimony, 10-Q delay, OpenAI revenue gap",
+     "q": [
+      {
+       "t": "Nvidia's comeback is in question as Huang's testimony and Congress crackdown drive shares",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/03/nvidia-jensen-huang-congress-stock.html",
+       "d": "2026-12-03"
+      },
+      {
+       "t": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+       "d": "2026-12-04"
+      },
+      {
+       "t": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+       "d": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "a": [
+      "MU",
+      "CRWV",
+      "AMD"
+     ],
+     "b": "bull",
+     "t": "Higher on the week despite Friday's drop",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Capitulation",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "SOL",
+      "ETH"
+     ],
+     "b": "bear",
+     "t": "Post-quantum advisory → record capitulation, BTC below $50k",
+     "q": [
+      {
+       "t": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+       "d": "2026-12-04"
+      },
+      {
+       "t": "Breaking: Bitcoin breaks below $50,000 for the first time since August 2024",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/cryptocurrencies/news/breaking-bitcoin-breaks-below-50-000-for-the-first-time-since-august-2024-202612041832",
+       "d": "2026-12-04"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Fed, BoC, RBA, RBNZ, SNB** next week",
+  "**Bitcoin** below $50k — post-quantum debate",
+  "**AI revenue** vs capex"
+ ],
+ "beobachten": []
+}

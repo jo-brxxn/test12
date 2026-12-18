@@ -1,0 +1,322 @@
+{
+ "id": "2026-10-03-weekly",
+ "typ": "weekly",
+ "datum": "2026-10-03",
+ "von": "2026-09-25",
+ "bis": "2026-10-02",
+ "stand": "2026-10-02T22:00Z",
+ "titel": "Hormuz stalemate hits metals, French budget hits the euro, soft payrolls lift tech",
+ "ton": "mixed",
+ "kernsatz": "**Hormuz** deadlock → yields + USD up, metals down · **French** budget → **EUR** weakest · soft **payrolls** → Nasdaq 100 record",
+ "punkte": [
+  "Monday: Trump rejects Iran's Hormuz proposal → 10Y to **5.23%**, gold **−3.8%**, silver **−5%**",
+  "**RBA** hike to **4.60%** priced (~92%) → AUD rally reversed in the press conference",
+  "**French** 2027 budget → OAT spread past **140 bp** → EUR weakest of the week",
+  "Payrolls {rel:USD|Non Farm Payrolls} · unemployment {rel:USD|Unemployment Rate} → October hold odds **36% → 78%**",
+  "Nasdaq 100 **record** Friday — Nvidia at an intraday all-time high"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "GOLD",
+  "SILVER",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "RBA",
+   "ccy": "AUD",
+   "tag": "Tue 29 Sep",
+   "entscheid": "Hike 25 bp · **4.60%** · unanimous",
+   "lesart": "dovish",
+   "erwartet": [
+    "Hike **~92%** priced on the eve"
+   ],
+   "gesagt": [
+    "Fourth hike of 2026, highest rate in ~15 years",
+    "Bullock: further hikes **may not be needed** if inflation falls as expected",
+    "Door left open: will hike again **if necessary**"
+   ],
+   "markt": [
+    "AUD/USD up to **0.7030**, then below **0.7000** in the press conference",
+    "AUD {mv:AUD|2026-09-29}"
+   ],
+   "folge": [
+    "Priced hike + no commitment → sell the news",
+    "Next trigger: Q3 CPI {rel:AUD|Inflation Rate YoY}"
+   ],
+   "q": [
+    {
+     "t": "Australian Dollar gains as RBA hikes interest rates by 25 bps to 4.6%",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/australian-dollar-gains-as-rba-hikes-interest-rates-by-25-bps-to-46-202609290436",
+     "d": "2026-09-29"
+    },
+    {
+     "t": "The RBA hiked and sounded hawkish. The Australian Dollar fell anyway — here's why",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/the-rba-hiked-and-sounded-hawkish-the-australian-dollar-fell-anyway-heres-why-202609291415",
+     "d": "2026-09-29"
+    },
+    {
+     "t": "RBA recap: Rate hikes are on the table as demand stays too strong",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/rba-recap-rate-hikes-are-on-the-table-as-demand-stays-too-strong-202609291336",
+     "d": "2026-09-29"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Havens and USD up, EUR down",
+   "zeilen": [
+    {
+     "a": [
+      "USD",
+      "CHF"
+     ],
+     "b": "bull",
+     "t": "Higher — Hormuz deadlock lifts yields, CHF takes the euro outflow",
+     "q": [
+      {
+       "t": "Gold, silver sink as oil, yields keep Fed pressure in focus - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-28/gold-silver-sink-oil-yields-keep-fed-pressure-focus-kitco-pm-report",
+       "d": "2026-09-28"
+      },
+      {
+       "t": "The Euro is not the sick man of Europe. France's bond market is",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/the-euro-is-not-the-sick-man-of-europe-frances-bond-market-is-202610091410",
+       "d": "2026-10-09"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weakest — French 2027 budget widens the OAT spread",
+     "p": [
+      "Spread past **140 bp** on 1 Oct"
+     ],
+     "q": [
+      {
+       "t": "France's government could fall over the budget. Here's what that would actually mean for the Euro",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/frances-government-could-fall-over-the-budget-heres-what-that-would-actually-mean-for-the-euro-202610061801",
+       "d": "2026-10-06"
+      },
+      {
+       "t": "The Euro is not the sick man of Europe. France's bond market is",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/the-euro-is-not-the-sick-man-of-europe-frances-bond-market-is-202610091410",
+       "d": "2026-10-09"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "RBA hike priced, rally reversed",
+     "q": [
+      {
+       "t": "The RBA hiked and sounded hawkish. The Australian Dollar fell anyway — here's why",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/the-rba-hiked-and-sounded-hawkish-the-australian-dollar-fell-anyway-heres-why-202609291415",
+       "d": "2026-09-29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Rate channel beats haven demand",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "PLATINUM",
+      "GOLD",
+      "COPPER"
+     ],
+     "b": "bear",
+     "t": "Oil → yields → USD raise the cost of holding metals",
+     "p": [
+      "Gold **−3.8%** on Monday"
+     ],
+     "q": [
+      {
+       "t": "Metals sell off as Hormuz stalemate drives yields, dollar higher - Kitco AM Report",
+       "s": "Kitco",
+       "u": "http://www.kitco.com/news/article/2026-09-28/metals-sell-hormuz-stalemate-drives-yields-dollar-higher-kitco-am-report",
+       "d": "2026-09-28"
+      },
+      {
+       "t": "Gold, silver sink as oil, yields keep Fed pressure in focus - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-28/gold-silver-sink-oil-yields-keep-fed-pressure-focus-kitco-pm-report",
+       "d": "2026-09-28"
+      },
+      {
+       "t": "Silver price dips as surging US yields, Hormuz risks lift US Dollar",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/silver-price-retreats-as-rising-us-yields-hormuz-tensions-bolster-us-dollar-202609291719",
+       "d": "2026-09-29"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "neutral",
+     "t": "Jumped >$4 Monday, pared on Qatari mediation",
+     "q": [
+      {
+       "t": "Metals sell off as Hormuz stalemate drives yields, dollar higher - Kitco AM Report",
+       "s": "Kitco",
+       "u": "http://www.kitco.com/news/article/2026-09-28/metals-sell-hormuz-stalemate-drives-yields-dollar-higher-kitco-am-report",
+       "d": "2026-09-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Soft jobs rescue tech",
+   "zeilen": [
+    {
+     "a": [
+      "NIKKEI",
+      "NAS"
+     ],
+     "b": "bull",
+     "t": "Nasdaq 100 record after soft payrolls",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 2 Oct: Nasdaq 100 closes at a record after soft US jobs; Treasury yields reverse higher",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-2-oct-nasdaq-100-closes-at-a-record-after-soft-us-jobs-treasury-yields-reverse-higher/",
+       "d": "2026-10-02"
+      },
+      {
+       "t": "How Nvidia, Micron and a surprising jobs report drove last week's stock action",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/03/how-nvidia-micron-and-a-surprising-jobs-report-drove-last-weeks-stock-action.html",
+       "d": "2026-10-03"
+      }
+     ]
+    },
+    {
+     "a": [
+      "DAX",
+      "SP500"
+     ],
+     "b": "bear",
+     "t": "Lower — French bond stress + yields at 5%",
+     "q": [
+      {
+       "t": "The Euro is not the sick man of Europe. France's bond market is",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/the-euro-is-not-the-sick-man-of-europe-frances-bond-market-is-202610091410",
+       "d": "2026-10-09"
+      },
+      {
+       "t": "Gold, silver sink as oil, yields keep Fed pressure in focus - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-28/gold-silver-sink-oil-yields-keep-fed-pressure-focus-kitco-pm-report",
+       "d": "2026-09-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Chips up, banks down",
+   "zeilen": [
+    {
+     "a": [
+      "TSM",
+      "NVDA",
+      "ORCL"
+     ],
+     "b": "bull",
+     "t": "Nvidia intraday all-time high, first since May",
+     "q": [
+      {
+       "t": "How Nvidia, Micron and a surprising jobs report drove last week's stock action",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/03/how-nvidia-micron-and-a-surprising-jobs-report-drove-last-weeks-stock-action.html",
+       "d": "2026-10-03"
+      },
+      {
+       "t": "Jobs report September 2026",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html",
+       "d": "2026-10-02"
+      }
+     ]
+    },
+    {
+     "a": [
+      "BAC",
+      "GS",
+      "JPM",
+      "MS"
+     ],
+     "b": "bear",
+     "t": "Banks extend their slide",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — banks' bear phase"
+     ]
+    },
+    {
+     "a": [
+      "LUNR",
+      "ASTS"
+     ],
+     "b": "bear",
+     "t": "Space names lower",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Flat",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "SOL"
+     ],
+     "b": "neutral",
+     "t": "Bitcoin flat on the week",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with risk"
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Hormuz** talks via Qatar",
+  "**France** budget vote — OAT spread",
+  "**Fed** October: hold now ~78% priced"
+ ],
+ "beobachten": []
+}

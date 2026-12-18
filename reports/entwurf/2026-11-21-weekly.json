@@ -1,0 +1,242 @@
+{
+ "id": "2026-11-21-weekly",
+ "typ": "weekly",
+ "datum": "2026-11-21",
+ "von": "2026-11-13",
+ "bis": "2026-11-20",
+ "stand": "2026-11-20T22:00Z",
+ "titel": "Worst week in over a year: S&P 500 in correction, Nvidia under SEC review, gold at $3,500",
+ "ton": "risk-off",
+ "kernsatz": "S&P 500 **−8.6%**, into correction · Nvidia CEO gone + SEC accounting review · hawkish **Fed minutes** · **JPY** up, **AUD** down",
+ "punkte": [
+  "Friday: Nasdaq **−5.28%**, S&P 500 **−3.7%** → S&P and Dow in **correction**, Nasdaq negative for 2026",
+  "**Nvidia −14%** Friday on a report of an SEC review of its accounting",
+  "**Fed minutes**: almost all see further hikes *\"likely appropriate\"*, worry about AI",
+  "**Australia** loses **43.5k** jobs → AUD at a 2026 low",
+  "Gold to **$3,500**, silver ~**$41**, Bitcoin below **$60k**"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "GOLD",
+  "SILVER",
+  "BTC",
+  "NVDA"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Havens up, AUD down",
+   "zeilen": [
+    {
+     "a": [
+      "JPY",
+      "USD",
+      "CHF"
+     ],
+     "b": "bull",
+     "t": "Haven demand in the equity rout",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 20 Nov: Stocks get hammered as Nasdaq plunges 5.28%",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-20-nov-stocks-get-hammered-as-nasdaq-plunges-5-28/",
+       "d": "2026-11-20"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "Weakest — jobs shock + equity crash",
+     "q": [
+      {
+       "t": "Australian Dollar sinks to new yearly low as jobs shock hits RBA",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/australian-dollar-tumbles-to-fresh-yearly-low-as-jobs-shock-fuels-rba-policy-rethink-202611191741",
+       "d": "2026-11-19"
+      },
+      {
+       "t": "Aussie Dollar falls to a 2026 low after Australia loses 43.5K jobs",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/aussie-dollar-falls-to-a-2026-low-after-australia-loses-435k-jobs-202611192315",
+       "d": "2026-11-19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Everything sold",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "PLATINUM",
+      "COPPER",
+      "GOLD"
+     ],
+     "b": "bear",
+     "t": "Fed hike bets + forced selling → gold $3,500",
+     "q": [
+      {
+       "t": "Gold price slides as Fed hike bets rise, silver bar and coin sales drop despite lower prices",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-11-16/gold-price-slides-fed-hike-bets-rise-silver-bar-and-coin-sales-drop-despite",
+       "d": "2026-11-16"
+      },
+      {
+       "t": "Wall Street stays bearish after gold's slide to $3,500, Main Street pessimism deepens ahead of holiday week",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-11-20/wall-street-stays-bearish-after-golds-slide-3500-main-street-pessimism",
+       "d": "2026-11-20"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Lower with risk assets",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Correction",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "SP500",
+      "NIKKEI",
+      "RUSSELL",
+      "DAX"
+     ],
+     "b": "bear",
+     "t": "AI unwind, 200-day break, hawkish Fed",
+     "p": [
+      "Nasdaq worst week in **six years**"
+     ],
+     "q": [
+      {
+       "t": "S&P 500 correction: Five forces behind the market sell-off",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html",
+       "d": "2026-11-20"
+      },
+      {
+       "t": "During Wall Street's worst week in over a year, we put money to work. What we're buying",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/investingclub/2026/11/21/during-wall-streets-worst-week-in-over-a-year-we-put-money-to-work-what-were-buying.html",
+       "d": "2026-11-21"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "No hiding place",
+   "zeilen": [
+    {
+     "a": [
+      "NVDA",
+      "CRWV",
+      "MU",
+      "AMD",
+      "TSM"
+     ],
+     "b": "bear",
+     "t": "Nvidia CEO exit + SEC review → AI hardware crushed",
+     "q": [
+      {
+       "t": "Nvidia closes lower ahead of earnings as company reels from Huang resignation",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/17/nvidia-stock-earnings-jensen-huang-resignation.html",
+       "d": "2026-11-17"
+      },
+      {
+       "t": "S&P 500 correction: Five forces behind the market sell-off",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html",
+       "d": "2026-11-20"
+      }
+     ]
+    },
+    {
+     "a": [
+      "LUNR",
+      "ASTS",
+      "RKLB",
+      "PL"
+     ],
+     "b": "bear",
+     "t": "Space names −24% to −33%",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with the high-beta group"
+     ]
+    },
+    {
+     "a": [
+      "GS",
+      "MS",
+      "JPM"
+     ],
+     "b": "bear",
+     "t": "Banks −10% to −14%",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — banks' bear phase"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Below $60k",
+   "zeilen": [
+    {
+     "a": [
+      "ETH",
+      "BTC",
+      "SOL"
+     ],
+     "b": "bear",
+     "t": "Bitcoin below $60k with gold",
+     "q": [
+      {
+       "t": "Bitcoin vs Gold Forecast: Why are BTC and XAU extending losses?",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-vs-gold-forecast-btc-and-xau-extend-losses-ahead-of-fed-minutes-202611181513",
+       "d": "2026-11-18"
+      },
+      {
+       "t": "Wall Street stays bearish after gold's slide to $3,500, Main Street pessimism deepens ahead of holiday week",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-11-20/wall-street-stays-bearish-after-golds-slide-3500-main-street-pessimism",
+       "d": "2026-11-20"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Nvidia** leadership + SEC review",
+  "**Thanksgiving** week — thin liquidity",
+  "**Fed** December: hike priced"
+ ],
+ "beobachten": []
+}

@@ -1,0 +1,301 @@
+{
+ "id": "2026-11-07-weekly",
+ "typ": "weekly",
+ "datum": "2026-11-07",
+ "von": "2026-10-30",
+ "bis": "2026-11-06",
+ "stand": "2026-11-06T22:00Z",
+ "titel": "Midterms trigger the AI meltdown: Nasdaq 100 −6.4% in a day, oil −13% on Hormuz talks",
+ "ton": "risk-off",
+ "kernsatz": "Midterm sweep → data-center regulation fears → Nasdaq 100 **−6.36%** · **Hormuz** plan → oil **−13%** · havens + gold up",
+ "punkte": [
+  "Thursday: Nasdaq 100 **−6.36%**, worst day since 2020 · S&P 500 **−4.35%** · Mag 7 lost **$1 trillion**",
+  "Trigger: Democrats win both houses → fears of **data-center moratoriums** and regulation; SOX **−12%**",
+  "**Iran**: Qatar-brokered plan could reopen Hormuz → oil **−13%** on the week",
+  "**RBA** dovish hike to **4.85%** (6–3) → AUD weakest · **BoE** hike to **4%** (8–1, Mann for 50 bp)",
+  "Payrolls {rel:USD|Non Farm Payrolls} on Friday → USD strongest on the day"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "NIKKEI",
+  "GOLD",
+  "OIL",
+  "MU"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "RBA",
+   "ccy": "AUD",
+   "tag": "Tue 3 Nov",
+   "entscheid": "Hike 25 bp · **4.85%** · 6–3",
+   "lesart": "dovish",
+   "erwartet": [
+    "Hike expected — UBS saw **4.85%** as the terminal rate"
+   ],
+   "gesagt": [
+    "Three members preferred to **hold at 4.60%**",
+    "Dropped the explicit reference to further hikes",
+    "Bullock: sensible to **wait** and assess the data"
+   ],
+   "markt": [
+    "AUD/USD two-week low **0.6961**, back to ~0.6990",
+    "AUD {mv:AUD|2026-11-03}"
+   ],
+   "folge": [
+    "Split vote + no guidance = **end of the cycle** priced → AUD weakest of the week"
+   ],
+   "q": [
+    {
+     "t": "Australian Dollar recovers some ground after RBA's dovish hike",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/australian-dollar-recovers-some-ground-after-rbas-dovish-hike-202611031352",
+     "d": "2026-11-03"
+    },
+    {
+     "t": "Australian Dollar: RBA hike may not sustain AUD gains",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/australian-dollar-rba-hike-may-not-sustain-aud-gains-rabobank-202611021231",
+     "d": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "bank": "BoE",
+   "ccy": "GBP",
+   "tag": "Thu 5 Nov",
+   "entscheid": "Hike 25 bp · **4.00%** · 8–1",
+   "lesart": "hawkish",
+   "erwartet": [
+    "First hike to 4% expected — energy pushing inflation to 3.5%"
+   ],
+   "gesagt": [
+    "**8–1**: Mann voted for **50 bp** to 4.25%",
+    "No one voted to hold"
+   ],
+   "markt": [
+    "GBP {mv:GBP|2026-11-05}"
+   ],
+   "folge": [
+    "Hawkish surprise in the vote → GBP held up on a risk-off day"
+   ],
+   "q": [
+    {
+     "t": "Breaking: Bank of England raises interest rate by 25 bps to 4%, as expected",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-400-202611050700",
+     "d": "2026-11-05"
+    },
+    {
+     "t": "Review hawkish surprise: 8-1 vote, Mann backed 50bp to 4.25%",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/review-hawkish-surprise-8-1-vote-mann-backed-50bp-to-425-202611051445",
+     "d": "2026-11-05"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Havens up, AUD down",
+   "zeilen": [
+    {
+     "a": [
+      "CHF",
+      "USD"
+     ],
+     "b": "bull",
+     "t": "Haven demand in the tech rout + payrolls",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 5 Nov: Nasdaq 100 plunges 6.36% as AI selloff spreads",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-5-nov-nasdaq-100-plunges-6-36-as-ai-selloff-spreads/",
+       "d": "2026-11-05"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "Weakest — dovish RBA hike + equity crash",
+     "q": [
+      {
+       "t": "Australian Dollar recovers some ground after RBA's dovish hike",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/australian-dollar-recovers-some-ground-after-rbas-dovish-hike-202611031352",
+       "d": "2026-11-03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil down, gold up",
+   "zeilen": [
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Qatar-brokered plan could reopen Hormuz",
+     "p": [
+      "**−7.5%** Mon, **−9%** Wed"
+     ],
+     "q": [
+      {
+       "t": "Oil slips as Iran says Qatar-brokered plan could reopen Hormuz in two days",
+       "s": "investingLive",
+       "u": "https://investinglive.com/commodities/oil-slips-as-iran-says-qatar-brokered-plan-could-reopen-hormuz-in-two-days/",
+       "d": "2026-11-02"
+      }
+     ]
+    },
+    {
+     "a": [
+      "PLATINUM",
+      "SILVER",
+      "GOLD"
+     ],
+     "b": "bull",
+     "t": "Higher — Fed hike bets ease after the crash",
+     "q": [
+      {
+       "t": "Gold holds gains, silver slips as Wall Street plunges, Fed hike bets ease - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-11-05/gold-holds-gains-silver-slips-wall-street-plunges-fed-hike-bets-ease-kitco",
+       "d": "2026-11-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "AI meltdown",
+   "zeilen": [
+    {
+     "a": [
+      "NIKKEI",
+      "NAS",
+      "SP500",
+      "RUSSELL"
+     ],
+     "b": "bear",
+     "t": "Midterm sweep → data-center regulation fears",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 5 Nov: Nasdaq 100 plunges 6.36% as AI selloff spreads",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-5-nov-nasdaq-100-plunges-6-36-as-ai-selloff-spreads/",
+       "d": "2026-11-05"
+      },
+      {
+       "t": "AI meltdown: Nvidia and Qualcomm drop more than 9%, pushing Nasdaq to worst day since April 2025",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/05/qualcomm-earnings-chip-stocks-election.html",
+       "d": "2026-11-05"
+      },
+      {
+       "t": "Magnificent 7 loses $1 trillion. The most eye-popping stats from Thursday's tech stock plunge",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/amp/2026/11/05/stock-market-selloff-ai-fears.html",
+       "d": "2026-11-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Memory and chips crushed",
+   "zeilen": [
+    {
+     "a": [
+      "MU",
+      "ASTS",
+      "CRWV",
+      "INTC",
+      "PLTR"
+     ],
+     "b": "bear",
+     "t": "Micron **−17%** Thursday, chips worst day since 2020",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 5 Nov: Nasdaq 100 plunges 6.36% as AI selloff spreads",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-5-nov-nasdaq-100-plunges-6-36-as-ai-selloff-spreads/",
+       "d": "2026-11-05"
+      },
+      {
+       "t": "Chip stocks had their worst day since 2020 as Musk says Softbank is defaulting on turbine orders",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/chip-stocks-had-their-worst-day-since-2020-as-musk-says-softbank-is-defaulting-on-turbine-orders-202611061029",
+       "d": "2026-11-06"
+      }
+     ]
+    },
+    {
+     "a": [
+      "NVDA",
+      "AVGO",
+      "AMD",
+      "ORCL"
+     ],
+     "b": "bear",
+     "t": "Nvidia **−9%** Thursday",
+     "q": [
+      {
+       "t": "AI meltdown: Nvidia and Qualcomm drop more than 9%, pushing Nasdaq to worst day since April 2025",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/11/05/qualcomm-earnings-chip-stocks-election.html",
+       "d": "2026-11-05"
+      }
+     ]
+    },
+    {
+     "a": "AMZN",
+     "b": "bull",
+     "t": "Higher against the tape",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower with tech",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "BTC"
+     ],
+     "b": "bear",
+     "t": "Fell with tech on Thursday",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 5 Nov: Nasdaq 100 plunges 6.36% as AI selloff spreads",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-5-nov-nasdaq-100-plunges-6-36-as-ai-selloff-spreads/",
+       "d": "2026-11-05"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Data-center policy** after the midterms",
+  "**Hormuz** reopening plan",
+  "**US CPI** next week"
+ ],
+ "beobachten": []
+}

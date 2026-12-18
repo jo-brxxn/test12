@@ -1,0 +1,240 @@
+{
+ "id": "2026-10-10-weekly",
+ "typ": "weekly",
+ "datum": "2026-10-10",
+ "von": "2026-10-02",
+ "bis": "2026-10-09",
+ "stand": "2026-10-09T22:00Z",
+ "titel": "OpenAI revenue scare splits AI, French riots keep the euro under pressure",
+ "ton": "mixed",
+ "kernsatz": "**OpenAI** run-rate ~$50bn vs $68bn reported → AI infrastructure down · **France** riots → **EUR** weakest · Fed minutes hawkish",
+ "punkte": [
+  "**OpenAI** told investors ~**$50bn** annualized revenue, below the **$68bn** reported → Nvidia −3%, Oracle −6%, CoreWeave −8% (Thu)",
+  "Megacaps the other way: **Amazon, Microsoft, Tesla** higher → S&P 500 up, Nasdaq flat",
+  "**France**: student riots, Le Pen vows a fiscal turnaround → EUR weakest, CHF firm",
+  "**FOMC minutes**: all backed the September hike, another hike expected by year-end → gold below **$4,100**",
+  "Crypto lower — long liquidations midweek"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "GOLD",
+  "OIL",
+  "BTC",
+  "INTC"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "EUR under French pressure",
+   "zeilen": [
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weakest — riots + budget risk in France",
+     "q": [
+      {
+       "t": "Student riots engulf France as far-right presidential frontrunner Le Pen vows fiscal turnaround",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/06/france-student-protests-budget.html",
+       "d": "2026-10-06"
+      },
+      {
+       "t": "France's government could fall over the budget. Here's what that would actually mean for the Euro",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/frances-government-could-fall-over-the-budget-heres-what-that-would-actually-mean-for-the-euro-202610061801",
+       "d": "2026-10-06"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "Firm against the euro on safe-haven demand",
+     "q": [
+      {
+       "t": "Swiss Franc: Safe-haven demand keeps CHF firm against Euro",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/swiss-franc-safe-haven-demand-keeps-chf-firm-against-euro-rabobank-202610071145",
+       "d": "2026-10-07"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Strongest",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with metals"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Minutes dip, then rebound",
+   "zeilen": [
+    {
+     "a": [
+      "GOLD",
+      "COPPER",
+      "SILVER"
+     ],
+     "b": "bull",
+     "t": "Below $4,100 after hawkish minutes, recovered by Friday",
+     "q": [
+      {
+       "t": "Gold slides below $4,100 as FOMC Minutes signal further Fed hikes",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/gold-slides-below-4-100-as-fomc-minutes-signal-further-fed-hikes-202610071929",
+       "d": "2026-10-07"
+      },
+      {
+       "t": "Gold holds near two-month low as USD stays firm ahead of FOMC Minutes",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/gold-weakens-amid-renewed-usd-strength-and-higher-bond-yields-ahead-of-fomc-minutes-202610070432",
+       "d": "2026-10-07"
+      }
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Megacaps carry the S&P",
+   "zeilen": [
+    {
+     "a": [
+      "SP500",
+      "NIKKEI"
+     ],
+     "b": "bull",
+     "t": "Higher — megacaps offset the AI-infrastructure drop",
+     "q": [
+      {
+       "t": "CNBC Daily Open: What happened to the $20 billion?",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/09/cnbc-daily-open-what-happened-to-the-20-billion.html",
+       "d": "2026-10-09"
+      }
+     ]
+    },
+    {
+     "a": [
+      "RUSSELL",
+      "DAX"
+     ],
+     "b": "bear",
+     "t": "Lower",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI infrastructure vs megacaps",
+   "zeilen": [
+    {
+     "a": [
+      "INTC",
+      "CRWV",
+      "AMD",
+      "MU",
+      "TSM",
+      "NVDA"
+     ],
+     "b": "bear",
+     "t": "Sank on the OpenAI revenue report",
+     "p": [
+      "Intel −5%, AMD −4% on Thursday"
+     ],
+     "q": [
+      {
+       "t": "Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html",
+       "d": "2026-10-08"
+      },
+      {
+       "t": "CNBC Daily Open: What happened to the $20 billion?",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/09/cnbc-daily-open-what-happened-to-the-20-billion.html",
+       "d": "2026-10-09"
+      }
+     ]
+    },
+    {
+     "a": [
+      "PLTR",
+      "AMZN",
+      "MSFT",
+      "TSLA"
+     ],
+     "b": "bull",
+     "t": "Software and megacaps higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    },
+    {
+     "a": [
+      "ASTS",
+      "LUNR",
+      "RKLB"
+     ],
+     "b": "bear",
+     "t": "Space names lower",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Liquidations",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "ETH",
+      "BTC"
+     ],
+     "b": "bear",
+     "t": "Lower — long liquidations midweek",
+     "ohneQuelle": true,
+     "p": [
+      "No linked source found — moved with risk"
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**AI revenue** vs capex — infrastructure most exposed",
+  "**France** budget + protests",
+  "**US CPI** next week"
+ ],
+ "beobachten": []
+}

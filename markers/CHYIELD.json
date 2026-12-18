@@ -3,6 +3,230 @@
  "asset": "CHYIELD",
  "events": [
   {
+   "id": "bf_m_2026-09-14_yld25_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-14_yld25",
+   "g": "5% test",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "10Y briefly at 5%, eases after the hike",
+   "p": [
+    "10Y: JPY +0.2% · USD -0.6% · EUR -0.8% · AUD -1.1% · NZD -1.6% · GBP -1.8% · CAD -2.8% · CHF -3.8%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ▼ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "CNBC Sep 13 / Kitco Sep 17",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_yld31_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-18_yld31",
+   "g": "19-year high",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "Strong PMIs + weak 5y auction → 10Y highest since 2007",
+   "p": [
+    "10Y: CHF +6.3% · USD +3.4% · CAD +3.4% · GBP +2.3% · NZD +1.5% · EUR +1.0% · JPY -0.3% · AUD -1.0%",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ▲ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ▼ · NZYIELD ▲"
+   ],
+   "src": "CNBC, Sep 23",
+   "bis": "2026-09-23"
+  },
+  {
+   "id": "bf_m_2026-09-24_yld36_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-24_yld36",
+   "g": "Bond rout",
+   "d": "2026-09-24",
+   "st": "mittel",
+   "t": "30Y highest since 2004, 10Y to 5.23%",
+   "p": [
+    "10Y: CHF +4.6% · JPY +3.3% · USD +2.9% · EUR +2.4% · AUD +2.4% · NZD +1.3% · GBP +0.8% · CAD +0.8%",
+    "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▲ · CAYIELD ■ · AUYIELD ▲ · NZYIELD ▲"
+   ],
+   "src": "CNBC Sep 24 / Kitco Sep 28",
+   "bis": "2026-09-29"
+  },
+  {
+   "id": "bf_m_2026-09-30_yld42_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_m_2026-09-30_yld42",
+   "g": "Yields reverse",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "Soft payrolls, yields reverse higher",
+   "p": [
+    "10Y: USD +1.0% · AUD +0.6% · GBP +0.3% · JPY +0.1% · CAD -0.8% · NZD -0.9% · EUR -2.9% · CHF -11.2%",
+    "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ■ · CHYIELD ▼ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "investingLive, Oct 2",
+   "bis": "2026-10-05"
+  },
+  {
+   "id": "bf_m_2026-10-06_yld47_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-06_yld47",
+   "g": "Yields ease",
+   "d": "2026-10-06",
+   "st": "mittel",
+   "t": "No single headline found — 10Y off the highs",
+   "p": [
+    "10Y: CHF +4.9% · EUR +0.3% · GBP +0.2% · NZD +0.2% · AUD -1.3% · USD -1.3% · JPY -1.9% · CAD -2.5%",
+    "Same driver: USYIELD ▼ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ■"
+   ],
+   "src": "TradingView price data, Oct 9",
+   "bis": "2026-10-09"
+  },
+  {
+   "id": "bf_m_2026-10-12_yld53_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-12_yld53",
+   "g": "Yields slide",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "Hot CPI, yet yields slide after PPI",
+   "p": [
+    "10Y: GBP -1.2% · CAD -1.2% · JPY -1.8% · EUR -2.2% · NZD -2.3% · USD -2.7% · AUD -2.8% · CHF -3.2%",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ■ · JPYIELD ▼ · CAYIELD ■ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "FXStreet, Oct 15",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_yld59_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-16_yld59",
+   "g": "Yields steady",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "No single headline found — 10Y holds near 5%",
+   "p": [
+    "10Y: NZD +1.9% · CAD +1.8% · AUD +1.2% · EUR +1.2% · USD +0.6% · GBP +0.1% · JPY -0.8% · CHF -1.9%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ▲ · NZYIELD ▲"
+   ],
+   "src": "TradingView price data, Oct 21",
+   "bis": "2026-10-21"
+  },
+  {
+   "id": "bf_m_2026-10-22_yld64_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_m_2026-10-22_yld64",
+   "g": "10Y below 5%",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "10Y −17 bp in a day, first time below 5% in a month",
+   "p": [
+    "10Y: GBP -0.6% · NZD -1.7% · EUR -1.7% · CAD -1.8% · AUD -2.4% · USD -2.7% · JPY -3.2% · CHF -13.3%",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ■ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "CNBC / investingLive, Oct 22",
+   "bis": "2026-10-27"
+  },
+  {
+   "id": "bf_m_2026-10-28_yld69_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-28_yld69",
+   "g": "Yields lower",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Tech rout pulls yields lower",
+   "p": [
+    "10Y: CHF +2.4% · JPY -0.4% · AUD -0.4% · NZD -0.8% · EUR -1.3% · USD -1.6% · CAD -2.3% · GBP -2.9%",
+    "Same driver: USYIELD ▼ · DEYIELD ■ · GBYIELD ▼ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▼ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "CNBC, Oct 31",
+   "bis": "2026-11-02"
+  },
+  {
+   "id": "bf_m_2026-11-03_yld75_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-11-03_yld75",
+   "g": "Haven bid",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Tech crash → Treasuries bid, yields lower",
+   "p": [
+    "10Y: GBP -0.8% · USD -1.0% · EUR -1.2% · CAD -2.4% · AUD -2.9% · NZD -3.0% · JPY -4.3% · CHF -6.4%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "Kitco, Nov 5",
+   "bis": "2026-11-06"
+  },
+  {
+   "id": "bf_m_2026-11-09_yld81_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bull",
+   "grp": "bf_m_2026-11-09_yld81",
+   "g": "Back above 5%",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Core CPI 0.3% + Waller → 2Y +18 bp, 10Y back above 5%",
+   "p": [
+    "10Y: CHF +26.3% · JPY +7.9% · USD +5.0% · EUR +3.5% · CAD +3.3% · GBP +2.4% · NZD +0.5% · AUD +0.4%",
+    "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ▲ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "CNBC, Nov 10",
+   "bis": "2026-11-12"
+  },
+  {
+   "id": "bf_m_2026-11-13_yld87_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-11-13_yld87",
+   "g": "Yields edge lower",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Haven bid offsets hike bets",
+   "p": [
+    "10Y: CHF +5.6% · JPY +2.6% · EUR +1.3% · NZD +1.1% · AUD +0.8% · CAD +0.5% · GBP +0.4% · USD -0.6%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▲ · CAYIELD ■ · AUYIELD ■ · NZYIELD ▲"
+   ],
+   "src": "TradingView price data, Nov 18",
+   "bis": "2026-11-18"
+  },
+  {
+   "id": "bf_m_2026-11-19_yld93_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_m_2026-11-19_yld93",
+   "g": "Haven bid",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "Equity rout → Treasuries bid, yields lower",
+   "p": [
+    "10Y: GBP -2.1% · NZD -2.6% · EUR -2.9% · USD -3.2% · CAD -3.4% · AUD -4.6% · JPY -4.6% · CHF -9.1%",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "CNBC, Nov 20",
+   "bis": "2026-11-24"
+  },
+  {
+   "id": "bf_m_2026-11-25_yld99_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-11-25_yld99",
+   "g": "PCE 3.8%",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "Hot PCE keeps yields firm",
+   "p": [
+    "10Y: CHF +4.0% · CAD +0.8% · NZD +0.6% · USD +0.4% · AUD +0.1% · EUR -0.1% · GBP -0.3% · JPY -2.6%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ▼ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "FXStreet, Nov 26",
+   "bis": "2026-11-30"
+  },
+  {
    "id": "dt_2026-11-26_yld4_CHYIELD",
    "a": "CHYIELD",
    "b": "bull",
@@ -49,6 +273,22 @@
    "src": "ForexLive, Nov 30"
   },
   {
+   "id": "bf_m_2026-12-01_yld105_CHYIELD",
+   "a": "CHYIELD",
+   "b": "neu",
+   "grp": "bf_m_2026-12-01_yld105",
+   "g": "Firm, then payrolls",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Yields firm into payrolls, −6k jobs pull them back on Friday",
+   "p": [
+    "10Y: CHF +8.7% · CAD +1.9% · USD +1.6% · JPY +1.3% · AUD +0.7% · NZD +0.6% · GBP -0.0% · EUR -1.3%",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "CNBC, Dec 4",
+   "bis": "2026-12-04"
+  },
+  {
    "id": "dt_2026-12-01_yld2_CHYIELD",
    "a": "CHYIELD",
    "b": "bull",
@@ -90,7 +330,7 @@
    "st": "grob",
    "t": "Payrolls −6k → yields drop, Fed hike read dovish",
    "p": [
-    "10Y: NZD -3.9% · EUR -4.5% · USD -4.7% · AUD -5.1% · GBP -5.3% · JPY -6.1% · CAD -7.3% · CHF -30.1%",
+    "10Y: NZD -3.9% · EUR -4.5% · USD -4.7% · AUD -4.8% · GBP -5.3% · JPY -6.1% · CAD -7.3% · CHF -30.1%",
     "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
    ],
    "src": "Reuters via Kitco Dec 4 / Bloomberg Dec 9",
@@ -127,6 +367,22 @@
     "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▼ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "Reuters via Kitco / TradingView calendar, Dec 4"
+  },
+  {
+   "id": "bf_m_2026-12-07_yld111_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_m_2026-12-07_yld111",
+   "g": "Warsh not the dots",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "Dots hawkish, Warsh \"not gotten worse\" → yields lower",
+   "p": [
+    "10Y: GBP -1.3% · USD -1.6% · EUR -2.0% · NZD -2.5% · AUD -3.0% · JPY -3.9% · CAD -4.8% · CHF -16.5%",
+    "Same driver: USYIELD ▼ · DEYIELD ▼ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ▼ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "CNBC, Dec 9",
+   "bis": "2026-12-10"
   },
   {
    "id": "dt_2026-12-07_yld5_CHYIELD",
@@ -187,6 +443,22 @@
     "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ▼ · JPYIELD ■ · CAYIELD ▼ · AUYIELD ■ · NZYIELD ▼"
    ],
    "src": "TradingView price data, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_yld117_CHYIELD",
+   "a": "CHYIELD",
+   "b": "bear",
+   "grp": "bf_m_2026-12-11_yld117",
+   "g": "Yields drift",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "10Y: CAD -0.3% · USD -0.6% · NZD -1.2% · EUR -1.5% · AUD -1.6% · JPY -2.5% · GBP -2.8% · CHF -14.6%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ▼ · CHYIELD ▼ · JPYIELD ▼ · CAYIELD ■ · AUYIELD ▼ · NZYIELD ▼"
+   ],
+   "src": "TradingView price data, Dec 16",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_yld0_CHYIELD",

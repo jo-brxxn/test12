@@ -1,0 +1,246 @@
+{
+ "id": "2026-10-24-weekly",
+ "typ": "weekly",
+ "datum": "2026-10-24",
+ "von": "2026-10-16",
+ "bis": "2026-10-23",
+ "stand": "2026-10-23T22:00Z",
+ "titel": "Meta's capex floor hits AI, 10Y below 5%, French unrest weighs on the euro",
+ "ton": "risk-off",
+ "kernsatz": "**Meta** capex up, FCF negative → Nasdaq worst day since June · **10Y** below 5% · **France** unrest → **EUR** weakest",
+ "punkte": [
+  "**Meta** −7%: capex floor raised to **$135bn**, free cash flow **−$2.1bn** → AI spending doubts",
+  "10Y **−17 bp to 4.97%** Thursday {y:USD|10Y|2026-10-22} — biggest one-day drop since March 2023",
+  "Metals **fell anyway** — Hormuz tension did not help gold",
+  "**France**: protests + debt fears → Paris stocks, OATs and EUR lower",
+  "Houthi attacks in Saudi Arabia → Brent **$116.72** Friday, highest settlement since April"
+ ],
+ "kennzahlen": [
+  "NAS",
+  "SP500",
+  "GOLD",
+  "OIL",
+  "NATGAS",
+  "META"
+ ],
+ "zentralbanken": [],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Commodity FX up, EUR and CHF down",
+   "zeilen": [
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weakest — French unrest compounds debt fears",
+     "q": [
+      {
+       "t": "French unrest compounds debt crisis fears. Paris-listed stocks, bonds and the euro fall",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/19/france-protests-bond-yields-markets.html",
+       "d": "2026-10-19"
+      },
+      {
+       "t": "Euro retreats as US Dollar regains ground, France's debt worries weigh",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/euro-retreats-as-us-dollar-regains-ground-frances-debt-worries-weigh-202610221448",
+       "d": "2026-10-22"
+      },
+      {
+       "t": "France debt crisis: Could turmoil spread across the euro zone?",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/23/france-debt-euro-zone-contagion.html",
+       "d": "2026-10-23"
+      }
+     ]
+    },
+    {
+     "a": [
+      "AUD",
+      "CAD",
+      "NZD"
+     ],
+     "b": "bull",
+     "t": "Commodity currencies higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — CAD with oil"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bull",
+     "t": "Haven bid on Thursday's sell-off",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 22 Oct: Nasdaq sinks as AI worries bite; Treasury yields tumble",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-22-oct-nasdaq-sinks-as-ai-worries-bite-treasury-yields-tumble/",
+       "d": "2026-10-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil near wartime highs, gas collapses",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "PLATINUM",
+      "GOLD"
+     ],
+     "b": "bear",
+     "t": "Tumbled despite falling yields",
+     "p": [
+      "Silver **−5.7%** Thursday"
+     ],
+     "q": [
+      {
+       "t": "Precious metals tumble despite falling yields as Hormuz tensions intensify - Kitco PM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-10-22/precious-metals-tumble-despite-falling-yields-hormuz-tensions-intensify",
+       "d": "2026-10-22"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Houthi attacks in Saudi Arabia → Brent highest settlement since April",
+     "q": [
+      {
+       "t": "Oil set for fourth monthly gain as Hormuz tanker attack highlights supply risks from war",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/amp/2026/10/30/oil-rises-on-supply-concerns-as-houthis-attack-saudi-arabia.html",
+       "d": "2026-10-30"
+      }
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "Mild-weather forecasts cut heating demand",
+     "ohneQuelle": true,
+     "p": [
+      "No linked source found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Tech down, small caps up",
+   "zeilen": [
+    {
+     "a": [
+      "NIKKEI",
+      "NAS",
+      "SP500"
+     ],
+     "b": "bear",
+     "t": "AI spending woes + oil → worst day since June",
+     "q": [
+      {
+       "t": "Nasdaq falls more than 2% for worst day since June as AI spending woes, oil prices spark sell-off: Live updates",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/21/stock-market-today-live-updates.html",
+       "d": "2026-10-22"
+      },
+      {
+       "t": "CNBC Daily Open: AI spending fears haunt markets before Halloween",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/23/cnbc-daily-open-ai-spending-elon-musk-bill-ackman-jensen-huang.html",
+       "d": "2026-10-23"
+      }
+     ]
+    },
+    {
+     "a": "RUSSELL",
+     "b": "bull",
+     "t": "Higher as 10Y fell below 5%",
+     "q": [
+      {
+       "t": "investingLive Americas FX news wrap 22 Oct: Nasdaq sinks as AI worries bite; Treasury yields tumble",
+       "s": "investingLive",
+       "u": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-22-oct-nasdaq-sinks-as-ai-worries-bite-treasury-yields-tumble/",
+       "d": "2026-10-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Meta and neoclouds down",
+   "zeilen": [
+    {
+     "a": [
+      "CRWV",
+      "META",
+      "GOOGL"
+     ],
+     "b": "bear",
+     "t": "Capex up, cash flow negative → AI-spending doubts",
+     "q": [
+      {
+       "t": "Nasdaq falls more than 2% for worst day since June as AI spending woes, oil prices spark sell-off: Live updates",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/21/stock-market-today-live-updates.html",
+       "d": "2026-10-22"
+      },
+      {
+       "t": "CNBC Daily Open: AI spending fears haunt markets before Halloween",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/10/23/cnbc-daily-open-ai-spending-elon-musk-bill-ackman-jensen-huang.html",
+       "d": "2026-10-23"
+      }
+     ]
+    },
+    {
+     "a": [
+      "PLTR",
+      "TSLA"
+     ],
+     "b": "bull",
+     "t": "Higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Flat",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "SOL"
+     ],
+     "b": "neutral",
+     "t": "Flat — Thursday dip with tech",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with risk"
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Big Tech earnings** — capex vs returns",
+  "**Fed, BoC, RBNZ, ECB, BoJ** next week",
+  "**Hormuz** — Brent near $118 wartime high"
+ ],
+ "beobachten": []
+}

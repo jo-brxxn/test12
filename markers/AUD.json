@@ -3,6 +3,134 @@
  "asset": "AUD",
  "events": [
   {
+   "id": "bf_m_2026-09-14_fx20_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-14_fx20",
+   "g": "Fed hike",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "First Fed hike of the cycle + hawkish Warsh → USD bid, JPY sold",
+   "p": [
+    "Vs basket: USD +1.0% · AUD +0.2% · CAD +0.1% · CHF -0.0% · EUR -0.1% · GBP -0.2% · NZD -0.4% · JPY -0.6%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ■ · AUD ■ · NZD ▼"
+   ],
+   "src": "FXStreet, Sep 16",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_fx26_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-18_fx26",
+   "g": "Yield spike",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "PMI at a 5-year high + weak auction → 10Y highest since 2007, USD bid",
+   "p": [
+    "Vs basket: USD +0.8% · CHF +0.7% · CAD -0.0% · EUR -0.1% · GBP -0.1% · AUD -0.2% · NZD -0.3% · JPY -0.7%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▲ · JPY ▼ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "CNBC, Sep 23",
+   "bis": "2026-09-23"
+  },
+  {
+   "id": "bf_m_2026-09-24_fx32_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-09-24_fx32",
+   "g": "SNB + Hormuz",
+   "d": "2026-09-24",
+   "st": "mittel",
+   "t": "SNB drops its intervention language → CHF lower · Hormuz deadlock lifts USD",
+   "p": [
+    "Vs basket: JPY +1.0% · USD +0.4% · GBP +0.3% · EUR -0.0% · NZD -0.2% · CAD -0.3% · AUD -0.4% · CHF -0.7%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ▲ · CAD ■ · AUD ▼ · NZD ■"
+   ],
+   "src": "CNBC Sep 24 / Kitco Sep 28",
+   "bis": "2026-09-29"
+  },
+  {
+   "id": "bf_m_2026-09-30_fx37_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-09-30_fx37",
+   "g": "French budget",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "2027 budget widens the OAT spread past 140 bp → EUR lower, CHF bid",
+   "p": [
+    "Vs basket: CHF +0.7% · USD +0.3% · GBP +0.2% · AUD +0.1% · JPY -0.1% · CAD -0.2% · NZD -0.4% · EUR -0.7%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▲ · JPY ■ · CAD ■ · AUD ■ · NZD ▼"
+   ],
+   "src": "FXStreet, Oct 6–9",
+   "bis": "2026-10-05"
+  },
+  {
+   "id": "bf_m_2026-10-06_fx43_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-06_fx43",
+   "g": "French riots",
+   "d": "2026-10-06",
+   "st": "mittel",
+   "t": "Student riots + budget risk in France → EUR lower, CHF firm",
+   "p": [
+    "Vs basket: NZD +0.2% · AUD +0.1% · CHF +0.1% · CAD +0.0% · GBP +0.0% · USD -0.0% · EUR -0.2% · JPY -0.2%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "CNBC / FXStreet, Oct 6–7",
+   "bis": "2026-10-09"
+  },
+  {
+   "id": "bf_m_2026-10-12_fx48_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-10-12_fx48",
+   "g": "Jobs + yields",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "AUD hit by a −39k jobs print · USD lower as yields slide after PPI",
+   "p": [
+    "Vs basket: CAD +0.4% · GBP +0.3% · CHF +0.2% · NZD +0.1% · JPY +0.1% · EUR +0.1% · USD -0.1% · AUD -1.0%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ▲ · AUD ▼ · NZD ■"
+   ],
+   "src": "FXStreet, Oct 15",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_fx54_AUD",
+   "a": "AUD",
+   "b": "bull",
+   "grp": "bf_m_2026-10-16_fx54",
+   "g": "French unrest",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "Protests compound French debt fears → EUR, CHF lower · commodity FX up",
+   "p": [
+    "Vs basket: AUD +0.9% · NZD +0.7% · CAD +0.3% · GBP +0.3% · CHF -0.4% · EUR -0.5% · USD -0.6% · JPY -0.7%",
+    "Same driver: USD ▼ · EUR ▼ · GBP ■ · CHF ▼ · JPY ▼ · CAD ▲ · AUD ▲ · NZD ▲"
+   ],
+   "src": "CNBC, Oct 19",
+   "bis": "2026-10-21"
+  },
+  {
+   "id": "bf_m_2026-10-22_fx60_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-10-22_fx60",
+   "g": "Meta sell-off",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Meta capex shock → JPY haven bid · France keeps EUR lower",
+   "p": [
+    "Vs basket: JPY +0.4% · USD +0.3% · CAD +0.3% · AUD +0.3% · NZD -0.0% · CHF -0.3% · GBP -0.3% · EUR -0.6%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ▼ · CHF ■ · JPY ▲ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "investingLive Oct 22 / FXStreet Oct 22",
+   "bis": "2026-10-27"
+  },
+  {
    "id": "bf_g_2026-10-28_fx7_AUD",
    "a": "AUD",
    "b": "bear",
@@ -51,6 +179,70 @@
    "bis": "2026-11-06"
   },
   {
+   "id": "bf_m_2026-11-03_fx70_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-11-03_fx70",
+   "g": "RBA + crash",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Dovish RBA hike + tech crash → AUD weakest, CHF and USD bid",
+   "p": [
+    "Vs basket: USD +0.7% · CHF +0.5% · JPY +0.3% · GBP +0.3% · EUR +0.3% · CAD -0.3% · NZD -0.6% · AUD -1.2%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▲ · JPY ▲ · CAD ■ · AUD ▼ · NZD ▼"
+   ],
+   "src": "FXStreet / investingLive, Nov 3–5",
+   "bis": "2026-11-06"
+  },
+  {
+   "id": "bf_m_2026-11-09_fx76_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-11-09_fx76",
+   "g": "Hike repricing",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Hot core CPI + Waller → December hike fully priced → USD bid, CHF lower",
+   "p": [
+    "Vs basket: NZD +0.8% · USD +0.7% · EUR -0.0% · AUD -0.1% · JPY -0.1% · GBP -0.1% · CAD -0.2% · CHF -1.0%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ■ · CAD ■ · AUD ■ · NZD ▲"
+   ],
+   "src": "CNBC / FXStreet, Nov 10–11",
+   "bis": "2026-11-12"
+  },
+  {
+   "id": "bf_m_2026-11-13_fx82_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-11-13_fx82",
+   "g": "Risk-off",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Nvidia CEO exit + hawkish minutes → JPY, USD bid, AUD lower",
+   "p": [
+    "Vs basket: JPY +0.9% · USD +0.6% · CAD +0.1% · GBP -0.0% · EUR -0.1% · CHF -0.3% · NZD -0.4% · AUD -0.8%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ▲ · CAD ■ · AUD ▼ · NZD ▼"
+   ],
+   "src": "CNBC, Nov 17–18",
+   "bis": "2026-11-18"
+  },
+  {
+   "id": "bf_m_2026-11-19_fx88_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-11-19_fx88",
+   "g": "Correction + jobs shock",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "S&P 500 into correction → CHF bid · Australia loses 43.5k jobs → AUD weakest",
+   "p": [
+    "Vs basket: CHF +0.9% · CAD +0.4% · JPY +0.1% · USD +0.0% · EUR -0.1% · NZD -0.2% · GBP -0.2% · AUD -1.1%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ▲ · JPY ■ · CAD ▲ · AUD ▼ · NZD ■"
+   ],
+   "src": "CNBC Nov 20 / FXStreet Nov 19",
+   "bis": "2026-11-24"
+  },
+  {
    "id": "ce_AUD_2026-11-19",
    "a": "AUD",
    "b": "bear",
@@ -64,6 +256,22 @@
    ],
    "src": "Bloomberg / FXStreet / StoneX, Nov 19",
    "bis": "2026-11-20"
+  },
+  {
+   "id": "bf_m_2026-11-25_fx94_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-11-25_fx94",
+   "g": "PCE + Canada GDP",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "PCE 3.8% seals a Fed hike → USD firm · Canada GDP beat backs the BoC",
+   "p": [
+    "Vs basket: USD +0.4% · CAD +0.4% · JPY +0.2% · AUD +0.1% · GBP -0.1% · CHF -0.2% · EUR -0.3% · NZD -0.5%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ▲ · AUD ■ · NZD ▼"
+   ],
+   "src": "FXStreet, Nov 26–30",
+   "bis": "2026-11-30"
   },
   {
    "id": "dt_2026-11-26_fx0_AUD",
@@ -113,6 +321,22 @@
     "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ▲ · CAD ▲ · AUD ■ · NZD ▼"
    ],
    "src": "Reuters / Bank of Japan / ForexLive, Nov 30"
+  },
+  {
+   "id": "bf_m_2026-12-01_fx100_AUD",
+   "a": "AUD",
+   "b": "neu",
+   "grp": "bf_m_2026-12-01_fx100",
+   "g": "BoC vs SNB",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "BoC hike bets → CAD strongest · SNB hike only 17% priced → CHF weakest",
+   "p": [
+    "Vs basket: CAD +0.8% · USD +0.5% · GBP +0.1% · AUD +0.1% · EUR -0.0% · JPY -0.2% · NZD -0.4% · CHF -0.9%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ■ · CAD ▲ · AUD ■ · NZD ▼"
+   ],
+   "src": "FXStreet Dec 1 / FinScans Dec 2",
+   "bis": "2026-12-04"
   },
   {
    "id": "ce_AUD_2026-12-01",
@@ -215,6 +439,22 @@
    "src": "Kitco, Dec 4"
   },
   {
+   "id": "bf_m_2026-12-07_fx106_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-12-07_fx106",
+   "g": "Central bank week",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "Fed hike + dots → USD up · SNB hold vs 17% pricing → CHF lower · RBA → AUD down",
+   "p": [
+    "Vs basket: USD +0.8% · NZD +0.3% · JPY +0.2% · EUR +0.2% · GBP +0.2% · CAD -0.4% · AUD -0.5% · CHF -0.7%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ▼ · JPY ■ · CAD ▼ · AUD ▼ · NZD ■"
+   ],
+   "src": "CNBC Dec 9 / Swissinfo Dec 10",
+   "bis": "2026-12-10"
+  },
+  {
    "id": "dt_2026-12-07_fx2_AUD",
    "a": "AUD",
    "b": "neu",
@@ -289,6 +529,22 @@
     "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▼ · JPY ▲ · CAD ▲ · AUD ▼ · NZD ▼"
    ],
    "src": "Reuters / Yahoo Finance, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_fx112_AUD",
+   "a": "AUD",
+   "b": "bear",
+   "grp": "bf_m_2026-12-11_fx112",
+   "g": "Haven bid",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "Nvidia at its lowest close since May 2025 → USD, JPY bid · AUD at an 18-month low before jobs",
+   "p": [
+    "Vs basket: USD +0.8% · JPY +0.4% · CAD +0.2% · NZD +0.1% · EUR -0.1% · CHF -0.1% · GBP -0.4% · AUD -1.0%",
+    "Same driver: USD ▲ · EUR ■ · GBP ▼ · CHF ■ · JPY ▲ · CAD ■ · AUD ▼ · NZD ■"
+   ],
+   "src": "CNBC Dec 15 / FXStreet Dec 16",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_fx2_AUD",

@@ -3,6 +3,70 @@
  "asset": "NAS",
  "events": [
   {
+   "id": "bf_m_2026-09-14_risk21_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-09-14_risk21",
+   "g": "Yields at 5%",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "10Y touches 5% before the Fed → stocks slip, relief after the hike",
+   "p": [
+    "RKLB +7.5% · INTC +5.5% · AMD +5.5% · PLTR +5.2% · META +5.2% · ASTS +4.7% · PL +3.2% · LUNR +3.0% · GOOGL +2.6% · SPCX +2.4% · AAPL +1.4% · DAX +0.6% · NVDA +0.5% · MSFT +0.4% · NAS +0.3% · MU +0.2% · TSLA +0.2% · ORCL +0.2% · NIKKEI +0.2% · SP500 -0.3% · TSM -0.7% · RUSSELL -1.0% · JPM -2.0% · AMZN -2.2% · AVGO -4.1% · MS -5.2% · BAC -7.5% · GS -7.9% · CRWV -10.8%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ▼ · DAX ■ · NIKKEI ■ · AAPL ▲ · MSFT ■ · GOOGL ▲ · AMZN ▼ · NVDA ■ · META ▲ · TSLA ■ · AVGO ▼ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▼ · MU ■ · TSM ■ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "CNBC, Sep 13–17",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_risk27_NAS",
+   "a": "NAS",
+   "b": "bull",
+   "grp": "bf_m_2026-09-18_risk27",
+   "g": "Nasdaq record",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "Chips + Meta lift Nasdaq to its first record since June, breadth weak",
+   "p": [
+    "AMD +12.0% · INTC +11.9% · MU +9.2% · META +8.7% · PLTR +8.5% · CRWV +8.4% · TSLA +3.7% · TSM +3.7% · RKLB +3.6% · NAS +3.4% · LUNR +3.0% · NVDA +2.8% · AVGO +2.2% · NIKKEI +1.4% · SP500 +0.9% · MSFT +0.6% · AAPL +0.0% · AMZN -0.8% · DAX -1.2% · RUSSELL -1.3% · GS -1.6% · MS -2.6% · GOOGL -2.8% · JPM -3.4% · PL -3.7% · BAC -3.8% · ORCL -4.1% · SPCX -4.3% · ASTS -4.5%",
+    "Same driver: SP500 ■ · NAS ▲ · RUSSELL ▼ · DAX ▼ · NIKKEI ▲ · AAPL ■ · MSFT ■ · GOOGL ▼ · AMZN ■ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▼ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▲ · ASTS ▼ · LUNR ▲ · PL ▼"
+   ],
+   "src": "investingLive / CNBC, Sep 21",
+   "bis": "2026-09-23"
+  },
+  {
+   "id": "bf_m_2026-09-24_risk33_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-09-24_risk33",
+   "g": "Yields + Oracle",
+   "d": "2026-09-24",
+   "st": "mittel",
+   "t": "10Y at 5.2% + Oracle force majeure → stocks slip",
+   "p": [
+    "TSM +2.3% · MSFT +1.7% · GOOGL +0.9% · NVDA +0.8% · NIKKEI +0.7% · SPCX +0.6% · AVGO +0.0% · PL +0.0% · DAX -0.0% · NAS -0.4% · SP500 -0.5% · MU -0.6% · META -0.7% · JPM -0.8% · RKLB -0.9% · ASTS -1.0% · AMZN -1.0% · RUSSELL -1.1% · CRWV -1.1% · AMD -1.2% · BAC -1.9% · GS -2.2% · AAPL -2.3% · PLTR -2.5% · MS -2.9% · LUNR -4.6% · ORCL -4.8% · INTC -5.6% · TSLA -7.4%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ▼ · DAX ■ · NIKKEI ■ · AAPL ▼ · MSFT ▲ · GOOGL ■ · AMZN ▼ · NVDA ■ · META ■ · TSLA ▼ · AVGO ■ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ■ · TSM ▲ · JPM ■ · BAC ▼ · GS ▼ · MS ▼ · SPCX ■ · RKLB ■ · ASTS ■ · LUNR ▼ · PL ■"
+   ],
+   "src": "FXStreet / CNBC, Sep 24",
+   "bis": "2026-09-29"
+  },
+  {
+   "id": "bf_m_2026-09-30_risk38_NAS",
+   "a": "NAS",
+   "b": "bull",
+   "grp": "bf_m_2026-09-30_risk38",
+   "g": "Soft payrolls",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "Payrolls +29k → October hold odds 78% → Nasdaq 100 record",
+   "p": [
+    "SPCX +13.7% · TSLA +7.1% · NIKKEI +6.6% · TSM +6.1% · PL +5.8% · NVDA +5.0% · RKLB +4.7% · AMD +3.9% · ORCL +3.3% · MSFT +3.1% · NAS +2.4% · AVGO +2.1% · AMZN +1.9% · CRWV +1.7% · GOOGL +1.6% · RUSSELL +1.4% · SP500 +1.3% · PLTR +1.3% · AAPL +1.1% · META +0.4% · INTC +0.2% · MU -0.1% · DAX -0.6% · JPM -0.8% · MS -1.3% · ASTS -1.6% · BAC -1.8% · LUNR -1.8% · GS -2.5%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ■ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ■ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ■ · PLTR ▲ · CRWV ▲ · MU ■ · TSM ▲ · JPM ■ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▲"
+   ],
+   "src": "CNBC / investingLive, Oct 2",
+   "bis": "2026-10-05"
+  },
+  {
    "id": "bf_g_2026-10-06_ai0_NAS",
    "a": "NAS",
    "b": "bear",
@@ -21,6 +85,70 @@
    "bis": "2026-11-05"
   },
   {
+   "id": "bf_m_2026-10-06_risk44_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-10-06_risk44",
+   "g": "OpenAI revenue scare",
+   "d": "2026-10-06",
+   "st": "mittel",
+   "t": "OpenAI run-rate ~$50bn vs $68bn reported → AI infrastructure sinks, megacaps hold",
+   "p": [
+    "PLTR +9.9% · AMZN +4.3% · MSFT +1.9% · GOOGL +1.5% · AAPL +1.1% · TSLA +1.0% · BAC +0.6% · SP500 +0.5% · GS +0.2% · JPM +0.2% · MS -0.1% · AVGO -0.3% · NAS -0.6% · DAX -0.7% · ORCL -0.8% · PL -1.0% · NIKKEI -1.3% · RUSSELL -1.4% · META -3.2% · MU -3.3% · AMD -3.8% · NVDA -4.1% · SPCX -5.1% · CRWV -6.3% · RKLB -6.8% · TSM -6.9% · LUNR -8.0% · INTC -10.4% · ASTS -13.7%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ▼ · DAX ■ · NIKKEI ▼ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ■ · ORCL ■ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ■ · BAC ■ · GS ■ · MS ■ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Oct 8",
+   "bis": "2026-10-09"
+  },
+  {
+   "id": "bf_m_2026-10-12_risk49_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-10-12_risk49",
+   "g": "Hot CPI + AI",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "Hot CPI + AI-infrastructure sell-off → Nasdaq worst week since June",
+   "p": [
+    "META +2.5% · AAPL +1.6% · DAX +1.2% · MSFT +0.8% · JPM +0.8% · GS -0.5% · GOOGL -0.7% · SP500 -0.9% · RUSSELL -1.4% · AMZN -3.0% · NAS -3.1% · PLTR -4.2% · MS -4.3% · AVGO -4.9% · BAC -4.9% · ORCL -5.0% · NVDA -5.4% · TSLA -5.4% · NIKKEI -6.9% · TSM -7.1% · AMD -7.8% · SPCX -9.0% · INTC -9.3% · MU -10.0% · LUNR -13.1% · ASTS -13.7% · CRWV -16.4% · PL -16.7% · RKLB -21.1%",
+    "Same driver: SP500 ■ · NAS ▼ · RUSSELL ▼ · DAX ▲ · NIKKEI ▼ · AAPL ▲ · MSFT ■ · GOOGL ■ · AMZN ▼ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ■ · BAC ▼ · GS ■ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Oct 14–17",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_risk55_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-10-16_risk55",
+   "g": "Calm before Meta",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "Brief rebound after the CPI week, small caps lead",
+   "p": [
+    "SPCX +6.9% · TSLA +6.4% · AMZN +2.9% · MS +2.7% · TSM +2.3% · NVDA +2.2% · GS +1.5% · DAX +1.0% · PLTR +0.6% · AAPL +0.6% · RUSSELL +0.5% · NIKKEI +0.3% · SP500 +0.2% · JPM -0.1% · NAS -0.4% · MSFT -1.2% · AMD -1.7% · BAC -1.8% · MU -1.9% · AVGO -1.9% · INTC -2.6% · RKLB -2.9% · ORCL -4.1% · GOOGL -4.2% · META -5.5% · LUNR -5.9% · PL -5.9% · ASTS -8.3% · CRWV -12.0%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ■ · DAX ▲ · NIKKEI ■ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ▲ · NVDA ▲ · META ▼ · TSLA ▲ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ■ · CRWV ▼ · MU ▼ · TSM ▲ · JPM ■ · BAC ▼ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "TradingView price data, Oct 21",
+   "bis": "2026-10-21"
+  },
+  {
+   "id": "bf_m_2026-10-22_risk61_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-10-22_risk61",
+   "g": "Meta capex",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Capex floor raised, FCF negative → Nasdaq worst day since June",
+   "p": [
+    "RKLB +8.3% · LUNR +5.8% · PL +5.5% · TSLA +5.3% · ASTS +2.6% · MU +1.6% · AMD +1.4% · RUSSELL +1.4% · AVGO +1.3% · TSM +1.1% · ORCL +1.1% · AAPL +0.9% · INTC +0.8% · GS +0.8% · JPM +0.2% · MS -0.1% · BAC -0.2% · DAX -0.2% · MSFT -0.3% · SP500 -0.4% · NAS -0.6% · PLTR -1.5% · NVDA -1.8% · NIKKEI -2.1% · AMZN -3.6% · CRWV -3.7% · GOOGL -4.3% · SPCX -7.0% · META -11.8%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ▲ · DAX ■ · NIKKEI ▼ · AAPL ■ · MSFT ■ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ■ · PLTR ▼ · CRWV ▼ · MU ▲ · TSM ▲ · JPM ■ · BAC ■ · GS ■ · MS ■ · SPCX ▼ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "CNBC, Oct 22",
+   "bis": "2026-10-27"
+  },
+  {
    "id": "ce_NAS_2026-10-22",
    "a": "NAS",
    "b": "bear",
@@ -35,6 +163,22 @@
    "src": "Reuters via GV Wire / Star-Advertiser, Oct 22"
   },
   {
+   "id": "bf_m_2026-10-28_risk65_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-10-28_risk65",
+   "g": "Earnings bloodbath",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Alphabet worst day on record + Intel −29% → Nasdaq worst day since June",
+   "p": [
+    "DAX +1.5% · JPM +1.4% · NIKKEI -0.3% · RUSSELL -0.5% · MS -0.6% · TSLA -0.9% · GS -1.4% · META -2.2% · BAC -2.2% · SP500 -2.4% · AAPL -2.6% · AMZN -3.0% · MSFT -4.7% · NAS -5.8% · AVGO -6.1% · NVDA -7.6% · SPCX -8.6% · ORCL -9.1% · TSM -9.2% · MU -10.8% · PLTR -10.8% · PL -11.2% · RKLB -11.3% · GOOGL -13.9% · ASTS -14.4% · LUNR -15.9% · CRWV -17.2% · AMD -18.2% · INTC -44.7%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ■ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▼ · GS ▼ · MS ■ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Oct 29–30",
+   "bis": "2026-11-02"
+  },
+  {
    "id": "ce_NAS_2026-10-30",
    "a": "NAS",
    "b": "bear",
@@ -47,6 +191,22 @@
     "Chip index −7.2%; S&P 500 worst day since June"
    ],
    "src": "AP / SiliconAngle, Oct 30"
+  },
+  {
+   "id": "bf_m_2026-11-03_risk71_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-11-03_risk71",
+   "g": "Midterm meltdown",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Midterm sweep → data-center regulation fears → S&P 500 −4.35% in a day",
+   "p": [
+    "LUNR +6.0% · AMZN +5.4% · MSFT +4.5% · GOOGL +2.1% · RKLB +1.9% · AAPL +1.2% · META +0.6% · BAC -0.3% · DAX -0.6% · SPCX -1.6% · JPM -1.8% · RUSSELL -1.9% · SP500 -2.2% · MS -2.3% · ORCL -2.7% · PL -3.2% · NAS -3.6% · GS -3.7% · AMD -3.9% · TSM -6.0% · INTC -6.4% · CRWV -7.8% · NVDA -7.9% · AVGO -9.3% · NIKKEI -9.4% · PLTR -10.6% · ASTS -11.7% · TSLA -12.0% · MU -18.9%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ▼ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▼ · META ■ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ■ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▲ · ASTS ▼ · LUNR ▲ · PL ▼"
+   ],
+   "src": "investingLive / CNBC, Nov 5",
+   "bis": "2026-11-06"
   },
   {
    "id": "ce_NAS_2026-11-04",
@@ -94,6 +254,22 @@
    "src": "IBTimes / NBC News, Nov 5"
   },
   {
+   "id": "bf_m_2026-11-09_risk77_NAS",
+   "a": "NAS",
+   "b": "bull",
+   "grp": "bf_m_2026-11-09_risk77",
+   "g": "Rebound",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Tech rebounds from the midterm sell-off despite hot CPI",
+   "p": [
+    "AMD +26.5% · LUNR +21.9% · AVGO +21.6% · CRWV +19.9% · RKLB +18.8% · MU +14.6% · TSLA +10.4% · PL +10.2% · ORCL +9.1% · INTC +8.4% · TSM +7.7% · PLTR +6.8% · ASTS +6.5% · NIKKEI +5.7% · GS +5.4% · GOOGL +4.8% · NAS +4.7% · MS +4.2% · SPCX +4.1% · DAX +3.6% · AAPL +3.6% · AMZN +3.1% · SP500 +2.9% · JPM +2.5% · META +2.2% · BAC +2.2% · RUSSELL +1.6% · MSFT -1.4% · NVDA -11.6%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▼ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "CNBC, Nov 9",
+   "bis": "2026-11-12"
+  },
+  {
    "id": "ce_NAS_2026-11-09",
    "a": "NAS",
    "b": "bull",
@@ -106,6 +282,22 @@
     "Brokers call last week's AI rout overdone"
    ],
    "src": "AP / Reuters via GV Wire, Nov 9"
+  },
+  {
+   "id": "bf_m_2026-11-13_risk83_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-11-13_risk83",
+   "g": "Leaderless Nvidia",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Nvidia reels from the Huang resignation → AI sell-off resumes",
+   "p": [
+    "SPCX +2.5% · AMZN +0.1% · AAPL -0.7% · META -1.2% · MSFT -2.9% · AVGO -2.9% · NIKKEI -3.0% · RUSSELL -3.1% · BAC -3.2% · TSLA -3.5% · SP500 -3.6% · DAX -3.9% · NAS -4.2% · MS -4.3% · GS -4.5% · GOOGL -5.6% · JPM -5.6% · PLTR -9.1% · NVDA -9.6% · AMD -9.9% · ORCL -11.0% · TSM -11.2% · INTC -11.3% · MU -12.4% · PL -14.3% · CRWV -16.8% · RKLB -18.8% · LUNR -25.3% · ASTS -30.3%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▼ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Nov 17",
+   "bis": "2026-11-18"
   },
   {
    "id": "ce_NAS_2026-11-16",
@@ -122,6 +314,22 @@
    ],
    "src": "AP / Kotak Neo, Nov 13–20",
    "bis": "2026-11-20"
+  },
+  {
+   "id": "bf_m_2026-11-19_risk89_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-11-19_risk89",
+   "g": "Correction, then Huang",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "Nvidia SEC review → S&P 500 correction · Huang's return halves the loss",
+   "p": [
+    "NVDA +2.9% · PLTR +2.8% · AAPL +0.5% · TSLA +0.2% · INTC +0.2% · NIKKEI -0.6% · BAC -0.7% · RUSSELL -1.1% · GOOGL -1.2% · SP500 -1.7% · JPM -2.2% · MSFT -2.4% · DAX -2.8% · NAS -3.4% · TSM -3.8% · ORCL -3.9% · META -4.4% · AMZN -5.9% · MS -7.1% · ASTS -7.7% · GS -8.0% · MU -11.3% · CRWV -11.6% · PL -12.4% · LUNR -12.5% · SPCX -13.2% · RKLB -14.3% · AVGO -16.2% · AMD -24.9%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ■ · AAPL ■ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▲ · META ▼ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ■ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ■ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Nov 20–23",
+   "bis": "2026-11-24"
   },
   {
    "id": "bf_g_2026-11-20_ai1_NAS",
@@ -153,6 +361,22 @@
     "Erases losses since his resignation"
    ],
    "src": "Crypto Briefing / Trefis, Nov 23"
+  },
+  {
+   "id": "bf_m_2026-11-25_risk95_NAS",
+   "a": "NAS",
+   "b": "bull",
+   "grp": "bf_m_2026-11-25_risk95",
+   "g": "Thin rebound",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "Thanksgiving trading thin, rebound holds",
+   "p": [
+    "LUNR +20.5% · ASTS +19.2% · RKLB +16.6% · CRWV +11.8% · PL +9.9% · MU +9.2% · SPCX +9.2% · INTC +7.7% · AVGO +7.4% · TSLA +7.3% · META +7.1% · GOOGL +5.6% · TSM +4.5% · PLTR +4.4% · AMD +3.5% · NAS +3.2% · GS +3.0% · AMZN +2.5% · RUSSELL +2.4% · NIKKEI +2.4% · SP500 +2.0% · MS +2.0% · JPM +1.6% · DAX +1.4% · ORCL +0.9% · BAC +0.2% · AAPL -0.0% · MSFT -1.8% · NVDA -1.8%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ■ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▼ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ■ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "FXStreet, Nov 26",
+   "bis": "2026-11-30"
   },
   {
    "id": "ce_NAS_2026-11-27",
@@ -197,6 +421,22 @@
     "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ■ · BAC ▼ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "ForexLive / Trefis, Nov 30"
+  },
+  {
+   "id": "bf_m_2026-12-01_risk101_NAS",
+   "a": "NAS",
+   "b": "neu",
+   "grp": "bf_m_2026-12-01_risk101",
+   "g": "OpenAI + Nvidia",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "OpenAI below its Q4 target + Nvidia 10-Q delay → Friday sell-off",
+   "p": [
+    "PLTR +5.5% · AMD +5.3% · MU +5.2% · RKLB +3.0% · DAX +2.1% · RUSSELL +0.8% · CRWV -0.0% · NIKKEI -0.2% · NAS -0.6% · SP500 -0.7% · TSLA -0.7% · INTC -1.2% · META -1.2% · MS -1.3% · GS -1.3% · JPM -1.4% · AMZN -1.6% · TSM -1.9% · AVGO -2.2% · ASTS -2.3% · AAPL -2.3% · GOOGL -3.4% · PL -3.8% · BAC -3.9% · SPCX -4.4% · LUNR -4.6% · MSFT -7.9% · NVDA -9.4% · ORCL -12.4%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ■ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▲ · INTC ▼ · PLTR ▲ · CRWV ■ · MU ▲ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC, Dec 3–4",
+   "bis": "2026-12-04"
   },
   {
    "id": "dt_2026-12-01_risk1_NAS",
@@ -294,6 +534,22 @@
    "src": "Forbes / Semafor via Yahoo Finance, Dec 4"
   },
   {
+   "id": "bf_m_2026-12-07_risk107_NAS",
+   "a": "NAS",
+   "b": "bear",
+   "grp": "bf_m_2026-12-07_risk107",
+   "g": "AI financing",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "Nscale pauses an AI data center → AI infrastructure lower",
+   "p": [
+    "PL +8.9% · SPCX +5.3% · META +3.7% · AVGO +1.7% · PLTR +1.6% · RKLB +1.3% · NIKKEI -0.2% · ORCL -0.8% · DAX -1.2% · AAPL -1.3% · AMZN -1.8% · MSFT -1.9% · MU -2.4% · BAC -3.2% · NAS -3.5% · SP500 -3.5% · GS -3.6% · RUSSELL -4.4% · MS -4.5% · JPM -4.7% · GOOGL -4.7% · LUNR -5.9% · CRWV -8.7% · INTC -9.4% · TSM -10.0% · NVDA -10.0% · AMD -10.2% · ASTS -11.4% · TSLA -16.6%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▲ · TSLA ▼ · AVGO ▲ · ORCL ■ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▲"
+   ],
+   "src": "TechCrunch, Dec 10",
+   "bis": "2026-12-10"
+  },
+  {
    "id": "dt_2026-12-07_risk0_NAS",
    "a": "NAS",
    "b": "bear",
@@ -354,6 +610,22 @@
     "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ▼ · NIKKEI ▲ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ■ · AVGO ▲ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▲"
    ],
    "src": "Kitco / Reuters, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_risk113_NAS",
+   "a": "NAS",
+   "b": "bull",
+   "grp": "bf_m_2026-12-11_risk113",
+   "g": "Nvidia slide",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "Nvidia lowest close since May 2025 — AI slowdown fears",
+   "p": [
+    "ORCL +15.0% · MU +12.2% · AVGO +11.1% · AMD +10.9% · CRWV +7.1% · SPCX +5.6% · TSLA +4.4% · META +4.3% · TSM +2.8% · PLTR +1.1% · NAS +1.0% · INTC +0.7% · GS +0.3% · AMZN +0.2% · MS -0.6% · SP500 -1.0% · BAC -1.2% · RUSSELL -1.8% · NVDA -1.8% · GOOGL -2.2% · NIKKEI -3.0% · DAX -3.1% · JPM -3.8% · AAPL -4.4% · MSFT -4.5% · PL -4.6% · RKLB -5.2% · ASTS -8.0% · LUNR -13.5%",
+    "Same driver: SP500 ▼ · NAS ▲ · RUSSELL ▼ · DAX ▼ · NIKKEI ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ■ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▼ · BAC ▼ · GS ■ · MS ■ · SPCX ▲ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC / FXStreet, Dec 15",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_risk3_NAS",

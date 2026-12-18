@@ -1,0 +1,373 @@
+{
+ "id": "2026-09-19-weekly",
+ "typ": "weekly",
+ "datum": "2026-09-19",
+ "von": "2026-09-11",
+ "bis": "2026-09-18",
+ "stand": "2026-09-18T22:00Z",
+ "titel": "First Fed hike of the cycle: USD on top, yen sold into the BoJ hike",
+ "ton": "mixed",
+ "kernsatz": "**Fed** hikes to 3.75–4.00% → **USD** strongest · **BoJ** hike without guidance → **JPY** weakest · oil off $106",
+ "punkte": [
+  "**Fed** +25 bp to **3.75–4.00%**, first hike of the cycle — Warsh: inflation trends *\"were not passing the test\"*",
+  "**BoJ** to **1.25%** (7–2), but no path → yen **fell** on the hike",
+  "**BoE** hold **6–3** (three for a hike) → GBP lower on the decision",
+  "10Y yield touched **5%** on Monday {y:USD|10Y|2026-09-14}, eased after the Fed {y:USD|10Y|2026-09-17}",
+  "**Oil** above $106 early, **lower** on the week → metals bounced Thu–Fri"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "GOLD",
+  "SILVER",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "tag": "Wed 16 Sep",
+   "entscheid": "Hike 25 bp · **3.75–4.00%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Hike **~89%** priced on Monday (Reuters via CNBC)"
+   ],
+   "gesagt": [
+    "Warsh: inflation trends *\"were not passing the test\"*",
+    "Projections point to **another hike** toward ~4.1%"
+   ],
+   "markt": [
+    "DXY back **above 100**, bets on two more hikes by year-end",
+    "USD {mv:USD|2026-09-16}"
+   ],
+   "folge": [
+    "Fed in a **hiking cycle** → USD carry support",
+    "Next test: October meeting"
+   ],
+   "q": [
+    {
+     "t": "Federal Reserve Chair Warsh: Inflation trends were not passing the test",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/federal-reserve-chair-warsh-inflation-trends-were-not-passing-the-test-202609161900",
+     "d": "2026-09-16"
+    },
+    {
+     "t": "Gold falls on growing Fed rate hike bets ahead of policy meeting",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/09/14/gold-slips-as-oil-rally-fans-rate-hike-bets-ahead-of-fed-meeting.html",
+     "d": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "bank": "BoE",
+   "ccy": "GBP",
+   "tag": "Thu 17 Sep",
+   "entscheid": "Hold at **3.75%** · 6–3",
+   "lesart": "in line",
+   "erwartet": [
+    "Hold with a 6–3 split expected (repeat of July)"
+   ],
+   "gesagt": [
+    "Pill, Greene, Mann voted for **+25 bp**",
+    "Bailey: more likely a hike is needed to bring inflation to 2%",
+    "QT unwind 9–0"
+   ],
+   "markt": [
+    "GBP/USD **1.3405 → 1.3360**, lowest since end-July",
+    "GBP {mv:GBP|2026-09-17}"
+   ],
+   "folge": [
+    "Hike signal kept, but **no move** while the Fed hiked → GBP lagged USD"
+   ],
+   "q": [
+    {
+     "t": "Bank of England defies Fed's rate-hike lead, leaving rates unchanged",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/09/17/bank-of-england-interest-rate-decision-fed-rate-hike-uk-inflation.html",
+     "d": "2026-09-17"
+    },
+    {
+     "t": "Bank of England: Cautious hold with upside risks",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/bank-of-england-cautious-hold-with-upside-risks-td-securities-202609171446",
+     "d": "2026-09-17"
+    }
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "tag": "Fri 18 Sep",
+   "entscheid": "Hike 25 bp · **1.25%** · 7–2",
+   "lesart": "dovish",
+   "erwartet": [
+    "Hike expected by **~90%** of economists (CNBC poll)"
+   ],
+   "gesagt": [
+    "Ueda: policy in a **new phase** — but no cadence, no terminal rate",
+    "Avoid rapid hikes that cause asset-price swings"
+   ],
+   "markt": [
+    "USD/JPY tested **157.80** during the press conference",
+    "JPY {mv:JPY|2026-09-18}"
+   ],
+   "folge": [
+    "Priced hike + **no guidance** = sell the news → JPY weakest of the week"
+   ],
+   "q": [
+    {
+     "t": "BOJ raises rates to over 30-year high; yen strengthens, yields climb",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/09/18/japan-raises-rates-30-year-high-yen-jgb.html",
+     "d": "2026-09-18"
+    },
+    {
+     "t": "Japanese Yen falls like house of cards as BoJ hike interest rates by 25 bps to 1.25%",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/japanese-yen-falls-like-house-of-cards-as-boj-hike-interest-rates-by-25-bps-to-125-202609180317",
+     "d": "2026-09-18"
+    },
+    {
+     "t": "BoJ hikes into a weaker yen as Ueda declares policy 'regime change'",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/boj-hikes-into-a-weaker-yen-as-ueda-declares-policy-regime-change-202609181039",
+     "d": "2026-09-18"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Rate gap decides",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest — Fed hike + hawkish Warsh",
+     "p": [
+      "DXY above **100**"
+     ],
+     "q": [
+      {
+       "t": "Federal Reserve Chair Warsh: Inflation trends were not passing the test",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/federal-reserve-chair-warsh-inflation-trends-were-not-passing-the-test-202609161900",
+       "d": "2026-09-16"
+      }
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Weakest — BoJ hike without a path",
+     "p": [
+      "Dissents + no guidance"
+     ],
+     "q": [
+      {
+       "t": "Japanese Yen falls like house of cards as BoJ hike interest rates by 25 bps to 1.25%",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/japanese-yen-falls-like-house-of-cards-as-boj-hike-interest-rates-by-25-bps-to-125-202609180317",
+       "d": "2026-09-18"
+      },
+      {
+       "t": "BoJ hikes into a weaker yen as Ueda declares policy 'regime change'",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/boj-hikes-into-a-weaker-yen-as-ueda-declares-policy-regime-change-202609181039",
+       "d": "2026-09-18"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "BoE hold 6–3 — lower on the day, flat on the week",
+     "q": [
+      {
+       "t": "Bank of England defies Fed's rate-hike lead, leaving rates unchanged",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/17/bank-of-england-interest-rate-decision-fed-rate-hike-uk-inflation.html",
+       "d": "2026-09-17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil off the high, metals rebound",
+   "zeilen": [
+    {
+     "a": [
+      "SILVER",
+      "GOLD",
+      "COPPER"
+     ],
+     "b": "bull",
+     "t": "Lower into the Fed, rebound as oil and yields eased",
+     "p": [
+      "**Silver** strongest"
+     ],
+     "q": [
+      {
+       "t": "Gold falls on growing Fed rate hike bets ahead of policy meeting",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/14/gold-slips-as-oil-rally-fans-rate-hike-bets-ahead-of-fed-meeting.html",
+       "d": "2026-09-14"
+      },
+      {
+       "t": "Gold, silver rise as yields ease after Warsh's Fed hike - Kitco AM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-17/gold-silver-rise-yields-ease-after-warshs-fed-hike-kitco-am-report",
+       "d": "2026-09-17"
+      },
+      {
+       "t": "Gold, silver extend rebound as oil, yields ease after Fed hike - Kitco AM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-18/gold-silver-extend-rebound-oil-yields-ease-after-fed-hike-kitco-am-report",
+       "d": "2026-09-18"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "From above $106 to ~$101 by Friday",
+     "q": [
+      {
+       "t": "Gold, silver extend rebound as oil, yields ease after Fed hike - Kitco AM Report",
+       "s": "Kitco",
+       "u": "https://www.kitco.com/news/article/2026-09-18/gold-silver-extend-rebound-oil-yields-ease-after-fed-hike-kitco-am-report",
+       "d": "2026-09-18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Yields at 5% weigh, tech holds",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "NIKKEI"
+     ],
+     "b": "bull",
+     "t": "Tech held up despite the hike",
+     "q": [
+      {
+       "t": "Stocks slide to begin week as 10-year yield briefly touches 5%, oil rises: Live updates",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/13/stock-futures-today-live-updates.html",
+       "d": "2026-09-13"
+      }
+     ]
+    },
+    {
+     "a": [
+      "RUSSELL",
+      "DAX",
+      "SP500"
+     ],
+     "b": "bear",
+     "t": "Lower — 10Y briefly at 5%",
+     "p": [
+      "**Russell** weakest — most rate-sensitive"
+     ],
+     "q": [
+      {
+       "t": "Stocks slide to begin week as 10-year yield briefly touches 5%, oil rises: Live updates",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/09/13/stock-futures-today-live-updates.html",
+       "d": "2026-09-13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Chips up, banks down",
+   "zeilen": [
+    {
+     "a": [
+      "AMD",
+      "PLTR",
+      "INTC",
+      "MU"
+     ],
+     "b": "bull",
+     "t": "Chips and AI software higher",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — moved with the tech group"
+     ]
+    },
+    {
+     "a": [
+      "GS",
+      "BAC",
+      "MS",
+      "JPM"
+     ],
+     "b": "bear",
+     "t": "Banks sold off in a week of 5% yields",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found — start of the banks' bear phase"
+     ]
+    },
+    {
+     "a": "CRWV",
+     "b": "bear",
+     "t": "Weakest AI name",
+     "ohneQuelle": true,
+     "p": [
+      "No single headline found"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Weathered the hike",
+   "zeilen": [
+    {
+     "a": [
+      "SOL",
+      "BTC",
+      "ETH"
+     ],
+     "b": "bull",
+     "t": "Higher despite the Fed hike and the Clarity Act setback",
+     "p": [
+      "Clarity Act failed to reach 60 Senate votes"
+     ],
+     "q": [
+      {
+       "t": "What next as bitcoin weathers Fed hike and Clarity Act setback?",
+       "s": "CoinDesk",
+       "u": "https://www.coindesk.com/markets/2026/09/18/bitcoin-weathers-september-storm-as-rate-hikes-and-clarity-act-setback-test-bulls",
+       "d": "2026-09-18"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weiter": [
+  "**Fed** signals one more hike in 2026",
+  "**BoJ** gave no path — yen depends on intervention talk",
+  "**Oil** back toward $100"
+ ],
+ "beobachten": []
+}

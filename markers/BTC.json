@@ -3,6 +3,70 @@
  "asset": "BTC",
  "events": [
   {
+   "id": "bf_m_2026-09-14_cry24_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-09-14_cry24",
+   "g": "Crypto holds",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "Bitcoin steady through the Fed hike",
+   "p": [
+    "SOL +2.3% · BTC -0.6%",
+    "Same driver: BTC ■ · SOL ▲"
+   ],
+   "src": "CoinDesk, Sep 18",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_cry30_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "bf_m_2026-09-18_cry30",
+   "g": "Crypto pop",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "Bitcoin highest since January on regulatory news + short covering",
+   "p": [
+    "SOL +12.4% · BTC +10.0%",
+    "Same driver: BTC ▲ · SOL ▲"
+   ],
+   "src": "investingLive, Sep 21",
+   "bis": "2026-09-23"
+  },
+  {
+   "id": "bf_m_2026-09-24_cry35_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-09-24_cry35",
+   "g": "Crypto flat",
+   "d": "2026-09-24",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "SOL +3.5% · BTC -0.9%",
+    "Same driver: BTC ■ · SOL ▲"
+   ],
+   "src": "TradingView price data, Sep 29",
+   "bis": "2026-09-29"
+  },
+  {
+   "id": "bf_m_2026-09-30_cry41_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "bf_m_2026-09-30_cry41",
+   "g": "Crypto firmer",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "No single headline found — moved with risk",
+   "p": [
+    "BTC +2.5% · SOL +1.4%",
+    "Same driver: BTC ▲ · SOL ■"
+   ],
+   "src": "TradingView price data, Oct 5",
+   "bis": "2026-10-05"
+  },
+  {
    "id": "bf_g_2026-10-06_cry6_BTC",
    "a": "BTC",
    "b": "bear",
@@ -36,6 +100,54 @@
    "src": "Forklog, Oct 7"
   },
   {
+   "id": "bf_m_2026-10-12_cry52_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-10-12_cry52",
+   "g": "Crypto flat",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "No single headline found — moved with risk",
+   "p": [
+    "BTC -1.9% · SOL -5.5%",
+    "Same driver: BTC ■ · SOL ▼"
+   ],
+   "src": "TradingView price data, Oct 15",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_cry58_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "bf_m_2026-10-16_cry58",
+   "g": "Crypto firmer",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "No single headline found — moved with risk",
+   "p": [
+    "BTC +2.3% · SOL +1.4%",
+    "Same driver: BTC ▲ · SOL ■"
+   ],
+   "src": "TradingView price data, Oct 21",
+   "bis": "2026-10-21"
+  },
+  {
+   "id": "bf_m_2026-10-22_cry63_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-10-22_cry63",
+   "g": "Crypto slips",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Bitcoin lower with the tech sell-off",
+   "p": [
+    "BTC -3.9% · SOL -5.3%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "investingLive, Oct 22",
+   "bis": "2026-10-27"
+  },
+  {
    "id": "ce_BTC_2026-10-22",
    "a": "BTC",
    "b": "bear",
@@ -50,6 +162,22 @@
    "src": "The Block / economies.com, Oct 22"
   },
   {
+   "id": "bf_m_2026-10-28_cry68_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-10-28_cry68",
+   "g": "Binance hack",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "$6.3bn Binance hack → $1.57bn liquidations",
+   "p": [
+    "BTC -5.2% · SOL -9.8%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "CNBC / CoinDesk, Oct 30",
+   "bis": "2026-11-02"
+  },
+  {
    "id": "ce_BTC_2026-10-29",
    "a": "BTC",
    "b": "bear",
@@ -62,6 +190,22 @@
     "On track for worst October since 2014"
    ],
    "src": "Mitrade / Cointelegraph / KuCoin, Oct 29"
+  },
+  {
+   "id": "bf_m_2026-11-03_cry74_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-11-03_cry74",
+   "g": "Crypto slips",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Bitcoin lower with tech on Thursday",
+   "p": [
+    "BTC -1.2% · SOL -2.0%",
+    "Same driver: BTC ■ · SOL ■"
+   ],
+   "src": "investingLive, Nov 5",
+   "bis": "2026-11-06"
   },
   {
    "id": "ce_BTC_2026-11-04",
@@ -93,6 +237,22 @@
    "src": "Bitcoin.com News / Stocktwits, Nov 5"
   },
   {
+   "id": "bf_m_2026-11-09_cry80_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-11-09_cry80",
+   "g": "Crypto lower",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Bitcoin slides as Fed hike bets rise",
+   "p": [
+    "BTC -4.6% · SOL -5.5%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Kitco, Nov 13",
+   "bis": "2026-11-12"
+  },
+  {
    "id": "ce_BTC_2026-11-12",
    "a": "BTC",
    "b": "bear",
@@ -106,6 +266,54 @@
    ],
    "src": "Crypto Briefing / AlphaMaven, Nov 14–20",
    "bis": "2026-11-20"
+  },
+  {
+   "id": "bf_m_2026-11-13_cry86_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-11-13_cry86",
+   "g": "Crypto slide",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Bitcoin extends losses ahead of the Fed minutes",
+   "p": [
+    "SOL -10.5% · BTC -12.5%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "FXStreet, Nov 18",
+   "bis": "2026-11-18"
+  },
+  {
+   "id": "bf_m_2026-11-19_cry92_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-11-19_cry92",
+   "g": "Below $60k",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "Bitcoin breaks below $60k with the equity rout",
+   "p": [
+    "BTC -5.3% · SOL -5.5%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "FXStreet / Kitco, Nov 18–20",
+   "bis": "2026-11-24"
+  },
+  {
+   "id": "bf_m_2026-11-25_cry98_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-11-25_cry98",
+   "g": "Crypto flat",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "SOL +4.1% · BTC -0.3%",
+    "Same driver: BTC ■ · SOL ▲"
+   ],
+   "src": "TradingView price data, Nov 30",
+   "bis": "2026-11-30"
   },
   {
    "id": "dt_2026-11-26_cry3_BTC",
@@ -151,6 +359,22 @@
     "Same driver: BTC ▼ · SOL ▲"
    ],
    "src": "Marketplace, Nov 30"
+  },
+  {
+   "id": "bf_m_2026-12-01_cry104_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-12-01_cry104",
+   "g": "Quantum capitulation",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Post-quantum advisory → record capitulation, BTC below $50k",
+   "p": [
+    "SOL -23.1% · BTC -27.0%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "CNBC / FXStreet, Dec 4",
+   "bis": "2026-12-04"
   },
   {
    "id": "dt_2026-12-01_cry5_BTC",
@@ -229,6 +453,22 @@
    "src": "Cryptoticker / Babypips, Dec 4"
   },
   {
+   "id": "bf_m_2026-12-07_cry110_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-12-07_cry110",
+   "g": "Crypto bounce",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "Bitcoin back near $50k into the Fed",
+   "p": [
+    "BTC +1.1% · SOL -5.4%",
+    "Same driver: BTC ■ · SOL ▼"
+   ],
+   "src": "CoinDesk, Dec 9",
+   "bis": "2026-12-10"
+  },
+  {
    "id": "dt_2026-12-07_cry4_BTC",
    "a": "BTC",
    "b": "bull",
@@ -287,6 +527,22 @@
     "Same driver: BTC ▼ · SOL ▼"
    ],
    "src": "TradingView price data / Yahoo Finance, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_cry116_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "bf_m_2026-12-11_cry116",
+   "g": "Crypto slide",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "AI fears hammer tech → Bitcoin below $47k",
+   "p": [
+    "BTC -6.4% · SOL -6.8%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "CoinDesk, Dec 11",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_cry5_BTC",

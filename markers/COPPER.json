@@ -3,6 +3,38 @@
  "asset": "COPPER",
  "events": [
   {
+   "id": "bf_m_2026-09-14_met22_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "bf_m_2026-09-14_met22",
+   "g": "Fed-hike trade",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "Hike bets weigh early, metals rebound as yields and oil ease",
+   "p": [
+    "COPPER +1.8% · SILVER +1.2% · PLATINUM -0.1% · GOLD -0.1%",
+    "Same driver: GOLD ■ · SILVER ▲ · PLATINUM ■ · COPPER ▲"
+   ],
+   "src": "Kitco, Sep 14–17",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_met28_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "bf_m_2026-09-18_met28",
+   "g": "5% yields",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "Rebound fades as 10Y breaks 5% → gold, silver slide",
+   "p": [
+    "COPPER +1.4% · GOLD -1.2% · SILVER -1.4% · PLATINUM -2.6%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▲"
+   ],
+   "src": "Kitco / FXStreet, Sep 23",
+   "bis": "2026-09-23"
+  },
+  {
    "id": "bf_g_2026-09-22_met3_COPPER",
    "a": "COPPER",
    "b": "bear",
@@ -36,6 +68,70 @@
    "src": "Kitco AM Report, Sep 28"
   },
   {
+   "id": "bf_m_2026-09-30_met39_COPPER",
+   "a": "COPPER",
+   "b": "neu",
+   "grp": "bf_m_2026-09-30_met39",
+   "g": "Metals soft",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "Soft payrolls, but yields reverse higher → metals drift lower",
+   "p": [
+    "PLATINUM +1.6% · COPPER +0.6% · SILVER -0.7% · GOLD -1.0%",
+    "Same driver: GOLD ▼ · SILVER ■ · PLATINUM ▲ · COPPER ■"
+   ],
+   "src": "investingLive, Oct 2",
+   "bis": "2026-10-05"
+  },
+  {
+   "id": "bf_m_2026-10-06_met45_COPPER",
+   "a": "COPPER",
+   "b": "neu",
+   "grp": "bf_m_2026-10-06_met45",
+   "g": "Hawkish minutes",
+   "d": "2026-10-06",
+   "st": "mittel",
+   "t": "FOMC minutes signal more hikes → gold below $4,100, rebound by Friday",
+   "p": [
+    "GOLD +1.3% · COPPER +0.9% · SILVER -0.4% · PLATINUM -1.6%",
+    "Same driver: GOLD ▲ · SILVER ■ · PLATINUM ▼ · COPPER ■"
+   ],
+   "src": "FXStreet, Oct 7",
+   "bis": "2026-10-09"
+  },
+  {
+   "id": "bf_m_2026-10-12_met50_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-10-12_met50",
+   "g": "Silver slides",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "Hot CPI hits silver, gold steadies as yields fall after PPI",
+   "p": [
+    "GOLD -0.5% · COPPER -2.0% · PLATINUM -4.2% · SILVER -5.7%",
+    "Same driver: GOLD ■ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "FXStreet, Oct 15",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_met56_COPPER",
+   "a": "COPPER",
+   "b": "neu",
+   "grp": "bf_m_2026-10-16_met56",
+   "g": "Metals drift",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "PLATINUM +0.9% · SILVER +0.8% · COPPER +0.5% · GOLD -0.7%",
+    "Same driver: GOLD ■ · SILVER ■ · PLATINUM ■ · COPPER ■"
+   ],
+   "src": "TradingView price data, Oct 21",
+   "bis": "2026-10-21"
+  },
+  {
    "id": "bf_m_2026-10-22_met14_COPPER",
    "a": "COPPER",
    "b": "bear",
@@ -51,6 +147,54 @@
    "src": "USAGold, Oct 22"
   },
   {
+   "id": "bf_m_2026-10-28_met66_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-10-28_met66",
+   "g": "Metals free fall",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Gold below $4,000 as metals keep sliding",
+   "p": [
+    "COPPER -1.2% · GOLD -2.8% · PLATINUM -5.1% · SILVER -7.2%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "FXStreet, Oct 30",
+   "bis": "2026-11-02"
+  },
+  {
+   "id": "bf_m_2026-11-03_met72_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-11-03_met72",
+   "g": "Gold bid",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Crash eases Fed hike bets → gold higher, copper lower",
+   "p": [
+    "PLATINUM +5.3% · GOLD +3.1% · SILVER +2.6% · COPPER -5.1%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▼"
+   ],
+   "src": "Kitco, Nov 5",
+   "bis": "2026-11-06"
+  },
+  {
+   "id": "bf_m_2026-11-09_met78_COPPER",
+   "a": "COPPER",
+   "b": "neu",
+   "grp": "bf_m_2026-11-09_met78",
+   "g": "CPI hits metals",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Hot CPI sends 10Y above 5% → gold toward $4,000",
+   "p": [
+    "COPPER -0.6% · PLATINUM -1.3% · SILVER -3.7% · GOLD -4.9%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ■"
+   ],
+   "src": "FXStreet, Nov 10",
+   "bis": "2026-11-12"
+  },
+  {
    "id": "ce_COPPER_2026-11-12",
    "a": "COPPER",
    "b": "bear",
@@ -64,6 +208,38 @@
    ],
    "src": "Latin Times / Crux Investor, Nov 12–20",
    "bis": "2026-11-20"
+  },
+  {
+   "id": "bf_m_2026-11-13_met84_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-11-13_met84",
+   "g": "Hike bets",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Fed hike bets + hawkish minutes → gold, silver slide",
+   "p": [
+    "GOLD -4.0% · COPPER -9.0% · SILVER -10.3% · PLATINUM -11.0%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "Kitco Nov 16 / FXStreet Nov 18",
+   "bis": "2026-11-18"
+  },
+  {
+   "id": "bf_m_2026-11-19_met90_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-11-19_met90",
+   "g": "Gold at $3,500",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "Forced selling + hike bets → gold to $3,500, silver ~$41",
+   "p": [
+    "COPPER -4.6% · GOLD -4.6% · PLATINUM -6.6% · SILVER -9.7%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "Kitco, Nov 20",
+   "bis": "2026-11-24"
   },
   {
    "id": "bf_g_2026-11-24_met4_COPPER",
@@ -93,6 +269,22 @@
     "Physical supply still tight"
    ],
    "src": "Morningstar / Dow Jones, Nov 25"
+  },
+  {
+   "id": "bf_m_2026-11-25_met96_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "bf_m_2026-11-25_met96",
+   "g": "Metals bounce",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "Metals bounce from the lows into month-end",
+   "p": [
+    "SILVER +4.8% · COPPER +2.8% · PLATINUM +2.7% · GOLD +2.0%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲"
+   ],
+   "src": "FXStreet, Nov 24",
+   "bis": "2026-11-30"
   },
   {
    "id": "ce_COPPER_2026-11-27",
@@ -139,6 +331,22 @@
     "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼ · IRONORE ■"
    ],
    "src": "Reuters, Nov 30"
+  },
+  {
+   "id": "bf_m_2026-12-01_met102_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "bf_m_2026-12-01_met102",
+   "g": "Rally off $3,500",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Weak hiring data + shipping risks → gold toward $3,800",
+   "p": [
+    "SILVER +7.5% · PLATINUM +4.8% · GOLD +4.5% · COPPER +1.8%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲"
+   ],
+   "src": "Kitco, Dec 2–4",
+   "bis": "2026-12-04"
   },
   {
    "id": "dt_2026-12-01_met3_COPPER",
@@ -199,6 +407,22 @@
     "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▼ · IRONORE ▲"
    ],
    "src": "Reuters, Dec 4"
+  },
+  {
+   "id": "bf_m_2026-12-07_met108_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-12-07_met108",
+   "g": "Metals crash",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "Fed hikes, signals more → silver −8% in a day",
+   "p": [
+    "COPPER -2.7% · GOLD -3.7% · PLATINUM -4.0% · SILVER -7.9%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "Kitco, Dec 10",
+   "bis": "2026-12-10"
   },
   {
    "id": "dt_2026-12-07_met1_COPPER",
@@ -275,6 +499,22 @@
     "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▼ · IRONORE ▼"
    ],
    "src": "Kitco PM Report, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_met114_COPPER",
+   "a": "COPPER",
+   "b": "bear",
+   "grp": "bf_m_2026-12-11_met114",
+   "g": "Copper lower",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "GOLD -0.7% · SILVER -1.7% · PLATINUM -1.9% · COPPER -3.2%",
+    "Same driver: GOLD ■ · SILVER ▼ · PLATINUM ▼ · COPPER ▼"
+   ],
+   "src": "TradingView price data, Dec 16",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_met4_COPPER",

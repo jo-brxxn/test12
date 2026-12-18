@@ -32,7 +32,9 @@ for i,g in enumerate(json.load(open(sys.argv[1] if len(sys.argv)>1 else R+'marke
     a0=g['d'];b0=g.get('bis',g['d'])
     # Vortag als Basis
     import datetime
-    base=a0 if g.get('bis') else (datetime.date.fromisoformat(a0)-datetime.timedelta(days=1)).isoformat()
+    # Grob-Phase mit bis: ab Schluss des Wendetags. Mittel-Block (941, 4 Handelstage) und Einzeltag: ab Vortagesschluss,
+    # sonst fehlt die Bewegung des ersten Blocktags.
+    base=a0 if (g.get('bis') and g['st']=='grob') else (datetime.date.fromisoformat(a0)-datetime.timedelta(days=1)).isoformat()
     k=g['k']
     if k=='fx':
         v=fxs(base,b0); th=g.get('th',0.5); a={c:richt(x,th) for c,x in v.items()}; mv='Vs basket: '+' · '.join(f'{c} {x:+.1f}%' for c,x in sorted(v.items(),key=lambda x:-x[1]))
@@ -48,5 +50,5 @@ for i,g in enumerate(json.load(open(sys.argv[1] if len(sys.argv)>1 else R+'marke
     if len(a)==1:
         (x,y),=a.items(); e={'id':e['id'],'a':x,'b':y,'d':a0,'st':g['st'],'t':g['t'],'p':e['p'],'src':g['src'],**({'bis':g['bis']} if g.get('bis') else {})}
     out.append(e)
-json.dump({'v':1,'hinweis':'Grob/Mittel-Backfill 936 (Sep-Dez 2026). Phasen aus Wendepunkten der Kurse (Zickzack), Richtung je Asset gemessen ueber die Phase (FX vs Korb, Renditen 10Y), Text/Quelle aus Recherche und Nachrichten-Archiv.','events':out},open(sys.argv[2] if len(sys.argv)>2 else R+'markers/quelle/2026-phasen.json','w'),ensure_ascii=False,indent=0)
+json.dump({'v':1,'hinweis':'Grob/Mittel-Backfill 936 (Sep-Dez 2026); Mittel seit 941 in festen Bloecken a 4 Handelstage (FX-Kalender) ab 2026-09-14. Phasen aus Wendepunkten der Kurse (Zickzack), Richtung je Asset gemessen ueber die Phase (FX vs Korb, Renditen 10Y), Text/Quelle aus Recherche und Nachrichten-Archiv.','events':out},open(sys.argv[2] if len(sys.argv)>2 else R+'markers/quelle/2026-phasen.json','w'),ensure_ascii=False,indent=0)
 print(len(out))

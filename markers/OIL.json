@@ -3,6 +3,45 @@
  "asset": "OIL",
  "events": [
   {
+   "id": "bf_m_2026-09-14_en23",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-09-14",
+   "st": "mittel",
+   "t": "Oil eases from above $106 after the Fed",
+   "p": [
+    "OIL -3.6%"
+   ],
+   "src": "Kitco, Sep 15–17",
+   "bis": "2026-09-17"
+  },
+  {
+   "id": "bf_m_2026-09-18_en29",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-09-18",
+   "st": "mittel",
+   "t": "Oil slides below $96 before Middle East risk returns",
+   "p": [
+    "OIL -4.0%"
+   ],
+   "src": "investingLive Sep 21 / CNBC Sep 23",
+   "bis": "2026-09-23"
+  },
+  {
+   "id": "bf_m_2026-09-24_en34",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-09-24",
+   "st": "mittel",
+   "t": "Oil spike on the Hormuz deadlock pared on Qatari mediation",
+   "p": [
+    "OIL -4.1%"
+   ],
+   "src": "Kitco, Sep 28",
+   "bis": "2026-09-29"
+  },
+  {
    "id": "bf_g_2026-09-29_en8",
    "a": "OIL",
    "b": "bull",
@@ -14,6 +53,87 @@
    ],
    "src": "Kitco Sep 28 / USAGold Oct 22",
    "bis": "2026-10-30"
+  },
+  {
+   "id": "bf_m_2026-09-30_en40",
+   "a": "OIL",
+   "b": "neu",
+   "d": "2026-09-30",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "OIL +0.3%"
+   ],
+   "src": "TradingView price data, Oct 5",
+   "bis": "2026-10-05"
+  },
+  {
+   "id": "bf_m_2026-10-06_en46",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-10-06",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "OIL +2.8%"
+   ],
+   "src": "TradingView price data, Oct 9",
+   "bis": "2026-10-09"
+  },
+  {
+   "id": "bf_m_2026-10-12_en51",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-10-12",
+   "st": "mittel",
+   "t": "Iran steps up Hormuz tanker attacks → oil higher",
+   "p": [
+    "OIL +4.6%"
+   ],
+   "src": "CNBC, Oct 16",
+   "bis": "2026-10-15"
+  },
+  {
+   "id": "bf_m_2026-10-16_en57_OIL",
+   "a": "OIL",
+   "b": "bull",
+   "grp": "bf_m_2026-10-16_en57",
+   "g": "Brent $110 / gas slump",
+   "d": "2026-10-16",
+   "st": "mittel",
+   "t": "Hormuz attacks lift Brent to $110 · mild weather sinks natural gas",
+   "p": [
+    "OIL +1.7% · NATGAS -14.8%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "CNBC, Oct 16",
+   "bis": "2026-10-21"
+  },
+  {
+   "id": "bf_m_2026-10-22_en62",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-10-22",
+   "st": "mittel",
+   "t": "Houthi attacks in Saudi Arabia → Brent highest settlement since April",
+   "p": [
+    "OIL +2.4%"
+   ],
+   "src": "CNBC, Oct 30",
+   "bis": "2026-10-27"
+  },
+  {
+   "id": "bf_m_2026-10-28_en67",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-10-28",
+   "st": "mittel",
+   "t": "Hormuz tanker attacks → fourth monthly gain",
+   "p": [
+    "OIL -3.9%"
+   ],
+   "src": "CNBC, Oct 30",
+   "bis": "2026-11-02"
   },
   {
    "id": "bf_g_2026-10-30_en9",
@@ -45,6 +165,45 @@
    "bis": "2026-11-09"
   },
   {
+   "id": "bf_m_2026-11-03_en73",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-11-03",
+   "st": "mittel",
+   "t": "Qatar-brokered plan could reopen Hormuz → oil slides",
+   "p": [
+    "OIL -5.8%"
+   ],
+   "src": "investingLive, Nov 2",
+   "bis": "2026-11-06"
+  },
+  {
+   "id": "bf_m_2026-11-09_en79",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-11-09",
+   "st": "mittel",
+   "t": "Falling oil helps Monday's rebound",
+   "p": [
+    "OIL -2.3%"
+   ],
+   "src": "CNBC, Nov 9",
+   "bis": "2026-11-12"
+  },
+  {
+   "id": "bf_m_2026-11-13_en85",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-11-13",
+   "st": "mittel",
+   "t": "Oil slides with risk assets",
+   "p": [
+    "OIL -8.1%"
+   ],
+   "src": "TradingView price data, Nov 18",
+   "bis": "2026-11-18"
+  },
+  {
    "id": "ce_OIL_2026-11-16",
    "a": "OIL",
    "b": "bear",
@@ -59,6 +218,32 @@
    ],
    "src": "Nation Thailand, Nov 16–23",
    "bis": "2026-11-23"
+  },
+  {
+   "id": "bf_m_2026-11-19_en91",
+   "a": "OIL",
+   "b": "neu",
+   "d": "2026-11-19",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "OIL -0.2%"
+   ],
+   "src": "TradingView price data, Nov 24",
+   "bis": "2026-11-24"
+  },
+  {
+   "id": "bf_m_2026-11-25_en97",
+   "a": "OIL",
+   "b": "neu",
+   "d": "2026-11-25",
+   "st": "mittel",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "OIL +1.1%"
+   ],
+   "src": "TradingView price data, Nov 30",
+   "bis": "2026-11-30"
   },
   {
    "id": "dt_2026-11-27_en3_OIL",
@@ -90,6 +275,19 @@
     "Same driver: OIL ▼ · NATGAS ▼"
    ],
    "src": "OilPrice, Nov 30"
+  },
+  {
+   "id": "bf_m_2026-12-01_en103",
+   "a": "OIL",
+   "b": "neu",
+   "d": "2026-12-01",
+   "st": "mittel",
+   "t": "Gulf shipping attacks lift oil, then gives back",
+   "p": [
+    "OIL +0.7%"
+   ],
+   "src": "TradingView price data, Dec 4",
+   "bis": "2026-12-04"
   },
   {
    "id": "ce_OIL_2026-12-01",
@@ -199,6 +397,22 @@
    "src": "OilPrice, Dec 4"
   },
   {
+   "id": "bf_m_2026-12-07_en109_OIL",
+   "a": "OIL",
+   "b": "bear",
+   "grp": "bf_m_2026-12-07_en109",
+   "g": "Surplus outlook",
+   "d": "2026-12-07",
+   "st": "mittel",
+   "t": "2027 surplus forecasts → oil lower · cold snap lifts gas",
+   "p": [
+    "NATGAS +11.5% · OIL -1.9%",
+    "Same driver: OIL ▼ · NATGAS ▲"
+   ],
+   "src": "Bloomberg (Morgan Stanley), Dec 9",
+   "bis": "2026-12-10"
+  },
+  {
    "id": "dt_2026-12-07_en3_OIL",
    "a": "OIL",
    "b": "bear",
@@ -259,6 +473,19 @@
     "Same driver: OIL ▼ · NATGAS ▲"
    ],
    "src": "TradingView price data, Dec 10"
+  },
+  {
+   "id": "bf_m_2026-12-11_en115",
+   "a": "OIL",
+   "b": "bear",
+   "d": "2026-12-11",
+   "st": "mittel",
+   "t": "Surplus outlook keeps oil heavy",
+   "p": [
+    "OIL -3.9%"
+   ],
+   "src": "Bloomberg, Dec 9",
+   "bis": "2026-12-16"
   },
   {
    "id": "dt_2026-12-11_en1_OIL",
