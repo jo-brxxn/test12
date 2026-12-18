@@ -614,10 +614,25 @@
    "st": "detail",
    "t": "No single headline found — moved with its group",
    "p": [
-    "SOL +4.7% · BTC +3.1%",
+    "SOL +3.4% · BTC +1.8%",
     "Same driver: BTC ▲ · SOL ▲"
    ],
    "src": "TradingView price data, Dec 17"
+  },
+  {
+   "id": "dt_2026-12-18_cry5_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "dt_2026-12-18_cry5",
+   "g": "Crypto recovers",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "Bitcoin below $44,000 after BoJ, recovers with equities",
+   "p": [
+    "SOL +3.2% · BTC +2.1%",
+    "Same driver: BTC ▲ · SOL ▲"
+   ],
+   "src": "CryptoRank, Dec 18"
   }
  ]
 }

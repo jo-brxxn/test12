@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-18-daily",
+   "typ": "daily",
+   "datum": "2026-12-18",
+   "von": "2026-12-17",
+   "bis": "2026-12-18",
+   "titel": "BoJ hikes to 1.5%, yen gives back gains — USD extends its run, equities recover from Micron",
+   "ton": "mixed",
+   "kernsatz": "**BoJ** hiked as priced, Ueda gave no hawkish push → JPY weaker · **USD** firm, EUR/USD at a 60-day low · **equities** higher despite **Micron** −6%",
+   "pdf": {
+    "seiten": 8,
+    "kb": 440
+   }
+  },
+  {
    "id": "2026-12-17-daily",
    "typ": "daily",
    "datum": "2026-12-17",
@@ -198,5 +212,5 @@
    }
   }
  ],
- "stand": "2026-12-18T06:44:33.705Z"
+ "stand": "2026-12-18T23:47:05.281Z"
 }

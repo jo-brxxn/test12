@@ -1,0 +1,285 @@
+{
+ "id": "2026-12-18-daily",
+ "typ": "daily",
+ "datum": "2026-12-18",
+ "von": "2026-12-17",
+ "bis": "2026-12-18",
+ "stand": "2026-12-18T22:47Z",
+ "titel": "BoJ hikes to 1.5%, yen gives back gains — USD extends its run, equities recover from Micron",
+ "ton": "mixed",
+ "kernsatz": "**BoJ** hiked as priced, Ueda gave no hawkish push → JPY weaker · **USD** firm, EUR/USD at a 60-day low · **equities** higher despite **Micron** −6%",
+ "punkte": [
+  "**BoJ** hiked 25 bp to **1.50%** (highest since 1995) with **two dissents** — fully priced, yen **gave back** its gains",
+  "**USD** on its best run since 2023 → **EUR/USD** closed at its **60-day low**; EUR weakest major",
+  "**Fed's Williams**: AI-driven demand inflation likely **requires higher rates** — gold lower, second weekly fall",
+  "**Micron** lower on guidance, but **S&P 500 and Nasdaq closed higher** — Tesla, Palantir, CoreWeave led",
+  "**BoE**: Mann favours early hikes, **Goldman now sees a February hike** — UK retail sales beat (Black Friday)"
+ ],
+ "kennzahlen": ["SP500", "NAS", "MU", "GOLD", "OIL", "BTC"],
+ "zentralbanken": [
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "entscheid": "Hike 25 bp · policy rate **1.50%** · **two dissents**",
+   "lesart": "neutral",
+   "erwartet": [
+    "Hike to 1.50% **fully priced** before the meeting",
+    "Market focus: **guidance for 2027**, not the hike itself"
+   ],
+   "gesagt": [
+    "Third hike in 2026 — **first three-hike year since 1989**",
+    "Statement signals **more hikes** if the outlook is realised",
+    "Two board members (both **Takaichi appointees**) dissented",
+    "Ueda's press conference **disappointed hawks** — no faster pace signalled"
+   ],
+   "markt": [
+    "JPY {mv:JPY} — gains after the decision **reversed**",
+    "Nikkei {mv:NIKKEI}"
+   ],
+   "folge": [
+    "Hike delivered, pace not accelerated → **rate gap to the USD stays wide**",
+    "USD/JPY near its 20-day high — **intervention risk** remains the main brake"
+   ],
+   "q": [
+    "BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
+    "Yen Pares Gains After BOJ Raises Rates With Two Dissents",
+    "Bank of Japan increases rates, with two Takaichi picks dissenting",
+    "investingLive European news wrap: BoJ Ueda disappoints hawks",
+    "Bank of Japan hikes three times in a year for the first time since 1989"
+   ],
+   "sitzung": "2026-12-18",
+   "vorschlaege": [
+    {"s": "allg", "b": "bull", "t": "Hike 25 bp to 1.50% — highest since 1995, third hike in 2026"},
+    {"s": "allg", "b": "neu", "t": "Two dissents (both Takaichi appointees)"},
+    {"s": "allg", "b": "bull", "t": "Statement: further hikes if the outlook is realised"},
+    {"s": "infl", "b": "bull", "t": "Core CPI 2.6% y/y in November — fastest in a year (electricity costs)"},
+    {"s": "allg", "b": "bear", "t": "Ueda gave no signal of a faster pace — yen gains reversed"}
+   ]
+  },
+  {
+   "bank": "Fed speakers",
+   "ccy": "USD",
+   "entscheid": "Williams (New York Fed) · no decision",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Dots (9 Dec): median **two hikes** in 2027"
+   ],
+   "gesagt": [
+    "Williams: **AI-driven inflation** likely will require **higher interest rates**",
+    "Demand-driven inflation calls for **tighter policy**",
+    "Fed reviewing how it signals rates — **dot plot** under discussion"
+   ],
+   "markt": [
+    "USD {mv:USD} · 2y {y:USD|2Y} · 10y {y:USD|10Y}",
+    "Gold {mv:GOLD} — second weekly fall"
+   ],
+   "folge": [
+    "A voter close to the Chair repeats the hike case → **USD dips get bought** into Core PCE (23 Dec)"
+   ],
+   "q": [
+    "New York Fed President Williams says AI-driven inflation",
+    "Fed's Williams says demand-driven inflation calls for tighter",
+    "The Fed is rethinking how it signals interest rates"
+   ]
+  },
+  {
+   "bank": "BoE speakers",
+   "ccy": "GBP",
+   "entscheid": "Mann · no decision (hold on 17 Dec)",
+   "lesart": "hawkish",
+   "erwartet": [
+    "After Thursday's hold: hike bets **moved to February**"
+   ],
+   "gesagt": [
+    "Mann favours **early rate hikes** to see off inflation risks",
+    "Goldman Sachs now expects a **25 bp hike in February** (before: no change)"
+   ],
+   "markt": [
+    "GBP {mv:GBP} — held up better than EUR",
+    "EUR/GBP {mv:EUR/GBP}"
+   ],
+   "folge": [
+    "February pricing **firms** → GBP supported against EUR"
+   ],
+   "q": [
+    "Bank of England's Mann favours early rate hikes",
+    "Goldman Sachs now expects the BoE to raise rates by 25 bps in February",
+    "Wall Street brokerages shift BoE rate hike bets to February"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "JPY: hike priced, pace not — yen weaker again",
+   "b": "bear",
+   "p": [
+    "BoJ delivered **1.50%** as expected — the move was in the **press conference**",
+    "Ueda gave **no signal of a faster pace** → initial yen gains reversed",
+    "Core CPI **2.6% y/y** keeps further 2027 hikes on the table, but the **USD rate gap** dominates",
+    "USD/JPY near the **20-day high** — Tokyo intervened in this zone before"
+   ],
+   "q": [
+    "Yen Pares Gains After BOJ Raises Rates With Two Dissents",
+    "investingLive European news wrap: BoJ Ueda disappoints hawks",
+    "Japan November core CPI rises 2.6% y/y",
+    "Behind Bank of Japan Rate Hikes Sits a Yield Gap Favoring the Dollar"
+   ]
+  },
+  {
+   "titel": "USD: hawkish Fed + global growth worries = steady bid",
+   "b": "bull",
+   "p": [
+    "Dollar on its **best run since 2023** (Reuters)",
+    "Williams repeated the **hike case** — Fed path supports carry into USD",
+    "Europe weaker: **Ifo cut German growth forecasts**, GfK lower → EUR the funding side",
+    "Michigan final {rel:USD|Michigan Consumer Sentiment Final} — inflation expectations unchanged at 3.5%"
+   ],
+   "q": [
+    "Yen wavers after BOJ delivers expected hike, dollar on best run since 2023",
+    "New York Fed President Williams says AI-driven inflation",
+    "Ifo Cuts German Growth Forecasts",
+    "US UMich final December consumer sentiment 56.4"
+   ]
+  },
+  {
+   "titel": "Equities: Micron sold, the rest bought",
+   "b": "bull",
+   "p": [
+    "Futures lower on **Micron guidance** — cash session **recovered** and closed higher",
+    "Leadership: **Tesla, Palantir, CoreWeave**, space names — high-beta growth",
+    "Micron below Thursday's close after a **+7% day** — profit-taking after the beat",
+    "JPMorgan: market prices **~45% recession risk**, economists **26%** — gap is the risk for 2027"
+   ],
+   "q": [
+    "US Stock Futures Decline as Micron Revenue Guidance Falls Short",
+    "US Stocks Drag Amid Micron's Lackluster Forecast",
+    "Wall Street Is Pricing in Nearly 45% Recession Risk"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "EUR/USD",
+   "richtung": "short",
+   "titel": "USD run + weak German data — continuation",
+   "these": [
+    "Close {last} = **60-day low** — no support from the ECB hike on Thursday",
+    "Fed hawkish (Williams), Ifo + GfK weaker"
+   ],
+   "trigger": ["Daily close **below {last}** next week"],
+   "bestaetigung": ["Core PCE in line or firmer (23 Dec)", "US yields higher"],
+   "ungueltig": ["Daily close **above {h10}** (10-day high)", "Soft Core PCE that re-prices the Fed"],
+   "termine": ["USD Core PCE + GDP final — Wed 23 Dec"],
+   "q": ["Yen wavers after BOJ delivers expected hike, dollar on best run since 2023", "Ifo Cuts German Growth Forecasts"]
+  },
+  {
+   "paar": "USD/JPY",
+   "richtung": "long",
+   "titel": "BoJ did not accelerate — carry favours USD",
+   "these": [
+    "Hike done, no faster pace → rate gap stays",
+    "Close {last}, 20-day high {h20}"
+   ],
+   "trigger": ["Daily close **above {h20}**"],
+   "bestaetigung": ["US yields higher into Core PCE"],
+   "ungueltig": ["**Intervention** headlines from Tokyo", "Daily close **below {l10}**"],
+   "termine": ["USD Core PCE — Wed 23 Dec", "Thin holiday liquidity from 24 Dec — intervention risk higher"],
+   "q": ["Yen Pares Gains After BOJ Raises Rates With Two Dissents", "BOJ Faces Tough Road Ahead Navigating Hawkish Fed, Weak Yen"]
+  },
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Hawkish Fed + firm USD — second weekly fall",
+   "these": [
+    "Close {last} at the **10-day low** {l10}",
+    "Williams + global tightening cycle weigh on non-yielding assets"
+   ],
+   "trigger": ["Daily close **below {l10}**"],
+   "bestaetigung": ["USD extends its run", "US 2y yield higher"],
+   "ungueltig": ["Daily close **above {h10}**", "Escalation in the Gulf that triggers safe-haven demand"],
+   "termine": ["USD Core PCE — Wed 23 Dec"],
+   "q": ["Gold set for second weekly fall as hawkish Fed", "Global tightening cycle, led by BOJ and Fed"]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "USD firm, EUR weakest, yen gives back BoJ gains",
+   "zeilen": [
+    {"a": "AUD", "b": "bull", "t": "Strongest major — equity recovery", "p": ["Goldman warns of **recession risk** (housing) — no effect on the day"], "q": ["Goldman Sachs Sees Australia Flirting With Recession"]},
+    {"a": "NZD", "b": "bull", "t": "Higher with risk", "p": ["Trade deficit **halved** in November", "Food inflation **3.2%**"], "q": ["New Zealand trade deficit halves in November"]},
+    {"a": "CAD", "b": "bull", "t": "Higher — retail sales less weak than expected", "p": ["Retail sales {rel:CAD|Retail Sales m/m}"], "q": ["Canada October retail sales -1.0%"]},
+    {"a": "USD", "b": "bull", "t": "Firm — best run since 2023", "p": ["Williams: AI inflation may **require higher rates**", "Michigan final {rel:USD|Michigan Consumer Sentiment Final}"], "q": ["Yen wavers after BOJ delivers expected hike, dollar on best run since 2023", "US UMich final December consumer sentiment 56.4"]},
+    {"a": "GBP", "b": "neutral", "t": "Held up — February hike bets firm", "p": ["Retail sales {rel:GBP|Retail Sales m/m} — *flattered by Black Friday*", "Mann for **early hikes**, Goldman now sees **February**"], "q": ["UK retail sales surprise to the upside in November", "Bank of England's Mann favours early rate hikes"]},
+    {"a": "JPY", "b": "bear", "t": "BoJ gains reversed", "p": ["Rate {rel:JPY|Interest Rate}", "CPI {rel:JPY|Inflation Rate YoY}"], "q": ["Yen Pares Gains After BOJ Raises Rates With Two Dissents", "Japan November core CPI rises 2.6% y/y"]},
+    {"a": "CHF", "b": "bear", "t": "Lower — no safe-haven demand", "p": ["SNB board **reappointed** for 2027–2033"], "q": ["Government reappoints Swiss National Bank board"]},
+    {"a": "EUR", "b": "bear", "t": "Weakest major — 60-day low vs USD", "p": ["ECB sources: policymakers **sparred** over the higher inflation projections", "**Ifo** cut German growth forecasts, consumer climate weaker"], "q": ["ECB policymakers sparred over higher inflation projections", "Ifo Cuts German Growth Forecasts", "Germany consumer sentiment worsens"]}
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Metals lower on the Fed, oil holds above $80",
+   "zeilen": [
+    {"a": ["GOLD", "SILVER", "PLATINUM"], "b": "bear", "t": "Lower — second weekly fall", "p": ["Hawkish Fed + firm USD", "Silver the weakest of the three"], "q": ["Gold set for second weekly fall as hawkish Fed", "Gold falls below $3,650, silver sheds 2.5%"]},
+    {"a": "COPPER", "b": "bear", "t": "Lower with metals", "p": ["No copper-specific news"], "ohneQuelle": true},
+    {"a": "OIL", "b": "neutral", "t": "Flat above $80 — weekly gain ~5%", "p": ["Tanker attacks in the Gulf, Houthi claims on Saudi refineries", "*Attack reports from OilPrice — not confirmed by a wire service in the feed*"], "q": ["Oil Prices Set for 5% Weekly Gain as Iran Escalates Tanker Attacks", "Houthis Claim Attacks on Two Saudi Oil Refineries"]},
+    {"a": "NATGAS", "b": "bear", "t": "Lower", "p": ["*No US gas news in the feed*"], "ohneQuelle": true}
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Weak open recovered, closes higher",
+   "zeilen": [
+    {"a": ["NAS", "SP500", "RUSSELL"], "b": "bull", "t": "Recovered from the Micron-led open", "p": ["Futures **lower** on Micron guidance + BoJ", "Cash session closed **higher** — Nasdaq at its 20-day high"], "q": ["US Stock Futures Decline as Micron Revenue Guidance Falls Short", "US Stocks Drag Amid Micron's Lackluster Forecast"]},
+    {"a": "DAX", "b": "bull", "t": "Higher despite Ifo cut", "p": ["Ifo lowered its German growth forecasts"], "q": ["Ifo Cuts German Growth Forecasts"]},
+    {"a": "NIKKEI", "b": "bull", "t": "Higher after the BoJ", "p": ["Weaker yen after Ueda supports exporters"], "q": ["Yen Pares Gains After BOJ Raises Rates With Two Dissents"]}
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Micron lower, growth and space names lead",
+   "zeilen": [
+    {"a": "MU", "b": "bear", "t": "Lower on guidance after the beat", "p": ["Revenue guidance **short of some estimates**", "Profit-taking after a **+7%** day into the print"], "q": ["US Stock Futures Decline as Micron Revenue Guidance Falls Short", "Micron guidance underwhelms"]},
+    {"a": ["CRWV", "PLTR", "TSLA"], "b": "bull", "t": "High-beta growth leads", "p": ["No company-specific news in the feed — **sector rotation** out of memory"], "ohneQuelle": true},
+    {"a": ["LUNR", "ASTS", "PL", "RKLB"], "b": "bull", "t": "Space names sharply higher", "p": ["*No company-specific headline found — moved with its group*"], "ohneQuelle": true},
+    {"a": ["MSFT", "AAPL", "NVDA", "AMZN", "META", "GOOGL"], "b": "bull", "t": "Mag 7 higher", "p": ["Nvidia higher although Micron fell — **AI demand** not in question"], "q": ["US Stocks Drag Amid Micron's Lackluster Forecast"]},
+    {"a": ["JPM", "BAC", "GS", "MS"], "b": "bull", "t": "Banks higher with the market", "p": ["No sector news"], "ohneQuelle": true},
+    {"a": ["TSM", "AVGO", "AMD", "INTC", "ORCL"], "b": "neutral", "t": "Chips mixed — TSMC lower with Micron", "p": ["Memory/foundry names lagged the rest of tech"], "ohneQuelle": true}
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower intraday on BoJ, recovered with equities",
+   "zeilen": [
+    {"a": ["ETH", "SOL", "BTC"], "b": "bull", "t": "Recovered from the BoJ dip", "p": ["Bitcoin fell **below $44,000** after Micron + BoJ", "Closed higher with US equities — **ETH** leads"], "q": ["Bitcoin Price Falls Below $44,000 as Micron Slides", "Global tightening cycle, led by BOJ and Fed"]}
+   ]
+  }
+ ],
+ "termine": [
+  {"ccy": "JPY", "name": "Inflation Rate YoY", "b": "bull"},
+  {"ccy": "JPY", "name": "Interest Rate", "b": "neutral", "note": "Two dissents"},
+  {"ccy": "GBP", "name": "Consumer Confidence Index", "b": "neutral"},
+  {"ccy": "GBP", "name": "Retail Sales m/m", "b": "bull", "note": "Black Friday effect"},
+  {"ccy": "GBP", "name": "Retail Sales YoY", "b": "bull"},
+  {"ccy": "CAD", "name": "Retail Sales m/m", "b": "bull", "note": "Less weak than expected"},
+  {"ccy": "USD", "name": "Michigan Consumer Sentiment Final", "b": "bull"},
+  {"ccy": "USD", "name": "Revised UoM Inflation Expectations", "b": "neutral"},
+  {"ccy": "USD", "name": "CB Leading Index m/m", "b": "bear"}
+ ],
+ "weiter": [
+  {"ccy": "GBP", "t": "GDP q/q final (Tue 22 Dec)", "note": "Tests the February hike pricing"},
+  {"ccy": "USD", "t": "Core PCE + GDP final + durables (Wed 23 Dec)", "note": "Main USD event before the holidays"},
+  {"ccy": "JPY", "t": "Intervention risk", "note": "USD/JPY near the 20-day high, **thin liquidity** from 24 Dec"},
+  {"ccy": "OIL", "t": "Gulf tanker attacks", "note": "Weekly gain ~5% — escalation keeps the bid"}
+ ],
+ "beobachten": [
+  "**EUR/USD** below the 60-day low or back into the range",
+  "**USD/JPY** at the 20-day high — Tokyo's reaction",
+  "**Micron** follow-through vs. rest of tech after the weak guidance"
+ ]
+}

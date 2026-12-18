@@ -654,6 +654,21 @@
     "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▲ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "TradingView price data, Dec 17"
+  },
+  {
+   "id": "dt_2026-12-18_risk0_NVDA",
+   "a": "NVDA",
+   "b": "bull",
+   "grp": "dt_2026-12-18_risk0",
+   "g": "Equities recover",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "Weak open on Micron guidance recovered, closes higher",
+   "p": [
+    "LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · AVGO +0.5% · ORCL +0.4% · INTC +0.4% · MS +0.2% · TSM -0.6% · MU -6.4%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ■ · PLTR ▲ · CRWV ▲ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▲ · GS ▲ · MS ■ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "Bloomberg / Yahoo Finance, Dec 18"
   }
  ]
 }

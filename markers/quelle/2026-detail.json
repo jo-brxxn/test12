@@ -1644,7 +1644,7 @@
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"10Y: USD +0.20% · GBP -0.37% · AUD -0.63% · CAD -0.83% · EUR -0.90% · NZD -0.95% · JPY -0.98% · CHF -13.92%"
+"10Y: USD +0.20% · GBP -0.37% · AUD -0.42% · CAD -0.83% · EUR -0.90% · NZD -0.95% · JPY -0.98% · CHF -13.92%"
 ],
 "src": "TradingView price data, Dec 10"
 },
@@ -1681,7 +1681,7 @@
 "CHYIELD": "bear",
 "JPYIELD": "bear",
 "CAYIELD": "neu",
-"AUYIELD": "neu",
+"AUYIELD": "bear",
 "NZYIELD": "bear"
 },
 "d": "2026-12-11",
@@ -1689,7 +1689,7 @@
 "t": "Yields ease after the Fed week",
 "p": [
 "UK GDP MoM 0.0% (fc 0.1%)",
-"10Y: CAD +0.00% · AUD -0.59% · NZD -0.75% · USD -1.01% · EUR -1.09% · GBP -1.56% · JPY -3.68% · CHF -8.18%"
+"10Y: CAD +0.00% · NZD -0.75% · USD -1.01% · AUD -1.05% · EUR -1.09% · GBP -1.56% · JPY -3.68% · CHF -8.18%"
 ],
 "src": "247wallst / TradingView calendar, Dec 11"
 },
@@ -1997,7 +1997,7 @@
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"10Y: NZD -0.04% · JPY -0.12% · GBP -0.28% · EUR -0.32% · USD -0.41% · AUD -0.62% · CAD -1.11% · CHF -3.04%"
+"10Y: NZD -0.04% · JPY -0.12% · GBP -0.28% · EUR -0.32% · USD -0.41% · AUD -0.49% · CAD -1.11% · CHF -3.04%"
 ],
 "src": "TradingView price data, Dec 14"
 },
@@ -2153,7 +2153,7 @@
 "st": "detail",
 "t": "10-year Treasury yield slides as traders seek safety from equity sell-off",
 "p": [
-"10Y: JPY +1.14% · CAD +0.28% · EUR +0.10% · USD -0.41% · AUD -0.47% · NZD -0.49% · GBP -0.90% · CHF -2.02%"
+"10Y: JPY +1.14% · CAD +0.28% · EUR +0.10% · AUD -0.02% · USD -0.41% · NZD -0.49% · GBP -0.90% · CHF -2.02%"
 ],
 "src": "CNBC, Dec 15"
 },
@@ -2324,14 +2324,14 @@
 "CHYIELD": "neu",
 "JPYIELD": "neu",
 "CAYIELD": "neu",
-"AUYIELD": "bull",
+"AUYIELD": "neu",
 "NZYIELD": "neu"
 },
 "d": "2026-12-16",
 "st": "detail",
 "t": "Treasuries slide on data as yield curve steepens",
 "p": [
-"10Y: AUD +1.29% · USD +1.24% · CAD +0.56% · JPY +0.16% · NZD +0.06% · GBP -0.12% · EUR -0.22% · CHF -2.06%"
+"10Y: USD +1.24% · CAD +0.56% · JPY +0.16% · NZD +0.06% · AUD +0.00% · GBP -0.12% · EUR -0.22% · CHF -2.06%"
 ],
 "src": "Bloomberg, Dec 16"
 },
@@ -2428,7 +2428,7 @@
 "st": "detail",
 "t": "ECB hikes, BoE holds → yields higher",
 "p": [
-"10Y: CHF +15.89% · JPY +3.73% · CAD +2.99% · NZD +2.42% · AUD +1.99% · USD +1.82% · GBP +1.47% · EUR +1.05%"
+"10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.82% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%"
 ],
 "src": "CNBC / Reuters, Dec 17"
 },
@@ -2497,7 +2497,7 @@
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"SOL +4.7% · BTC +3.1%"
+"SOL +3.4% · BTC +1.8%"
 ],
 "src": "TradingView price data, Dec 17"
 },
@@ -2544,6 +2544,185 @@
 "t": "Natural gas −8.1%",
 "p": [],
 "src": "TradingView price data, Dec 17 (no single headline found)"
+},
+{
+"id": "dt_2026-12-18_risk0",
+"g": "Equities recover",
+"a": {
+"SP500": "bull",
+"NAS": "bull",
+"RUSSELL": "bull",
+"DAX": "bull",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bull",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "neu",
+"AMD": "bull",
+"INTC": "neu",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "bull",
+"MS": "neu",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Weak open on Micron guidance recovered, closes higher",
+"p": [
+"LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · AVGO +0.5% · ORCL +0.4% · INTC +0.4% · MS +0.2% · TSM -0.6% · MU -6.4%"
+],
+"src": "Bloomberg / Yahoo Finance, Dec 18"
+},
+{
+"id": "dt_2026-12-18_yld1",
+"g": "Fed hawkish",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "bear",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Williams: AI-driven inflation likely requires higher rates",
+"p": [
+"10Y: CHF +4.44% · JPY +0.60% · CAD +0.54% · USD -0.10% · NZD -0.21% · AUD -0.25% · GBP -0.46% · EUR -1.21%"
+],
+"src": "CNBC, Dec 18"
+},
+{
+"id": "dt_2026-12-18_met2",
+"g": "Metals lower",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "neu",
+"COPPER": "bear",
+"IRONORE": "neu"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+"p": [
+"IRONORE +0.0% · PLATINUM -0.4% · COPPER -0.6% · GOLD -1.1% · SILVER -1.2%"
+],
+"src": "Reuters, Dec 18"
+},
+{
+"id": "dt_2026-12-18_fx3",
+"g": "Dollar firm",
+"a": {
+"USD": "neu",
+"EUR": "bear",
+"GBP": "neu",
+"CHF": "bear",
+"JPY": "neu",
+"CAD": "bull",
+"AUD": "bull",
+"NZD": "bull"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Dollar on best run since 2023; yen gives back BoJ gains",
+"p": [
+"Vs basket: AUD +0.32% · NZD +0.26% · CAD +0.21% · USD +0.07% · GBP -0.08% · JPY -0.11% · CHF -0.20% · EUR -0.48%"
+],
+"src": "Reuters, Dec 18"
+},
+{
+"id": "dt_2026-12-18_en4",
+"g": "Oil holds $80",
+"a": {
+"OIL": "neu",
+"NATGAS": "bear"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Tanker attacks keep oil above $80, ~5% weekly gain",
+"p": [
+"OIL +0.0% · NATGAS -1.6%"
+],
+"src": "OilPrice, Dec 18"
+},
+{
+"id": "dt_2026-12-18_cry5",
+"g": "Crypto recovers",
+"a": {
+"BTC": "bull",
+"SOL": "bull"
+},
+"d": "2026-12-18",
+"st": "detail",
+"t": "Bitcoin below $44,000 after BoJ, recovers with equities",
+"p": [
+"SOL +3.2% · BTC +2.1%"
+],
+"src": "CryptoRank, Dec 18"
+},
+{
+"id": "dt_2026-12-18_JPY_0",
+"a": "JPY",
+"d": "2026-12-18",
+"b": "bear",
+"st": "detail",
+"t": "BoJ hikes to 1.5%, yen gains reversed",
+"p": [
+"Policy rate 1.5% (fc 1.5%, prev 1.25%)",
+"Two dissents"
+],
+"src": "Bloomberg / TradingView calendar, Dec 18"
+},
+{
+"id": "dt_2026-12-18_EUR_1",
+"a": "EUR",
+"d": "2026-12-18",
+"b": "bear",
+"st": "detail",
+"t": "EUR weakest major after Ifo forecast cut",
+"p": [
+"Ifo cuts German growth forecasts"
+],
+"src": "WSJ, Dec 18"
+},
+{
+"id": "dt_2026-12-18_MU_2",
+"a": "MU",
+"d": "2026-12-18",
+"b": "bear",
+"st": "detail",
+"t": "Micron lower on revenue guidance",
+"p": [],
+"src": "Yahoo Finance, Dec 18"
+},
+{
+"id": "dt_2026-12-18_GBP_3",
+"a": "GBP",
+"d": "2026-12-18",
+"b": "bull",
+"st": "detail",
+"t": "UK retail sales beat, February hike bets firm",
+"p": [
+"Retail sales m/m 0.3% (fc -0.2%, prev 0.6%)"
+],
+"src": "ForexLive / Newsquawk, Dec 18"
 }
 ]
 }

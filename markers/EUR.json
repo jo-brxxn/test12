@@ -619,6 +619,33 @@
     "Same driver: USD ▼ · EUR ■ · GBP ▼ · CHF ▲ · JPY ■ · CAD ▼ · AUD ▲ · NZD ■"
    ],
    "src": "Reuters, Dec 17"
+  },
+  {
+   "id": "dt_2026-12-18_EUR_1",
+   "a": "EUR",
+   "b": "bear",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "EUR weakest major after Ifo forecast cut",
+   "p": [
+    "Ifo cuts German growth forecasts"
+   ],
+   "src": "WSJ, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-18_fx3_EUR",
+   "a": "EUR",
+   "b": "bear",
+   "grp": "dt_2026-12-18_fx3",
+   "g": "Dollar firm",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "Dollar on best run since 2023; yen gives back BoJ gains",
+   "p": [
+    "Vs basket: AUD +0.32% · NZD +0.26% · CAD +0.21% · USD +0.07% · GBP -0.08% · JPY -0.11% · CHF -0.20% · EUR -0.48%",
+    "Same driver: USD ■ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ▲ · AUD ▲ · NZD ▲"
+   ],
+   "src": "Reuters, Dec 18"
   }
  ]
 }

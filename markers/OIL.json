@@ -562,6 +562,21 @@
     "Same driver: OIL ▲ · NATGAS ▼"
    ],
    "src": "OilPrice, Dec 17"
+  },
+  {
+   "id": "dt_2026-12-18_en4_OIL",
+   "a": "OIL",
+   "b": "neu",
+   "grp": "dt_2026-12-18_en4",
+   "g": "Oil holds $80",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "Tanker attacks keep oil above $80, ~5% weekly gain",
+   "p": [
+    "OIL +0.0% · NATGAS -1.6%",
+    "Same driver: OIL ■ · NATGAS ▼"
+   ],
+   "src": "OilPrice, Dec 18"
   }
  ]
 }

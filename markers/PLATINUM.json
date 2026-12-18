@@ -604,6 +604,21 @@
     "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ■"
    ],
    "src": "TradingView price data, Dec 17"
+  },
+  {
+   "id": "dt_2026-12-18_met2_PLATINUM",
+   "a": "PLATINUM",
+   "b": "neu",
+   "grp": "dt_2026-12-18_met2",
+   "g": "Metals lower",
+   "d": "2026-12-18",
+   "st": "detail",
+   "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+   "p": [
+    "IRONORE +0.0% · PLATINUM -0.4% · COPPER -0.6% · GOLD -1.1% · SILVER -1.2%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ▼ · IRONORE ■"
+   ],
+   "src": "Reuters, Dec 18"
   }
  ]
 }

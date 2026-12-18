@@ -1,1 +1,1155 @@
-[{"d": "2026-11-26", "g": [{"k": "fx", "n": "Holiday-thin FX", "t": "US closed: BoJ hike talk + Canada hike bets", "p": ["BoJ member Tamura seeks quick hikes", "All Big Six Canadian banks now see a Dec hike"], "src": "Bloomberg / Reuters, Nov 26"}, {"k": "risk", "n": "Europe higher", "t": "European stocks end higher on easing tariff fears", "src": "Reuters, Nov 26", "p": ["US closed for Thanksgiving"]}, {"k": "met", "n": "Gold drifts lower", "t": "Gold drifts lower as Fed hike fears loom", "src": "Reuters, Nov 26"}, {"k": "cry", "n": "Crypto flat", "t": "No single headline found — moved with its group", "src": "TradingView price data, Nov 26"}, {"k": "yld", "n": "Yields mixed", "t": "Thin holiday trade, no single driver", "src": "TradingView price data, Nov 26", "p": ["US closed for Thanksgiving"]}]}, {"d": "2026-11-27", "g": [{"k": "risk", "n": "AI rebound", "t": "Black Friday: battered AI stocks rebound", "src": "AP / Star-Advertiser, Nov 27"}, {"k": "met", "n": "Metals rally", "t": "China profits + stock support pledge → metals jump", "p": ["Copper best day since January"], "src": "XTB / Trading Economics, Nov 27"}, {"k": "fx", "n": "Dollar weekly gain", "t": "Dollar set for weekly gain as risk appetite returns", "src": "Reuters, Nov 27", "p": ["CAD holds weekly gain on Dec hike bets"]}, {"k": "en", "n": "Gas slides", "t": "No single headline found — moved with its group", "src": "TradingView price data, Nov 27", "p": ["Goldman lifts Dec Brent forecast to $90 (EnergyNow)"]}, {"k": "cry", "n": "Crypto mixed", "t": "No single headline found — moved with its group", "src": "TradingView price data, Nov 27"}, {"k": "yld", "n": "US yields up", "t": "Short session, US yields higher", "src": "TradingView price data, Nov 27"}], "s": [{"a": "EUR", "b": "bear", "t": "French CPI cools → euro-area inflation seen weaker", "p": ["France CPI YoY 2.9% (fc 3.2%, prev 3.4%)"], "src": "Bloomberg / TradingView calendar, Nov 27"}]}, {"d": "2026-11-30", "g": [{"k": "fx", "n": "Hike bets: USD + JPY", "t": "Ueda signals Dec BoJ hike; Fed hike bets lift USD", "p": ["Ueda (Nagoya): strong chance of a December hike"], "src": "Reuters / Bank of Japan / ForexLive, Nov 30"}, {"k": "risk", "n": "AI stocks lead", "t": "AI stocks lift Nasdaq as yields rise", "p": ["Alphabet best day since July (Jefferies Buy)"], "src": "ForexLive / Trefis, Nov 30"}, {"k": "met", "n": "Metals monthly drop", "t": "Gold heads for third monthly drop on higher dollar and hike bets", "src": "Reuters, Nov 30"}, {"k": "en", "n": "Energy lower", "t": "Iraq threatens to quit OPEC after quota dispute", "src": "OilPrice, Nov 30"}, {"k": "cry", "n": "Bitcoin worst month", "t": "Bitcoin ends its worst month in four years", "src": "Marketplace, Nov 30"}, {"k": "yld", "n": "JGB yields up", "t": "Dollar and yields rise as AI stocks lift Nasdaq", "src": "ForexLive, Nov 30"}], "s": [{"a": "CAD", "b": "bull", "t": "Q3 GDP beats → hike case firms", "p": ["GDP annualized 2.2% (fc 1.5%, prev 4.1%)"], "src": "Statistics Canada / Reuters, Nov 30"}]}, {"d": "2026-12-01", "g": [{"k": "fx", "n": "Risk-on, havens down", "t": "Equities + oil up → CHF and JPY lag", "p": ["Oil +4.5% on vessel attacks near Hormuz"], "src": "FXStreet / iux24 / Bloomberg, Dec 1"}, {"k": "risk", "n": "Chip rally", "t": "AMD, Intel, Palantir lead tech higher", "p": ["Palantir: two Buy initiations"], "src": "InsiderFinance / Trefis, Dec 1"}, {"k": "yld", "n": "Global yields up", "t": "Dec Fed + ECB hike bets → yields higher", "p": ["US ISM mfg 55.4 (fc 55, prev 55.5)", "JOLTS 7.74M (fc 7.45M)"], "src": "Trading Economics / TradingView calendar, Dec 1"}, {"k": "met", "n": "Gold soft, base metals up", "t": "Gold declines as firm dollar weighs; US jobs data in focus", "src": "Reuters, Dec 1"}, {"k": "en", "n": "Oil jumps", "t": "US crude inventories dip", "src": "OilPrice, Dec 1"}, {"k": "cry", "n": "Crypto flat", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 1"}], "s": [{"a": "EUR", "b": "neu", "t": "Flash CPI eases, ECB hike still expected", "p": ["Euro-area CPI YoY 3.7% (fc 3.9%, prev 4.0%)"], "src": "Bloomberg / CNBC, Dec 1"}, {"a": "OIL", "b": "bull", "t": "Attacks on vessels near Hormuz → oil rebounds", "src": "FXStreet / iux24, Dec 1"}]}, {"d": "2026-12-02", "g": [{"k": "met", "n": "Soft US jobs → metals", "t": "ADP +76k → gold and silver rebound", "src": "Bloomberg / Kitco, Dec 2"}, {"k": "fx", "n": "Commodity FX bid", "t": "Oil + metals up → CAD, AUD, NZD firm", "p": ["ECB's Lane backs a Dec hike"], "src": "Reuters / FXStreet, Dec 2"}, {"k": "risk", "n": "Tech lags", "t": "Tech stocks lag as traders weigh AI trade and Fed path", "src": "Reuters, Dec 2", "p": ["Dow up a seventh day, Nasdaq slips"]}, {"k": "en", "n": "Oil up", "t": "Brent tops $96 as Iran reports two more tanker mine strikes", "src": "OilPrice, Dec 2"}, {"k": "cry", "n": "Crypto lower", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 2"}, {"k": "yld", "n": "Yields higher", "t": "Rising yields put Wall Street’s recovery to the test", "src": "ForexLive, Dec 2"}], "s": [{"a": "AUD", "b": "bear", "t": "Q3 GDP misses → growth at 1-year low", "p": ["GDP QoQ 0.3% (fc 0.5%, prev 0.5%)"], "src": "CNBC / TradingView calendar, Dec 2"}, {"a": "NVDA", "b": "bear", "t": "Chip stocks slip after the rally", "src": "TradingView price data, Dec 2 (no single headline in the feed)"}]}, {"d": "2026-12-03", "g": [{"k": "cry", "n": "Crypto crash", "t": "NSA quantum advisory + liquidations → crypto slump", "src": "Cryptoticker / Babypips, Dec 3"}, {"k": "met", "n": "Metals extend", "t": "Soft labor data → precious metals rally on", "src": "Kitco, Dec 3"}, {"k": "fx", "n": "USD haven bid", "t": "Fed hike bets + safe-haven flows lift USD", "p": ["US ISM services 55.8 (fc 54.5)"], "src": "Reuters / TradingView calendar, Dec 3"}, {"k": "risk", "n": "Chips rebound", "t": "US stocks rebound, chips lead", "src": "ForexLive, Dec 3", "p": ["Bitcoin breaks November low"]}, {"k": "en", "n": "Oil lower", "t": "Oil edges lower despite Middle East supply risks", "src": "OilPrice, Dec 3"}, {"k": "yld", "n": "Yields mixed", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 3"}], "s": [{"a": "OIL", "b": "bear", "t": "Oil gives back the Hormuz premium", "src": "TradingView price data, Dec 3 (no single headline in the feed)"}]}, {"d": "2026-12-04", "g": [{"k": "risk", "n": "AI sell-off", "t": "Payrolls −6k + Nvidia 10-Q delay → AI sell-off", "src": "Forbes / Semafor via Yahoo Finance, Dec 4"}, {"k": "yld", "n": "Yields fall on payrolls", "t": "Payrolls −6k → yields drop", "p": ["NFP −6K (fc 90K, prev 144K)", "Unemployment 4.0% (fc 4.1%)"], "src": "Reuters via Kitco / TradingView calendar, Dec 4"}, {"k": "cry", "n": "Crypto crash", "t": "Liquidations deepen the crypto slide", "src": "Cryptoticker / Babypips, Dec 4"}, {"k": "fx", "n": "Payrolls miss", "t": "US payrolls unexpectedly decline", "src": "Kitco, Dec 4", "p": ["CAD weekly gain as jobs data supports hike bets (Reuters)"]}, {"k": "met", "n": "Gold weekly gain", "t": "Gold heads for second weekly gain as weak US jobs data eases rate worries", "src": "Reuters, Dec 4"}, {"k": "en", "n": "Oil tumbles", "t": "Oil tumbles as demand fears overshadow Hormuz risks", "src": "OilPrice, Dec 4"}], "s": [{"a": "CAD", "b": "bull", "t": "Jobless rate drops → Dec hike near certain", "p": ["Unemployment 6.4% (fc 6.6%, prev 6.7%)"], "src": "Bloomberg / Reuters, Dec 4"}, {"a": "AUD", "b": "bear", "t": "Tech rout hits the risk currency", "src": "TradingView price data / Forbes, Dec 4"}, {"a": "GOLD", "b": "bull", "t": "Weak payrolls → gold extends rebound", "src": "Kitco, Dec 4"}]}, {"d": "2026-12-07", "g": [{"k": "risk", "n": "Tech slips", "t": "Tesla −10% drags; S&P 500 −1%", "src": "Motley Fool / Trefis, Dec 7"}, {"k": "met", "n": "Metals retreat", "t": "Gold off 2-week high before the Fed", "src": "Reuters, Dec 7"}, {"k": "fx", "n": "Dollar eases pre-Fed", "t": "Dollar eases before likely Fed rate hike this week", "src": "Reuters, Dec 7", "p": ["Sterling steadies, markets focus on Fed"]}, {"k": "en", "n": "Energy lower", "t": "Tanker attacks beyond Hormuz, yet oil ends lower", "src": "OilPrice / TradingView price data, Dec 7"}, {"k": "cry", "n": "Bitcoin near 3-year low", "t": "Bitcoin hovers at lowest in almost 3 years, hurt by AI threat to encryption", "src": "Reuters, Dec 7"}, {"k": "yld", "n": "Yields ease pre-Fed", "t": "US yields and dollar ease ahead of Fed", "src": "Reuters, Dec 7"}], "s": [{"a": "TSLA", "b": "bear", "t": "SpaceX merger talks end → biggest drop since July", "p": ["Close −10.4% (8-K filing)", "No agreement on valuation"], "src": "Motley Fool / Gotrade / Trefis, Dec 7"}, {"a": "USD", "b": "bear", "t": "NY Fed: 1-year inflation expectations slide", "p": ["1-year 3.5% (prev 3.9%)"], "src": "ForexLive / Reuters, Dec 7"}, {"a": "EUR", "b": "bull", "t": "ECB hawks keep hike talk alive", "src": "Bloomberg, Dec 7"}, {"a": "NZD", "b": "bull", "t": "NZD bounces with lower US expectations", "src": "TradingView price data, Dec 7 (no single headline in the feed)"}]}, {"d": "2026-12-08", "g": [{"k": "yld", "n": "Yields drift lower", "t": "Pre-Fed positioning; RBA holds", "src": "WSJ / Reuters, Dec 8"}, {"k": "fx", "n": "Dollar near 21-month high", "t": "Dollar holds near 21-month peak as markets brace for Fed hike", "src": "Reuters, Dec 8"}, {"k": "risk", "n": "Stocks up with tech", "t": "Stocks rise along with tech shares before Fed decision", "src": "Reuters, Dec 8", "p": ["Morgan Stanley’s Wilson: new bull market began"]}, {"k": "met", "n": "Gold edges down", "t": "Gold edges down as traders brace for Fed decision", "src": "Reuters, Dec 8"}, {"k": "en", "n": "Energy up", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 8", "p": ["Brent broke below $90 earlier (OilPrice)"]}, {"k": "cry", "n": "Crypto flat", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 8"}], "s": [{"a": "AUD", "b": "neu", "t": "RBA holds at 4.85%, stays vigilant", "p": ["Cash rate 4.85% (fc 4.85%)"], "src": "WSJ / TradingView calendar, Dec 8"}, {"a": "MSFT", "b": "bull", "t": "Microsoft rebounds +3.9%", "src": "TradingView price data, Dec 8 (no single headline in the feed)"}, {"a": "CHF", "b": "bear", "t": "Franc weakest of the majors before SNB", "src": "TradingView price data, Dec 8"}]}, {"d": "2026-12-09", "g": [{"k": "fx", "n": "Fed hike, read dovish", "t": "Fed hikes to 4.25%, USD and yields fall", "p": ["Dot plot signals more hikes", "US 10Y −1.80%"], "src": "Bloomberg / WSJ, Dec 9"}, {"k": "met", "n": "Metals pop", "t": "Lower US yields → metals jump into the Fed", "src": "Kitco / Trading Economics, Dec 9"}, {"k": "cry", "n": "Crypto bounce", "t": "Crypto rebounds with lower yields", "src": "TradingView price data, Dec 9"}, {"k": "risk", "n": "Stocks recover late", "t": "US stocks end flat, recover late after Fed hike", "src": "Reuters, Dec 9", "p": ["Nvidia up after hours"]}, {"k": "en", "n": "Gas up, oil flat", "t": "Morgan Stanley cuts oil forecast as 2027 glut looms", "src": "OilPrice, Dec 9"}, {"k": "yld", "n": "Yields fall on Fed", "t": "Fed hikes, yields fall on Warsh’s dovish remarks", "src": "Reuters, Dec 9"}], "s": [{"a": "CAD", "b": "bear", "t": "BoC hikes to 2.75% as priced → sell the fact", "p": ["Rate 2.75% (fc 2.75%, prev 2.5%)"], "src": "FXStreet / TradingView calendar, Dec 9"}, {"a": "MSFT", "b": "bear", "t": "Microsoft −4.1%", "src": "TradingView price data, Dec 9 (no single headline in the feed)"}]}, {"d": "2026-12-10", "g": [{"k": "fx", "n": "USD surge", "t": "Fed signals more hikes + sticky core CPI → USD jumps", "p": ["Core CPI YoY 2.9% (fc 2.9%, prev 2.6%)"], "src": "Reuters / Yahoo Finance, Dec 10"}, {"k": "met", "n": "Metals crash", "t": "Gold −4%, silver −8% on Fed fears + equity sell-off", "src": "Kitco PM Report, Dec 10"}, {"k": "risk", "n": "Equity sell-off", "t": "Hawkish Fed → broad equity sell-off", "src": "Kitco / Reuters, Dec 10"}, {"k": "cry", "n": "Crypto slides", "t": "Crypto falls with equities", "src": "TradingView price data / Yahoo Finance, Dec 10"}, {"k": "en", "n": "Gas spikes", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 10", "p": ["2027 oil glut forecasts pile up (OilPrice)"]}, {"k": "yld", "n": "Yields lower", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 10"}], "s": [{"a": "AVGO", "b": "bull", "t": "Q4 beat + guide $38.7B → stock holds up", "p": ["Revenue $35.4B (+97% YoY)", "AI chip revenue +245%"], "src": "SiliconANGLE / Stocktwits / StockAnalysis, Dec 9–10"}, {"a": "NATGAS", "b": "bull", "t": "Natural gas +8.9%", "src": "TradingView price data, Dec 10 (no single headline in the feed)"}]}, {"d": "2026-12-11", "g": [{"k": "yld", "n": "Yields ease", "t": "Yields ease after the Fed week", "p": ["UK GDP MoM 0.0% (fc 0.1%)"], "src": "247wallst / TradingView calendar, Dec 11"}, {"k": "en", "n": "Oil slump", "t": "Oil −5% as 2027 surplus forecasts mount", "src": "Bloomberg (Morgan Stanley Brent cut), Dec 9–11"}, {"k": "fx", "n": "Dollar eases, weekly gain", "t": "Dollar heads for eighth weekly gain versus euro", "src": "Reuters, Dec 11", "p": ["RBNZ’s Williams: weak kiwi likely to lift inflation"]}, {"k": "risk", "n": "Broadcom leads chips", "t": "Chips lead, no single headline found", "src": "TradingView price data, Dec 11"}, {"k": "met", "n": "Gold rebounds", "t": "Gold rebounds as dollar and Treasury yields retreat", "src": "Reuters, Dec 11"}, {"k": "cry", "n": "Crypto flat", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 11"}], "s": [{"a": "USD", "b": "bear", "t": "USD gives back part of the Fed jump", "p": ["Goolsbee, Waller, Cook: more hikes ahead"], "src": "CNBC / Reuters, Dec 11"}, {"a": "GOLD", "b": "bull", "t": "Gold rebounds as dollar and yields ease", "src": "247wallst / Ventura, Dec 11"}, {"a": "NIKKEI", "b": "bear", "t": "Nikkei −3.8%", "src": "TradingView price data, Dec 11 (no single headline in the feed)"}, {"a": "AVGO", "b": "bull", "t": "Second day after results: +8.8%", "src": "TradingView price data, Dec 11 (no single headline in the feed)"}, {"a": "META", "b": "bull", "t": "Meta +5.6%", "src": "TradingView price data, Dec 11 (no single headline in the feed)"}, {"a": "JPY", "b": "neu", "t": "BoJ seen ready for more after Dec", "src": "Bloomberg, Dec 11"}]}, {"d": "2026-12-14", "g": [{"k": "fx", "n": "USD bid before CB week", "t": "Musalem wants 'a few' more hikes → USD up", "p": ["Jan hike ~85% priced"], "src": "Bloomberg / Trading Economics, Dec 14"}, {"k": "met", "n": "Metals extend losses", "t": "Strong USD + hike bets weigh on metals", "src": "Proactive Investors, Dec 14"}, {"k": "risk", "n": "Growth worries", "t": "Goldman cuts 2027 US growth → equities slip", "src": "Bloomberg, Dec 14"}, {"k": "en", "n": "Oil up", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 14", "p": ["OECD oil stocks keep draining (OilPrice)"]}, {"k": "cry", "n": "Bitcoin slides", "t": "Bitcoin on the verge of bigger losses", "src": "Reuters, Dec 14"}, {"k": "yld", "n": "Yields lower", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 14"}], "s": [{"a": "CAD", "b": "neu", "t": "CPI cools to 2.4% → pause odds rise", "p": ["CPI YoY 2.4% (fc 2.6%, prev 3.1%)"], "src": "WSJ / CNBC, Dec 14"}, {"a": "TSLA", "b": "bull", "t": "Tesla +3.8% rebound", "src": "TradingView price data, Dec 14 (no single headline in the feed)"}]}, {"d": "2026-12-15", "g": [{"k": "risk", "n": "Tech-driven sell-off", "t": "Banks cut S&P targets; BoC flags tech-sell-off risk", "p": ["JPMorgan, Jefferies cut 2027 S&P targets"], "src": "MarketWatch / Bloomberg, Dec 15"}, {"k": "met", "n": "Bargain hunting", "t": "Gold up on bargain hunting", "src": "Reuters, Dec 15"}, {"k": "fx", "n": "Dollar near 1-year high", "t": "Dollar hovers around one-year high ahead of central bank meetings", "src": "Reuters, Dec 15", "p": ["Dow and Nasdaq erase 2026 gains (ForexLive)"]}, {"k": "en", "n": "Energy lower", "t": "Mild weather and US LNG send European gas prices tumbling", "src": "OilPrice, Dec 15"}, {"k": "cry", "n": "Crypto lower", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 15"}, {"k": "yld", "n": "Safety bid", "t": "10-year Treasury yield slides as traders seek safety from equity sell-off", "src": "CNBC, Dec 15"}], "s": [{"a": "JPY", "b": "neu", "t": "BoJ set to hike to 31-year high", "src": "Reuters, Dec 15"}, {"a": "USD", "b": "neu", "t": "Williams: more hikes; PPI hotter than fc", "p": ["PPI MoM −0.1% (fc −0.2%)"], "src": "Bloomberg / Yahoo Finance, Dec 15"}, {"a": "ORCL", "b": "bull", "t": "Oracle +9.4%", "src": "TradingView price data, Dec 15 (no single headline found)"}, {"a": "GBP", "b": "neu", "t": "Unemployment rises to 4.7%", "p": ["Unemployment 4.7% (fc 4.6%)"], "src": "TradingView calendar, Dec 15"}]}, {"d": "2026-12-16", "g": [{"k": "fx", "n": "USD bid on data", "t": "Treasuries slide, USD up; NZD hit by GDP miss", "p": ["US retail sales MoM 0.0% (fc 0.0%)"], "src": "Bloomberg / ForexLive, Dec 16"}, {"k": "risk", "n": "AI rebound", "t": "AI and chip stocks rebound", "src": "TradingView price data, Dec 16 (no single headline found)"}, {"k": "met", "n": "Gold two-week low", "t": "Gold dips to two-week low as dollar and yields rise", "src": "Reuters, Dec 16", "p": ["Iron ore at four-year low (OilPrice)"]}, {"k": "en", "n": "Oil jumps", "t": "Oil jumps as drones hit tankers off Iraq for a second day", "src": "OilPrice, Dec 16"}, {"k": "cry", "n": "Crypto lower", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 16"}, {"k": "yld", "n": "Yields rise", "t": "Treasuries slide on data as yield curve steepens", "src": "Bloomberg, Dec 16"}], "s": [{"a": "NZD", "b": "bear", "t": "Q3 GDP 0.3%, half the RBNZ estimate", "p": ["Q2 revised to 0.0%"], "src": "ForexLive, Dec 16"}, {"a": "GBP", "b": "neu", "t": "UK CPI holds at 3.6% before BoE", "p": ["CPI YoY 3.6% (fc 3.7%, prev 3.6%)"], "src": "Bloomberg / Reuters, Dec 16"}, {"a": "CRWV", "b": "bull", "t": "CoreWeave +13.4%", "src": "TradingView price data, Dec 16 (no single headline found)"}]}, {"d": "2026-12-17", "g": [{"k": "risk", "n": "Broad risk-on", "t": "Equities surge; no single trigger found", "src": "TradingView price data, Dec 17"}, {"k": "yld", "n": "Global yields up", "t": "ECB hikes, BoE holds → yields higher", "src": "CNBC / Reuters, Dec 17"}, {"k": "met", "n": "Metals up", "t": "Metals rise with risk appetite and a softer USD", "src": "TradingView price data, Dec 17"}, {"k": "fx", "n": "Dollar retreats", "t": "Dollar retreats, pound falls after BoE hold", "src": "Reuters, Dec 17"}, {"k": "en", "n": "Oil up, gas down", "t": "Oil rises as tanker attacks overshadow glut fears", "src": "OilPrice, Dec 17"}, {"k": "cry", "n": "Crypto bounce", "t": "No single headline found — moved with its group", "src": "TradingView price data, Dec 17"}], "s": [{"a": "EUR", "b": "bull", "t": "ECB hikes to 2.75% deposit rate", "p": ["Deposit rate 2.75% (fc 2.75%, prev 2.5%)"], "src": "CNBC / TradingView calendar, Dec 17"}, {"a": "GBP", "b": "bear", "t": "BoE surprise hold at 4.0%", "p": ["Bank Rate 4.0% (fc 4.25%)"], "src": "CNBC / TradingView calendar, Dec 17"}, {"a": "USD", "b": "bear", "t": "USD weakest major as risk appetite returns", "src": "TradingView price data, Dec 17"}, {"a": "NATGAS", "b": "bear", "t": "Natural gas −8.1%", "src": "TradingView price data, Dec 17 (no single headline found)"}]}]
+[
+ {
+  "d": "2026-11-26",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Holiday-thin FX",
+    "t": "US closed: BoJ hike talk + Canada hike bets",
+    "p": [
+     "BoJ member Tamura seeks quick hikes",
+     "All Big Six Canadian banks now see a Dec hike"
+    ],
+    "src": "Bloomberg / Reuters, Nov 26"
+   },
+   {
+    "k": "risk",
+    "n": "Europe higher",
+    "t": "European stocks end higher on easing tariff fears",
+    "src": "Reuters, Nov 26",
+    "p": [
+     "US closed for Thanksgiving"
+    ]
+   },
+   {
+    "k": "met",
+    "n": "Gold drifts lower",
+    "t": "Gold drifts lower as Fed hike fears loom",
+    "src": "Reuters, Nov 26"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto flat",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Nov 26"
+   },
+   {
+    "k": "yld",
+    "n": "Yields mixed",
+    "t": "Thin holiday trade, no single driver",
+    "src": "TradingView price data, Nov 26",
+    "p": [
+     "US closed for Thanksgiving"
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-11-27",
+  "g": [
+   {
+    "k": "risk",
+    "n": "AI rebound",
+    "t": "Black Friday: battered AI stocks rebound",
+    "src": "AP / Star-Advertiser, Nov 27"
+   },
+   {
+    "k": "met",
+    "n": "Metals rally",
+    "t": "China profits + stock support pledge → metals jump",
+    "p": [
+     "Copper best day since January"
+    ],
+    "src": "XTB / Trading Economics, Nov 27"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar weekly gain",
+    "t": "Dollar set for weekly gain as risk appetite returns",
+    "src": "Reuters, Nov 27",
+    "p": [
+     "CAD holds weekly gain on Dec hike bets"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Gas slides",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Nov 27",
+    "p": [
+     "Goldman lifts Dec Brent forecast to $90 (EnergyNow)"
+    ]
+   },
+   {
+    "k": "cry",
+    "n": "Crypto mixed",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Nov 27"
+   },
+   {
+    "k": "yld",
+    "n": "US yields up",
+    "t": "Short session, US yields higher",
+    "src": "TradingView price data, Nov 27"
+   }
+  ],
+  "s": [
+   {
+    "a": "EUR",
+    "b": "bear",
+    "t": "French CPI cools → euro-area inflation seen weaker",
+    "p": [
+     "France CPI YoY 2.9% (fc 3.2%, prev 3.4%)"
+    ],
+    "src": "Bloomberg / TradingView calendar, Nov 27"
+   }
+  ]
+ },
+ {
+  "d": "2026-11-30",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Hike bets: USD + JPY",
+    "t": "Ueda signals Dec BoJ hike; Fed hike bets lift USD",
+    "p": [
+     "Ueda (Nagoya): strong chance of a December hike"
+    ],
+    "src": "Reuters / Bank of Japan / ForexLive, Nov 30"
+   },
+   {
+    "k": "risk",
+    "n": "AI stocks lead",
+    "t": "AI stocks lift Nasdaq as yields rise",
+    "p": [
+     "Alphabet best day since July (Jefferies Buy)"
+    ],
+    "src": "ForexLive / Trefis, Nov 30"
+   },
+   {
+    "k": "met",
+    "n": "Metals monthly drop",
+    "t": "Gold heads for third monthly drop on higher dollar and hike bets",
+    "src": "Reuters, Nov 30"
+   },
+   {
+    "k": "en",
+    "n": "Energy lower",
+    "t": "Iraq threatens to quit OPEC after quota dispute",
+    "src": "OilPrice, Nov 30"
+   },
+   {
+    "k": "cry",
+    "n": "Bitcoin worst month",
+    "t": "Bitcoin ends its worst month in four years",
+    "src": "Marketplace, Nov 30"
+   },
+   {
+    "k": "yld",
+    "n": "JGB yields up",
+    "t": "Dollar and yields rise as AI stocks lift Nasdaq",
+    "src": "ForexLive, Nov 30"
+   }
+  ],
+  "s": [
+   {
+    "a": "CAD",
+    "b": "bull",
+    "t": "Q3 GDP beats → hike case firms",
+    "p": [
+     "GDP annualized 2.2% (fc 1.5%, prev 4.1%)"
+    ],
+    "src": "Statistics Canada / Reuters, Nov 30"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-01",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Risk-on, havens down",
+    "t": "Equities + oil up → CHF and JPY lag",
+    "p": [
+     "Oil +4.5% on vessel attacks near Hormuz"
+    ],
+    "src": "FXStreet / iux24 / Bloomberg, Dec 1"
+   },
+   {
+    "k": "risk",
+    "n": "Chip rally",
+    "t": "AMD, Intel, Palantir lead tech higher",
+    "p": [
+     "Palantir: two Buy initiations"
+    ],
+    "src": "InsiderFinance / Trefis, Dec 1"
+   },
+   {
+    "k": "yld",
+    "n": "Global yields up",
+    "t": "Dec Fed + ECB hike bets → yields higher",
+    "p": [
+     "US ISM mfg 55.4 (fc 55, prev 55.5)",
+     "JOLTS 7.74M (fc 7.45M)"
+    ],
+    "src": "Trading Economics / TradingView calendar, Dec 1"
+   },
+   {
+    "k": "met",
+    "n": "Gold soft, base metals up",
+    "t": "Gold declines as firm dollar weighs; US jobs data in focus",
+    "src": "Reuters, Dec 1"
+   },
+   {
+    "k": "en",
+    "n": "Oil jumps",
+    "t": "US crude inventories dip",
+    "src": "OilPrice, Dec 1"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto flat",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 1"
+   }
+  ],
+  "s": [
+   {
+    "a": "EUR",
+    "b": "neu",
+    "t": "Flash CPI eases, ECB hike still expected",
+    "p": [
+     "Euro-area CPI YoY 3.7% (fc 3.9%, prev 4.0%)"
+    ],
+    "src": "Bloomberg / CNBC, Dec 1"
+   },
+   {
+    "a": "OIL",
+    "b": "bull",
+    "t": "Attacks on vessels near Hormuz → oil rebounds",
+    "src": "FXStreet / iux24, Dec 1"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-02",
+  "g": [
+   {
+    "k": "met",
+    "n": "Soft US jobs → metals",
+    "t": "ADP +76k → gold and silver rebound",
+    "src": "Bloomberg / Kitco, Dec 2"
+   },
+   {
+    "k": "fx",
+    "n": "Commodity FX bid",
+    "t": "Oil + metals up → CAD, AUD, NZD firm",
+    "p": [
+     "ECB's Lane backs a Dec hike"
+    ],
+    "src": "Reuters / FXStreet, Dec 2"
+   },
+   {
+    "k": "risk",
+    "n": "Tech lags",
+    "t": "Tech stocks lag as traders weigh AI trade and Fed path",
+    "src": "Reuters, Dec 2",
+    "p": [
+     "Dow up a seventh day, Nasdaq slips"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Oil up",
+    "t": "Brent tops $96 as Iran reports two more tanker mine strikes",
+    "src": "OilPrice, Dec 2"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 2"
+   },
+   {
+    "k": "yld",
+    "n": "Yields higher",
+    "t": "Rising yields put Wall Street’s recovery to the test",
+    "src": "ForexLive, Dec 2"
+   }
+  ],
+  "s": [
+   {
+    "a": "AUD",
+    "b": "bear",
+    "t": "Q3 GDP misses → growth at 1-year low",
+    "p": [
+     "GDP QoQ 0.3% (fc 0.5%, prev 0.5%)"
+    ],
+    "src": "CNBC / TradingView calendar, Dec 2"
+   },
+   {
+    "a": "NVDA",
+    "b": "bear",
+    "t": "Chip stocks slip after the rally",
+    "src": "TradingView price data, Dec 2 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-03",
+  "g": [
+   {
+    "k": "cry",
+    "n": "Crypto crash",
+    "t": "NSA quantum advisory + liquidations → crypto slump",
+    "src": "Cryptoticker / Babypips, Dec 3"
+   },
+   {
+    "k": "met",
+    "n": "Metals extend",
+    "t": "Soft labor data → precious metals rally on",
+    "src": "Kitco, Dec 3"
+   },
+   {
+    "k": "fx",
+    "n": "USD haven bid",
+    "t": "Fed hike bets + safe-haven flows lift USD",
+    "p": [
+     "US ISM services 55.8 (fc 54.5)"
+    ],
+    "src": "Reuters / TradingView calendar, Dec 3"
+   },
+   {
+    "k": "risk",
+    "n": "Chips rebound",
+    "t": "US stocks rebound, chips lead",
+    "src": "ForexLive, Dec 3",
+    "p": [
+     "Bitcoin breaks November low"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Oil lower",
+    "t": "Oil edges lower despite Middle East supply risks",
+    "src": "OilPrice, Dec 3"
+   },
+   {
+    "k": "yld",
+    "n": "Yields mixed",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 3"
+   }
+  ],
+  "s": [
+   {
+    "a": "OIL",
+    "b": "bear",
+    "t": "Oil gives back the Hormuz premium",
+    "src": "TradingView price data, Dec 3 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-04",
+  "g": [
+   {
+    "k": "risk",
+    "n": "AI sell-off",
+    "t": "Payrolls −6k + Nvidia 10-Q delay → AI sell-off",
+    "src": "Forbes / Semafor via Yahoo Finance, Dec 4"
+   },
+   {
+    "k": "yld",
+    "n": "Yields fall on payrolls",
+    "t": "Payrolls −6k → yields drop",
+    "p": [
+     "NFP −6K (fc 90K, prev 144K)",
+     "Unemployment 4.0% (fc 4.1%)"
+    ],
+    "src": "Reuters via Kitco / TradingView calendar, Dec 4"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto crash",
+    "t": "Liquidations deepen the crypto slide",
+    "src": "Cryptoticker / Babypips, Dec 4"
+   },
+   {
+    "k": "fx",
+    "n": "Payrolls miss",
+    "t": "US payrolls unexpectedly decline",
+    "src": "Kitco, Dec 4",
+    "p": [
+     "CAD weekly gain as jobs data supports hike bets (Reuters)"
+    ]
+   },
+   {
+    "k": "met",
+    "n": "Gold weekly gain",
+    "t": "Gold heads for second weekly gain as weak US jobs data eases rate worries",
+    "src": "Reuters, Dec 4"
+   },
+   {
+    "k": "en",
+    "n": "Oil tumbles",
+    "t": "Oil tumbles as demand fears overshadow Hormuz risks",
+    "src": "OilPrice, Dec 4"
+   }
+  ],
+  "s": [
+   {
+    "a": "CAD",
+    "b": "bull",
+    "t": "Jobless rate drops → Dec hike near certain",
+    "p": [
+     "Unemployment 6.4% (fc 6.6%, prev 6.7%)"
+    ],
+    "src": "Bloomberg / Reuters, Dec 4"
+   },
+   {
+    "a": "AUD",
+    "b": "bear",
+    "t": "Tech rout hits the risk currency",
+    "src": "TradingView price data / Forbes, Dec 4"
+   },
+   {
+    "a": "GOLD",
+    "b": "bull",
+    "t": "Weak payrolls → gold extends rebound",
+    "src": "Kitco, Dec 4"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-07",
+  "g": [
+   {
+    "k": "risk",
+    "n": "Tech slips",
+    "t": "Tesla −10% drags; S&P 500 −1%",
+    "src": "Motley Fool / Trefis, Dec 7"
+   },
+   {
+    "k": "met",
+    "n": "Metals retreat",
+    "t": "Gold off 2-week high before the Fed",
+    "src": "Reuters, Dec 7"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar eases pre-Fed",
+    "t": "Dollar eases before likely Fed rate hike this week",
+    "src": "Reuters, Dec 7",
+    "p": [
+     "Sterling steadies, markets focus on Fed"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Energy lower",
+    "t": "Tanker attacks beyond Hormuz, yet oil ends lower",
+    "src": "OilPrice / TradingView price data, Dec 7"
+   },
+   {
+    "k": "cry",
+    "n": "Bitcoin near 3-year low",
+    "t": "Bitcoin hovers at lowest in almost 3 years, hurt by AI threat to encryption",
+    "src": "Reuters, Dec 7"
+   },
+   {
+    "k": "yld",
+    "n": "Yields ease pre-Fed",
+    "t": "US yields and dollar ease ahead of Fed",
+    "src": "Reuters, Dec 7"
+   }
+  ],
+  "s": [
+   {
+    "a": "TSLA",
+    "b": "bear",
+    "t": "SpaceX merger talks end → biggest drop since July",
+    "p": [
+     "Close −10.4% (8-K filing)",
+     "No agreement on valuation"
+    ],
+    "src": "Motley Fool / Gotrade / Trefis, Dec 7"
+   },
+   {
+    "a": "USD",
+    "b": "bear",
+    "t": "NY Fed: 1-year inflation expectations slide",
+    "p": [
+     "1-year 3.5% (prev 3.9%)"
+    ],
+    "src": "ForexLive / Reuters, Dec 7"
+   },
+   {
+    "a": "EUR",
+    "b": "bull",
+    "t": "ECB hawks keep hike talk alive",
+    "src": "Bloomberg, Dec 7"
+   },
+   {
+    "a": "NZD",
+    "b": "bull",
+    "t": "NZD bounces with lower US expectations",
+    "src": "TradingView price data, Dec 7 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-08",
+  "g": [
+   {
+    "k": "yld",
+    "n": "Yields drift lower",
+    "t": "Pre-Fed positioning; RBA holds",
+    "src": "WSJ / Reuters, Dec 8"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar near 21-month high",
+    "t": "Dollar holds near 21-month peak as markets brace for Fed hike",
+    "src": "Reuters, Dec 8"
+   },
+   {
+    "k": "risk",
+    "n": "Stocks up with tech",
+    "t": "Stocks rise along with tech shares before Fed decision",
+    "src": "Reuters, Dec 8",
+    "p": [
+     "Morgan Stanley’s Wilson: new bull market began"
+    ]
+   },
+   {
+    "k": "met",
+    "n": "Gold edges down",
+    "t": "Gold edges down as traders brace for Fed decision",
+    "src": "Reuters, Dec 8"
+   },
+   {
+    "k": "en",
+    "n": "Energy up",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 8",
+    "p": [
+     "Brent broke below $90 earlier (OilPrice)"
+    ]
+   },
+   {
+    "k": "cry",
+    "n": "Crypto flat",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 8"
+   }
+  ],
+  "s": [
+   {
+    "a": "AUD",
+    "b": "neu",
+    "t": "RBA holds at 4.85%, stays vigilant",
+    "p": [
+     "Cash rate 4.85% (fc 4.85%)"
+    ],
+    "src": "WSJ / TradingView calendar, Dec 8"
+   },
+   {
+    "a": "MSFT",
+    "b": "bull",
+    "t": "Microsoft rebounds +3.9%",
+    "src": "TradingView price data, Dec 8 (no single headline in the feed)"
+   },
+   {
+    "a": "CHF",
+    "b": "bear",
+    "t": "Franc weakest of the majors before SNB",
+    "src": "TradingView price data, Dec 8"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-09",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Fed hike, read dovish",
+    "t": "Fed hikes to 4.25%, USD and yields fall",
+    "p": [
+     "Dot plot signals more hikes",
+     "US 10Y −1.80%"
+    ],
+    "src": "Bloomberg / WSJ, Dec 9"
+   },
+   {
+    "k": "met",
+    "n": "Metals pop",
+    "t": "Lower US yields → metals jump into the Fed",
+    "src": "Kitco / Trading Economics, Dec 9"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto bounce",
+    "t": "Crypto rebounds with lower yields",
+    "src": "TradingView price data, Dec 9"
+   },
+   {
+    "k": "risk",
+    "n": "Stocks recover late",
+    "t": "US stocks end flat, recover late after Fed hike",
+    "src": "Reuters, Dec 9",
+    "p": [
+     "Nvidia up after hours"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Gas up, oil flat",
+    "t": "Morgan Stanley cuts oil forecast as 2027 glut looms",
+    "src": "OilPrice, Dec 9"
+   },
+   {
+    "k": "yld",
+    "n": "Yields fall on Fed",
+    "t": "Fed hikes, yields fall on Warsh’s dovish remarks",
+    "src": "Reuters, Dec 9"
+   }
+  ],
+  "s": [
+   {
+    "a": "CAD",
+    "b": "bear",
+    "t": "BoC hikes to 2.75% as priced → sell the fact",
+    "p": [
+     "Rate 2.75% (fc 2.75%, prev 2.5%)"
+    ],
+    "src": "FXStreet / TradingView calendar, Dec 9"
+   },
+   {
+    "a": "MSFT",
+    "b": "bear",
+    "t": "Microsoft −4.1%",
+    "src": "TradingView price data, Dec 9 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-10",
+  "g": [
+   {
+    "k": "fx",
+    "n": "USD surge",
+    "t": "Fed signals more hikes + sticky core CPI → USD jumps",
+    "p": [
+     "Core CPI YoY 2.9% (fc 2.9%, prev 2.6%)"
+    ],
+    "src": "Reuters / Yahoo Finance, Dec 10"
+   },
+   {
+    "k": "met",
+    "n": "Metals crash",
+    "t": "Gold −4%, silver −8% on Fed fears + equity sell-off",
+    "src": "Kitco PM Report, Dec 10"
+   },
+   {
+    "k": "risk",
+    "n": "Equity sell-off",
+    "t": "Hawkish Fed → broad equity sell-off",
+    "src": "Kitco / Reuters, Dec 10"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto slides",
+    "t": "Crypto falls with equities",
+    "src": "TradingView price data / Yahoo Finance, Dec 10"
+   },
+   {
+    "k": "en",
+    "n": "Gas spikes",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 10",
+    "p": [
+     "2027 oil glut forecasts pile up (OilPrice)"
+    ]
+   },
+   {
+    "k": "yld",
+    "n": "Yields lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 10"
+   }
+  ],
+  "s": [
+   {
+    "a": "AVGO",
+    "b": "bull",
+    "t": "Q4 beat + guide $38.7B → stock holds up",
+    "p": [
+     "Revenue $35.4B (+97% YoY)",
+     "AI chip revenue +245%"
+    ],
+    "src": "SiliconANGLE / Stocktwits / StockAnalysis, Dec 9–10"
+   },
+   {
+    "a": "NATGAS",
+    "b": "bull",
+    "t": "Natural gas +8.9%",
+    "src": "TradingView price data, Dec 10 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-11",
+  "g": [
+   {
+    "k": "yld",
+    "n": "Yields ease",
+    "t": "Yields ease after the Fed week",
+    "p": [
+     "UK GDP MoM 0.0% (fc 0.1%)"
+    ],
+    "src": "247wallst / TradingView calendar, Dec 11"
+   },
+   {
+    "k": "en",
+    "n": "Oil slump",
+    "t": "Oil −5% as 2027 surplus forecasts mount",
+    "src": "Bloomberg (Morgan Stanley Brent cut), Dec 9–11"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar eases, weekly gain",
+    "t": "Dollar heads for eighth weekly gain versus euro",
+    "src": "Reuters, Dec 11",
+    "p": [
+     "RBNZ’s Williams: weak kiwi likely to lift inflation"
+    ]
+   },
+   {
+    "k": "risk",
+    "n": "Broadcom leads chips",
+    "t": "Chips lead, no single headline found",
+    "src": "TradingView price data, Dec 11"
+   },
+   {
+    "k": "met",
+    "n": "Gold rebounds",
+    "t": "Gold rebounds as dollar and Treasury yields retreat",
+    "src": "Reuters, Dec 11"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto flat",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 11"
+   }
+  ],
+  "s": [
+   {
+    "a": "USD",
+    "b": "bear",
+    "t": "USD gives back part of the Fed jump",
+    "p": [
+     "Goolsbee, Waller, Cook: more hikes ahead"
+    ],
+    "src": "CNBC / Reuters, Dec 11"
+   },
+   {
+    "a": "GOLD",
+    "b": "bull",
+    "t": "Gold rebounds as dollar and yields ease",
+    "src": "247wallst / Ventura, Dec 11"
+   },
+   {
+    "a": "NIKKEI",
+    "b": "bear",
+    "t": "Nikkei −3.8%",
+    "src": "TradingView price data, Dec 11 (no single headline in the feed)"
+   },
+   {
+    "a": "AVGO",
+    "b": "bull",
+    "t": "Second day after results: +8.8%",
+    "src": "TradingView price data, Dec 11 (no single headline in the feed)"
+   },
+   {
+    "a": "META",
+    "b": "bull",
+    "t": "Meta +5.6%",
+    "src": "TradingView price data, Dec 11 (no single headline in the feed)"
+   },
+   {
+    "a": "JPY",
+    "b": "neu",
+    "t": "BoJ seen ready for more after Dec",
+    "src": "Bloomberg, Dec 11"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-14",
+  "g": [
+   {
+    "k": "fx",
+    "n": "USD bid before CB week",
+    "t": "Musalem wants 'a few' more hikes → USD up",
+    "p": [
+     "Jan hike ~85% priced"
+    ],
+    "src": "Bloomberg / Trading Economics, Dec 14"
+   },
+   {
+    "k": "met",
+    "n": "Metals extend losses",
+    "t": "Strong USD + hike bets weigh on metals",
+    "src": "Proactive Investors, Dec 14"
+   },
+   {
+    "k": "risk",
+    "n": "Growth worries",
+    "t": "Goldman cuts 2027 US growth → equities slip",
+    "src": "Bloomberg, Dec 14"
+   },
+   {
+    "k": "en",
+    "n": "Oil up",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 14",
+    "p": [
+     "OECD oil stocks keep draining (OilPrice)"
+    ]
+   },
+   {
+    "k": "cry",
+    "n": "Bitcoin slides",
+    "t": "Bitcoin on the verge of bigger losses",
+    "src": "Reuters, Dec 14"
+   },
+   {
+    "k": "yld",
+    "n": "Yields lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 14"
+   }
+  ],
+  "s": [
+   {
+    "a": "CAD",
+    "b": "neu",
+    "t": "CPI cools to 2.4% → pause odds rise",
+    "p": [
+     "CPI YoY 2.4% (fc 2.6%, prev 3.1%)"
+    ],
+    "src": "WSJ / CNBC, Dec 14"
+   },
+   {
+    "a": "TSLA",
+    "b": "bull",
+    "t": "Tesla +3.8% rebound",
+    "src": "TradingView price data, Dec 14 (no single headline in the feed)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-15",
+  "g": [
+   {
+    "k": "risk",
+    "n": "Tech-driven sell-off",
+    "t": "Banks cut S&P targets; BoC flags tech-sell-off risk",
+    "p": [
+     "JPMorgan, Jefferies cut 2027 S&P targets"
+    ],
+    "src": "MarketWatch / Bloomberg, Dec 15"
+   },
+   {
+    "k": "met",
+    "n": "Bargain hunting",
+    "t": "Gold up on bargain hunting",
+    "src": "Reuters, Dec 15"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar near 1-year high",
+    "t": "Dollar hovers around one-year high ahead of central bank meetings",
+    "src": "Reuters, Dec 15",
+    "p": [
+     "Dow and Nasdaq erase 2026 gains (ForexLive)"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Energy lower",
+    "t": "Mild weather and US LNG send European gas prices tumbling",
+    "src": "OilPrice, Dec 15"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 15"
+   },
+   {
+    "k": "yld",
+    "n": "Safety bid",
+    "t": "10-year Treasury yield slides as traders seek safety from equity sell-off",
+    "src": "CNBC, Dec 15"
+   }
+  ],
+  "s": [
+   {
+    "a": "JPY",
+    "b": "neu",
+    "t": "BoJ set to hike to 31-year high",
+    "src": "Reuters, Dec 15"
+   },
+   {
+    "a": "USD",
+    "b": "neu",
+    "t": "Williams: more hikes; PPI hotter than fc",
+    "p": [
+     "PPI MoM −0.1% (fc −0.2%)"
+    ],
+    "src": "Bloomberg / Yahoo Finance, Dec 15"
+   },
+   {
+    "a": "ORCL",
+    "b": "bull",
+    "t": "Oracle +9.4%",
+    "src": "TradingView price data, Dec 15 (no single headline found)"
+   },
+   {
+    "a": "GBP",
+    "b": "neu",
+    "t": "Unemployment rises to 4.7%",
+    "p": [
+     "Unemployment 4.7% (fc 4.6%)"
+    ],
+    "src": "TradingView calendar, Dec 15"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-16",
+  "g": [
+   {
+    "k": "fx",
+    "n": "USD bid on data",
+    "t": "Treasuries slide, USD up; NZD hit by GDP miss",
+    "p": [
+     "US retail sales MoM 0.0% (fc 0.0%)"
+    ],
+    "src": "Bloomberg / ForexLive, Dec 16"
+   },
+   {
+    "k": "risk",
+    "n": "AI rebound",
+    "t": "AI and chip stocks rebound",
+    "src": "TradingView price data, Dec 16 (no single headline found)"
+   },
+   {
+    "k": "met",
+    "n": "Gold two-week low",
+    "t": "Gold dips to two-week low as dollar and yields rise",
+    "src": "Reuters, Dec 16",
+    "p": [
+     "Iron ore at four-year low (OilPrice)"
+    ]
+   },
+   {
+    "k": "en",
+    "n": "Oil jumps",
+    "t": "Oil jumps as drones hit tankers off Iraq for a second day",
+    "src": "OilPrice, Dec 16"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 16"
+   },
+   {
+    "k": "yld",
+    "n": "Yields rise",
+    "t": "Treasuries slide on data as yield curve steepens",
+    "src": "Bloomberg, Dec 16"
+   }
+  ],
+  "s": [
+   {
+    "a": "NZD",
+    "b": "bear",
+    "t": "Q3 GDP 0.3%, half the RBNZ estimate",
+    "p": [
+     "Q2 revised to 0.0%"
+    ],
+    "src": "ForexLive, Dec 16"
+   },
+   {
+    "a": "GBP",
+    "b": "neu",
+    "t": "UK CPI holds at 3.6% before BoE",
+    "p": [
+     "CPI YoY 3.6% (fc 3.7%, prev 3.6%)"
+    ],
+    "src": "Bloomberg / Reuters, Dec 16"
+   },
+   {
+    "a": "CRWV",
+    "b": "bull",
+    "t": "CoreWeave +13.4%",
+    "src": "TradingView price data, Dec 16 (no single headline found)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-17",
+  "g": [
+   {
+    "k": "risk",
+    "n": "Broad risk-on",
+    "t": "Equities surge; no single trigger found",
+    "src": "TradingView price data, Dec 17"
+   },
+   {
+    "k": "yld",
+    "n": "Global yields up",
+    "t": "ECB hikes, BoE holds → yields higher",
+    "src": "CNBC / Reuters, Dec 17"
+   },
+   {
+    "k": "met",
+    "n": "Metals up",
+    "t": "Metals rise with risk appetite and a softer USD",
+    "src": "TradingView price data, Dec 17"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar retreats",
+    "t": "Dollar retreats, pound falls after BoE hold",
+    "src": "Reuters, Dec 17"
+   },
+   {
+    "k": "en",
+    "n": "Oil up, gas down",
+    "t": "Oil rises as tanker attacks overshadow glut fears",
+    "src": "OilPrice, Dec 17"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto bounce",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 17"
+   }
+  ],
+  "s": [
+   {
+    "a": "EUR",
+    "b": "bull",
+    "t": "ECB hikes to 2.75% deposit rate",
+    "p": [
+     "Deposit rate 2.75% (fc 2.75%, prev 2.5%)"
+    ],
+    "src": "CNBC / TradingView calendar, Dec 17"
+   },
+   {
+    "a": "GBP",
+    "b": "bear",
+    "t": "BoE surprise hold at 4.0%",
+    "p": [
+     "Bank Rate 4.0% (fc 4.25%)"
+    ],
+    "src": "CNBC / TradingView calendar, Dec 17"
+   },
+   {
+    "a": "USD",
+    "b": "bear",
+    "t": "USD weakest major as risk appetite returns",
+    "src": "TradingView price data, Dec 17"
+   },
+   {
+    "a": "NATGAS",
+    "b": "bear",
+    "t": "Natural gas −8.1%",
+    "src": "TradingView price data, Dec 17 (no single headline found)"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-18",
+  "g": [
+   {
+    "k": "risk",
+    "n": "Equities recover",
+    "t": "Weak open on Micron guidance recovered, closes higher",
+    "src": "Bloomberg / Yahoo Finance, Dec 18"
+   },
+   {
+    "k": "yld",
+    "n": "Fed hawkish",
+    "t": "Williams: AI-driven inflation likely requires higher rates",
+    "src": "CNBC, Dec 18"
+   },
+   {
+    "k": "met",
+    "n": "Metals lower",
+    "t": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+    "src": "Reuters, Dec 18"
+   },
+   {
+    "k": "fx",
+    "n": "Dollar firm",
+    "t": "Dollar on best run since 2023; yen gives back BoJ gains",
+    "src": "Reuters, Dec 18"
+   },
+   {
+    "k": "en",
+    "n": "Oil holds $80",
+    "t": "Tanker attacks keep oil above $80, ~5% weekly gain",
+    "src": "OilPrice, Dec 18"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto recovers",
+    "t": "Bitcoin below $44,000 after BoJ, recovers with equities",
+    "src": "CryptoRank, Dec 18"
+   }
+  ],
+  "s": [
+   {
+    "a": "JPY",
+    "b": "bear",
+    "t": "BoJ hikes to 1.5%, yen gains reversed",
+    "p": [
+     "Policy rate 1.5% (fc 1.5%, prev 1.25%)",
+     "Two dissents"
+    ],
+    "src": "Bloomberg / TradingView calendar, Dec 18"
+   },
+   {
+    "a": "EUR",
+    "b": "bear",
+    "t": "EUR weakest major after Ifo forecast cut",
+    "p": [
+     "Ifo cuts German growth forecasts"
+    ],
+    "src": "WSJ, Dec 18"
+   },
+   {
+    "a": "MU",
+    "b": "bear",
+    "t": "Micron lower on revenue guidance",
+    "src": "Yahoo Finance, Dec 18"
+   },
+   {
+    "a": "GBP",
+    "b": "bull",
+    "t": "UK retail sales beat, February hike bets firm",
+    "p": [
+     "Retail sales m/m 0.3% (fc -0.2%, prev 0.6%)"
+    ],
+    "src": "ForexLive / Newsquawk, Dec 18"
+   }
+  ]
+ }
+]
