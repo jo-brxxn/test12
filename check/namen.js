@@ -77,7 +77,8 @@ const GP_CSS = '.setups-col-rows{grid-template-columns:minmax(72px,1fr) minmax(0
     const chip = await p.evaluate(() => {
       let raus = 0, n = 0;
       document.querySelectorAll('#pgPairs .setups-cols .ticker-chip').forEach(c => {
-        n++; const nb = c.nextElementSibling; if (!nb) return;
+        // 942: unter 420 px ist die Δ-Zelle ausgeblendet (display:none, Box bei x=0) - Nachbar = naechste SICHTBARE Zelle
+        n++; let nb = c.nextElementSibling; while (nb && !nb.getClientRects().length) nb = nb.nextElementSibling; if (!nb) return;
         const rg = document.createRange(); rg.selectNodeContents(c); const rechts = Math.max(c.getBoundingClientRect().right, rg.getBoundingClientRect().right);
         if (rechts > nb.getBoundingClientRect().left + 0.5) raus++;
       });

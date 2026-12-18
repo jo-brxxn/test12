@@ -24933,3 +24933,5 @@ Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routi
 **Routinen**
 - Die vier Routinen (Mo–Fr 23:10, Sa 08:40 + 11:40, So 19:40) bestehen seit 938.
 - Ihre Abläufe rufen `tools/bericht.mjs` auf, das jetzt auch die PDF baut. Die Prompts wurden um den PDF-Commit ergänzt.
+- **namen B (Fehlalarm nach 942):** 66/66 Chips „ragten in die Δ-Zelle“ bei 375/360 px. Gemessen: die Δ-Zelle ist dort `display:none`, ihre Box liegt bei x = 0. Fix: der Nachbar ist die nächste **sichtbare** Zelle. namen grün, Gegenprobe rot (5 Befunde).
+- `eingaben` bleibt rot wegen `mMarkt` (Market map: ohne Öffner im Wächter, Escape umgeht den Schutz). Das war schon vor dieser Sitzung rot und wurde hier nicht angefasst.
