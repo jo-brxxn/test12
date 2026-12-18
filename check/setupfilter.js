@@ -8,7 +8,7 @@
 //  B) All: jedes Nicht-FX-Asset steht als Zeile da (alle syms ausser den 8 Waehrungen)
 //  C) Genau EIN Gruppen-Chip ist an: nach FX / Non-FX / jeder Klasse ist All aus; All
 //     wieder an schaltet alle anderen aus
-//  D) Klasse Stocks zeigt nur Aktien, alle 13
+//  D) Klasse Stocks zeigt nur Aktien, alle (Anzahl aus STOCK_IDS: 13 bis 935, 24 seit 938)
 //  E) Gemerkt: setupKlasse im Cloud-Push, -Pull und Import
 //  F) 390 px: kein Seitenueberlauf
 // --gegenprobe: All-Zustand wie vorher (nur an den Waehrungs-Chips) -> C rot.
@@ -60,7 +60,8 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
     // D
     await klick('Stocks'); const D = await lies();
     const st = D.sichtbar.filter(id => D.kls[id] === 'stock'), fremd = D.sichtbar.filter(id => D.kls[id] !== 'stock');
-    if (st.length !== 13) F.push(`${o} D: Stocks zeigt ${st.length} Aktien (erwartet 13)`);
+    const nSt = await p.evaluate(async () => (await import('/js/aktien.js')).STOCK_IDS.length);
+    if (st.length !== nSt) F.push(`${o} D: Stocks zeigt ${st.length} Aktien (erwartet ${nSt})`);
     if (fremd.length) F.push(`${o} D: Stocks zeigt auch ${fremd.slice(0, 5).join(', ')}`);
     await klick('All');
     if (L.ueber > 1) F.push(`${o} F: Seite laeuft ${L.ueber} px ueber`);
@@ -70,5 +71,5 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
   await b.close();
   if (GP) { const ok = F.some(f => / C: nach "/.test(f)); console.log(ok ? 'setupfilter --gegenprobe: ok (All + Gruppe gleichzeitig gemeldet)' : 'setupfilter --gegenprobe: FEHLER\n  ' + F.join('\n  ')); process.exit(ok ? 0 : 1); }
   if (F.length) { console.log('setupfilter: ' + F.length + ' Befund(e)\n  ' + F.slice(0, 30).join('\n  ')); process.exit(1); }
-  console.log('setupfilter: ok (Chip je Asset-Klasse aus SB_CATS, All zeigt jedes Asset, immer nur ein Gruppen-Chip an, Stocks = 13 Aktien, synchronisiert)');
+  console.log('setupfilter: ok (Chip je Asset-Klasse aus SB_CATS, All zeigt jedes Asset, immer nur ein Gruppen-Chip an, Stocks = alle Aktien aus STOCK_IDS, synchronisiert)');
 })().catch(e => { console.log('setupfilter: ABBRUCH ' + e.message); process.exit(1); });

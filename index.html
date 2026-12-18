@@ -2384,7 +2384,7 @@ body.compact-view .rub-summary{display:block}
 .rep-chip b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--t1)}
 .rep-p{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;font-size:var(--fs-sm);line-height:1.4;color:var(--t1)}
 .rep-q{display:flex;flex-direction:column;gap:3px;border-top:1px dashed var(--bd);padding-top:7px;font-size:var(--fs-xs);color:var(--t2)}
-.rep-q a{color:var(--t2);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.rep-q a{color:var(--t2);text-decoration:none;display:block;overflow-wrap:anywhere;line-height:1.35;min-height:16px}   /* 938: Titel umbrechen statt kuerzen (check/namen) */
 .rep-q a span{font-weight:800;color:var(--accent);margin-right:6px}
 @media (hover:hover){.rep-q a:hover{color:var(--t0);text-decoration:underline}}
 /* 932: Quellen je Karte unten, zugeklappt; Watchlist-Karte + Marke */
@@ -8357,7 +8357,8 @@ body.anim-enter:not(.no-data-anim) .rank-div>.rank-bar.neg,body.anim-enter:not(.
 .db-perf-win .perf-win{flex:0 0 auto;min-width:40px;height:var(--h-s);padding:0 8px}
 .db-perf-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
 .db-perf-cols .perf-row{cursor:pointer;min-height:var(--h-m);gap:10px}
-.db-perf-cols .perf-name{flex:0 0 110px;color:var(--t0);font-weight:600}
+.db-perf-cols .perf-name{flex:0 0 128px;color:var(--t0);font-weight:600}
+/* 939: 110 -> 128 px — laengster Name „Intuitive Machines“ braucht 115 px (13px/600), Namen nie kuerzen */
 @media(max-width:759px){.db-perf-cols{grid-template-columns:minmax(0,1fr)}.db-perf-cols>div+div{margin-top:4px}
   .db-hdr{flex-wrap:wrap}.db-perf-win{order:3;margin:6px 0 0;width:100%}}
 
@@ -9287,11 +9288,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-938 - Yields in %, SpaceX (SPCX), Marker je Tag fuer jedes Asset"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-939 - Lange Aktiennamen: Berichtsquellen umbrechen, Performance-Spalte 128 px, Waechter an 24 Aktien angepasst"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-938</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-939</span>
     </span>
   </div>
   <div class="hdr-r">

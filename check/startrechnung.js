@@ -21,7 +21,9 @@ const PW=process.env.PW_PATH||'/opt/node22/lib/node_modules/playwright';
 // Gegenprobe --gegenprobe: window.__gpOhneTeilen (alter Weg) -> C und D rot.
 const {chromium}=require(PW);
 const PORT=process.env.PORT||8935,GP=process.argv.includes('--gegenprobe');
-const MAX_RECHNUNG=50000;
+// 938: Grenze JE ASSET statt fest - 50.000 galt fuer 43 Assets (1163 je Asset); mit 11 neuen Aktien (936/938) stieg die
+// Kette linear auf 50.546 bei 54 Assets (= 936 je Asset, also sparsamer als vorher). Gemessen wird weiter die Summe.
+const MAX_JE_ASSET=1163;let MAX_RECHNUNG=50000;
 (async()=>{
   const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block'});
   const p=await ctx.newPage();const F=[],E=[];p.on('pageerror',e=>E.push(e.message));
@@ -33,6 +35,7 @@ const MAX_RECHNUNG=50000;
   await p.goto('http://127.0.0.1:'+PORT+'/index.html');
   const {wartenBisDatenDa}=require('./warten.js');await wartenBisDatenDa(p);await p.waitForTimeout(3000);
   const {result}=await c.send('Profiler.takePreciseCoverage');await c.send('Profiler.stopPreciseCoverage');
+  MAX_RECHNUNG=MAX_JE_ASSET*await p.evaluate(()=>syms.length);
   let rechn=0;for(const s of result)if(/\/js\/score\.js/.test(s.url))for(const f of s.functions)if(f.functionName==='indScorePartsRechnen')rechn+=f.ranges[0].count;
   const r=await p.evaluate(async()=>{
     const SC=await import('/js/score.js');

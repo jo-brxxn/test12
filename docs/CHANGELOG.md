@@ -24839,3 +24839,13 @@ Nutzer: *„yields in Prozent die Änderung so ist es auch auf trading view und 
 - **Marker-Abdeckung gemessen:** vorher 3–15 von 16 Handelstagen je Asset (Renditen 5/16, Öl 3/15) → 59 fehlende Gruppen-Tage aus dem Nachrichten-Archiv ergänzt; jetzt **jedes Asset an jedem Handelstag** (26.11.–17.12.). Grobe Phasen für Banken (Bärenmarkt Sep–Dez) und Raumfahrt (Okt–Nov). Generatoren ins Repo: `tools/marker_detail.py`, `tools/marker_phasen.py`, Spec `markers/spec/`.
 - **CHF Employment / Wages entfernt** (Score-Modell 56): feste Startwerte seit 04.06./24.04., keine Quelle mit Release-Datum. `check/modell28` war seit 55 rot (erwartete EUR GDP/Retail noch als Nur-Anzeige) → nachgezogen, Gegenprobe rot.
 - **Routinen** angelegt: `docs/routinen.md`.
+
+## 939 — Waechter nach den 11 neuen Aktien (2026-12-18)
+
+CI-Lauf 50181182507 (nach 938) rot durch die neuen Aktien. Gemessen:
+- **dashboard** | „Intuitive Machines“ 115 px in Spalte 110 px (Performance-Karte, 13px/600) → `.db-perf-cols .perf-name` **128 px**. Kein Kuerzen.
+- **namen (Berichte)** | Quellen-Titel mit Ellipse → `.rep-q a` bricht um (`overflow-wrap:anywhere`).
+- **setupfilter** | erwartete fest 13 Aktien → Soll aus `STOCK_IDS.length`.
+- **startrechnung** | Score-Kette 50 546 > 50 000, waechst linear mit den Assets → Budget **1163 je Asset** × `syms.length`.
+- **Offen, Regelkonflikt** | Set-ups-Seite bei 375/360 px mit breiter Schrift 13 px zu breit; `setupsEinpassen()` drueckt die Schrift auf 8,8 px (designregeln: Mindestschrift). Ursache: Namensspalte = „Intuitive Machines“ 103 px. Kollidiert: eine Zeile (2026-10-20) · Namen nie kuerzen · Mindestschrift 11 px. Nutzer-Entscheid noetig.
+- **Offen** | speicherplatz 1798 K > 1700 K: je Aktie ~20 K in `fxpro_v1.syms` (30 Indikatoren, research/valDates/valHist doppeln die USD-Makrozeilen).
