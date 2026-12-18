@@ -347,6 +347,7 @@ Zwei Dinge werden bewusst **nicht** gespeichert, obwohl sie im Zustand stehen:
 |---|---|---|
 | mitgelieferte Notizen (`n.seed`) | stehen ohnehin im Code, siehe `researchForSnap()` | −679 KB (2026-09-05) |
 | `ind.chartHist` | reine Feed-Ableitung, `adoptChartHist()` baut sie bei jedem Start neu auf | −258 KB von 748 KB, 35 % (2026-09-07) |
+| Aktien-Makrozeilen: `research`/`valHist`/`valDates`/`valDate`, wenn **exakt** gleich der USD-Zeile gleichen Namens | Kopie von USD; `symsFuerSnap()` lässt sie weg, `makroKopienAuffuellen()` setzt sie beim Laden (loadState + applySnapRoh, vor jeder Migration) aus USD wieder ein. Abweichende Werte (eigene Zeile/Regel, Handeintrag) bleiben gespeichert | −210 KB (941, 2026-12-18; je Aktie 21,7K → 13,0K) |
 
 Beides läuft über `snap()`: die Notizen über `researchForSnap()`, die
 Chart-Historie über `SNAP_REPLACER` (ein JSON-Replacer, der den Schlüssel

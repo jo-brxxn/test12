@@ -1962,6 +1962,11 @@ Paarnamen brechen nur am ↔. ⚠ Lokal sieht man es nicht: das iPad rendert mit
 SF Pro, breiter als die Test-Ersatzschrift. Geprüft: `check/namen.js` mit einer
 breiteren Ersatzschrift (DejaVu Sans) bei 1180/820/1366/390 px.
 
+**Set-ups: Aktien = Ticker** (Nutzer-Wahl Variante A, 2026-12-18, 941). In der Set-ups-Liste steht bei Aktien
+der Ticker (LUNR, ASTS, BAC), der Firmenname im `title`. Grund: Konflikt aus drei Regeln (einzeilig 2026-10-20,
+Namen nie gekürzt, Mindestschrift 11 px) — „Intuitive Machines“ (103 px) bestimmte die Namensspalte. Der Ticker
+ist der Name der Aktie, kein Kürzen. Gilt nur für die Set-ups-Liste.
+
 ## Schlagzeilen-Zeile: schmal = Quelle/Zeit UNTER dem Titel (Dauerregel seit 2026-11-02, 669)
 
 Nutzer-Wahl Option A (CI 675: Titel **29/231 px** bei 360 px). Jede

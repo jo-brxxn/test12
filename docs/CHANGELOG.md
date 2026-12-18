@@ -24871,3 +24871,37 @@ machen und mach den backfill“*.
 - **notizlayout C** rot nach dem Backfill: EUR/USD Medium 3M 12 Kreise für 17 Notizen, 1Y 12 für 24. Gemessen: Rest
   steht in der Kachel „+5 / +12 earlier · zoom in“ (Regel 936: Bänder zeigen die neuesten). Wächter zählt jetzt
   Kreise + N = Notizen im Bild; Gegenprobe rot.
+
+## 941 — Aktien-Makrokopien raus aus dem Speicher, Set-ups: Aktien als Ticker (2026-12-18)
+
+Nutzer: *„Ja nimm die aus dem lokalen Speicher und nimm Variante a bei den set ups“*.
+
+**Speicher**
+- Gemessen: `check/speicherplatz.js` lag bei **1798K > 1700K**. Ursache: jede der 25 Aktien trug in den vier Makro-Karten eine volle Kopie der USD-Zeilen (research/valHist/valDates). Das waren **21,7K je Aktie**, rund 540K insgesamt.
+- Fix:
+  - `symsFuerSnap()` (in `snap()`) lässt je Aktien-Zeile research/valHist/valDates/valDate weg, wenn sie **exakt** der USD-Zeile gleichen Namens entsprechen.
+  - `makroKopienAuffuellen()` setzt die Felder beim Laden (loadState + applySnapRoh, vor jeder Migration) aus USD wieder ein, als tiefe Kopie.
+  - Abweichende Werte bleiben gespeichert: eigene Zeile, eigene Regel, Handeintrag.
+- Ergebnis:
+  - je Aktie **21,7K → 13,0K**; `fxpro_v1` **1276K → 1066K**.
+  - Neustart ohne Netz (alle `.json`-Feeds blockiert): MU/LUNR/BAC wertgleich zum Stand vor dem Speichern, nur die Schlüssel-Reihenfolge ist anders.
+  - speicherplatz grün.
+
+**Set-ups (Variante A)**
+- Aktien zeigen den Ticker (LUNR, ASTS, BAC), der Firmenname steht im `title`. Damit löst sich der Konflikt aus drei Regeln: einzeilig, Namen nie gekürzt, 11 px.
+- namen grün: kein seitliches Scrollen mehr bei 390/375/360 px, auch mit breiter Schrift.
+- ⚠ **Offen:** die Mindestschrift wird auf dem Handy weiter unterschritten. Die Namensspalte treibt die Breite nicht mehr (größte Zelle jetzt *USD/CHF* 75 px), Preis-Chip (107 px) + Δ (60 px) reichen allein.
+
+  | Breite | min. Schrift normal | min. Schrift breit |
+  |---|---|---|
+  | 390 px | 10,6 px | 9,7 px |
+  | 375 px | 9,7 px | 8,8 px |
+  | 360 px | 8,8 px | 8,4 px |
+
+  Vorschlag an den Nutzer: Δ unter 420 px ausblenden (spart 63 px → passt in 13 px).
+
+**Wächter `designregeln` F (Fehlalarm)**
+- Reports 820/1180/1440 px meldete „a verliert Fläche an button.info-b“.
+- Gemessen: der Quellen-Link liegt in einem **zugeklappten** `<details>` (open=false, `checkVisibility()` false). Seine Box ragte geometrisch über das (i) der nächsten Karte, er ist aber weder sichtbar noch antippbar.
+- Fix: `sicht()` verlangt zusätzlich `checkVisibility()`.
+- Gegenprobe: der Filter schließt auf dash/reports/cal/notes/pairs nur die 50 Links in zugeklappten Karten aus (reports), sonst nichts. designregeln grün.

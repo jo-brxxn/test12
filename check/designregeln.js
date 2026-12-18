@@ -293,7 +293,10 @@ const ruhe = (p, z) => p.waitForTimeout(String(z).startsWith('A:') ? 1000 : 350)
           const eff = parseFloat(getComputedStyle(e).fontSize) * Math.hypot(m.a, m.b); if (eff < 10.8) out.svg.push(`${eff.toFixed(1)}px "${e.textContent.trim().slice(0, 12)}"`); });
         const pg = [...document.querySelectorAll('.pc')].find(e => e.offsetParent) || document.body;
         const IA = 'button,select,a[href],input:not([type=hidden]),[onclick]:not(div):not(tr):not(td):not(svg):not(g):not(path):not(circle):not(li),[role=button]';
-        const sicht = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 2 && r.height > 2 && cs.visibility !== 'hidden' && cs.pointerEvents !== 'none' && +cs.opacity > 0.05 && r.bottom > 0 && r.top < innerHeight - 1; };
+        // 941: Inhalt eines ZUGEKLAPPTEN <details> hat weiter eine Box (getBoundingClientRect), ist aber weder
+        // sichtbar noch antippbar - gemessen Reports 1180 px: Quellen-Link der Karte darueber (details open=false,
+        // checkVisibility() false) "verlor Flaeche" an das (i) der naechsten Karte. checkVisibility() schliesst das aus.
+        const sicht = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return (!e.checkVisibility || e.checkVisibility()) && r.width > 2 && r.height > 2 && cs.visibility !== 'hidden' && cs.pointerEvents !== 'none' && +cs.opacity > 0.05 && r.bottom > 0 && r.top < innerHeight - 1; };
         // Ganz im sichtbaren Teil jedes SCROLLENDEN Vorfahren? Eine teilweise
         // weggescrollte Zeile (Schlagzeilen-Liste im Dashboard, 545 px hoch,
         // 715 px Inhalt) hat an ihren Stichpunkten zwangslaeufig etwas anderes
