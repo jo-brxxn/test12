@@ -50,6 +50,19 @@
      "u": "https://www.fxstreet.com/news/dollar-index-dips-and-recovers-as-the-fed-holds-with-two-hike-votes-202610281808",
      "d": "2026-10-28"
     }
+   ],
+   "sitzung": "2026-10-28",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Hold at 3.75–4.00%, vote 10–2"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Two dissents for a hike"
+    }
    ]
   },
   {
@@ -76,6 +89,19 @@
      "s": "FXStreet",
      "u": "https://www.fxstreet.com/news/what-can-we-expect-from-the-rbnz-monetary-policy-decision-202610272058",
      "d": "2026-10-28"
+    }
+   ],
+   "sitzung": "2026-10-28",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Hold at 2.75% — narrow 4–3 vote"
+    },
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Missed hike read as dovish surprise"
     }
    ]
   },
@@ -118,6 +144,24 @@
      "u": "https://www.fxstreet.com/news/boc-recap-rates-up-and-another-one-on-the-cards-202610281629",
      "d": "2026-10-28"
     }
+   ],
+   "sitzung": "2026-10-28",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 2.50% — first hike since July 2023"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Macklem: risk energy prices \"spill over and become generalized inflation\""
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "\"There could be a need to increase the policy rate further\""
+    }
    ]
   },
   {
@@ -158,6 +202,24 @@
      "u": "https://www.fxstreet.com/news/european-central-bank-december-hike-still-base-case-uob-202610301403",
      "d": "2026-10-30"
     }
+   ],
+   "sitzung": "2026-10-29",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Hold, deposit 2.50% — unanimous"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Lagarde: \"well positioned enough at this stage to hold\""
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "December hike remains the base case"
+    }
    ]
   },
   {
@@ -184,6 +246,19 @@
      "s": "FXStreet",
      "u": "https://www.fxstreet.com/news/forex-today-boj-keeps-policy-settings-unchanged-gold-drops-below-4-000-202610300745",
      "d": "2026-10-30"
+    }
+   ],
+   "sitzung": "2026-10-30",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Hold at 1.25%"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Ueda: will continue to raise the policy rate"
     }
    ]
   }

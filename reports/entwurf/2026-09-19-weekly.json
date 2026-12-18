@@ -58,6 +58,24 @@
      "u": "https://www.cnbc.com/2026/09/14/gold-slips-as-oil-rally-fans-rate-hike-bets-ahead-of-fed-meeting.html",
      "d": "2026-09-14"
     }
+   ],
+   "sitzung": "2026-09-16",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 3.75–4.00%"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Warsh: inflation trends \"were not passing the test\""
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Projections point to another hike toward ~4.1%"
+    }
    ]
   },
   {
@@ -93,6 +111,24 @@
      "s": "FXStreet",
      "u": "https://www.fxstreet.com/news/bank-of-england-cautious-hold-with-upside-risks-td-securities-202609171446",
      "d": "2026-09-17"
+    }
+   ],
+   "sitzung": "2026-09-17",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Hold at 3.75%, vote 6–3 (Pill, Greene, Mann for +25 bp)"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Bailey: more likely a hike is needed to bring inflation to 2%"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "QT unwind 9–0"
     }
    ]
   },
@@ -134,6 +170,24 @@
      "s": "FXStreet",
      "u": "https://www.fxstreet.com/analysis/boj-hikes-into-a-weaker-yen-as-ueda-declares-policy-regime-change-202609181039",
      "d": "2026-09-18"
+    }
+   ],
+   "sitzung": "2026-09-18",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 1.25%, vote 7–2"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Ueda: policy in a \"new phase\" — no cadence, no terminal rate"
+    },
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Avoid rapid hikes that cause asset-price swings"
     }
    ]
   }

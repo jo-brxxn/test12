@@ -47,7 +47,7 @@ import {SEKTOREN,SEKTOR_FRISCH_TAGE,sektorTitelBasis} from './sektoren-katalog.j
 import {kachelBildHtml,kachelLaender,kachelFormenLaden,kachelFormenDa} from './kachelbild.js';
 // Namen, die js/globe.js (zirkulaerer Import, siehe dort) von hier zurueck
 // braucht - reine Export-Liste, keine erneute Deklaration.
-export {scoreAssets,evtIstScoreHigh,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
+export {berZbVorhanden,berZbUebernehmen,scoreAssets,evtIstScoreHigh,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
   // Was js/undo.js von hier braucht (2026-11-17).
   snap,undoSnapSetzen,renderSidebar,flushAndSave,tippenOffen,tippenJetztSpeichern,
   // Was js/trades.js fuer die Asset-Auswahl braucht (2026-11-17).

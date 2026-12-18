@@ -65,6 +65,24 @@
      "u": "https://www.fxstreet.com/analysis/rba-recap-rate-hikes-are-on-the-table-as-demand-stays-too-strong-202609291336",
      "d": "2026-09-29"
     }
+   ],
+   "sitzung": "2026-09-29",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 4.60%, unanimous — fourth hike of 2026"
+    },
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Bullock: further hikes may not be needed if inflation falls as expected"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Will hike again if necessary"
+    }
    ]
   }
  ],

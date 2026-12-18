@@ -42,7 +42,7 @@
 import {BC,FX} from './constants.js';
 import {escH,escJH,icn,abInfoBtn,getSym,macroCcyFor,effDeriveRules,invertBias,biasCss,
   resNotes,pushU,save,todayStr,calEvts,evtMatchesSym,IND_EVENT_MATCHERS,curPage,
-  fmtDayHdr,assetIconHtml,openM,zbQuittung,zbEntscheid,syms,resZbNeu,abGoToHtml} from './main.js';
+  fmtDayHdr,assetIconHtml,openM,zbQuittung,zbEntscheid,syms,resZbNeu,abGoToHtml,DATA_BASE,berZbVorhanden,berZbUebernehmen} from './main.js';
 import {rateSteps} from './score.js';
 import {isEvtPast,daysUntil} from './calendar.js';
 import {CP} from './profil.js';
@@ -238,9 +238,13 @@ function zentralbankKarteHtml(sym,nurKarte,inst){
   // 642, Nutzer-Wahl "Rote Stufe unten"): das Dach reicht bis in die
   // Titelzeile, ueber dem Gebaeude ist kein Platz mehr, und so bleibt die
   // Karte mit und ohne Erinnerung gleich hoch.
+  // 944 Vorschlaege (zb_vorschlaege.json, aus den Berichten): Knopf nur, wenn es fuer diese Bank welche gibt
+  zbVsLaden();
+  const vsOffen=zbVsOffen(ccy),vsJetzt=s.letzte?zbVsOffen(ccy,akt):0;
+  const vsBtn=zbVsSitzungen(ccy).length?`<button class="btn zb-arch zb-vs-btn${vsOffen?' hat':''}" onclick="zbVsAuf('${escJH(sym.id)}')" title="Points from decisions, minutes and speeches — tap to add them to the pillars">${icn('list',14)}<span>Suggested</span><b>${vsOffen}</b></button>`:'';
   const stufe=s.letzte&&!jetzt.length&&!quittiert?`<div class="zb-st zb-st1 zb-banner" role="status">
           <span class="zb-banner-ic">${icn('bell',15)}</span>
-          <span class="zb-banner-tx"><b>${h(bank.kurz)} decided</b> · ${h(fmtDayHdr(s.letzte.d))} · <i>add your notes for this meeting</i></span>
+          <span class="zb-banner-tx"><b>${h(bank.kurz)} decided</b> · ${h(fmtDayHdr(s.letzte.d))} · ${vsJetzt?`<button type="button" class="zb-banner-vs" onclick="zbVsAuf('${escJH(sym.id)}')"><b>${vsJetzt}</b> suggested points — review</button>`:'<i>add your notes for this meeting</i>'}</span>
           <button class="zb-banner-x" onclick="zbQuittieren('${escJH(ccy)}')" title="Dismiss for this meeting" aria-label="Dismiss">×</button>
         </div>`
     :`<div class="zb-st zb-st1"><span><span class="zb-st-l">Last decision</span> ${letzte}</span><span class="zb-st-dot" aria-hidden="true">◆</span><span><span class="zb-st-l">Next</span> ${naechste}</span></div>`;
@@ -252,7 +256,7 @@ function zentralbankKarteHtml(sym,nurKarte,inst){
   // ein Go-to", check/kartenlook.js) - die Kategorie; der Schnellzugriff
   // darueber oeffnet dagegen direkt die Seite der Bank (openRateWatchFor).
   const karte=`<div class="ab-tile zb-card" id="${kid}"${instAttr} data-ccy="${h(ccy)}">
-    <div class="ab-tile-hd">${ic}<span class="ab-tile-t">Central bank</span>${verknuepft}${archivBtn}${info}</div>
+    <div class="ab-tile-hd">${ic}<span class="ab-tile-t">Central bank</span>${verknuepft}${vsBtn}${archivBtn}${info}</div>
     <div class="zb-bau">
       ${zbGiebelHtml(ccy,idx)}
       <div class="zb-fries"><div class="zb-fries-z"><span class="zb-orn" aria-hidden="true"></span><span class="zb-name">${h(bank.name)}</span><span class="zb-orn r" aria-hidden="true"></span></div></div>
@@ -453,6 +457,79 @@ function zbArchivZeichnen(){
   </div>`;
 }
 
+// ── Vorschlaege (944) ────────────────────────────────────────────────────
+// Nutzer 2026-12-18 (Punkt 1 der KI-Liste): "Notenbank-Karten automatisch vorbefuellen ... nach jeder Sitzung, jedem
+// Protokoll und jeder Rede werden Stichpunkte je Saeule vorgeschlagen ... per Klick uebernehmen" + "hol das auch nach fuer
+// alle letzten Notenbanksitzungen". Quelle: zb_vorschlaege.json (tools/zb-vorschlaege.mjs sammelt die Vorschlaege aller
+// Berichte, jeder belegt). Uebernehmen = derselbe Weg wie im Bericht (berZbUebernehmen: je Punkt eine Zentralbank-Notiz
+// mit rv = Vorschlags-Id, gesynct ueber research.notes) - "schon uebernommen" erkennt die App an rv, kein neuer Zustand.
+// Aeltere Sitzungen: die Notiz bekommt deren Datum und steht damit im Archiv.
+let _zbVs=null,_zbVsLaeuft=false,_zbVsAsset=null,_zbVsTag=null;
+const _zbVsWahl=new Set();
+function zbVsLaden(){
+  if(_zbVs||_zbVsLaeuft)return;_zbVsLaeuft=true;
+  fetch(DATA_BASE+'zb_vorschlaege.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store',signal:AbortSignal.timeout(15000)})
+    .then(r=>r.ok?r.json():null).then(j=>{_zbVs=j&&j.ccy?j:{ccy:{}};zbNeuZeichnen();if(document.getElementById('mZbVs')?.style.display!=='none')zbVsZeichnen();})
+    .catch(()=>{_zbVs={ccy:{},fehler:true};}).finally(()=>{_zbVsLaeuft=false;});
+}
+function zbVsSitzungen(ccy){return(_zbVs&&_zbVs.ccy&&_zbVs.ccy[ccy])||[];}
+// Offene (noch nicht uebernommene) Punkte; mit akt nur die der laufenden Sitzung
+function zbVsOffen(ccy,akt){
+  let da;try{da=berZbVorhanden();}catch(e){da=new Set();}
+  return zbVsSitzungen(ccy).filter(x=>!akt||tageAbstand(x.m,akt)<=ZB_TOL_TAGE).reduce((n,x)=>n+x.v.filter(v=>!da.has(v.id)).length,0);
+}
+const zbMd=t=>h(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+function zbVsAuf(assetId){_zbVsAsset=assetId;_zbVsTag=null;_zbVsWahl.clear();zbVsLaden();zbVsZeichnen();openM('mZbVs');}
+function zbVsZeig(tag){_zbVsTag=tag;zbVsZeichnen();}
+function zbVsWahl(id){_zbVsWahl.has(id)?_zbVsWahl.delete(id):_zbVsWahl.add(id);zbVsZeichnen();}
+function zbVsAlle(){
+  const l=zbVsSitzungen(macroCcyFor(_zbVsAsset)).find(x=>x.m===_zbVsTag);if(!l)return;
+  let da;try{da=berZbVorhanden();}catch(e){da=new Set();}
+  const offen=l.v.filter(v=>!da.has(v.id));
+  const alleAn=offen.every(v=>_zbVsWahl.has(v.id));
+  offen.forEach(v=>alleAn?_zbVsWahl.delete(v.id):_zbVsWahl.add(v.id));zbVsZeichnen();
+}
+function zbVsZeichnen(){
+  const sym=syms.find(x=>x.id===_zbVsAsset)||getSym();
+  const body=document.getElementById('zbVsBody'),titel=document.getElementById('mZbVsTitle'),knopf=document.getElementById('zbVsAdd');
+  if(!sym||!body)return;
+  const ccy=macroCcyFor(sym.id),bank=zbBank(ccy),l=zbVsSitzungen(ccy);
+  if(titel)titel.textContent=bank.name+' — suggested notes';
+  if(knopf){knopf.disabled=true;knopf.textContent='Add to card';}
+  if(!_zbVs){body.innerHTML='<div class="zb-leer">Loading suggestions …</div>';return;}
+  if(!l.length){body.innerHTML=`<div class="zb-leer">${_zbVs.fehler?'Suggestions could not be loaded.':'No suggestions yet · <i>they appear after each decision, minutes or speech</i>'}</div>`;return;}
+  if(!_zbVsTag||!l.some(x=>x.m===_zbVsTag))_zbVsTag=l[0].m;
+  let da;try{da=berZbVorhanden();}catch(e){da=new Set();}
+  const akt=zbAktSitzung(ccy,zbSitzungen(ccy));
+  const liste=l.map(x=>{const off=x.v.filter(v=>!da.has(v.id)).length;
+    return`<button class="zb-a-tag${x.m===_zbVsTag?' on':''}" onclick="zbVsZeig('${escJH(x.m)}')"><b>${h(fmtDayHdr(x.m))}</b><span class="zb-a-n">${off?`<b>${off}</b> open`:'all added'} · ${x.v.length}${tageAbstand(x.m,akt)<=ZB_TOL_TAGE?' · <i>current</i>':''}</span></button>`;}).join('');
+  const x=l.find(y=>y.m===_zbVsTag);
+  const offen=x.v.filter(v=>!da.has(v.id)),gew=offen.filter(v=>_zbVsWahl.has(v.id)).length;
+  const gruppen=ZB_SAEULEN.map(sl=>{const vs=x.v.filter(v=>v.s===sl.k);if(!vs.length)return'';
+    return`<div class="zb-vs-g" style="--zb-a:var(${sl.a})"><div class="zb-vs-gt">${icn(sl.ic,13)}<span>${h(sl.t)}</span></div>${vs.map(v=>{const ist=da.has(v.id),on=!ist&&_zbVsWahl.has(v.id);
+      return`<button type="button" class="rep-vs ${h(v.b)}${on?' on':''}${ist?' da':''}" ${ist?'disabled':`onclick="zbVsWahl('${escJH(v.id)}')"`} aria-pressed="${on}"><span class="rep-vs-box" aria-hidden="true"></span><span class="rep-vs-s">${BIAS_ZEICHEN[v.b]||'◆'} ${h(BIAS_WORT[v.b]||'neutral')}</span><span class="rep-vs-t">${zbMd(v.t)}${v.von?` <i class="zb-vs-von">${h(v.von)}</i>`:''}</span>${ist?'<i>Added</i>':''}</button>`;}).join('')}</div>`;}).join('');
+  const quellen=(x.q||[]).map(q=>`<a href="${h(q.u)}" target="_blank" rel="noopener">${h(q.t)}</a> <i>${h(q.s)} · ${h(q.d)}</i>`).join('<br>');
+  body.innerHTML=`<div class="zb-a">
+    <div class="zb-a-liste" role="list">${liste}</div>
+    <div class="zb-a-detail">
+      <div class="zb-a-kopf"><b>${h(x.bank||bank.kurz)}</b> · ${h(fmtDayHdr(x.m))}${x.entscheid?` · ${zbMd(x.entscheid)}`:''}</div>
+      <div class="zb-vs-hinweis"><i>Colours = view of the ${h(ccy)} · from the daily/weekly reports, each with sources</i>${offen.length?` · <button type="button" class="zb-vs-alle" onclick="zbVsAlle()">${offen.every(v=>_zbVsWahl.has(v.id))?'Clear selection':'Select all'}</button>`:''}</div>
+      <div class="rep-vs-w zb-vs-w">${gruppen}</div>
+      ${quellen?`<details class="zb-vs-q"><summary>Sources · ${(x.q||[]).length}</summary><div>${quellen}</div></details>`:''}
+    </div>
+  </div>`;
+  if(knopf){knopf.disabled=!gew;knopf.textContent=gew?`Add ${gew} to ${bank.kurz} card`:'Add to card';}
+}
+function zbVsUebernehmen(){
+  const ccy=macroCcyFor(_zbVsAsset),x=zbVsSitzungen(ccy).find(y=>y.m===_zbVsTag);if(!x)return;
+  const liste=x.v.filter(v=>_zbVsWahl.has(v.id)).map(v=>({id:v.id,ccy,s:v.s,b:v.b,t:v.t,m:x.m}));
+  if(!liste.length)return;
+  try{berZbUebernehmen(liste);}
+  catch(e){alert('The points could not be added: '+(e&&e.message||e));return;}
+  liste.forEach(v=>_zbVsWahl.delete(v.id));
+  zbVsZeichnen();zbNeuZeichnen();
+}
+
 export {zentralbankKarteHtml,zbFensterKontext,zbSitzungen,zbNotizen,ZB_SAEULEN};
 // Inline-Handler (onclick) brauchen die Funktionen am window.
-Object.assign(window,{zbEntscheidAuf,zbEntscheidSetzen,zbNeuFenster,zbVerschieben,zbQuittieren,zbArchivAuf,zbArchivZeig,zbSitzungen,zbNotizen});
+Object.assign(window,{zbVsAuf,zbVsZeig,zbVsWahl,zbVsAlle,zbVsUebernehmen,zbEntscheidAuf,zbEntscheidSetzen,zbNeuFenster,zbVerschieben,zbQuittieren,zbArchivAuf,zbArchivZeig,zbSitzungen,zbNotizen});

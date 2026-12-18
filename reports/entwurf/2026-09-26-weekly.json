@@ -64,6 +64,29 @@
      "u": "https://www.fxstreet.com/news/swiss-national-banks-martin-inflation-likely-to-remain-elevated-for-some-time-202609240816",
      "d": "2026-09-24"
     }
+   ],
+   "sitzung": "2026-09-24",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Hold at 0%"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Inflation forecasts slightly higher over the horizon"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Dropped the \"increased willingness\" to intervene against franc strength"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Martin: inflation likely to stay elevated for some time"
+    }
    ]
   }
  ],

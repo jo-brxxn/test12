@@ -128,6 +128,9 @@ const tief = o => Array.isArray(o) ? o.map(tief) : (o && typeof o === 'object') 
 const GETIPPT = /\d(?:\.\d+)?\s*%?\*{0,2}\s+vs\.?\s+[−-]?\d/;
 JSON.stringify(E, (k, v) => { if (typeof v === 'string' && k !== 'u' && GETIPPT.test(v)) fehlt.push('Getippter Daten-Vergleich (statt {rel:...}): ' + v); return v; });
 
+// 944: Ids je Waehrung fortlaufend ueber alle Eintraege (Sitzung + Reden derselben Bank im selben Bericht) - die
+// erste Bank behaelt ihre bisherigen Ids, damit schon uebernommene Punkte weiter als 'Added' erkannt werden.
+const vorher = (alle, zi) => alle.slice(0, zi).filter(x => x.ccy === alle[zi].ccy).reduce((n, x) => n + (x.vorschlaege || []).length, 0);
 const out0 = {
   v: 1, id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, stand: E.stand, erstellt: new Date().toISOString(),
   titel: E.titel, ton: E.ton, kernsatz: E.kernsatz, punkte: E.punkte || [],
@@ -141,12 +144,12 @@ const out0 = {
       return { a: as.map(a => ({ a, name: NAME[a] || a, ...bewegung(a) })), b: z.b, t: z.t, p: z.p || [], q: (z.q || []).map(quelle).filter(Boolean), ohneQuelle: !!z.ohneQuelle };
     }),
   })),
-  zentralbanken: (E.zentralbanken || []).map(z => ({ bank: z.bank, ccy: z.ccy, tag: z.tag || '', entscheid: z.entscheid, lesart: z.lesart || 'in line',
+  zentralbanken: (E.zentralbanken || []).map((z, zi, alle) => ({ bank: z.bank, ccy: z.ccy, tag: z.tag || '', entscheid: z.entscheid, lesart: z.lesart || 'in line',
     erwartet: z.erwartet || [], gesagt: z.gesagt || [], markt: z.markt || [], folge: z.folge || [], q: (z.q || []).map(quelle).filter(Boolean),
     // 932 Vorschlaege fuer die Central-bank-Karte (Nutzer 2026-12-17: "nach jeder Pressekonferenz ... Vorschlag ... zu
     // Stichpunkten ... die ich anklicken kann ... und die werden dann da rein uebernommen"): Saeule s, Richtung b aus Sicht
     // der Bank-Waehrung, Sitzung = Tag des Entscheids. Id fest, damit "schon uebernommen" erkannt wird.
-    sitzung: z.sitzung || '', vorschlaege: (z.vorschlaege || []).map((v, i) => ({ id: `${E.id}_${z.ccy}_${i + 1}`, s: v.s, b: v.b || 'neu', t: v.t })) })),
+    sitzung: z.sitzung || '', vorschlaege: (z.vorschlaege || []).map((v, i) => ({ id: `${E.id}_${z.ccy}_${i + 1 + vorher(alle, zi)}`, s: v.s, b: v.b || 'neu', t: v.t })) })),
   analyse: (E.analyse || []).map(x => ({ titel: x.titel, b: x.b || 'neutral', p: x.p || [], q: (x.q || []).map(quelle).filter(Boolean) })),
   setups: (E.setups || []).map(x => { const nv = niveaus(x.paar); const f = arr => (arr || []).map(t => fuell(t, nv));
     return { paar: x.paar, richtung: x.richtung, titel: x.titel, niveau: nv, these: f(x.these), trigger: f(x.trigger), bestaetigung: f(x.bestaetigung), ungueltig: f(x.ungueltig), termine: f(x.termine), q: (x.q || []).map(quelle).filter(Boolean) }; }),
@@ -168,13 +171,16 @@ if (fehlt.length) { console.error('ABBRUCH - nicht gefunden:\n  ' + fehlt.join('
 fs.mkdirSync('reports', { recursive: true });
 fs.writeFileSync(`reports/${E.id}.json`, JSON.stringify(out));
 let idx = { v: 1, berichte: [] }; try { idx = LESEN('reports/index.json'); } catch (e) {}
+const altEintrag = idx.berichte.find(b => b.id === E.id);   // 944: pdf-Feld beim Neubau behalten (BERICHT_OHNE_PDF)
 idx.berichte = idx.berichte.filter(b => b.id !== E.id);
 // 942: Titel/Kernsatz aus dem GEBAUTEN Bericht (Platzhalter eingesetzt) - bis 941 stand hier der Rohtext des Entwurfs,
 // das Deckblatt 30 Nov - 4 Dec zeigte "{rel:USD|Non Farm Payrolls}" statt (A -6K · F 90K · P 144K).
-idx.berichte.push({ id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, titel: out.titel, ton: E.ton, kernsatz: out.kernsatz });
+idx.berichte.push({ id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, titel: out.titel, ton: E.ton, kernsatz: out.kernsatz, ...(altEintrag && altEintrag.pdf ? { pdf: altEintrag.pdf } : {}) });
 idx.berichte.sort((a, b) => (b.datum + b.typ).localeCompare(a.datum + a.typ));
 idx.stand = out.erstellt;
 fs.writeFileSync('reports/index.json', JSON.stringify(idx, null, 1));
+// 944: Vorschlaege fuer die Central-bank-Karte aus ALLEN Berichten sammeln -> zb_vorschlaege.json (die Karte zeigt sie).
+if (fs.existsSync('tools/zb-vorschlaege.mjs')) try { const { spawnSync } = await import('child_process'); spawnSync(process.execPath, ['tools/zb-vorschlaege.mjs'], { stdio: 'inherit' }); } catch (e) { console.error('[bericht] zb-vorschlaege:', e.message); }
 console.log(`[bericht] ${E.id}: ${out.abschnitte.reduce((s, a) => s + a.zeilen.length, 0)} Zeilen, ${out.termine.length} Termine, Quellen ok`);
 // 942: PDF gleich mitbauen (tools/bericht-pdf.mjs, A4, Logo-Kopf + Seitenzahl je Seite). Nur im Repo (index.html da);
 // check/berichte.js B ruft dieses Skript in einem leeren Ordner auf. Schlaegt der Druck fehl: Bericht bleibt, Exit 2.

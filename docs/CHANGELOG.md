@@ -24947,3 +24947,14 @@ Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routi
 - **Gemessen** (Playwright, Tippen, 1400 + 390 px): Panel offen bei x = 76/64, 240 px breit, 24 Zeilen; Tippen auf GOOGL → `selId` GOOGL, Panel zu, markiert `__stocks`; keine JS-Fehler.
 - **Wächter:** `check/stapel.js` — Knopf `__stocks` da, jede `STOCK_IDS` im Stocks-Panel, keine im Assets-Panel. Gegenprobe `--gegenprobe-stocks` (eine Aktie zusätzlich ins Assets-Panel) rot.
 - Grün: nav, stapel, uebergang, namen, setupfilter.
+
+## 944 — Central-bank-Karte: Vorschläge aus Sitzungen, Protokollen, Reden + Backfill (2026-12-18)
+
+- **Nutzer 2026-12-18:** *„Punkt 1 kannst du umsetzen und hol das auch nach für alle letzten Notenbanksitzungen.“* (Punkt 1 = Karte nach Sitzung/Protokoll/Rede automatisch mit Stichpunkten je Säule vorbefüllen, per Klick übernehmen.)
+- **Vorher:** Vorschläge nur im Bericht (932), nur Entscheide; die Karte selbst wusste nichts davon.
+- **Jetzt:** `tools/zb-vorschlaege.mjs` → `zb_vorschlaege.json`; Karte: Knopf *Suggested n*, rote Stufe *n suggested points — review*, Fenster `mZbVs` mit Sitzungsliste + Punkten je Säule + *Add*. Übernehmen über denselben Weg wie im Bericht (`berZbUebernehmen`, `rv`).
+- **Backfill:** 12 Sitzungen 16.09.–05.11. aus den Wochenberichten (Fed ×2, BoE ×2, BoJ ×2, SNB, RBA ×2, RBNZ, BoC, ECB) + Fed-Reden 17./18.12. (Hammack, Goolsbee, Williams) + BoE Mann 18.12. Zusammen mit den Dezember-Sitzungen: **8 Banken, 20 Sitzungen, 70 Punkte**, jeder aus einem belegten Berichtsblock.
+- **Builder-Fixes:** Ids je Währung fortlaufend über alle Blöcke (vorher: zwei Blöcke derselben Währung → gleiche Ids); `pdf`-Feld des Index bleibt beim Neubau mit `BERICHT_OHNE_PDF` erhalten (vorher gelöscht).
+- **Gemessen** (Playwright, JPY): Knopf *Suggested 10*, rote Stufe *5 suggested points — review*, Fenster 3 Sitzungen / 5 Punkte, 2 gewählt → *Add 2 to BoJ card* → 2× *Added*, Zähler 10 → 8, keine JS-Fehler.
+- **Wächter:** `check/zbvorschlaege.js`, Gegenprobe rot (3 Befunde).
+- **Tagesbericht 18.12.** (BoJ 1,5 %, USD-Lauf, Micron) vorher separat gepusht; Webartikel zu heute waren hinter gesperrten Domains → nur Feed-Schlagzeilen + Kalender + Kurse, Richtung der zwei BoJ-Gegenstimmen bewusst offen gelassen.

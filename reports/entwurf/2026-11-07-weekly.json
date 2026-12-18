@@ -58,6 +58,24 @@
      "u": "https://www.fxstreet.com/news/australian-dollar-rba-hike-may-not-sustain-aud-gains-rabobank-202611021231",
      "d": "2026-11-02"
     }
+   ],
+   "sitzung": "2026-11-03",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 4.85%, vote 6–3 (three for hold at 4.60%)"
+    },
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Dropped the explicit reference to further hikes"
+    },
+    {
+     "s": "allg",
+     "b": "bear",
+     "t": "Bullock: sensible to wait and assess the data"
+    }
    ]
   },
   {
@@ -91,6 +109,19 @@
      "s": "FXStreet",
      "u": "https://www.fxstreet.com/analysis/review-hawkish-surprise-8-1-vote-mann-backed-50bp-to-425-202611051445",
      "d": "2026-11-05"
+    }
+   ],
+   "sitzung": "2026-11-05",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Hike 25 bp to 4.00%, vote 8–1"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Mann voted for 50 bp to 4.25% — no one voted to hold"
     }
    ]
   }

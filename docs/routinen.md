@@ -37,6 +37,9 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
   *TradingView price data*. Dann `python3 tools/marker_detail.py && node tools/marker.mjs`.
 - **Zentralbank-Vorschläge:** Gab es seit dem letzten Lauf einen Entscheid/eine Pressekonferenz, je Bank
   `sitzung` + `vorschlaege` im Entwurf (siehe *Vorschläge für die Central-bank-Karte* in `docs/navigation.md`).
+  **Seit 944 auch Protokolle (Minutes/Accounts) und Reden** von Stimmberechtigten: eigener Block `bank: "<Bank> speakers"`
+  bzw. `"<Bank> minutes"`, `sitzung` = Tag des letzten Entscheids, 1–3 Punkte. `tools/bericht.mjs` schreibt danach
+  `zb_vorschlaege.json` neu — die Datei gehört in denselben Commit.
 
 ## Nur Samstag (Recap 08:40)
 

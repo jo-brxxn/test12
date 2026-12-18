@@ -2451,6 +2451,17 @@ html.druck .rep-tab-wrap{overflow:visible}
 .rep-vs.bull .rep-vs-s{color:var(--green)}.rep-vs.bear .rep-vs-s{color:var(--red)}
 .rep-vs-t{flex:1 1 auto;min-width:0}
 .rep-vs-add{align-self:flex-start;height:34px}
+/* 944 Vorschlaege in der Central-bank-Karte (Fenster mZbVs) */
+.zb-arch.zb-vs-btn+.zb-arch{margin-left:6px}.zb-vs-btn.hat b{color:var(--accent)}
+.zb-banner-vs{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:28px}
+.zb-vs-hinweis{font-size:var(--fs-xs);color:var(--t2);margin:4px 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.zb-vs-alle{border:1px solid var(--bd);background:var(--card);border-radius:var(--rs);height:28px;padding:0 10px;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t1);cursor:pointer}
+.zb-vs-w{border-top:0;padding-top:0;gap:10px}
+.zb-vs-g{display:flex;flex-direction:column;gap:5px}
+.zb-vs-gt{display:flex;align-items:center;gap:6px;font:800 var(--fs-xs)/1.4 var(--ff-text);text-transform:uppercase;letter-spacing:.05em;color:var(--t1);border-left:3px solid var(--zb-a);padding-left:6px}
+.zb-vs-von{color:var(--t2);font-size:var(--fs-xs)}
+.zb-vs-q{margin-top:10px;font-size:var(--fs-xs);color:var(--t2)}.zb-vs-q summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
+.zb-vs-q a{color:var(--accent)}
 @media (hover:hover){.rep-vs:not(.da):hover{border-color:var(--accent)}}
 .rep-qf{margin-top:4px;border-top:1px solid var(--bd);padding-top:8px}
 .rep-qf>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
@@ -9342,11 +9353,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-943 - Eigener Stapel Stocks in der Leiste"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-944 - Central-bank-Karte: Vorschlaege aus Sitzungen/Reden je Saeule"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-943</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-944</span>
     </span>
   </div>
   <div class="hdr-r">
@@ -9970,6 +9981,15 @@ window.fxLogoSvg=function(art){
     <h3 id="mZbArchivTitle">Meeting archive</h3>
     <div id="zbArchivBody"></div>
     <div class="m-btns"><button class="btn g" onclick="closeM('mZbArchiv')">Done</button></div>
+  </div>
+</div>
+<!-- ZENTRALBANK-VORSCHLAEGE (944, Nutzer 2026-12-18): Punkte aus Sitzungen, Protokollen und Reden je Sitzung,
+     antippen + uebernehmen, js/zentralbank.js zbVsZeichnen -->
+<div class="ov" id="mZbVs" style="display:none">
+  <div class="modal zb-modal" style="max-width:min(1180px,96vw)">
+    <h3 id="mZbVsTitle">Suggested notes</h3>
+    <div id="zbVsBody"></div>
+    <div class="m-btns"><button class="btn" id="zbVsAdd" disabled onclick="zbVsUebernehmen()">Add to card</button><button class="btn g" onclick="closeM('mZbVs')">Done</button></div>
   </div>
 </div>
 <div class="ov" id="mHist" style="display:none">
