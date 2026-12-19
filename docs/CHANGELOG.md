@@ -24966,3 +24966,11 @@ Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routi
 - **Erster Lauf:** 4 Überraschungen in 7 Tagen (USD Import Prices +2,6σ, Building Permits −2,1σ, JPY Exports −1,7σ, Trade Balance −1,8σ). Feed-Status 14/15 ok — **German GfK Consumer Confidence (18.12.) ohne Actual** = echter Fund.
 - **Verworfen im Test:** Chips für alle verknüpften Assets (USD → 38 Chips), jetzt Währung + Assets mit Score-Änderung, Rest gezählt; Kalender-Datum zeigte den letzten Termin der Datei (2027-03-18) statt des fehlenden Releases.
 - **Wächter:** `check/meldungen.js` (Testordner + Browser), Gegenprobe rot.
+
+## 946 — Last results je Aktie (2026-12-19)
+Nutzer 2026-12-18: *„Nummer 4 auch“* (Earnings-Zusammenfassung nach 10-Q/8-K für die 24 Aktien).
+- **`earnings_notes.json`**: je Aktie `q`, `ende`, `datum`, 1–6 Punkte `{b,t}` (Guidance, Treiber, Risiken), Quellen `{t,s,u,d}`. Kuratiert nach dem Zahlentermin; Umsatz/Gewinn im Chart bleiben aus der SEC (`stock_data.json`).
+- Backfill 19.12.: letzte gemeldete Quartale aller 24 (Okt–Dez 2026), Quellen je Firma: Pressemitteilung/SEC + ein Bericht. Bewusst weggelassen: Meldungen nur einer Quelle mit Widerspruch (NVDA-Führungswechsel, GOOGL „raised vs maintained“).
+- Anzeige: Earnings-Karte, Block **Last results** unter dem Chart (Punkte mit Bias-Punkt, Sources zugeklappt wie in Reports). TSM/PL ohne SEC-Quartale: Hinweis + Block.
+- Wächter `check/earnings.js` (A Datei, S „SEC neuer als Zusammenfassung“, B Browser NVDA + TSM), Gegenprobe rot.
+- **Bekannter Datenfehler (nicht behoben):** `stock_data.json` ASTS `quartale` endet 2024-12-31 (SEC-Abruf in `tools/aktien.mjs` findet die 2025/26-Quartale nicht).

@@ -228,6 +228,26 @@ export function aktienDatenHolen(){
 const e=s=>H.escH(s==null?'':String(s));
 const zahl=(v,n=1,suf='')=>v==null||!isFinite(v)?'–':(Math.round(v*10**n)/10**n).toFixed(n)+suf;
 const geld=v=>{if(v==null||!isFinite(v))return'–';const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e12?(a/1e12).toFixed(2)+'T':a>=1e9?(a/1e9).toFixed(1)+'B':a>=1e6?(a/1e6).toFixed(0)+'M':a.toFixed(0));};
+// 946: Ergebnis-Zusammenfassung je Aktie (earnings_notes.json, kuratiert nach jedem
+// Zahlentermin, jeder Punkt mit datierter Quelle). Zahlen im Chart bleiben aus der SEC.
+let EN=null,enLaden=null;
+export function earningsNotes(){return EN;}
+function earningsHolen(){
+  if(EN||enLaden||!H)return;
+  enLaden=fetch(H.DATA_BASE+'earnings_notes.json?t='+Math.floor(Date.now()/3e5),{signal:AbortSignal.timeout(H.FEED_TIMEOUT_MS),cache:'no-store'})
+    .then(r=>r.ok?r.json():null).then(d=>{EN=d&&d.stocks?d:{stocks:{}};})
+    .catch(()=>{EN={stocks:{}};}).finally(()=>{enLaden=null;try{if(H.curPage()==='cur'&&STOCK_IDS.includes(H.getSym().id))H.renderDetail();}catch(e){}});
+}
+const fett=t=>e(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function ergebnisHtml(id,s){
+  if(!EN){earningsHolen();return`<div class="stk-gr stk-erg"><div class="stk-gr-t">Last results</div>${H.AB_LEER('Loading summary …')}</div>`;}
+  const n=EN.stocks&&EN.stocks[id];
+  if(!n||!(n.punkte||[]).length)return`<div class="stk-gr stk-erg"><div class="stk-gr-t">Last results</div>${H.AB_LEER(`Summary after the next results${s&&s.naechsteZahlen?' on '+e(H.fmtDayHdr(s.naechsteZahlen)):''}.`)}</div>`;
+  const q=(n.quellen||[]).filter(x=>x&&x.u);
+  return`<div class="stk-gr stk-erg"><div class="stk-gr-t">Last results</div><div class="stk-kopf"><b>${e(n.q)}</b> <i>reported ${e(H.fmtDayHdr(n.datum))}</i></div>`
+    +`<ul class="stk-ul">${n.punkte.map(x=>`<li ${farbe(x.b==='neu'?null:x.b)}><span>${fett(x.t)}</span></li>`).join('')}</ul>`
+    +(q.length?`<details class="rep-qf"><summary>Sources <b>${q.length}</b></summary><div class="rep-q">${q.map(x=>`<a href="${e(x.u)}" target="_blank" rel="noopener" title="${e(x.t)}"><span>${e(x.s)}</span>${e(x.t)} <i>${e(x.d||'')}</i></a>`).join('')}</div></details>`:'')+`</div>`;
+}
 function leer(t,txt){return H.abTile(t,'',H.AB_LEER(txt),' ab-aktie');}
 function datenOderLeer(id,titel){
   if(!ST){if(!stFehler)aktienDatenHolen();return{leer:leer(titel,stFehler?'stock_data.json could not be loaded.':'Loading company data …')};}
@@ -357,7 +377,9 @@ export function karteZahlen(c){
   const q=s.quartale||[];
   const tg=s.naechsteZahlen?H.daysUntil(s.naechsteZahlen):null;
   const kopf=`<div class="stk-kopf">Next results <b>${s.naechsteZahlen?e(H.fmtDayHdr(s.naechsteZahlen)):'–'}</b>${tg!=null&&tg>=0?` <span class="ir-next${tg<=7?' soon':''}">${tg}d</span>`:''}</div>`;
-  if(q.length<2)return H.abTile('Earnings','',kopf+H.AB_LEER('No quarterly history yet.'),' ab-aktie');
+  const erg=ergebnisHtml(c.id,s);
+  const info=['Quarterly revenue and net income from the company\'s 10-Q/10-K filings at the SEC.','Next results date from Yahoo Finance.','Last results: short summary after each results date (guidance, drivers, risks), every point from the dated sources listed below it.'];
+  if(q.length<2)return H.abTile('Earnings','',kopf+H.AB_LEER('No quarterly history from SEC filings (foreign or new filer).')+erg,' ab-aktie',null,info);
   const W=480,Hh=110,pad=6,mx=Math.max(...q.map(x=>Math.max(x[1]||0,Math.abs(x[2]||0))))||1;
   const bw=(W-2*pad)/q.length,null0=Hh-22;
   const sk=v=>v/mx*(null0-pad);
@@ -367,5 +389,5 @@ export function karteZahlen(c){
       +(i%2?'':`<text x="${(x0+bw/2).toFixed(1)}" y="${Hh-6}" text-anchor="middle" font-size="11" fill="var(--t3)">${e(x[0].slice(2,7).replace('-','/'))}</text>`);}).join('');
   const l=q[q.length-1];
   const fuss=`<div class="ab-foot"><span><span class="ab-foot-l">Last quarter</span> <b>${e(H.fmtDayHdr(l[0]))}</b></span><span><span class="ab-foot-l">Revenue</span> <b>${geld(l[1])}</b> ${l[3]!=null?`<b ${farbe(l[3]>=0?'bull':'bear')}>${l[3]>=0?'+':''}${zahl(l[3],1,'%')} y/y</b>`:''}</span><span><span class="ab-foot-l">Net income</span> <b>${geld(l[2])}</b></span></div>`;
-  return H.abTile('Earnings','',kopf+`<div class="stk-chart"><div class="stk-chart-t"><span class="stk-lg"><i style="background:var(--blue);opacity:.55"></i>Revenue</span> <span class="stk-lg"><i style="background:${H.biasCss('bull')}"></i>Net income</span> <i>last ${q.length} quarters, SEC filings</i></div><svg viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" class="stk-svg">${bars}<line x1="${pad}" x2="${W-pad}" y1="${null0}" y2="${null0}" stroke="var(--bd2)"/></svg></div>`+fuss,' ab-aktie',null,['Quarterly revenue and net income from the company\'s 10-Q/10-K filings at the SEC.','Next results date from Yahoo Finance.']);
+  return H.abTile('Earnings','',kopf+`<div class="stk-chart"><div class="stk-chart-t"><span class="stk-lg"><i style="background:var(--blue);opacity:.55"></i>Revenue</span> <span class="stk-lg"><i style="background:${H.biasCss('bull')}"></i>Net income</span> <i>last ${q.length} quarters, SEC filings</i></div><svg viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" class="stk-svg">${bars}<line x1="${pad}" x2="${W-pad}" y1="${null0}" y2="${null0}" stroke="var(--bd2)"/></svg></div>`+fuss+erg,' ab-aktie',null,info);
 }

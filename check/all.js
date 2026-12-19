@@ -66,6 +66,7 @@ const PRUEFUNGEN = [
   { n: 'backpille', s: 20, d: 'Zurueck-Pille nur auf der Zielseite des Go-to, jeder andere Seitenwechsel raeumt sie ab', f: 'check/backpille.js', args: [], browser: true },
   { n: 'retailwahl', s: 29, d: 'Go to Retail: Paar-Auswahl (Waehrungen, bei USD + Non-FX getrennt)', f: 'check/retailwahl.js', args: [], browser: true },
   { n: 'meldungen', s: 20, d: 'Meldungen: Datenueberraschung > 1,5 Sigma (Richtung, Historie >= 8), Feed-Grenzen, Notifications-Fenster + Zaehler', f: 'check/meldungen.js', args: [], browser: true },
+  { n: 'earnings', s: 15, d: 'Last results je Aktie: 24 Eintraege mit datierten Quellen, nicht hinter der SEC, Anzeige in der Earnings-Karte', f: 'check/earnings.js', args: [], browser: true },
   { n: 'zbvorschlaege', s: 25, d: 'Central-bank-Vorschlaege: jede Berichts-Vorschlag in zb_vorschlaege.json, jede Bank, Uebernehmen im Fenster', f: 'check/zbvorschlaege.js', args: [], browser: true },
   { n: 'stapel',    s: 27,  d: 'Asset-Stapel: Panelbreite haengt nicht an den Scores', f: 'check/stapel.js', args: [], browser: true },
   { n: 'archiv',    s: 28,  d: 'Lange Kurshistorie erst bei Bedarf, Lade-Logo, Scores unberuehrt', f: 'check/archiv.js', args: [], browser: true },
