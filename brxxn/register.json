@@ -1,0 +1,19 @@
+{
+  "stand": "2026-12-19",
+  "einstellungen": {
+    "frist_tage": 14,
+    "beratung_tage": 7,
+    "max_worker": 5,
+    "min_bund": 3,
+    "koordinator_modell": "claude-opus-5-5",
+    "worker_modell": "sonnet",
+    "waehrung": "EUR"
+  },
+  "koordinator": { "session_id": null },
+  "worker": [],
+  "buende": [],
+  "freigaben": [],
+  "verlauf": [
+    { "datum": "2026-12-19", "ereignis": "System angelegt, noch kein Worker gestartet" }
+  ]
+}
