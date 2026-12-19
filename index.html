@@ -2387,6 +2387,24 @@ html.druck .rep-tab-wrap{overflow:visible}
 .rep-anz{margin-left:auto;font:800 var(--fs-xs)/1 var(--ff-text);color:var(--t2);background:var(--ctl-bg);border-radius:999px;padding:5px 9px}
 .rep-zp>button{height:var(--h-s);padding:0 8px;font-size:var(--fs-xs);font-weight:700;color:var(--t1);background:transparent;border:0;cursor:pointer}
 .rep-zp>button.on{background:var(--ui-act)!important;color:var(--ui-act-fg)!important}
+/* Feedback (950): Claude -> Nutzer, feedback.json; Karten = .ngp-karte, Gruppen-Kopf = .rep-monat-k */
+.fb-n{font-style:normal;font-weight:800;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--ctl-bg);color:var(--t1)}
+.rep-zp>button.on .fb-n{background:rgba(255,255,255,.2);color:inherit}
+.fb-info{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:-4px 0 14px;font-size:var(--fs-sm);color:var(--t2)}
+.fb-info b{color:var(--t1)}.fb-info i{margin-left:auto;font-size:var(--fs-xs)}.fb-info i.alt{color:var(--a-infl);font-weight:700}
+.fb-gruppe .rep-monat-k span{color:var(--fb)}
+.fb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fb-k{border-left:3px solid var(--fb);display:flex;flex-direction:column;gap:6px}
+.fb-kopf{display:flex;align-items:center;gap:8px;font:700 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
+.fb-ber{color:var(--fb)}
+.fb-prio{padding:3px 7px;border-radius:999px;border:1px solid currentColor}
+.prio-high .fb-prio{color:var(--red)}
+.fb-dat{margin-left:auto;font-style:normal;text-transform:none;letter-spacing:0}
+.fb-titel{font:700 var(--fs-kt)/1.25 var(--ff-text);color:var(--t1)}
+.fb-ul{margin:0}
+.fb-go{align-self:flex-start;margin-top:4px}
+.fb-done{margin-top:16px}
+@media (max-width:480px){.fb-info span{display:none}}
 .rep-typ{font:800 var(--fs-xs)/1 var(--ff-text);text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:6px;color:#fff;background:var(--a-rate)}
 .rep-typ.t-weekly{background:var(--a-cot)}.rep-typ.t-outlook{background:var(--a-lab)}.rep-typ.t-weekend{background:var(--a-grow)}
 .rep-ton{align-self:flex-start;font:800 var(--fs-xs)/1 var(--ff-text);padding:4px 8px;border-radius:999px;border:1px solid currentColor;color:var(--t2)}
@@ -9384,11 +9402,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-949 - Meldungen: Datenueberraschung (1,5 Sigma) + Feed-Ueberwachung"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-950 - Reports: Segment Feedback (feedback.json)"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-949</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-950</span>
     </span>
   </div>
   <div class="hdr-r">

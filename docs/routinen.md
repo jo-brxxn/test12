@@ -27,6 +27,10 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
 5. **Commit + Push auf `main`** (Commit-Footer wie in den bisherigen Commits). Kein VERSION-CHECK nötig, solange
    `index.html` unverändert bleibt.
 6. Am Ende eine **kurze** Zusammenfassung (was gebaut, was fehlte, welche Quelle fehlte).
+7. **Feedback (950):** `feedback.json` pflegen — neue Schwächen/Datenlücken/Entscheidungen, die beim Lauf auffielen, als Punkt
+   (`art` decision|weakness|data, `prio`, `titel`, 1–8 Stichpunkte ≤ 160 Zeichen, optional `ziel` {sym}|{tab}); Erledigtes auf
+   `"status":"done"` + `erledigt` (Datum, kurz was). `stand` = heute. Nichts Ausgedachtes: nur Gemessenes/Belegtes.
+   `check/feedback.js` (S rot nach 8 Tagen ohne Pflege). Gleicher Commit wie der Bericht.
 
 ## Nur Tagesbericht (Mo–Fr)
 

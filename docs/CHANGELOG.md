@@ -25004,3 +25004,13 @@ Nutzer (iPad-Screenshot, Stand 943): *„die pdf [füllt] das Fenster nicht rich
 - **Fehlerklasse:** alle 63 Fenster bei 390/820/1180 gescannt – keines braucht seitliches Scrollen als Ganzes (breite Tabellen haben eigene Hüllen, z. B. `.rep-tab-wrap`).
 - Wächter `check/fensterquer.js` (A alle Fenster overflow-x hidden + kein Überstand, B Blatt = Leserbreite), Gegenprobe rot.
 - Nebenbefund: das iPad lief auf **943** (aktuell 949) – Seite neu laden bzw. App schließen und öffnen, sonst fehlen 944–949.
+
+## 950 — Reports: Segment Feedback (2026-12-19)
+
+Nutzer: *„mach auf der Report-Seite noch ein Segment … Feedback … da sagst du alles, was ich verbessern muss, auf der Webseite, was dir aufgefallen ist … die direkte Kommunikation von dir zu mir“* (UI: *Feedback*, Gruppen *Your call* / *Weaknesses* / *Data gaps*).
+- Segment **Reports | Feedback** (`.zp`, Zähler offene Punkte), Ansicht in `js/berichte.js` (`berSicht`, `fbHtml`), Daten `feedback.json` (lazy beim Öffnen).
+- Startbestand 9 Punkte: Routinen auf Opus (≈ 2,7/3,2 $ je Lauf), CHF Wages, Platz-Audit (9 Fixes), Market-Sentiment-Karte, Charts je Setup im PDF, iPad 949, rote Alt-Wächter, SEC-Lücken (ASTS/TSM/PL), GfK ohne Actual.
+- Bewusst **nur lesen** (kein Nutzer-Zustand → kein Sync, Regel 1 greift nicht); Antwort im Chat, Claude setzt `done`.
+- Routinen pflegen die Datei (`docs/routinen.md` Schritt 7). Wächter `check/feedback.js` (A/S/B), Gegenprobe rot (A + B).
+- Gemessen 1440/390 px: 9 Karten, kein seitlicher Überstand (scrollWidth = Viewport), 0 JS-Fehler.
+

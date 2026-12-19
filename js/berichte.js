@@ -130,8 +130,57 @@ function deckblatt(b) {
     <span class="rep-cv-fuss"><span class="rep-ton ${t[1]}">${t[0]}</span>${pdf ? `<span class="rep-cv-pdf">${pdf}</span>` : ''}</span>
   </button>`;
 }
+// ── Feedback (950, Nutzer 2026-12-19: "auf der Report-Seite noch ein Segment ... Feedback ... da sagst du alles,
+// was ich verbessern muss, auf der Webseite, was dir aufgefallen ist ... die direkte Kommunikation von dir zu mir") ──
+// Datei feedback.json, geschrieben von Claude (Sitzung + Routinen); die App liest nur. Antwort des Nutzers im Chat,
+// Claude setzt "status":"done" - deshalb kein Nutzer-Zustand und kein Sync. Ansichtswahl = Sitzung.
+const SICHT = [['lib', 'Reports'], ['fb', 'Feedback']];
+const FB_ART = [['decision', 'Your call', 'var(--a-rate)'], ['weakness', 'Weaknesses', 'var(--red)'], ['data', 'Data gaps', 'var(--a-infl)']];
+const FB_PRIO = { high: 'High', mid: 'Medium', low: 'Low' };
+let _sicht = SS('fxpro_rep_sicht') === 'fb' ? 'fb' : 'lib', _fb = null, _fbFehler = '', _fbLaedt = false;
+async function fbLaden() {
+  if (_fbLaedt) return; _fbLaedt = true;
+  try { const d = await holeJson('feedback.json'); _fb = d && Array.isArray(d.punkte) ? d : null; _fbFehler = _fb ? '' : 'Feedback file is empty'; }
+  catch (e) { _fbFehler = 'Feedback could not be loaded (' + (e && e.message || e) + ')'; }
+  _fbLaedt = false;
+  if (H.curPage() === 'reports') renderBerichte();
+}
+function fbZiel(z) {
+  if (!z) return '';
+  if (z.sym) return `<button type="button" class="btn g fb-go" onclick="gotoSym('${H.escJH(z.sym)}')">Open ${esc(z.sym)}</button>`;
+  if (z.tab) return `<button type="button" class="btn g fb-go" onclick="showTab('${H.escJH(z.tab)}')">Open ${esc(z.tab[0].toUpperCase() + z.tab.slice(1))}</button>`;
+  return '';
+}
+function fbKarte(p) {
+  return `<div class="ngp-karte fb-k prio-${esc(p.prio || 'low')}">
+    <div class="fb-kopf"><span class="fb-ber">${esc(p.bereich || '')}</span><span class="fb-prio">${esc(FB_PRIO[p.prio] || 'Low')}</span><i class="fb-dat">${dat(p.datum)}</i></div>
+    <div class="fb-titel">${md(p.titel)}</div>
+    <ul class="rep-p fb-ul">${(p.punkte || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>${fbZiel(p.ziel)}</div>`;
+}
+function fbHtml() {
+  if (!_fb) {
+    if (!_fbFehler) fbLaden();
+    return _fbFehler ? `<div class="ab-tile rep-leer"><b>${esc(_fbFehler)}</b><button type="button" class="btn g" onclick="berFbNeu()">Retry</button></div>` : `<div class="ab-tile rep-leer">Loading feedback …</div>`;
+  }
+  const offen = _fb.punkte.filter(p => p.status !== 'done'), fertig = _fb.punkte.filter(p => p.status === 'done');
+  const rang = { high: 0, mid: 1, low: 2 };
+  const alt = !_fb.stand || Date.now() - Date.parse(_fb.stand + 'T23:59:59Z') > 7 * 864e5;
+  const kopf = `<div class="fb-info"><b>From Claude</b><span>· open decisions, weaknesses, data gaps</span><i class="${alt ? 'alt' : ''}">updated ${dat(_fb.stand)}</i></div>`;
+  const gruppen = FB_ART.map(([k, l, f]) => {
+    const g = offen.filter(p => p.art === k).sort((a, b) => (rang[a.prio] ?? 3) - (rang[b.prio] ?? 3));
+    return g.length ? `<div class="rep-monat fb-gruppe" style="--fb:${f}"><div class="rep-monat-k"><span>${l}</span><i>${g.length}</i></div><div class="fb-grid">${g.map(fbKarte).join('')}</div></div>` : '';
+  }).join('');
+  const done = fertig.length ? `<details class="rep-qf fb-done"><summary>Done · ${fertig.length}</summary><ul class="rep-p">${fertig.map(p => `<li><b>${md(p.titel)}</b>${p.erledigt ? ` <i>${esc(p.erledigt)}</i>` : ''}</li>`).join('')}</ul></details>` : '';
+  return kopf + (gruppen || `<div class="ab-tile rep-leer">Nothing open right now</div>`) + done;
+}
+export function berSicht(k) { _sicht = k === 'fb' ? 'fb' : 'lib'; SS('fxpro_rep_sicht', _sicht); renderBerichte(); }
+export function berFbNeu() { _fb = null; _fbFehler = ''; renderBerichte(); }
+
 export function renderBerichte() {
   const el = document.getElementById('repBody'); if (!el) return;
+  const sichtSeg = `<span class="zp rep-zp" role="group" aria-label="View">${SICHT.map(([k, l]) => `<button type="button" class="${_sicht === k ? 'on' : ''}" onclick="berSicht('${k}')">${l}${k === 'fb' && _fb ? ` <i class="fb-n">${_fb.punkte.filter(p => p.status !== 'done').length}</i>` : ''}</button>`).join('')}</span>`;
+  if (_sicht === 'fb') { el.innerHTML = `<div class="chart-leiste rep-leiste">${sichtSeg}</div>${fbHtml()}`; return; }
+  if (!_fb && !_fbFehler) fbLaden();
   if (!_index) {
     if (!_indexFehler) indexLaden();
     el.innerHTML = _indexFehler ? `<div class="ab-tile rep-leer"><b>${esc(_indexFehler)}</b><button type="button" class="btn g" onclick="berNeuLaden()">Retry</button></div>` : `<div class="ab-tile rep-leer">Loading reports …</div>`;
@@ -144,7 +193,7 @@ export function renderBerichte() {
   const gruppen = []; liste.forEach(b => { const d = new Date((b.bis || b.datum) + 'T12:00:00Z'), k = isNaN(d) ? '' : MONAT[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); const g = gruppen[gruppen.length - 1]; if (g && g[0] === k) g[1].push(b); else gruppen.push([k, [b]]); });
   const inhalt = liste.length ? gruppen.map(([k, l]) => `<div class="rep-monat"><div class="rep-monat-k"><span>${esc(k)}</span><i>${l.length}</i></div><div class="rep-covers">${l.map(deckblatt).join('')}</div></div>`).join('')
     : `<div class="ab-tile rep-leer">No reports of this type yet</div>`;
-  el.innerHTML = `<div class="chart-leiste rep-leiste">${seg}<span class="rep-anz">${alle.length} reports</span></div>${inhalt}`;
+  el.innerHTML = `<div class="chart-leiste rep-leiste">${sichtSeg}${seg}<span class="rep-anz">${alle.length} reports</span></div>${inhalt}`;
 }
 
 // ── Fenster (942) ───────────────────────────────────────────────────────────
@@ -279,5 +328,5 @@ export async function berDruckSeite(id) {
   return { titel: r.titel, typ: TYPEN[r.typ] || r.typ, spanne: spanne(r).replace(/<[^>]+>/g, '') };
 }
 export function berNeuLaden() { _index = null; _indexFehler = ''; _cache.clear(); _fehler.clear(); renderBerichte(); }
-export const BER_WINDOW = { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen };
-Object.assign(window, { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen });
+export const BER_WINDOW = { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen, berSicht, berFbNeu };
+Object.assign(window, { berWahl, berOeffnen, berZu, berPdf, berDruckSeite, berFilter, berNeuLaden, berVsWahl, berVsUebernehmen, berSicht, berFbNeu });

@@ -1900,6 +1900,12 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Datenverlust ausgeschlossen: beim Verstecken läuft `flushAndSave()`, ein offener Push wird beim Start nachgeholt. Wächter `check/neuladen.js`.
 
 
+## Reports → Feedback (950)
+- Nutzer 2026-12-19: *„auf der Report-Seite noch ein Segment … Feedback … da sagst du alles, was ich verbessern muss … die direkte Kommunikation von dir zu mir“*.
+- Segment `.zp` **Reports | Feedback** links in der Bedienleiste (Zähler = offene Punkte); Typ-Filter nur in *Reports*. Wahl = Sitzung (`fxpro_rep_sicht`).
+- `feedback.json`, gepflegt von Claude (Sitzung + Routinen, `docs/routinen.md` Schritt 7): Gruppen **Your call** · **Weaknesses** · **Data gaps**, je Punkt `.ngp-karte` mit Bereich, Priorität, Datum, Stichpunkten, optional Knopf *Open …*; Erledigtes zugeklappt unter *Done*.
+- **Nur lesen, kein Sync:** der Nutzer antwortet im Chat, Claude setzt `status: done`.
+
 ## KI-Lage (948)
 - **Dashboard → Your insights:** oben *What stands out* (3–5 KI-Punkte aus `ki_lage.json`, Bias-Punkt, Herkunft im Tooltip), darunter die regelbasierten Befunde wie bisher.
 - **Notes → Economy** (dritter Schalter neben Market map | Gameplan): je Währung eine `.ngp-karte`, drei Säulen mit **Live-Score** + KI-Zeile; Klick öffnet das Asset.

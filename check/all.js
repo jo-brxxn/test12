@@ -69,6 +69,7 @@ const PRUEFUNGEN = [
   { n: 'earnings', s: 15, d: 'Last results je Aktie: 24 Eintraege mit datierten Quellen, nicht hinter der SEC, Anzeige in der Earnings-Karte', f: 'check/earnings.js', args: [], browser: true },
   { n: 'kartenvorschlag', s: 12, d: 'Pinned note -> Karten-Vorschlag aus Stichworten (Knopf Move to <Karte>, Fenster vorausgewaehlt)', f: 'check/kartenvorschlag.js', args: [], browser: true },
   { n: 'kilage', s: 15, d: 'KI-Lage: What stands out (Dashboard) + Economy (Notes), keine Ziffern in KI-Texten, Live-Scores, nicht aelter als 4 Tage', f: 'check/kilage.js', args: [], browser: true },
+  { n: 'feedback', s: 15, d: 'Reports > Feedback: feedback.json (Stichpunkte <= 160 Zeichen, nicht aelter als 8 Tage), Segment, Karten = offene Punkte, Ziel-Knoepfe', f: 'check/feedback.js', args: [], browser: true },
   { n: 'fensterquer', s: 12, d: 'Kein Fenster wandert seitlich (overflow-x hidden, kein Ueberstand), Bericht-Blatt fuellt den Leser (1180/1440/390)', f: 'check/fensterquer.js', args: [], browser: true },
   { n: 'zbvorschlaege', s: 25, d: 'Central-bank-Vorschlaege: jede Berichts-Vorschlag in zb_vorschlaege.json, jede Bank, Uebernehmen im Fenster', f: 'check/zbvorschlaege.js', args: [], browser: true },
   { n: 'stapel',    s: 27,  d: 'Asset-Stapel: Panelbreite haengt nicht an den Scores', f: 'check/stapel.js', args: [], browser: true },

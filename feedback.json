@@ -1,0 +1,133 @@
+{
+  "stand": "2026-12-19",
+  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
+  "punkte": [
+    {
+      "id": "routinen-modell",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "Routines",
+      "prio": "high",
+      "titel": "Routines run on the most expensive model",
+      "punkte": [
+        "No model set → default = **Opus**",
+        "Daily report **≈ $2.7**, Saturday recap **≈ $3.2** per run",
+        "Suggestion: daily + weekend on **Sonnet**, week ahead stays on Opus (setups)"
+      ]
+    },
+    {
+      "id": "chf-wages",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "CHF",
+      "prio": "mid",
+      "titel": "CHF wages: source of the quarterly values unclear",
+      "punkte": [
+        "Official **wage index = once a year** (April)",
+        "TradingView shows quarterly values with gaps, no release found",
+        "Suggestion: leave wages out, employment back in (BESTA, quarterly)"
+      ],
+      "ziel": {
+        "sym": "CHF"
+      }
+    },
+    {
+      "id": "platz-audit",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "Layout",
+      "prio": "mid",
+      "titel": "Space audit: 9 fixes waiting for your OK",
+      "punkte": [
+        "Calendar: **34** empty *No events* rows → hide empty days",
+        "*Score effect* alone on its own line (COT, Retail, Seasonality)",
+        "Bias scores card: **104 px** empty at 1440 px",
+        "820 px: *Macro* quick link alone on a second row",
+        "Stocks at 820 px: 3 columns too narrow, labels clipped",
+        "Widows in titles and legends → balanced line breaks",
+        "Chart marker text cut off at zoom 1",
+        "Asset calendar card: *Covers …* wraps to 2 lines"
+      ]
+    },
+    {
+      "id": "sentiment-karte",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "Dashboard",
+      "prio": "low",
+      "titel": "Which card did you mean by Market Sentiment?",
+      "punkte": [
+        "AI points now sit in **Your insights**",
+        "Alternative: the *Sentiment & COT* card"
+      ],
+      "ziel": {
+        "tab": "dashboard"
+      }
+    },
+    {
+      "id": "pdf-charts",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "Reports",
+      "prio": "low",
+      "titel": "Chart per trade setup in the PDF?",
+      "punkte": [
+        "Today: setups as text with levels only",
+        "Option: small price chart with entry / stop / target per setup"
+      ]
+    },
+    {
+      "id": "ipad-949",
+      "datum": "2026-12-19",
+      "art": "decision",
+      "bereich": "Reports",
+      "prio": "low",
+      "titel": "iPad: report window fixed?",
+      "punkte": [
+        "Fix shipped with version **949** (sheet full width, no side scroll)",
+        "Only testable in Safari on your device"
+      ]
+    },
+    {
+      "id": "pruefungen-rot",
+      "datum": "2026-12-19",
+      "art": "weakness",
+      "bereich": "Quality",
+      "prio": "mid",
+      "titel": "Older checks still red",
+      "punkte": [
+        "*Market map* window: Escape not guarded against unsaved input",
+        "Notes plan: tap on a marker does not open the recap",
+        "Also red: data layout, economy, themes, y-axis, units, filters, tables, start load, note titles"
+      ]
+    },
+    {
+      "id": "sec-luecken",
+      "datum": "2026-12-19",
+      "art": "data",
+      "bereich": "Stocks",
+      "prio": "low",
+      "titel": "Stocks without current quarterly figures",
+      "punkte": [
+        "**ASTS**: SEC quarters end 12/2024",
+        "**TSM**, **PL**: no SEC quarters (foreign / new filer)",
+        "Earnings notes cover them, the figures table stays empty"
+      ]
+    },
+    {
+      "id": "gfk",
+      "datum": "2026-12-19",
+      "art": "data",
+      "bereich": "EUR",
+      "prio": "low",
+      "titel": "German GfK consumer climate without actual",
+      "punkte": [
+        "Last release has no actual in the feed",
+        "Row stays on the previous value until the next release"
+      ],
+      "ziel": {
+        "sym": "EUR"
+      }
+    }
+  ]
+}
