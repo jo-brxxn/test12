@@ -38,7 +38,7 @@ const PORT = process.env.PORT || 8935, GP = process.argv.includes('--gegenprobe'
       rk: [...document.querySelectorAll('.ngp-rk-b')].map(x => x.getAttribute('onclick')), dots: document.querySelectorAll('.ngp-dot').length,
       kal: document.querySelectorAll('.ngp-kal:not(.we)').length, kalWe: document.querySelectorAll('.ngp-kal.we').length, rc: document.querySelectorAll('.ngp-recap').length }));
     if (W > 1000 && /Gameplan/.test(B.nav)) F.push(o + ' B: "Gameplan" steht noch in der Seitenleiste');
-    if (B.sw.join('|') !== 'Market map|Gameplan') F.push(o + ' B: Umschalter ' + JSON.stringify(B.sw));
+    if (B.sw.join('|') !== 'Market map|Gameplan|Economy') F.push(o + ' B: Umschalter ' + JSON.stringify(B.sw));   // 948: dritte Ansicht Economy (js/kilage.js)
     const fx = ['USD', 'EUR', 'GBP', 'CHF', 'JPY', 'CAD', 'AUD', 'NZD'].filter(c => !B.rk.some(x => x.includes("'" + c + "'")));
     if (fx.length) F.push(o + ' B: Ranking ohne ' + fx.join(','));
     if (B.dots !== 7 || B.kal !== 5 || B.kalWe !== 2 || B.rc !== 5) F.push(o + ' B: Zeitleiste ' + JSON.stringify({ dots: B.dots, kal: B.kal, kalWe: B.kalWe, rc: B.rc }));
