@@ -24987,3 +24987,12 @@ Nutzer 2026-12-18 Punkt 6: *„Nummer 6 auch“* (Notiz automatisch Karte + Wäh
   - Notes: dritte Ansicht **Economy** neben Market map | Gameplan: je Währung eine Karte (`.ngp-karte`), Inflation · Labour market · Economic growth mit **Live-Score** (`rubScoreByName`) + KI-Zeile.
   - Datei `ki_lage.json` (Tagesroutine). **Keine Ziffern in KI-Texten** (Regel 4), älter als 3 Tage = „AI read“ in Bernstein.
   - Wächter `check/kilage.js` (A Datei, Z Ziffern, S > 4 Tage, B Browser), Gegenprobe rot.
+
+## Platz-Audit (2026-12-19, kein App-Code)
+Nutzer: *„Die KI soll auch mal einmal durch die Webseite gehen und freie Zeilen finden oder Verbesserungen vorschlagen …
+Generell auch Schwächen herausfinden.“* — `tools/platz-audit.mjs` misst 19 Seiten + 4 Asset-Seiten bei 1440/820/390 px
+(W Witwe, Z zusammenlegbar, L leerer Raum, A abgeschnitten, D doppelt). Erster Lauf: Z 141, W 96, A 27, D 6, L 1 – Z danach
+geschärft (Inline-Elemente und absolut gesetzte Achsen sind keine Zeilen). Bestätigt per Screenshot: Kalender 34 Zeilen
+„No events“ + doppeltes TODAY, Aktien-Reihe bei 820 px dreispaltig zu schmal (Werte und „Undervalued“ abgeschnitten,
+Kopf „HISTO RY“), Score-Effekt-Zeilen der Positionierungskarten einzeln, Bias scores 104 px leer (1440), „COT ›“ doppelt.
+Befund im Chat, Umsetzung nach Wahl des Nutzers.
