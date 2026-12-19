@@ -24958,3 +24958,11 @@ Nutzer: *„in Setups kannst du die Spalte ausblenden … richte jetzt die Routi
 - **Gemessen** (Playwright, JPY): Knopf *Suggested 10*, rote Stufe *5 suggested points — review*, Fenster 3 Sitzungen / 5 Punkte, 2 gewählt → *Add 2 to BoJ card* → 2× *Added*, Zähler 10 → 8, keine JS-Fehler.
 - **Wächter:** `check/zbvorschlaege.js`, Gegenprobe rot (3 Befunde).
 - **Tagesbericht 18.12.** (BoJ 1,5 %, USD-Lauf, Micron) vorher separat gepusht; Webartikel zu heute waren hinter gesperrten Domains → nur Feed-Schlagzeilen + Kalender + Kurse, Richtung der zwei BoJ-Gegenstimmen bewusst offen gelassen.
+
+## 945 — Meldungen: Datenüberraschung + Feed-Überwachung (2026-12-19)
+
+- **Nutzer 2026-12-18:** *„Nummer 2 kannst du auch umsetzen. Nummer 3 auch.“* (2 = Release > 1,5σ vom Forecast → Meldung mit betroffenen Assets + Score-Änderung; 3 = jeder Feed aktuell? Ausfälle mit Ursache.)
+- **Rechnung im Workflow, nicht in der App:** `tools/ueberraschung.mjs`, `tools/feed-status.mjs`, neuer Schritt in `update-ff-calendar.yml` vor dem Aufräumen, beide Dateien im Commit.
+- **Erster Lauf:** 4 Überraschungen in 7 Tagen (USD Import Prices +2,6σ, Building Permits −2,1σ, JPY Exports −1,7σ, Trade Balance −1,8σ). Feed-Status 14/15 ok — **German GfK Consumer Confidence (18.12.) ohne Actual** = echter Fund.
+- **Verworfen im Test:** Chips für alle verknüpften Assets (USD → 38 Chips), jetzt Währung + Assets mit Score-Änderung, Rest gezählt; Kalender-Datum zeigte den letzten Termin der Datei (2027-03-18) statt des fehlenden Releases.
+- **Wächter:** `check/meldungen.js` (Testordner + Browser), Gegenprobe rot.

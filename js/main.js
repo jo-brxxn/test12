@@ -33,6 +33,7 @@ import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_W
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
 import {berHelfer,renderBerichte} from './berichte.js';
+import {uebNotifyHtml,feedNotifyHtml} from './meldungen.js';   // 945 Datenueberraschung + Feed-Ueberwachung
 import {chkHelfer,checklisten,chkSetzeAlle,chkVereinen,renderChecklisten,CHK_WINDOW,chkLabel,chkZurueck,chkListeZustand,chkFrageZustand} from './checklisten.js';
 import {renderNotesSeite,npSicht,npWoche,npStand,npRecapAuf,npRecapZu,npTagAuf,npTagZu,npTagSchritt,npTagCcy,npTagHigh,gplan,gplSetzeAlle,gplVereinen,npRecapNotizen,npRecapVonMarker,npRkSetze,npRkDrop,npRkWeg,npRkAuf,npRkZu,npRcNeu,npRcText,npRcWeg,npRcAssetWeg,npPickAuf,npPickT,npPickGruppe,npPickZu,npPickOk,npGrpAuf,npGrpNeu,npGrpWeg} from './notesplan.js';
 import {themenHelfer,themen,thSetzeAlle,thVereinen,renderThemen,TH_WINDOW,thZustand,thLabel,thZurueck} from './themen.js';
@@ -19079,7 +19080,8 @@ function dashPerfHtml(){
     <div><div class="db-gr-lbl">Laggards</div>${rows.slice(-N).map((r,i)=>zeile(r,rows.length-N+i)).join('')}</div></div>`;
 }
 function dashNotifListe(){
-  return[cloudNotConnectedNoticeHtml(),dataFeedStaleNotifyHtml(),staleNotifyHtml(),awaitingNotifyHtml(),cotNotifyHtml()].filter(Boolean);
+  let ueb='',feed='';try{ueb=uebNotifyHtml();feed=feedNotifyHtml();}catch(e){}
+  return[cloudNotConnectedNoticeHtml(),ueb,dataFeedStaleNotifyHtml(),feed,staleNotifyHtml(),awaitingNotifyHtml(),cotNotifyHtml()].filter(Boolean);
 }
 // ══ SPALTEN AUF EINE LINIE - OHNE LEERRAUM ═══════════════════════════════
 // Nutzer-Korrektur 2026-08-14 (per Foto, zweite Runde): der erste Versuch hat

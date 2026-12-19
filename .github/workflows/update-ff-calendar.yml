@@ -6612,6 +6612,13 @@ jobs:
           node cp_build.js "$TODAY" "$WB_DONE" || true
           rm -f cp_build.js cpwb_*.json cp_tv.json cp_snb.csv cp_irs.csv cp_imf.json cp_esta.json
 
+      # 945 Datenueberraschungen (|Actual-Forecast| > 1,5 Sigma der eigenen Historie) + Feed-Ueberwachung
+      # (eigener Datenstand je Feed gegen seine Grenze) - beide lesen nur die eben geschriebenen Dateien
+      - name: Data surprises + feed status -> ueberraschungen.json, feed_status.json
+        run: |
+          node tools/ueberraschung.mjs || true
+          node tools/feed-status.mjs || true
+
       - name: Cleanup temp files
         run: rm -f thisweek.json nextweek.json fxstreet.json te.json te_pages.json tepage_*.html invcal.json tv.json tv_wide.json tv_recent.json tv_hist_*.json alt_actuals.json ffhtml_*.html cot_raw.json cot_pct_url.txt cot_pct_raw.json stooq_*.csv stooq_meta.txt news_marketaux.json ind_next_tmp.json ind_kal_tmp.json
 
@@ -6647,6 +6654,8 @@ jobs:
           [ -f btc_sentiment.json ] && git add btc_sentiment.json
           [ -f btc_score.json ] && git add btc_score.json
           [ -f oel_kurve.json ] && git add oel_kurve.json
+          [ -f ueberraschungen.json ] && git add ueberraschungen.json
+          [ -f feed_status.json ] && git add feed_status.json
           if ! git diff --staged --quiet; then
             git commit -m "Update FF calendar + indicator data"
             # Retry mit Rebase bei Push-Kollision (Nutzer-Wunsch 2026-07-13:

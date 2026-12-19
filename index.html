@@ -6762,6 +6762,14 @@ body.no-ui-anim .tj-flamme.an svg{animation:none}
    Veraltet-Meldung: dort zaehlt etwas nicht mehr, hier fehlt nur eine
    Zahl, die es geben muesste. */
 .await-notify-card{border-left-color:var(--t3)}
+/* 945 Datenueberraschung (js/meldungen.js): Akzent Navy, betroffene Assets mit Score-Aenderung als Zeile darunter */
+.ueb-notify-card{border-left-color:var(--accent)}.ueb-notify-card .stale-notify-hd{color:var(--accent)}
+.ueb-row{grid-template-columns:38px minmax(0,1fr) auto;row-gap:4px}
+.ueb-betr{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px}
+.ueb-chip{display:inline-flex;gap:4px;align-items:center;height:22px;padding:0 6px;border:1px solid var(--bd);border-radius:4px;font:600 var(--fs-xs)/1 var(--ff-num);color:var(--t2)}
+.ueb-chip b{color:var(--t1)}
+.feed-row{cursor:default}
+.ueb-rest{font-size:var(--fs-xs);color:var(--t3);align-self:center}
 .await-notify-card .stale-notify-hd{color:var(--t2)}
 
 /* Duenne Datenbasis im Surprise Index sichtbar (Audit 2026-08-08) */
@@ -9353,11 +9361,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-944 - Central-bank-Karte: Vorschlaege aus Sitzungen/Reden je Saeule"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-945 - Meldungen: Datenueberraschung (1,5 Sigma) + Feed-Ueberwachung"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-944</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-945</span>
     </span>
   </div>
   <div class="hdr-r">
