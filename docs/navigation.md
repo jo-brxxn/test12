@@ -1900,7 +1900,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
 - Datenverlust ausgeschlossen: beim Verstecken läuft `flushAndSave()`, ein offener Push wird beim Start nachgeholt. Wächter `check/neuladen.js`.
 
 
-## KI-Lage (947)
+## KI-Lage (948)
 - **Dashboard → Your insights:** oben *What stands out* (3–5 KI-Punkte aus `ki_lage.json`, Bias-Punkt, Herkunft im Tooltip), darunter die regelbasierten Befunde wie bisher.
 - **Notes → Economy** (dritter Schalter neben Market map | Gameplan): je Währung eine `.ngp-karte`, drei Säulen mit **Live-Score** + KI-Zeile; Klick öffnet das Asset.
 - KI-Texte **ohne Ziffern** (`check/kilage.js` Z); Datei schreibt die Tagesroutine (`docs/routinen.md`).

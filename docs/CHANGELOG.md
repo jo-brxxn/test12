@@ -24982,7 +24982,7 @@ Nutzer 2026-12-18 Punkt 6: *„Nummer 6 auch“* (Notiz automatisch Karte + Wäh
 - Notizfenster: Knopf heißt **Move to Labour market** usw.; Punkt-Fenster wählt die Karte vor und zeigt *Suggested from the text · Karte · Stichworte*. Speichern bleibt beim Nutzer (kein stilles Verschieben – eine Pinned note soll nicht ungefragt aus Pinned verschwinden).
 - Währung: folgt wie bisher dem Asset der Notiz (`kartenOrdner`); kein neuer State, kein Sync nötig.
 - Wächter `check/kartenvorschlag.js` (A Zuordnung, B Ablauf), Gegenprobe rot.
-- **KI-Lage (947, gleiche Version):** Nutzer 2026-12-18: *„am Dashboard die Karte Market Sentiment, wo die Besonderheiten stehen in den Daten … Und in der Notes-Kategorie die Wirtschaft darstellen“*.
+- **KI-Lage (948; erst ohne Nummern-Bump als 947 gepusht, nachgezogen):** Nutzer 2026-12-18: *„am Dashboard die Karte Market Sentiment, wo die Besonderheiten stehen in den Daten … Und in der Notes-Kategorie die Wirtschaft darstellen“*.
   - Auslegung: eine Dashboard-Karte „Market Sentiment“ gibt es im heutigen Layout nicht; die Karte mit den Besonderheiten der Daten ist **Your insights** → oben Block **What stands out** (3–5 KI-Punkte, Bias-Punkt, Herkunft im Tooltip).
   - Notes: dritte Ansicht **Economy** neben Market map | Gameplan: je Währung eine Karte (`.ngp-karte`), Inflation · Labour market · Economic growth mit **Live-Score** (`rubScoreByName`) + KI-Zeile.
   - Datei `ki_lage.json` (Tagesroutine). **Keine Ziffern in KI-Texten** (Regel 4), älter als 3 Tage = „AI read“ in Bernstein.
