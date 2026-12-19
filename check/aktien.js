@@ -43,11 +43,11 @@ const GPG=process.argv.includes('--gegenprobe-gruppen');
     await p.goto('http://127.0.0.1:'+PORT+'/index.html');await wartenBisDatenDa(p);
     await p.evaluate(()=>{['lockScreen','introOv'].forEach(x=>{const e=document.getElementById(x);if(e)e.remove();});});
     const o=W+'px';
-    const A=await p.evaluate(ids=>({kat:[...document.querySelectorAll('#sidebar *')].some(e=>e.textContent.trim()==='Stocks'),
+    const A=await p.evaluate(ids=>({kat:!!document.querySelector('#navSidebar .np-stack[data-stack="__stocks"]')&&!!document.getElementById('sidebarStocks'),
       s:ids.map(id=>{const s=syms.find(x=>x.id===id);return s?id+':'+assetCls(id)+':'+macroCcyFor(id):id+':fehlt';})}),AKTIEN);
-    if(!A.kat)F.push(o+' A: keine Kategorie "Stocks" in der Seitenleiste');
+    if(!A.kat)F.push(o+' A: kein Stapel "Stocks" (__stocks + #sidebarStocks) in der Leiste');   // seit 943 eigener Stapel
     // G) Gruppen-Zwischentitel: Reihenfolge der Leiste ablesen (Titel und Aktien-Zeilen in DOM-Reihenfolge)
-    const G=await p.evaluate(ids=>[...document.querySelectorAll('#sidebar .np-subcat, #sidebar [data-sym]')].map(e=>e.classList.contains('np-subcat')?'#'+e.textContent.trim():e.dataset.sym).filter(x=>x[0]==='#'||ids.includes(x)),AKTIEN);
+    const G=await p.evaluate(ids=>[...document.querySelectorAll('#sidebarStocks .np-subcat, #sidebarStocks [data-sym]')].map(e=>e.classList.contains('np-subcat')?'#'+e.textContent.trim():e.dataset.sym).filter(x=>x[0]==='#'||ids.includes(x)),AKTIEN);
     let akt=null;const unter={};G.forEach(x=>{if(x[0]==='#')akt=x.slice(1);else unter[x]=akt;});
     const titel=G.filter(x=>x[0]==='#').map(x=>x.slice(1));
     if(titel.join('|')!==GRUPPEN.map(g=>g[0]).join('|'))F.push(o+' G: Zwischentitel '+JSON.stringify(titel)+' statt '+GRUPPEN.map(g=>g[0]).join(', '));
@@ -55,10 +55,10 @@ const GPG=process.argv.includes('--gegenprobe-gruppen');
     A.s.forEach(x=>{if(!/:stock:USD$/.test(x))F.push(o+' A: '+x+' (erwartet Klasse stock, Makro USD)');});
     // F) Warnzeichen in der Seitenleiste (Daten laden nach ~2,5 s)
     await p.waitForTimeout(3500);
-    const sb=await p.evaluate(()=>document.querySelectorAll('#sidebar .np-risk').length);
+    const sb=await p.evaluate(()=>document.querySelectorAll('#sidebar .np-risk, #sidebarStocks .np-risk').length);
     if(sb)F.push(o+' F: '+sb+' Warnzeichen "!" in der Seitenleiste (entfernt 2026-11-25, machte die Liste breit)');
     // Fehlerklasse: die Liste ist so breit wie ihre breiteste Zeile - jede Zeile nur Symbol, Name, Score
-    const extra=await p.evaluate(()=>[...document.querySelectorAll('#sidebar .np-asset')].filter(x=>x.children.length>3).map(x=>x.dataset.sym));
+    const extra=await p.evaluate(()=>[...document.querySelectorAll('#sidebar .np-asset, #sidebarStocks .np-asset')].filter(x=>x.children.length>3).map(x=>x.dataset.sym));
     if(extra.length)F.push(o+' F: Zeilen mit Zusatz neben Symbol/Name/Score (streckt die ganze Liste): '+extra.slice(0,5).join(', '));
     for(const id of ['NVDA','INTC','CRWV']){
       await p.evaluate(id=>{document.querySelectorAll('.ov').forEach(x=>{x.style.display='none';});gotoSym(id);},id);await p.waitForTimeout(1800);

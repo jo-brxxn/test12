@@ -24974,3 +24974,4 @@ Nutzer 2026-12-18: *„Nummer 4 auch“* (Earnings-Zusammenfassung nach 10-Q/8-K
 - Anzeige: Earnings-Karte, Block **Last results** unter dem Chart (Punkte mit Bias-Punkt, Sources zugeklappt wie in Reports). TSM/PL ohne SEC-Quartale: Hinweis + Block.
 - Wächter `check/earnings.js` (A Datei, S „SEC neuer als Zusammenfassung“, B Browser NVDA + TSM), Gegenprobe rot.
 - **Bekannter Datenfehler (nicht behoben):** `stock_data.json` ASTS `quartale` endet 2024-12-31 (SEC-Abruf in `tools/aktien.mjs` findet die 2025/26-Quartale nicht).
+- **Nachtrag:** `check/aktien.js` A/G suchten seit 943 noch in `#sidebar` (Assets-Panel) – Stocks ist ein eigener Stapel (`#sidebarStocks`). In 943 nicht mitgelaufen; jetzt angepasst, grün, Gegenprobe Gruppen rot.
