@@ -6,6 +6,15 @@ synchronisiert werden**, nicht nur in `localStorage` abgelegt werden. (Genau
 dieser Fehler ist bei `tabStacks` einmal passiert: nur localStorage → kam
 nicht auf anderen Geräten an.)
 
+## Supabase-Backup (seit 2026-12-19)
+
+- Tabelle `fx_sync_backup` (`snap_date`, `id`, `data`, `src_updated_at`): Tageskopie von `fx_sync`, **14 Tage**.
+- `pg_cron`-Job `fx-sync-daily-backup` `7 3 * * *` UTC ruft `public.fx_sync_snapshot()` (security definer):
+  Kopie, alte Kopien weg, `fx_alert_log` > 7 Tage weg (der Workflow räumt nur auf, wenn ein Alarm fällig ist).
+- RLS an, **keine Policy** → App-Schlüssel (anon) kommt nicht dran; Lesen nur über Dashboard/SQL.
+- Wiederherstellen: `update fx_sync set data=b.data from fx_sync_backup b where b.snap_date='YYYY-MM-DD' and fx_sync.id=b.id;`
+  — danach auf jedem Gerät neu laden, sonst schreibt ein offenes Gerät den alten Stand zurück.
+
 ## Beim Anlegen von neuem persistentem State IMMER prüfen/anbinden
 
 1. **Gehört es in `snap()`?** `snap()` (≈ Zeile 2855) serialisiert den Kern-State

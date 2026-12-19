@@ -13,11 +13,12 @@ direkt.
 geoeffnet hat:
 - `localStorage['dmfx_app_choice']` — wird beim Start geloescht
   (Kopf von `index.html`); ohne das landet ein Geraet auf einer 404-Seite.
-- Supabase-Zeilen `<syncId>:rez:*` in der GETEILTEN Tabelle `fx_sync` —
-  `purgeRezeptCloudRows()` in `js/main.js` raeumt sie einmalig auf.
-  ⚠ Die FX-Zeile ist der nackte `<syncId>` in DERSELBEN Tabelle. Jeder
-  Filter, der nicht exakt auf dem Praefix `<syncId>:rez:` steht, loescht den
-  kompletten FX-Stand samt aller Notizen mit.
+- Supabase `fx_sync`: am 2026-12-19 per Supabase-Zugang geprueft — **0 Zeilen
+  `:rez:`**, nur die FX-Zeile `fx-tracker-jb` (RLS erlaubt nur diese Kennung,
+  Rezept-Zeilen kamen nie an). `purgeRezeptCloudRows()` ist damit ein No-op.
+  ⚠ Weiterhin: jeder Filter ausser exakt `<syncId>:rez:` loescht den FX-Stand.
+- **Supabase-Backup** seit 2026-12-19: `fx_sync_backup` (Tageskopie, 14 Tage,
+  pg_cron 03:07 UTC, kein Anon-Zugriff) — Details `docs/state-sync.md`.
 
 **Alles auf der Oberflaeche ist Englisch** (Nutzer-Regel 2026-09-01,
 ausdruecklich als Dauerregel gesetzt).

@@ -6614,6 +6614,15 @@ falsch-positiv.
 
 ---
 
+## 2026-12-19 — Supabase geordnet: Rezept-Reste geprüft, Tages-Backup (951, keine index.html-Änderung)
+
+- Nutzer: *„ordne und Speicher da alles wichtige und entfern die gespeicherten Sachen aus der Rezept App“*.
+- Befund: Projekt `fx-tracker`, 13 MB; `fx_sync` = 1 Zeile (848 KB, 75 Felder), **0 Zeilen `:rez:`**, kein Rezept-Feld.
+  RLS erlaubt nur `id = 'fx-tracker-jb'` → Rezept-Zeilen konnten nie geschrieben werden; nichts zu löschen.
+- `fx_alert_log`: 54 Einträge vom 15.–22.08. lagen noch, weil der Workflow nur bei fälligem Alarm aufräumt → jetzt per pg_cron.
+- Neu: `fx_sync_backup` + `fx_sync_snapshot()` + pg_cron 03:07 UTC, 14 Tage. Erste Kopie 19.12. = Live-Zeile (Gleichheit geprüft),
+  anon ohne Leserecht geprüft. Advisor: nur INFO „RLS ohne Policy“ (gewollt).
+
 ## 2026-11-11 — Ereignis-Band unter dem Chart, Platzhalter-Logo im Maßstab (VERSION-CHECK-714)
 
 **Nutzer (nach den Entwürfen A/B/C aus 713):** *„ich will ein anderes band … mit drei Farben eine für jede Kategorie also Inflation Arbeitsmarkt und Wirtschaftswachstum. Für Inflation nur bei cpis dann ppis und pce und bei Labour … nur für nfp und unemployment rate und für Wirtschaft … nur gdp und pmis. Und noch eine Farbe für die interest rate und … eine eigene Farbe … wo ich Ereignisse hinzufügen kann. Und wenn man auf einen Teil des Bands klickt soll man sehen was da passiert ist.“* · *„das Logo als Platzhalter ist am pc sehr oft abgeschnitten“*
