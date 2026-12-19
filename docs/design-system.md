@@ -2328,3 +2328,6 @@ Nutzer: *„die Zeitfilter … zu so einem Block zusammengefasst … Das kann ma
 - **Auswahl-/Schwebefenster** `.data-picker` (alle Varianten), `.zb-ent-pop`, `.stk-mk-fenster` (+ `.stk-mk-bg`): `fensterEin` 0,18 s — nur `opacity` + `scale` (eigene Eigenschaft, verträgt `transform:translate`).
 - **Neues Fenster** = eine dieser Klassen verwenden oder in `check/fensteranim.js` `FENSTER` eintragen; kein `animation:none` an einem Fenster.
 - Einblenden nur beim Erscheinen: Klick/Neuzeichnen im offenen Fenster startet es nicht neu (gemessen, Wächter B FLACKERN).
+
+
+**Fenster wandern nie seitlich (949):** Grundmuster `.modal` hat `overflow-x:hidden` (sonst macht `overflow-y:auto` auch die Querachse scrollbar und Safari schiebt das Fenster bei Subpixel-Überstand). Breite Inhalte bekommen eine eigene Hülle mit `overflow-x:auto`. Geprüft von `check/fensterquer.js`.

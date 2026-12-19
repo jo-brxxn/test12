@@ -24996,3 +24996,11 @@ geschärft (Inline-Elemente und absolut gesetzte Achsen sind keine Zeilen). Best
 „No events“ + doppeltes TODAY, Aktien-Reihe bei 820 px dreispaltig zu schmal (Werte und „Undervalued“ abgeschnitten,
 Kopf „HISTO RY“), Score-Effekt-Zeilen der Positionierungskarten einzeln, Bias scores 104 px leer (1440), „COT ›“ doppelt.
 Befund im Chat, Umsetzung nach Wahl des Nutzers.
+
+## 949 — Bericht-Fenster: Blatt füllt das Fenster, nichts wandert seitlich (2026-12-19)
+Nutzer (iPad-Screenshot, Stand 943): *„die pdf [füllt] das Fenster nicht richtig aus und man kann sie nach links und rechts bewegen obwohl man alles sieht“*.
+- **Gemessen** (Chromium, 1180×820 = iPad quer): Fenster 980 px, Leser 938 px, Blatt `.rdoc` **max 820 px** → 59 px leerer Rand je Seite. Seitlicher Überstand in Chromium **0 px** – das Wandern kommt aus WebKit: `.modal` hat `overflow-y:auto`, damit wird `overflow-x` ebenfalls `auto`, Safari erlaubt dann schon bei Subpixel-Überstand seitliches Schieben (Screenshot: Scrollbalken unter der Knopfleiste). Safari-Engine hier nicht verfügbar – Ursache aus Stil + Screenshot, nicht in WebKit nachgestellt.
+- **Wurzel:** Grundmuster `.modal` → `overflow-x:hidden; overscroll-behavior:contain`. Einzel-Patch an `.ci-modal.dx-gross` (dieselbe Klasse, früher gefunden) entfernt. Blatt im Fenster `max-width:none` (938 px; PDF-Druck unverändert, eigene Regel `html.druck`).
+- **Fehlerklasse:** alle 63 Fenster bei 390/820/1180 gescannt – keines braucht seitliches Scrollen als Ganzes (breite Tabellen haben eigene Hüllen, z. B. `.rep-tab-wrap`).
+- Wächter `check/fensterquer.js` (A alle Fenster overflow-x hidden + kein Überstand, B Blatt = Leserbreite), Gegenprobe rot.
+- Nebenbefund: das iPad lief auf **943** (aktuell 949) – Seite neu laden bzw. App schließen und öffnen, sonst fehlen 944–949.

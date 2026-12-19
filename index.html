@@ -2341,6 +2341,10 @@ body.compact-view .rub-summary{display:block}
 .rep-cv-pdf{font:700 var(--fs-xs)/1 var(--ff-text);color:var(--t2)}
 /* Fenster */
 .modal.rdoc-modal{max-width:min(980px,96vw);background:var(--bg1)}
+/* 949 (Nutzer 2026-12-19, iPad: "die pdf [fuellt] das Fenster nicht richtig aus und man kann sie nach links und rechts bewegen"):
+   das Blatt nutzt die volle Fensterbreite (vorher max 820 px in 938 px Leser = 59 px Rand je Seite); das seitliche
+   Wandern kam aus dem Grundmuster .modal (overflow-y:auto macht overflow-x ebenfalls auto) -> dort overflow-x:hidden. */
+.modal.rdoc-modal .rdoc{max-width:none}
 .rep-pdf-msg{margin-right:auto;align-self:center;font-size:var(--fs-xs);color:var(--t2)}
 .rdoc{--t0:#141B2E;--t1:#33405C;--t2:#444E65;--t3:#515C74;--green:#0B5FCC;--red:#DC2430;--card:#FFFFFF;--ctl-bg:#EAF0F9;--bd:#C9D6E8;--bd2:#B3C3DA;--bg2:#FFFFFF;
   --ui-act:#172A46;--ui-act-fg:#FFFFFF;--a-rate:#7250B8;--a-cot:#1F7F9E;--a-lab:#1A8477;--a-grow:#BE6320;--a-infl:#B5791C;--accent:#277B98;
@@ -5723,7 +5727,7 @@ body.dense-mode .cot-card,body.dense-mode .rub-card{margin-bottom:10px}
    Reihenfolge - die erste Fassung stand weiter oben in der Datei und blieb
    deshalb wirkungslos (gemessen 720 statt 1020px). */
 .modal.acm-modal{max-width:min(1020px,94vw)}
-.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);--m-px:22px;padding:22px var(--m-px);width:100%;max-width:min(720px,94vw);max-height:90vh;max-height:calc(100dvh - var(--ov-t,0px) - 36px);overflow-y:auto;box-shadow:var(--shadow-pop);animation:modalPopIn .22s cubic-bezier(.2,.8,.3,1) both}
+.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);--m-px:22px;padding:22px var(--m-px);width:100%;max-width:min(720px,94vw);max-height:90vh;max-height:calc(100dvh - var(--ov-t,0px) - 36px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-shadow:var(--shadow-pop);animation:modalPopIn .22s cubic-bezier(.2,.8,.3,1) both}
 .modal h3{font-size:var(--fs-md);font-weight:700;color:var(--t0);margin-bottom:12px}
 /* ── NOTIZ ALS VOLLSEITE (Nutzer-Entscheid 2026-09-19) ───────────────────
    Aus dem Archiv heraus oeffnet eine Notiz NICHT mehr als kleines Fenster,
@@ -8658,7 +8662,7 @@ html:not([data-fx-theme]) :is(.ab-tile,.ab-ptile,.ab-ntile,.ab-htile,.abc-cal,.r
 .dx-ins-t span{font-size:var(--fs-sm);color:var(--t3);line-height:1.3}
 .dx-ins>svg:last-child{flex:none;color:var(--t3)}
 .dx-fenster{min-width:0}
-.ci-modal.dx-gross{max-width:none;width:min(1100px,calc(100vw - var(--ov-l,0px) - 32px));overflow-x:hidden}
+.ci-modal.dx-gross{max-width:none;width:min(1100px,calc(100vw - var(--ov-l,0px) - 32px))}   /* overflow-x:hidden jetzt im Grundmuster .modal (949) */
 /* clip statt hidden (2026-11-14, 725): hidden macht .ci-body zum Scroll-Container, an dem
    jedes position:sticky darin klebt statt am Fenster - gemessen: BTC-Sentiment-Leiste bei
    -1143 px statt oben, Tipp auf 3Y sprang deshalb an den Anfang. clip schneidet gleich ab. */
@@ -9380,11 +9384,11 @@ window.fxLogoSvg=function(art){
   <div class="hdr-status">
     <span class="saved" id="saveBadge">✓ Auto-saved</span>
     <span class="net-status" id="netStatus" style="display:none">⚠ Offline — changes save locally, sync when back online</span>
-    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-948 - Meldungen: Datenueberraschung (1,5 Sigma) + Feed-Ueberwachung"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
+    <span class="hdr-livebanner" id="verBanner" title="VERSION-CHECK-949 - Meldungen: Datenueberraschung (1,5 Sigma) + Feed-Ueberwachung"><span class="hlb-dot-wrap"><span class="hlb-dot"></span></span>
       <span class="hlb-lbl">LIVE</span>
       <span class="hlb-clock" id="hlbClock">--:--:--</span>
       <span class="hlb-sep">·</span>
-      <span class="hlb-name" id="hlbName">VERSION-CHECK-948</span>
+      <span class="hlb-name" id="hlbName">VERSION-CHECK-949</span>
     </span>
   </div>
   <div class="hdr-r">
