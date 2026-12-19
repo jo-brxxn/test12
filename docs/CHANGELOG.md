@@ -25014,3 +25014,10 @@ Nutzer: *„mach auf der Report-Seite noch ein Segment … Feedback … da sagst
 - Routinen pflegen die Datei (`docs/routinen.md` Schritt 7). Wächter `check/feedback.js` (A/S/B), Gegenprobe rot (A + B).
 - Gemessen 1440/390 px: 9 Karten, kein seitlicher Überstand (scrollWidth = Viewport), 0 JS-Fehler.
 
+
+## 951 — Routinen-Läufe 19.12. nachgeholt (Recap + Ausblick), Ausblick mit Basis-Woche (2026-12-19)
+
+Nutzer: *„alles was nicht geklappt hat soll den jetzt einmal das nachholen“*.
+- **Ursache Fehlschlag:** die Routinen liefen ohne angehängtes Repo (Anlegen per Tool hat keine Repo-Auswahl) → Klonen ging (öffentlich), **jeder Push 403** („not in this session's authorized repository set“). Betroffen: Tagesbericht 18.12., Recap 19.12., Ausblick 19.12. `add_repo` gibt es in Routinen-Sitzungen nicht.
+- **Nachgeholt aus den noch laufenden Containern** (Entwurf + Code-Diff ausgelesen, hier gebaut): `2026-12-19-weekly` (9 S. PDF, 2 neue Grob-Marker Crypto slide / AUD slide) und `2026-12-19-outlook` (8 S. PDF). Tagesbericht 18.12. lag schon aus der Hauptsitzung vor.
+- **Code aus dem Ausblick-Lauf übernommen:** `tools/bericht.mjs` — `basis {von,bis}` = letzte abgeschlossene Woche für Bewegungen/Niveaus/Platzhalter, `von/bis` = kommende Woche (Deckblatt); Setups mit `fortsetzung` → Zeile *Continuation* (`js/berichte.js`), Fußzeile *into the week*. `feedback.json`: Punkt *Rate pricing feed has no upcoming meetings*.

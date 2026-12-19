@@ -35,9 +35,12 @@ function staerke(von, bis) {
   for (const c of FX) { const a = schluss(c, von), b = schluss(c, bis); if (!a || !b) return null; let l = Math.log(b[1] / a[1]) * 100; if (P[c].invert) l = -l; r[c] = l; }
   const m = Object.values(r).reduce((s, x) => s + x, 0) / 8; const o = {}; Object.keys(r).forEach(c => o[c] = +(r[c] - m).toFixed(2)); return o;
 }
-const S = staerke(E.von, E.bis);
-if (!S) { console.error('FX-Staerke: Kurse fehlen fuer', E.von, E.bis); process.exit(1); }
-const bewegung = (a, von = E.von, bis = E.bis, st = S) => (a === 'USD' || FX.includes(a)) ? { m: st[a], art: 'basket' } : { m: pct(a, von, bis), art: 'pct' };
+// 951: Ausblick (outlook) - von/bis = kommende Woche (Deckblatt), Bewegungen/Niveaus/Platzhalter aus der Basis-Woche
+// E.basis {von,bis} (letzte abgeschlossene Woche = "Into the week"); ohne basis wie bisher von/bis.
+const B = (E.basis && E.basis.von && E.basis.bis) ? E.basis : { von: E.von, bis: E.bis };
+const S = staerke(B.von, B.bis);
+if (!S) { console.error('FX-Staerke: Kurse fehlen fuer', B.von, B.bis); process.exit(1); }
+const bewegung = (a, von = B.von, bis = B.bis, st = S) => (a === 'USD' || FX.includes(a)) ? { m: st[a], art: 'basket' } : { m: pct(a, von, bis), art: 'pct' };
 // Vortag = letzter Handelstag vor d (Referenz EUR fuer FX, sonst die eigene Reihe)
 const vortag = (k, d) => { const m = reihe[(k === 'USD' || FX.includes(k)) ? 'EUR' : k]; let best = null; for (const t of m.keys()) if (t < d && (!best || t > best)) best = t; return best; };
 const tagBewegung = (a, d) => { const v = vortag(a, d); if (!v) return { m: null, art: 'pct' }; const st = (a === 'USD' || FX.includes(a)) ? staerke(v, d) : null; return bewegung(a, v, d, st); };
@@ -67,7 +70,7 @@ function kursReihe(spec) {
 const stellen = x => x >= 1000 ? 0 : x >= 100 ? 2 : x >= 10 ? 3 : x >= 2 ? 4 : 5;
 function niveaus(spec) {
   const m = kursReihe(spec); if (!m) { fehlt.push('Kursreihe fehlt: ' + spec); return null; }
-  const d = [...m.keys()].filter(x => x <= E.bis).sort(), v = d.map(x => m.get(x)), n = v.length; if (n < 61) { fehlt.push('Kursreihe zu kurz: ' + spec); return null; }
+  const d = [...m.keys()].filter(x => x <= B.bis).sort(), v = d.map(x => m.get(x)), n = v.length; if (n < 61) { fehlt.push('Kursreihe zu kurz: ' + spec); return null; }
   const st = stellen(v[n - 1]), f = x => +x.toFixed(st), w = k => v.slice(-k), pc = k => +((v[n - 1] / v[n - 1 - k] - 1) * 100).toFixed(2);
   return { stand: d[n - 1], last: f(v[n - 1]), d1: pc(1), d5: pc(5), d20: pc(20), l10: f(Math.min(...w(10))), h10: f(Math.max(...w(10))), l20: f(Math.min(...w(20))), h20: f(Math.max(...w(20))), l60: f(Math.min(...w(60))), h60: f(Math.max(...w(60))) };
 }
@@ -75,10 +78,10 @@ function niveaus(spec) {
 const fuell = (t, nv) => String(t).replace(/\{(last|h10|l10|h20|l20|h60|l60)\}/g, (a, k) => { if (!nv || nv[k] == null) { fehlt.push('Platzhalter ' + a); return a; } return String(nv[k]); });
 // Termine: Waehrung + Name (+ optional Tag) -> Werte
 const KAL = (() => { const out = []; try { LESEN('ff_calendar.json').forEach(e => out.push({ t: e.date, c: e.country, n: e.title, a: e.actual, f: e.forecast, p: e.previous })); } catch (e) {}
-  for (const j of new Set([E.von.slice(0, 4), E.bis.slice(0, 4)])) { try { LESEN(`cal_hist/${j}.json`).ev.forEach(z => out.push({ t: z[0], c: z[1], n: z[2], a: z[4], f: z[5], p: z[6] })); } catch (e) {} }
+  for (const j of new Set([B.von.slice(0, 4), B.bis.slice(0, 4), E.von.slice(0, 4), E.bis.slice(0, 4)])) { try { LESEN(`cal_hist/${j}.json`).ev.forEach(z => out.push({ t: z[0], c: z[1], n: z[2], a: z[4], f: z[5], p: z[6] })); } catch (e) {} }
   return out; })();
 const termin = x => {
-  const ab = x.tag || E.von, bis = x.tag || E.bis;
+  const ab = x.tag || B.von, bis = x.tag || B.bis;
   const k = KAL.filter(e => e.c === x.ccy && e.n === x.name && String(e.t).slice(0, 10) >= ab && String(e.t).slice(0, 10) <= bis && e.a !== '' && e.a != null);
   if (!k.length) { fehlt.push(`Termin ${x.ccy} ${x.name} ${ab}..${bis}`); return null; }
   const e = k.sort((p, q) => String(q.t).localeCompare(String(p.t)))[0];
@@ -96,19 +99,19 @@ const termin = x => {
 const BOND = (() => { try { return LESEN('bond_data.json'); } catch (e) { return {}; } })();
 const vz = (x, st = 2) => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(st);
 function relWert(ccy, name, tag) {
-  const k = KAL.filter(e => e.c === ccy && e.n === name && (tag ? String(e.t).slice(0, 10) === tag : String(e.t).slice(0, 10) >= E.von && String(e.t).slice(0, 10) <= E.bis) && e.a !== '' && e.a != null);
+  const k = KAL.filter(e => e.c === ccy && e.n === name && (tag ? String(e.t).slice(0, 10) === tag : String(e.t).slice(0, 10) >= B.von && String(e.t).slice(0, 10) <= B.bis) && e.a !== '' && e.a != null);
   if (!k.length) return null;
   const e = k.sort((p, q) => String(q.t).localeCompare(String(p.t)))[0];
   return `(A ${e.a} · F ${e.f || '—'} · P ${e.p || '—'})`;
 }
 function yWert(ccy, lz, tag) {
   const r = BOND[ccy] && BOND[ccy][lz + ' Bond Yield']; if (!r || !Array.isArray(r.series)) return null;
-  const z = r.series.filter(x => x[0] <= (tag || E.bis)).sort((a, b) => a[0] < b[0] ? -1 : 1); if (z.length < 2) return null;
+  const z = r.series.filter(x => x[0] <= (tag || B.bis)).sort((a, b) => a[0] < b[0] ? -1 : 1); if (z.length < 2) return null;
   const [d1, v1] = z[z.length - 1], v0 = z[z.length - 2][1]; if (tag && d1 !== tag) return null;
   return `(${(+v1).toFixed(2)}%, 1D ${vz((v1 / v0 - 1) * 100)}%)`;
 }
 function mvWert(spec, tag) {
-  const d = tag || E.bis;
+  const d = tag || B.bis;
   if (spec === 'USD' || FX.includes(spec)) { const v = vortag(spec, d); const st = v && staerke(v, d); return st ? `(${vz(st[spec])}% vs basket)` : null; }
   const m = kursReihe(spec); if (!m) return null;
   const t = [...m.keys()].filter(x => x <= d).sort(); if (t.length < 2 || t[t.length - 1] !== d) return null;
@@ -132,7 +135,7 @@ JSON.stringify(E, (k, v) => { if (typeof v === 'string' && k !== 'u' && GETIPPT.
 // erste Bank behaelt ihre bisherigen Ids, damit schon uebernommene Punkte weiter als 'Added' erkannt werden.
 const vorher = (alle, zi) => alle.slice(0, zi).filter(x => x.ccy === alle[zi].ccy).reduce((n, x) => n + (x.vorschlaege || []).length, 0);
 const out0 = {
-  v: 1, id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, stand: E.stand, erstellt: new Date().toISOString(),
+  v: 1, id: E.id, typ: E.typ, datum: E.datum, von: E.von, bis: E.bis, ...(E.basis ? { basis: B } : {}), stand: E.stand, erstellt: new Date().toISOString(),
   titel: E.titel, ton: E.ton, kernsatz: E.kernsatz, punkte: E.punkte || [],
   kennzahlen: (E.kennzahlen || []).map(a => ({ a, name: NAME[a] || a, ...bewegung(a) })),
   staerke: Object.entries(S).sort((a, b) => b[1] - a[1]).map(([a, m]) => ({ a, m })),
@@ -152,7 +155,7 @@ const out0 = {
     sitzung: z.sitzung || '', vorschlaege: (z.vorschlaege || []).map((v, i) => ({ id: `${E.id}_${z.ccy}_${i + 1 + vorher(alle, zi)}`, s: v.s, b: v.b || 'neu', t: v.t })) })),
   analyse: (E.analyse || []).map(x => ({ titel: x.titel, b: x.b || 'neutral', p: x.p || [], q: (x.q || []).map(quelle).filter(Boolean) })),
   setups: (E.setups || []).map(x => { const nv = niveaus(x.paar); const f = arr => (arr || []).map(t => fuell(t, nv));
-    return { paar: x.paar, richtung: x.richtung, titel: x.titel, niveau: nv, these: f(x.these), trigger: f(x.trigger), bestaetigung: f(x.bestaetigung), ungueltig: f(x.ungueltig), termine: f(x.termine), q: (x.q || []).map(quelle).filter(Boolean) }; }),
+    return { paar: x.paar, richtung: x.richtung, titel: x.titel, niveau: nv, these: f(x.these), trigger: f(x.trigger), bestaetigung: f(x.bestaetigung), ungueltig: f(x.ungueltig), fortsetzung: f(x.fortsetzung), termine: f(x.termine), q: (x.q || []).map(quelle).filter(Boolean) }; }),
   termine: (E.termine || []).map(termin).filter(Boolean),
   weiter: E.weiter || [], beobachten: E.beobachten || [],
 };

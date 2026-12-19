@@ -2,6 +2,34 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-19-weekly",
+   "typ": "weekly",
+   "datum": "2026-12-19",
+   "von": "2026-12-11",
+   "bis": "2026-12-18",
+   "titel": "USD tops the week, Europe at the bottom — AI stocks turn from the low",
+   "ton": "mixed",
+   "kernsatz": "**USD** strongest on a Fed hike chorus · **GBP/EUR** weakest on soft data + BoE hold · **AI stocks** rebound from Tuesday's low",
+   "pdf": {
+    "seiten": 9,
+    "kb": 475
+   }
+  },
+  {
+   "id": "2026-12-19-outlook",
+   "typ": "outlook",
+   "datum": "2026-12-19",
+   "von": "2026-12-21",
+   "bis": "2026-12-25",
+   "titel": "Holiday week: Core PCE decides whether the USD run and January Fed hike bets hold",
+   "ton": "mixed",
+   "kernsatz": "**Core PCE** (Wed) is the only big test · **Fed** January hike largely priced · **BoE** February in play · thin liquidity from 24 Dec",
+   "pdf": {
+    "seiten": 8,
+    "kb": 401
+   }
+  },
+  {
    "id": "2026-12-18-daily",
    "typ": "daily",
    "datum": "2026-12-18",
@@ -212,5 +240,5 @@
    }
   }
  ],
- "stand": "2026-12-18T23:50:01.720Z"
+ "stand": "2026-12-19T11:00:41.182Z"
 }

@@ -2612,6 +2612,39 @@
 ],
 "src": "TradingView price data, Dec 16",
 "bis": "2026-12-16"
+},
+{
+"id": "bf_g_2026-12-09_cry118",
+"g": "Crypto slide",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-12-09",
+"st": "grob",
+"t": "Fed hike + AI fears → Bitcoin from ~$50k to below $44k",
+"p": [
+"Dec 11: AI fears hammer tech, Bitcoin below $47k",
+"Dec 15: RBA gold sale weighs on the central-bank bitcoin case",
+"BTC -13.7% · SOL -14.1%"
+],
+"src": "CoinDesk, Dec 11–15",
+"bis": "2026-12-16"
+},
+{
+"id": "bf_g_2026-12-02_fx119",
+"a": "AUD",
+"b": "bear",
+"d": "2026-12-02",
+"st": "grob",
+"t": "RBA neutral vs hawkish Fed → AUD to a 17-month low, jobs data turned it",
+"p": [
+"Dec 8: RBA hold without a tightening bias",
+"Dec 14: through 0.65, 13-month low",
+"Vs basket: USD +1.9% · JPY +1.0% · EUR +0.3% · CAD +0.1% · GBP -0.1% · NZD -0.2% · CHF -0.9% · AUD -2.1%"
+],
+"src": "FXStreet, Dec 14–16",
+"bis": "2026-12-16"
 }
 ]
 }

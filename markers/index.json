@@ -24,7 +24,7 @@
    "detail": 16
   },
   "AUD": {
-   "grob": 4,
+   "grob": 5,
    "mittel": 17,
    "detail": 20
   },
@@ -44,7 +44,7 @@
    "detail": 16
   },
   "BTC": {
-   "grob": 3,
+   "grob": 4,
    "mittel": 21,
    "detail": 17
   },
@@ -239,7 +239,7 @@
    "detail": 17
   },
   "SOL": {
-   "grob": 4,
+   "grob": 5,
    "mittel": 19,
    "detail": 17
   },

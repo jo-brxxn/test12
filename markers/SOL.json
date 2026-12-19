@@ -486,6 +486,24 @@
    "src": "TradingView price data, Dec 8"
   },
   {
+   "id": "bf_g_2026-12-09_cry118_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "bf_g_2026-12-09_cry118",
+   "g": "Crypto slide",
+   "d": "2026-12-09",
+   "st": "grob",
+   "t": "Fed hike + AI fears → Bitcoin from ~$50k to below $44k",
+   "p": [
+    "Dec 11: AI fears hammer tech, Bitcoin below $47k",
+    "Dec 15: RBA gold sale weighs on the central-bank bitcoin case",
+    "BTC -13.7% · SOL -14.1%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "CoinDesk, Dec 11–15",
+   "bis": "2026-12-16"
+  },
+  {
    "id": "dt_2026-12-09_cry2_SOL",
    "a": "SOL",
    "b": "bull",

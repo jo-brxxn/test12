@@ -1,0 +1,647 @@
+{
+ "id": "2026-12-19-outlook",
+ "typ": "outlook",
+ "datum": "2026-12-19",
+ "von": "2026-12-21",
+ "bis": "2026-12-25",
+ "basis": {
+  "von": "2026-12-11",
+  "bis": "2026-12-18"
+ },
+ "stand": "2026-12-19T10:55Z",
+ "titel": "Holiday week: Core PCE decides whether the USD run and January Fed hike bets hold",
+ "ton": "mixed",
+ "kernsatz": "**Core PCE** (Wed) is the only big test · **Fed** January hike largely priced · **BoE** February in play · thin liquidity from 24 Dec",
+ "punkte": [
+  "**Wed 23 Dec** carries the week: **Core PCE**, personal income/spending, **GDP final**, durables — all at 13:30 GMT",
+  "**Fed**: January hike priced at **~74–80%** (prediction markets, 11/14 Dec) — a soft PCE is the main risk to the USD run",
+  "**BoE**: February hike **61%** (LSEG, 18 Dec) to **83%** (Deutsche Bank, 18 Dec close) after the 5–4 hold",
+  "**ECB** hiked to 2.75% — no market % for February found; ING/Deutsche see it as the **last hike for a while**",
+  "**Thin liquidity**: early closes 24 Dec, most markets shut 25 Dec — **USD/JPY** near Tokyo's warning zone"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "GOLD",
+  "OIL",
+  "BTC",
+  "NIKKEI"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No meeting this week · next decision **27 Jan**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike: **~80%** (prediction markets, 14 Dec) · **74%** Polymarket (11 Dec, up from 54%)",
+    "*No CME FedWatch reading for January found — figures are prediction markets*"
+   ],
+   "gesagt": [
+    "Williams (18 Dec): AI-driven inflation **\"likely will require higher interest rates\"**",
+    "Hammack (17 Dec): **\"a few more\"** rate hikes needed in 2027",
+    "Warsh gives **no forward guidance** — data decides"
+   ],
+   "markt": [
+    "USD {mv:USD} on Friday — best run since 2023 (Reuters)",
+    "2y {y:USD|2Y} · 10y {y:USD|10Y}"
+   ],
+   "folge": [
+    "Core PCE in line or firmer → January pricing holds, USD dips bought",
+    "Soft PCE → pricing **can fall fast** from a high base — biggest two-way risk of the week"
+   ],
+   "q": [
+    {
+     "t": "Fed January Hike Odds Surge to 80% as Inflation Persists",
+     "s": "ROIC AI",
+     "u": "https://www.roic.ai/news/fed-january-hike-odds-surge-to-80-as-inflation-persists-12-14-2026",
+     "d": "2026-12-14"
+    },
+    {
+     "t": "Odds of a Fed hike in January jump 20 pts to 74% in week the Fed raised rates",
+     "s": "Unusual Whales",
+     "u": "https://unusualwhales.com/news/fed-january-hike-odds-jump-in-week-of-rate-increase-weekly-board-2026-12-11",
+     "d": "2026-12-11"
+    },
+    "New York Fed President Williams says AI-driven inflation",
+    "Fed’s Hammack Says ‘a Few More’ Rate Hikes"
+   ]
+  },
+  {
+   "bank": "BoE",
+   "ccy": "GBP",
+   "entscheid": "No meeting this week · next decision **4 Feb**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "February hike: **61%** (LSEG via Reuters, 18 Dec)",
+    "**83%** by Thursday's close (Deutsche Bank, 18 Dec)",
+    "Goldman, Citi, BofA now forecast **February**"
+   ],
+   "gesagt": [
+    "17 Dec: hold by **5–4** — a hike in February **remains possible**",
+    "Mann favours **early hikes**"
+   ],
+   "markt": [
+    "GBP {mv:GBP} · EUR/GBP {mv:EUR/GBP}"
+   ],
+   "folge": [
+    "**GDP final (Tue 22 Dec)** is the only UK test before the holidays — no change expected to the February debate unless it surprises"
+   ],
+   "q": [
+    {
+     "t": "Wall Street brokerages shift BoE rate hike bets to February",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/wall-street-brokerages-shift-boe-rate-hike-bets-to-february-5094938",
+     "d": "2026-12-18"
+    },
+    {
+     "t": "British Pound: February rate hike remains likely",
+     "s": "FXStreet (Deutsche Bank)",
+     "u": "https://fxstreet.com/news/british-pound-february-rate-hike-remains-likely-deutsche-bank-202612180916",
+     "d": "2026-12-18"
+    },
+    "Bank of England's Mann favours early rate hikes"
+   ]
+  },
+  {
+   "bank": "ECB",
+   "ccy": "EUR",
+   "entscheid": "Hiked 25 bp to **2.75%** on 17 Dec (effective 23 Dec) · next decision **4 Feb**",
+   "lesart": "neutral",
+   "erwartet": [
+    "*No market % for 4 Feb found* — economists split on **March**",
+    "ING: December hike likely **the last for a while** · Deutsche Bank: last of the cycle"
+   ],
+   "gesagt": [
+    "ECB: **no pre-commitment** to a rate path",
+    "Sources: policymakers **sparred** over the higher inflation projections — 2027 hike **kept on the table**"
+   ],
+   "markt": [
+    "EUR {mv:EUR} — weakest major on Friday"
+   ],
+   "folge": [
+    "Hike done, little follow-through priced → EUR stays the **funding side** vs USD and GBP"
+   ],
+   "q": [
+    {
+     "t": "Monetary policy decisions",
+     "s": "ECB",
+     "u": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+     "d": "2026-12-17"
+    },
+    "ECB policymakers sparred over higher inflation projections",
+    "ECB policymakers keep another rate hike on the table"
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "entscheid": "Hiked to **1.50%** on 18 Dec · next decision **22 Jan**",
+   "lesart": "dovish",
+   "erwartet": [
+    "*No reliable post-decision % for 22 Jan found* (only an unsourced table)",
+    "Ueda gave **no faster pace** — hawks disappointed"
+   ],
+   "gesagt": [
+    "Statement: more hikes if the outlook is realised",
+    "Two dissents (Takaichi appointees)"
+   ],
+   "markt": [
+    "JPY {mv:JPY} — gains after the decision reversed"
+   ],
+   "folge": [
+    "Rate gap to USD stays wide → **Tokyo CPI (Thu night, 24 Dec)** and intervention talk are the only JPY catalysts"
+   ],
+   "q": [
+    "Yen Pares Gains After BOJ Raises Rates With Two Dissents",
+    "investingLive European news wrap: BoJ Ueda disappoints hawks",
+    {
+     "t": "Japan, US send warning as USD/JPY nears 160",
+     "s": "Babypips",
+     "u": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04",
+     "d": "2026-12-04"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "One event week: Core PCE vs a high January bar",
+   "b": "neutral",
+   "p": [
+    "January Fed hike already **~74–80%** priced → the **asymmetry is to the downside** for USD on a soft print",
+    "Firm print only **confirms** — less room for a further USD squeeze",
+    "GDP final + durables land at the **same time** — headline noise, PCE dominates",
+    "*Holiday liquidity amplifies the reaction* — moves on 23 Dec can carry into early January"
+   ],
+   "q": [
+    {
+     "t": "Forecasting the upcoming week: US PCE inflation before the Christmas break",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729",
+     "d": "2026-12-18"
+    },
+    {
+     "t": "Week in Focus: 21st-24th December 2026 — US PCE, Chinese LPR, Tokyo CPI, minutes from RBA and BoC",
+     "s": "Newsquawk",
+     "u": "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc",
+     "d": "2026-12-18"
+    },
+    {
+     "t": "Fed January Hike Odds Surge to 80% as Inflation Persists",
+     "s": "ROIC AI",
+     "u": "https://www.roic.ai/news/fed-january-hike-odds-surge-to-80-as-inflation-persists-12-14-2026",
+     "d": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "titel": "GBP vs EUR: the clearest central-bank divergence",
+   "b": "bull",
+   "p": [
+    "BoE: February hike **61–83%** priced after a **5–4** hold",
+    "ECB: hike done, banks see a **pause** — no February move priced in the sources found",
+    "Week: **GBP weakest** after the 5–4 hold, EUR next — Friday GBP held up (EUR/GBP lower)",
+    "Risk: UK GDP final **downgrade** on Tuesday"
+   ],
+   "q": [
+    {
+     "t": "Wall Street brokerages shift BoE rate hike bets to February",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/wall-street-brokerages-shift-boe-rate-hike-bets-to-february-5094938",
+     "d": "2026-12-18"
+    },
+    {
+     "t": "British Pound: February rate hike remains likely",
+     "s": "FXStreet (Deutsche Bank)",
+     "u": "https://fxstreet.com/news/british-pound-february-rate-hike-remains-likely-deutsche-bank-202612180916",
+     "d": "2026-12-18"
+    },
+    "ECB policymakers sparred over higher inflation projections"
+   ]
+  },
+  {
+   "titel": "JPY: carry vs intervention in thin markets",
+   "b": "bear",
+   "p": [
+    "BoJ delivered without a faster pace → **carry favours USD**",
+    "Tokyo treated the **160 zone** as a red line all year (Babypips, 4 Dec)",
+    "Thin liquidity = higher **intervention risk** — longs need tight invalidation"
+   ],
+   "q": [
+    "Behind Bank of Japan Rate Hikes Sits a Yield Gap Favoring the Dollar",
+    {
+     "t": "Japan, US send warning as USD/JPY nears 160",
+     "s": "Babypips",
+     "u": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04",
+     "d": "2026-12-04"
+    },
+    "Yen Pares Gains After BOJ Raises Rates With Two Dissents"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "EUR/USD",
+   "richtung": "short",
+   "titel": "Policy gap + weak German data — continuation after the 60-day low",
+   "these": [
+    "Close {last} = **60-day low**",
+    "ECB hike gave no support, Fed January hike priced"
+   ],
+   "trigger": [
+    "Daily close **below {l20}** (20-day low)"
+   ],
+   "bestaetigung": [
+    "Core PCE in line or firmer (Wed)",
+    "US 2y yield higher on the day"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)",
+    "Soft Core PCE that cuts January hike odds"
+   ],
+   "fortsetzung": [
+    "Holds below the trigger level into **24 Dec** close",
+    "No reversal back inside the 10-day range after PCE"
+   ],
+   "termine": [
+    "USD Core PCE + GDP final — Wed 23 Dec",
+    "EUR Consumer Confidence flash — Mon 21 Dec"
+   ],
+   "q": [
+    "Yen lower after BOJ delivers expected hike, dollar on best run since 2023",
+    "Ifo Cuts German Growth Forecasts",
+    {
+     "t": "Forecasting the upcoming week: US PCE inflation before the Christmas break",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729",
+     "d": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "paar": "EUR/GBP",
+   "richtung": "short",
+   "titel": "BoE February hike priced vs ECB pause",
+   "these": [
+    "Close {last} · 20-day range {l20} – {h20}",
+    "BoE February **61–83%** priced, ECB seen on hold"
+   ],
+   "trigger": [
+    "Daily close **below {l20}**"
+   ],
+   "bestaetigung": [
+    "UK GDP final unrevised or higher (Tue)",
+    "GBP outperforms on a USD-positive PCE day"
+   ],
+   "ungueltig": [
+    "Daily close **above {h20}**",
+    "UK GDP **downgrade** that pulls February pricing"
+   ],
+   "fortsetzung": [
+    "February BoE pricing stays above the 18 Dec LSEG level",
+    "Next close also below the trigger level"
+   ],
+   "termine": [
+    "GBP GDP final — Tue 22 Dec"
+   ],
+   "q": [
+    {
+     "t": "Wall Street brokerages shift BoE rate hike bets to February",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/wall-street-brokerages-shift-boe-rate-hike-bets-to-february-5094938",
+     "d": "2026-12-18"
+    },
+    {
+     "t": "British Pound: February rate hike remains likely",
+     "s": "FXStreet (Deutsche Bank)",
+     "u": "https://fxstreet.com/news/british-pound-february-rate-hike-remains-likely-deutsche-bank-202612180916",
+     "d": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "paar": "USD/JPY",
+   "richtung": "long",
+   "titel": "BoJ did not accelerate — carry, with intervention as the hard stop",
+   "these": [
+    "Close {last}, 20-day high {h20}",
+    "Rate gap stays wide after Ueda"
+   ],
+   "trigger": [
+    "Daily close **above {h20}**"
+   ],
+   "bestaetigung": [
+    "US yields higher after Core PCE",
+    "No verbal escalation from Tokyo"
+   ],
+   "ungueltig": [
+    "**Intervention** or rate-check headlines",
+    "Daily close **below {l10}**"
+   ],
+   "fortsetzung": [
+    "Holds above the trigger after the Tokyo CPI release (Thu night)",
+    "US 2y stays bid into year-end"
+   ],
+   "termine": [
+    "USD Core PCE — Wed 23 Dec",
+    "JPY Tokyo CPI + unemployment — Thu 24 Dec 23:30 GMT"
+   ],
+   "q": [
+    "Behind Bank of Japan Rate Hikes Sits a Yield Gap Favoring the Dollar",
+    {
+     "t": "Japan, US send warning as USD/JPY nears 160",
+     "s": "Babypips",
+     "u": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04",
+     "d": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Hawkish Fed + firm USD — third weekly fall needs PCE support",
+   "these": [
+    "Close {last} · 10-day low {l10}",
+    "Second weekly fall, global tightening cycle"
+   ],
+   "trigger": [
+    "Daily close **below {l10}**"
+   ],
+   "bestaetigung": [
+    "Firm Core PCE, USD higher"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}**",
+    "Gulf escalation that brings safe-haven demand"
+   ],
+   "fortsetzung": [
+    "No recovery above the trigger level by the 24 Dec close"
+   ],
+   "termine": [
+    "USD Core PCE — Wed 23 Dec"
+   ],
+   "q": [
+    "Gold set for second weekly fall as hawkish Fed",
+    "Global tightening cycle, led by BOJ and Fed"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Into the week: USD strongest, GBP and EUR weakest — PCE is the test",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Best run since 2023 — January hike largely priced",
+     "p": [
+      "Core PCE (Wed) decides whether the run extends",
+      "Soft print = biggest risk from a high pricing base"
+     ],
+     "q": [
+      "Yen lower after BOJ delivers expected hike, dollar on best run since 2023",
+      {
+       "t": "Fed January Hike Odds Surge to 80% as Inflation Persists",
+       "s": "ROIC AI",
+       "u": "https://www.roic.ai/news/fed-january-hike-odds-surge-to-80-as-inflation-persists-12-14-2026",
+       "d": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "bull",
+     "t": "Weakest major on the week after the 5–4 hold — February hike in play",
+     "p": [
+      "GDP final (Tue) the only UK test"
+     ],
+     "q": [
+      {
+       "t": "Wall Street brokerages shift BoE rate hike bets to February",
+       "s": "Reuters via Investing.com",
+       "u": "https://www.investing.com/news/economy-news/wall-street-brokerages-shift-boe-rate-hike-bets-to-february-5094938",
+       "d": "2026-12-18"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weak on the week, weakest on Friday — ECB hike without follow-through",
+     "p": [
+      "Consumer confidence flash (Mon)",
+      "Hike effective **23 Dec**"
+     ],
+     "q": [
+      {
+       "t": "Monetary policy decisions",
+       "s": "ECB",
+       "u": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+       "d": "2026-12-17"
+      },
+      "ECB policymakers sparred over higher inflation projections"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Firm on the week, BoJ-day gains reversed — intervention risk in thin markets",
+     "p": [
+      "Tokyo CPI + unemployment (Thu night)"
+     ],
+     "q": [
+      "Yen Pares Gains After BOJ Raises Rates With Two Dissents",
+      {
+       "t": "Japan, US send warning as USD/JPY nears 160",
+       "s": "Babypips",
+       "u": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04",
+       "d": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "a": [
+      "AUD",
+      "NZD"
+     ],
+     "b": "neutral",
+     "t": "RBA minutes in the week, no top-tier data",
+     "p": [
+      "Goldman flags Australian **recession risk** (housing)"
+     ],
+     "q": [
+      {
+       "t": "Week in Focus: 21st-24th December 2026 — US PCE, Chinese LPR, Tokyo CPI, minutes from RBA and BoC",
+       "s": "Newsquawk",
+       "u": "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc",
+       "d": "2026-12-18"
+      },
+      "Goldman Sachs Sees Australia Flirting With Recession"
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "Monthly GDP (Wed) + BoC minutes",
+     "p": [
+      "Same time as US PCE — USD side dominates"
+     ],
+     "q": [
+      {
+       "t": "Week in Focus: 21st-24th December 2026 — US PCE, Chinese LPR, Tokyo CPI, minutes from RBA and BoC",
+       "s": "Newsquawk",
+       "u": "https://www.newsquawk.com/headlines/week-in-focus--21st-24th-december-2026-highlights-include-us-pce-chinese-lpr-tokyo-cpi-minutes-from-rba-and-boc",
+       "d": "2026-12-18"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "No scheduled catalyst",
+     "p": [
+      "SNB board reappointed for 2027–2033"
+     ],
+     "q": [
+      "Government reappoints Swiss National Bank board"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Gold under the Fed, oil on Gulf headlines",
+   "zeilen": [
+    {
+     "a": [
+      "GOLD",
+      "SILVER"
+     ],
+     "b": "bear",
+     "t": "Second weekly fall — PCE the next driver",
+     "p": [
+      "Hawkish Fed + firm USD"
+     ],
+     "q": [
+      "Gold set for second weekly fall as hawkish Fed"
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Weekly gain ~5% on tanker attacks",
+     "p": [
+      "Gulf escalation keeps the bid",
+      "*EIA stocks Wed — holiday schedule*"
+     ],
+     "q": [
+      "Oil Prices Set for 5% Weekly Gain as Iran Escalates Tanker Attacks",
+      "Iran’s Escalation Threatens to Send Oil Prices Even Higher"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Holiday trading — thin liquidity",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "SP500"
+     ],
+     "b": "bull",
+     "t": "Into the holidays after the Micron recovery",
+     "p": [
+      "Early close 24 Dec, closed 25 Dec"
+     ],
+     "q": [
+      "US Stocks Drag Amid Micron's Lackluster Forecast",
+      {
+       "t": "Forecasting the upcoming week: US PCE inflation before the Christmas break",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729",
+       "d": "2026-12-18"
+      }
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bull",
+     "t": "Weak yen supports exporters",
+     "p": [
+      "Tokyo CPI Thu night"
+     ],
+     "q": [
+      "Yen Pares Gains After BOJ Raises Rates With Two Dissents"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Tightening cycle weighs — liquidity thin",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "ETH"
+     ],
+     "b": "bear",
+     "t": "Global tightening is the headwind",
+     "p": [
+      "Bitcoin below **$44,000** on Friday intraday"
+     ],
+     "q": [
+      "Global tightening cycle, led by BOJ and Fed",
+      "Bitcoin Price Falls Below $44,000"
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [],
+ "weiter": [
+  {
+   "ccy": "EUR",
+   "t": "Consumer Confidence flash (Mon 21 Dec)",
+   "note": "After the GfK drop"
+  },
+  {
+   "ccy": "GBP",
+   "t": "GDP q/q final (Tue 22 Dec)",
+   "note": "Tests the February hike pricing"
+  },
+  {
+   "ccy": "USD",
+   "t": "Core PCE, personal income/spending, GDP final, durables (Wed 23 Dec 13:30 GMT)",
+   "note": "Main event of the week"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Monthly GDP (Wed 23 Dec)",
+   "note": "Same time as US PCE"
+  },
+  {
+   "ccy": "JPY",
+   "t": "Tokyo CPI + unemployment (Thu 24 Dec 23:30 GMT)",
+   "note": "Thin liquidity"
+  },
+  {
+   "ccy": "ALL",
+   "t": "Early closes 24 Dec · most markets shut 25 Dec",
+   "note": "Sharper moves on small flows"
+  }
+ ],
+ "beobachten": [
+  "**Core PCE** vs January Fed pricing — does a soft print break the USD run?",
+  "**USD/JPY** at the 20-day high — Tokyo's reaction in thin markets",
+  "**EUR/GBP** — does UK GDP keep February BoE pricing intact?"
+ ]
+}

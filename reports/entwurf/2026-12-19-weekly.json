@@ -1,0 +1,856 @@
+{
+ "id": "2026-12-19-weekly",
+ "typ": "weekly",
+ "datum": "2026-12-19",
+ "von": "2026-12-11",
+ "bis": "2026-12-18",
+ "stand": "2026-12-18T22:00Z",
+ "titel": "USD tops the week, Europe at the bottom — AI stocks turn from the low",
+ "ton": "mixed",
+ "kernsatz": "**USD** strongest on a Fed hike chorus · **GBP/EUR** weakest on soft data + BoE hold · **AI stocks** rebound from Tuesday's low",
+ "punkte": [
+  "**Fed speakers** (Musalem, Williams, Bowman, Hammack) repeated the hike case + core PPI {rel:USD|Core PPI MoM} → Goldman moved its next-hike call to **January**",
+  "**GBP** weakest: jobs, CPI and PMIs soft before the BoE **held** with a hike **~74–80% priced**",
+  "**EUR** lower despite the third ECB hike — German PMIs and Ifo/GfK point to weaker growth, EUR/USD at a **60-day low** on Friday",
+  "**Nvidia** closed Tuesday at its lowest since May 2025 → Oracle, chips and Micron turned the trade, Nasdaq 100 **higher on the week**",
+  "**Oil** higher on Gulf tanker attacks · **gold** second weekly fall · **BoJ** hike to 1.50% priced, yen gains reversed"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "CRWV",
+  "GOLD",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "ECB",
+   "ccy": "EUR",
+   "tag": "Thu 17 Dec",
+   "entscheid": "Hike 25 bp · deposit **2.75%**, refi **2.90%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Hike: **73 of 73** economists (Reuters poll) — fully priced",
+    "March hike **~70%** priced before the decision (ING)"
+   ],
+   "gesagt": [
+    "Staff projection: **2027 inflation 3.1%** (from 2.5%), 2% only in **2029**",
+    "*\"Not pre-committing to a particular rate path\"*",
+    "Lagarde: policy only **\"borderline\" restrictive**"
+   ],
+   "markt": [
+    "EUR {mv:EUR|2026-12-17} on the day · 2y Bund {y:EUR|2Y|2026-12-17}",
+    "Friday: EUR {mv:EUR|2026-12-18} — **weakest major**, 2y {y:EUR|2Y|2026-12-18} still higher"
+   ],
+   "folge": [
+    "Rates up, currency down → EUR trades **growth** (PMIs, Ifo, GfK), not the rate path",
+    "Reuters sources: policymakers **sparred** over the higher projections — March not a done deal"
+   ],
+   "q": [
+    {
+     "t": "ECB raises rates and opens door to further hike as inflation rises",
+     "s": "Reuters",
+     "u": "https://investing.com/news/economy-news/ecb-raises-rates-and-opens-door-to-further-hike-as-inflation-rises-5093243",
+     "d": "2026-12-17"
+    },
+    {
+     "t": "ECB hikes interest rates again and brings deposit rate to 2.75%",
+     "s": "ING Think",
+     "u": "https://think.ing.com/snaps/ecb-hikes-interest-rates-again-and-brings-deposit-rate-to-275",
+     "d": "2026-12-17"
+    },
+    {
+     "t": "ECB to hike rates December 17 and again next quarter, economists say",
+     "s": "Euronext / Reuters",
+     "u": "https://live.euronext.com/en/financial-news/ecb-hike-rates-december-17-and-again-next-quarter-economists-say",
+     "d": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "bank": "BoE",
+   "ccy": "GBP",
+   "tag": "Thu 17 Dec",
+   "entscheid": "Hold at **4%** · vote **5–4** (4 for 4.25%)",
+   "lesart": "dovish",
+   "erwartet": [
+    "Hike **~74–80%** priced · BofA and Goldman expected **4.25%** (12/14 Dec)",
+    "Data into the meeting all soft: unemployment {rel:GBP|Unemployment Rate}, CPI {rel:GBP|Inflation Rate YoY}"
+   ],
+   "gesagt": [
+    "Bailey: evidence *\"does not add up to a strong enough case for a back-to-back rate increase\"*",
+    "**\"Limited evidence of knock-on effects\"** from the energy shock",
+    "Breeden: February hike **\"possible\"** · Mann (Fri): favours **early** hikes"
+   ],
+   "markt": [
+    "GBP {mv:GBP|2026-12-17} · EUR/GBP {mv:EUR/GBP|2026-12-17}",
+    "2y gilt over the week: {y:GBP|2Y|2026-12-18} on Friday — lower than before the data run"
+   ],
+   "folge": [
+    "The **soft data run** did the work before the meeting — the hold confirmed it",
+    "Goldman now sees **February** → GBP held up better than EUR on Friday"
+   ],
+   "q": [
+    {
+     "t": "Bank of England surprises with decision to leave rates on hold",
+     "s": "Reuters",
+     "u": "https://www.investing.com/news/economy-news/bank-of-england-surprises-with-decision-to-leave-rates-on-hold-5092407",
+     "d": "2026-12-17"
+    },
+    "Bank of America Expects Bank of England to Raise Interest Rates",
+    "Goldman Sachs expects BoE to hike rates this week",
+    "Sterling slips as soft economic data dampens BoE rate hike bets"
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "tag": "Fri 18 Dec",
+   "entscheid": "Hike 25 bp · **1.50%** · two dissents",
+   "lesart": "in line",
+   "erwartet": [
+    "Hike to 1.50% **fully priced** · Tankan (Mon) supported the move",
+    "Focus: guidance for **2027**"
+   ],
+   "gesagt": [
+    "Third hike in 2026 — **first three-hike year since 1989**",
+    "Statement: more hikes if the outlook is realised",
+    "Ueda gave **no signal of a faster pace**"
+   ],
+   "markt": [
+    "JPY {mv:JPY|2026-12-18} — post-decision gains **reversed**",
+    "JGB 10y {y:JPY|10Y|2026-12-18}"
+   ],
+   "folge": [
+    "Hike delivered, pace unchanged → **rate gap to the USD** keeps USD/JPY above 160",
+    "Over the week JPY still second-strongest — haven bid on Mon/Wed, not the BoJ"
+   ],
+   "q": [
+    {
+     "t": "Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/japanese-yen-strengthens-as-intervention-fears-persist-ahead-of-boj-rate-decision-202612170249",
+     "d": "2026-12-17"
+    },
+    "Bank of Japan finds in",
+    "Bank of Japan raises rates to 1.5% as Bitcoin slips"
+   ]
+  },
+  {
+   "bank": "Fed speakers",
+   "ccy": "USD",
+   "tag": "Mon 14 – Fri 18 Dec",
+   "entscheid": "Musalem, Williams, Bowman, Hammack, Goolsbee · no decision",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike **74%** after the Fed week (Polymarket, 11 Dec)",
+    "Dots (9 Dec): median **two hikes** in 2027"
+   ],
+   "gesagt": [
+    "Musalem (Mon): rates **need to rise**",
+    "Williams (Tue): more hikes needed, cites **AI's impact** on prices · Fri: demand-driven inflation calls for **tighter policy**",
+    "Bowman (Wed): more focused on **upside risks** to inflation",
+    "Hammack (Thu): **\"a few more times\"** in 2027"
+   ],
+   "markt": [
+    "Goldman moved its next hike to **January** after Williams (Wed)",
+    "2y {y:USD|2Y|2026-12-18} on Friday · USD **strongest major** of the week"
+   ],
+   "folge": [
+    "Williams sits next to the Chair → the hawkish message is the **Committee's**, not a minority",
+    "USD gains came on **Mon and Wed** — both with hawkish Fed talk + firm data (PPI, retail control)"
+   ],
+   "q": [
+    "Fed's Musalem tells CNBC that interest rates need to rise",
+    "New York Fed President Williams points to more rate hikes",
+    "Goldman Sachs shifts Fed rate hike forecast to January",
+    "Fed's Bowman closely watching inflation",
+    {
+     "t": "Fed January hike odds jump in week of rate increase",
+     "s": "Unusual Whales",
+     "u": "https://unusualwhales.com/news/fed-january-hike-odds-jump-in-week-of-rate-increase-weekly-board-2026-12-11",
+     "d": "2026-12-11"
+    },
+    {
+     "t": "Fed officials united on inflation fight, but keeping rate view cards close",
+     "s": "Kitco / Reuters",
+     "u": "https://www.kitco.com/news/off-the-wire/2026-12-17/fed-officials-united-inflation-fight-keeping-rate-view-cards-close",
+     "d": "2026-12-17"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "USD: Fed chorus + firm data beat a soft Europe",
+   "b": "bull",
+   "p": [
+    "Mon: Musalem hawkish → USD {mv:USD|2026-12-14}, AUD through 0.65",
+    "Tue: core PPI {rel:USD|Core PPI MoM} + Williams → Goldman moves to a **January** hike",
+    "Wed: retail control group {rel:USD|Retail Sales Control Group} + weak Europe PMIs → USD {mv:USD|2026-12-16}, 2y {y:USD|2Y|2026-12-16}",
+    "Thu: the only down day — risk-on + ECB hike, while 2y {y:USD|2Y|2026-12-17} rose → flow, not rates",
+    "Gold {mv:GOLD|2026-12-18} on Friday = **second weekly fall** — consistent with higher real rates"
+   ],
+   "q": [
+    "Fed's Musalem tells CNBC that interest rates need to rise",
+    "Hotter-than-expected wholesale inflation keeps Fed rate hike in play",
+    "Goldman Sachs shifts Fed rate hike forecast to January",
+    "US November advance retail sales",
+    "Dollar hovers around one-year high ahead of central bank meetings"
+   ]
+  },
+  {
+   "titel": "Europe: growth data, not central banks, set EUR and GBP",
+   "b": "bear",
+   "p": [
+    "German ZEW {rel:EUR|German ZEW Economic Sentiment Index} (Tue) · German flash manufacturing PMI {rel:EUR|German Flash Manufacturing PMI} (Wed)",
+    "UK: unemployment {rel:GBP|Unemployment Rate}, CPI {rel:GBP|Inflation Rate YoY} — **all softer** than forecast",
+    "ECB **hiked**, BoE **held** — yet both currencies ended at the bottom of the ranking",
+    "Check: EUR 2y **rose** over the week while EUR fell → the market sells **growth**, not the rate path",
+    "GBP retail sales {rel:GBP|Retail Sales MoM} (Fri) beat — *flattered by Black Friday*"
+   ],
+   "q": [
+    "Eurozone PMI disappoints",
+    "Germany December flash manufacturing PMI",
+    "UK inflation sticks at 3.6%",
+    "Sterling slips as soft economic data dampens BoE rate hike bets",
+    "investingLive European session wrap: Dollar keeps climbing"
+   ]
+  },
+  {
+   "titel": "AI trade: capitulation Tuesday, rebound on funding + earnings",
+   "b": "bull",
+   "p": [
+    "Mon/Tue: Goldman cut 2027 US growth + raised recession odds to **20%**, JPMorgan/Jefferies cut S&P targets → Nvidia **lowest close since May 2025**",
+    "Tue: Oracle Q2 beat + **funding plan** for the AI buildout → Oracle about **+10%** on the day",
+    "Wed: chips rebound (AMD, CoreWeave lead) · Thu: Micron beat → Nasdaq 100 {mv:NAS|2026-12-17}",
+    "Fri: Micron {mv:MU|2026-12-18} on guidance, yet the index held higher → **rotation**, not an end of the rebound",
+    "BoC warned (Tue) that **AI-financing vulnerabilities** could amplify a correction — the risk has not gone away"
+   ],
+   "q": [
+    "Goldman Sachs Raises US Recession Odds to 20%",
+    "JPMorgan and Jefferies slash 2027 S&P 500 targets",
+    {
+     "t": "Why Oracle Stock Is Up Today",
+     "s": "The Motley Fool",
+     "u": "https://www.fool.com/investing/2026/12/15/why-oracle-stock-is-up-today/",
+     "d": "2026-12-15"
+    },
+    {
+     "t": "Oracle stock jumps 10% as company details how it will pay for AI buildout",
+     "s": "StockAnalysis",
+     "u": "https://stockanalysis.com/news/oracle-shares-jump-ai-funding-plan/",
+     "d": "2026-12-15"
+    },
+    "investingLive Americas market news wrap: Nvidia leads a monster stock market rebound",
+    "Vulnerabilities in AI financing could amplify a market correction"
+   ]
+  },
+  {
+   "titel": "Commodity bloc split: oil up, metals and AUD down until Thursday",
+   "b": "neutral",
+   "p": [
+    "Oil higher on the week: drones hit tankers off Iraq (Tue/Wed), Houthi claims on Saudi refineries (Fri)",
+    "CAD did **not** follow oil: CPI {rel:CAD|Inflation Rate YoY} → BoC hold priced, loonie at a **21-month low** vs USD (Mon)",
+    "AUD at a **17-month low** on Wed (RBA neutral, Fed hawkish, RBA sold almost half its gold) → jobs {rel:AUD|Unemployment Rate} turned it",
+    "Iron ore at a **four-year low**, surplus seen in 2027 — a weight on AUD beyond rates"
+   ],
+   "q": [
+    "Oil Jumps as Drones Hit Tankers Off Iraq",
+    "Loonie Hits Lowest in 21 Months",
+    "Bank of Canada could be done hiking for now",
+    {
+     "t": "Australian Dollar goes through 0.65 to a 13-month low",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/australian-dollar-goes-through-065-to-a-13-month-low-202612142218",
+     "d": "2026-12-14"
+    },
+    {
+     "t": "0.6400: AUD/USD makes fresh 17-month low as Australian Dollar underperforms",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/06400-aud-usd-makes-fresh-17-month-low-as-australian-dollar-underperforms-202612160914",
+     "d": "2026-12-16"
+    },
+    "Australian central bank sells almost half its gold reserves",
+    "Iron Ore Hits a Four-Year Low"
+   ]
+  }
+ ],
+ "tage": [
+  {
+   "d": "2026-12-14",
+   "t": "Hawkish Musalem, soft Canada CPI — AUD through 0.65",
+   "p": [
+    "Canada CPI {rel:CAD|Inflation Rate YoY}",
+    "BoJ Tankan supports the December hike"
+   ],
+   "a": [
+    "USD",
+    "AUD",
+    "JPY",
+    "GOLD",
+    "SILVER",
+    "TSLA"
+   ],
+   "q": [
+    "Fed's Musalem tells CNBC that interest rates need to rise",
+    "Loonie Hits Lowest in 21 Months",
+    "Bank of Japan finds in"
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Hot core PPI + Williams, Nvidia at a 19-month low — Oracle jumps",
+   "p": [
+    "UK unemployment {rel:GBP|Unemployment Rate}",
+    "Goldman raises US recession odds to 20%"
+   ],
+   "a": [
+    "ORCL",
+    "NVDA",
+    "SP500",
+    "NZD",
+    "AUD",
+    "BTC"
+   ],
+   "q": [
+    "Hotter-than-expected wholesale inflation keeps Fed rate hike in play",
+    "New York Fed President Williams points to more rate hikes",
+    "Goldman Sachs Raises US Recession Odds to 20%"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "Soft UK CPI + Europe PMIs → USD best day · chips rebound",
+   "p": [
+    "Goldman moves its Fed hike call to January",
+    "NZ Q3 GDP {rel:NZD|GDP Growth Rate QoQ} after the close"
+   ],
+   "a": [
+    "USD",
+    "EUR",
+    "JPY",
+    "CRWV",
+    "AMD",
+    "OIL"
+   ],
+   "q": [
+    "UK inflation sticks at 3.6%",
+    "Eurozone PMI disappoints",
+    "Goldman Sachs shifts Fed rate hike forecast to January",
+    "Oil Jumps as Drones Hit Tankers Off Iraq"
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "ECB hikes, BoE holds, Micron beat — Nasdaq's best day",
+   "p": [
+    "AUD jobs {rel:AUD|Unemployment Rate}"
+   ],
+   "a": [
+    "NAS",
+    "NVDA",
+    "AMD",
+    "AUD",
+    "USD",
+    "NATGAS"
+   ],
+   "q": [
+    {
+     "t": "ECB raises rates and opens door to further hike as inflation rises",
+     "s": "Reuters",
+     "u": "https://investing.com/news/economy-news/ecb-raises-rates-and-opens-door-to-further-hike-as-inflation-rises-5093243",
+     "d": "2026-12-17"
+    },
+    {
+     "t": "Bank of England surprises with decision to leave rates on hold",
+     "s": "Reuters",
+     "u": "https://www.investing.com/news/economy-news/bank-of-england-surprises-with-decision-to-leave-rates-on-hold-5092407",
+     "d": "2026-12-17"
+    },
+    "investingLive Americas market news wrap: Nvidia leads a monster stock market rebound"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "t": "BoJ hikes, yen gives back · EUR at a 60-day low · Micron lower",
+   "p": [
+    "Williams: demand-driven inflation calls for tighter policy"
+   ],
+   "a": [
+    "EUR",
+    "JPY",
+    "MU",
+    "LUNR",
+    "TSLA",
+    "ETH"
+   ],
+   "q": [
+    "Bank of Japan raises rates to 1.5% as Bitcoin slips",
+    "Bitcoin Price Falls Below $44,000 as Micron Slides"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "USD on top, Europe at the bottom",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest — Fed hike chorus + firm data",
+     "p": [
+      "Core PPI {rel:USD|Core PPI MoM}",
+      "Goldman: next hike in **January**"
+     ],
+     "q": [
+      "Goldman Sachs shifts Fed rate hike forecast to January",
+      "Hotter-than-expected wholesale inflation keeps Fed rate hike in play"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bull",
+     "t": "Haven bid early in the week, BoJ gains reversed",
+     "p": [
+      "Policy rate **1.50%**, two dissents",
+      "Firm on Mon/Wed risk-off days"
+     ],
+     "q": [
+      "Bank of Japan raises rates to 1.5% as Bitcoin slips",
+      "Bank of Japan finds in"
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "bull",
+     "t": "Firm vs the basket despite soft CPI",
+     "p": [
+      "CPI {rel:CAD|Inflation Rate YoY} — BoC hold priced",
+      "21-month low **vs USD** on Monday, firm against Europe"
+     ],
+     "q": [
+      "Loonie Hits Lowest in 21 Months",
+      "Bank of Canada could be done hiking for now"
+     ]
+    },
+    {
+     "a": "NZD",
+     "b": "neutral",
+     "t": "Little changed — GDP miss offset by risk-on",
+     "p": [
+      "Q3 GDP {rel:NZD|GDP Growth Rate QoQ} — half the RBNZ estimate"
+     ],
+     "q": [
+      "New Zealand Q3 GDP grows just 0.3%"
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "Slightly lower, no haven demand",
+     "p": [
+      "SNB adjusted sight-deposit remuneration (Mon)"
+     ],
+     "q": [
+      "Swiss National Bank adjusts remuneration of sight deposits"
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "17-month low on Wednesday, jobs turned it",
+     "p": [
+      "Unemployment {rel:AUD|Unemployment Rate}",
+      "RBA sold almost half its gold reserves"
+     ],
+     "q": [
+      {
+       "t": "0.6400: AUD/USD makes fresh 17-month low as Australian Dollar underperforms",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/06400-aud-usd-makes-fresh-17-month-low-as-australian-dollar-underperforms-202612160914",
+       "d": "2026-12-16"
+      },
+      "Australian central bank sells almost half its gold reserves"
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Lower despite the ECB hike — 60-day low vs USD",
+     "p": [
+      "German flash manufacturing PMI {rel:EUR|German Flash Manufacturing PMI}",
+      "Deposit rate **2.75%**"
+     ],
+     "q": [
+      "Eurozone PMI disappoints",
+      {
+       "t": "ECB raises rates and opens door to further hike as inflation rises",
+       "s": "Reuters",
+       "u": "https://investing.com/news/economy-news/ecb-raises-rates-and-opens-door-to-further-hike-as-inflation-rises-5093243",
+       "d": "2026-12-17"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "bear",
+     "t": "Weakest — soft data, BoE hold",
+     "p": [
+      "CPI {rel:GBP|Inflation Rate YoY} · unemployment {rel:GBP|Unemployment Rate}",
+      "Bank Rate **4%**, vote **5–4**"
+     ],
+     "q": [
+      "Sterling slips as soft economic data dampens BoE rate hike bets",
+      {
+       "t": "Bank of England surprises with decision to leave rates on hold",
+       "s": "Reuters",
+       "u": "https://www.investing.com/news/economy-news/bank-of-england-surprises-with-decision-to-leave-rates-on-hold-5092407",
+       "d": "2026-12-17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil up on the Gulf, metals and gas lower",
+   "zeilen": [
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Higher — tanker attacks in the Gulf",
+     "p": [
+      "Drones hit tankers off Iraq on two days",
+      "*Attack reports mainly from OilPrice*"
+     ],
+     "q": [
+      "Oil Jumps as Drones Hit Tankers Off Iraq",
+      "Houthis Claim Attacks on Two Saudi Oil Refineries"
+     ]
+    },
+    {
+     "a": [
+      "GOLD",
+      "SILVER"
+     ],
+     "b": "bear",
+     "t": "Second weekly fall — USD + yields",
+     "p": [
+      "Two-week low on Wednesday",
+      "RBA sold **36 tonnes** of gold"
+     ],
+     "q": [
+      "Gold dips to two-week low as dollar, yields rise",
+      "Reserve Bank of Australia Sells 36 Tonnes of Gold"
+     ]
+    },
+    {
+     "a": [
+      "PLATINUM",
+      "COPPER"
+     ],
+     "b": "neutral",
+     "t": "Little changed",
+     "p": [
+      "Copper read as a recession warning (OilPrice)"
+     ],
+     "q": [
+      "Dr. Copper Is Flashing a Global Recession Warning"
+     ]
+    },
+    {
+     "a": "IRONORE",
+     "b": "bear",
+     "t": "Four-year low",
+     "p": [
+      "Bigger surplus expected in 2027"
+     ],
+     "q": [
+      "Iron Ore Hits a Four-Year Low"
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "Sharply lower",
+     "p": [
+      "European gas below €70 for the first time since September"
+     ],
+     "q": [
+      "Europe's Gas Price Drops Below"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Down Mon/Tue, AI-led rebound from Wednesday",
+   "zeilen": [
+    {
+     "a": [
+      "NAS",
+      "SP500",
+      "RUSSELL"
+     ],
+     "b": "bull",
+     "t": "Higher — rebound from Tuesday's low",
+     "p": [
+      "Mon/Tue: growth + recession downgrades",
+      "Thu: Nasdaq's best day of the week into Micron"
+     ],
+     "q": [
+      "JPMorgan and Jefferies slash 2027 S&P 500 targets",
+      "investingLive Americas market news wrap: Nvidia leads a monster stock market rebound"
+     ]
+    },
+    {
+     "a": [
+      "NIKKEI",
+      "DAX"
+     ],
+     "b": "bull",
+     "t": "Higher with US tech",
+     "p": [
+      "DAX lower Tue/Wed on weak German data"
+     ],
+     "q": [
+      "European shares slip as defence stocks drag"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI infrastructure leads the rebound",
+   "zeilen": [
+    {
+     "a": [
+      "CRWV",
+      "ORCL",
+      "AMD"
+     ],
+     "b": "bull",
+     "t": "AI infrastructure leads — Oracle's funding plan",
+     "p": [
+      "Oracle Q2 beat, cloud infrastructure revenue **+146%**"
+     ],
+     "q": [
+      {
+       "t": "Oracle stock jumps 10% as company details how it will pay for AI buildout",
+       "s": "StockAnalysis",
+       "u": "https://stockanalysis.com/news/oracle-shares-jump-ai-funding-plan/",
+       "d": "2026-12-15"
+      },
+      {
+       "t": "Why Oracle Stock Is Up Today",
+       "s": "The Motley Fool",
+       "u": "https://www.fool.com/investing/2026/12/15/why-oracle-stock-is-up-today/",
+       "d": "2026-12-15"
+      }
+     ]
+    },
+    {
+     "a": [
+      "NVDA",
+      "AVGO",
+      "TSM",
+      "INTC",
+      "MU"
+     ],
+     "b": "bull",
+     "t": "Chips higher from Wednesday",
+     "p": [
+      "Nvidia **lowest close since May 2025** on Tuesday",
+      "Micron lower on Friday after its beat"
+     ],
+     "q": [
+      "investingLive Americas market news wrap: Nvidia leads a monster stock market rebound",
+      "Bitcoin Price Falls Below $44,000 as Micron Slides"
+     ]
+    },
+    {
+     "a": [
+      "TSLA",
+      "PLTR"
+     ],
+     "b": "bull",
+     "t": "High-beta growth higher",
+     "p": [
+      "*No company headline found — moved with its group*"
+     ],
+     "ohneQuelle": true
+    },
+    {
+     "a": [
+      "ASTS",
+      "LUNR",
+      "PL",
+      "RKLB",
+      "SPCX"
+     ],
+     "b": "bull",
+     "t": "Space names higher Thu/Fri",
+     "p": [
+      "Morgan Stanley: space outlook **remains attractive**"
+     ],
+     "q": [
+      "Space Sector Outlook Remains Attractive"
+     ]
+    },
+    {
+     "a": [
+      "GOOGL",
+      "AMZN",
+      "META",
+      "MSFT",
+      "AAPL"
+     ],
+     "b": "neutral",
+     "t": "Mag 7 mixed — Apple flat",
+     "p": [
+      "*No company headline found — moved with its group*"
+     ],
+     "ohneQuelle": true
+    },
+    {
+     "a": [
+      "GS",
+      "MS",
+      "BAC",
+      "JPM"
+     ],
+     "b": "neutral",
+     "t": "Banks recovered from a record losing streak",
+     "p": [
+      "Sector in a bear market on Tuesday"
+     ],
+     "q": [
+      "Banks’ record losing streak"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower into Wednesday, recovered with equities",
+   "zeilen": [
+    {
+     "a": [
+      "ETH",
+      "SOL",
+      "BTC"
+     ],
+     "b": "neutral",
+     "t": "Low on Wednesday, ETH leads the recovery",
+     "p": [
+      "Bitcoin below **$44,000** on Friday after BoJ + Micron",
+      "Citi expects **zero net inflows** into crypto ETFs in 2027"
+     ],
+     "q": [
+      "Bitcoin Price Falls Below $44,000 as Micron Slides",
+      "Citigroup Expects Crypto ETFs to See Zero Net Inflows"
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "CAD",
+   "name": "Inflation Rate YoY",
+   "b": "bear"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Unemployment Rate",
+   "b": "bear"
+  },
+  {
+   "ccy": "EUR",
+   "name": "German ZEW Economic Sentiment Index",
+   "b": "bear"
+  },
+  {
+   "ccy": "USD",
+   "name": "Core PPI MoM",
+   "b": "bull"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Inflation Rate YoY",
+   "b": "bear"
+  },
+  {
+   "ccy": "EUR",
+   "name": "German Flash Manufacturing PMI",
+   "b": "bear"
+  },
+  {
+   "ccy": "USD",
+   "name": "Retail Sales Control Group",
+   "b": "bull"
+  },
+  {
+   "ccy": "NZD",
+   "name": "GDP Growth Rate QoQ",
+   "b": "bear"
+  },
+  {
+   "ccy": "AUD",
+   "name": "Unemployment Rate",
+   "b": "bull"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Interest Rate",
+   "b": "bear",
+   "note": "Vote 5–4"
+  },
+  {
+   "ccy": "EUR",
+   "name": "Deposit Facility Rate",
+   "b": "bull"
+  },
+  {
+   "ccy": "JPY",
+   "name": "Interest Rate",
+   "b": "neutral",
+   "note": "Two dissents"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Retail Sales MoM",
+   "b": "bull"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "GBP",
+   "t": "GDP q/q final (Tue 22 Dec)",
+   "note": "Tests February hike pricing"
+  },
+  {
+   "ccy": "USD",
+   "t": "Core PCE + GDP final + durables (Wed 23 Dec)",
+   "note": "Main USD event before the holidays — January hike pricing"
+  },
+  {
+   "ccy": "JPY",
+   "t": "Intervention risk",
+   "note": "USD/JPY above 160, **thin liquidity** from 24 Dec"
+  }
+ ],
+ "beobachten": [
+  "**EUR/USD** at the 60-day low — growth data vs ECB March pricing",
+  "**AI rebound** — does it hold after Micron's guidance?",
+  "**Gulf tanker attacks** — oil bid vs 2027 surplus outlook"
+ ]
+}

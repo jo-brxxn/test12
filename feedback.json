@@ -128,6 +128,20 @@
       "ziel": {
         "sym": "EUR"
       }
+    },
+    {
+      "id": "pricing-feed-leer",
+      "datum": "2026-12-19",
+      "art": "data",
+      "bereich": "Reports",
+      "prio": "high",
+      "titel": "Rate pricing feed has no upcoming meetings",
+      "punkte": [
+        "`rate_probabilities.json`: **meetings empty** for USD, EUR, GBP, CAD, AUD, CHF (asOf 19 Dec)",
+        "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
+        "No market % found for **ECB 4 Feb** and **BoJ 22 Jan**",
+        "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike"
+      ]
     }
   ]
 }
