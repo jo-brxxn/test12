@@ -57,6 +57,7 @@ betrifft.
 | **Neues Asset hinzufügen** — Pflicht-Checkliste (alles automatisch anbinden: Kurse, Saison, COT, Retail, Put/Call, Kalender, Symbol, Set-ups; Nutzer-Regel 2026-11-16); **neuer Score-Indikator = in jedem Kalender, mit echtem Countdown und Historie mit Release-Tagen** (Nutzer-Regel 2026-12-15, `check/scorekalender.js`) | `docs/neues-asset.md` |
 | **BTC Sentiment** — Quellenprüfung (Endpunkte, Historie, Limits, Urteil je Indikator) | `docs/SOURCES.md` |
 | **Routinen** (geplante Läufe: Tagesbericht Mo–Fr 23:10, Sa Recap 08:40 + Ausblick 11:40, So 19:40; Marker je Tag über `tools/marker_detail.py`/`markers/spec/`) | `docs/routinen.md` |
+| **Brxxn** — Agenten-System (Koordinator Opus + Worker Sonnet) — **eigenes Repo `jo-brxxn/brxxn`** seit 2026-12-19, nichts mehr hier | `jo-brxxn/brxxn` |
 | Volle Änderungshistorie (jeder Bugfix/jede Iteration mit Datum) | `docs/CHANGELOG.md` |
 
 Bei einem Bugreport, der nach einem bekannten Muster riecht, oder um zu
