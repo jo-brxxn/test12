@@ -2,6 +2,15 @@
 
 Angelegt 2026-12-17 (938) nach OK des Nutzers (*„mach alles fertig“* auf den Vorschlag mit Limit-Schätzung).
 Jede Routine startet eine **frische Sitzung** mit diesem Repo; sie liest diese Datei und arbeitet sie ab.
+
+**Aufbau seit 951 (2026-12-19) — Steuer-Sitzung:** die ersten Läufe (18./19.12.) liefen OHNE angehängtes Repo
+(Anlegen per Tool hat keine Repo-Auswahl, `add_repo` fehlt in Routinen-Sitzungen) → jeder Push **403**, ≈ 9,50 $ verbrannt.
+Jetzt: jede Routine schickt ihren Auftrag (`ROUTINE:` / `TITLE:` / `MODEL:` / `PROMPT:`) an die Steuer-Sitzung
+**„FX Analyst Pro – Routine host“** (`session_01LVyENr3zT3PGqKvHqupmM1`, Haiku, Repo als Quelle); die startet je Lauf eine
+**frische Arbeits-Sitzung** mit `source_url` = dieses Repo (Push getestet: Test-Branch gepusht). Arbeits-Modell: **Opus**
+(`MODEL:`-Zeile in jeder Routine; Wechsel auf Sonnet = Nutzer-Entscheid offen). Push-Fehler → Mitteilung ans Handy.
+Neue Routinen: `trig_01PputBC8yYRtBa2pAAdwRKJ` (daily), `trig_01YAmHZdiKVMcxt96VgjFt7v` (recap), `trig_013x8xwtTykq9WT4yZF4ADXR`
+(outlook), `trig_01QQZ9un446kgMFYvSuftE7z` (weekend); die vier alten sind deaktiviert. ⚠ Steuer-Sitzung nie archivieren.
 Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ich es selber nicht mehr brauche“*).
 
 | Routine | Zeit (Europe/Berlin) | Bericht `typ` | Zeitraum |
