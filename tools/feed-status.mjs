@@ -65,6 +65,29 @@ nachUpdated('tvecon', 'Indicator history (TradingView)', 'tvecon_data.json', 36)
 nachUpdated('risk', 'Risk sentiment', 'risk_sentiment.json', 24);
 nachUpdated('sektor', 'Sector view', 'sektor_data.json', 24);
 nachUpdated('country', 'Country profiles', 'country_data.json', 72);
+// Routinen-Berichte (951, Nutzer 2026-12-19: Verbesserung 3 "stiller Ausfall"): faellt die Steuer-Sitzung der Routinen
+// weg, laeuft kein Bericht mehr und niemand meldet es. Je Berichtsart: letzter geplanter Lauf (Europe/Berlin) + 3 h
+// Puffer muss einen Bericht dieses Typs mit datum >= Lauftag in reports/index.json haben. Erst ab dem Start des
+// Steuer-Aufbaus (ab), aeltere Luecken (z. B. Sonntag 13.12., Routinen gab es noch nicht) zaehlen nicht.
+(() => {
+  const PLAN = [['daily', 'Daily report', [1, 2, 3, 4, 5], '23:10', '2026-12-21'], ['weekly', 'Saturday recap', [6], '08:40', '2026-12-19'],
+    ['outlook', 'Week ahead', [6], '11:40', '2026-12-19'], ['weekend', 'Weekend update', [0], '19:40', '2026-12-20']];
+  const berlin = d => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
+  const grenze = berlin(new Date(jetzt - 3 * 36e5));
+  const idx = L('reports/index.json'); const alle = (idx && idx.berichte) || [];
+  const teile = [], alt = [];
+  for (const [typ, name, tage, zeit, ab] of PLAN) {
+    let soll = null;
+    for (let i = 0; i < 9; i++) { const d = new Date(jetzt - i * 864e5), tag = berlin(d).slice(0, 10), wd = new Date(tag + 'T12:00:00Z').getUTCDay();
+      if (tage.includes(wd) && `${tag} ${zeit}` <= grenze) { soll = tag; break; } }
+    if (!soll || soll < ab) continue;
+    const da = alle.filter(b => b.typ === typ).map(b => b.datum).sort().pop() || null;
+    teile.push({ n: name, d: da });
+    if (!da || da < soll) alt.push(`${name} for ${soll} (due ${zeit}) — last ${da || 'none'}`);
+  }
+  const neu = alle.map(b => b.datum).sort().pop() || null;
+  add('routinen', 'Routine reports', !alt.length, neu, alt.length, 0, 'n', `${alt.join('; ')} — check the session "FX Analyst Pro – Routine host" and the routines`, alt);
+})();
 const out = { stand: jetzt.toISOString(), ok: feeds.every(f => f.ok), feeds };
 fs.writeFileSync('feed_status.json', JSON.stringify(out));
 console.log(`feed_status.json: ${feeds.filter(f => f.ok).length}/${feeds.length} ok`);

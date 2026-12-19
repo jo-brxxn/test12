@@ -25021,3 +25021,12 @@ Nutzer: *„alles was nicht geklappt hat soll den jetzt einmal das nachholen“*
 - **Ursache Fehlschlag:** die Routinen liefen ohne angehängtes Repo (Anlegen per Tool hat keine Repo-Auswahl) → Klonen ging (öffentlich), **jeder Push 403** („not in this session's authorized repository set“). Betroffen: Tagesbericht 18.12., Recap 19.12., Ausblick 19.12. `add_repo` gibt es in Routinen-Sitzungen nicht.
 - **Nachgeholt aus den noch laufenden Containern** (Entwurf + Code-Diff ausgelesen, hier gebaut): `2026-12-19-weekly` (9 S. PDF, 2 neue Grob-Marker Crypto slide / AUD slide) und `2026-12-19-outlook` (8 S. PDF). Tagesbericht 18.12. lag schon aus der Hauptsitzung vor.
 - **Code aus dem Ausblick-Lauf übernommen:** `tools/bericht.mjs` — `basis {von,bis}` = letzte abgeschlossene Woche für Bewegungen/Niveaus/Platzhalter, `von/bis` = kommende Woche (Deckblatt); Setups mit `fortsetzung` → Zeile *Continuation* (`js/berichte.js`), Fußzeile *into the week*. `feedback.json`: Punkt *Rate pricing feed has no upcoming meetings*.
+
+## Routinen über Steuer-Sitzung + Absicherung (951, 2026-12-19)
+
+Nutzer: *„Ja, setzt die Verbesserung um. Und ja, es ist gut, dass die ganzen Agenten auf Opus laufen.“*
+- 4 Routinen neu (Ziel: Host „FX Analyst Pro – Routine host“, Haiku; je Lauf frische Opus-Arbeits-Sitzung mit Repo), alte 4 deaktiviert. Push aus der Arbeits-Sitzung getestet (Test-Branch, Löschen vom Proxy verweigert → Branch bleibt).
+- **Modell-Prüfung** als Schritt 0 in `docs/routinen.md` (Arbeits-Sitzung bricht ab + Mitteilung, wenn nicht Opus).
+- **Stiller Ausfall:** Feed `routinen` in `tools/feed-status.mjs` (letzter geplanter Lauf Europe/Berlin + 3 h gegen `reports/index.json`, ab Start des Aufbaus). Gegenprobe mit gefälschter Uhr: 22.12. 03:00Z → rot (Daily 21.12. + Weekend 20.12. fehlen), 20.12. 21:00Z → grün (Weekend erst 22:40 fällig).
+- **Nicht umgesetzt:** Host-Anweisung in jeden Routinen-Auftrag — `update_trigger` lehnt Prompt-Änderungen ab, die nicht aus der Host-Sitzung kommen.
+

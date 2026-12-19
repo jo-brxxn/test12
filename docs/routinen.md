@@ -9,6 +9,10 @@ Jetzt: jede Routine schickt ihren Auftrag (`ROUTINE:` / `TITLE:` / `MODEL:` / `P
 **„FX Analyst Pro – Routine host“** (`session_01LVyENr3zT3PGqKvHqupmM1`, Haiku, Repo als Quelle); die startet je Lauf eine
 **frische Arbeits-Sitzung** mit `source_url` = dieses Repo (Push getestet: Test-Branch gepusht). Arbeits-Modell: **Opus**
 (`MODEL:`-Zeile in jeder Routine; Wechsel auf Sonnet = Nutzer-Entscheid offen). Push-Fehler → Mitteilung ans Handy.
+**Stiller Ausfall** (Host weg/archiviert → keine Routine, keine Meldung): `tools/feed-status.mjs` Feed `routinen` prüft je
+Berichtsart den letzten geplanten Lauf + 3 h gegen `reports/index.json` → in der App *n data feeds behind*.
+⚠ Prompts der Routinen lassen sich nur aus der Host-Sitzung ändern (nicht aus der Hauptsitzung); Host-Anweisungen
+stehen nur in seiner ersten Nachricht — bei Verhaltensfehlern dort neu setzen.
 Neue Routinen: `trig_01PputBC8yYRtBa2pAAdwRKJ` (daily), `trig_01YAmHZdiKVMcxt96VgjFt7v` (recap), `trig_013x8xwtTykq9WT4yZF4ADXR`
 (outlook), `trig_01QQZ9un446kgMFYvSuftE7z` (weekend); die vier alten sind deaktiviert. ⚠ Steuer-Sitzung nie archivieren.
 Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ich es selber nicht mehr brauche“*).
@@ -22,6 +26,10 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
 
 ## Immer (alle Routinen)
 
+0. **Modell prüfen (951, Nutzer: Berichte auf Opus):** `mcp__claude-code-remote__get_session` ohne `session_id` →
+   `session_context.model` bzw. `external_metadata.last_served_model`. Kein Opus (`claude-opus-…`) → kurze Mitteilung
+   (PushNotification, Deutsch): *„Routine <Name> läuft auf <Modell> statt Opus“* und **abbrechen**, nichts bauen.
+   Grund: fehlt dem Host die `MODEL:`-Zeile, erbt die Arbeits-Sitzung sein Modell (Haiku).
 1. `git pull origin main`. Regeln aus `CLAUDE.md` gelten (UI Englisch, kein Raten, Regel 4).
 2. **Recherche:** Feeds (`news_data.json`, `news_archiv.json`, `ff_calendar.json`, `cal_hist/`, `price_data.json`,
    `bond_data.json`, `rate_probabilities.json`) + **WebSearch** (Statements, Pressekonferenzen wörtlich, Pricing in %
