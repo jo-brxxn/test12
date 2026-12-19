@@ -28,7 +28,7 @@ import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatu
 import {heroArtSvg} from './heroart.js';
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
-import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';
+import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,karteVorschlag,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
 import {risikoHelfer,risikoHtml,risikoLaden,risikoNeu,risikoNachziehen} from './risiko.js';
@@ -17793,7 +17793,8 @@ function resFillNoteModal(n){
   resPaintBias();
   resZbAnzeigen();
   document.getElementById('resNDel').style.display=_resEditId?'':'none';
-  {const k=document.getElementById('resNKarte');if(k)k.hidden=!resKartenAsset(n);}
+  // 947: Karten-Vorschlag aus Titel + Text steht im Knopf ("Move to Labour market"), das Fenster waehlt die Karte vor.
+  {const k=document.getElementById('resNKarte');if(k){k.hidden=!resKartenAsset(n);let vs=null;try{vs=karteVorschlag((n.title||'')+' '+(n.body||''));}catch(e){}k.textContent=vs?'Move to '+vs.ti:'Move to card';}}
   document.getElementById('resNMeta').textContent=_resEditId&&n.ts?('Created '+resFmtDate(n.ts)+(n.up&&n.up!==n.ts?'  ·  updated '+resFmtDate(n.up):'')):'New note';
 }
 function saveResNote(){

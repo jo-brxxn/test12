@@ -81,6 +81,21 @@ const AESTE = [['b-infl', 'Inflation', 'Inflation', '--a-infl', 'tag'], ['b-lab'
 const symKachel = (ic, gr) => `<span class="sym-k${gr ? ' sym-k-s' : ''}" aria-hidden="true">${H.icn(ic, gr ? 14 : 18)}</span>`;
 const symWz = ic => `<span class="no-wm" aria-hidden="true">${H.icn(ic, 96)}</span>`;
 const AST_KARTE = Object.fromEntries(AESTE.map(a => [a[0], a[2]]));
+// 946 (Nutzer 2026-12-18 Punkt 6: Notizen automatisch Karte zuordnen statt manuell "Move to card"): Stichwort-
+// Vorschlag aus Titel + Text, Englisch und Deutsch. Nur ein Vorschlag (vorausgewaehlt, Nutzer bestaetigt mit Save);
+// gleich viele Treffer zweier Karten oder keiner = kein Vorschlag. Die Waehrung folgt dem Asset der Notiz (kartenOrdner).
+const KARTE_WORTE = {
+  'b-infl': ['inflation', 'inflationary', 'disinflation', 'deflation', 'cpi', 'pce', 'ppi', 'hicp', 'core prices', 'price pressure', 'prices', 'breakeven', 'breakevens', 'inflation expectations', 'teuerung', 'preise', 'preisdruck', 'kerninflation', 'verbraucherpreise', 'inflationserwartung', 'inflationserwartungen'],
+  'b-lab': ['payroll', 'payrolls', 'nfp', 'unemployment', 'jobless', 'jobs', 'job', 'employment', 'labour', 'labor', 'wage', 'wages', 'hourly earnings', 'claims', 'jolts', 'hiring', 'layoffs', 'participation', 'arbeitsmarkt', 'arbeitslos', 'arbeitslosigkeit', 'arbeitslosenquote', 'loehne', 'löhne', 'lohn', 'beschaeftigung', 'beschäftigung', 'stellen'],
+  'b-eco': ['gdp', 'growth', 'pmi', 'ism', 'retail sales', 'industrial production', 'recession', 'consumer confidence', 'sentiment', 'ifo', 'zew', 'housing', 'trade balance', 'exports', 'imports', 'output', 'manufacturing', 'services pmi', 'wachstum', 'konjunktur', 'bip', 'rezession', 'einzelhandel', 'industrieproduktion', 'export', 'exporte', 'verbrauchervertrauen']
+};
+const KW_RE = Object.fromEntries(Object.entries(KARTE_WORTE).map(([k, l]) => [k, l.map(w => [w, new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'iu')])]));
+export function karteVorschlag(text) {
+  const t = String(text || ''); if (!t.trim()) return null;
+  const r = AESTE.map(([id, ti]) => { const w = KW_RE[id].filter(([, re]) => re.test(t)).map(([w]) => w); return { id, ti, w }; }).sort((a, b) => b.w.length - a.w.length);
+  if (!r[0].w.length || r[0].w.length === r[1].w.length) return null;
+  return r[0];
+}
 const istAst = id => AESTE.some(a => a[0] === id);
 function linkCcy(asset) { if (H.FX.includes(asset)) return asset; if (!H.isNonFx(asset)) return null; const s = H.syms().find(x => x.id === asset); return s ? H.effLinkCcy(s) : null; }
 // Ordner der Karten eines Assets: Waehrung -> fx-<CCY> (Nicht-FX mit Verknuepfung: der der Waehrung), sonst as-<ASSET>.
@@ -268,10 +283,12 @@ export function karteEinsortieren(noteId, asset, vorlage) {
   _asset = asset;
   const o = kartenOrdner(asset); if (!o) return;
   _pt = null; _pinId = noteId; _nurLesen = false; _ord = o.id;
-  punktFenster({ ti: vorlage.ti || '', tx: vorlage.tx || '', b: biasOk(vorlage.b === 'sbull' ? 'bull' : vorlage.b === 'sbear' ? 'bear' : vorlage.b), par: null }, 'b-infl');
+  const vs = karteVorschlag((vorlage.ti || '') + ' ' + (vorlage.tx || ''));
+  punktFenster({ ti: vorlage.ti || '', tx: vorlage.tx || '', b: biasOk(vorlage.b === 'sbull' ? 'bull' : vorlage.b === 'sbear' ? 'bear' : vorlage.b), par: null }, vs ? vs.id : 'b-infl', vs);
 }
-function punktFenster(p, karte) {
+function punktFenster(p, karte, vs) {
   const e = H.escH, g = id => document.getElementById(id);
+  { const h = g('noPtVs'); if (h) { h.hidden = !(vs && _pinId); h.innerHTML = vs && _pinId ? `Suggested from the text · <b>${e(vs.ti)}</b> <i>${e(vs.w.slice(0, 3).join(', '))}</i>` : ''; } }
   _bias = biasOk(p.b); _art = p.par ? 'ast' : 'neu';
   const oz = notizOrdner[_ord];
   g('noPtTitel').textContent = _nurLesen ? `From ${oz.ccy} · read only` : _pt ? 'Edit point' : _pinId ? 'Move pinned note to a card' : 'New point';

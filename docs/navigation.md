@@ -1769,6 +1769,7 @@ Teile **eingebaut**, Name **Jonathan**, Logo **im Hero-Bild**.
   - Nicht-FX: Zeile *Linked via USD*, Chip *inverse* je Karte; eigene Punkte nur bei diesem Asset (gestrichelt)
 - **Punkt-Fenster:** *Card* · Titel · Inhalt · Bias · *Place*: *On the card* | *Under a point*; *Delete* → Papierkorb
 - **Pinned note:** im Notizfenster neben *Delete* der Knopf **Move to card** → Punkt-Fenster mit den Feldern der Notiz; Notiz verlässt Pinned (History)
+- **Karten-Vorschlag (947):** Stichworte aus Titel + Text → Knopf heißt *Move to Labour market* usw., Punkt-Fenster wählt die Karte vor (Hinweis *Suggested from the text*). Kein stilles Verschieben; ohne eindeutigen Treffer bleibt *Move to card*.
 - **Entfallen:** Ordner anlegen/umbenennen/teilen/löschen (`#mNoName`), Mindmap mit Zoom, *Move to Old*
 - Wächter `check/notizordner.js` (K A F O D Z E)
 

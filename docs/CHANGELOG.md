@@ -24975,3 +24975,10 @@ Nutzer 2026-12-18: *„Nummer 4 auch“* (Earnings-Zusammenfassung nach 10-Q/8-K
 - Wächter `check/earnings.js` (A Datei, S „SEC neuer als Zusammenfassung“, B Browser NVDA + TSM), Gegenprobe rot.
 - **Bekannter Datenfehler (nicht behoben):** `stock_data.json` ASTS `quartale` endet 2024-12-31 (SEC-Abruf in `tools/aktien.mjs` findet die 2025/26-Quartale nicht).
 - **Nachtrag:** `check/aktien.js` A/G suchten seit 943 noch in `#sidebar` (Assets-Panel) – Stocks ist ein eigener Stapel (`#sidebarStocks`). In 943 nicht mitgelaufen; jetzt angepasst, grün, Gegenprobe Gruppen rot.
+
+## 947 — Pinned notes: Karten-Vorschlag (2026-12-19)
+Nutzer 2026-12-18 Punkt 6: *„Nummer 6 auch“* (Notiz automatisch Karte + Währung zuordnen statt manuell *Move to card*).
+- `karteVorschlag(text)` (`js/notizordner.js`): Stichworte EN + DE je Karte (Inflation / Labour market / Economic growth), Wortgrenzen; keiner oder Gleichstand = kein Vorschlag.
+- Notizfenster: Knopf heißt **Move to Labour market** usw.; Punkt-Fenster wählt die Karte vor und zeigt *Suggested from the text · Karte · Stichworte*. Speichern bleibt beim Nutzer (kein stilles Verschieben – eine Pinned note soll nicht ungefragt aus Pinned verschwinden).
+- Währung: folgt wie bisher dem Asset der Notiz (`kartenOrdner`); kein neuer State, kein Sync nötig.
+- Wächter `check/kartenvorschlag.js` (A Zuordnung, B Ablauf), Gegenprobe rot.
