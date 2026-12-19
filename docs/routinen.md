@@ -41,6 +41,15 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
   bzw. `"<Bank> minutes"`, `sitzung` = Tag des letzten Entscheids, 1–3 Punkte. `tools/bericht.mjs` schreibt danach
   `zb_vorschlaege.json` neu — die Datei gehört in denselben Commit.
 
+- **KI-Lage (947):** `ki_lage.json` neu schreiben — `stand` = heute, `markt` 3–5 Punkte *What stands out* (aus Score-Ranking,
+  `ueberraschungen.json`, `feed_status.json`, Bericht des Tages), `wirtschaft` je Währung `infl`/`lab`/`eco` = eine Zeile aus den
+  Indikator-Richtungen der Säule. **Keine Ziffern** (`check/kilage.js` Z). Gleicher Commit wie der Bericht.
+- **Earnings (946):** Hatte eine der 24 Aktien seit dem letzten Lauf Zahlen (`stock_data.json` `naechsteZahlen` ≤ heute), Eintrag in
+  `earnings_notes.json` erneuern: `q`, `ende`, `datum`, 3–5 Punkte (Guidance, Treiber, Risiken), **2 Quellen** (Pressemitteilung/SEC +
+  ein Bericht) mit Datum. Widersprüchliches nur aus einer Quelle weglassen. `check/earnings.js` S wird sonst rot.
+- **Feed-Status lesen:** `feed_status.json` — rote Feeds im Bericht unter *Data notes* nennen; fehlt ein Actual eines High-Impact-
+  Termins, NICHT schätzen.
+
 ## Nur Samstag (Recap 08:40)
 
 - **Mittel-Marker = festes Raster** (940, Nutzer: *„Such dir ein Intervall aus … es muss Sinn machen“*): Blöcke à

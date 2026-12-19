@@ -1,0 +1,20 @@
+{
+  "stand": "2026-12-19",
+  "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
+  "markt": [
+    {"b":"bull","t":"**USD** leads the macro ranking — growth data carry it, the labour market is mixed","q":["Bias scores","Economic Growth card USD"]},
+    {"b":"bear","t":"**GBP** weakest — soft inflation, falling employment and a dovish MPC split keep BoE cuts in play","q":["Bias scores","Daily report Dec 18"]},
+    {"b":"neu","t":"**JPY**: the BoJ hiked, the yen gave the move back — firm inflation, but the market wants more","q":["Daily report Dec 18"]},
+    {"b":"neu","t":"US **import prices** and **building permits** missed or beat by far more than usual this week","q":["Data surprises"]},
+    {"b":"bear","t":"**NZD** and **EUR**: growth and labour market both weak — the broadest macro drag after GBP","q":["Bias scores"]}
+  ],
+  "wirtschaft": {
+    "USD": {"infl":"PPI and core PPI soft, core PCE firm — no clear push either way","lab":"Unemployment rate, job openings and claims solid; payrolls and ADP below forecast","eco":"GDP, both PMIs and consumer confidence beat — the strongest USD pillar"},
+    "EUR": {"infl":"CPI in line, yields lower — little pressure on the ECB","lab":"Unemployment and vacancies point to a cooling labour market","eco":"PMIs, retail sales and ZEW weak, Ifo flat — growth drags"},
+    "GBP": {"infl":"CPI, core CPI and PPI soft, MPC split dovish — room for BoE cuts","lab":"Employment down, unemployment up, wage growth slowing","eco":"PMIs and confidence weak; retail sales the only bright spot"},
+    "JPY": {"infl":"CPI, PPI and services inflation firm — backs the December BoJ hike","lab":"Employment up, but wages and job openings soft","eco":"GDP, PMIs and terms of trade positive; consumer confidence lags"},
+    "CAD": {"infl":"CPI, core CPI, PPI and money supply soft — keeps the BoC on hold or easing","lab":"Employment, unemployment rate and wages all strong","eco":"GDP, manufacturing PMI, retail sales and confidence up; commodity prices soft"},
+    "AUD": {"infl":"CPI and core CPI firm, offset by lower yields and money supply","lab":"Unemployment rate and wages strong; employment change missed","eco":"GDP, PMIs and retail sales weak; China retail sales and iron ore soft"},
+    "NZD": {"infl":"CPI, core CPI and PPI soft; only inflation expectations firm","lab":"Employment, unemployment and wages all weak","eco":"GDP, manufacturing PMI, business confidence and dairy prices weak"}
+  }
+}

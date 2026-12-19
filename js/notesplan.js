@@ -15,6 +15,7 @@ import {evtImpact,evtMatchesSym,dateAddStr,fmtDayHdr,calTableHtml,setCalCcyFilte
 import {gpNotizenAlle,gpName} from './gameplan.js';
 import {renderThemen} from './themen.js';
 import {BC} from './constants.js';
+import {kiWirtschaftHtml} from './kilage.js';
 
 let _sicht = 'map';      // 'map' = Market map (js/themen.js) | 'plan' = Gameplan  (Ansicht, nur Sitzung)
 let _woche = 0;
@@ -73,15 +74,17 @@ export function npRecapVonMarker(id) { const p = gplan.p[String(id).split(':')[1
 export function renderNotesSeite() {
   const s = document.getElementById('notizSicht'), body = document.getElementById('notizBody'), plan = document.getElementById('notizPlan');
   if (!s || !body || !plan) { renderThemen(); return; }
-  s.innerHTML = `<span class="zp ngp-sw" role="group" aria-label="Notes view">${[['map', 'Market map'], ['plan', 'Gameplan']].map(([k, l]) =>
+  s.innerHTML = `<span class="zp ngp-sw" role="group" aria-label="Notes view">${[['map', 'Market map'], ['plan', 'Gameplan'], ['eco', 'Economy']].map(([k, l]) =>
     `<button class="ind-hist-range-btn${_sicht === k ? ' on' : ''}" onclick="npSicht('${k}')">${l}</button>`).join('')}</span>`;
   body.style.display = _sicht === 'map' ? '' : 'none';
-  plan.style.display = _sicht === 'plan' ? '' : 'none';
+  plan.style.display = _sicht !== 'map' ? '' : 'none';
   if (_sicht === 'map') { renderThemen(); return; }
+  // 947 (Nutzer 2026-12-18: "in der Notes-Kategorie die Wirtschaft darstellen"): Saeulen je Waehrung, KI-Zeile + Live-Score
+  if (_sicht === 'eco') { try { plan.innerHTML = kiWirtschaftHtml(); } catch (e) { plan.innerHTML = `<div class="gp-leer">The economy view could not be built: ${escH(e && e.message || String(e))}</div>`; } return; }
   try { plan.innerHTML = `<div class="ngp ngp-v1">${rankingHtml()}${zeitleisteHtml()}</div>`; }
   catch (e) { plan.innerHTML = `<div class="gp-leer">The gameplan could not be built: ${escH(e && e.message || String(e))}</div>`; }
 }
-export function npSicht(k) { _sicht = k === 'plan' ? 'plan' : 'map'; renderNotesSeite(); }
+export function npSicht(k) { _sicht = k === 'plan' || k === 'eco' ? k : 'map'; renderNotesSeite(); }
 export function npWoche(d) { _woche = d === 0 ? 0 : Math.max(-4, Math.min(12, _woche + d)); renderNotesSeite(); }
 export function npStand() { return { sicht: _sicht, woche: _woche }; }
 

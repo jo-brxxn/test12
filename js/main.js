@@ -28,6 +28,7 @@ import {gpzNeu,gpzNotizAuf,gpzVariante,gpzWoche,gpzZeigeTag,gpzAssetWahl,gpzDatu
 import {heroArtSvg} from './heroart.js';
 // Kategorie Stocks (Nutzer 2026-11-13): Liste, Firmenprofile, Aktien-Karten.
 import {bsHelfer,bsAuf,btcSentimentScore,bsDaten,bsLaden,scoreReihe as bsScoreReihe} from './btc-sentiment.js';
+import {kiMarktHtml} from './kilage.js';
 import {ordnerHelfer,notizOrdner,noSetzeAlle,noVereinen,ordnerKarteHtml,ORDNER_WINDOW,punktZustand,noAltAufraeumen,noLabel,noZurueck,karteEinsortieren,karteVorschlag,fensterZeichnen as ordnerFensterZeichnen,ordnerOffen} from './notizordner.js';
 // Checklists (Nutzer 2026-11-25, 822): eigene Kategorie, Listen mit Ordnern und Fragen.
 // Risk sentiment (Nutzer 2026-11-30, 840): Dashboard-Karte unter Your insights, acht Risiko-/Stress-Reihen.
@@ -48,7 +49,7 @@ import {SEKTOREN,SEKTOR_FRISCH_TAGE,sektorTitelBasis} from './sektoren-katalog.j
 import {kachelBildHtml,kachelLaender,kachelFormenLaden,kachelFormenDa} from './kachelbild.js';
 // Namen, die js/globe.js (zirkulaerer Import, siehe dort) von hier zurueck
 // braucht - reine Export-Liste, keine erneute Deklaration.
-export {berZbVorhanden,berZbUebernehmen,scoreAssets,evtIstScoreHigh,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
+export {rubScoreByName,berZbVorhanden,berZbUebernehmen,scoreAssets,evtIstScoreHigh,closeM,assetEigenFeed,trashAblegen,newsNoteHinweis,
   // Was js/undo.js von hier braucht (2026-11-17).
   snap,undoSnapSetzen,renderSidebar,flushAndSave,tippenOffen,tippenJetztSpeichern,
   // Was js/trades.js fuer die Asset-Auswahl braucht (2026-11-17).
@@ -18807,9 +18808,9 @@ function dashInsights(){
   return out.slice(0,3);
 }
 function dashInsightsHtml(){
-  const l=dashInsights();
-  if(!l.length)return`<div class="db-leer"><i>Nothing notable right now</i></div>`;
-  return l.map(x=>`<div class="db-row dx-ins" role="button" tabindex="0" onclick="${x.go}">
+  const l=dashInsights();let ki='';try{ki=kiMarktHtml();}catch(e){}   // 947: KI-Block "What stands out" (js/kilage.js)
+  if(!l.length)return ki+`<div class="db-leer"><i>Nothing notable right now</i></div>`;
+  return ki+l.map(x=>`<div class="db-row dx-ins" role="button" tabindex="0" onclick="${x.go}">
     <span class="dx-ins-ic" style="color:${biasCss(x.b)}">${icn(x.ic,16)}</span>
     <span class="dx-ins-t"><b>${escH(x.t)}</b><span>${escH(x.s)}</span></span>
     ${icn('chevronRight',14)}
