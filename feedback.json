@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-19",
+  "stand": "2026-12-20",
   "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
   "punkte": [
     {
@@ -140,7 +140,23 @@
         "`rate_probabilities.json`: **meetings empty** for USD, EUR, GBP, CAD, AUD, CHF (asOf 19 Dec)",
         "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
         "No market % found for **ECB 4 Feb** and **BoJ 22 Jan**",
-        "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike"
+        "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
+        "Still **empty** on 20 Dec (asOf 20 Dec) — weekend report had no market % to update"
+      ]
+    },
+    {
+      "id": "news-alt-datiert",
+      "datum": "2026-12-20",
+      "art": "data",
+      "bereich": "Reports",
+      "prio": "mid",
+      "titel": "News feed carries old stories with new dates",
+      "punkte": [
+        "`news_data.json` 19–20 Dec: ABC News **\"Supreme Court invalidates most of Trump’s tariffs\"** — ruling was **20 Feb 2026**",
+        "ABC News **\"Trump set to impose sweeping tariffs on 60 trade partners\"** — an old story, no current source found",
+        "ABC News **\"Federal Reserve raises interest rates for the 1st time since 2023\"** dated 20 Dec — decision was 9 Dec",
+        "Weekend report: all three **left out** after the web check",
+        "Suggestion: drop Google-News items whose article date is older than the feed date"
       ]
     }
   ]

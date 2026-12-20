@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-20-weekend",
+   "typ": "weekend",
+   "datum": "2026-12-20",
+   "von": "2026-12-18",
+   "bis": "2026-12-20",
+   "titel": "Weekend: Gulf escalation adds oil risk — Saturday's PCE-centred outlook stands",
+   "ton": "mixed",
+   "kernsatz": "**Iran** widens tanker attacks · **China** repeats fiscal support · crypto firm · **Core PCE** stays the week's test — outlook unchanged",
+   "pdf": {
+    "seiten": 4,
+    "kb": 289
+   }
+  },
+  {
    "id": "2026-12-19-weekly",
    "typ": "weekly",
    "datum": "2026-12-19",
@@ -240,5 +254,5 @@
    }
   }
  ],
- "stand": "2026-12-19T11:00:41.182Z"
+ "stand": "2026-12-20T18:43:51.005Z"
 }
