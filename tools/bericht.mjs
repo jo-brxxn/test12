@@ -61,7 +61,10 @@ const quelle = t => {
 // Niveaus fuer Setups (930): Kurs in Marktnotierung, Kreuzkurse aus den USD-Reihen, Schlusskurs-Basis bis E.bis
 const usdWert = k => { const m = new Map(); for (const z of P[k].series) m.set(z[0], P[k].invert ? 1 / z[1] : z[1]); return m; };
 function kursReihe(spec) {
-  if (!spec.includes('/')) { if (!P[spec]) return null; return new Map(P[spec].series.map(z => [z[0], z[1]])); }
+  // 2026-12-21: Sonntags-Kurs (Futures-Oeffnung, z. B. GOLD 20.12.) ist kein Handelstag -> {mv:}/Setup-1D sonst gegen Sonntag
+  // statt Freitag (GOLD -1.94 % statt -1.02 %). Krypto handelt 7 Tage und bleibt vollstaendig.
+  if (!spec.includes('/')) { if (!P[spec]) return null; const krypto = ['BTC', 'ETH', 'SOL'].includes(spec);
+    return new Map(P[spec].series.filter(z => krypto || ![0, 6].includes(new Date(z[0] + 'T00:00:00Z').getUTCDay())).map(z => [z[0], z[1]])); }
   const [b, q] = spec.split('/'); if ((b !== 'USD' && !P[b]) || (q !== 'USD' && !P[q])) return null;
   const B = b === 'USD' ? null : usdWert(b), Q = q === 'USD' ? null : usdWert(q), m = new Map();
   for (const d of (B || Q).keys()) { const vb = B ? B.get(d) : 1, vq = Q ? Q.get(d) : 1; if (vb && vq) m.set(d, vb / vq); }
@@ -85,7 +88,7 @@ const termin = x => {
   const k = KAL.filter(e => e.c === x.ccy && e.n === x.name && String(e.t).slice(0, 10) >= ab && String(e.t).slice(0, 10) <= bis && e.a !== '' && e.a != null);
   if (!k.length) { fehlt.push(`Termin ${x.ccy} ${x.name} ${ab}..${bis}`); return null; }
   const e = k.sort((p, q) => String(q.t).localeCompare(String(p.t)))[0];
-  return { ccy: x.ccy, name: x.name, zeit: String(e.t).slice(0, 16).replace('Z', ''), a: e.a, f: e.f || '', p: e.p || '', b: x.b || '', note: x.note || '' };
+  return { ccy: x.ccy, name: x.name, zeit: (/[+-]\d\d:\d\d$/.test(e.t) ? new Date(e.t).toISOString() : String(e.t)).slice(0, 16).replace('Z', ''), a: e.a, f: e.f || '', p: e.p || '', b: x.b || '', note: x.note || '' };
 };
 
 // ── 932 ZAHLEN IN KLAMMERN (Nutzer 2026-12-17: "wenn du da in den Berichten Bewegungen beschreibst, beziehungsweise Daten,

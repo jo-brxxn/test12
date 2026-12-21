@@ -1059,7 +1059,7 @@
 "id": "dt_2026-12-07_met1",
 "g": "Metals retreat",
 "a": {
-"GOLD": "bear",
+"GOLD": "neu",
 "SILVER": "bear",
 "PLATINUM": "neu",
 "COPPER": "bear",
@@ -1069,7 +1069,7 @@
 "st": "detail",
 "t": "Gold off 2-week high before the Fed",
 "p": [
-"PLATINUM +0.4% · IRONORE -0.5% · GOLD -1.1% · COPPER -1.5% · SILVER -2.9%"
+"PLATINUM -0.0% · GOLD -0.4% · IRONORE -0.5% · COPPER -1.5% · SILVER -2.2%"
 ],
 "src": "Reuters, Dec 7"
 },
@@ -1106,7 +1106,7 @@
 "st": "detail",
 "t": "Tanker attacks beyond Hormuz, yet oil ends lower",
 "p": [
-"OIL -1.9% · NATGAS -2.1%"
+"NATGAS -2.1% · OIL -2.2%"
 ],
 "src": "OilPrice / TradingView price data, Dec 7"
 },
@@ -2428,7 +2428,7 @@
 "st": "detail",
 "t": "ECB hikes, BoE holds → yields higher",
 "p": [
-"10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.82% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%"
+"10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%"
 ],
 "src": "CNBC / Reuters, Dec 17"
 },
@@ -2561,7 +2561,7 @@
 "NVDA": "bull",
 "META": "bull",
 "TSLA": "bull",
-"AVGO": "bull",
+"AVGO": "neu",
 "ORCL": "neu",
 "AMD": "bull",
 "INTC": "neu",
@@ -2583,7 +2583,7 @@
 "st": "detail",
 "t": "Weak open on Micron guidance recovered, closes higher",
 "p": [
-"LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · AVGO +0.5% · ORCL +0.4% · INTC +0.4% · MS +0.2% · TSM -0.6% · MU -6.4%"
+"LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · ORCL +0.4% · INTC +0.4% · AVGO +0.3% · MS +0.2% · TSM -0.6% · MU -6.4%"
 ],
 "src": "Bloomberg / Yahoo Finance, Dec 18"
 },
@@ -2592,7 +2592,7 @@
 "g": "Fed hawkish",
 "a": {
 "USYIELD": "neu",
-"DEYIELD": "bear",
+"DEYIELD": "neu",
 "GBYIELD": "neu",
 "CHYIELD": "neu",
 "JPYIELD": "neu",
@@ -2604,7 +2604,7 @@
 "st": "detail",
 "t": "Williams: AI-driven inflation likely requires higher rates",
 "p": [
-"10Y: CHF +4.44% · JPY +0.60% · CAD +0.54% · USD -0.10% · NZD -0.21% · AUD -0.25% · GBP -0.46% · EUR -1.21%"
+"10Y: CHF +4.44% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · AUD -0.35% · GBP -0.46%"
 ],
 "src": "CNBC, Dec 18"
 },
@@ -2673,7 +2673,7 @@
 "st": "detail",
 "t": "Bitcoin below $44,000 after BoJ, recovers with equities",
 "p": [
-"SOL +3.2% · BTC +2.1%"
+"SOL +3.0% · BTC +2.0%"
 ],
 "src": "CryptoRank, Dec 18"
 },
@@ -2723,6 +2723,188 @@
 "Retail sales m/m 0.3% (fc -0.2%, prev 0.6%)"
 ],
 "src": "ForexLive / Newsquawk, Dec 18"
+},
+{
+"id": "dt_2026-12-21_fx0",
+"g": "Dollar eases",
+"a": {
+"USD": "bear",
+"EUR": "neu",
+"GBP": "bear",
+"CHF": "bull",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "bull",
+"NZD": "neu"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "Improving risk appetite lifts stocks, dollar dips",
+"p": [
+"Higher US yields gave no support",
+"Vs basket: AUD +0.21% · CHF +0.15% · CAD +0.10% · EUR +0.08% · NZD +0.02% · JPY -0.12% · GBP -0.21% · USD -0.23%"
+],
+"src": "Reuters, Dec 21"
+},
+{
+"id": "dt_2026-12-21_risk1",
+"g": "Broad rally, chips lag",
+"a": {
+"SP500": "bull",
+"NAS": "neu",
+"RUSSELL": "neu",
+"DAX": "bull",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "neu",
+"META": "bull",
+"TSLA": "neu",
+"AVGO": "bull",
+"ORCL": "neu",
+"AMD": "bear",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bull",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "neu",
+"MS": "neu",
+"SPCX": "bear",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "S&P 500 up a fourth session; chips lower before China export vote",
+"p": [
+"House passed the curbs after the close",
+"ASTS +15.5% · PL +6.7% · LUNR +3.5% · GOOGL +2.7% · AVGO +2.4% · RKLB +2.0% · AMZN +2.0% · NIKKEI +1.6% · MSFT +1.5% · META +1.4% · PLTR +1.4% · DAX +1.3% · AAPL +1.3% · TSM +0.8% · BAC +0.7% · INTC +0.7% · SP500 +0.7% · JPM +0.6% · ORCL +0.4% · RUSSELL +0.3% · NAS +0.3% · NVDA +0.2% · MS +0.1% · GS -0.3% · TSLA -0.5% · MU -0.8% · CRWV -1.2% · SPCX -1.5% · AMD -1.6%"
+],
+"src": "CNBC / investingLive, Dec 21"
+},
+{
+"id": "dt_2026-12-21_yld2",
+"g": "US 10Y back above 5%",
+"a": {
+"USYIELD": "bull",
+"GBYIELD": "neu",
+"CHYIELD": "bull",
+"JPYIELD": "neu",
+"CAYIELD": "bull",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "Yields rise ahead of Core PCE, oil adds pressure",
+"p": [
+"10Y: CHF +6.18% · CAD +1.38% · JPY +0.93% · USD +0.72% · GBP +0.36% · NZD +0.27% · AUD -0.02%"
+],
+"src": "CNBC / Investing.com, Dec 21"
+},
+{
+"id": "dt_2026-12-21_met3",
+"g": "Gold near 3-week low",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "neu",
+"COPPER": "bull",
+"IRONORE": "bear"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "Rate-hike bets lift yields → gold slips",
+"p": [
+"COPPER +0.6% · PLATINUM +0.2% · IRONORE -0.8% · GOLD -1.1% · SILVER -1.9%"
+],
+"src": "Reuters, Dec 21"
+},
+{
+"id": "dt_2026-12-21_en4",
+"g": "Oil up on attacks",
+"a": {
+"OIL": "bull",
+"NATGAS": "bear"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "Middle East attacks outweigh supply expectations",
+"p": [
+"Mild US weather weighs on natural gas",
+"OIL +1.2% · NATGAS -2.0%"
+],
+"src": "Reuters / OilPrice, Dec 21"
+},
+{
+"id": "dt_2026-12-21_cry5",
+"g": "Bitcoin below $45,000",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-12-21",
+"st": "detail",
+"t": "ETF outflows + quantum-security concerns",
+"p": [
+"SOL -3.0% · BTC -3.2%"
+],
+"src": "Investing.com, Dec 21"
+},
+{
+"id": "dt_2026-12-21_GBP_0",
+"a": "GBP",
+"d": "2026-12-21",
+"b": "bear",
+"st": "detail",
+"t": "CBI retail balance turns negative in December",
+"p": [
+"Balance -16 (prev 9)"
+],
+"src": "ActionForex / TradingView calendar, Dec 21"
+},
+{
+"id": "dt_2026-12-21_ASTS_1",
+"a": "ASTS",
+"d": "2026-12-21",
+"b": "bull",
+"st": "detail",
+"t": "AT&T, Verizon and T-Mobile pick AST as first satellite partner",
+"p": [
+"Non-exclusive, final agreement still open"
+],
+"src": "Yahoo Finance, Dec 21"
+},
+{
+"id": "dt_2026-12-21_GOOGL_2",
+"a": "GOOGL",
+"d": "2026-12-21",
+"b": "bull",
+"st": "detail",
+"t": "Praise for the Gemini Helium model",
+"p": [
+"US Army cloud contract expanded"
+],
+"src": "The Motley Fool, Dec 21"
+},
+{
+"id": "dt_2026-12-21_AMD_3",
+"a": "AMD",
+"d": "2026-12-21",
+"b": "bear",
+"st": "detail",
+"t": "China chip export bill weighs on AMD",
+"p": [
+"AMD: China data-centre GPU sales not material"
+],
+"src": "Yahoo Finance, Dec 21"
 }
 ]
 }

@@ -192,7 +192,7 @@
    "st": "detail",
    "t": "Tanker attacks beyond Hormuz, yet oil ends lower",
    "p": [
-    "OIL -1.9% · NATGAS -2.1%",
+    "NATGAS -2.1% · OIL -2.2%",
     "Same driver: OIL ▼ · NATGAS ▼"
    ],
    "src": "OilPrice / TradingView price data, Dec 7"
@@ -354,6 +354,22 @@
     "Same driver: OIL ■ · NATGAS ▼"
    ],
    "src": "OilPrice, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-21_en4_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "dt_2026-12-21_en4",
+   "g": "Oil up on attacks",
+   "d": "2026-12-21",
+   "st": "detail",
+   "t": "Middle East attacks outweigh supply expectations",
+   "p": [
+    "Mild US weather weighs on natural gas",
+    "OIL +1.2% · NATGAS -2.0%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "Reuters / OilPrice, Dec 21"
   }
  ]
 }

@@ -706,6 +706,22 @@
     "Same driver: USD ■ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ▲ · AUD ▲ · NZD ▲"
    ],
    "src": "Reuters, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-21_fx0_USD",
+   "a": "USD",
+   "b": "bear",
+   "grp": "dt_2026-12-21_fx0",
+   "g": "Dollar eases",
+   "d": "2026-12-21",
+   "st": "detail",
+   "t": "Improving risk appetite lifts stocks, dollar dips",
+   "p": [
+    "Higher US yields gave no support",
+    "Vs basket: AUD +0.21% · CHF +0.15% · CAD +0.10% · EUR +0.08% · NZD +0.02% · JPY -0.12% · GBP -0.21% · USD -0.23%",
+    "Same driver: USD ▼ · EUR ■ · GBP ▼ · CHF ▲ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
+   ],
+   "src": "Reuters, Dec 21"
   }
  ]
 }

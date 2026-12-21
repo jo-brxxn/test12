@@ -1151,5 +1151,96 @@
     "src": "ForexLive / Newsquawk, Dec 18"
    }
   ]
+ },
+ {
+  "d": "2026-12-21",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar eases",
+    "t": "Improving risk appetite lifts stocks, dollar dips",
+    "src": "Reuters, Dec 21",
+    "p": [
+     "Higher US yields gave no support"
+    ]
+   },
+   {
+    "k": "risk",
+    "n": "Broad rally, chips lag",
+    "t": "S&P 500 up a fourth session; chips lower before China export vote",
+    "src": "CNBC / investingLive, Dec 21",
+    "p": [
+     "House passed the curbs after the close"
+    ]
+   },
+   {
+    "k": "yld",
+    "n": "US 10Y back above 5%",
+    "t": "Yields rise ahead of Core PCE, oil adds pressure",
+    "src": "CNBC / Investing.com, Dec 21",
+    "ohne": [
+     "DEYIELD"
+    ]
+   },
+   {
+    "k": "met",
+    "n": "Gold near 3-week low",
+    "t": "Rate-hike bets lift yields → gold slips",
+    "src": "Reuters, Dec 21"
+   },
+   {
+    "k": "en",
+    "n": "Oil up on attacks",
+    "t": "Middle East attacks outweigh supply expectations",
+    "src": "Reuters / OilPrice, Dec 21",
+    "p": [
+     "Mild US weather weighs on natural gas"
+    ]
+   },
+   {
+    "k": "cry",
+    "n": "Bitcoin below $45,000",
+    "t": "ETF outflows + quantum-security concerns",
+    "src": "Investing.com, Dec 21"
+   }
+  ],
+  "s": [
+   {
+    "a": "GBP",
+    "b": "bear",
+    "t": "CBI retail balance turns negative in December",
+    "src": "ActionForex / TradingView calendar, Dec 21",
+    "p": [
+     "Balance -16 (prev 9)"
+    ]
+   },
+   {
+    "a": "ASTS",
+    "b": "bull",
+    "t": "AT&T, Verizon and T-Mobile pick AST as first satellite partner",
+    "src": "Yahoo Finance, Dec 21",
+    "p": [
+     "Non-exclusive, final agreement still open"
+    ]
+   },
+   {
+    "a": "GOOGL",
+    "b": "bull",
+    "t": "Praise for the Gemini Helium model",
+    "src": "The Motley Fool, Dec 21",
+    "p": [
+     "US Army cloud contract expanded"
+    ]
+   },
+   {
+    "a": "AMD",
+    "b": "bear",
+    "t": "China chip export bill weighs on AMD",
+    "src": "Yahoo Finance, Dec 21",
+    "p": [
+     "AMD: China data-centre GPU sales not material"
+    ]
+   }
+  ]
  }
 ]

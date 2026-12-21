@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-21-daily",
+   "typ": "daily",
+   "datum": "2026-12-21",
+   "von": "2026-12-18",
+   "bis": "2026-12-21",
+   "titel": "Stocks up a fourth day, dollar eases — US 10-year back above 5%, gold and bitcoin lower",
+   "ton": "risk-on",
+   "kernsatz": "**Risk appetite** lifts equities and AUD, **USD** eases despite higher yields · **gold** at a three-week low · **chips** lag on China export curbs",
+   "pdf": {
+    "seiten": 10,
+    "kb": 450
+   }
+  },
+  {
    "id": "2026-12-20-weekend",
    "typ": "weekend",
    "datum": "2026-12-20",
@@ -254,5 +268,5 @@
    }
   }
  ],
- "stand": "2026-12-20T18:43:51.005Z"
+ "stand": "2026-12-21T22:32:52.266Z"
 }

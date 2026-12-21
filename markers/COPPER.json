@@ -434,8 +434,8 @@
    "st": "detail",
    "t": "Gold off 2-week high before the Fed",
    "p": [
-    "PLATINUM +0.4% · IRONORE -0.5% · GOLD -1.1% · COPPER -1.5% · SILVER -2.9%",
-    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ▼ · IRONORE ▼"
+    "PLATINUM -0.0% · GOLD -0.4% · IRONORE -0.5% · COPPER -1.5% · SILVER -2.2%",
+    "Same driver: GOLD ■ · SILVER ▼ · PLATINUM ■ · COPPER ▼ · IRONORE ▼"
    ],
    "src": "Reuters, Dec 7"
   },
@@ -606,6 +606,21 @@
     "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ▼ · IRONORE ■"
    ],
    "src": "Reuters, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-21_met3_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "dt_2026-12-21_met3",
+   "g": "Gold near 3-week low",
+   "d": "2026-12-21",
+   "st": "detail",
+   "t": "Rate-hike bets lift yields → gold slips",
+   "p": [
+    "COPPER +0.6% · PLATINUM +0.2% · IRONORE -0.8% · GOLD -1.1% · SILVER -1.9%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ▲ · IRONORE ▼"
+   ],
+   "src": "Reuters, Dec 21"
   }
  ]
 }

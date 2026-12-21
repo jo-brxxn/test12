@@ -545,7 +545,7 @@
    "st": "detail",
    "t": "ECB hikes, BoE holds → yields higher",
    "p": [
-    "10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.82% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%",
+    "10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%",
     "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ▲ · CAYIELD ▲ · AUYIELD ▲ · NZYIELD ▲"
    ],
    "src": "CNBC / Reuters, Dec 17"
@@ -553,15 +553,15 @@
   {
    "id": "dt_2026-12-18_yld1_DEYIELD",
    "a": "DEYIELD",
-   "b": "bear",
+   "b": "neu",
    "grp": "dt_2026-12-18_yld1",
    "g": "Fed hawkish",
    "d": "2026-12-18",
    "st": "detail",
    "t": "Williams: AI-driven inflation likely requires higher rates",
    "p": [
-    "10Y: CHF +4.44% · JPY +0.60% · CAD +0.54% · USD -0.10% · NZD -0.21% · AUD -0.25% · GBP -0.46% · EUR -1.21%",
-    "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+    "10Y: CHF +4.44% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · AUD -0.35% · GBP -0.46%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC, Dec 18"
   }

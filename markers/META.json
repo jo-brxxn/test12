@@ -667,10 +667,26 @@
    "st": "detail",
    "t": "Weak open on Micron guidance recovered, closes higher",
    "p": [
-    "LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · AVGO +0.5% · ORCL +0.4% · INTC +0.4% · MS +0.2% · TSM -0.6% · MU -6.4%",
-    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ■ · PLTR ▲ · CRWV ▲ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▲ · GS ▲ · MS ■ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+    "LUNR +14.4% · ASTS +8.0% · PL +7.4% · CRWV +7.3% · RKLB +5.5% · PLTR +4.7% · TSLA +4.5% · MSFT +2.9% · AAPL +2.7% · NVDA +2.5% · AMZN +1.9% · NAS +1.5% · SP500 +1.4% · META +1.2% · NIKKEI +1.2% · DAX +1.1% · AMD +1.1% · JPM +1.1% · SPCX +1.0% · GS +1.0% · BAC +1.0% · GOOGL +0.9% · RUSSELL +0.7% · ORCL +0.4% · INTC +0.4% · AVGO +0.3% · MS +0.2% · TSM -0.6% · MU -6.4%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ■ · ORCL ■ · AMD ▲ · INTC ■ · PLTR ▲ · CRWV ▲ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▲ · GS ▲ · MS ■ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "Bloomberg / Yahoo Finance, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-21_risk1_META",
+   "a": "META",
+   "b": "bull",
+   "grp": "dt_2026-12-21_risk1",
+   "g": "Broad rally, chips lag",
+   "d": "2026-12-21",
+   "st": "detail",
+   "t": "S&P 500 up a fourth session; chips lower before China export vote",
+   "p": [
+    "House passed the curbs after the close",
+    "ASTS +15.5% · PL +6.7% · LUNR +3.5% · GOOGL +2.7% · AVGO +2.4% · RKLB +2.0% · AMZN +2.0% · NIKKEI +1.6% · MSFT +1.5% · META +1.4% · PLTR +1.4% · DAX +1.3% · AAPL +1.3% · TSM +0.8% · BAC +0.7% · INTC +0.7% · SP500 +0.7% · JPM +0.6% · ORCL +0.4% · RUSSELL +0.3% · NAS +0.3% · NVDA +0.2% · MS +0.1% · GS -0.3% · TSLA -0.5% · MU -0.8% · CRWV -1.2% · SPCX -1.5% · AMD -1.6%",
+    "Same driver: SP500 ▲ · NAS ■ · RUSSELL ■ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ■ · META ▲ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▼ · INTC ▲ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▲ · JPM ▲ · BAC ▲ · GS ■ · MS ■ · SPCX ▼ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "CNBC / investingLive, Dec 21"
   }
  ]
 }

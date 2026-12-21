@@ -4,7 +4,7 @@
 #              "s":[{"a":ASSET,"b":"bull|bear|neu","t":..,"p":[..],"src":..}]}  (g = Gruppe, s = Einzel-Marker)
 # Richtung je Asset wird GEMESSEN (FX vs Korb +-0,15 %, sonst +-0,5 %, Renditen +-3 bp); Renditen-Text in % wie TradingView.
 # Kein belegter Ausloeser = "No single headline found" + Quelle "TradingView price data" (Regel 4: nie raten).
-import json,math,sys,os
+import json,math,sys,os,datetime
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 P=json.load(open(R+'price_data.json')); B=json.load(open(R+'bond_data.json'))
 FX=['USD','EUR','GBP','CHF','JPY','CAD','AUD','NZD']
@@ -15,7 +15,8 @@ C={k:{r[0][:10]:r[1] for r in P[k]['series']} for k in P if isinstance(P[k],dict
 def r1(k,d):
     m=C.get(k,{});
     if d not in m: return None
-    ds=sorted(x for x in m if x<d); return math.log(m[d]/m[ds[-1]]) if ds else None
+    # 2026-12-21: Sonntags-Kurs (Futures-Oeffnung, z. B. GOLD 20.12.) ist kein Vortagesschluss -> ausser Krypto nur Mo-Fr
+    ds=sorted(x for x in m if x<d and (k in CRY or k=='ETH' or datetime.date.fromisoformat(x).weekday()<5)); return math.log(m[d]/m[ds[-1]]) if ds else None
 def fxs(d):
     r={}
     for c in FX[1:]:
@@ -57,6 +58,8 @@ for day in spec:
         a,mv=grp(g['k'],d,g.get('ids'))
         if g.get('nur'): a={k:v for k,v in a.items() if k in g['nur']}
         if g.get('ohne'): a={k:v for k,v in a.items() if k not in g['ohne']}
+        if g.get('ohne') and g['k']=='yld':  # weggelassene Rendite (unplausibler Feed-Wert) auch nicht in der Zahlenzeile
+            weg={YC[k] for k in g['ohne']}; mv='10Y: '+' · '.join(t for t in mv[5:].split(' · ') if t[:3] not in weg)
         if len(a)<2: continue
         out.append({'id':f"dt_{d}_{g['k']}{i}",'g':g['n'],'a':a,'d':d,'st':'detail','t':g['t'],'p':g.get('p',[])+[mv],'src':g['src']})
     for i,s in enumerate(day.get('s',[])):

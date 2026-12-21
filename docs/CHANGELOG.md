@@ -20,6 +20,12 @@ Chronologisch, ältester Eintrag zuerst.
 
 ---
 
+## 2026-12-21 — Tagesbericht-Lauf: Sonntags-Kurs, Uhrzeit, Marker-Zahlenzeile
+- **Sonntags-Kurs als Vortag:** `price_data.json` hat für Metalle/Energie einen Balken vom Sonntag (GOLD 20.12. 3691,60). `{mv:}`, Setup-1D (`tools/bericht.mjs` `kursReihe`) und Marker (`tools/marker_detail.py` `r1`) rechneten Montag gegen Sonntag: GOLD −1,94 % statt −1,02 %. Jetzt nur Mo–Fr, Krypto weiter 7 Tage. Marker 07.12. dadurch korrigiert (GOLD −1,1 → −0,4 %). ⚠ Preiskarten der App nicht geprüft (offen in `feedback.json`).
+- **Uhrzeit mit Versatz:** `termin()` schnitt `-05:00` ab (EUR Consumer Confidence 10:00 statt 15:00 UTC) → jetzt UTC.
+- **`ohne` bei `yld`-Markern:** weggelassene Rendite steht auch nicht mehr in der Zahlenzeile (DE 10y: Freitagsschluss im Feed 3,175 → 3,235 geändert).
+- **Kurse vor US-Schluss:** letzter Datenlauf 19:16 UTC → `update-ff-calendar.yml` vor dem Bau von Hand gestartet.
+
 ## Session-Notizen (Stand 2026-07-04) — worauf achten
 
 ### Trend-Modell für Indikatoren (Design, in `index.html` bereits ausführlich

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-20",
+  "stand": "2026-12-21",
   "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
   "punkte": [
     {
@@ -141,7 +141,7 @@
         "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
         "No market % found for **ECB 4 Feb** and **BoJ 22 Jan**",
         "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
-        "Still **empty** on 20 Dec (asOf 20 Dec) — weekend report had no market % to update"
+        "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**"
       ]
     },
     {
@@ -158,6 +158,64 @@
         "Weekend report: all three **left out** after the web check",
         "Suggestion: drop Google-News items whose article date is older than the feed date"
       ]
+    },
+    {
+      "id": "kurse-us-schluss",
+      "datum": "2026-12-21",
+      "art": "weakness",
+      "bereich": "Data",
+      "prio": "high",
+      "titel": "No price update between the US close and the daily report",
+      "punkte": [
+        "21 Dec: last scheduled data run **19:16 UTC**, US close is 21:00 UTC",
+        "The report starts at 22:10 UTC → stock prices were **intraday**, not closing",
+        "This run: data workflow started by hand first, then built",
+        "Suggestion: the daily routine always starts the data workflow **before** it begins"
+      ]
+    },
+    {
+      "id": "sonntagskurs",
+      "datum": "2026-12-21",
+      "art": "data",
+      "bereich": "Prices",
+      "prio": "mid",
+      "titel": "Sunday prices distort Monday moves in metals and energy",
+      "punkte": [
+        "`price_data.json` holds a **Sunday** bar for gold, silver, oil, copper, gas",
+        "Monday gold showed **−1.9%** (against Sunday) instead of **−1.0%** (against Friday)",
+        "**Fixed** for reports and daily markers on 21 Dec",
+        "Open: price cards in the app use the same series — not checked"
+      ]
+    },
+    {
+      "id": "web-gesperrt",
+      "datum": "2026-12-21",
+      "art": "weakness",
+      "bereich": "Routines",
+      "prio": "mid",
+      "titel": "Routine cannot open source pages",
+      "punkte": [
+        "Network settings block news and central-bank sites — only search summaries are readable",
+        "21 Dec: **ECB Lane's speech** could not be read → no points for the EUR card",
+        "Suggestion: allow `www.ecb.europa.eu`, `www.federalreserve.gov`, `www.bankofengland.co.uk`, `www.boj.or.jp`"
+      ]
+    },
+    {
+      "id": "eur-2y",
+      "datum": "2026-12-21",
+      "art": "data",
+      "bereich": "EUR",
+      "prio": "mid",
+      "titel": "German yields: closes for 18 Dec do not fit",
+      "punkte": [
+        "2-year: **2.969** on both 17 and 18 Dec, then 3.057 on 21 Dec",
+        "10-year: Friday's close changed from **3.175 to 3.235** between two data runs on 21 Dec",
+        "Investing.com reports about **+2 bp** for both on 21 Dec, the feed shows −3 bp for the 10-year",
+        "German yield moves left out of report and marker"
+      ],
+      "ziel": {
+        "sym": "EUR"
+      }
     }
   ]
 }

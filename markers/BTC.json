@@ -647,10 +647,25 @@
    "st": "detail",
    "t": "Bitcoin below $44,000 after BoJ, recovers with equities",
    "p": [
-    "SOL +3.2% · BTC +2.1%",
+    "SOL +3.0% · BTC +2.0%",
     "Same driver: BTC ▲ · SOL ▲"
    ],
    "src": "CryptoRank, Dec 18"
+  },
+  {
+   "id": "dt_2026-12-21_cry5_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "dt_2026-12-21_cry5",
+   "g": "Bitcoin below $45,000",
+   "d": "2026-12-21",
+   "st": "detail",
+   "t": "ETF outflows + quantum-security concerns",
+   "p": [
+    "SOL -3.0% · BTC -3.2%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "Investing.com, Dec 21"
   }
  ]
 }
