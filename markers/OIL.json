@@ -589,10 +589,26 @@
    "t": "Middle East attacks outweigh supply expectations",
    "p": [
     "Mild US weather weighs on natural gas",
-    "OIL +1.2% · NATGAS -2.0%",
+    "OIL +1.4% · NATGAS -2.2%",
     "Same driver: OIL ▲ · NATGAS ▼"
    ],
    "src": "Reuters / OilPrice, Dec 21"
+  },
+  {
+   "id": "dt_2026-12-22_en4_OIL",
+   "a": "OIL",
+   "b": "bull",
+   "grp": "dt_2026-12-22_en4",
+   "g": "Oil jumps",
+   "d": "2026-12-22",
+   "st": "detail",
+   "t": "Tanker attacks near Hormuz intensify",
+   "p": [
+    "Natural gas up on colder weather models",
+    "OIL +3.3% · NATGAS +1.4%",
+    "Same driver: OIL ▲ · NATGAS ▲"
+   ],
+   "src": "Rigzone / Reuters, Dec 22"
   }
  ]
 }

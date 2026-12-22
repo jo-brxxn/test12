@@ -1242,5 +1242,93 @@
     ]
    }
   ]
+ },
+ {
+  "d": "2026-12-22",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar slips",
+    "t": "US consumer confidence misses → dollar gives up early gains",
+    "src": "Nasdaq / Reuters, Dec 22",
+    "p": [
+     "Confidence 92.2 (fc 102, prev 102.4)"
+    ]
+   },
+   {
+    "k": "risk",
+    "n": "Chips end the rally",
+    "t": "China chip export bill heads to Trump → chips lower",
+    "src": "CNBC / AP, Dec 22",
+    "p": [
+     "Majority of S&P 500 stocks still rose"
+    ]
+   },
+   {
+    "k": "yld",
+    "n": "Yields steady",
+    "t": "Little movement ahead of US Core PCE",
+    "src": "CNBC, Dec 22"
+   },
+   {
+    "k": "met",
+    "n": "Gold 3-week low",
+    "t": "Oil-driven inflation concerns weigh on gold",
+    "src": "CNBC, Dec 22"
+   },
+   {
+    "k": "en",
+    "n": "Oil jumps",
+    "t": "Tanker attacks near Hormuz intensify",
+    "src": "Rigzone / Reuters, Dec 22",
+    "p": [
+     "Natural gas up on colder weather models"
+    ]
+   },
+   {
+    "k": "cry",
+    "n": "Crypto rebounds",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 22"
+   }
+  ],
+  "s": [
+   {
+    "a": "NVDA",
+    "b": "bear",
+    "t": "Export bill plus S&P rating cut to AA−",
+    "src": "Yahoo Finance / ForexLive, Dec 22"
+   },
+   {
+    "a": "AUD",
+    "b": "neu",
+    "t": "RBA minutes keep hikes and cuts in play for 2027",
+    "src": "investingLive, Dec 22"
+   },
+   {
+    "a": "NZD",
+    "b": "bull",
+    "t": "RBNZ's Breman: gradual tightening still appropriate",
+    "src": "FXStreet, Dec 22"
+   },
+   {
+    "a": "META",
+    "b": "bull",
+    "t": "Higher despite a target cut by KeyBanc",
+    "src": "Benzinga, Dec 22"
+   },
+   {
+    "a": "ORCL",
+    "b": "bear",
+    "t": "Doubts about the OpenAI partnership, pipeline delay",
+    "src": "StreetInsider, Dec 22"
+   },
+   {
+    "a": "CRWV",
+    "b": "bear",
+    "t": "Investor Eisman warns of bankruptcy risk",
+    "src": "Invezz, Dec 22"
+   }
+  ]
  }
 ]

@@ -653,6 +653,22 @@
     "Same driver: USD ▼ · EUR ■ · GBP ▼ · CHF ▲ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
    ],
    "src": "Reuters, Dec 21"
+  },
+  {
+   "id": "dt_2026-12-22_fx0_JPY",
+   "a": "JPY",
+   "b": "bear",
+   "grp": "dt_2026-12-22_fx0",
+   "g": "Dollar slips",
+   "d": "2026-12-22",
+   "st": "detail",
+   "t": "US consumer confidence misses → dollar gives up early gains",
+   "p": [
+    "Confidence 92.2 (fc 102, prev 102.4)",
+    "Vs basket: NZD +0.25% · AUD +0.08% · GBP +0.06% · CAD +0.05% · CHF -0.05% · EUR -0.10% · USD -0.12% · JPY -0.16%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ■ · AUD ■ · NZD ▲"
+   ],
+   "src": "Nasdaq / Reuters, Dec 22"
   }
  ]
 }

@@ -553,6 +553,22 @@
     "Same driver: SP500 ▲ · NAS ■ · RUSSELL ■ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ■ · META ▲ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▼ · INTC ▲ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▲ · JPM ▲ · BAC ▲ · GS ■ · MS ■ · SPCX ▼ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
    ],
    "src": "CNBC / investingLive, Dec 21"
+  },
+  {
+   "id": "dt_2026-12-22_risk1_BAC",
+   "a": "BAC",
+   "b": "bear",
+   "grp": "dt_2026-12-22_risk1",
+   "g": "Chips end the rally",
+   "d": "2026-12-22",
+   "st": "detail",
+   "t": "China chip export bill heads to Trump → chips lower",
+   "p": [
+    "Majority of S&P 500 stocks still rose",
+    "META +1.3% · AMZN +1.2% · DAX +0.6% · JPM +0.5% · TSLA +0.2% · MSFT +0.0% · GOOGL -0.1% · AAPL -0.1% · SP500 -0.4% · PLTR -0.6% · MS -0.7% · NIKKEI -0.7% · RUSSELL -0.7% · BAC -0.8% · SPCX -0.9% · GS -1.1% · NAS -1.3% · ORCL -2.4% · AVGO -2.8% · TSM -3.1% · MU -3.3% · INTC -4.0% · NVDA -4.7% · CRWV -4.8% · AMD -6.0% · PL -8.1% · RKLB -8.3% · ASTS -8.6% · LUNR -9.5%",
+    "Same driver: SP500 ■ · NAS ▼ · RUSSELL ▼ · DAX ▲ · NIKKEI ▼ · AAPL ■ · MSFT ■ · GOOGL ■ · AMZN ▲ · NVDA ▼ · META ▲ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "CNBC / AP, Dec 22"
   }
  ]
 }

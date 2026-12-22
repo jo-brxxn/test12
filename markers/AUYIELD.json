@@ -588,10 +588,25 @@
    "st": "detail",
    "t": "Yields rise ahead of Core PCE, oil adds pressure",
    "p": [
-    "10Y: CHF +6.18% · CAD +1.38% · JPY +0.93% · USD +0.72% · GBP +0.36% · NZD +0.27% · AUD -0.02%",
+    "10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · GBP +0.36% · NZD +0.27% · AUD -0.02%",
     "Same driver: USYIELD ▲ · GBYIELD ■ · CHYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC / Investing.com, Dec 21"
+  },
+  {
+   "id": "dt_2026-12-22_yld2_AUYIELD",
+   "a": "AUYIELD",
+   "b": "bull",
+   "grp": "dt_2026-12-22_yld2",
+   "g": "Yields steady",
+   "d": "2026-12-22",
+   "st": "detail",
+   "t": "Little movement ahead of US Core PCE",
+   "p": [
+    "10Y: AUD +0.65% · CHF +0.36% · JPY +0.07% · USD +0.00% · GBP -0.04% · NZD -0.11% · CAD -0.27% · EUR -0.49%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ▲ · NZYIELD ■"
+   ],
+   "src": "CNBC, Dec 22"
   }
  ]
 }

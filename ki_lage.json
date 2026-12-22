@@ -1,40 +1,40 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-22",
   "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
   "markt": [
     {
       "b": "bull",
-      "t": "**USD** still leads the macro ranking on growth, yet it was the weakest major today — risk appetite outweighed higher yields",
+      "t": "**USD** still leads the currency ranking, but its growth pillar lost support — consumer confidence dropped far below expectations",
       "q": [
         "Bias scores",
-        "Daily report Dec 21"
+        "Daily report Dec 22"
       ]
     },
     {
       "b": "bear",
-      "t": "**GBP** stays at the bottom — soft inflation and jobs; the retail survey turned negative while markets still price a BoE hike",
+      "t": "**GBP** stays at the bottom — inflation, jobs and growth all weak, and the final GDP was revised down",
       "q": [
         "Bias scores",
-        "Daily report Dec 21"
+        "Daily report Dec 22"
+      ]
+    },
+    {
+      "b": "neu",
+      "t": "**Chips** alone pulled the indices lower — most other shares rose, and havens found no demand",
+      "q": [
+        "Daily report Dec 22"
       ]
     },
     {
       "b": "bear",
-      "t": "**Gold** fell although the dollar eased — yields are the driver, not the currency",
+      "t": "**Gold** fell again although the dollar eased and yields held — underlying demand is weak",
       "q": [
-        "Daily report Dec 21"
+        "Daily report Dec 22"
       ]
     },
     {
       "b": "neu",
-      "t": "**Equities**: the rally broadened, but chips lag — Congress passed the China export curbs after the close",
-      "q": [
-        "Daily report Dec 21"
-      ]
-    },
-    {
-      "b": "neu",
-      "t": "US **import prices** and **building permits** remain the largest data surprises of the past week",
+      "t": "**US consumer confidence** joins the current account, import prices and building permits among the largest data surprises of the past week",
       "q": [
         "Data surprises"
       ]
@@ -44,7 +44,7 @@
     "USD": {
       "infl": "PPI and core PPI soft, core PCE and money supply firm — no clear push either way",
       "lab": "Unemployment rate, job openings and claims solid; payrolls and ADP below forecast",
-      "eco": "GDP, both PMIs and consumer confidence firm — the strongest USD pillar"
+      "eco": "GDP and both PMIs firm; consumer confidence turned negative — still the strongest USD pillar"
     },
     "EUR": {
       "infl": "CPI and core CPI in line, PPI and money supply firm; the yield indicators still weigh",
@@ -54,12 +54,12 @@
     "GBP": {
       "infl": "CPI, core CPI and PPI soft, MPC split negative — the data argue against the hike markets price",
       "lab": "Employment, unemployment, wages and claims all weak",
-      "eco": "PMIs and confidence weak; yearly retail sales the only bright spot"
+      "eco": "GDP revised down, PMIs and confidence weak; yearly retail sales the only bright spot"
     },
     "JPY": {
       "infl": "CPI, PPI and services inflation firm — in line with the December BoJ hike",
       "lab": "Employment up, but wages and job openings soft",
-      "eco": "PMIs and terms of trade positive; GDP and consumer confidence weak"
+      "eco": "GDP, PMIs and terms of trade positive; consumer confidence weak"
     },
     "CAD": {
       "infl": "CPI, core CPI, PPI and money supply soft — little pressure on the BoC to move again",
@@ -74,7 +74,7 @@
     "NZD": {
       "infl": "CPI, core CPI and PPI soft; only inflation expectations firm",
       "lab": "Employment, unemployment and wages all weak",
-      "eco": "GDP, manufacturing PMI, business confidence and dairy prices weak; retail sales and services PMI firm"
+      "eco": "GDP, manufacturing PMI, business confidence, dairy prices and terms of trade weak; retail sales and services PMI firm"
     }
   }
 }

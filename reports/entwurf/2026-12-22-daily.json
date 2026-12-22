@@ -1,0 +1,1106 @@
+{
+ "id": "2026-12-22-daily",
+ "typ": "daily",
+ "datum": "2026-12-22",
+ "von": "2026-12-21",
+ "bis": "2026-12-22",
+ "stand": "2026-12-22T22:14Z",
+ "titel": "China chip curbs end the S&P 500's four-day run — oil jumps on tanker attacks, dollar slips on weak confidence",
+ "ton": "mixed",
+ "kernsatz": "**Chip shares** pull the Nasdaq lower · **oil** higher on tanker attacks · **USD** slightly lower after weak consumer confidence, yields steady before Core PCE",
+ "punkte": [
+  "**Nasdaq 100** {mv:NAS} against **S&P 500** {mv:SP500} — a chip sell-off, not a broad one",
+  "**Nvidia** {mv:NVDA}: China export bill on Trump's desk, S&P cuts the credit rating to **AA−**",
+  "**US consumer confidence** {rel:USD|CB Consumer Confidence} — below every estimate in Bloomberg's survey",
+  "**Oil** {mv:OIL} — more tankers hit near Hormuz, thin holiday trading",
+  "**Fed January hike: 83–85%** priced (CME FedWatch) — unchanged into **Core PCE on Wednesday**"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "NVDA",
+  "OIL",
+  "GOLD",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No decision, no policy speech found · next decision **27 Jan**",
+   "lesart": "neutral",
+   "erwartet": [
+    "January hike: **85%** (CME FedWatch via Reuters) · other snapshots **83–84%**",
+    "March hike: **69%** (FedWatch via FinScans)",
+    "Monday: **83%** — no real change"
+   ],
+   "gesagt": [
+    "*No new Fed remarks found today*",
+    "Conference Board: the fall in confidence **probably reflects** equity losses, higher rates signalled by the Fed, inflation and weaker job growth"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y}",
+    "USD {mv:USD}",
+    "20-year auction: high yield **5.440%**, solid demand — bid-to-cover {rel:USD|20-Year Bond Auction Bid-to-Cover}"
+   ],
+   "folge": [
+    "A large confidence miss did **not** move January pricing → the market trades inflation, not sentiment",
+    "Core PCE is the only release this week able to shift the January odds"
+   ],
+   "q": [
+    {
+     "t": "Factbox-Wall St brokerages expect Fed to raise rates in 2027 as inflation persists",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5099741",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "USD/CHF Trades Near 0.8660 as Safe-Haven Demand Battles Fed Rate Outlook",
+     "s": "FinScans",
+     "u": "https://finscans.com/news/2026/12/22/usdchf-trades-near-08660-as-safe-haven-demand-battles-fed",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "US Consumer Confidence Retreated in December",
+     "s": "The Conference Board via PR Newswire",
+     "u": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Treasury bond sale leaves dealers with sliver of supply",
+     "s": "TipRanks",
+     "u": "https://www.tipranks.com/news/the-fly-forex/treasury-bond-sale-leaves-dealers-with-sliver-of-supply",
+     "d": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "bank": "RBA minutes",
+   "ccy": "AUD",
+   "entscheid": "Minutes of the 8 Dec meeting · cash rate **4.85%**, unanimous hold",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Priced at the meeting: no further hike, **almost 50 bp of cuts** over 2027 (RBA minutes)",
+    "Swaps on 9 Dec: **64%** for a first cut in May, **98%** by June (Bloomberg data)",
+    "*No newer % after the minutes found*"
+   ],
+   "gesagt": [
+    "Inflation **still too high** — staff see it above 3% until late 2027",
+    "Labour demand easing, unemployment rose **faster than expected**",
+    "2027: scenarios for **both** higher and lower rates",
+    "Financial conditions judged **restrictive**, cash rate above estimates of neutral",
+    "*Summary of coverage — full text not accessible in this run*"
+   ],
+   "markt": [
+    "AUD {mv:AUD} · AUD/USD {mv:AUD/USD}",
+    "2y {y:AUD|2Y} · 10y {y:AUD|10Y} — small rise"
+   ],
+   "folge": [
+    "Hawkish **against pricing**, not against the last decision: the board does not endorse the cuts priced for 2027",
+    "Small reaction → pricing for mid-2027 cuts largely intact"
+   ],
+   "q": [
+    {
+     "t": "Minutes of the Monetary Policy Meeting, 8 December 2026",
+     "s": "RBA",
+     "u": "https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+     "s": "investingLive",
+     "u": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "RBA Minutes Leave Hikes and Cuts in Play After Pause at 4.85%",
+     "s": "Particle",
+     "u": "https://particle.news/story/rba-minutes-leave-hikes-and-cuts-in-play-after-pause-at-485",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Australian Bond Yields Slide After RBA Hold as Traders Bring Forward 2027 Rate Cuts",
+     "s": "Fixed Income News Australia",
+     "u": "https://www.fixedincomenews.com.au/australian-bond-yields-slide-after-rba-hold-as-traders-bring-forward-2027-rate-cuts/",
+     "d": "2026-12-09"
+    }
+   ],
+   "sitzung": "2026-12-08",
+   "vorschlaege": [
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Minutes (22 Dec): inflation still too high, staff see it above 3% until late 2027"
+    },
+    {
+     "s": "arb",
+     "b": "bear",
+     "t": "Minutes: labour demand easing, unemployment rose faster than expected"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Minutes: scenarios for both hikes and cuts in 2027, financial conditions restrictive"
+    }
+   ]
+  },
+  {
+   "bank": "ECB speakers",
+   "ccy": "EUR",
+   "entscheid": "Kazaks (22 Dec) · deposit rate **2.75%** effective 23 Dec",
+   "lesart": "neutral",
+   "erwartet": [
+    "February: **hold** expected · March: *high chance* of a hike (Reuters) — *no % given*"
+   ],
+   "gesagt": [
+    "Kazaks: **\"The biggest rate increases are definitely behind us\"**",
+    "Some further increase will be needed, **depending on the data**"
+   ],
+   "markt": [
+    "EUR {mv:EUR} · EUR/USD {mv:EUR/USD}"
+   ],
+   "folge": [
+    "Confirms one more hike at most as the base case → **no new support** for EUR"
+   ],
+   "q": [
+    {
+     "t": "ECB's Kazaks says some rate increase may be needed going forward",
+     "s": "Reuters via Fidelity",
+     "u": "https://www.fidelity.com/news/article/international/202612221030RTRSNEWSCOMBINED_L1N47X0EX_1",
+     "d": "2026-12-22"
+    }
+   ],
+   "sitzung": "2026-12-17",
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Kazaks (22 Dec): some further hike may be needed, data-dependent — biggest increases are behind us"
+    }
+   ]
+  },
+  {
+   "bank": "RBNZ speakers",
+   "ccy": "NZD",
+   "entscheid": "Governor Breman (21 Dec) · OCR **3%** · next decision **10 Feb**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "RBNZ track peaks near **3.5%**",
+    "*No market % for February found*"
+   ],
+   "gesagt": [
+    "The 17-year low in NZD makes inflation **harder to contain**",
+    "**Gradual** tightening remains appropriate, although the recovery is weaker than expected"
+   ],
+   "markt": [
+    "NZD {mv:NZD} — strongest major today",
+    "2y {y:NZD|2Y} — hardly moved"
+   ],
+   "folge": [
+    "Currency up, 2-year flat → **relief rally** from the low rather than new rate support"
+   ],
+   "q": [
+    {
+     "t": "RBNZ's Breman says kiwi dollar's 17-year low complicates the inflation fight",
+     "s": "investingLive",
+     "u": "https://investinglive.com/central-banks/rbnz-s-breman-says-kiwi-dollar-s-17-year-low-complicates-the-inflation-fight/",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "New Zealand Dollar gains against US Dollar amid hawkish RBNZ signals",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/news/new-zealand-dollar-gains-against-us-dollar-amid-hawkish-rbnz-signals-202612220907",
+     "d": "2026-12-22"
+    }
+   ],
+   "sitzung": "2026-12-09",
+   "vorschlaege": [
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Breman (21 Dec): 17-year low in NZD makes inflation harder to contain"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Breman (21 Dec): gradual tightening remains appropriate"
+    },
+    {
+     "s": "wirt",
+     "b": "bear",
+     "t": "Breman (21 Dec): recovery weaker than expected"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Equities: one sector, not a risk-off day",
+   "b": "neutral",
+   "p": [
+    "Chips fell on the export bill, yet the **majority of S&P 500 stocks rose** (AP) — Meta and Amazon higher, DAX and TOPIX up",
+    "**No haven bid:** JPY {mv:JPY} weakest major, US 10-year unchanged, gold lower",
+    "Risk now sits with **Trump's signature** and Beijing's answer — China has announced countermeasures if the bill becomes law",
+    "*Counter-check:* Russell 2000 {mv:RUSSELL} also fell → breadth was better, not strong"
+   ],
+   "q": [
+    {
+     "t": "How major US stock indexes fared Tuesday 12/22/2026",
+     "s": "AP via WTOP",
+     "u": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-tuesday-12-22-2026/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Chip stocks fall after House passes bill tightening AI export controls",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Chip Export Package Clears Congress 331-0 and Heads to the White House",
+     "s": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/news/chip-export-package-clears-congress-151800058.html",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "The Nikkei fell 425.16 points while 927 Prime stocks gained and TOPIX rose 0.30%",
+     "s": "Nero Signal",
+     "u": "https://nerosignal.substack.com/p/the-nikkei-fell-42516-points-while",
+     "d": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "titel": "Confidence shock, no rates reaction",
+   "b": "neutral",
+   "p": [
+    "Expectations index **73.8** — back below 80, the level the Conference Board links to recession risk",
+    "2y {y:USD|2Y}, 10y {y:USD|10Y}, January hike odds unchanged",
+    "The dollar gave up early gains, but USD {mv:USD} is **only a small loss**",
+    "**Read:** weak sentiment with sticky inflation does not stop the Fed — a soft Core PCE would"
+   ],
+   "q": [
+    {
+     "t": "US Consumer Confidence Retreated in December",
+     "s": "The Conference Board via PR Newswire",
+     "u": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "US Consumer Confidence Falls in December, Erasing Post-Election Gains",
+     "s": "Bloomberg",
+     "u": "https://bloomberg.com/news/articles/2026-12-22/us-consumer-confidence-drops-reversing-post-election-gains",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Dollar Gives Up Early Gains as US Consumer Confidence Tumbles",
+     "s": "Nasdaq",
+     "u": "https://nasdaq.com/articles/dollar-gives-early-gains-us-consumer-confidence-tumbles",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Factbox-Wall St brokerages expect Fed to raise rates in 2027 as inflation persists",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5099741",
+     "d": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "titel": "Oil up, gold down — inflation risk without a haven premium",
+   "b": "neutral",
+   "p": [
+    "Tanker attacks lifted oil {mv:OIL}; gold {mv:GOLD} did not benefit",
+    "Gold fell with a softer USD and steady yields → **weak underlying demand**, second day in a row",
+    "It recovered from the day's low after the confidence release — buyers appear only on weak US data",
+    "Higher oil keeps the **January hike** case alive, a headwind for gold"
+   ],
+   "q": [
+    {
+     "t": "Oil Surges as Tanker Attacks Intensify",
+     "s": "Rigzone",
+     "u": "https://rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2",
+     "s": "Kitco",
+     "u": "http://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922",
+     "d": "2026-12-22"
+    },
+    "Gold hits more than three-week low as oil-driven inflation fears lift yields"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Second lower close — active into Core PCE",
+   "these": [
+    "Close {last}, a new 10-day low · next reference {l20} (20-day low)",
+    "Lower on two days with a softer USD"
+   ],
+   "trigger": [
+    "Met: second daily close at a new 10-day low (**{last}**)",
+    "*More cautious:* wait for Core PCE and a close **below {l20}**"
+   ],
+   "bestaetigung": [
+    "Core PCE in line or firmer",
+    "US 10-year stays above **5%**"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)",
+    "Soft Core PCE that cuts January hike pricing"
+   ],
+   "termine": [
+    "USD Core PCE — Wed 23 Dec 13:30 GMT"
+   ],
+   "q": [
+    "Gold hits more than three-week low as oil-driven inflation fears lift yields",
+    {
+     "t": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2",
+     "s": "Kitco",
+     "u": "http://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+     "s": "CNBC",
+     "u": "https://cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+     "d": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "paar": "OIL",
+   "richtung": "long",
+   "titel": "10-day high — trigger only above the 20-day high",
+   "these": [
+    "Close {last}, 20-day high {h20}",
+    "Attacks in the Gulf and Red Sea outweigh the surplus outlook for now"
+   ],
+   "trigger": [
+    "Daily close **above {h20}**"
+   ],
+   "bestaetigung": [
+    "EIA crude draw on Wednesday",
+    "Further attacks or lower Hormuz traffic"
+   ],
+   "ungueltig": [
+    "Daily close **below {l10}**",
+    "**Ceasefire** or deal headlines on Iran"
+   ],
+   "termine": [
+    "EIA crude stocks — Wed 23 Dec 15:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "Oil Surges as Tanker Attacks Intensify",
+     "s": "Rigzone",
+     "u": "https://rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
+     "d": "2026-12-22"
+    },
+    "Brent Surges to $94 in Pre-Christmas Rally"
+   ]
+  },
+  {
+   "paar": "USD/JPY",
+   "richtung": "long",
+   "titel": "Rate gap intact — still no trigger",
+   "these": [
+    "Close {last}, 20-day high {h20}",
+    "JPY weakest major even on a weak chip day"
+   ],
+   "trigger": [
+    "Daily close **above {h20}**"
+   ],
+   "bestaetigung": [
+    "Firm Core PCE",
+    "No verbal escalation from Tokyo"
+   ],
+   "ungueltig": [
+    "**Intervention** or rate-check headlines",
+    "Daily close **below {l10}**"
+   ],
+   "termine": [
+    "USD Core PCE — Wed 23 Dec 13:30 GMT",
+    "Ueda speaks — Thu 24 Dec 01:05 GMT",
+    "JPY Tokyo CPI — Thu 24 Dec 23:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "USD/JPY Trades Near 161.50 as BoJ Rate Hike Fails to Ignite Yen Rally",
+     "s": "FinScans",
+     "u": "https://finscans.com/news/2026/12/22/usdjpy-trades-near-16150-as-boj-rate-hike-fails-to-ignite",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Factbox-Wall St brokerages expect Fed to raise rates in 2027 as inflation persists",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5099741",
+     "d": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "paar": "EUR/USD",
+   "richtung": "short",
+   "titel": "Bounce continues — short only on a new low",
+   "these": [
+    "Close {last} · 20-day low {l20}",
+    "Fed January hike **83–85%** priced, ECB expected to hold in February"
+   ],
+   "trigger": [
+    "Daily close **below {l20}**"
+   ],
+   "bestaetigung": [
+    "Core PCE in line or firmer"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}**",
+    "Soft Core PCE"
+   ],
+   "termine": [
+    "USD Core PCE + GDP final — Wed 23 Dec 13:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "It's more a Dollar rally than a Euro rout",
+     "s": "FXStreet",
+     "u": "https://www.fxstreet.com/analysis/its-more-a-dollar-rally-than-a-euro-rout-202612221355",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "ECB's Kazaks says some rate increase may be needed going forward",
+     "s": "Reuters via Fidelity",
+     "u": "https://www.fidelity.com/news/article/international/202612221030RTRSNEWSCOMBINED_L1N47X0EX_1",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Factbox-Wall St brokerages expect Fed to raise rates in 2027 as inflation persists",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5099741",
+     "d": "2026-12-22"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Small moves before Core PCE, NZD strongest, JPY weakest",
+   "zeilen": [
+    {
+     "a": "NZD",
+     "b": "bull",
+     "t": "Strongest major after RBNZ remarks",
+     "p": [
+      "Breman: gradual tightening still appropriate",
+      "Rebound from a **17-year low** against USD"
+     ],
+     "q": [
+      {
+       "t": "RBNZ's Breman says kiwi dollar's 17-year low complicates the inflation fight",
+       "s": "investingLive",
+       "u": "https://investinglive.com/central-banks/rbnz-s-breman-says-kiwi-dollar-s-17-year-low-complicates-the-inflation-fight/",
+       "d": "2026-12-21"
+      },
+      {
+       "t": "New Zealand Dollar gains against US Dollar amid hawkish RBNZ signals",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/new-zealand-dollar-gains-against-us-dollar-amid-hawkish-rbnz-signals-202612220907",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "neutral",
+     "t": "RBA minutes offer no support for early cuts",
+     "p": [
+      "Hikes and cuts both possible in 2027",
+      "AUD/USD back at **0.65**"
+     ],
+     "q": [
+      {
+       "t": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+       "s": "investingLive",
+       "u": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "RBA minutes temper early rate cut expectations",
+       "s": "FXStreet",
+       "u": "https://fxstreet.com/news/australian-dollar-climbs-to-06500-as-rba-minutes-temper-early-rate-cut-expectations-202612221649",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "Held despite the GDP revision",
+     "p": [
+      "Q3 GDP {rel:GBP|Final GDP q/q} — revised down",
+      "November borrowing **below** forecasts",
+      "*No reliable February BoE pricing found*"
+     ],
+     "q": [
+      {
+       "t": "Sterling Rises as UK GDP and Borrowing Data Shape Markets",
+       "s": "Global Banking & Finance",
+       "u": "https://www.globalbankingandfinance.com/sterling-nudges-higher-traders-process-latest-uk-data/",
+       "d": "2026-12-22"
+      },
+      "UK Deficit Falls Below Forecast"
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "11-day high vs USD on oil",
+     "p": [
+      "Monthly GDP and BoC deliberations on Wednesday"
+     ],
+     "q": [
+      {
+       "t": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices",
+       "s": "Reuters via Finwire",
+       "u": "https://finwire.io/news/stock-markets-news/canadian-dollar-hits-11-day-high-as-middle-east-attacks-boost-oil-prices",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "In line with the basket, higher vs USD",
+     "p": [
+      "*No Swiss headline for the move*"
+     ],
+     "q": [
+      {
+       "t": "USD/CHF Price Forecast: Momentum indicators continue to favor buyers",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/news/usd-chf-price-forecast-momentum-indicators-continue-to-favor-buyers-202612221614",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "neutral",
+     "t": "Little changed — Kazaks adds nothing new",
+     "p": [
+      "March hike likely, size of the cycle **limited**"
+     ],
+     "q": [
+      {
+       "t": "ECB's Kazaks says some rate increase may be needed going forward",
+       "s": "Reuters via Fidelity",
+       "u": "https://www.fidelity.com/news/article/international/202612221030RTRSNEWSCOMBINED_L1N47X0EX_1",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "It's more a Dollar rally than a Euro rout",
+       "s": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/its-more-a-dollar-rally-than-a-euro-rout-202612221355",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "USD",
+     "b": "neutral",
+     "t": "Early gains lost after consumer confidence",
+     "p": [
+      "Confidence {rel:USD|CB Consumer Confidence}",
+      "Weekly ADP {rel:USD|ADP Weekly Employment Change} — slightly better"
+     ],
+     "q": [
+      {
+       "t": "Dollar Gives Up Early Gains as US Consumer Confidence Tumbles",
+       "s": "Nasdaq",
+       "u": "https://nasdaq.com/articles/dollar-gives-early-gains-us-consumer-confidence-tumbles",
+       "d": "2026-12-22"
+      },
+      "Dollar slips ahead of PCE inflation data"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Weakest major — BoJ hike gives no support",
+     "p": [
+      "BoJ trend-inflation measure at its highest since **2023**, no effect on JPY",
+      "BoJ meeting minutes due overnight"
+     ],
+     "q": [
+      {
+       "t": "USD/JPY Trades Near 161.50 as BoJ Rate Hike Fails to Ignite Yen Rally",
+       "s": "FinScans",
+       "u": "https://finscans.com/news/2026/12/22/usdjpy-trades-near-16150-as-boj-rate-hike-fails-to-ignite",
+       "d": "2026-12-22"
+      },
+      "BOJ’s Indicator of Inflation Trend Hits Highest Since 2023"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Energy higher, precious metals lower",
+   "zeilen": [
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Higher on intensified tanker attacks",
+     "p": [
+      "Brent settled at **$93.90**",
+      "Iran's Revolutionary Guard: **four tankers** on fire near Hormuz",
+      "API crude stocks {rel:USD|API Crude Oil Stock Change} — a build, after the settlement"
+     ],
+     "q": [
+      {
+       "t": "Oil Surges as Tanker Attacks Intensify",
+       "s": "Rigzone",
+       "u": "https://rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
+       "d": "2026-12-22"
+      },
+      {"t": "Oil prices jump 3% on escalating Middle East attacks", "s": "Reuters", "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5", "d": "2026-12-22"}
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bull",
+     "t": "Rebound on colder weather models",
+     "p": [
+      "Year-end storage still seen near a **decade high**"
+     ],
+     "q": [
+      {
+       "t": "Natural Gas Futures Bounce Back as Weather Models Turn Colder",
+       "s": "Natural Gas Intelligence",
+       "u": "https://naturalgasintel.com/news/natural-gas-futures-bounce-back-as-weather-models-turn-colder/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": [
+      "GOLD",
+      "SILVER"
+     ],
+     "b": "bear",
+     "t": "Gold at its lowest in more than three weeks",
+     "p": [
+      "Oil-driven inflation concerns weigh",
+      "Part of the loss recovered after consumer confidence"
+     ],
+     "q": [
+      "Gold hits more than three-week low as oil-driven inflation fears lift yields",
+      {
+       "t": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2",
+       "s": "Kitco",
+       "u": "http://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": [
+      "PLATINUM",
+      "COPPER",
+      "IRONORE"
+     ],
+     "b": "neutral",
+     "t": "Little changed",
+     "p": [],
+     "ohneQuelle": true
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Chips weigh on Nasdaq and Nikkei, DAX higher",
+   "zeilen": [
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "Chip shares lead the decline",
+     "p": [
+      "Export-control bill passed Congress, **Trump's signature open**"
+     ],
+     "q": [
+      {
+       "t": "Stock market news for Dec. 22, 2026",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "Chip stocks sink 5.6% as export bill nears Trump; AMD and Lam drop 7%",
+       "s": "MLQ",
+       "u": "https://mlq.ai/news/chip-stocks-sink-56-as-export-bill-nears-trump-amd-and-lam-drop-7/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": [
+      "SP500",
+      "RUSSELL"
+     ],
+     "b": "neutral",
+     "t": "S&P 500 ends a four-day winning run",
+     "p": [
+      "Majority of members higher, chips outweighed them"
+     ],
+     "q": [
+      {
+       "t": "How major US stock indexes fared Tuesday 12/22/2026",
+       "s": "AP via WTOP",
+       "u": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-tuesday-12-22-2026/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Higher on sector rotation",
+     "p": [
+      "Banks and defence led Europe",
+      "ASML about **3%** lower"
+     ],
+     "q": [
+      {
+       "t": "DAX Closes 0.64% Higher at 25,951.22 Amid Sector Rotation",
+       "s": "ad-hoc-news",
+       "u": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-closes-0-64-prozent-higher-at-25-951-22-amid-sector-rotation/70695873",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "Reckitt sinks 7.7% and BKW 11% as European stocks rise for a fourth day",
+       "s": "MLQ",
+       "u": "https://mlq.ai/news/reckitt-sinks-77-and-bkw-11-as-european-stocks-rise-for-a-fourth-day",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bear",
+     "t": "First loss in four sessions",
+     "p": [
+      "Tokyo Electron and Advantest accounted for **most of the fall**",
+      "TOPIX rose **0.30%**"
+     ],
+     "q": [
+      {
+       "t": "Nikkei 225 Closes 0.69% Lower at 61,013.60 on Chip Curbs",
+       "s": "ad-hoc-news",
+       "u": "https://www.ad-hoc-news.de/boerse/news/marktberichte/nikkei-225-closes-0-69-prozent-lower-at-61-013-60-on-chip-curbs/70694985",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "The Nikkei fell 425.16 points while 927 Prime stocks gained and TOPIX rose 0.30%",
+       "s": "Nero Signal",
+       "u": "https://nerosignal.substack.com/p/the-nikkei-fell-42516-points-while",
+       "d": "2026-12-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Semiconductors and space names lower, Meta and Amazon higher",
+   "zeilen": [
+    {
+     "a": "NVDA",
+     "b": "bear",
+     "t": "Export bill plus credit-rating cut",
+     "p": [
+      "S&P Global Ratings: **AA−**, outlook negative",
+      "Bill would bar sales of **Blackwell** chips to China",
+      "China and Hong Kong: **9.5%** of revenue in the October quarter"
+     ],
+     "q": [
+      {
+       "t": "Nvidia stock sinks 4% as S&P cuts chip giant's credit rating",
+       "s": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/markets/article/nvidia-stock-leads-chip-sector-lower-as-house-passes-export-bill-135500219.html",
+       "d": "2026-12-22"
+      },
+      "Nvidia downgraded to AA- by S&P Global Ratings",
+      {
+       "t": "Nvidia Stock Falls Nearly 4% as Congress Sends Chip Export Bill to Trump, Banning Blackwell Sales to China",
+       "s": "International Business Times",
+       "u": "https://www.ibtimes.com.au/nvidia-shares-fall-china-chip-export-bill-1881558",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": [
+      "AMD",
+      "INTC",
+      "MU",
+      "TSM",
+      "AVGO"
+     ],
+     "b": "bear",
+     "t": "Sector lower on the China bill",
+     "p": [
+      "Equipment makers also lower — **MATCH Act** aligns allied export rules",
+      "China's Commerce Ministry: **countermeasures** if enacted"
+     ],
+     "q": [
+      {
+       "t": "Chip stocks sink 5.6% as export bill nears Trump; AMD and Lam drop 7%",
+       "s": "MLQ",
+       "u": "https://mlq.ai/news/chip-stocks-sink-56-as-export-bill-nears-trump-amd-and-lam-drop-7/",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "Chip stocks fall after House passes bill tightening AI export controls",
+       "s": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "CRWV",
+     "b": "bear",
+     "t": "Lower after a bankruptcy warning by investor Steve Eisman",
+     "p": [
+      "Index exit still weighs — debt of **$47.5bn** in focus"
+     ],
+     "q": [
+      {
+       "t": "CoreWeave shares slide after stark warning: 'company could go bankrupt'",
+       "s": "Invezz",
+       "u": "https://invezz.com/news/2026/12/22/coreweave-shares-slide-after-stark-warning-company-could-go-bankrupt/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "ORCL",
+     "b": "bear",
+     "t": "Doubts about the OpenAI partnership",
+     "p": [
+      "Power pipeline for a data-centre campus **delayed to May 2027**"
+     ],
+     "q": [
+      {
+       "t": "Oracle stock drops on AI concerns and pipeline delays",
+       "s": "StreetInsider",
+       "u": "https://www.streetinsider.com/Investing/Oracle+stock+drops+on+AI+concerns+and+pipeline+delays/27506087.html",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": [
+      "RKLB",
+      "ASTS",
+      "LUNR",
+      "PL"
+     ],
+     "b": "bear",
+     "t": "Space names sold off together",
+     "p": [
+      "Rocket Lab: launch delay and share dilution cited",
+      "AST gives back part of **Monday's** gain"
+     ],
+     "q": [
+      {
+       "t": "Rocket Lab Is Down 8% Today and 19% This Year as Space Stocks Slide",
+       "s": "24/7 Wall St. via Yahoo Finance",
+       "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-down-8-today-185641185.html",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "AST SpaceMobile Is Down 7% Today and 58% This Year Despite a Big Three Wireless Carrier Win",
+       "s": "24/7 Wall St.",
+       "u": "https://247wallst.com/investing/2026/12/22/ast-spacemobile-is-down-7-today-and-58-this-year-despite-a-big-three-wireless-carrier-win-can-asts-hit-53-by-2028/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "SPCX",
+     "b": "bear",
+     "t": "Slightly lower before the next Starship flight",
+     "p": [],
+     "q": [
+      {
+       "t": "SpaceX Stock Slips Ahead of Starship's Return",
+       "s": "Benzinga",
+       "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64383818/spacex-stock-slips-ahead-of-starships-return",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "META",
+     "b": "bull",
+     "t": "Higher despite a target cut by KeyBanc",
+     "p": [
+      "Rating stays **Overweight**, target **$880** after $905"
+     ],
+     "q": [
+      {
+       "t": "Meta Stock Rises Despite Price Target Cut on Muse AI Costs",
+       "s": "Benzinga",
+       "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64387832/meta-stock-rises-despite-price-target-cut-on-muse-ai-costs",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "AMZN",
+     "b": "bull",
+     "t": "Higher against the sector",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true
+    },
+    {
+     "a": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "TSLA"
+     ],
+     "b": "neutral",
+     "t": "Little changed",
+     "p": [],
+     "ohneQuelle": true
+    },
+    {
+     "a": "PLTR",
+     "b": "bear",
+     "t": "Lower with technology",
+     "p": [],
+     "ohneQuelle": true
+    },
+    {
+     "a": [
+      "JPM",
+      "MS",
+      "BAC",
+      "GS"
+     ],
+     "b": "neutral",
+     "t": "JPMorgan higher, other banks lower",
+     "p": [],
+     "ohneQuelle": true
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Sharp rebound without a clear trigger",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "ETH",
+      "SOL"
+     ],
+     "b": "bull",
+     "t": "Bitcoin recovers Monday's loss",
+     "p": [
+      "*No confirmed trigger found* — rose while tech fell",
+      "Spot ETFs had **outflows** on Monday",
+      "About **$9.9bn** of options expire on 25 Dec — larger moves possible"
+     ],
+     "q": [
+      {
+       "t": "Bitcoin rises 6% to $47,580",
+       "s": "Reuters via MarketScreener",
+       "u": "https://www.marketscreener.com/news/bitcoin-rises-6-to-47-580-ce7959dad88ff72c",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "Bitcoin Price Today: BTC Holds $45K Ahead of $9.9B Christmas Options Expiry",
+       "s": "Crypto Times",
+       "u": "https://www.cryptotimes.io/2026/12/22/bitcoin-price-today-btc-holds-45k-ahead-of-9-9b-christmas-options-expiry/",
+       "d": "2026-12-22"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "GBP",
+   "name": "Final GDP q/q",
+   "b": "bear",
+   "note": "Revised down"
+  },
+  {
+   "ccy": "USD",
+   "name": "ADP Weekly Employment Change",
+   "b": "bull"
+  },
+  {
+   "ccy": "USD",
+   "name": "CB Consumer Confidence",
+   "b": "bear",
+   "note": "Below all estimates (Bloomberg)"
+  },
+  {
+   "ccy": "USD",
+   "name": "20-Year Bond Auction Bid-to-Cover",
+   "b": "neutral",
+   "note": "Solid demand"
+  },
+  {
+   "ccy": "USD",
+   "name": "API Crude Oil Stock Change",
+   "b": "bear",
+   "note": "Build — negative for oil"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "JPY",
+   "t": "BoJ meeting minutes (Tue 22 Dec 23:50 GMT)",
+   "note": "Path after the hikes"
+  },
+  {
+   "ccy": "USD",
+   "t": "Core PCE, GDP final, durable goods, claims (Wed 23 Dec 13:30 GMT)",
+   "note": "January hike **83–85%** priced"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Monthly GDP (Wed 13:30 GMT) + BoC deliberations (18:30 GMT)",
+   "note": "After a contraction in the previous month"
+  },
+  {
+   "ccy": "JPY",
+   "t": "Ueda speaks (Thu 24 Dec 01:05 GMT) + Tokyo CPI (23:30 GMT)",
+   "note": "Thin holiday trading"
+  }
+ ],
+ "beobachten": [
+  "**Trump and the chip bill** — signature, veto or silence; Beijing's countermeasures",
+  "**Core PCE** — the only release this week able to move January pricing",
+  "**Oil** — another rise feeds directly into inflation expectations",
+  "*Data note:* China FDI (due today) has no actual in the feed · German 2-year yield still inconsistent, not shown"
+ ]
+}
