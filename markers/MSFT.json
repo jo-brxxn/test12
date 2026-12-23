@@ -683,6 +683,22 @@
     "Same driver: SP500 ■ · NAS ▼ · RUSSELL ▼ · DAX ▲ · NIKKEI ▼ · AAPL ■ · MSFT ■ · GOOGL ■ · AMZN ▲ · NVDA ▼ · META ▲ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▲ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "CNBC / AP, Dec 22"
+  },
+  {
+   "id": "dt_2026-12-23_risk1_MSFT",
+   "a": "MSFT",
+   "b": "neu",
+   "grp": "dt_2026-12-23_risk1",
+   "g": "Chips rebound",
+   "d": "2026-12-23",
+   "st": "detail",
+   "t": "Trump questions the chip export bill → Nvidia leads",
+   "p": [
+    "Japan closed before the US rebound",
+    "CRWV +6.4% · NVDA +4.3% · SPCX +3.0% · AVGO +2.7% · AMD +2.5% · RKLB +2.0% · INTC +2.0% · DAX +1.4% · NAS +1.2% · PLTR +1.0% · SP500 +0.8% · TSM +0.8% · BAC +0.8% · GS +0.5% · JPM +0.5% · TSLA +0.5% · RUSSELL +0.4% · MSFT +0.3% · AAPL +0.3% · MS +0.3% · AMZN +0.2% · GOOGL -0.2% · ORCL -0.2% · META -0.2% · MU -0.4% · LUNR -0.8% · NIKKEI -1.3% · PL -1.7% · ASTS -5.3%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ▲ · NIKKEI ▼ · AAPL ■ · MSFT ■ · GOOGL ■ · AMZN ■ · NVDA ▲ · META ■ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ■ · TSM ▲ · JPM ■ · BAC ▲ · GS ▲ · MS ■ · SPCX ▲ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "Reuters, Dec 23"
   }
  ]
 }

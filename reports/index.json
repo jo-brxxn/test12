@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-23-daily",
+   "typ": "daily",
+   "datum": "2026-12-23",
+   "von": "2026-12-22",
+   "bis": "2026-12-23",
+   "titel": "Core PCE at a three-year high keeps a January hike priced — chips rebound on Trump's doubts, oil gives back Tuesday's gain",
+   "ton": "risk-on",
+   "kernsatz": "**Core PCE** firm, January hike odds steady · **chip shares** recover as Trump questions the export bill · **oil** lower without new Iran strikes",
+   "pdf": {
+    "seiten": 10,
+    "kb": 462
+   }
+  },
+  {
    "id": "2026-12-22-daily",
    "typ": "daily",
    "datum": "2026-12-22",
@@ -282,5 +296,5 @@
    }
   }
  ],
- "stand": "2026-12-22T22:19:39.916Z"
+ "stand": "2026-12-23T22:28:07.581Z"
 }

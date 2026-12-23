@@ -1,87 +1,87 @@
 {
  "v": 1,
- "stand": "2026-12-22",
+ "stand": "2026-12-23",
  "regel": "Je Asset eine Datei, geladen erst beim Oeffnen des Charts. st = grob | mittel | detail. Gebaut von tools/marker.mjs aus markers/quelle/.",
  "assets": {
   "AAPL": {
    "grob": 0,
    "mittel": 18,
-   "detail": 18
+   "detail": 19
   },
   "AMD": {
    "grob": 5,
    "mittel": 23,
-   "detail": 19
+   "detail": 20
   },
   "AMZN": {
    "grob": 1,
    "mittel": 20,
-   "detail": 18
+   "detail": 19
   },
   "ASTS": {
    "grob": 1,
    "mittel": 17,
-   "detail": 19
+   "detail": 21
   },
   "AUD": {
    "grob": 5,
    "mittel": 17,
-   "detail": 23
+   "detail": 24
   },
   "AUYIELD": {
    "grob": 1,
    "mittel": 19,
-   "detail": 19
+   "detail": 20
   },
   "AVGO": {
    "grob": 5,
    "mittel": 21,
-   "detail": 20
+   "detail": 21
   },
   "BAC": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "BTC": {
    "grob": 4,
    "mittel": 21,
-   "detail": 19
+   "detail": 20
   },
   "CAD": {
    "grob": 1,
    "mittel": 27,
-   "detail": 23
+   "detail": 25
   },
   "CAYIELD": {
    "grob": 1,
    "mittel": 19,
-   "detail": 19
+   "detail": 20
   },
   "CHF": {
    "grob": 3,
    "mittel": 19,
-   "detail": 20
+   "detail": 21
   },
   "CHYIELD": {
    "grob": 1,
    "mittel": 17,
-   "detail": 19
+   "detail": 20
   },
   "COPPER": {
    "grob": 4,
    "mittel": 19,
-   "detail": 18
+   "detail": 19
   },
   "CRWV": {
    "grob": 5,
    "mittel": 22,
-   "detail": 20
+   "detail": 22
   },
   "DAX": {
    "grob": 0,
    "mittel": 18,
-   "detail": 19
+   "detail": 21
   },
   "DEYIELD": {
    "grob": 1,
@@ -91,187 +91,187 @@
   "EUR": {
    "grob": 1,
    "mittel": 19,
-   "detail": 24
+   "detail": 25
   },
   "GBP": {
    "grob": 2,
    "mittel": 18,
-   "detail": 24
+   "detail": 25
   },
   "GBYIELD": {
    "grob": 3,
    "mittel": 18,
-   "detail": 19
+   "detail": 20
   },
   "GOLD": {
    "grob": 5,
    "mittel": 20,
-   "detail": 21
+   "detail": 22
   },
   "GOOGL": {
    "grob": 4,
    "mittel": 22,
-   "detail": 19
+   "detail": 20
   },
   "GS": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "INTC": {
    "grob": 3,
    "mittel": 24,
-   "detail": 18
+   "detail": 19
   },
   "IRONORE": {
    "grob": 1,
    "mittel": 1,
-   "detail": 19
+   "detail": 20
   },
   "JPM": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "JPY": {
    "grob": 2,
    "mittel": 19,
-   "detail": 22
+   "detail": 24
   },
   "JPYIELD": {
    "grob": 2,
    "mittel": 18,
-   "detail": 19
+   "detail": 20
   },
   "LUNR": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "META": {
    "grob": 4,
    "mittel": 22,
-   "detail": 20
+   "detail": 21
   },
   "MS": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "MSFT": {
    "grob": 3,
    "mittel": 21,
-   "detail": 20
+   "detail": 21
   },
   "MU": {
    "grob": 3,
    "mittel": 18,
-   "detail": 19
+   "detail": 20
   },
   "NAS": {
    "grob": 4,
    "mittel": 26,
-   "detail": 18
+   "detail": 19
   },
   "NATGAS": {
    "grob": 3,
    "mittel": 3,
-   "detail": 20
+   "detail": 21
   },
   "NIKKEI": {
    "grob": 3,
    "mittel": 20,
-   "detail": 20
+   "detail": 22
   },
   "NVDA": {
    "grob": 4,
    "mittel": 22,
-   "detail": 20
+   "detail": 22
   },
   "NZD": {
    "grob": 1,
    "mittel": 20,
-   "detail": 22
+   "detail": 23
   },
   "NZYIELD": {
    "grob": 2,
    "mittel": 17,
-   "detail": 19
+   "detail": 20
   },
   "OIL": {
    "grob": 6,
    "mittel": 17,
-   "detail": 20
+   "detail": 21
   },
   "ORCL": {
    "grob": 4,
    "mittel": 23,
-   "detail": 20
+   "detail": 21
   },
   "PL": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "PLATINUM": {
    "grob": 4,
    "mittel": 19,
-   "detail": 19
+   "detail": 20
   },
   "PLTR": {
    "grob": 3,
    "mittel": 22,
-   "detail": 18
+   "detail": 19
   },
   "RKLB": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "RUSSELL": {
    "grob": 1,
    "mittel": 21,
-   "detail": 18
+   "detail": 19
   },
   "SILVER": {
    "grob": 5,
    "mittel": 20,
-   "detail": 19
+   "detail": 20
   },
   "SOL": {
    "grob": 5,
    "mittel": 19,
-   "detail": 19
+   "detail": 20
   },
   "SP500": {
    "grob": 4,
    "mittel": 26,
-   "detail": 18
+   "detail": 19
   },
   "SPCX": {
    "grob": 1,
    "mittel": 17,
-   "detail": 18
+   "detail": 19
   },
   "TSLA": {
    "grob": 2,
    "mittel": 19,
-   "detail": 20
+   "detail": 21
   },
   "TSM": {
    "grob": 3,
    "mittel": 18,
-   "detail": 18
+   "detail": 19
   },
   "USD": {
    "grob": 3,
    "mittel": 22,
-   "detail": 23
+   "detail": 24
   },
   "USYIELD": {
    "grob": 2,
    "mittel": 21,
-   "detail": 19
+   "detail": 20
   }
  }
 }

@@ -677,10 +677,26 @@
    "st": "detail",
    "t": "No single headline found — moved with its group",
    "p": [
-    "BTC +6.3% · SOL +5.3%",
+    "BTC +6.4% · SOL +4.0%",
     "Same driver: BTC ▲ · SOL ▲"
    ],
    "src": "TradingView price data, Dec 22"
+  },
+  {
+   "id": "dt_2026-12-23_cry5_BTC",
+   "a": "BTC",
+   "b": "bear",
+   "grp": "dt_2026-12-23_cry5",
+   "g": "Rebound fades",
+   "d": "2026-12-23",
+   "st": "detail",
+   "t": "Part of Tuesday's short squeeze given back",
+   "p": [
+    "Spot ETF outflows on Tuesday",
+    "BTC -2.3% · SOL -2.6%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "The Crypto Desk, Dec 23"
   }
  ]
 }

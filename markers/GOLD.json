@@ -691,17 +691,32 @@
   {
    "id": "dt_2026-12-22_met3_GOLD",
    "a": "GOLD",
-   "b": "bear",
+   "b": "neu",
    "grp": "dt_2026-12-22_met3",
    "g": "Gold 3-week low",
    "d": "2026-12-22",
    "st": "detail",
    "t": "Oil-driven inflation concerns weigh on gold",
    "p": [
-    "IRONORE -0.1% · PLATINUM -0.2% · COPPER -0.3% · GOLD -0.6% · SILVER -1.1%",
-    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ■ · COPPER ■ · IRONORE ■"
+    "IRONORE -0.1% · COPPER -0.2% · PLATINUM -0.4% · GOLD -0.5% · SILVER -1.1%",
+    "Same driver: GOLD ■ · SILVER ▼ · PLATINUM ■ · COPPER ■ · IRONORE ■"
    ],
    "src": "CNBC, Dec 22"
+  },
+  {
+   "id": "dt_2026-12-23_met3_GOLD",
+   "a": "GOLD",
+   "b": "bull",
+   "grp": "dt_2026-12-23_met3",
+   "g": "Metals recover late",
+   "d": "2026-12-23",
+   "st": "detail",
+   "t": "Gold at a one-month low intraday, then higher",
+   "p": [
+    "PLATINUM +2.7% · SILVER +1.2% · GOLD +0.6% · COPPER +0.4% · IRONORE +0.3%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ■ · IRONORE ■"
+   ],
+   "src": "Reuters / TradingView price data, Dec 23"
   }
  ]
 }

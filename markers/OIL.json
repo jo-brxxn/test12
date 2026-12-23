@@ -605,10 +605,26 @@
    "t": "Tanker attacks near Hormuz intensify",
    "p": [
     "Natural gas up on colder weather models",
-    "OIL +3.3% · NATGAS +1.4%",
+    "OIL +3.1% · NATGAS +1.2%",
     "Same driver: OIL ▲ · NATGAS ▲"
    ],
    "src": "Rigzone / Reuters, Dec 22"
+  },
+  {
+   "id": "dt_2026-12-23_en4_OIL",
+   "a": "OIL",
+   "b": "bear",
+   "grp": "dt_2026-12-23_en4",
+   "g": "Oil reverses",
+   "d": "2026-12-23",
+   "st": "detail",
+   "t": "Trump: no immediate plans for new strikes on Iran",
+   "p": [
+    "EIA crude stocks 0.828M (fc -1M, prev -2.074M)",
+    "NATGAS +0.5% · OIL -3.8%",
+    "Same driver: OIL ▼ · NATGAS ▲"
+   ],
+   "src": "EnergyNow / The Circuitry, Dec 23"
   }
  ]
 }

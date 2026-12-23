@@ -674,10 +674,26 @@
    "t": "US consumer confidence misses → dollar gives up early gains",
    "p": [
     "Confidence 92.2 (fc 102, prev 102.4)",
-    "Vs basket: NZD +0.25% · AUD +0.08% · GBP +0.06% · CAD +0.05% · CHF -0.05% · EUR -0.10% · USD -0.12% · JPY -0.16%",
-    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ■ · AUD ■ · NZD ▲"
+    "Vs basket: NZD +0.24% · AUD +0.08% · CAD +0.06% · GBP +0.03% · CHF -0.03% · USD -0.11% · EUR -0.11% · JPY -0.14%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ▲"
    ],
    "src": "Nasdaq / Reuters, Dec 22"
+  },
+  {
+   "id": "dt_2026-12-23_fx0_EUR",
+   "a": "EUR",
+   "b": "neu",
+   "grp": "dt_2026-12-23_fx0",
+   "g": "Dollar firmer",
+   "d": "2026-12-23",
+   "st": "detail",
+   "t": "Core PCE and GDP keep a January Fed hike priced",
+   "p": [
+    "Core PCE y/y 3.4% (fc 3.4%, prev 3.3%)",
+    "Vs basket: AUD +0.17% · USD +0.10% · CHF +0.10% · JPY -0.00% · CAD -0.04% · NZD -0.05% · EUR -0.10% · GBP -0.17%",
+    "Same driver: USD ■ · EUR ■ · GBP ▼ · CHF ■ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
+   ],
+   "src": "Reuters, Dec 23"
   }
  ]
 }
