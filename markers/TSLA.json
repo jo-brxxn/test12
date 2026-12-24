@@ -649,6 +649,22 @@
     "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ■ · DAX ▲ · NIKKEI ▼ · AAPL ■ · MSFT ■ · GOOGL ■ · AMZN ■ · NVDA ▲ · META ■ · TSLA ■ · AVGO ▲ · ORCL ■ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ■ · TSM ▲ · JPM ■ · BAC ▲ · GS ▲ · MS ■ · SPCX ▲ · RKLB ▲ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Reuters, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_risk1_TSLA",
+   "a": "TSLA",
+   "b": "neu",
+   "grp": "dt_2026-12-24_risk1",
+   "g": "Trade truce lifts stocks",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "Truce runs to 10 July 2027, S&P 500 at its highest close since 13 Nov",
+   "p": [
+    "Short session, Xetra closed",
+    "CRWV +2.3% · ORCL +1.9% · MSFT +1.4% · GOOGL +1.2% · BAC +1.2% · AAPL +0.9% · META +0.9% · JPM +0.8% · NVDA +0.7% · SP500 +0.7% · NIKKEI +0.7% · MS +0.6% · NAS +0.5% · RUSSELL +0.5% · GS +0.4% · AMZN +0.4% · PLTR +0.2% · SPCX +0.2% · TSLA -0.1% · LUNR -0.3% · AVGO -0.3% · TSM -0.5% · AMD -1.3% · MU -1.4% · INTC -1.6% · RKLB -1.7% · PL -2.0% · ASTS -2.6%",
+    "Same driver: SP500 ▲ · NAS ■ · RUSSELL ■ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ■ · NVDA ▲ · META ▲ · TSLA ■ · AVGO ■ · ORCL ▲ · AMD ▼ · INTC ▼ · PLTR ■ · CRWV ▲ · MU ▼ · TSM ■ · JPM ▲ · BAC ▲ · GS ■ · MS ▲ · SPCX ■ · RKLB ▼ · ASTS ▼ · LUNR ■ · PL ▼"
+   ],
+   "src": "Reuters, Dec 24"
   }
  ]
 }

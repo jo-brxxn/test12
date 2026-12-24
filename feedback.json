@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-23",
+  "stand": "2026-12-24",
   "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
   "punkte": [
     {
@@ -143,7 +143,8 @@
         "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
         "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**",
         "22 Dec: still empty · web gave FedWatch **83–85%**, no reliable **%** for ECB, BoE, RBNZ",
-        "23 Dec: web gave FedWatch **85%**, BoC January **16%**, ECB March **about 60%** · ECB February: sources conflict (7% and 43%)"
+        "23 Dec: web gave FedWatch **85%**, BoC January **16%**, ECB March **about 60%** · ECB February: sources conflict (7% and 43%)",
+        "24 Dec: still empty · web gave Fed January **85%**, ECB by March **60%** · no % for BoJ January"
       ]
     },
     {
@@ -159,7 +160,8 @@
         "ABC News **\"Federal Reserve raises interest rates for the 1st time since 2023\"** dated 20 Dec — decision was 9 Dec",
         "Weekend report: all three **left out** after the web check",
         "Suggestion: drop Google-News items whose article date is older than the feed date",
-        "23 Dec: ABC News **\"sweeping tariffs on 60 trade partners\"** back in the feed → left out again"
+        "23 Dec: ABC News **\"sweeping tariffs on 60 trade partners\"** back in the feed → left out again",
+        "24 Dec: **\"Supreme Court invalidates\"** and **\"50% tariffs on Canada take effect\"** (August) back in the feed → left out"
       ]
     },
     {
@@ -175,7 +177,8 @@
         "This run: data workflow started by hand first, then built",
         "Suggestion: the daily routine always starts the data workflow **before** it begins",
         "22 Dec: a scheduled run started **21:55 UTC** and finished 22:14 → closing prices in, by chance; report waited for it",
-        "23 Dec: scheduled run again finished **22:14 UTC**, closing prices in — still by chance"
+        "23 Dec: scheduled run again finished **22:14 UTC**, closing prices in — still by chance",
+        "24 Dec: early US close (18:00 UTC), data run at **21:57 UTC** → closing prices in"
       ]
     },
     {
@@ -204,7 +207,8 @@
         "21 Dec: **ECB Lane's speech** could not be read → no points for the EUR card",
         "Suggestion: allow `www.ecb.europa.eu`, `www.federalreserve.gov`, `www.bankofengland.co.uk`, `www.boj.or.jp`",
         "22 Dec: **RBA minutes** only via search summaries → add `www.rba.gov.au` to the list",
-        "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day"
+        "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day",
+        "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only"
       ]
     },
     {
@@ -220,7 +224,8 @@
         "Investing.com reports about **+2 bp** for both on 21 Dec, the feed shows −3 bp for the 10-year",
         "German yield moves left out of report and marker",
         "22 Dec: 21 Dec close now **2.981** instead of 3.057, 22 Dec 3.069 → 2-year again not usable",
-        "23 Dec: feed shows 3.000 → 3.086 for the 2-year; Reuters reports about **+2 bp** → level fits, the previous close does not"
+        "23 Dec: feed shows 3.000 → 3.086 for the 2-year; Reuters reports about **+2 bp** → level fits, the previous close does not",
+        "24 Dec: 2-year **3.027 → 3.086**, 23 Dec close changed again (was 3.086) → left out"
       ],
       "ziel": {
         "sym": "EUR"
@@ -240,6 +245,22 @@
       ],
       "ziel": {
         "sym": "GOLD"
+      }
+    },
+    {
+      "id": "kalender-fomc-minutes",
+      "datum": "2026-12-24",
+      "art": "data",
+      "bereich": "Calendar",
+      "prio": "mid",
+      "titel": "Calendar: Fed minutes missing, jobless claims listed twice",
+      "punkte": [
+        "`ff_calendar.json` has **no entry** for the Fed minutes on 30 Dec 19:00 GMT (Reuters names the date)",
+        "Jobless claims appear on **23 and 24 Dec** with the same values — one release, moved forward for the holiday",
+        "Canada GDP: *GDP m/m* without actual, *Monthly GDP MoM* has it → feed status shows a **false gap**"
+      ],
+      "ziel": {
+        "tab": "cal"
       }
     }
   ]

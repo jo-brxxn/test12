@@ -3119,7 +3119,7 @@
 "t": "Core PCE and GDP keep a January Fed hike priced",
 "p": [
 "Core PCE y/y 3.4% (fc 3.4%, prev 3.3%)",
-"Vs basket: AUD +0.17% · USD +0.10% · CHF +0.10% · JPY -0.00% · CAD -0.04% · NZD -0.05% · EUR -0.10% · GBP -0.17%"
+"Vs basket: AUD +0.15% · CHF +0.13% · USD +0.10% · JPY +0.01% · CAD -0.03% · NZD -0.05% · EUR -0.14% · GBP -0.18%"
 ],
 "src": "Reuters, Dec 23"
 },
@@ -3182,7 +3182,7 @@
 "st": "detail",
 "t": "Core PCE in line, outlook for Fed hikes confirmed",
 "p": [
-"10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD -0.08% · AUD -0.08% · NZD -0.11% · CAD -0.35%"
+"10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%"
 ],
 "src": "Bloomberg, Dec 23"
 },
@@ -3200,7 +3200,7 @@
 "st": "detail",
 "t": "Gold at a one-month low intraday, then higher",
 "p": [
-"PLATINUM +2.7% · SILVER +1.2% · GOLD +0.6% · COPPER +0.4% · IRONORE +0.3%"
+"PLATINUM +2.6% · SILVER +1.2% · GOLD +0.7% · COPPER +0.3% · IRONORE +0.3%"
 ],
 "src": "Reuters / TradingView price data, Dec 23"
 },
@@ -3209,14 +3209,14 @@
 "g": "Oil reverses",
 "a": {
 "OIL": "bear",
-"NATGAS": "bull"
+"NATGAS": "neu"
 },
 "d": "2026-12-23",
 "st": "detail",
 "t": "Trump: no immediate plans for new strikes on Iran",
 "p": [
 "EIA crude stocks 0.828M (fc -1M, prev -2.074M)",
-"NATGAS +0.5% · OIL -3.8%"
+"NATGAS -0.0% · OIL -3.9%"
 ],
 "src": "EnergyNow / The Circuitry, Dec 23"
 },
@@ -3232,7 +3232,7 @@
 "t": "Part of Tuesday's short squeeze given back",
 "p": [
 "Spot ETF outflows on Tuesday",
-"BTC -2.3% · SOL -2.6%"
+"SOL -2.0% · BTC -2.0%"
 ],
 "src": "The Crypto Desk, Dec 23"
 },
@@ -3307,6 +3307,191 @@
 "t": "US chip curbs weigh on Advantest and Tokyo Electron",
 "p": [],
 "src": "ad-hoc-news, Dec 23"
+},
+{
+"id": "dt_2026-12-24_fx0",
+"g": "Dollar and yen lower",
+"a": {
+"USD": "bear",
+"EUR": "bull",
+"GBP": "bull",
+"CHF": "bull",
+"JPY": "bear",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "US-China trade truce extended → less haven demand",
+"p": [
+"January Fed hike still 85% priced",
+"Vs basket: GBP +0.16% · CHF +0.15% · EUR +0.15% · NZD +0.10% · AUD -0.02% · CAD -0.07% · USD -0.20% · JPY -0.27%"
+],
+"src": "Reuters, Dec 24"
+},
+{
+"id": "dt_2026-12-24_risk1",
+"g": "Trade truce lifts stocks",
+"a": {
+"SP500": "bull",
+"NAS": "neu",
+"RUSSELL": "neu",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "neu",
+"NVDA": "bull",
+"META": "bull",
+"TSLA": "neu",
+"AVGO": "neu",
+"ORCL": "bull",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "neu",
+"CRWV": "bull",
+"MU": "bear",
+"TSM": "neu",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "neu",
+"MS": "bull",
+"SPCX": "neu",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "neu",
+"PL": "bear"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "Truce runs to 10 July 2027, S&P 500 at its highest close since 13 Nov",
+"p": [
+"Short session, Xetra closed",
+"CRWV +2.3% · ORCL +1.9% · MSFT +1.4% · GOOGL +1.2% · BAC +1.2% · AAPL +0.9% · META +0.9% · JPM +0.8% · NVDA +0.7% · SP500 +0.7% · NIKKEI +0.7% · MS +0.6% · NAS +0.5% · RUSSELL +0.5% · GS +0.4% · AMZN +0.4% · PLTR +0.2% · SPCX +0.2% · TSLA -0.1% · LUNR -0.3% · AVGO -0.3% · TSM -0.5% · AMD -1.3% · MU -1.4% · INTC -1.6% · RKLB -1.7% · PL -2.0% · ASTS -2.6%"
+],
+"src": "Reuters, Dec 24"
+},
+{
+"id": "dt_2026-12-24_yld2",
+"g": "Yields little changed",
+"a": {
+"USYIELD": "neu",
+"GBYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "Quiet holiday trade, early bond close",
+"p": [
+"10Y: JPY +0.11% · USD -0.04% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.72%"
+],
+"src": "CNBC, Dec 24"
+},
+{
+"id": "dt_2026-12-24_met3",
+"g": "Metals higher",
+"a": {
+"GOLD": "neu",
+"SILVER": "bull",
+"PLATINUM": "bull",
+"COPPER": "neu",
+"IRONORE": "neu"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "Weaker dollar, platinum strongest",
+"p": [
+"PLATINUM +2.3% · SILVER +1.3% · GOLD +0.3% · COPPER +0.2% · IRONORE +0.1%"
+],
+"src": "USAGOLD, Dec 24"
+},
+{
+"id": "dt_2026-12-24_en4",
+"g": "Gas lower, oil steady",
+"a": {
+"OIL": "neu",
+"NATGAS": "bear"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "Warmer forecasts weigh on gas; no new US strikes on Iran",
+"p": [
+"OIL -0.3% · NATGAS -2.6%"
+],
+"src": "FXEmpire / EnergyNow, Dec 24"
+},
+{
+"id": "dt_2026-12-24_cry5",
+"g": "Bitcoin near $50,000",
+"a": {
+"BTC": "bull",
+"SOL": "bull"
+},
+"d": "2026-12-24",
+"st": "detail",
+"t": "ETF inflows return before the $9bn options expiry",
+"p": [
+"BTC +3.0% · SOL +1.7%"
+],
+"src": "FinanceFeeds / Grafa, Dec 24"
+},
+{
+"id": "dt_2026-12-24_NVDA_0",
+"a": "NVDA",
+"d": "2026-12-24",
+"b": "neu",
+"st": "detail",
+"t": "Trump: will sign the chip export bill",
+"p": [
+"Reported just before the early close"
+],
+"src": "CBS News / Axios, Dec 24"
+},
+{
+"id": "dt_2026-12-24_JPY_1",
+"a": "JPY",
+"d": "2026-12-24",
+"b": "neu",
+"st": "detail",
+"t": "Ueda: AI among key factors for pace of hikes, no date",
+"p": [],
+"src": "Reuters, Dec 24"
+},
+{
+"id": "dt_2026-12-24_EUR_2",
+"a": "EUR",
+"d": "2026-12-24",
+"b": "bear",
+"st": "detail",
+"t": "Stournaras: pause at next meeting very likely",
+"p": [
+"EUR still rose vs basket"
+],
+"src": "Reuters, Dec 24"
+},
+{
+"id": "dt_2026-12-24_NIKKEI_3",
+"a": "NIKKEI",
+"d": "2026-12-24",
+"b": "bull",
+"st": "detail",
+"t": "Truce and US chip rebound end two-day loss",
+"p": [],
+"src": "ad-hoc-news, Dec 24"
+},
+{
+"id": "dt_2026-12-24_NATGAS_4",
+"a": "NATGAS",
+"d": "2026-12-24",
+"b": "bear",
+"st": "detail",
+"t": "Lowest since 1 December on warm forecasts",
+"p": [],
+"src": "FXEmpire / Yahoo Finance, Dec 24"
 }
 ]
 }

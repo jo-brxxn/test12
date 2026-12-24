@@ -691,10 +691,36 @@
    "t": "Core PCE and GDP keep a January Fed hike priced",
    "p": [
     "Core PCE y/y 3.4% (fc 3.4%, prev 3.3%)",
-    "Vs basket: AUD +0.17% · USD +0.10% · CHF +0.10% · JPY -0.00% · CAD -0.04% · NZD -0.05% · EUR -0.10% · GBP -0.17%",
+    "Vs basket: AUD +0.15% · CHF +0.13% · USD +0.10% · JPY +0.01% · CAD -0.03% · NZD -0.05% · EUR -0.14% · GBP -0.18%",
     "Same driver: USD ■ · EUR ■ · GBP ▼ · CHF ■ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
    ],
    "src": "Reuters, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_JPY_1",
+   "a": "JPY",
+   "b": "neu",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "Ueda: AI among key factors for pace of hikes, no date",
+   "p": [],
+   "src": "Reuters, Dec 24"
+  },
+  {
+   "id": "dt_2026-12-24_fx0_JPY",
+   "a": "JPY",
+   "b": "bear",
+   "grp": "dt_2026-12-24_fx0",
+   "g": "Dollar and yen lower",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "US-China trade truce extended → less haven demand",
+   "p": [
+    "January Fed hike still 85% priced",
+    "Vs basket: GBP +0.16% · CHF +0.15% · EUR +0.15% · NZD +0.10% · AUD -0.02% · CAD -0.07% · USD -0.20% · JPY -0.27%",
+    "Same driver: USD ▼ · EUR ▲ · GBP ▲ · CHF ▲ · JPY ▼ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "Reuters, Dec 24"
   }
  ]
 }

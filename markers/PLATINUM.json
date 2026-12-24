@@ -660,10 +660,25 @@
    "st": "detail",
    "t": "Gold at a one-month low intraday, then higher",
    "p": [
-    "PLATINUM +2.7% · SILVER +1.2% · GOLD +0.6% · COPPER +0.4% · IRONORE +0.3%",
+    "PLATINUM +2.6% · SILVER +1.2% · GOLD +0.7% · COPPER +0.3% · IRONORE +0.3%",
     "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ■ · IRONORE ■"
    ],
    "src": "Reuters / TradingView price data, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_met3_PLATINUM",
+   "a": "PLATINUM",
+   "b": "bull",
+   "grp": "dt_2026-12-24_met3",
+   "g": "Metals higher",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "Weaker dollar, platinum strongest",
+   "p": [
+    "PLATINUM +2.3% · SILVER +1.3% · GOLD +0.3% · COPPER +0.2% · IRONORE +0.1%",
+    "Same driver: GOLD ■ · SILVER ▲ · PLATINUM ▲ · COPPER ■ · IRONORE ■"
+   ],
+   "src": "USAGOLD, Dec 24"
   }
  ]
 }

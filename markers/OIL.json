@@ -621,10 +621,25 @@
    "t": "Trump: no immediate plans for new strikes on Iran",
    "p": [
     "EIA crude stocks 0.828M (fc -1M, prev -2.074M)",
-    "NATGAS +0.5% · OIL -3.8%",
-    "Same driver: OIL ▼ · NATGAS ▲"
+    "NATGAS -0.0% · OIL -3.9%",
+    "Same driver: OIL ▼ · NATGAS ■"
    ],
    "src": "EnergyNow / The Circuitry, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_en4_OIL",
+   "a": "OIL",
+   "b": "neu",
+   "grp": "dt_2026-12-24_en4",
+   "g": "Gas lower, oil steady",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "Warmer forecasts weigh on gas; no new US strikes on Iran",
+   "p": [
+    "OIL -0.3% · NATGAS -2.6%",
+    "Same driver: OIL ■ · NATGAS ▼"
+   ],
+   "src": "FXEmpire / EnergyNow, Dec 24"
   }
  ]
 }

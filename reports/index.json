@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-24-daily",
+   "typ": "daily",
+   "datum": "2026-12-24",
+   "von": "2026-12-23",
+   "bis": "2026-12-24",
+   "titel": "US-China trade truce extended to July lifts stocks in a short session — Trump will sign the chip bill, Beijing threatens to respond",
+   "ton": "risk-on",
+   "kernsatz": "**Trade truce** lifts stocks, **USD** and **JPY** lower · Trump will **sign the chip bill** · **Ueda** adds AI to the rate-hike factors, no date",
+   "pdf": {
+    "seiten": 10,
+    "kb": 447
+   }
+  },
+  {
    "id": "2026-12-23-daily",
    "typ": "daily",
    "datum": "2026-12-23",
@@ -296,5 +310,5 @@
    }
   }
  ],
- "stand": "2026-12-23T22:28:07.581Z"
+ "stand": "2026-12-24T22:15:19.918Z"
 }

@@ -1433,5 +1433,93 @@
     "src": "ad-hoc-news, Dec 23"
    }
   ]
+ },
+ {
+  "d": "2026-12-24",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar and yen lower",
+    "t": "US-China trade truce extended → less haven demand",
+    "src": "Reuters, Dec 24",
+    "p": [
+     "January Fed hike still 85% priced"
+    ]
+   },
+   {
+    "k": "risk",
+    "n": "Trade truce lifts stocks",
+    "t": "Truce runs to 10 July 2027, S&P 500 at its highest close since 13 Nov",
+    "src": "Reuters, Dec 24",
+    "p": [
+     "Short session, Xetra closed"
+    ]
+   },
+   {
+    "k": "yld",
+    "n": "Yields little changed",
+    "t": "Quiet holiday trade, early bond close",
+    "src": "CNBC, Dec 24",
+    "ohne": [
+     "DEYIELD"
+    ]
+   },
+   {
+    "k": "met",
+    "n": "Metals higher",
+    "t": "Weaker dollar, platinum strongest",
+    "src": "USAGOLD, Dec 24"
+   },
+   {
+    "k": "en",
+    "n": "Gas lower, oil steady",
+    "t": "Warmer forecasts weigh on gas; no new US strikes on Iran",
+    "src": "FXEmpire / EnergyNow, Dec 24"
+   },
+   {
+    "k": "cry",
+    "n": "Bitcoin near $50,000",
+    "t": "ETF inflows return before the $9bn options expiry",
+    "src": "FinanceFeeds / Grafa, Dec 24"
+   }
+  ],
+  "s": [
+   {
+    "a": "NVDA",
+    "b": "neu",
+    "t": "Trump: will sign the chip export bill",
+    "src": "CBS News / Axios, Dec 24",
+    "p": [
+     "Reported just before the early close"
+    ]
+   },
+   {
+    "a": "JPY",
+    "b": "neu",
+    "t": "Ueda: AI among key factors for pace of hikes, no date",
+    "src": "Reuters, Dec 24"
+   },
+   {
+    "a": "EUR",
+    "b": "bear",
+    "t": "Stournaras: pause at next meeting very likely",
+    "src": "Reuters, Dec 24",
+    "p": [
+     "EUR still rose vs basket"
+    ]
+   },
+   {
+    "a": "NIKKEI",
+    "b": "bull",
+    "t": "Truce and US chip rebound end two-day loss",
+    "src": "ad-hoc-news, Dec 24"
+   },
+   {
+    "a": "NATGAS",
+    "b": "bear",
+    "t": "Lowest since 1 December on warm forecasts",
+    "src": "FXEmpire / Yahoo Finance, Dec 24"
+   }
+  ]
  }
 ]

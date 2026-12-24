@@ -680,10 +680,25 @@
    "t": "Part of Tuesday's short squeeze given back",
    "p": [
     "Spot ETF outflows on Tuesday",
-    "BTC -2.3% · SOL -2.6%",
+    "SOL -2.0% · BTC -2.0%",
     "Same driver: BTC ▼ · SOL ▼"
    ],
    "src": "The Crypto Desk, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_cry5_SOL",
+   "a": "SOL",
+   "b": "bull",
+   "grp": "dt_2026-12-24_cry5",
+   "g": "Bitcoin near $50,000",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "ETF inflows return before the $9bn options expiry",
+   "p": [
+    "BTC +3.0% · SOL +1.7%",
+    "Same driver: BTC ▲ · SOL ▲"
+   ],
+   "src": "FinanceFeeds / Grafa, Dec 24"
   }
  ]
 }

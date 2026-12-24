@@ -1,41 +1,41 @@
 {
-  "stand": "2026-12-23",
+  "stand": "2026-12-24",
   "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
   "markt": [
     {
       "b": "bull",
-      "t": "**USD** leads the currency ranking, with **JPY** close behind — core inflation stays firm and claims are low",
+      "t": "**USD** still leads the currency ranking although it fell today — the move came from risk appetite, not from new data",
       "q": [
         "Bias scores",
-        "Daily report Dec 23"
+        "Daily report Dec 24"
       ]
     },
     {
       "b": "bear",
-      "t": "**GBP** stays at the bottom and closed at a new low against the dollar — all three pillars are weak",
+      "t": "**JPY** ranks second by score, yet it was the weakest major after Ueda named no date for the next hike — price and score disagree",
       "q": [
         "Bias scores",
-        "Daily report Dec 23"
-      ]
-    },
-    {
-      "b": "neu",
-      "t": "**US stocks and indices** rose, yet their bias scores slipped from bullish to neutral — price and score disagree",
-      "q": [
-        "Bias scores",
-        "Daily report Dec 23"
-      ]
-    },
-    {
-      "b": "neu",
-      "t": "**Chips** drove the indices again, this time higher — the move depends on one open decision about the export bill",
-      "q": [
-        "Daily report Dec 23"
+        "Daily report Dec 24"
       ]
     },
     {
       "b": "bear",
-      "t": "**US durable goods excluding transport** joins consumer confidence among the largest data misses of the past week",
+      "t": "**GBP** recovered a little but stays at the bottom of the ranking — all three pillars are weak",
+      "q": [
+        "Bias scores",
+        "Daily report Dec 24"
+      ]
+    },
+    {
+      "b": "neu",
+      "t": "**Stocks** rose on the longer US-China truce while chips lagged — the signed export bill and Beijing's answer are still ahead",
+      "q": [
+        "Daily report Dec 24"
+      ]
+    },
+    {
+      "b": "bear",
+      "t": "**US activity data** holds the largest misses of the past week: current account, building permits, consumer confidence and durable goods excluding transport",
       "q": [
         "Data surprises"
       ]
@@ -58,7 +58,7 @@
       "eco": "GDP revised down, PMIs and confidence weak; yearly retail sales the only bright spot"
     },
     "JPY": {
-      "infl": "CPI, PPI and services inflation firm, yields supportive — in line with the December BoJ hike",
+      "infl": "CPI and PPI firm, services inflation slower but still elevated, yields supportive — in line with the December BoJ hike",
       "lab": "Employment up, but wages and job openings soft",
       "eco": "GDP, PMIs and terms of trade positive; consumer confidence weak"
     },

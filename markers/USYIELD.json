@@ -659,10 +659,25 @@
    "st": "detail",
    "t": "Core PCE in line, outlook for Fed hikes confirmed",
    "p": [
-    "10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD -0.08% · AUD -0.08% · NZD -0.11% · CAD -0.35%",
+    "10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%",
     "Same driver: USYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "Bloomberg, Dec 23"
+  },
+  {
+   "id": "dt_2026-12-24_yld2_USYIELD",
+   "a": "USYIELD",
+   "b": "neu",
+   "grp": "dt_2026-12-24_yld2",
+   "g": "Yields little changed",
+   "d": "2026-12-24",
+   "st": "detail",
+   "t": "Quiet holiday trade, early bond close",
+   "p": [
+    "10Y: JPY +0.11% · USD -0.04% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.72%",
+    "Same driver: USYIELD ■ · GBYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "CNBC, Dec 24"
   }
  ]
 }
