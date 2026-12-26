@@ -16,6 +16,20 @@
    }
   },
   {
+   "id": "2026-12-26-outlook",
+   "typ": "outlook",
+   "datum": "2026-12-26",
+   "von": "2026-12-27",
+   "bis": "2027-01-01",
+   "titel": "Year-end week: Fed minutes test the 2027 hike path, Canada's auto tariff deadline falls on New Year's Day",
+   "ton": "mixed",
+   "kernsatz": "**Fed minutes** (Wed) are the main event · **January hike ~85%** priced · **CAD** faces the 1 January tariff deadline · thin liquidity all week",
+   "pdf": {
+    "seiten": 11,
+    "kb": 473
+   }
+  },
+  {
    "id": "2026-12-24-daily",
    "typ": "daily",
    "datum": "2026-12-24",
@@ -324,5 +338,5 @@
    }
   }
  ],
- "stand": "2026-12-26T08:23:41.842Z"
+ "stand": "2026-12-26T10:45:09.935Z"
 }

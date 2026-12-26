@@ -1,0 +1,1099 @@
+{
+ "id": "2026-12-26-outlook",
+ "typ": "outlook",
+ "datum": "2026-12-26",
+ "von": "2026-12-27",
+ "bis": "2027-01-01",
+ "basis": {
+  "von": "2026-12-18",
+  "bis": "2026-12-25"
+ },
+ "stand": "2026-12-26T10:45Z",
+ "titel": "Year-end week: Fed minutes test the 2027 hike path, Canada's auto tariff deadline falls on New Year's Day",
+ "ton": "mixed",
+ "kernsatz": "**Fed minutes** (Wed) are the main event · **January hike ~85%** priced · **CAD** faces the 1 January tariff deadline · thin liquidity all week",
+ "punkte": [
+  "**Fed minutes Wed 30 Dec, 19:00 GMT**: January is priced at **~85%**, so only the **2027 path** is open — two or three hikes",
+  "**CAD**: US threat of **50%** on Canadian vehicles, parts and steel from **1 January** — no deal and no delay confirmed",
+  "**BoJ Summary of Opinions** (Sun 27 Dec, 23:50 GMT) opens the week — a January hike is only **~10%** priced",
+  "**US 2y, 5y and 7y auctions** (Mon–Tue) with the 10-year above 5% {y:USD|10Y|2026-12-24}",
+  "**Chip bill**: Trump says he will sign, Beijing warns of retaliation — **Monday** is the first full session to trade the news",
+  "**China PMI** (Thu, 01:30 GMT) is the only top-tier data release for **AUD** and metals"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "GOLD",
+  "OIL",
+  "BTC",
+  "NIKKEI"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "Minutes of the 8–9 Dec meeting **Wed 30 Dec, 19:00 GMT** · target range **4.00–4.25%** · next decision **27 Jan**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike: **~85%** (XTB, 24 Dec; Reuters gave the same figure on Thursday)",
+    "2027: **two** 25 bp hikes priced, with a chance of a third (Reuters, 24 Dec)"
+   ],
+   "gesagt": [
+    "Dots (9 Dec): median 2027 at **4.6%** — 9 of 18 see two hikes, 8 see three",
+    "Reuters: the dot plot may be **amended or dropped** under Warsh in 2027"
+   ],
+   "markt": [
+    "2y {y:USD|2Y|2026-12-24} · 10y {y:USD|10Y|2026-12-24}",
+    "USD on Thursday {mv:USD|2026-12-24} — lower although yields held"
+   ],
+   "folge": [
+    "Support for **three** hikes or worry about core inflation → 2y higher, USD supported",
+    "Weight on growth or a wish to pause after January → the 2027 path is priced down, **USD lower**",
+    "The meeting was before Core PCE → the minutes are **older** than the inflation data"
+   ],
+   "q": [
+    {
+     "t": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
+     "s": "Reuters via Kitco",
+     "u": "http://www.kitco.com/news/off-the-wire/2026-12-24/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Three Markets to Watch Next Week (24.12.2026)",
+     "s": "XTB",
+     "u": "https://xtb.com/int/market-analysis/news-and-research/three-markets-to-watch-next-week-24-12-2026",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Fate of Fed's rate-projection chart uncertain as Warsh retools public communications",
+     "s": "Reuters via Kitco",
+     "u": "https://www.kitco.com/news/off-the-wire/2026-12-21/fate-feds-rate-projection-chart-uncertain-warsh-retools-public",
+     "d": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "entscheid": "Summary of Opinions of the 17–18 Dec meeting **Sun 27 Dec, 23:50 GMT** · policy rate **1.5%** · next decision **22 Jan**",
+   "lesart": "neutral",
+   "erwartet": [
+    "January hike: **10%** (OIS, RateProbability, 23 Dec)",
+    "Next step to **1.75%** by the end of March (Reuters poll of economists)"
+   ],
+   "gesagt": [
+    "Ueda (24 Dec): AI is among the important factors for timing and pace — **no date**",
+    "Decision on 18 Dec by **7–2**"
+   ],
+   "markt": [
+    "JPY after Ueda {mv:JPY|2026-12-24}",
+    "2y {y:JPY|2Y|2026-12-24} · 10y {y:JPY|10Y|2026-12-24}"
+   ],
+   "folge": [
+    "Several members for a **faster pace** → March gains weight, JPY supported",
+    "Focus on AI risks and patience → USD/JPY tests its December high"
+   ],
+   "q": [
+    {
+     "t": "Release Schedule",
+     "s": "Bank of Japan",
+     "u": "https://www.boj.or.jp/en/about/calendar/index.htm",
+     "d": "2026-12-25"
+    },
+    {
+     "t": "BOJ Rate Odds: Meeting Probabilities (Overnight Call Rate)",
+     "s": "RateProbability (OIS)",
+     "u": "https://rateprobability.com/boj",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "BOJ chief highlights AI as key factor affecting rate-hike pace, timing",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/boj-chief-highlights-ai-as-key-factor-affecting-ratehike-pace-timing-5103653",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "USD/JPY Forecast: Dollar Capped at ¥161.98 After Tokyo CPI",
+     "s": "FX Leaders",
+     "u": "https://www.fxleaders.com/news/2026/12/25/usd-jpy-forecast-dollar-capped-at-161-98-as-record-budget-offsets-tokyo-cpi/",
+     "d": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "bank": "ECB",
+   "ccy": "EUR",
+   "entscheid": "No meeting · deposit rate **2.75%** · next decision **4 Feb**",
+   "lesart": "neutral",
+   "erwartet": [
+    "February hike: **14%** (OIS, RateProbability, 22 Dec)",
+    "Hike by March: **60%** (Reuters, 23 Dec)",
+    "*Other trackers show much higher February odds — sources conflict*"
+   ],
+   "gesagt": [
+    "Stournaras (24 Dec): a pause at the next meeting is **very likely**"
+   ],
+   "markt": [
+    "EUR on Thursday {mv:EUR|2026-12-24}"
+   ],
+   "folge": [
+    "Spanish and Italian CPI (Wed) feed the **March** debate",
+    "Euro-area flash CPI follows only on **6 January** → limited reaction this week"
+   ],
+   "q": [
+    {
+     "t": "ECB Rate Odds: Governing Council Meeting Probabilities (Deposit Rate)",
+     "s": "RateProbability (OIS)",
+     "u": "https://rateprobability.com/ecb",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "ECB likely to pause rate hikes at next meeting, Stournaras says",
+     "s": "Reuters via Yahoo Finance",
+     "u": "https://finance.yahoo.com/economy/policy/articles/ecb-likely-pause-rate-hikes-091635604.html",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Euro zone yields rise as European equities weather AI doubts, oil price falls",
+     "s": "Reuters via The Standard",
+     "u": "https://www.thestandard.com.hk/finance/article/352192/Euro-zone-yields-rise-as-European-equities-weather-AI-doubts-oil-price-falls",
+     "d": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "bank": "BoE",
+   "ccy": "GBP",
+   "entscheid": "No meeting · Bank Rate **4%** · next decision **4 Feb**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "February hike: **63%** (SONIA swaps, BlueGamma, 21 Dec)",
+    "Before: **61%** (LSEG, 18 Dec) → little changed"
+   ],
+   "gesagt": [
+    "17 Dec: hold by **5–4**, a hike in February remains possible"
+   ],
+   "markt": [
+    "2y {y:GBP|2Y|2026-12-24} · GBP on Thursday {mv:GBP|2026-12-24}"
+   ],
+   "folge": [
+    "No top-tier UK data this week → GBP follows **USD and risk appetite**"
+   ],
+   "q": [
+    {
+     "t": "Bank of England Interest Rate Forecast: Next Meeting Probabilities",
+     "s": "BlueGamma (SONIA OIS)",
+     "u": "https://www.bluegamma.io/central-banks/central-bank-interest-rate-forecasts/the-bank-of-england-interest-rate-forecast",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Wall Street brokerages shift BoE rate hike bets to February",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/wall-street-brokerages-shift-boe-rate-hike-bets-to-february-5094938",
+     "d": "2026-12-18"
+    },
+    "Bank of England could still raise rates in February, Goldman Sachs Asset Management says"
+   ]
+  },
+  {
+   "bank": "BoC",
+   "ccy": "CAD",
+   "entscheid": "No meeting · policy rate **2.75%** · next decision **27 Jan**",
+   "lesart": "dovish",
+   "erwartet": [
+    "January hike: **16.3%** (swaps, Bloomberg data via CBC, 24 Dec)",
+    "January hold: **81%** (OIS, BlueGamma, 18 Dec)"
+   ],
+   "gesagt": [
+    "Deliberations: **\"clear consensus\"** for the December hike, waiting until January was debated"
+   ],
+   "markt": [
+    "2y {y:CAD|2Y|2026-12-24}"
+   ],
+   "folge": [
+    "A tariff in force is a **growth shock** → the remaining January pricing falls, CAD lower"
+   ],
+   "q": [
+    {
+     "t": "Bank of Canada debated waiting until January to raise rates",
+     "s": "Canadian Mortgage Trends",
+     "u": "https://www.canadianmortgagetrends.com/2026/12/bank-of-canada-debated-waiting-until-january-to-raise-rates/",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Bank of Canada Interest Rate Forecast: Next Meeting Probabilities",
+     "s": "BlueGamma (OIS)",
+     "u": "https://www.bluegamma.io/central-banks/central-bank-interest-rate-forecasts/the-bank-of-canada-interest-rate-forecast",
+     "d": "2026-12-18"
+    },
+    "Economy rebounds in October but Q4 is tracking below Bank of Canada",
+    {
+     "t": "U.S.-Canada talks stall as 50% auto tariff deadline nears",
+     "s": "Quartz",
+     "u": "https://qz.com/us-canada-auto-tariff-talks-stall-deadline-122126",
+     "d": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "bank": "RBA",
+   "ccy": "AUD",
+   "entscheid": "No meeting · cash rate **4.85%** · next decision **9 Feb**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "February cut: **9%** (ASX RBA Rate Tracker, 24 Dec) — a hold is priced"
+   ],
+   "gesagt": [
+    "Minutes (22 Dec): scenarios for **both** higher and lower rates in 2027"
+   ],
+   "markt": [
+    "2y {y:AUD|2Y|2026-12-24}"
+   ],
+   "folge": [
+    "Rate support is stable → **China PMI** and risk appetite move AUD this week"
+   ],
+   "q": [
+    {
+     "t": "RBA Rate Tracker",
+     "s": "ASX",
+     "u": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+     "s": "investingLive",
+     "u": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+     "d": "2026-12-22"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Fed minutes: January is priced, the 2027 path is not",
+   "b": "neutral",
+   "p": [
+    "At **~85%** a January hike can add little for USD — the reaction runs through the **2-year yield**",
+    "Votes and dots are known: **9** see two hikes, **8** three → the text shows how firm the larger group is",
+    "*Counter-check:* last week yields rose and USD still fell → a hawkish text is **not enough**, USD must react",
+    "Bond trading closes early on **31 Dec** (14:00 New York) → little time to correct a wrong first move"
+   ],
+   "q": [
+    {
+     "t": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
+     "s": "Reuters via Kitco",
+     "u": "http://www.kitco.com/news/off-the-wire/2026-12-24/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Three Markets to Watch Next Week (24.12.2026)",
+     "s": "XTB",
+     "u": "https://xtb.com/int/market-analysis/news-and-research/three-markets-to-watch-next-week-24-12-2026",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+     "s": "Markets Unpacked (accessed 26 Dec)",
+     "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+     "d": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "titel": "CAD: a binary date on a market holiday",
+   "b": "bear",
+   "p": [
+    "Deadline **1 January**, markets reopen on **4 January** → risk of a price gap, a stop may not hold",
+    "CAD ended the week near its strongest level in ten sessions → **no visible tariff discount** in the price",
+    "Speculators net short 138.7k contracts (CFTC) → a delay would trigger **short covering**",
+    "US ambassador: a delay is possible if talks progress · Greer: sides still apart on autos and steel"
+   ],
+   "q": [
+    {
+     "t": "U.S.-Canada talks stall as 50% auto tariff deadline nears",
+     "s": "Quartz",
+     "u": "https://qz.com/us-canada-auto-tariff-talks-stall-deadline-122126",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Autos in the Dark on Potential 50% Tariffs on Canada, Hoping for Delay",
+     "s": "CPA Practice Advisor",
+     "u": "https://www.cpapracticeadvisor.com/2026/12/22/autos-in-the-dark-on-potential-50-tariffs-on-canada-hoping-for-delay/196601/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Canadian Dollar faces a January 1 US tariff threat of 50% on vehicles and parts",
+     "s": "FXStreet",
+     "u": "https://fxstreet.com/analysis/canadian-dollar-faces-a-january-1-us-tariff-threat-of-50-on-vehicles-and-parts-202612231705",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Commitments of Traders",
+     "s": "CFTC",
+     "u": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+     "d": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "titel": "Two scenarios — do not hold both sides",
+   "b": "neutral",
+   "p": [
+    "**Risk-on, USD lower:** AUD/USD and S&P 500 long fit together",
+    "**Hawkish minutes, USD higher:** USD/JPY long and gold short fit together",
+    "USD/CAD long depends on the **tariff**, not on the Fed",
+    "All five at once = USD positions that cancel each other out"
+   ],
+   "q": [
+    {
+     "t": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+     "s": "Reuters via Kitco",
+     "u": "http://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Canadian Dollar faces a January 1 US tariff threat of 50% on vehicles and parts",
+     "s": "FXStreet",
+     "u": "https://fxstreet.com/analysis/canadian-dollar-faces-a-january-1-us-tariff-threat-of-50-on-vehicles-and-parts-202612231705",
+     "d": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titel": "Last week's setups: one of four triggered",
+   "b": "neutral",
+   "p": [
+    "**Gold short**: triggered on **21 Dec** (close below the 10-day low); still below the trigger on 24 Dec, but recovering",
+    "**EUR/USD short**, **EUR/GBP short**, **USD/JPY long**: no close beyond the trigger",
+    "EUR/USD and EUR/GBP are **dropped**: EUR/USD rose on the week, EUR/GBP stayed inside its range"
+   ],
+   "q": [
+    {
+     "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading",
+     "s": "Kitco",
+     "u": "https://kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Gold price falls as US rate-hike bets persist despite soft inflation data",
+     "s": "Reuters via Mining.com",
+     "u": "https://www.mining.com/web/gold-price-falls-as-us-rate-hike-bets-persist-despite-soft-inflation-data/",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+     "d": "2026-12-24"
+    }
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "AUD/USD",
+   "richtung": "long",
+   "titel": "Truce and RBA hold — continuation above the 10-day high",
+   "these": [
+    "Close {last} = **10-day high**; AUD strongest major last week",
+    "Speculators net short 99.5k contracts, net short up by 11.1k on the week → room for short covering"
+   ],
+   "trigger": [
+    "Daily close **above {h10}**"
+   ],
+   "bestaetigung": [
+    "NBS manufacturing PMI at or above forecast (Thu)",
+    "S&P 500 higher on the day"
+   ],
+   "ungueltig": [
+    "Two daily closes **back below {h10}** after the trigger",
+    "Daily close **below {l10}**",
+    "Beijing announces **concrete countermeasures** to the chip bill"
+   ],
+   "fortsetzung": [
+    "Daily close above {h20} (20-day high)",
+    "Holds above the trigger after the Fed minutes"
+   ],
+   "termine": [
+    "USD Fed minutes — Wed 30 Dec 19:00 GMT",
+    "CNY NBS PMI — Thu 31 Dec 01:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+     "s": "investingLive",
+     "u": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
+     "s": "Euronews",
+     "u": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Trump to Sign China Chip Curbs; Beijing Warns of Strong Retaliation",
+     "s": "Seoul Economic Daily",
+     "u": "https://en.sedaily.com/world/2026/12/25/trump-to-sign-china-chip-curbs-beijing-warns-of-strong",
+     "d": "2026-12-25"
+    },
+    {
+     "t": "Commitments of Traders",
+     "s": "CFTC",
+     "u": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+     "d": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "paar": "USD/JPY",
+   "richtung": "long",
+   "titel": "Carry into year-end — intervention is the hard stop",
+   "these": [
+    "Close {last}, 20-day high {h20}",
+    "BoJ January hike only **~10%** priced, Fed January **~85%**"
+   ],
+   "trigger": [
+    "Daily close **above {h20}**"
+   ],
+   "bestaetigung": [
+    "Summary of Opinions without a push for a faster pace (Sun night)",
+    "US 2y higher after the Fed minutes"
+   ],
+   "ungueltig": [
+    "**Intervention** or rate-check headlines",
+    "Daily close **below {l10}**"
+   ],
+   "fortsetzung": [
+    "Next close also above the trigger",
+    "No verbal escalation from Tokyo"
+   ],
+   "termine": [
+    "JPY Summary of Opinions — Sun 27 Dec 23:50 GMT",
+    "USD Fed minutes — Wed 30 Dec 19:00 GMT",
+    "Tokyo stocks closed from 31 Dec"
+   ],
+   "q": [
+    {
+     "t": "BOJ Rate Odds: Meeting Probabilities (Overnight Call Rate)",
+     "s": "RateProbability (OIS)",
+     "u": "https://rateprobability.com/boj",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Release Schedule",
+     "s": "Bank of Japan",
+     "u": "https://www.boj.or.jp/en/about/calendar/index.htm",
+     "d": "2026-12-25"
+    },
+    {
+     "t": "Japan's yen sits near 162 as holiday trading raises intervention risk",
+     "s": "Startup Fortune (accessed 26 Dec)",
+     "u": "https://startupfortune.com/japans-yen-sits-near-162-as-holiday-trading-raises-intervention-risk/",
+     "d": "2026-12-26"
+    },
+    {
+     "t": "Three Markets to Watch Next Week (24.12.2026)",
+     "s": "XTB",
+     "u": "https://xtb.com/int/market-analysis/news-and-research/three-markets-to-watch-next-week-24-12-2026",
+     "d": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "paar": "USD/CAD",
+   "richtung": "long",
+   "titel": "Only if the auto tariff takes effect",
+   "these": [
+    "Close {last} = **10-day low** → little tariff risk priced",
+    "BoC January hike **16%** priced, a tariff would remove it"
+   ],
+   "trigger": [
+    "Tariff on Canadian vehicles **confirmed in force**",
+    "and daily close **above {h10}**"
+   ],
+   "bestaetigung": [
+    "Canada 2y lower against the US 2y",
+    "CAD weakest major on the day"
+   ],
+   "ungueltig": [
+    "**Delay or deal** announced → no trade",
+    "Daily close **below {l10}** after the trigger"
+   ],
+   "fortsetzung": [
+    "Ottawa announces **countermeasures**",
+    "Next close also above the trigger"
+   ],
+   "termine": [
+    "Tariff deadline — Fri 1 Jan (markets closed)",
+    "First full session — Mon 4 Jan"
+   ],
+   "q": [
+    {
+     "t": "U.S.-Canada talks stall as 50% auto tariff deadline nears",
+     "s": "Quartz",
+     "u": "https://qz.com/us-canada-auto-tariff-talks-stall-deadline-122126",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Autos in the Dark on Potential 50% Tariffs on Canada, Hoping for Delay",
+     "s": "CPA Practice Advisor",
+     "u": "https://www.cpapracticeadvisor.com/2026/12/22/autos-in-the-dark-on-potential-50-tariffs-on-canada-hoping-for-delay/196601/",
+     "d": "2026-12-22"
+    },
+    {
+     "t": "Canadian Dollar faces a January 1 US tariff threat of 50% on vehicles and parts",
+     "s": "FXStreet",
+     "u": "https://fxstreet.com/analysis/canadian-dollar-faces-a-january-1-us-tariff-threat-of-50-on-vehicles-and-parts-202612231705",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Bank of Canada debated waiting until January to raise rates",
+     "s": "Canadian Mortgage Trends",
+     "u": "https://www.canadianmortgagetrends.com/2026/12/bank-of-canada-debated-waiting-until-january-to-raise-rates/",
+     "d": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Rate pressure continues — needs hawkish minutes",
+   "these": [
+    "Close {last} · 10-day range {l10} – {h10}",
+    "Third weekly loss, January hike priced, 10-year above 5%"
+   ],
+   "trigger": [
+    "Daily close **below {l10}**"
+   ],
+   "bestaetigung": [
+    "US 2y and USD **both** higher after the Fed minutes"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}**",
+    "Gulf escalation that brings haven demand"
+   ],
+   "fortsetzung": [
+    "Daily close below {l60} (60-day low)"
+   ],
+   "termine": [
+    "USD 2y/5y auctions — Mon 28 Dec 18:00 GMT",
+    "USD Fed minutes — Wed 30 Dec 19:00 GMT"
+   ],
+   "q": [
+    {
+     "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading",
+     "s": "Kitco",
+     "u": "https://kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Gold price falls as US rate-hike bets persist despite soft inflation data",
+     "s": "Reuters via Mining.com",
+     "u": "https://www.mining.com/web/gold-price-falls-as-us-rate-hike-bets-persist-despite-soft-inflation-data/",
+     "d": "2026-12-23"
+    },
+    {
+     "t": "Treasury yields are little changed as investors weigh the level of inflation and the state of the economy",
+     "s": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+     "d": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "paar": "SP500",
+   "richtung": "long",
+   "titel": "Breakout to a six-week high — must hold with more volume",
+   "these": [
+    "Close {last} = **20-day high**, 60-day high {h60}",
+    "Broad gains on Thursday, but on **low volume**"
+   ],
+   "trigger": [
+    "Daily close **above {h20}**"
+   ],
+   "bestaetigung": [
+    "Chips do not lead losses on Monday",
+    "10-year yield not rising further after the auctions"
+   ],
+   "ungueltig": [
+    "Daily close **back below {h20}** after the trigger = failed breakout",
+    "Concrete Chinese countermeasures against US chip firms"
+   ],
+   "fortsetzung": [
+    "More advancing than declining stocks",
+    "Holds above the trigger after the Fed minutes"
+   ],
+   "termine": [
+    "USD Fed minutes — Wed 30 Dec 19:00 GMT",
+    "US stocks: full session Thu 31 Dec, closed Fri 1 Jan"
+   ],
+   "q": [
+    {
+     "t": "S&P 500 hits highest close since Nov. 13 as Dow gains 0.9% on Christmas Eve",
+     "s": "MLQ",
+     "u": "https://mlq.ai/news/sp-500-hits-highest-close-since-nov-13-as-dow-gains-09-on-christmas-eve/",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+     "s": "Reuters via Kitco",
+     "u": "http://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Trump says he will sign export controls bill into law",
+     "s": "CBS News",
+     "u": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/",
+     "d": "2026-12-24"
+    },
+    {
+     "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+     "s": "Markets Unpacked (accessed 26 Dec)",
+     "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+     "d": "2026-12-26"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Into the week: AUD strongest, USD and JPY weakest — Fed minutes and the tariff date decide",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "neutral",
+     "t": "Lower last week with yields up — minutes are the test",
+     "p": [
+      "January largely priced → the 2027 path matters",
+      "Goods trade, Chicago PMI and claims are second-tier"
+     ],
+     "q": [
+      {
+       "t": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
+       "s": "Reuters via Kitco",
+       "u": "http://www.kitco.com/news/off-the-wire/2026-12-24/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+       "s": "Reuters via Investing.com",
+       "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+       "d": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Strongest major — China PMI on Thursday",
+     "p": [
+      "NBS manufacturing PMI: F 49.5 · P 49.4",
+      "Main risk: Chinese retaliation over the chip bill"
+     ],
+     "q": [
+      {
+       "t": "RBA minutes keep hikes and cuts in play for 2027, cooling hopes of early easing",
+       "s": "investingLive",
+       "u": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/",
+       "d": "2026-12-22"
+      },
+      {
+       "t": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
+       "s": "Euronews",
+       "u": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "Trump to Sign China Chip Curbs; Beijing Warns of Strong Retaliation",
+       "s": "Seoul Economic Daily",
+       "u": "https://en.sedaily.com/world/2026/12/25/trump-to-sign-china-chip-curbs-beijing-warns-of-strong",
+       "d": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "bear",
+     "t": "Auto tariff deadline on 1 January",
+     "p": [
+      "In line with the basket last week → deadline not priced",
+      "Delay = relief, tariff in force = price gap on 4 January"
+     ],
+     "q": [
+      {
+       "t": "U.S.-Canada talks stall as 50% auto tariff deadline nears",
+       "s": "Quartz",
+       "u": "https://qz.com/us-canada-auto-tariff-talks-stall-deadline-122126",
+       "d": "2026-12-21"
+      },
+      {
+       "t": "Canadian Dollar faces a January 1 US tariff threat of 50% on vehicles and parts",
+       "s": "FXStreet",
+       "u": "https://fxstreet.com/analysis/canadian-dollar-faces-a-january-1-us-tariff-threat-of-50-on-vehicles-and-parts-202612231705",
+       "d": "2026-12-23"
+      }
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Weakest major — Summary of Opinions, then thin trading",
+     "p": [
+      "Industrial production F 1.2% · P -1.6% · retail sales F 2.4% · P 3.7%",
+      "USD/JPY just below **162** → intervention risk"
+     ],
+     "q": [
+      {
+       "t": "Release Schedule",
+       "s": "Bank of Japan",
+       "u": "https://www.boj.or.jp/en/about/calendar/index.htm",
+       "d": "2026-12-25"
+      },
+      {
+       "t": "USD/JPY Forecast: Dollar Capped at ¥161.98 After Tokyo CPI",
+       "s": "FX Leaders",
+       "u": "https://www.fxleaders.com/news/2026/12/25/usd-jpy-forecast-dollar-capped-at-161-98-as-record-budget-offsets-tokyo-cpi/",
+       "d": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "neutral",
+     "t": "Spanish and Italian CPI on Wednesday",
+     "p": [
+      "Spain F 3.7% · P 4.1% · Italy F — · P 5.5%",
+      "A pause in February is the base case"
+     ],
+     "q": [
+      {
+       "t": "ECB likely to pause rate hikes at next meeting, Stournaras says",
+       "s": "Reuters via Yahoo Finance",
+       "u": "https://finance.yahoo.com/economy/policy/articles/ecb-likely-pause-rate-hikes-091635604.html",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "ECB Rate Odds: Governing Council Meeting Probabilities (Deposit Rate)",
+       "s": "RateProbability (OIS)",
+       "u": "https://rateprobability.com/ecb",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "No top-tier data, London closed on Monday",
+     "p": [
+      "February hike **63%** priced"
+     ],
+     "q": [
+      {
+       "t": "Bank of England Interest Rate Forecast: Next Meeting Probabilities",
+       "s": "BlueGamma (SONIA OIS)",
+       "u": "https://www.bluegamma.io/central-banks/central-bank-interest-rate-forecasts/the-bank-of-england-interest-rate-forecast",
+       "d": "2026-12-21"
+      },
+      {
+       "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+       "s": "Markets Unpacked (accessed 26 Dec)",
+       "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+       "d": "2026-12-26"
+      },
+      {
+       "t": "Sterling Rises as UK GDP and Borrowing Data Shape Markets",
+       "s": "Global Banking & Finance",
+       "u": "https://www.globalbankingandfinance.com/sterling-nudges-higher-traders-process-latest-uk-data/",
+       "d": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "a": "NZD",
+     "b": "neutral",
+     "t": "Rebound from a 17-year low, no scheduled catalyst",
+     "p": [
+      "Follows AUD and China PMI",
+      "*No market % for the RBNZ in February found*"
+     ],
+     "q": [
+      {
+       "t": "RBNZ's Breman says kiwi dollar's 17-year low complicates the inflation fight",
+       "s": "investingLive",
+       "u": "https://investinglive.com/central-banks/rbnz-s-breman-says-kiwi-dollar-s-17-year-low-complicates-the-inflation-fight/",
+       "d": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "KOF indicator on Wednesday",
+     "p": [
+      "KOF F 105.5 · P 106.1",
+      "SNB hike in March: **39%** (Polymarket, 24 Dec) — prediction market, no swap reading of this week found"
+     ],
+     "q": [
+      {
+       "t": "Swiss National Bank Decision in March? Trading Odds & Predictions",
+       "s": "Polymarket",
+       "u": "https://polymarket.com/event/swiss-national-bank-decision-in-march-2027",
+       "d": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Gold under rate pressure, oil between tanker attacks and stock builds",
+   "zeilen": [
+    {
+     "a": [
+      "GOLD",
+      "SILVER"
+     ],
+     "b": "bear",
+     "t": "Third weekly loss — Fed minutes the next driver",
+     "p": [
+      "Recovered part of the loss on Wednesday and Thursday"
+     ],
+     "q": [
+      {
+       "t": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading",
+       "s": "Kitco",
+       "u": "https://kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "Gold price falls as US rate-hike bets persist despite soft inflation data",
+       "s": "Reuters via Mining.com",
+       "u": "https://www.mining.com/web/gold-price-falls-as-us-rate-hike-bets-persist-despite-soft-inflation-data/",
+       "d": "2026-12-23"
+      }
+     ]
+    },
+    {
+     "a": "COPPER",
+     "b": "neutral",
+     "t": "China PMI on Thursday",
+     "p": [
+      "Beijing plans faster fiscal spending in 2027"
+     ],
+     "q": [
+      {
+       "t": "China signals bigger fiscal push for 2027 and gives a nod to a gradually stronger yuan",
+       "s": "ForexLive",
+       "d": "2026-12-20",
+       "u": "https://investinglive.com/news/china-signals-bigger-fiscal-push-for-2027-and-gives-a-nod-to-a-gradually-stronger-yuan/"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "neutral",
+     "t": "Flat last week although ship attacks continue",
+     "p": [
+      "Trump ruled out immediate military action against Iran",
+      "EIA crude stocks Wed 15:30 GMT (F — · P 0.828M)"
+     ],
+     "q": [
+      {
+       "t": "Oil settles flat for the week even as Iran escalates ship attacks",
+       "s": "The National",
+       "u": "https://thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks",
+       "d": "2026-12-25"
+      },
+      "Oil prices settle 3% lower after Trump rules out"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Chip bill and Fed minutes in a week of short sessions",
+   "zeilen": [
+    {
+     "a": [
+      "SP500",
+      "NAS"
+     ],
+     "b": "bull",
+     "t": "At a six-week high, on low volume",
+     "p": [
+      "Monday: first full session after Trump's promise to sign and Beijing's warning",
+      "New York trades a **full** session on 31 Dec, closed 1 Jan"
+     ],
+     "q": [
+      {
+       "t": "S&P 500 hits highest close since Nov. 13 as Dow gains 0.9% on Christmas Eve",
+       "s": "MLQ",
+       "u": "https://mlq.ai/news/sp-500-hits-highest-close-since-nov-13-as-dow-gains-09-on-christmas-eve/",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "Trump says he will sign export controls bill into law",
+       "s": "CBS News",
+       "u": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/",
+       "d": "2026-12-24"
+      },
+      {
+       "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+       "s": "Markets Unpacked (accessed 26 Dec)",
+       "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+       "d": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Five gains in a row up to 23 December",
+     "p": [
+      "Last session of the year: **Wed 30 Dec**, shortened"
+     ],
+     "q": [
+      {
+       "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+       "s": "Markets Unpacked (accessed 26 Dec)",
+       "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+       "d": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "neutral",
+     "t": "Chip shares sold on Friday",
+     "p": [
+      "Last session **Wed 30 Dec**, reopens 4 January"
+     ],
+     "q": [
+      {
+       "t": "Stock Market Holiday Hours for Christmas and New Year 2026: NYSE, Bonds, London, Frankfurt and Tokyo",
+       "s": "Markets Unpacked (accessed 26 Dec)",
+       "u": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html",
+       "d": "2026-12-26"
+      },
+      {
+       "t": "Trump to Sign China Chip Curbs; Beijing Warns of Strong Retaliation",
+       "s": "Seoul Economic Daily",
+       "u": "https://en.sedaily.com/world/2026/12/25/trump-to-sign-china-chip-curbs-beijing-warns-of-strong",
+       "d": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Trades through the holidays — first to react to weekend news",
+   "zeilen": [
+    {
+     "a": [
+      "BTC",
+      "ETH"
+     ],
+     "b": "neutral",
+     "t": "Strong week, just below $50,000 at Friday's close",
+     "p": [
+      "Year-end options expiry on **25 Dec** has passed",
+      "Fed path stays the headwind"
+     ],
+     "q": [
+      {
+       "t": "Bitcoin zooms above $50,000 in Christmas rally",
+       "s": "CoinDesk",
+       "u": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
+       "d": "2026-12-25"
+      },
+      {
+       "t": "Bitcoin Faces $9.6 Billion Options Expiry On Christmas",
+       "s": "Yahoo Finance (accessed 26 Dec)",
+       "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-9-6-billion-143300205.html",
+       "d": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [],
+ "weiter": [
+  {
+   "ccy": "JPY",
+   "t": "BoJ Summary of Opinions, retail sales, industrial production (Sun 27 Dec 23:50 GMT)",
+   "note": "Pace of hikes after the 7–2 vote"
+  },
+  {
+   "ccy": "USD",
+   "t": "Goods trade balance (Mon 28 Dec 13:30 GMT, F -148B · P -149.5B) · 2y and 5y auctions 18:00 GMT",
+   "note": "London closed"
+  },
+  {
+   "ccy": "USD",
+   "t": "7y auction (Tue 29 Dec 18:00 GMT)",
+   "note": "10-year yield above 5%"
+  },
+  {
+   "ccy": "EUR",
+   "t": "Spanish CPI 08:00 · Italian CPI 10:00 GMT (Wed 30 Dec)",
+   "note": "Euro-area flash on 6 January"
+  },
+  {
+   "ccy": "USD",
+   "t": "Chicago PMI (Wed 30 Dec 14:45 GMT, F 55.9 · P 57.4)",
+   "note": "Regional survey ahead of the ISM"
+  },
+  {
+   "ccy": "USD",
+   "t": "**Fed minutes (Wed 30 Dec 19:00 GMT)**",
+   "note": "Main event of the week"
+  },
+  {
+   "ccy": "CNY",
+   "t": "NBS PMI (Thu 31 Dec 01:30 GMT, F 49.5 · P 49.4)",
+   "note": "AUD, NZD, copper"
+  },
+  {
+   "ccy": "USD",
+   "t": "Jobless claims (Thu 31 Dec 13:30 GMT, F 190K · P 181K)",
+   "note": "Bonds close early, 14:00 New York"
+  },
+  {
+   "ccy": "CAD",
+   "t": "US auto tariff deadline (Fri 1 Jan)",
+   "note": "Markets closed, reopen Mon 4 Jan"
+  }
+ ],
+ "beobachten": [
+  "**US 2-year and USD after the minutes** — do they move together again, or does USD fall with yields up as last week?",
+  "**Canada** — delay, deal or tariff before New York closes on Thursday?",
+  "**Chip bill** — signature and Beijing's answer; Monday is the first real test for US chip shares",
+  "**USD/JPY at 162** — Tokyo's reaction once London and Tokyo are out"
+ ]
+}

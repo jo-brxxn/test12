@@ -139,11 +139,11 @@
       "punkte": [
         "`rate_probabilities.json`: **meetings empty** for USD, EUR, GBP, CAD, AUD, CHF (asOf 19 Dec)",
         "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
-        "No market % found for **ECB 4 Feb** and **BoJ 22 Jan**",
+        "26 Dec: OIS trackers now give **BoJ January 10%** and **ECB February 14%** — other ECB trackers show far higher odds, conflict open",
         "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
         "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**",
         "22–23 Dec: still empty · web gave FedWatch **83–85%**, BoC January **16%**, ECB March **60%** · ECB February: sources conflict",
-        "24–26 Dec: still empty (asOf 26 Dec) · web gave Fed January **85%**, ECB by March **60%** · no % for BoJ January"
+        "24–26 Dec: still empty · web gave Fed January **85%**, ECB by March **60%**"
       ]
     },
     {
@@ -209,7 +209,7 @@
         "22 Dec: **RBA minutes** only via search summaries → add `www.rba.gov.au` to the list",
         "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day",
         "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only",
-        "26 Dec: **7 of 7** source pages not reachable → weekly report again on search summaries and own price data"
+        "26 Dec: source pages not reachable again → weekly **and week-ahead report** on search summaries and own price data"
       ]
     },
     {
@@ -255,11 +255,13 @@
       "art": "data",
       "bereich": "Calendar",
       "prio": "mid",
-      "titel": "Calendar: Fed minutes missing, jobless claims listed twice",
+      "titel": "Calendar: Fed minutes and BoJ summary missing, jobless claims listed twice",
       "punkte": [
         "`ff_calendar.json` has **no entry** for the Fed minutes on 30 Dec 19:00 GMT (Reuters names the date)",
+        "**BoJ Summary of Opinions** on 27 Dec 23:50 GMT also missing (date from the BoJ release schedule)",
         "Jobless claims appear on **23 and 24 Dec** with the same values — one release, moved forward for the holiday",
-        "Canada GDP: *GDP m/m* without actual, *Monthly GDP MoM* has it → feed status shows a **false gap**"
+        "Canada GDP: *GDP m/m* without actual, *Monthly GDP MoM* has it → feed status shows a **false gap**",
+        "No entry for the **US auto tariff deadline** on Canada, 1 January — policy dates are not in the feed"
       ],
       "ziel": {
         "tab": "cal"
@@ -289,6 +291,20 @@
       "punkte": [
         "CAD, AUD and NZD have a 25 Dec close; **EUR, GBP, CHF, JPY** end on 24 Dec",
         "Weekly FX strength mixes both days — AUD **+0.52%** instead of **+0.42%**, top and bottom unchanged"
+      ]
+    },
+    {
+      "id": "ausblick-datum",
+      "datum": "2026-12-26",
+      "art": "weakness",
+      "bereich": "Reports",
+      "prio": "low",
+      "titel": "Week-ahead cover shows the start date one day late",
+      "punkte": [
+        "The app adds **one trading day** to the start date of every report — right for recaps, wrong for the week ahead",
+        "Last week's cover shows **22 Dec – 25 Dec** instead of 21 Dec – 25 Dec",
+        "This week: start set to the **Sunday open** (27 Dec) → cover shows 28 Dec correctly",
+        "Suggestion: skip the shift for week-ahead reports in `js/berichte.js` (one line), then reprint last week's PDF"
       ]
     }
   ]
