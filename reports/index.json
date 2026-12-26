@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-26-weekly",
+   "typ": "weekly",
+   "datum": "2026-12-26",
+   "von": "2026-12-18",
+   "bis": "2026-12-25",
+   "titel": "Trade truce and megacaps lift stocks, chips lag on export curbs — dollar ends an eight-week run",
+   "ton": "risk-on",
+   "kernsatz": "**Stocks** higher on megacaps and a trade truce · **chips** lower on export curbs · **USD and JPY** weakest as haven demand fades",
+   "pdf": {
+    "seiten": 10,
+    "kb": 484
+   }
+  },
+  {
    "id": "2026-12-24-daily",
    "typ": "daily",
    "datum": "2026-12-24",
@@ -310,5 +324,5 @@
    }
   }
  ],
- "stand": "2026-12-24T22:15:19.918Z"
+ "stand": "2026-12-26T08:23:41.842Z"
 }

@@ -44,7 +44,14 @@ fallB('cme','2026-11-25T23:30:00Z','2026-11-27');fallB('cme','2026-11-24T23:30:0
 {const n=S.zeileSetzen([['2026-11-20',56436.65,58551.56,58707.48,56436.65]],'jp','2026-11-23',['2026-11-23',56436.65,58551.56,58707.48,56436.65]);
  if(n.length!==1||n[0][0]!=='2026-11-20')F.push('A+: Feiertags-Kopie (NIKKEI 23.11.) als eigene Sitzung abgelegt');
  const o=S.zeileSetzen([['2026-11-10',86.39,86.43,86.93,83.88]],'cme','2026-11-11',['2026-11-11',86.35,86.43,86.45,86.22]);
- if(o.length!==2)F.push('A+: echte Folgesitzung mit zufaellig gleicher Eroeffnung (OIL 11.11.) verschluckt');}
+ if(o.length!==2)F.push('A+: echte Folgesitzung mit zufaellig gleicher Eroeffnung (OIL 11.11.) verschluckt');
+ // 2026-12-26: gespeicherte OHL sind auf 7 Stellen gerundet, der Scanner nicht (NAS 25.12.); SGX: vollstaendige Kopie (IRONORE 28.12.)
+ const r=S.zeileSetzen([['2026-12-24',28003.5117,27945.75,28118.45,27938.34]],'us','2026-12-25',['2026-12-25',28003.5117,27945.7534,28118.4467,27938.3441]);
+ if(r.length!==1||r[0][0]!=='2026-12-24')F.push('A+: Feiertags-Kopie mit ungerundeten Scanner-Werten (NAS 25.12.) als eigene Sitzung abgelegt');
+ const e=S.zeileSetzen([['2026-12-25',88.1,88.25,88.3,88.05]],'sg','2026-12-28',['2026-12-28',88.1,88.25,88.3,88.05]);
+ if(e.length!==1||e[0][0]!=='2026-12-25')F.push('A+: SGX-Kopie (IRONORE 28.12.) als eigene Sitzung abgelegt');
+ const g=S.zeileSetzen([['2026-12-23',88.4,88.25,88.5,88.05]],'sg','2026-12-24',['2026-12-24',88.3,88.25,88.35,88.2]);
+ if(g.length!==2)F.push('A+: echte SGX-Folgesitzung mit gleicher Eroeffnung verschluckt');}
 // B
 let wf=fs.readFileSync(R('.github/workflows/update-ff-calendar.yml'),'utf8');
 if(GP)wf=wf.replace(/require\("\.\/tools\/sitzung\.cjs"\)/g,'NIX');
@@ -76,7 +83,7 @@ if(pd)['USD','EUR','GBP','CHF','JPY','CAD','AUD','NZD'].forEach(id=>{
 let bd=null;
 if(GP){try{bd=JSON.parse(execSync('git show 0218a77:bond_data.json',{cwd:R('.'),maxBuffer:64e6}).toString());}catch(e){}}
 else bd=JSON.parse(fs.readFileSync(R('bond_data.json'),'utf8'));
-const FEIER={us:['2026-11-26'],jp:['2026-11-23','2026-11-03'],cme:['2026-11-26'],nz:['2026-10-26']};
+const FEIER={us:['2026-11-26','2026-12-25'],jp:['2026-11-23','2026-11-03'],cme:['2026-11-26','2026-12-25'],nz:['2026-10-26']};
 const pruefD=(name,series,markt)=>{
   const z=(series||[]).filter(r=>r.length>=5&&r[0]>='2026-09-14'&&+r[3]>+r[4]);
   const kopie=[];for(let i=1;i<z.length;i++)if([2,3,4].every(j=>Math.abs(+z[i][j]-+z[i-1][j])<1e-12))kopie.push(z[i][0]);

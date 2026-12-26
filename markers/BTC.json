@@ -623,6 +623,22 @@
    "src": "TradingView price data, Dec 16"
   },
   {
+   "id": "bf_m_2026-12-17_cry124_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "bf_m_2026-12-17_cry124",
+   "g": "Crypto rebound",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "Recovery from below $44,000, short squeeze on Dec 22",
+   "p": [
+    "SOL +10.8% · BTC +8.7%",
+    "Same driver: BTC ▲ · SOL ▲"
+   ],
+   "src": "CryptoRank Dec 18 / FX Leaders Dec 23",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_cry5_BTC",
    "a": "BTC",
    "b": "bull",
@@ -708,10 +724,25 @@
    "st": "detail",
    "t": "ETF inflows return before the $9bn options expiry",
    "p": [
-    "BTC +3.0% · SOL +1.7%",
+    "BTC +4.5% · SOL +3.4%",
     "Same driver: BTC ▲ · SOL ▲"
    ],
    "src": "FinanceFeeds / Grafa, Dec 24"
+  },
+  {
+   "id": "dt_2026-12-25_cry0_BTC",
+   "a": "BTC",
+   "b": "bull",
+   "grp": "dt_2026-12-25_cry0",
+   "g": "Bitcoin tests $50,000",
+   "d": "2026-12-25",
+   "st": "detail",
+   "t": "Christmas rally around the options expiry, $50,000 not held",
+   "p": [
+    "BTC +1.4% · SOL +0.2%",
+    "Same driver: BTC ▲ · SOL ■"
+   ],
+   "src": "CoinDesk, Dec 25"
   }
  ]
 }

@@ -20,6 +20,11 @@ Chronologisch, ältester Eintrag zuerst.
 
 ---
 
+## 2026-12-26 — Wochen-Recap-Lauf: Feiertags-Kopien in den Kursen, Sonntags-Kurs in der Tagesliste
+- **Feiertags-Kopie (`check/sitzungstag.js` D rot):** NAS + RUSSELL 25.12. = Balken vom 24.12., IRONORE 28.12. = Balken vom 25.12. Ursache: `price_data.json` rundet O/H/L auf 7 Stellen, `selberBalken()` verglich ungerundet (< 1e-12) → SP500 (2 Stellen) erkannt, NAS/RUSSELL nicht; SGX war ganz ausgenommen. Jetzt gleiches Runden, SGX: Kopie nur bei vier gleichen Werten (`balkenKopie`). Drei Zeilen entfernt, Fälle im Wächter (alte Fassung rot).
+- **Sonntags-Kurs, zweite Stelle:** `vortag()` in `tools/bericht.mjs` (Tagesliste im Wochenbericht) nahm noch den Sonntag: GOLD Mo 21.12. −1,96 % statt −1,05 %.
+- **DE-10y-Marker 21./23.12. ergänzt:** Feed-Schlüsse passen jetzt (+2,1 / +1,5 bp); 24.12. (−4,3 bp) bleibt weg.
+
 ## 2026-12-21 — Tagesbericht-Lauf: Sonntags-Kurs, Uhrzeit, Marker-Zahlenzeile
 - **Sonntags-Kurs als Vortag:** `price_data.json` hat für Metalle/Energie einen Balken vom Sonntag (GOLD 20.12. 3691,60). `{mv:}`, Setup-1D (`tools/bericht.mjs` `kursReihe`) und Marker (`tools/marker_detail.py` `r1`) rechneten Montag gegen Sonntag: GOLD −1,94 % statt −1,02 %. Jetzt nur Mo–Fr, Krypto weiter 7 Tage. Marker 07.12. dadurch korrigiert (GOLD −1,1 → −0,4 %). ⚠ Preiskarten der App nicht geprüft (offen in `feedback.json`).
 - **Uhrzeit mit Versatz:** `termin()` schnitt `-05:00` ab (EUR Consumer Confidence 10:00 statt 15:00 UTC) → jetzt UTC.

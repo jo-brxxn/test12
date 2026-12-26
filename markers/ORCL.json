@@ -659,6 +659,22 @@
    "src": "TradingView price data, Dec 16 (no single headline found)"
   },
   {
+   "id": "bf_m_2026-12-17_risk121_ORCL",
+   "a": "ORCL",
+   "b": "bull",
+   "grp": "bf_m_2026-12-17_risk121",
+   "g": "Rebound, then chips",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "AI rebound and megacaps lift stocks · China chip curbs hit chips on Dec 22",
+   "p": [
+    "ASTS +26.9% · LUNR +16.7% · PLTR +11.7% · CRWV +10.3% · PL +10.0% · NVDA +9.0% · AMZN +8.6% · GOOGL +8.6% · MSFT +8.3% · META +7.7% · TSLA +7.6% · AVGO +7.5% · INTC +5.8% · JPM +5.2% · NIKKEI +5.0% · ORCL +4.9% · SP500 +4.8% · NAS +4.7% · AMD +4.6% · AAPL +4.5% · RKLB +4.5% · DAX +4.4% · TSM +4.0% · BAC +3.8% · MS +3.6% · RUSSELL +2.7% · GS +2.3% · SPCX +2.1% · MU -3.5%",
+    "Same driver: SP500 ▲ · NAS ▲ · RUSSELL ▲ · DAX ▲ · NIKKEI ▲ · AAPL ▲ · MSFT ▲ · GOOGL ▲ · AMZN ▲ · NVDA ▲ · META ▲ · TSLA ▲ · AVGO ▲ · ORCL ▲ · AMD ▲ · INTC ▲ · PLTR ▲ · CRWV ▲ · MU ▼ · TSM ▲ · JPM ▲ · BAC ▲ · GS ▲ · MS ▲ · SPCX ▲ · RKLB ▲ · ASTS ▲ · LUNR ▲ · PL ▲"
+   ],
+   "src": "CNBC, Dec 21–22",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_risk0_ORCL",
    "a": "ORCL",
    "b": "bull",

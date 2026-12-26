@@ -1239,5 +1239,81 @@
    "Dec 14: through 0.65, 13-month low"
   ],
   "src": "FXStreet, Dec 14–16"
+ },
+ {
+  "k": "fx",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Havens fade",
+  "t": "Risk appetite returns → USD and JPY lower · BoE hold → GBP lower",
+  "src": "CNBC / Reuters, Dec 17–21",
+  "th": 0.3
+ },
+ {
+  "k": "risk",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Rebound, then chips",
+  "t": "AI rebound and megacaps lift stocks · China chip curbs hit chips on Dec 22",
+  "src": "CNBC, Dec 21–22",
+  "th": 1.0
+ },
+ {
+  "k": "met",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Gold lower on yields",
+  "t": "Rate-hike bets, US 10Y back above 5% → gold at a 3-week low",
+  "src": "CNBC, Dec 21–22",
+  "th": 1.0
+ },
+ {
+  "k": "en",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Tanker attacks",
+  "t": "Attacks in the Gulf and Red Sea lift oil · mild weather weighs on gas",
+  "src": "Rigzone / Business Recorder, Dec 21–22",
+  "th": 1.5,
+  "ids": [
+   "OIL",
+   "NATGAS"
+  ]
+ },
+ {
+  "k": "cry",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Crypto rebound",
+  "t": "Recovery from below $44,000, short squeeze on Dec 22",
+  "src": "CryptoRank Dec 18 / FX Leaders Dec 23",
+  "th": 2.0
+ },
+ {
+  "k": "yld",
+  "st": "mittel",
+  "d": "2026-12-17",
+  "bis": "2026-12-22",
+  "n": "Yields higher",
+  "t": "ECB hike, hawkish Fed talk, higher oil → US 10Y above 5%",
+  "src": "CNBC, Dec 17–21",
+  "th": 5
+ },
+ {
+  "k": "en",
+  "st": "grob",
+  "d": "2026-12-15",
+  "bis": "2026-12-22",
+  "n": "Tanker attacks",
+  "t": "Attacks on tankers and ports → oil from $76 to $84, reversed on Dec 23",
+  "p": [
+   "Dec 23: Trump sees no immediate new strikes on Iran → oil drops"
+  ],
+  "src": "OilPrice Dec 16–21 / Rigzone Dec 22 / EnergyNow Dec 23"
  }
 ]

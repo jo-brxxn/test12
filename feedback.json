@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-24",
+  "stand": "2026-12-26",
   "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
   "punkte": [
     {
@@ -142,9 +142,8 @@
         "No market % found for **ECB 4 Feb** and **BoJ 22 Jan**",
         "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
         "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**",
-        "22 Dec: still empty · web gave FedWatch **83–85%**, no reliable **%** for ECB, BoE, RBNZ",
-        "23 Dec: web gave FedWatch **85%**, BoC January **16%**, ECB March **about 60%** · ECB February: sources conflict (7% and 43%)",
-        "24 Dec: still empty · web gave Fed January **85%**, ECB by March **60%** · no % for BoJ January"
+        "22–23 Dec: still empty · web gave FedWatch **83–85%**, BoC January **16%**, ECB March **60%** · ECB February: sources conflict",
+        "24–26 Dec: still empty (asOf 26 Dec) · web gave Fed January **85%**, ECB by March **60%** · no % for BoJ January"
       ]
     },
     {
@@ -161,7 +160,8 @@
         "Weekend report: all three **left out** after the web check",
         "Suggestion: drop Google-News items whose article date is older than the feed date",
         "23 Dec: ABC News **\"sweeping tariffs on 60 trade partners\"** back in the feed → left out again",
-        "24 Dec: **\"Supreme Court invalidates\"** and **\"50% tariffs on Canada take effect\"** (August) back in the feed → left out"
+        "24 Dec: **\"Supreme Court invalidates\"** and **\"50% tariffs on Canada take effect\"** (August) back in the feed → left out",
+        "25 Dec: ABC News **\"50% tariffs on Canada take effect\"** (August) again in the feed → left out of the weekly report"
       ]
     },
     {
@@ -191,7 +191,7 @@
       "punkte": [
         "`price_data.json` holds a **Sunday** bar for gold, silver, oil, copper, gas",
         "Monday gold showed **−1.9%** (against Sunday) instead of **−1.0%** (against Friday)",
-        "**Fixed** for reports and daily markers on 21 Dec",
+        "**Fixed** for reports and daily markers on 21 Dec, for the day list in weekly reports on 26 Dec (gold **−2.0%** → **−1.1%**)",
         "Open: price cards in the app use the same series — not checked"
       ]
     },
@@ -208,7 +208,8 @@
         "Suggestion: allow `www.ecb.europa.eu`, `www.federalreserve.gov`, `www.bankofengland.co.uk`, `www.boj.or.jp`",
         "22 Dec: **RBA minutes** only via search summaries → add `www.rba.gov.au` to the list",
         "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day",
-        "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only"
+        "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only",
+        "26 Dec: **7 of 7** source pages not reachable → weekly report again on search summaries and own price data"
       ]
     },
     {
@@ -225,7 +226,8 @@
         "German yield moves left out of report and marker",
         "22 Dec: 21 Dec close now **2.981** instead of 3.057, 22 Dec 3.069 → 2-year again not usable",
         "23 Dec: feed shows 3.000 → 3.086 for the 2-year; Reuters reports about **+2 bp** → level fits, the previous close does not",
-        "24 Dec: 2-year **3.027 → 3.086**, 23 Dec close changed again (was 3.086) → left out"
+        "24 Dec: 2-year **3.027 → 3.086**, 23 Dec close changed again → left out",
+        "26 Dec: 10-year closes for 18–23 Dec now fit → DE yield markers added for 21 and 23 Dec · 24 Dec (3.295 → **3.252**) unclear, left out"
       ],
       "ziel": {
         "sym": "EUR"
@@ -262,6 +264,32 @@
       "ziel": {
         "tab": "cal"
       }
+    },
+    {
+      "id": "daily-25-dez",
+      "datum": "2026-12-26",
+      "art": "weakness",
+      "bereich": "Routines",
+      "prio": "mid",
+      "titel": "No daily report for 25 December",
+      "punkte": [
+        "No report session found for the evening of **25 Dec** — cause not known",
+        "App shows *data feeds behind* because of it",
+        "Only Tokyo and crypto traded → covered in the weekly report, markers for 25 Dec added",
+        "Decision: skip the daily report on **25 Dec** and **1 Jan**, or run it anyway?"
+      ]
+    },
+    {
+      "id": "fx-feiertag",
+      "datum": "2026-12-26",
+      "art": "data",
+      "bereich": "Prices",
+      "prio": "low",
+      "titel": "FX closes for 25 December incomplete",
+      "punkte": [
+        "CAD, AUD and NZD have a 25 Dec close; **EUR, GBP, CHF, JPY** end on 24 Dec",
+        "Weekly FX strength mixes both days — AUD **+0.52%** instead of **+0.42%**, top and bottom unchanged"
+      ]
     }
   ]
 }

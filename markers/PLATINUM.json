@@ -591,6 +591,22 @@
    "src": "Reuters, Dec 16"
   },
   {
+   "id": "bf_m_2026-12-17_met122_PLATINUM",
+   "a": "PLATINUM",
+   "b": "bull",
+   "grp": "bf_m_2026-12-17_met122",
+   "g": "Gold lower on yields",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "Rate-hike bets, US 10Y back above 5% → gold at a 3-week low",
+   "p": [
+    "COPPER +2.8% · PLATINUM +2.1% · GOLD -1.5% · SILVER -1.9%",
+    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▲ · COPPER ▲"
+   ],
+   "src": "CNBC, Dec 21–22",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_met2_PLATINUM",
    "a": "PLATINUM",
    "b": "bull",

@@ -564,6 +564,22 @@
    "src": "Bloomberg, Dec 16"
   },
   {
+   "id": "bf_m_2026-12-17_yld125_GBYIELD",
+   "a": "GBYIELD",
+   "b": "bull",
+   "grp": "bf_m_2026-12-17_yld125",
+   "g": "Yields higher",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "ECB hike, hawkish Fed talk, higher oil → US 10Y above 5%",
+   "p": [
+    "10Y: CHF +29.0% · JPY +5.4% · CAD +4.2% · EUR +4.1% · AUD +3.3% · USD +2.4% · NZD +2.4% · GBP +1.3%",
+    "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ▲ · CAYIELD ▲ · AUYIELD ▲ · NZYIELD ▲"
+   ],
+   "src": "CNBC, Dec 17–21",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_yld1_GBYIELD",
    "a": "GBYIELD",
    "b": "bull",
@@ -603,8 +619,8 @@
    "st": "detail",
    "t": "Yields rise ahead of Core PCE, oil adds pressure",
    "p": [
-    "10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · GBP +0.36% · NZD +0.27% · AUD -0.02%",
-    "Same driver: USYIELD ▲ · GBYIELD ■ · CHYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
+    "10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD -0.02%",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ■ · CHYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC / Investing.com, Dec 21"
   },
@@ -633,8 +649,8 @@
    "st": "detail",
    "t": "Core PCE in line, outlook for Fed hikes confirmed",
    "p": [
-    "10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%",
-    "Same driver: USYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+    "10Y: CHF +2.17% · JPY +0.74% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "Bloomberg, Dec 23"
   },
@@ -648,7 +664,7 @@
    "st": "detail",
    "t": "Quiet holiday trade, early bond close",
    "p": [
-    "10Y: JPY +0.11% · USD -0.04% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.72%",
+    "10Y: USD +0.20% · JPY +0.11% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.80%",
     "Same driver: USYIELD ■ · GBYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC, Dec 24"

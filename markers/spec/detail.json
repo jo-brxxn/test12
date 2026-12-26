@@ -1177,10 +1177,7 @@
     "k": "yld",
     "n": "US 10Y back above 5%",
     "t": "Yields rise ahead of Core PCE, oil adds pressure",
-    "src": "CNBC / Investing.com, Dec 21",
-    "ohne": [
-     "DEYIELD"
-    ]
+    "src": "CNBC / Investing.com, Dec 21"
    },
    {
     "k": "met",
@@ -1356,10 +1353,7 @@
     "k": "yld",
     "n": "Yields steady",
     "t": "Core PCE in line, outlook for Fed hikes confirmed",
-    "src": "Bloomberg, Dec 23",
-    "ohne": [
-     "DEYIELD"
-    ]
+    "src": "Bloomberg, Dec 23"
    },
    {
     "k": "met",
@@ -1519,6 +1513,44 @@
     "b": "bear",
     "t": "Lowest since 1 December on warm forecasts",
     "src": "FXEmpire / Yahoo Finance, Dec 24"
+   }
+  ]
+ },
+ {
+  "d": "2026-12-25",
+  "g": [
+   {
+    "k": "cry",
+    "n": "Bitcoin tests $50,000",
+    "t": "Christmas rally around the options expiry, $50,000 not held",
+    "src": "CoinDesk, Dec 25"
+   }
+  ],
+  "s": [
+   {
+    "a": "JPY",
+    "b": "neu",
+    "t": "Tokyo core CPI at an 18-month high, below forecast",
+    "p": [
+     "Core CPI y/y 3.1% (fc 3.2%, prev 2.9%)",
+     "Thin holiday trade"
+    ],
+    "src": "Reuters / FX Leaders, Dec 25"
+   },
+   {
+    "a": "NIKKEI",
+    "b": "bear",
+    "t": "Chip shares sold after Trump said he will sign the export bill",
+    "p": [
+     "Thin holiday trade"
+    ],
+    "src": "Chunichi Shimbun, Dec 25"
+   },
+   {
+    "a": "JPYIELD",
+    "b": "neu",
+    "t": "Little changed after Tokyo CPI and the record budget",
+    "src": "Reuters, Dec 25"
    }
   ]
  }

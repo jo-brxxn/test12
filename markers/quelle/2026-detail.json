@@ -2794,6 +2794,7 @@
 "g": "US 10Y back above 5%",
 "a": {
 "USYIELD": "bull",
+"DEYIELD": "neu",
 "GBYIELD": "neu",
 "CHYIELD": "bull",
 "JPYIELD": "neu",
@@ -2805,7 +2806,7 @@
 "st": "detail",
 "t": "Yields rise ahead of Core PCE, oil adds pressure",
 "p": [
-"10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · GBP +0.36% · NZD +0.27% · AUD -0.02%"
+"10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD -0.02%"
 ],
 "src": "CNBC / Investing.com, Dec 21"
 },
@@ -3171,6 +3172,7 @@
 "g": "Yields steady",
 "a": {
 "USYIELD": "neu",
+"DEYIELD": "neu",
 "GBYIELD": "neu",
 "CHYIELD": "neu",
 "JPYIELD": "neu",
@@ -3182,7 +3184,7 @@
 "st": "detail",
 "t": "Core PCE in line, outlook for Fed hikes confirmed",
 "p": [
-"10Y: CHF +2.17% · JPY +0.74% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%"
+"10Y: CHF +2.17% · JPY +0.74% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%"
 ],
 "src": "Bloomberg, Dec 23"
 },
@@ -3387,7 +3389,7 @@
 "st": "detail",
 "t": "Quiet holiday trade, early bond close",
 "p": [
-"10Y: JPY +0.11% · USD -0.04% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.72%"
+"10Y: USD +0.20% · JPY +0.11% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.80%"
 ],
 "src": "CNBC, Dec 24"
 },
@@ -3435,7 +3437,7 @@
 "st": "detail",
 "t": "ETF inflows return before the $9bn options expiry",
 "p": [
-"BTC +3.0% · SOL +1.7%"
+"BTC +4.5% · SOL +3.4%"
 ],
 "src": "FinanceFeeds / Grafa, Dec 24"
 },
@@ -3492,6 +3494,56 @@
 "t": "Lowest since 1 December on warm forecasts",
 "p": [],
 "src": "FXEmpire / Yahoo Finance, Dec 24"
+},
+{
+"id": "dt_2026-12-25_cry0",
+"g": "Bitcoin tests $50,000",
+"a": {
+"BTC": "bull",
+"SOL": "neu"
+},
+"d": "2026-12-25",
+"st": "detail",
+"t": "Christmas rally around the options expiry, $50,000 not held",
+"p": [
+"BTC +1.4% · SOL +0.2%"
+],
+"src": "CoinDesk, Dec 25"
+},
+{
+"id": "dt_2026-12-25_JPY_0",
+"a": "JPY",
+"d": "2026-12-25",
+"b": "neu",
+"st": "detail",
+"t": "Tokyo core CPI at an 18-month high, below forecast",
+"p": [
+"Core CPI y/y 3.1% (fc 3.2%, prev 2.9%)",
+"Thin holiday trade"
+],
+"src": "Reuters / FX Leaders, Dec 25"
+},
+{
+"id": "dt_2026-12-25_NIKKEI_1",
+"a": "NIKKEI",
+"d": "2026-12-25",
+"b": "bear",
+"st": "detail",
+"t": "Chip shares sold after Trump said he will sign the export bill",
+"p": [
+"Thin holiday trade"
+],
+"src": "Chunichi Shimbun, Dec 25"
+},
+{
+"id": "dt_2026-12-25_JPYIELD_2",
+"a": "JPYIELD",
+"d": "2026-12-25",
+"b": "neu",
+"st": "detail",
+"t": "Little changed after Tokyo CPI and the record budget",
+"p": [],
+"src": "Reuters, Dec 25"
 }
 ]
 }

@@ -519,6 +519,20 @@
    "src": "TradingView price data, Dec 14"
   },
   {
+   "id": "bf_g_2026-12-15_en126",
+   "a": "OIL",
+   "b": "bull",
+   "d": "2026-12-15",
+   "st": "grob",
+   "t": "Attacks on tankers and ports → oil from $76 to $84, reversed on Dec 23",
+   "p": [
+    "Dec 23: Trump sees no immediate new strikes on Iran → oil drops",
+    "OIL +10.3%"
+   ],
+   "src": "OilPrice Dec 16–21 / Rigzone Dec 22 / EnergyNow Dec 23",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-15_en3_OIL",
    "a": "OIL",
    "b": "bear",
@@ -547,6 +561,22 @@
     "Same driver: OIL ▲ · NATGAS ▲"
    ],
    "src": "OilPrice, Dec 16"
+  },
+  {
+   "id": "bf_m_2026-12-17_en123_OIL",
+   "a": "OIL",
+   "b": "bull",
+   "grp": "bf_m_2026-12-17_en123",
+   "g": "Tanker attacks",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "Attacks in the Gulf and Red Sea lift oil · mild weather weighs on gas",
+   "p": [
+    "OIL +7.5% · NATGAS -10.5%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "Rigzone / Business Recorder, Dec 21–22",
+   "bis": "2026-12-22"
   },
   {
    "id": "dt_2026-12-17_en4_OIL",

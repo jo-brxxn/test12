@@ -316,6 +316,22 @@
    "src": "OilPrice, Dec 16"
   },
   {
+   "id": "bf_m_2026-12-17_en123_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "bf_m_2026-12-17_en123",
+   "g": "Tanker attacks",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "Attacks in the Gulf and Red Sea lift oil · mild weather weighs on gas",
+   "p": [
+    "OIL +7.5% · NATGAS -10.5%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "Rigzone / Business Recorder, Dec 21–22",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_NATGAS_3",
    "a": "NATGAS",
    "b": "bear",

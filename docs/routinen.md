@@ -78,7 +78,7 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
   Eintrag je Gruppe `fx` `risk` `met` `en` `cry` `yld` mit `d` = erster, `bis` = letzter Blocktag, `st:"mittel"`.
   Richtung misst `tools/marker_phasen.py` ab dem **Vortagesschluss** über den Block (Schwellen: fx 0,3 · risk/met 1 ·
   en 1,5 · cry 2 · yld 5 bp). Text = Ursache des Blocks mit Quelle; nichts belegt → *„No single headline found —
-  moved with its group“*. Nächster Block: **17.–22.12.**, danach 23.–29.12. usw. — die Samstag-Routine schließt jeden
+  moved with its group“*. Zuletzt gebaut: 17.–22.12.; nächster Block: **23.–29.12.** (23., 24., 28., 29.) usw. — die Samstag-Routine schließt jeden
   Block ab, der in der Woche voll geworden ist. Nachträglich fehlende Tage/Blöcke darf jede Routine ergänzen.
 - **Grob-Phase**, wenn eine Bewegung über ≥ 5 Tage endet oder dreht (Wendepunkt, `bis`). Danach
   `python3 tools/marker_phasen.py && node tools/marker.mjs`.

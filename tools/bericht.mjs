@@ -42,7 +42,10 @@ const S = staerke(B.von, B.bis);
 if (!S) { console.error('FX-Staerke: Kurse fehlen fuer', B.von, B.bis); process.exit(1); }
 const bewegung = (a, von = B.von, bis = B.bis, st = S) => (a === 'USD' || FX.includes(a)) ? { m: st[a], art: 'basket' } : { m: pct(a, von, bis), art: 'pct' };
 // Vortag = letzter Handelstag vor d (Referenz EUR fuer FX, sonst die eigene Reihe)
-const vortag = (k, d) => { const m = reihe[(k === 'USD' || FX.includes(k)) ? 'EUR' : k]; let best = null; for (const t of m.keys()) if (t < d && (!best || t > best)) best = t; return best; };
+const vortag = (k, d) => { const m = reihe[(k === 'USD' || FX.includes(k)) ? 'EUR' : k]; let best = null;
+  // 2026-12-26: Sonntags-Kurs (GOLD, OIL ...) ist kein Vortagesschluss - wie in kursReihe(); sonst Montag GOLD -1.96 % statt -1.05 %
+  const we = t => !['BTC', 'ETH', 'SOL'].includes(k) && [0, 6].includes(new Date(t + 'T00:00:00Z').getUTCDay());
+  for (const t of m.keys()) if (t < d && !we(t) && (!best || t > best)) best = t; return best; };
 const tagBewegung = (a, d) => { const v = vortag(a, d); if (!v) return { m: null, art: 'pct' }; const st = (a === 'USD' || FX.includes(a)) ? staerke(v, d) : null; return bewegung(a, v, d, st); };
 
 // Quellen: Titel-Anfang -> Schlagzeile

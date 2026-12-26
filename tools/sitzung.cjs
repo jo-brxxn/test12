@@ -82,14 +82,22 @@ const ROHSTOFF_MARKT = { IRON: 'sg', COAL: 'eu', DAIRY: 'nz', GOLD: 'fx', OIL: '
 // Eroeffnung kommt dort echt vor; die 21:00-Regel trennt die Sitzungen.
 function selberBalken(alt, neu) {
   if (!alt || alt.length < 5 || neu.length < 5) return false;
-  const n = x => Number(x);
+  // 2026-12-26: price_data.json speichert Open/High/Low auf 7 Stellen gerundet, der Scanner liefert mehr (NAS, RUSSELL)
+  // -> ohne gleiches Runden galt der Feiertagsbalken vom 25.12. als neue Sitzung.
+  const n = x => Number(Number(x).toPrecision(7));
   return Math.abs(n(alt[2]) - n(neu[2])) < 1e-12 && n(neu[3]) >= n(alt[3]) - 1e-12 && n(neu[4]) <= n(alt[4]) + 1e-12;
+}
+// SGX: nur ein in allen vier Werten gleicher Balken (mit Spanne) ist eine Kopie - IRONORE 25.12. stand auch unter 28.12.
+function balkenKopie(alt, neu) {
+  if (!alt || alt.length < 5 || neu.length < 5) return false;
+  const n = x => Number(Number(x).toPrecision(7));
+  return n(neu[3]) > n(neu[4]) && [1, 2, 3, 4].every(i => n(alt[i]) === n(neu[i]));
 }
 function zeileSetzen(series, markt, tag, zeile) {
   let s = (Array.isArray(series) ? series : []).filter(e => e && e[0] !== tag);
-  if (markt !== 'sg') {
+  {
     const vorZ = s.filter(e => e[0] < tag).pop();
-    if (vorZ && selberBalken(vorZ, zeile) && vorZ[0] >= plusTage(tag, -5)) { tag = vorZ[0]; zeile = [tag].concat(zeile.slice(1)); s = s.filter(e => e[0] !== tag); }
+    if (vorZ && (markt === 'sg' ? balkenKopie : selberBalken)(vorZ, zeile) && vorZ[0] >= plusTage(tag, -5)) { tag = vorZ[0]; zeile = [tag].concat(zeile.slice(1)); s = s.filter(e => e[0] !== tag); }
   }
   const o = zeile.length >= 5 ? Number(zeile[2]) : NaN;
   const vor = vorigeSitzungDurchgehend(markt, tag);

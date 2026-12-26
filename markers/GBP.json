@@ -584,6 +584,22 @@
    "src": "Bloomberg / ForexLive, Dec 16"
   },
   {
+   "id": "bf_m_2026-12-17_fx120_GBP",
+   "a": "GBP",
+   "b": "bear",
+   "grp": "bf_m_2026-12-17_fx120",
+   "g": "Havens fade",
+   "d": "2026-12-17",
+   "st": "mittel",
+   "t": "Risk appetite returns → USD and JPY lower · BoE hold → GBP lower",
+   "p": [
+    "Vs basket: AUD +1.1% · NZD +0.6% · CAD +0.2% · CHF +0.2% · JPY -0.4% · EUR -0.4% · GBP -0.5% · USD -0.7%",
+    "Same driver: USD ▼ · EUR ▼ · GBP ▼ · CHF ■ · JPY ▼ · CAD ■ · AUD ▲ · NZD ▲"
+   ],
+   "src": "CNBC / Reuters, Dec 17–21",
+   "bis": "2026-12-22"
+  },
+  {
    "id": "dt_2026-12-17_GBP_1",
    "a": "GBP",
    "b": "bear",

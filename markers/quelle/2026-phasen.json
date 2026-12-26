@@ -2645,6 +2645,157 @@
 ],
 "src": "FXStreet, Dec 14–16",
 "bis": "2026-12-16"
+},
+{
+"id": "bf_m_2026-12-17_fx120",
+"g": "Havens fade",
+"a": {
+"USD": "bear",
+"EUR": "bear",
+"GBP": "bear",
+"CHF": "neu",
+"JPY": "bear",
+"CAD": "neu",
+"AUD": "bull",
+"NZD": "bull"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "Risk appetite returns → USD and JPY lower · BoE hold → GBP lower",
+"p": [
+"Vs basket: AUD +1.1% · NZD +0.6% · CAD +0.2% · CHF +0.2% · JPY -0.4% · EUR -0.4% · GBP -0.5% · USD -0.7%"
+],
+"src": "CNBC / Reuters, Dec 17–21",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-17_risk121",
+"g": "Rebound, then chips",
+"a": {
+"SP500": "bull",
+"NAS": "bull",
+"RUSSELL": "bull",
+"DAX": "bull",
+"NIKKEI": "bull",
+"AAPL": "bull",
+"MSFT": "bull",
+"GOOGL": "bull",
+"AMZN": "bull",
+"NVDA": "bull",
+"META": "bull",
+"TSLA": "bull",
+"AVGO": "bull",
+"ORCL": "bull",
+"AMD": "bull",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bear",
+"TSM": "bull",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "bull",
+"MS": "bull",
+"SPCX": "bull",
+"RKLB": "bull",
+"ASTS": "bull",
+"LUNR": "bull",
+"PL": "bull"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "AI rebound and megacaps lift stocks · China chip curbs hit chips on Dec 22",
+"p": [
+"ASTS +26.9% · LUNR +16.7% · PLTR +11.7% · CRWV +10.3% · PL +10.0% · NVDA +9.0% · AMZN +8.6% · GOOGL +8.6% · MSFT +8.3% · META +7.7% · TSLA +7.6% · AVGO +7.5% · INTC +5.8% · JPM +5.2% · NIKKEI +5.0% · ORCL +4.9% · SP500 +4.8% · NAS +4.7% · AMD +4.6% · AAPL +4.5% · RKLB +4.5% · DAX +4.4% · TSM +4.0% · BAC +3.8% · MS +3.6% · RUSSELL +2.7% · GS +2.3% · SPCX +2.1% · MU -3.5%"
+],
+"src": "CNBC, Dec 21–22",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-17_met122",
+"g": "Gold lower on yields",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bull",
+"COPPER": "bull"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "Rate-hike bets, US 10Y back above 5% → gold at a 3-week low",
+"p": [
+"COPPER +2.8% · PLATINUM +2.1% · GOLD -1.5% · SILVER -1.9%"
+],
+"src": "CNBC, Dec 21–22",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-17_en123",
+"g": "Tanker attacks",
+"a": {
+"OIL": "bull",
+"NATGAS": "bear"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "Attacks in the Gulf and Red Sea lift oil · mild weather weighs on gas",
+"p": [
+"OIL +7.5% · NATGAS -10.5%"
+],
+"src": "Rigzone / Business Recorder, Dec 21–22",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-17_cry124",
+"g": "Crypto rebound",
+"a": {
+"BTC": "bull",
+"SOL": "bull"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "Recovery from below $44,000, short squeeze on Dec 22",
+"p": [
+"SOL +10.8% · BTC +8.7%"
+],
+"src": "CryptoRank Dec 18 / FX Leaders Dec 23",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-17_yld125",
+"g": "Yields higher",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "bull",
+"GBYIELD": "bull",
+"CHYIELD": "bull",
+"JPYIELD": "bull",
+"CAYIELD": "bull",
+"AUYIELD": "bull",
+"NZYIELD": "bull"
+},
+"d": "2026-12-17",
+"st": "mittel",
+"t": "ECB hike, hawkish Fed talk, higher oil → US 10Y above 5%",
+"p": [
+"10Y: CHF +29.0% · JPY +5.4% · CAD +4.2% · EUR +4.1% · AUD +3.3% · USD +2.4% · NZD +2.4% · GBP +1.3%"
+],
+"src": "CNBC, Dec 17–21",
+"bis": "2026-12-22"
+},
+{
+"id": "bf_g_2026-12-15_en126",
+"a": "OIL",
+"b": "bull",
+"d": "2026-12-15",
+"st": "grob",
+"t": "Attacks on tankers and ports → oil from $76 to $84, reversed on Dec 23",
+"p": [
+"Dec 23: Trump sees no immediate new strikes on Iran → oil drops",
+"OIL +10.3%"
+],
+"src": "OilPrice Dec 16–21 / Rigzone Dec 22 / EnergyNow Dec 23",
+"bis": "2026-12-22"
 }
 ]
 }
