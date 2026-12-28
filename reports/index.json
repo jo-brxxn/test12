@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-28-daily",
+   "typ": "daily",
+   "datum": "2026-12-28",
+   "von": "2026-12-24",
+   "bis": "2026-12-28",
+   "titel": "US strikes on Cuba lift the dollar and weigh on stocks — chipmakers lower as the China chip bill becomes law",
+   "ton": "risk-off",
+   "kernsatz": "**Cuba strikes** lift **USD**, stocks and gold lower · chip bill becomes law unsigned · **JPY** weakest despite BoJ weak-yen warning",
+   "pdf": {
+    "seiten": 7,
+    "kb": 358
+   }
+  },
+  {
    "id": "2026-12-27-weekend",
    "typ": "weekend",
    "datum": "2026-12-27",
@@ -352,5 +366,5 @@
    }
   }
  ],
- "stand": "2026-12-28T20:07:31.683Z"
+ "stand": "2026-12-28T22:13:44.681Z"
 }

@@ -730,6 +730,21 @@
     "Same driver: BTC ▲ · SOL ■"
    ],
    "src": "CoinDesk, Dec 25"
+  },
+  {
+   "id": "dt_2026-12-28_cry4_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-28_cry4",
+   "g": "Crypto lower",
+   "d": "2026-12-28",
+   "st": "detail",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "BTC -1.8% · SOL -1.9%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "TradingView price data, Dec 28"
   }
  ]
 }

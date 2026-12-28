@@ -1553,5 +1553,78 @@
     "src": "Reuters, Dec 25"
    }
   ]
+ },
+ {
+  "d": "2026-12-28",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar bid on Cuba strikes",
+    "t": "US attack on Cuba lifts the dollar; yen weakest despite BoJ weak-yen warning",
+    "p": [
+     "UK and Canada closed (bank holiday)"
+    ],
+    "src": "Reuters, Dec 28"
+   },
+   {
+    "k": "risk",
+    "n": "Chips lower",
+    "t": "Wall St drops on China chip bill jitters and Cuba strikes; chipmakers fall",
+    "p": [
+     "Chip bill becomes law without Trump's signature"
+    ],
+    "src": "Reuters, Dec 28"
+   },
+   {
+    "k": "met",
+    "n": "Gold lower",
+    "t": "Gold slides over 1% as strong dollar, Fed hike bets weigh",
+    "src": "Reuters, Dec 28"
+   },
+   {
+    "k": "en",
+    "n": "Oil steady",
+    "t": "Oil steady, shook off the US strike on Cuba",
+    "p": [
+     "US SPR at lowest since 1982 (OilPrice)"
+    ],
+    "src": "Reuters / OilPrice, Dec 28"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 28"
+   },
+   {
+    "k": "yld",
+    "n": "Yields little changed",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 28"
+   }
+  ],
+  "s": [
+   {
+    "a": "USD",
+    "b": "bull",
+    "t": "Strongest major after the US strikes on Cuba",
+    "p": [
+     "Goods trade deficit at a record -162.7B (fc -147.2B)"
+    ],
+    "src": "Reuters / ForexLive, Dec 28"
+   },
+   {
+    "a": "JPY",
+    "b": "bear",
+    "t": "BoJ summary flags the weak yen — yen on intervention watch",
+    "src": "Bloomberg / Reuters, Dec 28"
+   },
+   {
+    "a": "NVDA",
+    "b": "bear",
+    "t": "Trump lets the China AI chip bill become law unsigned",
+    "src": "Reuters, Dec 28"
+   }
+  ]
  }
 ]

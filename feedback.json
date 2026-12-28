@@ -1,311 +1,325 @@
 {
-  "stand": "2026-12-26",
-  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
-  "punkte": [
-    {
-      "id": "routinen-modell",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "Routines",
-      "prio": "high",
-      "titel": "Routines run on the most expensive model",
-      "punkte": [
-        "No model set → default = **Opus**",
-        "Daily report **≈ $2.7**, Saturday recap **≈ $3.2** per run",
-        "Suggestion: daily + weekend on **Sonnet**, week ahead stays on Opus (setups)"
-      ]
-    },
-    {
-      "id": "chf-wages",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "CHF",
-      "prio": "mid",
-      "titel": "CHF wages: source of the quarterly values unclear",
-      "punkte": [
-        "Official **wage index = once a year** (April)",
-        "TradingView shows quarterly values with gaps, no release found",
-        "Suggestion: leave wages out, employment back in (BESTA, quarterly)"
-      ],
-      "ziel": {
-        "sym": "CHF"
-      }
-    },
-    {
-      "id": "platz-audit",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "Layout",
-      "prio": "mid",
-      "titel": "Space audit: 9 fixes waiting for your OK",
-      "punkte": [
-        "Calendar: **34** empty *No events* rows → hide empty days",
-        "*Score effect* alone on its own line (COT, Retail, Seasonality)",
-        "Bias scores card: **104 px** empty at 1440 px",
-        "820 px: *Macro* quick link alone on a second row",
-        "Stocks at 820 px: 3 columns too narrow, labels clipped",
-        "Widows in titles and legends → balanced line breaks",
-        "Chart marker text cut off at zoom 1",
-        "Asset calendar card: *Covers …* wraps to 2 lines"
-      ]
-    },
-    {
-      "id": "sentiment-karte",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "Dashboard",
-      "prio": "low",
-      "titel": "Which card did you mean by Market Sentiment?",
-      "punkte": [
-        "AI points now sit in **Your insights**",
-        "Alternative: the *Sentiment & COT* card"
-      ],
-      "ziel": {
-        "tab": "dashboard"
-      }
-    },
-    {
-      "id": "pdf-charts",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "Reports",
-      "prio": "low",
-      "titel": "Chart per trade setup in the PDF?",
-      "punkte": [
-        "Today: setups as text with levels only",
-        "Option: small price chart with entry / stop / target per setup"
-      ]
-    },
-    {
-      "id": "ipad-949",
-      "datum": "2026-12-19",
-      "art": "decision",
-      "bereich": "Reports",
-      "prio": "low",
-      "titel": "iPad: report window fixed?",
-      "punkte": [
-        "Fix shipped with version **949** (sheet full width, no side scroll)",
-        "Only testable in Safari on your device"
-      ]
-    },
-    {
-      "id": "pruefungen-rot",
-      "datum": "2026-12-19",
-      "art": "weakness",
-      "bereich": "Quality",
-      "prio": "mid",
-      "titel": "Older checks still red",
-      "punkte": [
-        "*Market map* window: Escape not guarded against unsaved input",
-        "Notes plan: tap on a marker does not open the recap",
-        "Also red: data layout, economy, themes, y-axis, units, filters, tables, start load, note titles"
-      ]
-    },
-    {
-      "id": "sec-luecken",
-      "datum": "2026-12-19",
-      "art": "data",
-      "bereich": "Stocks",
-      "prio": "low",
-      "titel": "Stocks without current quarterly figures",
-      "punkte": [
-        "**ASTS**: SEC quarters end 12/2024",
-        "**TSM**, **PL**: no SEC quarters (foreign / new filer)",
-        "Earnings notes cover them, the figures table stays empty"
-      ]
-    },
-    {
-      "id": "gfk",
-      "datum": "2026-12-19",
-      "art": "data",
-      "bereich": "EUR",
-      "prio": "low",
-      "titel": "German GfK consumer climate without actual",
-      "punkte": [
-        "Last release has no actual in the feed",
-        "Row stays on the previous value until the next release"
-      ],
-      "ziel": {
-        "sym": "EUR"
-      }
-    },
-    {
-      "id": "pricing-feed-leer",
-      "datum": "2026-12-19",
-      "art": "data",
-      "bereich": "Reports",
-      "prio": "high",
-      "titel": "Rate pricing feed has no upcoming meetings",
-      "punkte": [
-        "`rate_probabilities.json`: **meetings empty** for USD, EUR, GBP, CAD, AUD, CHF (asOf 19 Dec)",
-        "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
-        "26 Dec: OIS trackers now give **BoJ January 10%** and **ECB February 14%** — other ECB trackers show far higher odds, conflict open",
-        "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
-        "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**",
-        "22–23 Dec: still empty · web gave FedWatch **83–85%**, BoC January **16%**, ECB March **60%** · ECB February: sources conflict",
-        "24–26 Dec: still empty · web gave Fed January **85%**, ECB by March **60%**"
-      ]
-    },
-    {
-      "id": "news-alt-datiert",
-      "datum": "2026-12-20",
-      "art": "data",
-      "bereich": "Reports",
-      "prio": "mid",
-      "titel": "News feed carries old stories with new dates",
-      "punkte": [
-        "`news_data.json` 19–20 Dec: ABC News **\"Supreme Court invalidates most of Trump’s tariffs\"** — ruling was **20 Feb 2026**",
-        "ABC News **\"Trump set to impose sweeping tariffs on 60 trade partners\"** — an old story, no current source found",
-        "ABC News **\"Federal Reserve raises interest rates for the 1st time since 2023\"** dated 20 Dec — decision was 9 Dec",
-        "Weekend report: all three **left out** after the web check",
-        "Suggestion: drop Google-News items whose article date is older than the feed date",
-        "23 Dec: ABC News **\"sweeping tariffs on 60 trade partners\"** back in the feed → left out again",
-        "24 Dec: **\"Supreme Court invalidates\"** and **\"50% tariffs on Canada take effect\"** (August) back in the feed → left out",
-        "25 Dec: ABC News **\"50% tariffs on Canada take effect\"** (August) again in the feed → left out of the weekly report"
-      ]
-    },
-    {
-      "id": "kurse-us-schluss",
-      "datum": "2026-12-21",
-      "art": "weakness",
-      "bereich": "Data",
-      "prio": "high",
-      "titel": "No price update between the US close and the daily report",
-      "punkte": [
-        "21 Dec: last scheduled data run **19:16 UTC**, US close is 21:00 UTC",
-        "The report starts at 22:10 UTC → stock prices were **intraday**, not closing",
-        "This run: data workflow started by hand first, then built",
-        "Suggestion: the daily routine always starts the data workflow **before** it begins",
-        "22 Dec: a scheduled run started **21:55 UTC** and finished 22:14 → closing prices in, by chance; report waited for it",
-        "23 Dec: scheduled run again finished **22:14 UTC**, closing prices in — still by chance",
-        "24 Dec: early US close (18:00 UTC), data run at **21:57 UTC** → closing prices in"
-      ]
-    },
-    {
-      "id": "sonntagskurs",
-      "datum": "2026-12-21",
-      "art": "data",
-      "bereich": "Prices",
-      "prio": "mid",
-      "titel": "Sunday prices distort Monday moves in metals and energy",
-      "punkte": [
-        "`price_data.json` holds a **Sunday** bar for gold, silver, oil, copper, gas",
-        "Monday gold showed **−1.9%** (against Sunday) instead of **−1.0%** (against Friday)",
-        "**Fixed** for reports and daily markers on 21 Dec, for the day list in weekly reports on 26 Dec (gold **−2.0%** → **−1.1%**)",
-        "Open: price cards in the app use the same series — not checked"
-      ]
-    },
-    {
-      "id": "web-gesperrt",
-      "datum": "2026-12-21",
-      "art": "weakness",
-      "bereich": "Routines",
-      "prio": "mid",
-      "titel": "Routine cannot open source pages",
-      "punkte": [
-        "Network settings block news and central-bank sites — only search summaries are readable",
-        "21 Dec: **ECB Lane's speech** could not be read → no points for the EUR card",
-        "Suggestion: allow `www.ecb.europa.eu`, `www.federalreserve.gov`, `www.bankofengland.co.uk`, `www.boj.or.jp`",
-        "22 Dec: **RBA minutes** only via search summaries → add `www.rba.gov.au` to the list",
-        "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day",
-        "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only",
-        "26 Dec: source pages not reachable again → weekly **and week-ahead report** on search summaries and own price data"
-      ]
-    },
-    {
-      "id": "eur-2y",
-      "datum": "2026-12-21",
-      "art": "data",
-      "bereich": "EUR",
-      "prio": "mid",
-      "titel": "German yields: closes for 18 Dec do not fit",
-      "punkte": [
-        "2-year: **2.969** on both 17 and 18 Dec, then 3.057 on 21 Dec",
-        "10-year: Friday's close changed from **3.175 to 3.235** between two data runs on 21 Dec",
-        "Investing.com reports about **+2 bp** for both on 21 Dec, the feed shows −3 bp for the 10-year",
-        "German yield moves left out of report and marker",
-        "22 Dec: 21 Dec close now **2.981** instead of 3.057, 22 Dec 3.069 → 2-year again not usable",
-        "23 Dec: feed shows 3.000 → 3.086 for the 2-year; Reuters reports about **+2 bp** → level fits, the previous close does not",
-        "24 Dec: 2-year **3.027 → 3.086**, 23 Dec close changed again → left out",
-        "26 Dec: 10-year closes for 18–23 Dec now fit → DE yield markers added for 21 and 23 Dec · 24 Dec (3.295 → **3.252**) unclear, left out"
-      ],
-      "ziel": {
-        "sym": "EUR"
-      }
-    },
-    {
-      "id": "metall-schluss",
-      "datum": "2026-12-23",
-      "art": "data",
-      "bereich": "Prices",
-      "prio": "low",
-      "titel": "Gold and platinum: feed close differs from reports",
-      "punkte": [
-        "Gold: feed **3624** (+0.6%), Guardian Gold **$3,595.50** at 4:28pm",
-        "Platinum: feed **+2.7%**, Kitco 5pm bid **−0.8%** per Guardian Gold",
-        "A Kitco snapshot at 5:13pm shows **$3,624.90** → timing unclear, not resolved"
-      ],
-      "ziel": {
-        "sym": "GOLD"
-      }
-    },
-    {
-      "id": "kalender-fomc-minutes",
-      "datum": "2026-12-24",
-      "art": "data",
-      "bereich": "Calendar",
-      "prio": "mid",
-      "titel": "Calendar: Fed minutes and BoJ summary missing, jobless claims listed twice",
-      "punkte": [
-        "`ff_calendar.json` has **no entry** for the Fed minutes on 30 Dec 19:00 GMT (Reuters names the date)",
-        "**BoJ Summary of Opinions** on 27 Dec 23:50 GMT also missing (date from the BoJ release schedule)",
-        "Jobless claims appear on **23 and 24 Dec** with the same values — one release, moved forward for the holiday",
-        "Canada GDP: *GDP m/m* without actual, *Monthly GDP MoM* has it → feed status shows a **false gap**",
-        "No entry for the **US auto tariff deadline** on Canada, 1 January — policy dates are not in the feed"
-      ],
-      "ziel": {
-        "tab": "cal"
-      }
-    },
-    {
-      "id": "daily-25-dez",
-      "datum": "2026-12-26",
-      "art": "weakness",
-      "bereich": "Routines",
-      "prio": "mid",
-      "titel": "No daily report for 25 December",
-      "punkte": [
-        "No report session found for the evening of **25 Dec** — cause not known",
-        "App shows *data feeds behind* because of it",
-        "Only Tokyo and crypto traded → covered in the weekly report, markers for 25 Dec added",
-        "Decision: skip the daily report on **25 Dec** and **1 Jan**, or run it anyway?"
-      ]
-    },
-    {
-      "id": "fx-feiertag",
-      "datum": "2026-12-26",
-      "art": "data",
-      "bereich": "Prices",
-      "prio": "low",
-      "titel": "FX closes for 25 December incomplete",
-      "punkte": [
-        "CAD, AUD and NZD have a 25 Dec close; **EUR, GBP, CHF, JPY** end on 24 Dec",
-        "Weekly FX strength mixes both days — AUD **+0.52%** instead of **+0.42%**, top and bottom unchanged"
-      ]
-    },
-    {
-      "id": "ausblick-datum",
-      "datum": "2026-12-26",
-      "art": "weakness",
-      "bereich": "Reports",
-      "prio": "low",
-      "titel": "Week-ahead cover shows the start date one day late",
-      "punkte": [
-        "The app adds **one trading day** to the start date of every report — right for recaps, wrong for the week ahead",
-        "Last week's cover shows **22 Dec – 25 Dec** instead of 21 Dec – 25 Dec",
-        "This week: start set to the **Sunday open** (27 Dec) → cover shows 28 Dec correctly",
-        "Suggestion: skip the shift for week-ahead reports in `js/berichte.js` (one line), then reprint last week's PDF"
-      ]
-    }
-  ]
+ "stand": "2026-12-28",
+ "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
+ "punkte": [
+  {
+   "id": "routinen-modell",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "Routines",
+   "prio": "high",
+   "titel": "Routines run on the most expensive model",
+   "punkte": [
+    "No model set → default = **Opus**",
+    "Daily report **≈ $2.7**, Saturday recap **≈ $3.2** per run",
+    "Suggestion: daily + weekend on **Sonnet**, week ahead stays on Opus (setups)"
+   ]
+  },
+  {
+   "id": "chf-wages",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "CHF",
+   "prio": "mid",
+   "titel": "CHF wages: source of the quarterly values unclear",
+   "punkte": [
+    "Official **wage index = once a year** (April)",
+    "TradingView shows quarterly values with gaps, no release found",
+    "Suggestion: leave wages out, employment back in (BESTA, quarterly)"
+   ],
+   "ziel": {
+    "sym": "CHF"
+   }
+  },
+  {
+   "id": "platz-audit",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "Layout",
+   "prio": "mid",
+   "titel": "Space audit: 9 fixes waiting for your OK",
+   "punkte": [
+    "Calendar: **34** empty *No events* rows → hide empty days",
+    "*Score effect* alone on its own line (COT, Retail, Seasonality)",
+    "Bias scores card: **104 px** empty at 1440 px",
+    "820 px: *Macro* quick link alone on a second row",
+    "Stocks at 820 px: 3 columns too narrow, labels clipped",
+    "Widows in titles and legends → balanced line breaks",
+    "Chart marker text cut off at zoom 1",
+    "Asset calendar card: *Covers …* wraps to 2 lines"
+   ]
+  },
+  {
+   "id": "sentiment-karte",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "Dashboard",
+   "prio": "low",
+   "titel": "Which card did you mean by Market Sentiment?",
+   "punkte": [
+    "AI points now sit in **Your insights**",
+    "Alternative: the *Sentiment & COT* card"
+   ],
+   "ziel": {
+    "tab": "dashboard"
+   }
+  },
+  {
+   "id": "pdf-charts",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "Reports",
+   "prio": "low",
+   "titel": "Chart per trade setup in the PDF?",
+   "punkte": [
+    "Today: setups as text with levels only",
+    "Option: small price chart with entry / stop / target per setup"
+   ]
+  },
+  {
+   "id": "ipad-949",
+   "datum": "2026-12-19",
+   "art": "decision",
+   "bereich": "Reports",
+   "prio": "low",
+   "titel": "iPad: report window fixed?",
+   "punkte": [
+    "Fix shipped with version **949** (sheet full width, no side scroll)",
+    "Only testable in Safari on your device"
+   ]
+  },
+  {
+   "id": "pruefungen-rot",
+   "datum": "2026-12-19",
+   "art": "weakness",
+   "bereich": "Quality",
+   "prio": "mid",
+   "titel": "Older checks still red",
+   "punkte": [
+    "*Market map* window: Escape not guarded against unsaved input",
+    "Notes plan: tap on a marker does not open the recap",
+    "Also red: data layout, economy, themes, y-axis, units, filters, tables, start load, note titles"
+   ]
+  },
+  {
+   "id": "sec-luecken",
+   "datum": "2026-12-19",
+   "art": "data",
+   "bereich": "Stocks",
+   "prio": "low",
+   "titel": "Stocks without current quarterly figures",
+   "punkte": [
+    "**ASTS**: SEC quarters end 12/2024",
+    "**TSM**, **PL**: no SEC quarters (foreign / new filer)",
+    "Earnings notes cover them, the figures table stays empty"
+   ]
+  },
+  {
+   "id": "gfk",
+   "datum": "2026-12-19",
+   "art": "data",
+   "bereich": "EUR",
+   "prio": "low",
+   "titel": "German GfK consumer climate without actual",
+   "punkte": [
+    "Last release has no actual in the feed",
+    "Row stays on the previous value until the next release"
+   ],
+   "ziel": {
+    "sym": "EUR"
+   }
+  },
+  {
+   "id": "pricing-feed-leer",
+   "datum": "2026-12-19",
+   "art": "data",
+   "bereich": "Reports",
+   "prio": "high",
+   "titel": "Rate pricing feed has no upcoming meetings",
+   "punkte": [
+    "`rate_probabilities.json`: **meetings empty** for USD, EUR, GBP, CAD, AUD, CHF (asOf 19 Dec)",
+    "Week-ahead pricing came from web only — Fed January = **prediction markets**, no CME FedWatch reading found",
+    "26 Dec: OIS trackers now give **BoJ January 10%** and **ECB February 14%** — other ECB trackers show far higher odds, conflict open",
+    "USD `currentRate` 4.14 vs `pastMeeting.rateAfter` 3.89 — feed does not show the 9 Dec hike",
+    "Still **empty** on 20 Dec; on 21 Dec the CME FedWatch figure came from the web again, **no % for ECB, BoE, BoJ**",
+    "22–23 Dec: still empty · web gave FedWatch **83–85%**, BoC January **16%**, ECB March **60%** · ECB February: sources conflict",
+    "24–26 Dec: still empty · web gave Fed January **85%**, ECB by March **60%**"
+   ]
+  },
+  {
+   "id": "news-alt-datiert",
+   "datum": "2026-12-20",
+   "art": "data",
+   "bereich": "Reports",
+   "prio": "mid",
+   "titel": "News feed carries old stories with new dates",
+   "punkte": [
+    "`news_data.json` 19–20 Dec: ABC News **\"Supreme Court invalidates most of Trump’s tariffs\"** — ruling was **20 Feb 2026**",
+    "ABC News **\"Trump set to impose sweeping tariffs on 60 trade partners\"** — an old story, no current source found",
+    "ABC News **\"Federal Reserve raises interest rates for the 1st time since 2023\"** dated 20 Dec — decision was 9 Dec",
+    "Weekend report: all three **left out** after the web check",
+    "Suggestion: drop Google-News items whose article date is older than the feed date",
+    "23 Dec: ABC News **\"sweeping tariffs on 60 trade partners\"** back in the feed → left out again",
+    "24 Dec: **\"Supreme Court invalidates\"** and **\"50% tariffs on Canada take effect\"** (August) back in the feed → left out",
+    "25 Dec: ABC News **\"50% tariffs on Canada take effect\"** (August) again in the feed → left out of the weekly report"
+   ]
+  },
+  {
+   "id": "kurse-us-schluss",
+   "datum": "2026-12-21",
+   "art": "weakness",
+   "bereich": "Data",
+   "prio": "high",
+   "titel": "No price update between the US close and the daily report",
+   "punkte": [
+    "21 Dec: last scheduled data run **19:16 UTC**, US close is 21:00 UTC",
+    "The report starts at 22:10 UTC → stock prices were **intraday**, not closing",
+    "This run: data workflow started by hand first, then built",
+    "Suggestion: the daily routine always starts the data workflow **before** it begins",
+    "22 Dec: a scheduled run started **21:55 UTC** and finished 22:14 → closing prices in, by chance; report waited for it",
+    "23 Dec: scheduled run again finished **22:14 UTC**, closing prices in — still by chance",
+    "24 Dec: early US close (18:00 UTC), data run at **21:57 UTC** → closing prices in"
+   ]
+  },
+  {
+   "id": "sonntagskurs",
+   "datum": "2026-12-21",
+   "art": "data",
+   "bereich": "Prices",
+   "prio": "mid",
+   "titel": "Sunday prices distort Monday moves in metals and energy",
+   "punkte": [
+    "`price_data.json` holds a **Sunday** bar for gold, silver, oil, copper, gas",
+    "Monday gold showed **−1.9%** (against Sunday) instead of **−1.0%** (against Friday)",
+    "**Fixed** for reports and daily markers on 21 Dec, for the day list in weekly reports on 26 Dec (gold **−2.0%** → **−1.1%**)",
+    "Open: price cards in the app use the same series — not checked"
+   ]
+  },
+  {
+   "id": "web-gesperrt",
+   "datum": "2026-12-21",
+   "art": "weakness",
+   "bereich": "Routines",
+   "prio": "mid",
+   "titel": "Routine cannot open source pages",
+   "punkte": [
+    "Network settings block news and central-bank sites — only search summaries are readable",
+    "21 Dec: **ECB Lane's speech** could not be read → no points for the EUR card",
+    "Suggestion: allow `www.ecb.europa.eu`, `www.federalreserve.gov`, `www.bankofengland.co.uk`, `www.boj.or.jp`",
+    "22 Dec: **RBA minutes** only via search summaries → add `www.rba.gov.au` to the list",
+    "23 Dec: **BoC deliberations** and **BoJ minutes** only via search summaries; standard web search returned **no** page of the day",
+    "24 Dec: **Ueda speech** and **Schnabel interview** blocked (`www.boj.or.jp`, `www.ecb.europa.eu`) → search summaries only",
+    "26 Dec: source pages not reachable again → weekly **and week-ahead report** on search summaries and own price data"
+   ]
+  },
+  {
+   "id": "eur-2y",
+   "datum": "2026-12-21",
+   "art": "data",
+   "bereich": "EUR",
+   "prio": "mid",
+   "titel": "German yields: closes for 18 Dec do not fit",
+   "punkte": [
+    "2-year: **2.969** on both 17 and 18 Dec, then 3.057 on 21 Dec",
+    "10-year: Friday's close changed from **3.175 to 3.235** between two data runs on 21 Dec",
+    "Investing.com reports about **+2 bp** for both on 21 Dec, the feed shows −3 bp for the 10-year",
+    "German yield moves left out of report and marker",
+    "22 Dec: 21 Dec close now **2.981** instead of 3.057, 22 Dec 3.069 → 2-year again not usable",
+    "23 Dec: feed shows 3.000 → 3.086 for the 2-year; Reuters reports about **+2 bp** → level fits, the previous close does not",
+    "24 Dec: 2-year **3.027 → 3.086**, 23 Dec close changed again → left out",
+    "26 Dec: 10-year closes for 18–23 Dec now fit → DE yield markers added for 21 and 23 Dec · 24 Dec (3.295 → **3.252**) unclear, left out"
+   ],
+   "ziel": {
+    "sym": "EUR"
+   }
+  },
+  {
+   "id": "metall-schluss",
+   "datum": "2026-12-23",
+   "art": "data",
+   "bereich": "Prices",
+   "prio": "low",
+   "titel": "Gold and platinum: feed close differs from reports",
+   "punkte": [
+    "Gold: feed **3624** (+0.6%), Guardian Gold **$3,595.50** at 4:28pm",
+    "Platinum: feed **+2.7%**, Kitco 5pm bid **−0.8%** per Guardian Gold",
+    "A Kitco snapshot at 5:13pm shows **$3,624.90** → timing unclear, not resolved"
+   ],
+   "ziel": {
+    "sym": "GOLD"
+   }
+  },
+  {
+   "id": "kalender-fomc-minutes",
+   "datum": "2026-12-24",
+   "art": "data",
+   "bereich": "Calendar",
+   "prio": "mid",
+   "titel": "Calendar: Fed minutes and BoJ summary missing, jobless claims listed twice",
+   "punkte": [
+    "`ff_calendar.json` has **no entry** for the Fed minutes on 30 Dec 19:00 GMT (Reuters names the date)",
+    "**BoJ Summary of Opinions** on 27 Dec 23:50 GMT also missing (date from the BoJ release schedule)",
+    "Jobless claims appear on **23 and 24 Dec** with the same values — one release, moved forward for the holiday",
+    "Canada GDP: *GDP m/m* without actual, *Monthly GDP MoM* has it → feed status shows a **false gap**",
+    "No entry for the **US auto tariff deadline** on Canada, 1 January — policy dates are not in the feed"
+   ],
+   "ziel": {
+    "tab": "cal"
+   }
+  },
+  {
+   "id": "daily-25-dez",
+   "datum": "2026-12-26",
+   "art": "weakness",
+   "bereich": "Routines",
+   "prio": "mid",
+   "titel": "No daily report for 25 December",
+   "punkte": [
+    "No report session found for the evening of **25 Dec** — cause not known",
+    "App shows *data feeds behind* because of it",
+    "Only Tokyo and crypto traded → covered in the weekly report, markers for 25 Dec added",
+    "Decision: skip the daily report on **25 Dec** and **1 Jan**, or run it anyway?"
+   ]
+  },
+  {
+   "id": "fx-feiertag",
+   "datum": "2026-12-26",
+   "art": "data",
+   "bereich": "Prices",
+   "prio": "low",
+   "titel": "FX closes for 25 December incomplete",
+   "punkte": [
+    "CAD, AUD and NZD have a 25 Dec close; **EUR, GBP, CHF, JPY** end on 24 Dec",
+    "Weekly FX strength mixes both days — AUD **+0.52%** instead of **+0.42%**, top and bottom unchanged"
+   ]
+  },
+  {
+   "id": "ausblick-datum",
+   "datum": "2026-12-26",
+   "art": "weakness",
+   "bereich": "Reports",
+   "prio": "low",
+   "titel": "Week-ahead cover shows the start date one day late",
+   "punkte": [
+    "The app adds **one trading day** to the start date of every report — right for recaps, wrong for the week ahead",
+    "Last week's cover shows **22 Dec – 25 Dec** instead of 21 Dec – 25 Dec",
+    "This week: start set to the **Sunday open** (27 Dec) → cover shows 28 Dec correctly",
+    "Suggestion: skip the shift for week-ahead reports in `js/berichte.js` (one line), then reprint last week's PDF"
+   ]
+  },
+  {
+   "id": "routinen-luecke-2512",
+   "datum": "2026-12-28",
+   "art": "weakness",
+   "bereich": "Routines",
+   "prio": "high",
+   "titel": "Routines did not produce reports on 25 and 27 December",
+   "punkte": [
+    "The scheduled runs reached the host session, but **no worker session was started** (25 Dec: approval left open; 27 Dec: report held back)",
+    "Weekend update for **27 Dec** rebuilt on 28 Dec from the price feed",
+    "Since 28 Dec all four routines run **directly in the host session** — no new sessions",
+    "*No daily report for 25 Dec:* Christmas, no FX or index closes"
+   ]
+  }
+ ]
 }

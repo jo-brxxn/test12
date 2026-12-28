@@ -443,6 +443,22 @@
     "Same driver: OIL ■ · NATGAS ▼"
    ],
    "src": "FXEmpire / EnergyNow, Dec 24"
+  },
+  {
+   "id": "dt_2026-12-28_en3_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "dt_2026-12-28_en3",
+   "g": "Oil steady",
+   "d": "2026-12-28",
+   "st": "detail",
+   "t": "Oil steady, shook off the US strike on Cuba",
+   "p": [
+    "US SPR at lowest since 1982 (OilPrice)",
+    "OIL -1.5% · NATGAS -15.2%",
+    "Same driver: OIL ▼ · NATGAS ▼"
+   ],
+   "src": "Reuters / OilPrice, Dec 28"
   }
  ]
 }

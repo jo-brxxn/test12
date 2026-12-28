@@ -786,6 +786,34 @@
     "Same driver: USD ▼ · EUR ▲ · GBP ▲ · CHF ▲ · JPY ▼ · CAD ■ · AUD ■ · NZD ■"
    ],
    "src": "Reuters, Dec 24"
+  },
+  {
+   "id": "dt_2026-12-28_USD_0",
+   "a": "USD",
+   "b": "bull",
+   "d": "2026-12-28",
+   "st": "detail",
+   "t": "Strongest major after the US strikes on Cuba",
+   "p": [
+    "Goods trade deficit at a record -162.7B (fc -147.2B)"
+   ],
+   "src": "Reuters / ForexLive, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-28_fx0_USD",
+   "a": "USD",
+   "b": "bull",
+   "grp": "dt_2026-12-28_fx0",
+   "g": "Dollar bid on Cuba strikes",
+   "d": "2026-12-28",
+   "st": "detail",
+   "t": "US attack on Cuba lifts the dollar; yen weakest despite BoJ weak-yen warning",
+   "p": [
+    "UK and Canada closed (bank holiday)",
+    "Vs basket: USD +0.25% · CAD +0.13% · GBP +0.05% · CHF +0.02% · AUD -0.05% · EUR -0.06% · JPY -0.16% · NZD -0.18%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ■ · AUD ■ · NZD ▼"
+   ],
+   "src": "Reuters, Dec 28"
   }
  ]
 }

@@ -665,6 +665,21 @@
    "t": "Little changed after Tokyo CPI and the record budget",
    "p": [],
    "src": "Reuters, Dec 25"
+  },
+  {
+   "id": "dt_2026-12-28_yld5_JPYIELD",
+   "a": "JPYIELD",
+   "b": "neu",
+   "grp": "dt_2026-12-28_yld5",
+   "g": "Yields little changed",
+   "d": "2026-12-28",
+   "st": "detail",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "10Y: CHF +4.26% · AUD +0.37% · JPY +0.11% · USD +0.04% · EUR +0.03% · CAD +0.00%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■"
+   ],
+   "src": "TradingView price data, Dec 28"
   }
  ]
 }

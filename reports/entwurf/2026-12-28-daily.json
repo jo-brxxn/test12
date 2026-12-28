@@ -1,0 +1,513 @@
+{
+ "id": "2026-12-28-daily",
+ "typ": "daily",
+ "datum": "2026-12-28",
+ "von": "2026-12-24",
+ "bis": "2026-12-28",
+ "stand": "2026-12-28T22:30Z",
+ "titel": "US strikes on Cuba lift the dollar and weigh on stocks — chipmakers lower as the China chip bill becomes law",
+ "ton": "risk-off",
+ "kernsatz": "**Cuba strikes** lift **USD**, stocks and gold lower · chip bill becomes law unsigned · **JPY** weakest despite BoJ weak-yen warning",
+ "punkte": [
+  "**US strikes on Cuba:** Trump called them *\"a complete success\"* and said there *\"could be more\"* — Reuters: risk aversion flared",
+  "**USD** {mv:USD} strongest major, **JPY** {mv:JPY} weakest despite the BoJ weak-yen warning — UK and Canada closed (bank holiday)",
+  "**S&P 500** {mv:SP500}, **Nasdaq 100** {mv:NAS}: chipmakers lower after Trump let the **China AI chip bill** become law unsigned",
+  "**Gold** {mv:GOLD} and **silver** {mv:SILVER} lower on the stronger dollar and Fed hike bets — no haven bid",
+  "**US goods trade deficit** at a record {rel:USD|Goods Trade Balance} · **Dallas Fed** {rel:USD|Dallas Fed Manufacturing Index}"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "NVDA",
+  "GOLD",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No decision · minutes **Wed 30 Dec** · next decision **27 Jan**",
+   "lesart": "in line",
+   "erwartet": [
+    "January hike: **85%** at the last check (24 Dec, Reuters) — *no updated pricing in the feed today*",
+    "Goldman Sachs 2027: **two hikes, then a cut** (MarketWatch)"
+   ],
+   "gesagt": [
+    "Trump: the Fed is the *\"most dangerous enemy\"* of the US, calls for lower rates (CNBC)",
+    "*No statement by a voting policymaker found today*"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y}",
+    "USD {mv:USD}"
+   ],
+   "folge": [
+    "Dollar higher with the 2-year barely changed → **haven flow** after the Cuba strikes, not a Fed repricing",
+    "Reuters names **Fed hike bets** as a weight on gold — the minutes on Wednesday test the 2027 path"
+   ],
+   "q": [
+    {
+     "t": "Dollar eyes best year since 2022, yuan rises on trade truce",
+     "s": "Reuters via Investing.com",
+     "u": "https://www.investing.com/news/economy-news/dollar-eyes-best-year-since-2022-yuan-rises-on-trade-truce-5103904",
+     "d": "2026-12-24"
+    },
+    "Gold slides over 1% as strong dollar, Fed hike bets weigh",
+    "The Federal Reserve is the 'most dangerous enemy'",
+    "Two Fed hikes, then a surprise cut?"
+   ]
+  },
+  {
+   "bank": "BoJ minutes",
+   "ccy": "JPY",
+   "sitzung": "2026-12-18",
+   "entscheid": "Summary of Opinions from the **17–18 Dec** meeting (hike to **1.50%**)",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Rate path after the hike was the open question for USD/JPY"
+   ],
+   "gesagt": [
+    "Members **flagged concerns over the weak yen** (Bloomberg)",
+    "Debate over the **inflationary impact of the weak yen** (TradingView)",
+    "Arguments for **further hikes** remain (BigGo summary)"
+   ],
+   "markt": [
+    "JPY {mv:JPY} — lower despite the summary",
+    "Reuters: yen **on intervention watch**"
+   ],
+   "folge": [
+    "Summary hawkish, yen still weaker → the **dollar leg** dominated today",
+    "Weak-yen concern in the minutes raises the bar for further JPY losses"
+   ],
+   "vorschlaege": [
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Members debated the inflationary impact of the weak yen (Summary of Opinions, 17–18 Dec)"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Summary shows unease over the weak yen and arguments for further rate hikes"
+    },
+    {
+     "s": "wirt",
+     "b": "bear",
+     "t": "November factory output rose only 0.2% m/m, below forecast"
+    }
+   ],
+   "q": [
+    "BOJ Flagged Concerns Over Weak Yen During December Meeting",
+    "Bank of Japan debated inflationary impact of weak yen",
+    "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+    "Dollar strengthens amid shaky sentiment, yen on intervention watch"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Haven flow into the dollar, not into gold, yen or franc",
+   "b": "bear",
+   "p": [
+    "USD {mv:USD} higher, but **gold** {mv:GOLD}, **JPY** {mv:JPY} and **CHF** {mv:CHF} did not gain → the dollar took the haven flow",
+    "US 2y {y:USD|2Y} barely moved → no new view on the Fed, a **flow** move",
+    "ForexLive: the strikes are *\"more of a headline risk than a macro risk, for now\"* — oil steady (Reuters)",
+    "**Read:** without escalation the dollar bid can fade; with more strikes (Trump: *\"could be more\"*) it extends"
+   ],
+   "q": [
+    "US attack on Cuba pressures world stocks, lifts dollar",
+    "US attack on Cuba more of a headline risk",
+    "Oil prices steady, shaking off US strike on Cuba",
+    "Trump says there"
+   ]
+  },
+  {
+   "titel": "Chip bill: the risk named on 24 Dec is now law",
+   "b": "bear",
+   "p": [
+    "Trump will **not sign** the China AI chip bill but **lets it become law** (Reuters)",
+    "Chipmakers lower: Nvidia {mv:NVDA}, AMD {mv:AMD}, Micron {mv:MU}, TSMC {mv:TSM}",
+    "**Rare-earth stocks higher** (OilPrice) and **grains lower** on China retaliation risk (Bloomberg) → market prices a Chinese response",
+    "**Read:** Beijing's answer is the next catalyst — rare earths remain the main lever"
+   ],
+   "q": [
+    "Trump will not sign China AI chip bill but will let it become law",
+    "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
+    "Rare Earth Stocks Climb as Trump Lets China Chip Bill Pass",
+    "Grains Plunge as US Chip Curbs Risk China Trade Retaliation"
+   ]
+  },
+  {
+   "titel": "Weak US data did not weigh on the dollar",
+   "b": "neutral",
+   "p": [
+    "Goods deficit at a record {rel:USD|Goods Trade Balance}, Dallas Fed {rel:USD|Dallas Fed Manufacturing Index}",
+    "USD still {mv:USD} → today's moves were driven by **geopolitics**, not data",
+    "A record deficit lowers Q4 GDP tracking — *a dovish input the market ignored today*"
+   ],
+   "q": [
+    "US Merchandise-Trade Deficit Unexpectedly Widens to Record",
+    "US advanced good trade balance",
+    "Dallas Fed December manufacturing business index"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Dollar strength and hike bets — break toward the 60-day low",
+   "these": [
+    "Close {last} = 20-day low, gold lower with the dollar despite a geopolitical shock",
+    "Reuters: strong dollar and **Fed hike bets** weigh"
+   ],
+   "trigger": [
+    "Daily close **below {l60}** (60-day low)"
+   ],
+   "bestaetigung": [
+    "USD holds today's gain",
+    "Fed minutes (Wed) confirm the 2027 hike path"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)"
+   ],
+   "termine": [
+    "FOMC minutes — Wed 30 Dec 19:00 GMT",
+    "US jobless claims — Thu 31 Dec 13:30 GMT"
+   ],
+   "q": [
+    "Gold slides over 1% as strong dollar, Fed hike bets weigh"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "USD bid on the Cuba strikes — UK and Canada closed",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest major on haven demand",
+     "p": [
+      "Reuters: **US attack on Cuba lifts dollar**",
+      "2y {y:USD|2Y} barely moved"
+     ],
+     "q": [
+      "US attack on Cuba pressures world stocks, lifts dollar",
+      "Dollar strengthens amid shaky sentiment"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Weakest major despite a hawkish BoJ summary",
+     "p": [
+      "Summary flags the **weak yen**",
+      "*On intervention watch* (Reuters)"
+     ],
+     "q": [
+      "BOJ Flagged Concerns Over Weak Yen",
+      "Dollar strengthens amid shaky sentiment"
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Lower with the dollar bid",
+     "p": [
+      "*No eurozone release today*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NZD",
+     "b": "bear",
+     "t": "Among the weakest — high-beta currency on a risk-off day",
+     "p": [
+      "*No NZ release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "AUD",
+     "b": "neutral",
+     "t": "Little changed despite weaker stocks",
+     "p": [
+      "*No Australian release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CAD",
+     "b": "bull",
+     "t": "Second strongest with the market closed — auto tariff deadline ahead",
+     "p": [
+      "Trump could raise tariffs on Canadian vehicles and parts to **50% on 1 Jan** (CNBC)"
+     ],
+     "q": [
+      "Trump could hike tariffs on Canadian vehicles"
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "Little changed — UK closed",
+     "p": [
+      "*Bank holiday*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "Little changed — no haven bid for the franc",
+     "p": [
+      "*Dollar took the haven flow*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Gold and silver lower on the dollar, oil steady",
+   "zeilen": [
+    {
+     "a": "GOLD",
+     "b": "bear",
+     "t": "Lower by more than 1% on the dollar and hike bets",
+     "p": [
+      "No haven bid despite the Cuba strikes"
+     ],
+     "q": [
+      "Gold slides over 1% as strong dollar, Fed hike bets weigh"
+     ]
+    },
+    {
+     "a": "SILVER",
+     "b": "bear",
+     "t": "Underperformed gold",
+     "p": [
+      "*Moved with gold, higher beta*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Steady, shook off the Cuba strike",
+     "p": [
+      "US **SPR at 255.7m barrels**, lowest since 1982 (OilPrice)",
+      "Iran stepped up attacks on ships; US pushes for direct talks"
+     ],
+     "q": [
+      "Oil prices steady, shaking off US strike on Cuba",
+      "U.S. Oil Reserve Sinks",
+      "Iran Steps Up Attacks on Ships"
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "Lower — European gas near a four-month low",
+     "p": [
+      "Stock draws slowing"
+     ],
+     "q": [
+      "European Gas Prices Near Four-Month Low"
+     ]
+    },
+    {
+     "a": "COPPER",
+     "b": "bear",
+     "t": "Lower with risk sentiment",
+     "p": [
+      "*China retaliation risk after the chip bill*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "Stocks lower on the chip bill and Cuba",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Lower on China bill jitters and the Cuba strikes",
+     "p": [
+      "Reuters: bull market **under pressure** as 2027 nears"
+     ],
+     "q": [
+      "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
+      "US stock bull market under pressure"
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "Underperformed — chipmakers led losses",
+     "p": [
+      "Chip bill becomes law without a signature"
+     ],
+     "q": [
+      "Wall St drops on China bill jitters",
+      "Trump will not sign China AI chip bill"
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bear",
+     "t": "Lower — factory output missed",
+     "p": [
+      "November output {rel:JPY|Prelim Industrial Production m/m}"
+     ],
+     "q": [
+      "Japan November factory output edges up 0.2%"
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Higher from Wednesday's close — first session after Christmas",
+     "p": [
+      "*No single headline found — moved with its group*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "Chips and space names led losses",
+   "zeilen": [
+    {
+     "a": "NVDA",
+     "b": "bear",
+     "t": "Lower as the chip bill becomes law",
+     "p": [
+      "AMD {mv:AMD} · Micron {mv:MU} · TSMC {mv:TSM}"
+     ],
+     "q": [
+      "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall"
+     ]
+    },
+    {
+     "a": "ORCL",
+     "b": "bear",
+     "t": "Among the weakest megacaps",
+     "p": [
+      "*No single headline found — moved with the AI group*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "TSLA",
+     "b": "bear",
+     "t": "Lower with risk sentiment",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "RKLB",
+     "b": "bear",
+     "t": "Space names sharply lower",
+     "p": [
+      "ASTS {mv:ASTS} · LUNR {mv:LUNR} · PL {mv:PL}",
+      "*No single headline found — moved with its group*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower with risk assets",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "bear",
+     "t": "Lower with stocks on the risk-off day",
+     "p": [
+      "ETH {mv:ETH} · SOL {mv:SOL}",
+      "ForexLive: what the Cuba pressure could mean for oil, gold, Bitcoin and stocks"
+     ],
+     "q": [
+      "Trump turns up the pressure on Cuba"
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "USD",
+   "name": "Goods Trade Balance",
+   "b": "bear",
+   "note": "Record deficit"
+  },
+  {
+   "ccy": "USD",
+   "name": "Dallas Fed Manufacturing Index",
+   "b": "bear",
+   "note": "Back below zero"
+  },
+  {
+   "ccy": "JPY",
+   "name": "Prelim Industrial Production m/m",
+   "b": "bear",
+   "note": "Below forecast"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "USD",
+   "t": "FOMC minutes (Wed 30 Dec 19:00 GMT)",
+   "note": "2027 hike path after the December hike"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Possible 50% US tariff on Canadian vehicles (1 Jan)",
+   "note": "CNBC: Trump could raise it on 1 Jan",
+   "q": [
+    "Trump could hike tariffs on Canadian vehicles"
+   ]
+  },
+  {
+   "ccy": "CNY",
+   "t": "NBS manufacturing PMI (Thu 31 Dec 01:30 GMT)",
+   "note": "Forecast 49.5 after 49.4"
+  },
+  {
+   "ccy": "USD",
+   "t": "Jobless claims (Thu 31 Dec 13:30 GMT)",
+   "note": "Forecast 189K after 181K"
+  }
+ ],
+ "beobachten": [
+  "**More strikes on Cuba** — Trump: *\"could be more\"*",
+  "**China's response** to the chip bill — rare earths",
+  "**Yen intervention** — JPY weakest despite the BoJ weak-yen warning",
+  "**FOMC minutes** on Wednesday"
+ ]
+}
