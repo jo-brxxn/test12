@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "id": "2026-12-27-weekend",
+ "typ": "weekend",
+ "datum": "2026-12-27",
+ "von": "2026-12-24",
+ "bis": "2026-12-27",
+ "basis": {
+  "von": "2026-12-24",
+  "bis": "2026-12-24"
+ },
+ "stand": "2026-12-28T10:00Z",
+ "erstellt": "2026-12-28T10:00:00.000Z",
+ "titel": "Quiet weekend: crypto up, oil and gold little changed — no central-bank news found",
+ "ton": "mixed",
+ "kernsatz": "**BTC** {mv:BTC} and **ETH** {mv:ETH} higher from Friday's close · **Oil** {mv:OIL} lower · no new **central-bank** pricing found",
+ "punkte": [
+  "**Friday close = 24 Dec** — 25 Dec (Christmas) had no closes for FX or equity indices in the price feed",
+  "**BTC** {mv:BTC} and **ETH** {mv:ETH} from 24 Dec to the 27 Dec close — crypto trades through the weekend",
+  "**Oil** {mv:OIL} and **gold** {mv:GOLD} from 24 Dec to 27 Dec — only the Sunday close is in the feed",
+  "**Bank of Israel:** governor Amir Yaron announced his resignation, to step down by March (Bloomberg, 27 Dec)",
+  "*No central-bank speakers or new rate pricing found for the weekend* — web search returned no coverage of 26–27 Dec 2026 markets"
+ ],
+ "kennzahlen": [
+  {
+   "a": "BTC",
+   "name": "Bitcoin",
+   "m": 0.14,
+   "art": "pct"
+  },
+  {
+   "a": "ETH",
+   "name": "Ethereum",
+   "m": 1.13,
+   "art": "pct"
+  },
+  {
+   "a": "OIL",
+   "name": "Crude oil",
+   "m": -0.57,
+   "art": "pct"
+  },
+  {
+   "a": "GOLD",
+   "name": "Gold",
+   "m": 0.21,
+   "art": "pct"
+  },
+  {
+   "a": "USD",
+   "name": "US dollar",
+   "m": 0.05,
+   "art": "pct"
+  }
+ ],
+ "staerke": [],
+ "tage": [],
+ "abschnitte": [],
+ "zentralbanken": [],
+ "analyse": [],
+ "setups": [],
+ "termine": [],
+ "weiter": [],
+ "beobachten": []
+}

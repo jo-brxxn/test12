@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-27-weekend",
+   "typ": "weekend",
+   "datum": "2026-12-27",
+   "von": "2026-12-24",
+   "bis": "2026-12-27",
+   "titel": "Quiet weekend: crypto up, oil and gold little changed — no central-bank news found",
+   "ton": "mixed",
+   "kernsatz": "**BTC** (+4.63%) and **ETH** (+2.34%) higher from Friday's close · **Oil** (−0.31%) lower · no new **central-bank** pricing found",
+   "pdf": {
+    "seiten": 2,
+    "kb": 155
+   }
+  },
+  {
    "id": "2026-12-26-weekly",
    "typ": "weekly",
    "datum": "2026-12-26",
@@ -338,5 +352,5 @@
    }
   }
  ],
- "stand": "2026-12-26T10:45:09.935Z"
+ "stand": "2026-12-28T20:07:31.683Z"
 }
