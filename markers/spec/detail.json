@@ -1626,5 +1626,69 @@
     "src": "Reuters, Dec 28"
    }
   ]
+ },
+ {
+  "d": "2026-12-29",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar holds gains",
+    "t": "Dollar near a 22-month high before the Fed minutes",
+    "p": [
+     "AUD strongest, CHF weakest"
+    ],
+    "src": "Reuters, Dec 29"
+   },
+   {
+    "k": "risk",
+    "n": "AI names lower",
+    "t": "S&P 500, Nasdaq lower as AI worries and rising yields stir caution",
+    "p": [
+     "Nikkei higher, STOXX 600 flat"
+    ],
+    "src": "Reuters, Dec 29"
+   },
+   {
+    "k": "met",
+    "n": "Gold lower",
+    "t": "Gold falls as dollar firms, traders eye Fed minutes",
+    "src": "Reuters, Dec 29"
+   },
+   {
+    "k": "en",
+    "n": "Oil lower",
+    "t": "Oil dips despite tanker attacks off Iraq and in Hormuz",
+    "p": [
+     "API crude build 8.5M (fc -0.45M)"
+    ],
+    "src": "Reuters / ForexLive calendar, Dec 29"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 29"
+   },
+   {
+    "k": "yld",
+    "n": "Yields higher",
+    "t": "Treasuries fall as Cuba attack fuels fiscal and inflation fears",
+    "src": "Bloomberg, Dec 29"
+   }
+  ],
+  "s": [
+   {
+    "a": "MU",
+    "b": "bear",
+    "t": "Weakest chip name on AI worries",
+    "src": "Reuters, Dec 29"
+   },
+   {
+    "a": "USYIELD",
+    "b": "bull",
+    "t": "10y higher on fiscal and inflation fears after Cuba",
+    "src": "Bloomberg, Dec 29"
+   }
+  ]
  }
 ]

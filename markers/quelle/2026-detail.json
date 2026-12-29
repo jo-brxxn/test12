@@ -2428,7 +2428,7 @@
 "st": "detail",
 "t": "ECB hikes, BoE holds → yields higher",
 "p": [
-"10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%"
+"10Y: CHF +15.89% · JPY +3.73% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47% · AUD +1.35%"
 ],
 "src": "CNBC / Reuters, Dec 17"
 },
@@ -2597,14 +2597,14 @@
 "CHYIELD": "neu",
 "JPYIELD": "neu",
 "CAYIELD": "neu",
-"AUYIELD": "neu",
+"AUYIELD": "bull",
 "NZYIELD": "neu"
 },
 "d": "2026-12-18",
 "st": "detail",
 "t": "Williams: AI-driven inflation likely requires higher rates",
 "p": [
-"10Y: CHF +4.44% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · AUD -0.35% · GBP -0.46%"
+"10Y: CHF +4.44% · AUD +0.78% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · GBP -0.46%"
 ],
 "src": "CNBC, Dec 18"
 },
@@ -2806,7 +2806,7 @@
 "st": "detail",
 "t": "Yields rise ahead of Core PCE, oil adds pressure",
 "p": [
-"10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD -0.02%"
+"10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD +0.02%"
 ],
 "src": "CNBC / Investing.com, Dec 21"
 },
@@ -2982,14 +2982,14 @@
 "CHYIELD": "neu",
 "JPYIELD": "neu",
 "CAYIELD": "neu",
-"AUYIELD": "bull",
+"AUYIELD": "neu",
 "NZYIELD": "neu"
 },
 "d": "2026-12-22",
 "st": "detail",
 "t": "Little movement ahead of US Core PCE",
 "p": [
-"10Y: EUR +0.74% · AUD +0.65% · CHF +0.36% · JPY +0.07% · USD +0.00% · GBP -0.04% · NZD -0.11% · CAD -0.27%"
+"10Y: EUR +0.74% · AUD +0.50% · CHF +0.36% · JPY +0.07% · USD +0.00% · GBP -0.04% · NZD -0.11% · CAD -0.27%"
 ],
 "src": "CNBC, Dec 22"
 },
@@ -3177,14 +3177,14 @@
 "CHYIELD": "neu",
 "JPYIELD": "neu",
 "CAYIELD": "neu",
-"AUYIELD": "neu",
+"AUYIELD": "bull",
 "NZYIELD": "neu"
 },
 "d": "2026-12-23",
 "st": "detail",
 "t": "Core PCE in line, outlook for Fed hikes confirmed",
 "p": [
-"10Y: CHF +2.17% · JPY +0.74% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%"
+"10Y: CHF +2.17% · JPY +0.74% · AUD +0.63% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · NZD -0.11%"
 ],
 "src": "Bloomberg, Dec 23"
 },
@@ -3389,7 +3389,7 @@
 "st": "detail",
 "t": "Quiet holiday trade, early bond close",
 "p": [
-"10Y: USD +0.20% · JPY +0.11% · AUD -0.10% · NZD -0.11% · GBP -0.30% · CAD -0.80%"
+"10Y: USD +0.20% · JPY +0.11% · NZD -0.11% · AUD -0.25% · GBP -0.30% · CAD -0.80%"
 ],
 "src": "CNBC, Dec 24"
 },
@@ -3554,16 +3554,16 @@
 "GBP": "neu",
 "CHF": "neu",
 "JPY": "bear",
-"CAD": "neu",
+"CAD": "bull",
 "AUD": "neu",
-"NZD": "bear"
+"NZD": "neu"
 },
 "d": "2026-12-28",
 "st": "detail",
 "t": "US attack on Cuba lifts the dollar; yen weakest despite BoJ weak-yen warning",
 "p": [
 "UK and Canada closed (bank holiday)",
-"Vs basket: USD +0.25% · CAD +0.13% · GBP +0.05% · CHF +0.02% · AUD -0.05% · EUR -0.06% · JPY -0.16% · NZD -0.18%"
+"Vs basket: USD +0.27% · CAD +0.22% · GBP +0.04% · AUD +0.03% · CHF -0.09% · EUR -0.11% · NZD -0.13% · JPY -0.23%"
 ],
 "src": "Reuters, Dec 28"
 },
@@ -3572,7 +3572,7 @@
 "g": "Chips lower",
 "a": {
 "SP500": "neu",
-"NAS": "bear",
+"NAS": "neu",
 "RUSSELL": "neu",
 "DAX": "bull",
 "NIKKEI": "neu",
@@ -3580,22 +3580,22 @@
 "MSFT": "bear",
 "GOOGL": "bear",
 "AMZN": "neu",
-"NVDA": "bear",
+"NVDA": "neu",
 "META": "bear",
 "TSLA": "bear",
-"AVGO": "bear",
+"AVGO": "bull",
 "ORCL": "bear",
-"AMD": "bear",
-"INTC": "bear",
+"AMD": "bull",
+"INTC": "bull",
 "PLTR": "bear",
-"CRWV": "bear",
+"CRWV": "bull",
 "MU": "bear",
-"TSM": "bear",
+"TSM": "neu",
 "JPM": "neu",
-"BAC": "bear",
+"BAC": "neu",
 "GS": "neu",
-"MS": "bear",
-"SPCX": "bear",
+"MS": "neu",
+"SPCX": "neu",
 "RKLB": "bear",
 "ASTS": "bear",
 "LUNR": "bear",
@@ -3606,7 +3606,7 @@
 "t": "Wall St drops on China chip bill jitters and Cuba strikes; chipmakers fall",
 "p": [
 "Chip bill becomes law without Trump's signature",
-"DAX +0.5% · JPM -0.1% · RUSSELL -0.4% · AMZN -0.4% · GS -0.5% · SP500 -0.5% · NIKKEI -0.5% · AVGO -0.5% · INTC -0.5% · MS -0.6% · MSFT -0.6% · BAC -0.6% · AAPL -0.6% · SPCX -0.8% · NAS -0.9% · PLTR -1.3% · NVDA -1.4% · TSM -1.4% · GOOGL -1.6% · META -1.7% · AMD -2.3% · TSLA -2.9% · CRWV -2.9% · MU -3.2% · ORCL -3.6% · RKLB -4.9% · PL -5.7% · ASTS -6.9% · LUNR -7.3%"
+"INTC +2.4% · AVGO +1.4% · CRWV +1.3% · AMD +0.6% · DAX +0.6% · NVDA +0.0% · TSM -0.0% · JPM -0.0% · AMZN -0.1% · SP500 -0.2% · GS -0.2% · NAS -0.3% · RUSSELL -0.3% · MS -0.4% · SPCX -0.4% · BAC -0.5% · NIKKEI -0.5% · AAPL -0.6% · MSFT -0.6% · PLTR -0.6% · GOOGL -0.9% · META -1.1% · MU -1.8% · ORCL -2.0% · TSLA -2.0% · PL -3.6% · RKLB -4.0% · ASTS -4.9% · LUNR -5.7%"
 ],
 "src": "Reuters, Dec 28"
 },
@@ -3624,7 +3624,7 @@
 "st": "detail",
 "t": "Gold slides over 1% as strong dollar, Fed hike bets weigh",
 "p": [
-"IRONORE +0.2% · COPPER -0.9% · PLATINUM -1.0% · GOLD -1.3% · SILVER -2.1%"
+"IRONORE +0.2% · COPPER -0.5% · PLATINUM -1.0% · GOLD -1.2% · SILVER -1.8%"
 ],
 "src": "Reuters, Dec 28"
 },
@@ -3640,7 +3640,7 @@
 "t": "Oil steady, shook off the US strike on Cuba",
 "p": [
 "US SPR at lowest since 1982 (OilPrice)",
-"OIL -1.5% · NATGAS -15.2%"
+"OIL -1.0% · NATGAS -22.4%"
 ],
 "src": "Reuters / OilPrice, Dec 28"
 },
@@ -3649,13 +3649,13 @@
 "g": "Crypto lower",
 "a": {
 "BTC": "bear",
-"SOL": "bear"
+"SOL": "neu"
 },
 "d": "2026-12-28",
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"BTC -1.8% · SOL -1.9%"
+"SOL +0.5% · BTC -0.6%"
 ],
 "src": "TradingView price data, Dec 28"
 },
@@ -3664,17 +3664,17 @@
 "g": "Yields little changed",
 "a": {
 "USYIELD": "neu",
-"DEYIELD": "neu",
+"DEYIELD": "bull",
 "CHYIELD": "neu",
 "JPYIELD": "neu",
-"CAYIELD": "neu",
+"CAYIELD": "bull",
 "AUYIELD": "neu"
 },
 "d": "2026-12-28",
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"10Y: CHF +4.26% · AUD +0.37% · JPY +0.11% · USD +0.04% · EUR +0.03% · CAD +0.00%"
+"10Y: CHF +3.01% · EUR +1.75% · CAD +1.11% · AUD +0.37% · USD +0.36% · JPY -0.07%"
 ],
 "src": "TradingView price data, Dec 28"
 },
@@ -3709,6 +3709,161 @@
 "t": "Trump lets the China AI chip bill become law unsigned",
 "p": [],
 "src": "Reuters, Dec 28"
+},
+{
+"id": "dt_2026-12-29_fx0",
+"g": "Dollar holds gains",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "Dollar near a 22-month high before the Fed minutes",
+"p": [
+"AUD strongest, CHF weakest",
+"Vs basket: AUD +0.11% · GBP +0.08% · JPY +0.03% · USD +0.01% · NZD -0.01% · EUR -0.03% · CAD -0.06% · CHF -0.12%"
+],
+"src": "Reuters, Dec 29"
+},
+{
+"id": "dt_2026-12-29_risk1",
+"g": "AI names lower",
+"a": {
+"SP500": "neu",
+"NAS": "bear",
+"RUSSELL": "neu",
+"DAX": "neu",
+"NIKKEI": "bull",
+"AAPL": "neu",
+"MSFT": "neu",
+"GOOGL": "bear",
+"AMZN": "neu",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "neu",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "neu",
+"BAC": "neu",
+"GS": "neu",
+"MS": "bear",
+"SPCX": "neu",
+"RKLB": "bear",
+"ASTS": "neu",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "S&P 500, Nasdaq lower as AI worries and rising yields stir caution",
+"p": [
+"Nikkei higher, STOXX 600 flat",
+"NIKKEI +1.3% · PLTR +0.8% · DAX +0.1% · SPCX +0.0% · AMZN -0.0% · JPM -0.1% · BAC -0.1% · AAPL -0.1% · ASTS -0.1% · RUSSELL -0.2% · SP500 -0.3% · MSFT -0.4% · TSLA -0.4% · GS -0.5% · NAS -0.6% · MS -0.7% · META -1.0% · RKLB -1.0% · NVDA -1.2% · AMD -1.5% · AVGO -1.5% · TSM -1.6% · GOOGL -1.6% · INTC -1.6% · PL -1.9% · ORCL -2.1% · LUNR -2.1% · CRWV -2.3% · MU -4.7%"
+],
+"src": "Reuters, Dec 29"
+},
+{
+"id": "dt_2026-12-29_met2",
+"g": "Gold lower",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bull",
+"COPPER": "bear",
+"IRONORE": "neu"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "Gold falls as dollar firms, traders eye Fed minutes",
+"p": [
+"PLATINUM +1.1% · IRONORE -0.2% · COPPER -0.9% · GOLD -1.4% · SILVER -1.7%"
+],
+"src": "Reuters, Dec 29"
+},
+{
+"id": "dt_2026-12-29_en3",
+"g": "Oil lower",
+"a": {
+"OIL": "bear",
+"NATGAS": "bull"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "Oil dips despite tanker attacks off Iraq and in Hormuz",
+"p": [
+"API crude build 8.5M (fc -0.45M)",
+"NATGAS +1.4% · OIL -1.7%"
+],
+"src": "Reuters / ForexLive calendar, Dec 29"
+},
+{
+"id": "dt_2026-12-29_cry4",
+"g": "Crypto lower",
+"a": {
+"BTC": "bear",
+"SOL": "bear"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "No single headline found — moved with its group",
+"p": [
+"SOL -1.7% · BTC -2.0%"
+],
+"src": "TradingView price data, Dec 29"
+},
+{
+"id": "dt_2026-12-29_yld5",
+"g": "Yields higher",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "bear",
+"GBYIELD": "bull",
+"CHYIELD": "neu",
+"JPYIELD": "bull",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-29",
+"st": "detail",
+"t": "Treasuries fall as Cuba attack fuels fiscal and inflation fears",
+"p": [
+"10Y: JPY +3.16% · GBP +0.77% · AUD +0.56% · USD +0.52% · NZD +0.32% · CAD -0.29% · EUR -0.91% · CHF -1.72%"
+],
+"src": "Bloomberg, Dec 29"
+},
+{
+"id": "dt_2026-12-29_MU_0",
+"a": "MU",
+"d": "2026-12-29",
+"b": "bear",
+"st": "detail",
+"t": "Weakest chip name on AI worries",
+"p": [],
+"src": "Reuters, Dec 29"
+},
+{
+"id": "dt_2026-12-29_USYIELD_1",
+"a": "USYIELD",
+"d": "2026-12-29",
+"b": "bull",
+"st": "detail",
+"t": "10y higher on fiscal and inflation fears after Cuba",
+"p": [],
+"src": "Bloomberg, Dec 29"
 }
 ]
 }

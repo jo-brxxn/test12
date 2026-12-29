@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
  "punkte": [
   {
@@ -319,6 +319,19 @@
     "Weekend update for **27 Dec** rebuilt on 28 Dec from the price feed",
     "Since 28 Dec all four routines run **directly in the host session** — no new sessions",
     "*No daily report for 25 Dec:* Christmas, no FX or index closes"
+   ]
+  },
+  {
+   "id": "dxy-korb",
+   "datum": "2026-12-29",
+   "art": "data",
+   "bereich": "Prices",
+   "prio": "low",
+   "titel": "Dollar index close does not match the FX closes",
+   "punkte": [
+    "29 Dec: dollar index in `price_data.json` **+0.41%**, but the eight FX closes give USD **+0.01%** vs basket",
+    "Cause not found yet — index and FX closes may come from different times of day",
+    "Reports use the basket from the FX closes, not the index"
    ]
   }
  ]

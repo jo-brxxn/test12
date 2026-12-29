@@ -685,10 +685,26 @@
    "t": "Wall St drops on China chip bill jitters and Cuba strikes; chipmakers fall",
    "p": [
     "Chip bill becomes law without Trump's signature",
-    "DAX +0.5% · JPM -0.1% · RUSSELL -0.4% · AMZN -0.4% · GS -0.5% · SP500 -0.5% · NIKKEI -0.5% · AVGO -0.5% · INTC -0.5% · MS -0.6% · MSFT -0.6% · BAC -0.6% · AAPL -0.6% · SPCX -0.8% · NAS -0.9% · PLTR -1.3% · NVDA -1.4% · TSM -1.4% · GOOGL -1.6% · META -1.7% · AMD -2.3% · TSLA -2.9% · CRWV -2.9% · MU -3.2% · ORCL -3.6% · RKLB -4.9% · PL -5.7% · ASTS -6.9% · LUNR -7.3%",
-    "Same driver: SP500 ■ · NAS ▼ · RUSSELL ■ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ■ · BAC ▼ · GS ■ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+    "INTC +2.4% · AVGO +1.4% · CRWV +1.3% · AMD +0.6% · DAX +0.6% · NVDA +0.0% · TSM -0.0% · JPM -0.0% · AMZN -0.1% · SP500 -0.2% · GS -0.2% · NAS -0.3% · RUSSELL -0.3% · MS -0.4% · SPCX -0.4% · BAC -0.5% · NIKKEI -0.5% · AAPL -0.6% · MSFT -0.6% · PLTR -0.6% · GOOGL -0.9% · META -1.1% · MU -1.8% · ORCL -2.0% · TSLA -2.0% · PL -3.6% · RKLB -4.0% · ASTS -4.9% · LUNR -5.7%",
+    "Same driver: SP500 ■ · NAS ■ · RUSSELL ■ · DAX ▲ · NIKKEI ■ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ■ · NVDA ■ · META ▼ · TSLA ▼ · AVGO ▲ · ORCL ▼ · AMD ▲ · INTC ▲ · PLTR ▼ · CRWV ▲ · MU ▼ · TSM ■ · JPM ■ · BAC ■ · GS ■ · MS ■ · SPCX ■ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Reuters, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-29_risk1_RUSSELL",
+   "a": "RUSSELL",
+   "b": "neu",
+   "grp": "dt_2026-12-29_risk1",
+   "g": "AI names lower",
+   "d": "2026-12-29",
+   "st": "detail",
+   "t": "S&P 500, Nasdaq lower as AI worries and rising yields stir caution",
+   "p": [
+    "Nikkei higher, STOXX 600 flat",
+    "NIKKEI +1.3% · PLTR +0.8% · DAX +0.1% · SPCX +0.0% · AMZN -0.0% · JPM -0.1% · BAC -0.1% · AAPL -0.1% · ASTS -0.1% · RUSSELL -0.2% · SP500 -0.3% · MSFT -0.4% · TSLA -0.4% · GS -0.5% · NAS -0.6% · MS -0.7% · META -1.0% · RKLB -1.0% · NVDA -1.2% · AMD -1.5% · AVGO -1.5% · TSM -1.6% · GOOGL -1.6% · INTC -1.6% · PL -1.9% · ORCL -2.1% · LUNR -2.1% · CRWV -2.3% · MU -4.7%",
+    "Same driver: SP500 ■ · NAS ▼ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ■ · MSFT ■ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ■ · BAC ■ · GS ■ · MS ▼ · SPCX ■ · RKLB ▼ · ASTS ■ · LUNR ▼ · PL ▼"
+   ],
+   "src": "Reuters, Dec 29"
   }
  ]
 }

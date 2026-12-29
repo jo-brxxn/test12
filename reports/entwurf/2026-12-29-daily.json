@@ -1,0 +1,454 @@
+{
+ "id": "2026-12-29-daily",
+ "typ": "daily",
+ "datum": "2026-12-29",
+ "von": "2026-12-28",
+ "bis": "2026-12-29",
+ "stand": "2026-12-29T22:30Z",
+ "titel": "Dollar holds near a 22-month high before the Fed minutes — Treasuries lower on Cuba-driven fiscal and inflation fears",
+ "ton": "risk-off",
+ "kernsatz": "**USD** holds near a 22-month high · **Treasury yields** higher on fiscal and inflation fears · tech lower · gold and oil down",
+ "punkte": [
+  "**Dollar** holds near a **22-month high** (Reuters) before Wednesday's **FOMC minutes** — USD {mv:USD}, Monday's gain kept",
+  "**Treasuries lower:** 10y {y:USD|10Y}, 2y {y:USD|2Y} — Bloomberg: the Cuba attack fuels **fiscal and inflation fears**",
+  "**S&P 500** {mv:SP500}, **Nasdaq 100** {mv:NAS} on **AI worries and rising yields** — Micron {mv:MU}",
+  "**Gold** {mv:GOLD} with the firmer dollar · **Oil** {mv:OIL} despite new tanker attacks off Iraq and in Hormuz",
+  "**Nikkei** {mv:NIKKEI} — Asia shrugged off the Cuba strikes · JGB 10y {y:JPY|10Y}"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "MU",
+  "GOLD",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No decision · **FOMC minutes Wed 30 Dec** · next decision **27 Jan**",
+   "lesart": "in line",
+   "erwartet": [
+    "January hike: **85%** at the last check (24 Dec, Reuters) — *no updated pricing in the feed*"
+   ],
+   "gesagt": [
+    "*No statement by a voting policymaker found today*",
+    "CBS: key questions for 2027 — inflation and the rate path"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y}",
+    "USD {mv:USD} — holds Monday's gain, near a 22-month high (Reuters)"
+   ],
+   "folge": [
+    "Long end led the rise → **term premium** (fiscal, inflation), not a shift in near-term Fed pricing",
+    "Minutes decide whether the **2027 path** gets priced higher"
+   ],
+   "q": [
+    "Dollar reaches 22-month high as Fed minutes loom",
+    "Treasuries Fall as Attack on Cuba Fuels Fiscal, Inflation Fears",
+    "Gold falls as dollar firms, traders eye Fed minutes",
+    "Key questions facing the Federal Reserve in 2027"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Cuba shifts from a haven trade to a fiscal and inflation trade",
+   "b": "bear",
+   "p": [
+    "Monday: dollar bid, yields flat → **haven flow**",
+    "Tuesday: 10y {y:USD|10Y} higher, dollar holds near a 22-month high → Bloomberg: **fiscal and inflation fears**",
+    "Gold {mv:GOLD} lower for a second day → rising real-rate pressure outweighs the geopolitical bid",
+    "**Read:** higher long-end yields and a strong dollar tighten conditions — the minutes test this further"
+   ],
+   "q": [
+    "Treasuries Fall as Attack on Cuba Fuels Fiscal, Inflation Fears",
+    "Dollar reaches 22-month high as Fed minutes loom",
+    "Gold falls as dollar firms"
+   ]
+  },
+  {
+   "titel": "Oil lower despite more tanker attacks",
+   "b": "bear",
+   "p": [
+    "Tanker attacked off **Iraq**, another in **Hormuz** (UKMTO), a **Qatari LNG carrier** hit",
+    "WTI {mv:OIL} lower anyway · API crude stocks {rel:USD|API Crude Oil Stock Change}",
+    "Brent still above **$90** on Hormuz tensions (OilPrice) → the risk premium sits in Brent, WTI eased on inventories",
+    "**Read:** attacks are priced as routine — only a new escalation lifts WTI"
+   ],
+   "q": [
+    "Oil prices dip despite Gulf tanker attacks",
+    "Tanker attacked off Iraq, another in Hormuz",
+    "Another Qatari LNG Carrier Hit",
+    "Hormuz Tensions Keep Brent Above $90"
+   ]
+  },
+  {
+   "titel": "Rising yields hit AI names, Europe and Japan held up",
+   "b": "neutral",
+   "p": [
+    "Nasdaq 100 {mv:NAS}, Micron {mv:MU}, Oracle {mv:ORCL} — Reuters: **AI worries and rising yields**",
+    "STOXX 600 flat but **longest winning streak in 19 months** · Nikkei {mv:NIKKEI}",
+    "**Read:** pressure is US-specific (yields, AI valuation), not a global risk-off"
+   ],
+   "q": [
+    "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
+    "STOXX 600 closes flat but marks longest winning streak",
+    "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Second down day on the dollar and yields",
+   "these": [
+    "Close {last}, lower for a second day with the dollar at a 22-month high",
+    "Treasury yields higher on fiscal and inflation fears"
+   ],
+   "trigger": [
+    "Daily close **below {l60}** (60-day low)"
+   ],
+   "bestaetigung": [
+    "FOMC minutes hawkish on the 2027 path",
+    "US 10y holds its rise"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)"
+   ],
+   "termine": [
+    "FOMC minutes — Wed 30 Dec 19:00 GMT",
+    "US jobless claims — Thu 31 Dec 13:30 GMT"
+   ],
+   "q": [
+    "Gold falls as dollar firms, traders eye Fed minutes"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Dollar holds its gains before the minutes — AUD strongest, CHF weakest",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "neutral",
+     "t": "Holds near a 22-month high — flat on the day",
+     "p": [
+      "10y {y:USD|10Y} higher on fiscal and inflation fears"
+     ],
+     "q": [
+      "Dollar reaches 22-month high",
+      "Treasuries Fall as Attack on Cuba"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "neutral",
+     "t": "Little changed despite higher JGB yields",
+     "p": [
+      "JGB 10y {y:JPY|10Y}"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "EUR",
+     "b": "neutral",
+     "t": "Little changed — STOXX 600 extends its winning streak",
+     "p": [
+      "*No eurozone release today*"
+     ],
+     "q": [
+      "STOXX 600 closes flat"
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "Little changed in thin trading",
+     "p": [
+      "FTSE 100 flat"
+     ],
+     "q": [
+      "FTSE 100 ends flat"
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Strongest major — small gain",
+     "p": [
+      "*No Australian release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NZD",
+     "b": "neutral",
+     "t": "Little changed",
+     "p": [
+      "*No NZ release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "Little changed — 50% auto tariff decision due 1 Jan",
+     "p": [
+      "*Oil lower*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CHF",
+     "b": "bear",
+     "t": "Weakest major — no haven bid",
+     "p": [
+      "*No Swiss release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Gold and oil lower, platinum and gas higher",
+   "zeilen": [
+    {
+     "a": "GOLD",
+     "b": "bear",
+     "t": "Lower as the dollar firms before the minutes",
+     "p": [
+      "Second down day"
+     ],
+     "q": [
+      "Gold falls as dollar firms, traders eye Fed minutes"
+     ]
+    },
+    {
+     "a": "SILVER",
+     "b": "bear",
+     "t": "Lower with gold",
+     "p": [
+      "*Moved with gold*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Lower despite tanker attacks off Iraq and in Hormuz",
+     "p": [
+      "API crude stocks {rel:USD|API Crude Oil Stock Change}",
+      "Brent above $90 (OilPrice)"
+     ],
+     "q": [
+      "Oil prices dip despite Gulf tanker attacks",
+      "Tanker attacked off Iraq",
+      "Hormuz Tensions Keep Brent Above $90"
+     ]
+    },
+    {
+     "a": "NATGAS",
+     "b": "bull",
+     "t": "Higher — Qatari LNG carrier hit in Hormuz",
+     "p": [
+      "Europe's Russian LNG ban starts with storage at a five-year low"
+     ],
+     "q": [
+      "Another Qatari LNG Carrier Hit",
+      "Europe’s Russian LNG Ban Arrives"
+     ]
+    },
+    {
+     "a": "PLATINUM",
+     "b": "bull",
+     "t": "Higher against the metals trend",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "US lower on yields and AI, Japan higher",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Lower as rising yields stir caution",
+     "p": [
+      "Reuters: **AI worries, rising yields**"
+     ],
+     "q": [
+      "S&P 500, Nasdaq end lower as AI worries"
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "Underperformed on AI names",
+     "p": [
+      "Micron {mv:MU} · Oracle {mv:ORCL}"
+     ],
+     "q": [
+      "S&P 500, Nasdaq end lower as AI worries"
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bull",
+     "t": "Higher — Asia shrugged off the Cuba strikes",
+     "p": [
+      "JGB 10y {y:JPY|10Y}"
+     ],
+     "q": [
+      "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes"
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "neutral",
+     "t": "Little changed — STOXX 600 longest winning streak in 19 months",
+     "p": [
+      "Thin year-end trading"
+     ],
+     "q": [
+      "STOXX 600 closes flat"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI and chip names lower",
+   "zeilen": [
+    {
+     "a": "MU",
+     "b": "bear",
+     "t": "Weakest of the chip names",
+     "p": [
+      "Nvidia {mv:NVDA} · AMD {mv:AMD} · Broadcom {mv:AVGO}"
+     ],
+     "q": [
+      "S&P 500, Nasdaq end lower as AI worries"
+     ]
+    },
+    {
+     "a": "ORCL",
+     "b": "bear",
+     "t": "Lower on AI worries",
+     "p": [
+      "CoreWeave {mv:CRWV}"
+     ],
+     "q": [
+      "S&P 500, Nasdaq end lower as AI worries"
+     ]
+    },
+    {
+     "a": "PLTR",
+     "b": "bull",
+     "t": "Higher against the AI group",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower for a second day",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "bear",
+     "t": "Lower with the strong dollar and rising yields",
+     "p": [
+      "ETH {mv:ETH} · SOL {mv:SOL}",
+      "*No single crypto headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "USD",
+   "name": "S&P/Case-Shiller 20-City Home Price MoM s.a",
+   "b": "bull",
+   "note": "Above forecast"
+  },
+  {
+   "ccy": "USD",
+   "name": "S&P/Case-Shiller Home Price YoY",
+   "b": "neutral",
+   "note": "In line, slower than last month"
+  },
+  {
+   "ccy": "USD",
+   "name": "API Crude Oil Stock Change",
+   "b": "bear",
+   "note": "Large build"
+  },
+  {
+   "ccy": "USD",
+   "name": "7-Year Note Auction Bid-to-Cover",
+   "b": "bear",
+   "note": "Lower than the previous auction"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "USD",
+   "t": "FOMC minutes (Wed 30 Dec 19:00 GMT)",
+   "note": "2027 hike path"
+  },
+  {
+   "ccy": "USD",
+   "t": "Chicago PMI (Wed 30 Dec)",
+   "note": "Forecast 56.1 after 57.4"
+  },
+  {
+   "ccy": "EUR",
+   "t": "Spanish and Italian flash CPI (Wed 30 Dec)",
+   "note": "Spain forecast 3.7% after 4.1%"
+  },
+  {
+   "ccy": "CNY",
+   "t": "NBS manufacturing PMI (Thu 31 Dec 01:30 GMT)",
+   "note": "Forecast 49.5 after 49.4"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Possible 50% US tariff on Canadian vehicles (1 Jan)",
+   "note": "Decision pending"
+  }
+ ],
+ "beobachten": [
+  "**FOMC minutes** — does the 2027 path get priced higher?",
+  "**US 10y** — fiscal and inflation fears after Cuba",
+  "**Tanker attacks** — Brent above $90, WTI eased",
+  "**JGB yields** rising while the yen stays weak"
+ ]
+}

@@ -734,17 +734,32 @@
   {
    "id": "dt_2026-12-28_cry4_SOL",
    "a": "SOL",
-   "b": "bear",
+   "b": "neu",
    "grp": "dt_2026-12-28_cry4",
    "g": "Crypto lower",
    "d": "2026-12-28",
    "st": "detail",
    "t": "No single headline found — moved with its group",
    "p": [
-    "BTC -1.8% · SOL -1.9%",
-    "Same driver: BTC ▼ · SOL ▼"
+    "SOL +0.5% · BTC -0.6%",
+    "Same driver: BTC ▼ · SOL ■"
    ],
    "src": "TradingView price data, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-29_cry4_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-29_cry4",
+   "g": "Crypto lower",
+   "d": "2026-12-29",
+   "st": "detail",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "SOL -1.7% · BTC -2.0%",
+    "Same driver: BTC ▼ · SOL ▼"
+   ],
+   "src": "TradingView price data, Dec 29"
   }
  ]
 }

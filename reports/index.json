@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-29-daily",
+   "typ": "daily",
+   "datum": "2026-12-29",
+   "von": "2026-12-28",
+   "bis": "2026-12-29",
+   "titel": "Dollar holds near a 22-month high before the Fed minutes — Treasuries lower on Cuba-driven fiscal and inflation fears",
+   "ton": "risk-off",
+   "kernsatz": "**USD** holds near a 22-month high · **Treasury yields** higher on fiscal and inflation fears · tech lower · gold and oil down",
+   "pdf": {
+    "seiten": 7,
+    "kb": 349
+   }
+  },
+  {
    "id": "2026-12-28-daily",
    "typ": "daily",
    "datum": "2026-12-28",
@@ -366,5 +380,5 @@
    }
   }
  ],
- "stand": "2026-12-28T22:13:44.681Z"
+ "stand": "2026-12-29T22:11:57.029Z"
 }

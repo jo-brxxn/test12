@@ -1,41 +1,40 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
  "markt": [
   {
    "b": "bull",
-   "t": "**USD** was the strongest major after the US strikes on Cuba — a haven flow, the two-year yield barely moved",
+   "t": "**USD** holds near a multi-month high before the Fed minutes — the gain came on Monday, not today",
    "q": [
-    "Daily report Dec 28"
+    "Daily report Dec 29"
    ]
   },
   {
    "b": "bear",
-   "t": "**JPY** was the weakest major although the BoJ summary flagged the weak yen — intervention risk rises",
+   "t": "**US Treasuries** sold off on fiscal and inflation fears after Cuba — the long end led",
    "q": [
-    "Daily report Dec 28"
+    "Daily report Dec 29"
    ]
   },
   {
    "b": "bear",
-   "t": "**Chipmakers** led losses after the China chip bill became law without a signature — Beijing's answer is pending",
+   "t": "**AI and chip names** fell again as yields rose — Europe and Japan held up",
    "q": [
-    "Daily report Dec 28"
+    "Daily report Dec 29"
    ]
   },
   {
    "b": "bear",
-   "t": "**Gold** fell with the stronger dollar and Fed hike bets — no haven bid despite the Cuba strikes",
+   "t": "**Gold** fell for a second day — rising yields outweigh the geopolitical bid",
    "q": [
-    "Daily report Dec 28"
+    "Daily report Dec 29"
    ]
   },
   {
    "b": "neu",
-   "t": "**US data** was weak — record goods trade deficit, Dallas Fed index below zero — the dollar ignored it today",
+   "t": "**Oil** eased despite new tanker attacks — Brent keeps its premium, WTI followed inventories",
    "q": [
-    "Daily report Dec 28",
-    "Data surprises"
+    "Daily report Dec 29"
    ]
   }
  ],

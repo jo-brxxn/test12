@@ -561,7 +561,7 @@
    "st": "detail",
    "t": "ECB hikes, BoE holds → yields higher",
    "p": [
-    "10Y: CHF +15.89% · JPY +3.73% · AUD +2.98% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47%",
+    "10Y: CHF +15.89% · JPY +3.73% · CAD +2.51% · NZD +2.42% · EUR +1.97% · USD +1.84% · GBP +1.47% · AUD +1.35%",
     "Same driver: USYIELD ▲ · DEYIELD ▲ · GBYIELD ▲ · CHYIELD ▲ · JPYIELD ▲ · CAYIELD ▲ · AUYIELD ▲ · NZYIELD ▲"
    ],
    "src": "CNBC / Reuters, Dec 17"
@@ -576,8 +576,8 @@
    "st": "detail",
    "t": "Williams: AI-driven inflation likely requires higher rates",
    "p": [
-    "10Y: CHF +4.44% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · AUD -0.35% · GBP -0.46%",
-    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+    "10Y: CHF +4.44% · AUD +0.78% · EUR +0.65% · JPY +0.60% · CAD +0.54% · USD -0.20% · NZD -0.21% · GBP -0.46%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ▲ · NZYIELD ■"
    ],
    "src": "CNBC, Dec 18"
   },
@@ -591,7 +591,7 @@
    "st": "detail",
    "t": "Yields rise ahead of Core PCE, oil adds pressure",
    "p": [
-    "10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD -0.02%",
+    "10Y: CHF +6.18% · CAD +1.36% · JPY +0.93% · USD +0.80% · EUR +0.65% · GBP +0.36% · NZD +0.27% · AUD +0.02%",
     "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ■ · CHYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC / Investing.com, Dec 21"
@@ -606,8 +606,8 @@
    "st": "detail",
    "t": "Little movement ahead of US Core PCE",
    "p": [
-    "10Y: EUR +0.74% · AUD +0.65% · CHF +0.36% · JPY +0.07% · USD +0.00% · GBP -0.04% · NZD -0.11% · CAD -0.27%",
-    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ▲ · NZYIELD ■"
+    "10Y: EUR +0.74% · AUD +0.50% · CHF +0.36% · JPY +0.07% · USD +0.00% · GBP -0.04% · NZD -0.11% · CAD -0.27%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "CNBC, Dec 22"
   },
@@ -621,25 +621,40 @@
    "st": "detail",
    "t": "Core PCE in line, outlook for Fed hikes confirmed",
    "p": [
-    "10Y: CHF +2.17% · JPY +0.74% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · AUD -0.08% · NZD -0.11%",
-    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+    "10Y: CHF +2.17% · JPY +0.74% · AUD +0.63% · EUR +0.46% · GBP +0.36% · USD +0.20% · CAD +0.00% · NZD -0.11%",
+    "Same driver: USYIELD ■ · DEYIELD ■ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ▲ · NZYIELD ■"
    ],
    "src": "Bloomberg, Dec 23"
   },
   {
    "id": "dt_2026-12-28_yld5_DEYIELD",
    "a": "DEYIELD",
-   "b": "neu",
+   "b": "bull",
    "grp": "dt_2026-12-28_yld5",
    "g": "Yields little changed",
    "d": "2026-12-28",
    "st": "detail",
    "t": "No single headline found — moved with its group",
    "p": [
-    "10Y: CHF +4.26% · AUD +0.37% · JPY +0.11% · USD +0.04% · EUR +0.03% · CAD +0.00%",
-    "Same driver: USYIELD ■ · DEYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■"
+    "10Y: CHF +3.01% · EUR +1.75% · CAD +1.11% · AUD +0.37% · USD +0.36% · JPY -0.07%",
+    "Same driver: USYIELD ■ · DEYIELD ▲ · CHYIELD ■ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■"
    ],
    "src": "TradingView price data, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-29_yld5_DEYIELD",
+   "a": "DEYIELD",
+   "b": "bear",
+   "grp": "dt_2026-12-29_yld5",
+   "g": "Yields higher",
+   "d": "2026-12-29",
+   "st": "detail",
+   "t": "Treasuries fall as Cuba attack fuels fiscal and inflation fears",
+   "p": [
+    "10Y: JPY +3.16% · GBP +0.77% · AUD +0.56% · USD +0.52% · NZD +0.32% · CAD -0.29% · EUR -0.91% · CHF -1.72%",
+    "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ▲ · CHYIELD ■ · JPYIELD ▲ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "Bloomberg, Dec 29"
   }
  ]
 }

@@ -682,10 +682,26 @@
    "t": "Oil steady, shook off the US strike on Cuba",
    "p": [
     "US SPR at lowest since 1982 (OilPrice)",
-    "OIL -1.5% · NATGAS -15.2%",
+    "OIL -1.0% · NATGAS -22.4%",
     "Same driver: OIL ▼ · NATGAS ▼"
    ],
    "src": "Reuters / OilPrice, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-29_en3_OIL",
+   "a": "OIL",
+   "b": "bear",
+   "grp": "dt_2026-12-29_en3",
+   "g": "Oil lower",
+   "d": "2026-12-29",
+   "st": "detail",
+   "t": "Oil dips despite tanker attacks off Iraq and in Hormuz",
+   "p": [
+    "API crude build 8.5M (fc -0.45M)",
+    "NATGAS +1.4% · OIL -1.7%",
+    "Same driver: OIL ▼ · NATGAS ▲"
+   ],
+   "src": "Reuters / ForexLive calendar, Dec 29"
   }
  ]
 }

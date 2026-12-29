@@ -720,10 +720,26 @@
    "t": "US attack on Cuba lifts the dollar; yen weakest despite BoJ weak-yen warning",
    "p": [
     "UK and Canada closed (bank holiday)",
-    "Vs basket: USD +0.25% · CAD +0.13% · GBP +0.05% · CHF +0.02% · AUD -0.05% · EUR -0.06% · JPY -0.16% · NZD -0.18%",
-    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ■ · AUD ■ · NZD ▼"
+    "Vs basket: USD +0.27% · CAD +0.22% · GBP +0.04% · AUD +0.03% · CHF -0.09% · EUR -0.11% · NZD -0.13% · JPY -0.23%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ▼ · CAD ▲ · AUD ■ · NZD ■"
    ],
    "src": "Reuters, Dec 28"
+  },
+  {
+   "id": "dt_2026-12-29_fx0_CHF",
+   "a": "CHF",
+   "b": "neu",
+   "grp": "dt_2026-12-29_fx0",
+   "g": "Dollar holds gains",
+   "d": "2026-12-29",
+   "st": "detail",
+   "t": "Dollar near a 22-month high before the Fed minutes",
+   "p": [
+    "AUD strongest, CHF weakest",
+    "Vs basket: AUD +0.11% · GBP +0.08% · JPY +0.03% · USD +0.01% · NZD -0.01% · EUR -0.03% · CAD -0.06% · CHF -0.12%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "Reuters, Dec 29"
   }
  ]
 }
