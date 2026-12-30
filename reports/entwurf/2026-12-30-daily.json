@@ -1,0 +1,509 @@
+{
+ "id": "2026-12-30-daily",
+ "typ": "daily",
+ "datum": "2026-12-30",
+ "von": "2026-12-29",
+ "bis": "2026-12-30",
+ "stand": "2026-12-30T22:30Z",
+ "titel": "Fed minutes lean to more hikes as inflation progress ‘stalled’ — dollar holds gains, stocks lower on AI uncertainty",
+ "ton": "risk-off",
+ "kernsatz": "**Fed minutes** hawkish, yields barely move · **USD** holds gains · stocks lower on AI · **oil** down on a crude build",
+ "punkte": [
+  "**Fed minutes:** progress on inflation *\"stalled\"*, a **strong lean to more hikes**, some open to **bigger moves** — all backed the December hike",
+  "**Reaction muted:** 2y {y:USD|2Y}, 10y {y:USD|10Y} — the hawkish message was already priced · USD {mv:USD}, **JPY** {mv:JPY} strongest",
+  "**S&P 500** {mv:SP500}, **Russell 2000** {mv:RUSSELL} on AI uncertainty — Nvidia {mv:NVDA}, Meta {mv:META}",
+  "**Oil** {mv:OIL} after a crude build {rel:USD|EIA Crude Oil Stocks Change} · **gold** {mv:GOLD} near a one-month low",
+  "**Data:** Chicago PMI {rel:USD|Chicago PMI} · UK house prices {rel:GBP|Nationwide Housing Prices YoY} — first annual fall since 2024"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "NVDA",
+  "GOLD",
+  "OIL",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed minutes",
+   "ccy": "USD",
+   "sitzung": "2026-12-09",
+   "entscheid": "Minutes of the **8–9 Dec** meeting (hike) · next decision **27 Jan**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike: **85%** at the last check (24 Dec, Reuters) — *no updated pricing in the feed*",
+    "Morgan Stanley: **three hikes** in 2027 by April"
+   ],
+   "gesagt": [
+    "Progress on inflation had *\"stalled\"* (NYT, Barron's)",
+    "**Strong lean to more rate hikes**, heightened inflation concern (Reuters)",
+    "Some officials **open to bigger moves** (CNBC)",
+    "**All officials** supported the December hike (Bloomberg)",
+    "Concern that businesses are **getting comfortable raising prices** (Axios)"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y} — little changed",
+    "USD {mv:USD} — held its gains (Reuters)"
+   ],
+   "folge": [
+    "Hawkish minutes, flat 2-year → the market **already prices** more hikes; the surprise is limited to the *bigger moves* line",
+    "January stays the base case; the debate shifts to the **size and number** of 2027 hikes"
+   ],
+   "vorschlaege": [
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Minutes: most officials saw progress on inflation as stalled"
+    },
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Minutes: concern that businesses are getting comfortable raising prices"
+    },
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Minutes: strong lean to more hikes, some officials open to bigger moves"
+    },
+    {
+     "s": "allg",
+     "b": "neu",
+     "t": "Minutes: all officials supported the December hike"
+    }
+   ],
+   "q": [
+    "Fed December meeting minutes show strong lean to more rate hikes",
+    "Fed Officials Said Progress on Taming Inflation Had",
+    "Fed officials see more rate hikes ahead, with some open to bigger moves",
+    "Fed Minutes Show All Officials Supported December Rate Hike",
+    "Fed worries businesses are getting comfortable raising prices",
+    "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Hawkish minutes, no repricing",
+   "b": "neutral",
+   "p": [
+    "Minutes: *\"stalled\"* inflation progress, lean to more hikes, some open to bigger moves",
+    "2y {y:USD|2Y} and 10y {y:USD|10Y} barely moved → no new information for the front end",
+    "Dollar held its gains instead of extending → **priced**",
+    "**Read:** only data can move pricing now — next test is the first January releases"
+   ],
+   "q": [
+    "Fed December meeting minutes show strong lean to more rate hikes",
+    "Dollar holds gains after Fed meeting minutes",
+    "Fed officials see more rate hikes ahead"
+   ]
+  },
+  {
+   "titel": "AI selling broadens to small caps",
+   "b": "bear",
+   "p": [
+    "Russell 2000 {mv:RUSSELL} weaker than the S&P 500 {mv:SP500} → selling beyond megacaps",
+    "CoreWeave {mv:CRWV}, Nvidia {mv:NVDA}, Meta {mv:META} — Reuters: **AI uncertainty mounts**",
+    "Europe higher while the US fell (ForexLive) → **US-specific** pressure, as on Tuesday",
+    "**Read:** third down day for US stocks into year-end, with yields above 5%"
+   ],
+   "q": [
+    "Stocks drop as AI uncertainty mounts",
+    "European stocks rise as US stocks slide",
+    "Equities end lower as AI worries, rising yields stir caution"
+   ]
+  },
+  {
+   "titel": "Oil follows inventories, not tanker attacks",
+   "b": "bear",
+   "p": [
+    "EIA crude {rel:USD|EIA Crude Oil Stocks Change} after the API build on Tuesday",
+    "Two more tankers exploded near Hormuz (Iran) and Houthis claimed attacks on Saudi energy sites — oil still lower",
+    "**Read:** second day of supply headlines priced out by stocks data"
+   ],
+   "q": [
+    "Oil down 3% as US inventories rise",
+    "Iran Says Two More Oil Tankers Explode",
+    "Houthis Claim Attacks on Saudi Energy Facilities"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Triggered — gold closed at its 60-day low",
+   "these": [
+    "Close {last} = 60-day closing low — Tuesday's trigger is met",
+    "Minutes: lean to more hikes, US 10y above 5%"
+   ],
+   "trigger": [
+    "*Triggered on 30 Dec:* daily close at {l60}"
+   ],
+   "bestaetigung": [
+    "US 10y holds above 5%",
+    "Dollar holds its gains into January"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)"
+   ],
+   "termine": [
+    "US jobless claims — Thu 31 Dec 13:30 GMT",
+    "China NBS PMI — Thu 31 Dec 01:30 GMT"
+   ],
+   "q": [
+    "Gold Holds Decline as Treasury Yields Climb",
+    "Gold nears one-month low as dollar firms"
+   ],
+   "fortsetzung": [
+    "A second daily close below {l60} confirms the break"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Yen strongest, dollar holds gains after hawkish minutes — AUD weakest",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Held its gains after the Fed minutes",
+     "p": [
+      "Minutes: lean to more hikes"
+     ],
+     "q": [
+      "Dollar holds gains after Fed meeting minutes"
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bear",
+     "t": "Weakest major",
+     "p": [
+      "*No Australian release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Lower — Spanish inflation at a nine-month low",
+     "p": [
+      "M3 growth {rel:EUR|M3 Money Supply Annual Growth}"
+     ],
+     "q": [
+      "Spanish Inflation Slows to Nine-Month Low"
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "bear",
+     "t": "Lower — UK house prices post first annual fall since 2024",
+     "p": [
+      "Nationwide y/y {rel:GBP|Nationwide Housing Prices YoY}"
+     ],
+     "q": [
+      "UK house prices post first annual decline since 2024"
+     ]
+    },
+    {
+     "a": "NZD",
+     "b": "bear",
+     "t": "Lower with risk sentiment",
+     "p": [
+      "*No NZ release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "JPY",
+     "b": "bull",
+     "t": "Strongest major as US stocks fell",
+     "p": [
+      "JGB 10y {y:JPY|10Y} — *no single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CHF",
+     "b": "neutral",
+     "t": "Slightly higher despite a weak KOF",
+     "p": [
+      "KOF {rel:CHF|KOF Leading Indicators}"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "Flat despite lower oil",
+     "p": [
+      "Q4 tracking below the BoC forecast"
+     ],
+     "q": [
+      "Economy Rebounds In October But Q4 Is Tracking Below Bank Of Canada"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Oil down 3% on inventories, gold near a one-month low",
+   "zeilen": [
+    {
+     "a": "OIL",
+     "b": "bear",
+     "t": "Down on a large US crude build",
+     "p": [
+      "EIA crude {rel:USD|EIA Crude Oil Stocks Change}",
+      "Still sharply higher for the year (Reuters)"
+     ],
+     "q": [
+      "Oil down 3% as US inventories rise"
+     ]
+    },
+    {
+     "a": "GOLD",
+     "b": "bear",
+     "t": "Near a one-month low as yields climb",
+     "p": [
+      "Minutes add to inflation risk"
+     ],
+     "q": [
+      "Gold Holds Decline as Treasury Yields Climb",
+      "Gold nears one-month low"
+     ]
+    },
+    {
+     "a": "SILVER",
+     "b": "bear",
+     "t": "Underperformed gold",
+     "p": [
+      "*Moved with gold, higher beta*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "Lower — European gas at its lowest since August",
+     "p": [
+      "Stock draws slowing"
+     ],
+     "q": [
+      "Europe's Gas Prices Sink to Their Lowest Level Since August"
+     ]
+    },
+    {
+     "a": "COPPER",
+     "b": "bull",
+     "t": "Higher against the metals trend",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "US lower on AI, Europe and Japan higher",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Lower as AI uncertainty mounts",
+     "p": [
+      "Stayed down after the minutes"
+     ],
+     "q": [
+      "Stocks drop as AI uncertainty mounts",
+      "World shares stay down after Fed minutes"
+     ]
+    },
+    {
+     "a": "RUSSELL",
+     "b": "bear",
+     "t": "Weakest US index",
+     "p": [
+      "*Small caps most sensitive to higher yields*"
+     ],
+     "q": [
+      "Stocks drop as AI uncertainty mounts"
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "Lower on AI names",
+     "p": [
+      "Nvidia {mv:NVDA} · Meta {mv:META}"
+     ],
+     "q": [
+      "Stocks drop as AI uncertainty mounts"
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Higher — European stocks rose as the US slid",
+     "p": [
+      "Thin year-end trading"
+     ],
+     "q": [
+      "European stocks rise as US stocks slide"
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bull",
+     "t": "Higher — Takaichi touts stock gains",
+     "p": [
+      "Seoul fell on chip shares"
+     ],
+     "q": [
+      "Japan’s Takaichi Touts Stock Gain Benefits",
+      "investingLive Asia-Pacific market news: Chip shares sink Seoul"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI names lower, Palantir against the trend",
+   "zeilen": [
+    {
+     "a": "CRWV",
+     "b": "bear",
+     "t": "Weakest AI name",
+     "p": [
+      "Nvidia {mv:NVDA} · Micron {mv:MU} · Oracle {mv:ORCL}"
+     ],
+     "q": [
+      "Stocks drop as AI uncertainty mounts"
+     ]
+    },
+    {
+     "a": "META",
+     "b": "bear",
+     "t": "Lower with megacaps",
+     "p": [
+      "Alphabet {mv:GOOGL} · Apple {mv:AAPL}"
+     ],
+     "q": [
+      "Stocks drop as AI uncertainty mounts"
+     ]
+    },
+    {
+     "a": "GOOGL",
+     "b": "bear",
+     "t": "Report: Gemini AI code stolen",
+     "p": [
+      "*Scope not known yet*"
+     ],
+     "q": [
+      "Google’s Gemini AI code was stolen"
+     ]
+    },
+    {
+     "a": "PLTR",
+     "b": "bull",
+     "t": "Higher against the AI group",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Ether higher, Bitcoin steady",
+   "zeilen": [
+    {
+     "a": "ETH",
+     "b": "bull",
+     "t": "Higher after Tuesday's fall",
+     "p": [
+      "BTC {mv:BTC} · SOL {mv:SOL}",
+      "*No single crypto headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "USD",
+   "name": "Chicago PMI",
+   "b": "bear",
+   "note": "Below forecast"
+  },
+  {
+   "ccy": "USD",
+   "name": "EIA Crude Oil Stocks Change",
+   "b": "bear",
+   "note": "Large build"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Nationwide Housing Prices YoY",
+   "b": "bear",
+   "note": "First annual fall since 2024"
+  },
+  {
+   "ccy": "EUR",
+   "name": "M3 Money Supply Annual Growth",
+   "b": "bear",
+   "note": "Below forecast"
+  },
+  {
+   "ccy": "CHF",
+   "name": "KOF Leading Indicators",
+   "b": "bear",
+   "note": "Below forecast"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "CNY",
+   "t": "NBS manufacturing PMI (Thu 31 Dec 01:30 GMT)",
+   "note": "Forecast 49.5 after 49.4"
+  },
+  {
+   "ccy": "USD",
+   "t": "Jobless claims (Thu 31 Dec 13:30 GMT)",
+   "note": "Forecast 189K after 181K"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Possible 50% US tariff on Canadian vehicles (1 Jan)",
+   "note": "Decision pending"
+  },
+  {
+   "ccy": "JPY",
+   "t": "Japan, Australia, NZ holidays (31 Dec)",
+   "note": "Thin liquidity into New Year"
+  }
+ ],
+ "beobachten": [
+  "**Size of 2027 hikes** — minutes: some open to bigger moves",
+  "**US stocks** — third down day, AI uncertainty",
+  "**Oil** — inventories outweigh Gulf attacks",
+  "**50% US tariff on Canadian vehicles** — 1 Jan"
+ ]
+}

@@ -818,7 +818,7 @@
   {
    "id": "dt_2026-12-29_fx0_USD",
    "a": "USD",
-   "b": "neu",
+   "b": "bull",
    "grp": "dt_2026-12-29_fx0",
    "g": "Dollar holds gains",
    "d": "2026-12-29",
@@ -826,10 +826,37 @@
    "t": "Dollar near a 22-month high before the Fed minutes",
    "p": [
     "AUD strongest, CHF weakest",
-    "Vs basket: AUD +0.11% · GBP +0.08% · JPY +0.03% · USD +0.01% · NZD -0.01% · EUR -0.03% · CAD -0.06% · CHF -0.12%",
-    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ■"
+    "Vs basket: USD +0.26% · JPY +0.25% · AUD +0.02% · GBP -0.04% · NZD -0.08% · CHF -0.11% · EUR -0.15% · CAD -0.15%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ■ · JPY ▲ · CAD ▼ · AUD ■ · NZD ■"
    ],
    "src": "Reuters, Dec 29"
+  },
+  {
+   "id": "dt_2026-12-30_USD_0",
+   "a": "USD",
+   "b": "neu",
+   "d": "2026-12-30",
+   "st": "detail",
+   "t": "Fed minutes: progress on inflation stalled, lean to more hikes",
+   "p": [
+    "Some officials open to bigger moves"
+   ],
+   "src": "Reuters / NYT / CNBC, Dec 30"
+  },
+  {
+   "id": "dt_2026-12-30_fx0_USD",
+   "a": "USD",
+   "b": "neu",
+   "grp": "dt_2026-12-30_fx0",
+   "g": "Dollar holds after minutes",
+   "d": "2026-12-30",
+   "st": "detail",
+   "t": "Dollar holds gains after hawkish Fed minutes; yen strongest, AUD weakest",
+   "p": [
+    "Vs basket: JPY +0.36% · USD +0.14% · CHF +0.09% · CAD -0.00% · GBP -0.10% · NZD -0.12% · EUR -0.12% · AUD -0.23%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ■ · AUD ▼ · NZD ■"
+   ],
+   "src": "Reuters, Dec 30"
   }
  ]
 }

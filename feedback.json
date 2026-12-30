@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
  "punkte": [
   {
@@ -332,6 +332,19 @@
     "29 Dec: dollar index in `price_data.json` **+0.41%**, but the eight FX closes give USD **+0.01%** vs basket",
     "Cause not found yet — index and FX closes may come from different times of day",
     "Reports use the basket from the FX closes, not the index"
+   ]
+  },
+  {
+   "id": "fed-dez-pastmeeting",
+   "datum": "2026-12-30",
+   "art": "data",
+   "bereich": "Rates",
+   "prio": "mid",
+   "titel": "Rate feed records no change for the Fed's December meeting",
+   "punkte": [
+    "`rate_probabilities.json` USD `pastMeeting` 9 Dec: **0 bp**, rate before and after **3.89%**",
+    "Fed minutes (30 Dec): **all officials supported the December hike** (Bloomberg)",
+    "Same feed lists **no upcoming meetings** — January pricing missing"
    ]
   }
  ]

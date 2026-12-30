@@ -809,6 +809,21 @@
     "Same driver: SP500 ■ · NAS ▼ · RUSSELL ■ · DAX ■ · NIKKEI ▲ · AAPL ■ · MSFT ■ · GOOGL ▼ · AMZN ■ · NVDA ▼ · META ▼ · TSLA ■ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ■ · BAC ■ · GS ■ · MS ▼ · SPCX ■ · RKLB ▼ · ASTS ■ · LUNR ▼ · PL ▼"
    ],
    "src": "Reuters, Dec 29"
+  },
+  {
+   "id": "dt_2026-12-30_risk1_ORCL",
+   "a": "ORCL",
+   "b": "bear",
+   "grp": "dt_2026-12-30_risk1",
+   "g": "AI selling",
+   "d": "2026-12-30",
+   "st": "detail",
+   "t": "Stocks drop as AI uncertainty mounts; Europe higher",
+   "p": [
+    "PLTR +1.9% · TSLA +0.6% · NIKKEI +0.5% · DAX +0.3% · MSFT -0.1% · TSM -0.1% · AMD -0.7% · NAS -0.8% · JPM -0.8% · RKLB -0.9% · BAC -0.9% · SP500 -0.9% · AMZN -0.9% · AVGO -1.1% · GS -1.2% · MS -1.2% · AAPL -1.2% · GOOGL -1.3% · INTC -1.4% · LUNR -1.5% · RUSSELL -1.6% · ORCL -1.6% · MU -2.0% · META -2.6% · PL -2.6% · NVDA -2.7% · SPCX -2.7% · CRWV -5.2% · ASTS -5.3%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · DAX ■ · NIKKEI ■ · AAPL ▼ · MSFT ■ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ▲ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▲ · CRWV ▼ · MU ▼ · TSM ■ · JPM ▼ · BAC ▼ · GS ▼ · MS ▼ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+   ],
+   "src": "Reuters / ForexLive, Dec 30"
   }
  ]
 }

@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-30-daily",
+   "typ": "daily",
+   "datum": "2026-12-30",
+   "von": "2026-12-29",
+   "bis": "2026-12-30",
+   "titel": "Fed minutes lean to more hikes as inflation progress ‘stalled’ — dollar holds gains, stocks lower on AI uncertainty",
+   "ton": "risk-off",
+   "kernsatz": "**Fed minutes** hawkish, yields barely move · **USD** holds gains · stocks lower on AI · **oil** down on a crude build",
+   "pdf": {
+    "seiten": 7,
+    "kb": 356
+   }
+  },
+  {
    "id": "2026-12-29-daily",
    "typ": "daily",
    "datum": "2026-12-29",
@@ -380,5 +394,5 @@
    }
   }
  ],
- "stand": "2026-12-29T22:11:57.029Z"
+ "stand": "2026-12-30T22:12:00.977Z"
 }

@@ -1,40 +1,40 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
  "markt": [
   {
    "b": "bull",
-   "t": "**USD** holds near a multi-month high before the Fed minutes — the gain came on Monday, not today",
+   "t": "**Fed minutes** leaned to more hikes with inflation progress stalled — yields barely moved, so it was priced",
    "q": [
-    "Daily report Dec 29"
+    "Daily report Dec 30"
+   ]
+  },
+  {
+   "b": "bull",
+   "t": "**JPY** was the strongest major as US stocks fell — the dollar held its gains",
+   "q": [
+    "Daily report Dec 30"
    ]
   },
   {
    "b": "bear",
-   "t": "**US Treasuries** sold off on fiscal and inflation fears after Cuba — the long end led",
+   "t": "**US stocks** fell for a third day on AI uncertainty, small caps weakest — Europe and Japan rose",
    "q": [
-    "Daily report Dec 29"
+    "Daily report Dec 30"
    ]
   },
   {
    "b": "bear",
-   "t": "**AI and chip names** fell again as yields rose — Europe and Japan held up",
+   "t": "**Gold** closed at its lowest level in three months as yields stay high",
    "q": [
-    "Daily report Dec 29"
+    "Daily report Dec 30"
    ]
   },
   {
    "b": "bear",
-   "t": "**Gold** fell for a second day — rising yields outweigh the geopolitical bid",
+   "t": "**Oil** fell on a large US crude build — Gulf attacks did not lift prices",
    "q": [
-    "Daily report Dec 29"
-   ]
-  },
-  {
-   "b": "neu",
-   "t": "**Oil** eased despite new tanker attacks — Brent keeps its premium, WTI followed inventories",
-   "q": [
-    "Daily report Dec 29"
+    "Daily report Dec 30"
    ]
   }
  ],

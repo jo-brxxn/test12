@@ -644,17 +644,32 @@
   {
    "id": "dt_2026-12-29_yld5_DEYIELD",
    "a": "DEYIELD",
-   "b": "bear",
+   "b": "neu",
    "grp": "dt_2026-12-29_yld5",
    "g": "Yields higher",
    "d": "2026-12-29",
    "st": "detail",
    "t": "Treasuries fall as Cuba attack fuels fiscal and inflation fears",
    "p": [
-    "10Y: JPY +3.16% · GBP +0.77% · AUD +0.56% · USD +0.52% · NZD +0.32% · CAD -0.29% · EUR -0.91% · CHF -1.72%",
-    "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ▲ · CHYIELD ■ · JPYIELD ▲ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+    "10Y: JPY +3.16% · EUR +0.88% · GBP +0.77% · USD +0.60% · AUD +0.56% · NZD +0.32% · CAD -0.11% · CHF -1.72%",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ▲ · CHYIELD ■ · JPYIELD ▲ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "Bloomberg, Dec 29"
+  },
+  {
+   "id": "dt_2026-12-30_yld5_DEYIELD",
+   "a": "DEYIELD",
+   "b": "bear",
+   "grp": "dt_2026-12-30_yld5",
+   "g": "Yields flat after minutes",
+   "d": "2026-12-30",
+   "st": "detail",
+   "t": "Hawkish minutes, little change in Treasury yields",
+   "p": [
+    "10Y: CHF +4.55% · AUD +0.19% · GBP -0.02% · USD -0.08% · NZD -0.17% · CAD -0.40% · JPY -0.93% · EUR -1.29%",
+    "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "Reuters / Bloomberg, Dec 30"
   }
  ]
 }

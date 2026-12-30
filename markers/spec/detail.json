@@ -1690,5 +1690,75 @@
     "src": "Bloomberg, Dec 29"
    }
   ]
+ },
+ {
+  "d": "2026-12-30",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Dollar holds after minutes",
+    "t": "Dollar holds gains after hawkish Fed minutes; yen strongest, AUD weakest",
+    "src": "Reuters, Dec 30"
+   },
+   {
+    "k": "risk",
+    "n": "AI selling",
+    "t": "Stocks drop as AI uncertainty mounts; Europe higher",
+    "src": "Reuters / ForexLive, Dec 30"
+   },
+   {
+    "k": "met",
+    "n": "Gold lower",
+    "t": "Gold near a one-month low as yields climb on inflation risk",
+    "src": "Reuters / Bloomberg, Dec 30"
+   },
+   {
+    "k": "en",
+    "n": "Oil down 3%",
+    "t": "Oil down as US crude inventories rise",
+    "p": [
+     "EIA crude 4.96M (fc -0.45M)"
+    ],
+    "src": "Reuters, Dec 30"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto mixed",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 30"
+   },
+   {
+    "k": "yld",
+    "n": "Yields flat after minutes",
+    "t": "Hawkish minutes, little change in Treasury yields",
+    "src": "Reuters / Bloomberg, Dec 30"
+   }
+  ],
+  "s": [
+   {
+    "a": "USD",
+    "b": "neu",
+    "t": "Fed minutes: progress on inflation stalled, lean to more hikes",
+    "p": [
+     "Some officials open to bigger moves"
+    ],
+    "src": "Reuters / NYT / CNBC, Dec 30"
+   },
+   {
+    "a": "GBP",
+    "b": "bear",
+    "t": "UK house prices post first annual fall since 2024",
+    "p": [
+     "Nationwide y/y -0.1% (fc 0.2%)"
+    ],
+    "src": "Reuters, Dec 30"
+   },
+   {
+    "a": "CRWV",
+    "b": "bear",
+    "t": "Weakest AI name as AI uncertainty mounts",
+    "src": "Reuters, Dec 30"
+   }
+  ]
  }
 ]

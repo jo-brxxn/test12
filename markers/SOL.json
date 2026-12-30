@@ -756,10 +756,25 @@
    "st": "detail",
    "t": "No single headline found — moved with its group",
    "p": [
-    "SOL -1.7% · BTC -2.0%",
+    "SOL -1.3% · BTC -1.9%",
     "Same driver: BTC ▼ · SOL ▼"
    ],
    "src": "TradingView price data, Dec 29"
+  },
+  {
+   "id": "dt_2026-12-30_cry4_SOL",
+   "a": "SOL",
+   "b": "bear",
+   "grp": "dt_2026-12-30_cry4",
+   "g": "Crypto mixed",
+   "d": "2026-12-30",
+   "st": "detail",
+   "t": "No single headline found — moved with its group",
+   "p": [
+    "BTC +0.5% · SOL -1.1%",
+    "Same driver: BTC ■ · SOL ▼"
+   ],
+   "src": "TradingView price data, Dec 30"
   }
  ]
 }

@@ -3714,12 +3714,12 @@
 "id": "dt_2026-12-29_fx0",
 "g": "Dollar holds gains",
 "a": {
-"USD": "neu",
-"EUR": "neu",
+"USD": "bull",
+"EUR": "bear",
 "GBP": "neu",
 "CHF": "neu",
-"JPY": "neu",
-"CAD": "neu",
+"JPY": "bull",
+"CAD": "bear",
 "AUD": "neu",
 "NZD": "neu"
 },
@@ -3728,7 +3728,7 @@
 "t": "Dollar near a 22-month high before the Fed minutes",
 "p": [
 "AUD strongest, CHF weakest",
-"Vs basket: AUD +0.11% · GBP +0.08% · JPY +0.03% · USD +0.01% · NZD -0.01% · EUR -0.03% · CAD -0.06% · CHF -0.12%"
+"Vs basket: USD +0.26% · JPY +0.25% · AUD +0.02% · GBP -0.04% · NZD -0.08% · CHF -0.11% · EUR -0.15% · CAD -0.15%"
 ],
 "src": "Reuters, Dec 29"
 },
@@ -3789,7 +3789,7 @@
 "st": "detail",
 "t": "Gold falls as dollar firms, traders eye Fed minutes",
 "p": [
-"PLATINUM +1.1% · IRONORE -0.2% · COPPER -0.9% · GOLD -1.4% · SILVER -1.7%"
+"PLATINUM +1.3% · IRONORE -0.2% · COPPER -0.9% · GOLD -1.4% · SILVER -1.7%"
 ],
 "src": "Reuters, Dec 29"
 },
@@ -3805,7 +3805,7 @@
 "t": "Oil dips despite tanker attacks off Iraq and in Hormuz",
 "p": [
 "API crude build 8.5M (fc -0.45M)",
-"NATGAS +1.4% · OIL -1.7%"
+"NATGAS +1.6% · OIL -1.7%"
 ],
 "src": "Reuters / ForexLive calendar, Dec 29"
 },
@@ -3820,7 +3820,7 @@
 "st": "detail",
 "t": "No single headline found — moved with its group",
 "p": [
-"SOL -1.7% · BTC -2.0%"
+"SOL -1.3% · BTC -1.9%"
 ],
 "src": "TradingView price data, Dec 29"
 },
@@ -3828,8 +3828,8 @@
 "id": "dt_2026-12-29_yld5",
 "g": "Yields higher",
 "a": {
-"USYIELD": "neu",
-"DEYIELD": "bear",
+"USYIELD": "bull",
+"DEYIELD": "neu",
 "GBYIELD": "bull",
 "CHYIELD": "neu",
 "JPYIELD": "bull",
@@ -3841,7 +3841,7 @@
 "st": "detail",
 "t": "Treasuries fall as Cuba attack fuels fiscal and inflation fears",
 "p": [
-"10Y: JPY +3.16% · GBP +0.77% · AUD +0.56% · USD +0.52% · NZD +0.32% · CAD -0.29% · EUR -0.91% · CHF -1.72%"
+"10Y: JPY +3.16% · EUR +0.88% · GBP +0.77% · USD +0.60% · AUD +0.56% · NZD +0.32% · CAD -0.11% · CHF -1.72%"
 ],
 "src": "Bloomberg, Dec 29"
 },
@@ -3864,6 +3864,173 @@
 "t": "10y higher on fiscal and inflation fears after Cuba",
 "p": [],
 "src": "Bloomberg, Dec 29"
+},
+{
+"id": "dt_2026-12-30_fx0",
+"g": "Dollar holds after minutes",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "bear",
+"NZD": "neu"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "Dollar holds gains after hawkish Fed minutes; yen strongest, AUD weakest",
+"p": [
+"Vs basket: JPY +0.36% · USD +0.14% · CHF +0.09% · CAD -0.00% · GBP -0.10% · NZD -0.12% · EUR -0.12% · AUD -0.23%"
+],
+"src": "Reuters, Dec 30"
+},
+{
+"id": "dt_2026-12-30_risk1",
+"g": "AI selling",
+"a": {
+"SP500": "bear",
+"NAS": "bear",
+"RUSSELL": "bear",
+"DAX": "neu",
+"NIKKEI": "neu",
+"AAPL": "bear",
+"MSFT": "neu",
+"GOOGL": "bear",
+"AMZN": "bear",
+"NVDA": "bear",
+"META": "bear",
+"TSLA": "bull",
+"AVGO": "bear",
+"ORCL": "bear",
+"AMD": "bear",
+"INTC": "bear",
+"PLTR": "bull",
+"CRWV": "bear",
+"MU": "bear",
+"TSM": "neu",
+"JPM": "bear",
+"BAC": "bear",
+"GS": "bear",
+"MS": "bear",
+"SPCX": "bear",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "Stocks drop as AI uncertainty mounts; Europe higher",
+"p": [
+"PLTR +1.9% · TSLA +0.6% · NIKKEI +0.5% · DAX +0.3% · MSFT -0.1% · TSM -0.1% · AMD -0.7% · NAS -0.8% · JPM -0.8% · RKLB -0.9% · BAC -0.9% · SP500 -0.9% · AMZN -0.9% · AVGO -1.1% · GS -1.2% · MS -1.2% · AAPL -1.2% · GOOGL -1.3% · INTC -1.4% · LUNR -1.5% · RUSSELL -1.6% · ORCL -1.6% · MU -2.0% · META -2.6% · PL -2.6% · NVDA -2.7% · SPCX -2.7% · CRWV -5.2% · ASTS -5.3%"
+],
+"src": "Reuters / ForexLive, Dec 30"
+},
+{
+"id": "dt_2026-12-30_met2",
+"g": "Gold lower",
+"a": {
+"GOLD": "bear",
+"SILVER": "bear",
+"PLATINUM": "bear",
+"COPPER": "bull",
+"IRONORE": "neu"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "Gold near a one-month low as yields climb on inflation risk",
+"p": [
+"COPPER +0.9% · IRONORE +0.0% · GOLD -0.6% · PLATINUM -0.8% · SILVER -1.8%"
+],
+"src": "Reuters / Bloomberg, Dec 30"
+},
+{
+"id": "dt_2026-12-30_en3",
+"g": "Oil down 3%",
+"a": {
+"OIL": "bear",
+"NATGAS": "bear"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "Oil down as US crude inventories rise",
+"p": [
+"EIA crude 4.96M (fc -0.45M)",
+"NATGAS -1.1% · OIL -2.4%"
+],
+"src": "Reuters, Dec 30"
+},
+{
+"id": "dt_2026-12-30_cry4",
+"g": "Crypto mixed",
+"a": {
+"BTC": "neu",
+"SOL": "bear"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "No single headline found — moved with its group",
+"p": [
+"BTC +0.5% · SOL -1.1%"
+],
+"src": "TradingView price data, Dec 30"
+},
+{
+"id": "dt_2026-12-30_yld5",
+"g": "Yields flat after minutes",
+"a": {
+"USYIELD": "neu",
+"DEYIELD": "bear",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "neu",
+"CAYIELD": "neu",
+"AUYIELD": "neu",
+"NZYIELD": "neu"
+},
+"d": "2026-12-30",
+"st": "detail",
+"t": "Hawkish minutes, little change in Treasury yields",
+"p": [
+"10Y: CHF +4.55% · AUD +0.19% · GBP -0.02% · USD -0.08% · NZD -0.17% · CAD -0.40% · JPY -0.93% · EUR -1.29%"
+],
+"src": "Reuters / Bloomberg, Dec 30"
+},
+{
+"id": "dt_2026-12-30_USD_0",
+"a": "USD",
+"d": "2026-12-30",
+"b": "neu",
+"st": "detail",
+"t": "Fed minutes: progress on inflation stalled, lean to more hikes",
+"p": [
+"Some officials open to bigger moves"
+],
+"src": "Reuters / NYT / CNBC, Dec 30"
+},
+{
+"id": "dt_2026-12-30_GBP_1",
+"a": "GBP",
+"d": "2026-12-30",
+"b": "bear",
+"st": "detail",
+"t": "UK house prices post first annual fall since 2024",
+"p": [
+"Nationwide y/y -0.1% (fc 0.2%)"
+],
+"src": "Reuters, Dec 30"
+},
+{
+"id": "dt_2026-12-30_CRWV_2",
+"a": "CRWV",
+"d": "2026-12-30",
+"b": "bear",
+"st": "detail",
+"t": "Weakest AI name as AI uncertainty mounts",
+"p": [],
+"src": "Reuters, Dec 30"
 }
 ]
 }
