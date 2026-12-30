@@ -1,8 +1,8 @@
 {
- "date": "2026-12-29",
- "value": -0.587,
+ "date": "2026-12-30",
+ "value": -0.193,
  "label": "RISK-ON",
- "percentile": 9,
+ "percentile": 34,
  "components": [
   "VIX",
   "Gold",
@@ -10,10 +10,6 @@
   "USDJPY"
  ],
  "history": [
-  [
-   "2024-01-22",
-   -0.154
-  ],
   [
    "2024-01-23",
    -0.12
@@ -3209,6 +3205,10 @@
   [
    "2026-12-29",
    -0.587
+  ],
+  [
+   "2026-12-30",
+   -0.193
   ]
  ],
  "method": "Mean z-score of 20-day changes in VIX, Gold, AUDUSD, USDJPY (positive = risk aversion)"
