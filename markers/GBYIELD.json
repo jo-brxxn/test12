@@ -694,10 +694,25 @@
    "st": "detail",
    "t": "Hawkish minutes, little change in Treasury yields",
    "p": [
-    "10Y: CHF +4.55% · AUD +0.19% · GBP -0.02% · USD -0.08% · NZD -0.17% · CAD -0.40% · JPY -0.93% · EUR -1.29%",
+    "10Y: CHF +4.55% · AUD +0.19% · GBP -0.02% · NZD -0.17% · USD -0.20% · CAD -0.53% · JPY -0.93% · EUR -1.26%",
     "Same driver: USYIELD ■ · DEYIELD ▼ · GBYIELD ■ · CHYIELD ■ · JPYIELD ■ · CAYIELD ■ · AUYIELD ■ · NZYIELD ■"
    ],
    "src": "Reuters / Bloomberg, Dec 30"
+  },
+  {
+   "id": "dt_2026-12-31_yld5_GBYIELD",
+   "a": "GBYIELD",
+   "b": "bull",
+   "grp": "dt_2026-12-31_yld5",
+   "g": "Yields jump",
+   "d": "2026-12-31",
+   "st": "detail",
+   "t": "Treasury yields higher as copper and oil reignite inflation fears",
+   "p": [
+    "10Y: CAD +3.47% · USD +2.51% · GBP +1.28% · AUD +0.02% · EUR +0.00% · NZD +0.00% · JPY -0.43%",
+    "Same driver: USYIELD ▲ · DEYIELD ■ · GBYIELD ▲ · JPYIELD ■ · CAYIELD ▲ · AUYIELD ■ · NZYIELD ■"
+   ],
+   "src": "Bloomberg, Dec 31"
   }
  ]
 }

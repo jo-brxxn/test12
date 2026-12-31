@@ -714,10 +714,25 @@
    "t": "Oil down as US crude inventories rise",
    "p": [
     "EIA crude 4.96M (fc -0.45M)",
-    "NATGAS -1.1% · OIL -2.4%",
+    "NATGAS -1.0% · OIL -1.7%",
     "Same driver: OIL ▼ · NATGAS ▼"
    ],
    "src": "Reuters, Dec 30"
+  },
+  {
+   "id": "dt_2026-12-31_en3_OIL",
+   "a": "OIL",
+   "b": "bull",
+   "grp": "dt_2026-12-31_en3",
+   "g": "Oil jumps",
+   "d": "2026-12-31",
+   "st": "detail",
+   "t": "Oil up over 5% after report US is weighing new Iran strikes",
+   "p": [
+    "OIL +4.6% · NATGAS -3.3%",
+    "Same driver: OIL ▲ · NATGAS ▼"
+   ],
+   "src": "Reuters, Dec 31"
   }
  ]
 }

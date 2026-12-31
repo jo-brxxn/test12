@@ -1,0 +1,467 @@
+{
+ "id": "2026-12-31-daily",
+ "typ": "daily",
+ "datum": "2026-12-31",
+ "von": "2026-12-30",
+ "bis": "2026-12-31",
+ "stand": "2026-12-31T22:30Z",
+ "titel": "Copper tariffs and Iran strike reports lift commodities and yields — stocks end 2026 lower",
+ "ton": "risk-off",
+ "kernsatz": "**15% copper tariff** and **Iran** reports lift copper and oil · **Treasury yields** jump on inflation fears · stocks lower",
+ "punkte": [
+  "**US 15% tariff on refined copper** from 1 Jan → copper {mv:COPPER}, silver {mv:SILVER}, platinum {mv:PLATINUM}",
+  "**Oil** {mv:OIL} after a report that the US is **weighing new Iran strikes** (Reuters)",
+  "**Treasuries lower:** 2y {y:USD|2Y}, 10y {y:USD|10Y} — Bloomberg: copper and oil **reignite inflation fears**",
+  "**S&P 500** {mv:SP500}, **Nasdaq 100** {mv:NAS} — Fortune: Santa rally killed by tariffs, war risk and Fed hawks",
+  "**50% US tariffs on Canadian autos and steel** take effect on New Year's Day — Carney vows to retaliate"
+ ],
+ "kennzahlen": [
+  "COPPER",
+  "OIL",
+  "GOLD",
+  "SP500",
+  "NAS",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No decision · next decision **27 Jan**",
+   "lesart": "in line",
+   "erwartet": [
+    "January hike: **85%** at the last check (24 Dec, Reuters) — *no updated pricing in the feed*",
+    "Morgan Stanley: hikes in **January, March and April**"
+   ],
+   "gesagt": [
+    "*No statement by a voting policymaker found today*",
+    "Minutes (30 Dec): data-center buildout adds to inflation worries"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y}",
+    "USD {mv:USD}"
+   ],
+   "folge": [
+    "Tariffs and oil push **inflation expectations** — the 2-year rose with the 10-year, unlike after the minutes",
+    "Higher odds for **bigger or more** 2027 hikes; January jobs data next"
+   ],
+   "q": [
+    "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+    "Morgan Stanley Sees Fed Raising Rates in January, March and April",
+    "Data center buildout fuels Fed’s inflation worries"
+   ]
+  },
+  {
+   "bank": "SNB",
+   "ccy": "CHF",
+   "sitzung": "2026-12-10",
+   "entscheid": "Q3 FX data: **small FX sales**, no interventions to weaken the franc",
+   "lesart": "in line",
+   "erwartet": [
+    "No intervention expected after the December decision"
+   ],
+   "gesagt": [
+    "SNB **refrained from currency interventions** in Q3 (Bloomberg)",
+    "Sold a **small amount** of foreign currency (Reuters)"
+   ],
+   "markt": [
+    "CHF {mv:CHF}"
+   ],
+   "folge": [
+    "No sign the SNB fights franc strength — CHF fell today with the dollar bid"
+   ],
+   "vorschlaege": [
+    {
+     "s": "allg",
+     "b": "bull",
+     "t": "Q3: SNB sold a small amount of foreign currency, no interventions to weaken the franc"
+    }
+   ],
+   "q": [
+    "SNB sells small amount of foreign currency in third quarter",
+    "SNB Refrained From Currency Interventions in Third Quarter"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Commodity shock turns into a rates shock",
+   "b": "bear",
+   "p": [
+    "Copper {mv:COPPER} on the tariff, oil {mv:OIL} on Iran reports — both feed **goods inflation**",
+    "2y {y:USD|2Y} rose with the 10y {y:USD|10Y} → the market adds **Fed risk**, not only term premium",
+    "Stocks {mv:SP500} lower for a fourth day — Fortune: tariffs, war and hawks ended the Santa rally",
+    "**Read:** after the hawkish minutes, an inflation impulse from tariffs and oil is the worst mix for equities"
+   ],
+   "q": [
+    "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+    "Oil and copper jump as Trump imposes tariffs and Iran speculation grows",
+    "R.I.P. Santa Rally"
+   ]
+  },
+  {
+   "titel": "Gold up on the day, worst year since 2013",
+   "b": "neutral",
+   "p": [
+    "Gold {mv:GOLD} higher with oil and the Iran reports",
+    "Reuters: **Fed rate hike fears** drag gold towards its **worst annual loss since 2013**",
+    "Silver {mv:SILVER} and platinum {mv:PLATINUM} rose more → **industrial metals bid** from the copper tariff",
+    "**Read:** a one-day bounce inside a downtrend driven by real rates"
+   ],
+   "q": [
+    "Fed rate hike fears drag gold towards worst annual loss since 2013",
+    "Oil top gainer among commodities in 2026"
+   ]
+  },
+  {
+   "titel": "Canada trade war starts on New Year's Day",
+   "b": "bear",
+   "p": [
+    "**50% tariffs** on Canadian autos and steel take effect 1 Jan",
+    "Carney **vows to retaliate** — US puts the cost at **$20 billion** (Newsweek)",
+    "CAD {mv:CAD} — oil higher limits the damage",
+    "**Read:** retaliation details are the first CAD risk of 2027"
+   ],
+   "q": [
+    "Trump's 50% tariffs on Canada take effect as Carney vows to retaliate",
+    "New US tariffs on Canadian autos, steel set to go into effect",
+    "Trump Administration Puts $20 Billion Price Tag"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "COPPER",
+   "richtung": "long",
+   "titel": "Tariff shock — next test is the 60-day high",
+   "these": [
+    "Close {last}, jump on the 15% US tariff on refined copper",
+    "Trump: tariff starts 1 Jan, Chile to raise concerns"
+   ],
+   "trigger": [
+    "Daily close **above {h60}** (60-day high)"
+   ],
+   "bestaetigung": [
+    "No exemptions announced for Chile",
+    "US premium over LME holds"
+   ],
+   "ungueltig": [
+    "Daily close **below {l10}** — tariff jump fully reversed"
+   ],
+   "termine": [
+    "US ISM manufacturing — early January",
+    "US jobs report — first Friday of January"
+   ],
+   "q": [
+    "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+    "Chile Vows to Raise Concerns With US"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "AUD strongest with copper, CHF weakest — dollar higher on yields",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Higher as yields jump on inflation fears",
+     "p": [
+      "2y {y:USD|2Y}"
+     ],
+     "q": [
+      "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears"
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Strongest major — higher with copper",
+     "p": [
+      "Australian shares set for smallest annual gain since 2014"
+     ],
+     "q": [
+      "Australian shares set for smallest annual gain since 2014"
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "50% US tariffs take effect — oil limits losses",
+     "p": [
+      "Carney vows to retaliate"
+     ],
+     "q": [
+      "Trump's 50% tariffs on Canada take effect"
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "bear",
+     "t": "Weakest major — SNB refrained from interventions in Q3",
+     "p": [
+      "Small FX sales only"
+     ],
+     "q": [
+      "SNB Refrained From Currency Interventions"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bear",
+     "t": "Lower as US yields jump — Japan closed",
+     "p": [
+      "*Holiday*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Lower — German markets closed",
+     "p": [
+      "*No eurozone release*"
+     ],
+     "q": [
+      "Heads up: German markets are closed today"
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "Little changed in thin trading",
+     "p": [
+      "*No UK release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NZD",
+     "b": "neutral",
+     "t": "Little changed — New Zealand closed",
+     "p": [
+      "*Holiday*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Copper and oil jump, gold up on the day",
+   "zeilen": [
+    {
+     "a": "COPPER",
+     "b": "bull",
+     "t": "Jump on the 15% US tariff on refined copper",
+     "p": [
+      "Starts 1 Jan · Hassett: protects domestic production"
+     ],
+     "q": [
+      "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+      "NEC Director Kevin Hassett: Copper tariffs"
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "bull",
+     "t": "Higher on a report the US is weighing new Iran strikes",
+     "p": [
+      "Top commodity of 2026 (Reuters)"
+     ],
+     "q": [
+      "Oil prices up over 5% after report that US is weighing new Iran strikes",
+      "Oil top gainer among commodities in 2026"
+     ]
+    },
+    {
+     "a": "GOLD",
+     "b": "bull",
+     "t": "Higher on the day, worst year since 2013",
+     "p": [
+      "Fed hike fears weigh on the year"
+     ],
+     "q": [
+      "Fed rate hike fears drag gold towards worst annual loss since 2013"
+     ]
+    },
+    {
+     "a": "PLATINUM",
+     "b": "bull",
+     "t": "Higher with industrial metals",
+     "p": [
+      "*Moved with copper*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "SILVER",
+     "b": "bull",
+     "t": "Higher with industrial metals",
+     "p": [
+      "*Moved with copper*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "Lower despite a storage draw",
+     "p": [
+      "Storage {rel:USD|Natural Gas Storage}"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "US stocks lower for a fourth day",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Lower as copper and oil reignite inflation fears",
+     "p": [
+      "Santa rally ended (Fortune)"
+     ],
+     "q": [
+      "US Futures Slump as Surging Copper",
+      "R.I.P. Santa Rally"
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "Lower with yields",
+     "p": [
+      "AMD {mv:AMD} · Micron {mv:MU} · Oracle {mv:ORCL}"
+     ],
+     "q": [
+      "US Futures Slump as Surging Copper"
+     ]
+    },
+    {
+     "a": "RUSSELL",
+     "b": "bear",
+     "t": "Lower with yields",
+     "p": [
+      "*Small caps sensitive to rates*"
+     ],
+     "q": [
+      "US Futures Slump as Surging Copper"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI names lower again",
+   "zeilen": [
+    {
+     "a": "CRWV",
+     "b": "bear",
+     "t": "Weakest AI name for a second day",
+     "p": [
+      "Oracle {mv:ORCL} · AMD {mv:AMD}"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NVDA",
+     "b": "bear",
+     "t": "Lower with yields",
+     "p": [
+      "Broadcom {mv:AVGO}"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Bitcoin lower, ether flat",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "bear",
+     "t": "Lower with stocks",
+     "p": [
+      "ETH {mv:ETH} · SOL {mv:SOL}",
+      "*No single crypto headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "CNY",
+   "name": "NBS Manufacturing PMI",
+   "b": "neutral",
+   "note": "In line, third month below 50"
+  },
+  {
+   "ccy": "CNY",
+   "name": "NBS Non Manufacturing PMI",
+   "b": "bull",
+   "note": "Back to 50"
+  },
+  {
+   "ccy": "USD",
+   "name": "Unemployment Claims",
+   "b": "neutral",
+   "note": "Slightly below forecast"
+  },
+  {
+   "ccy": "USD",
+   "name": "Natural Gas Storage",
+   "b": "bull",
+   "note": "Smaller draw than forecast"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "CAD",
+   "t": "Canadian retaliation against the 50% tariffs",
+   "note": "Carney vowed to retaliate"
+  },
+  {
+   "ccy": "USD",
+   "t": "US jobs report (first Friday of January)",
+   "note": "Reuters: could jolt stocks early in 2027"
+  },
+  {
+   "ccy": "USD",
+   "t": "ISM manufacturing (early January)",
+   "note": "First read after the copper tariff"
+  },
+  {
+   "ccy": "CNY",
+   "t": "Copper tariff exemptions (Chile)",
+   "note": "Chile to raise concerns with the US"
+  }
+ ],
+ "beobachten": [
+  "**Iran** — report of new US strikes being weighed",
+  "**Copper tariff** — exemptions, Chile's response",
+  "**Canada retaliation** — first CAD risk of 2027",
+  "**US 2y** — inflation impulse after the hawkish minutes"
+ ]
+}

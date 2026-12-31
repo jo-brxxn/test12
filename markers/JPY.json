@@ -803,10 +803,25 @@
    "st": "detail",
    "t": "Dollar holds gains after hawkish Fed minutes; yen strongest, AUD weakest",
    "p": [
-    "Vs basket: JPY +0.36% · USD +0.14% · CHF +0.09% · CAD -0.00% · GBP -0.10% · NZD -0.12% · EUR -0.12% · AUD -0.23%",
-    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ■ · AUD ▼ · NZD ■"
+    "Vs basket: JPY +0.34% · CHF +0.16% · USD +0.12% · CAD +0.01% · GBP -0.10% · NZD -0.11% · EUR -0.14% · AUD -0.27%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ▲ · JPY ▲ · CAD ■ · AUD ▼ · NZD ■"
    ],
    "src": "Reuters, Dec 30"
+  },
+  {
+   "id": "dt_2026-12-31_fx0_JPY",
+   "a": "JPY",
+   "b": "neu",
+   "grp": "dt_2026-12-31_fx0",
+   "g": "AUD up with copper",
+   "d": "2026-12-31",
+   "st": "detail",
+   "t": "AUD strongest with copper, CHF weakest; dollar higher on yields",
+   "p": [
+    "Vs basket: AUD +0.48% · USD +0.17% · GBP +0.10% · CAD +0.07% · NZD -0.06% · JPY -0.11% · EUR -0.17% · CHF -0.47%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
+   ],
+   "src": "TradingView price data / Bloomberg, Dec 31"
   }
  ]
 }

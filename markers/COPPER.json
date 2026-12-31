@@ -723,10 +723,35 @@
    "st": "detail",
    "t": "Gold near a one-month low as yields climb on inflation risk",
    "p": [
-    "COPPER +0.9% · IRONORE +0.0% · GOLD -0.6% · PLATINUM -0.8% · SILVER -1.8%",
-    "Same driver: GOLD ▼ · SILVER ▼ · PLATINUM ▼ · COPPER ▲ · IRONORE ■"
+    "COPPER +1.3% · IRONORE +0.0% · GOLD -0.5% · PLATINUM -1.0% · SILVER -1.7%",
+    "Same driver: GOLD ■ · SILVER ▼ · PLATINUM ▼ · COPPER ▲ · IRONORE ■"
    ],
    "src": "Reuters / Bloomberg, Dec 30"
+  },
+  {
+   "id": "dt_2026-12-31_COPPER_0",
+   "a": "COPPER",
+   "b": "bull",
+   "d": "2026-12-31",
+   "st": "detail",
+   "t": "15% US tariff on refined copper from 1 Jan",
+   "p": [],
+   "src": "Bloomberg / The Hill, Dec 31"
+  },
+  {
+   "id": "dt_2026-12-31_met2_COPPER",
+   "a": "COPPER",
+   "b": "bull",
+   "grp": "dt_2026-12-31_met2",
+   "g": "Copper tariff",
+   "d": "2026-12-31",
+   "st": "detail",
+   "t": "Trump jolts metal markets with 15% tariff on refined copper",
+   "p": [
+    "COPPER +9.8% · PLATINUM +5.9% · SILVER +4.3% · GOLD +1.3% · IRONORE -5.7%",
+    "Same driver: GOLD ▲ · SILVER ▲ · PLATINUM ▲ · COPPER ▲ · IRONORE ▼"
+   ],
+   "src": "Bloomberg, Dec 31"
   }
  ]
 }

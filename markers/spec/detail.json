@@ -1760,5 +1760,69 @@
     "src": "Reuters, Dec 30"
    }
   ]
+ },
+ {
+  "d": "2026-12-31",
+  "g": [
+   {
+    "k": "fx",
+    "n": "AUD up with copper",
+    "t": "AUD strongest with copper, CHF weakest; dollar higher on yields",
+    "src": "TradingView price data / Bloomberg, Dec 31"
+   },
+   {
+    "k": "risk",
+    "n": "Stocks lower",
+    "t": "US futures slump as surging copper and oil reignite inflation fears",
+    "src": "Bloomberg, Dec 31"
+   },
+   {
+    "k": "met",
+    "n": "Copper tariff",
+    "t": "Trump jolts metal markets with 15% tariff on refined copper",
+    "src": "Bloomberg, Dec 31"
+   },
+   {
+    "k": "en",
+    "n": "Oil jumps",
+    "t": "Oil up over 5% after report US is weighing new Iran strikes",
+    "src": "Reuters, Dec 31"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto lower",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Dec 31"
+   },
+   {
+    "k": "yld",
+    "n": "Yields jump",
+    "t": "Treasury yields higher as copper and oil reignite inflation fears",
+    "src": "Bloomberg, Dec 31"
+   }
+  ],
+  "s": [
+   {
+    "a": "COPPER",
+    "b": "bull",
+    "t": "15% US tariff on refined copper from 1 Jan",
+    "src": "Bloomberg / The Hill, Dec 31"
+   },
+   {
+    "a": "CAD",
+    "b": "neu",
+    "t": "50% US tariffs on Canadian autos and steel take effect 1 Jan",
+    "p": [
+     "Carney vows to retaliate"
+    ],
+    "src": "ABC News, Dec 31"
+   },
+   {
+    "a": "CHF",
+    "b": "bear",
+    "t": "SNB refrained from currency interventions in Q3",
+    "src": "Bloomberg / Reuters, Dec 31"
+   }
+  ]
  }
 ]

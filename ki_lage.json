@@ -1,40 +1,40 @@
 {
- "stand": "2026-12-30",
+ "stand": "2026-12-31",
  "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
  "markt": [
   {
    "b": "bull",
-   "t": "**Fed minutes** leaned to more hikes with inflation progress stalled — yields barely moved, so it was priced",
+   "t": "**Copper** jumped on the new US tariff on refined copper — silver and platinum followed",
    "q": [
-    "Daily report Dec 30"
+    "Daily report Dec 31"
    ]
   },
   {
    "b": "bull",
-   "t": "**JPY** was the strongest major as US stocks fell — the dollar held its gains",
+   "t": "**Oil** rose on reports of new US strikes on Iran — the war premium is back",
    "q": [
-    "Daily report Dec 30"
+    "Daily report Dec 31"
    ]
   },
   {
    "b": "bear",
-   "t": "**US stocks** fell for a third day on AI uncertainty, small caps weakest — Europe and Japan rose",
+   "t": "**US Treasuries** sold off across the curve — tariffs and oil add an inflation impulse after the hawkish minutes",
    "q": [
-    "Daily report Dec 30"
+    "Daily report Dec 31"
    ]
   },
   {
    "b": "bear",
-   "t": "**Gold** closed at its lowest level in three months as yields stay high",
+   "t": "**US stocks** fell for a fourth day into year-end",
    "q": [
-    "Daily report Dec 30"
+    "Daily report Dec 31"
    ]
   },
   {
    "b": "bear",
-   "t": "**Oil** fell on a large US crude build — Gulf attacks did not lift prices",
+   "t": "**CAD** faces the start of the US auto and steel tariffs — Canada vows to retaliate",
    "q": [
-    "Daily report Dec 30"
+    "Daily report Dec 31"
    ]
   }
  ],

@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2026-12-31-daily",
+   "typ": "daily",
+   "datum": "2026-12-31",
+   "von": "2026-12-30",
+   "bis": "2026-12-31",
+   "titel": "Copper tariffs and Iran strike reports lift commodities and yields — stocks end 2026 lower",
+   "ton": "risk-off",
+   "kernsatz": "**15% copper tariff** and **Iran** reports lift copper and oil · **Treasury yields** jump on inflation fears · stocks lower",
+   "pdf": {
+    "seiten": 6,
+    "kb": 339
+   }
+  },
+  {
    "id": "2026-12-30-daily",
    "typ": "daily",
    "datum": "2026-12-30",
@@ -394,5 +408,5 @@
    }
   }
  ],
- "stand": "2026-12-30T22:12:00.977Z"
+ "stand": "2026-12-31T22:11:38.565Z"
 }
