@@ -1,0 +1,42 @@
+{
+"v": 1,
+"hinweis": "Detail-Marker (taeglich), gebaut von tools/marker_detail.py aus markers/spec/detail.json. Richtung je Asset aus den gemessenen Tageswerten (FX vs Korb ±0,15 %, sonst ±0,5 %, Renditen ±3 bp); Text und Quelle aus Nachrichten-Archiv, Kalender und Recherche. Kein Ausloeser gefunden = steht so im Text.",
+"events": [
+{
+"id": "dt_2027-01-01_fx0",
+"g": "Holiday FX",
+"a": {
+"USD": "neu",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "bull",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2027-01-01",
+"st": "detail",
+"t": "Thin holiday trading; US sets Canadian auto tariff at 35%, not 50%",
+"p": [
+"Vs basket: JPY +0.20% · EUR +0.05% · AUD +0.01% · USD -0.02% · CHF -0.05% · CAD -0.06% · GBP -0.06% · NZD -0.07%"
+],
+"src": "CNBC / The Hill, Dec 31"
+},
+{
+"id": "dt_2027-01-01_cry1",
+"g": "Crypto mixed",
+"a": {
+"BTC": "bear",
+"SOL": "bull"
+},
+"d": "2027-01-01",
+"st": "detail",
+"t": "No single headline found — moved with its group",
+"p": [
+"SOL +1.1% · BTC -1.1%"
+],
+"src": "TradingView price data, Jan 1"
+}
+]
+}

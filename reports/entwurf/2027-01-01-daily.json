@@ -1,0 +1,207 @@
+{
+ "id": "2027-01-01-daily",
+ "typ": "daily",
+ "datum": "2027-01-01",
+ "von": "2026-12-31",
+ "bis": "2027-01-01",
+ "stand": "2027-01-01T22:30Z",
+ "titel": "New Year's Day: US sets Canadian auto tariff at 35%, not 50% — Trump walks back Iran threats",
+ "ton": "mixed",
+ "kernsatz": "Markets closed · **Canada auto tariff 35%**, not 50% · **Iran** threats walked back · FX thin, crypto mixed",
+ "punkte": [
+  "**Holiday:** US, European and Asian exchanges closed — only thin FX and crypto trading",
+  "**Canada autos:** tariff raised to **35%** from 25% — the threatened **50%** was not imposed (CNBC, The Hill)",
+  "**Carney** responded with a statement on the US auto tariffs — industry and Democrats criticised the hike",
+  "**Iran:** The Economist — Trump **walked back threats** against Iran after Thursday's oil jump",
+  "**2026 close:** S&P 500 up for the year but **four losing months in a row**, first time since 1941 (NBC)"
+ ],
+ "kennzahlen": [
+  "BTC",
+  "ETH",
+  "SOL"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "ECB speakers",
+   "ccy": "EUR",
+   "sitzung": "2026-12-17",
+   "entscheid": "No decision · Bloomberg on Lagarde's start to 2027",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Next ECB decision in **February**"
+   ],
+   "gesagt": [
+    "Lagarde enters 2027 with inflation **still far from the 2% goal** (Bloomberg)"
+   ],
+   "markt": [
+    "EUR {mv:EUR}"
+   ],
+   "folge": [
+    "Supports the case for the further hike flagged in December"
+   ],
+   "vorschlaege": [
+    {
+     "s": "infl",
+     "b": "bull",
+     "t": "Bloomberg (1 Jan): Lagarde enters 2027 with inflation still far from the 2% goal"
+    }
+   ],
+   "q": [
+    "Lagarde Enters 2027 With Inflation Still Far From ECB’s 2% Goal"
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Two risks from Thursday were scaled back overnight",
+   "b": "neutral",
+   "p": [
+    "Canada: **35%** instead of **50%** → less severe than feared on 31 Dec",
+    "Iran: threats **walked back** (The Economist) → part of Thursday's oil premium may fade",
+    "Copper tariff (15%) stays in place (S&P Global factbox)",
+    "**Read:** Monday's first full session tests Thursday's inflation trade — oil and the 2y are the gauges"
+   ],
+   "q": [
+    "Trump hikes Canada auto tariffs to 35%",
+    "White House lowers Canadian auto tariffs",
+    "World in Brief: America’s new tariffs on Canadian cars",
+    "FACTBOX: US 2027 refined copper tariffs"
+   ]
+  },
+  {
+   "titel": "2026 ended with four losing months for US stocks",
+   "b": "bear",
+   "p": [
+    "S&P 500 up for 2026, but down for **four straight months** — first time since 1941 (NBC)",
+    "Fourth straight losing day into year-end (Reuters)",
+    "ForexLive: 2026 was the year **inflation returned, yields surged** and the AI trade lost momentum",
+    "**Read:** first January data (ISM, jobs) decide whether the streak extends"
+   ],
+   "q": [
+    "S&P stock index ends year on four-month losing streak",
+    "US stocks stumble to end 2026",
+    "It's a Wrap: 2026"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "COPPER",
+   "richtung": "long",
+   "titel": "Unchanged — market closed on New Year's Day",
+   "these": [
+    "Close {last} from 31 Dec, the 15% US tariff on refined copper is in force",
+    "*No trading on 1 Jan*"
+   ],
+   "trigger": [
+    "Daily close **above {h60}** (60-day high)"
+   ],
+   "bestaetigung": [
+    "No exemptions for Chile",
+    "US premium over LME holds"
+   ],
+   "ungueltig": [
+    "Daily close **below {l10}** — tariff jump fully reversed"
+   ],
+   "termine": [
+    "US ISM manufacturing — early January",
+    "US jobs report — first Friday of January"
+   ],
+   "q": [
+    "FACTBOX: US 2027 refined copper tariffs"
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Thin holiday trading",
+   "zeilen": [
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "US auto tariff set at 35%, not 50%",
+     "p": [
+      "Carney statement on the tariffs",
+      "*Canadian market closed*"
+     ],
+     "q": [
+      "Trump hikes Canada auto tariffs to 35%",
+      "Statement by Prime Minister Carney"
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "neutral",
+     "t": "Lagarde enters 2027 with inflation far from target",
+     "p": [
+      "*Thin holiday trading*"
+     ],
+     "q": [
+      "Lagarde Enters 2027 With Inflation Still Far"
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "neutral",
+     "t": "Takaichi vows to boost the economy through fiscal policy",
+     "p": [
+      "*Japan closed*"
+     ],
+     "q": [
+      "Japan’s Takaichi Vows to Boost Economy Through Fiscal Policy"
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Mixed on New Year's Day",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "bear",
+     "t": "Lower on New Year's Day — ether and solana higher",
+     "p": [
+      "ETH {mv:ETH} · SOL {mv:SOL}",
+      "Bitcoin trails JPMorgan's forecast by a wide margin"
+     ],
+     "q": [
+      "Bitcoin trails JPMorgan's forecast"
+     ]
+    }
+   ]
+  }
+ ],
+ "termine": [],
+ "weiter": [
+  {
+   "ccy": "USD",
+   "t": "ISM manufacturing (early January)",
+   "note": "First read after the copper tariff"
+  },
+  {
+   "ccy": "USD",
+   "t": "US jobs report (first Friday of January)",
+   "note": "Reuters: could jolt stocks"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Canada's response to the 35% auto tariff",
+   "note": "Carney statement published"
+  },
+  {
+   "ccy": "USD",
+   "t": "Further tariffs: kitchen cabinets and vanities to 50%",
+   "note": "Bloomberg, 1 Jan"
+  }
+ ],
+ "beobachten": [
+  "**Oil** — does Thursday's Iran premium fade after the walk-back?",
+  "**Canada** — retaliation against the 35% tariff",
+  "**US 2y** — first test of the inflation trade on Monday",
+  "**Copper** — exemptions for Chile"
+ ]
+}

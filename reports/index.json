@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2027-01-01-daily",
+   "typ": "daily",
+   "datum": "2027-01-01",
+   "von": "2026-12-31",
+   "bis": "2027-01-01",
+   "titel": "New Year's Day: US sets Canadian auto tariff at 35%, not 50% — Trump walks back Iran threats",
+   "ton": "mixed",
+   "kernsatz": "Markets closed · **Canada auto tariff 35%**, not 50% · **Iran** threats walked back · FX thin, crypto mixed",
+   "pdf": {
+    "seiten": 4,
+    "kb": 314
+   }
+  },
+  {
    "id": "2026-12-31-daily",
    "typ": "daily",
    "datum": "2026-12-31",
@@ -12,7 +26,7 @@
    "kernsatz": "**15% copper tariff** and **Iran** reports lift copper and oil · **Treasury yields** jump on inflation fears · stocks lower",
    "pdf": {
     "seiten": 6,
-    "kb": 339
+    "kb": 342
    }
   },
   {
@@ -408,5 +422,5 @@
    }
   }
  ],
- "stand": "2026-12-31T22:11:38.565Z"
+ "stand": "2027-01-01T22:11:58.708Z"
 }

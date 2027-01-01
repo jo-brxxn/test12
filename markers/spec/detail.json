@@ -1811,11 +1811,11 @@
    {
     "a": "CAD",
     "b": "neu",
-    "t": "50% US tariffs on Canadian autos and steel take effect 1 Jan",
+    "t": "US raises Canadian auto tariff to 35% (50% threatened)",
     "p": [
      "Carney vows to retaliate"
     ],
-    "src": "ABC News, Dec 31"
+    "src": "CNBC / The Hill, Dec 31"
    },
    {
     "a": "CHF",
@@ -1824,5 +1824,23 @@
     "src": "Bloomberg / Reuters, Dec 31"
    }
   ]
+ },
+ {
+  "d": "2027-01-01",
+  "g": [
+   {
+    "k": "fx",
+    "n": "Holiday FX",
+    "t": "Thin holiday trading; US sets Canadian auto tariff at 35%, not 50%",
+    "src": "CNBC / The Hill, Dec 31"
+   },
+   {
+    "k": "cry",
+    "n": "Crypto mixed",
+    "t": "No single headline found — moved with its group",
+    "src": "TradingView price data, Jan 1"
+   }
+  ],
+  "s": []
  }
 ]

@@ -798,10 +798,25 @@
    "st": "detail",
    "t": "AUD strongest with copper, CHF weakest; dollar higher on yields",
    "p": [
-    "Vs basket: AUD +0.48% · USD +0.17% · GBP +0.10% · CAD +0.07% · NZD -0.06% · JPY -0.11% · EUR -0.17% · CHF -0.47%",
-    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ■ · AUD ▲ · NZD ■"
+    "Vs basket: AUD +0.39% · USD +0.29% · GBP +0.07% · CAD +0.06% · JPY -0.02% · NZD -0.18% · EUR -0.21% · CHF -0.41%",
+    "Same driver: USD ▲ · EUR ▼ · GBP ■ · CHF ▼ · JPY ■ · CAD ■ · AUD ▲ · NZD ▼"
    ],
    "src": "TradingView price data / Bloomberg, Dec 31"
+  },
+  {
+   "id": "dt_2027-01-01_fx0_GBP",
+   "a": "GBP",
+   "b": "neu",
+   "grp": "dt_2027-01-01_fx0",
+   "g": "Holiday FX",
+   "d": "2027-01-01",
+   "st": "detail",
+   "t": "Thin holiday trading; US sets Canadian auto tariff at 35%, not 50%",
+   "p": [
+    "Vs basket: JPY +0.20% · EUR +0.05% · AUD +0.01% · USD -0.02% · CHF -0.05% · CAD -0.06% · GBP -0.06% · NZD -0.07%",
+    "Same driver: USD ■ · EUR ■ · GBP ■ · CHF ■ · JPY ▲ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "CNBC / The Hill, Dec 31"
   }
  ]
 }

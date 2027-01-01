@@ -1,40 +1,40 @@
 {
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "regel": "AI framing only - no numbers in the text. Every figure on the page comes from the data feeds; the scores beside these lines are calculated live.",
  "markt": [
   {
-   "b": "bull",
-   "t": "**Copper** jumped on the new US tariff on refined copper — silver and platinum followed",
+   "b": "neu",
+   "t": "**Markets closed** for New Year's Day — only thin FX and crypto trading",
    "q": [
-    "Daily report Dec 31"
+    "Daily report Jan 1"
+   ]
+  },
+  {
+   "b": "neu",
+   "t": "**CAD**: the US auto tariff rose less than threatened — retaliation is the next risk",
+   "q": [
+    "Daily report Jan 1"
+   ]
+  },
+  {
+   "b": "neu",
+   "t": "**Oil**: Trump walked back Iran threats after Thursday's jump — Monday tests the premium",
+   "q": [
+    "Daily report Jan 1"
    ]
   },
   {
    "b": "bull",
-   "t": "**Oil** rose on reports of new US strikes on Iran — the war premium is back",
+   "t": "**Copper** tariff is in force — industrial metals keep Thursday's gains into Monday",
    "q": [
-    "Daily report Dec 31"
+    "Daily report Jan 1"
    ]
   },
   {
    "b": "bear",
-   "t": "**US Treasuries** sold off across the curve — tariffs and oil add an inflation impulse after the hawkish minutes",
+   "t": "**US stocks** ended the year with four losing months in a row",
    "q": [
-    "Daily report Dec 31"
-   ]
-  },
-  {
-   "b": "bear",
-   "t": "**US stocks** fell for a fourth day into year-end",
-   "q": [
-    "Daily report Dec 31"
-   ]
-  },
-  {
-   "b": "bear",
-   "t": "**CAD** faces the start of the US auto and steel tariffs — Canada vows to retaliate",
-   "q": [
-    "Daily report Dec 31"
+    "Daily report Jan 1"
    ]
   }
  ],

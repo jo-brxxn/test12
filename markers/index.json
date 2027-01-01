@@ -1,6 +1,6 @@
 {
  "v": 1,
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "regel": "Je Asset eine Datei, geladen erst beim Oeffnen des Charts. st = grob | mittel | detail. Gebaut von tools/marker.mjs aus markers/quelle/.",
  "assets": {
   "AAPL": {
@@ -26,7 +26,7 @@
   "AUD": {
    "grob": 5,
    "mittel": 18,
-   "detail": 29
+   "detail": 30
   },
   "AUYIELD": {
    "grob": 1,
@@ -46,12 +46,12 @@
   "BTC": {
    "grob": 4,
    "mittel": 22,
-   "detail": 26
+   "detail": 27
   },
   "CAD": {
    "grob": 1,
    "mittel": 28,
-   "detail": 31
+   "detail": 32
   },
   "CAYIELD": {
    "grob": 1,
@@ -61,7 +61,7 @@
   "CHF": {
    "grob": 3,
    "mittel": 20,
-   "detail": 27
+   "detail": 28
   },
   "CHYIELD": {
    "grob": 1,
@@ -91,12 +91,12 @@
   "EUR": {
    "grob": 1,
    "mittel": 20,
-   "detail": 31
+   "detail": 32
   },
   "GBP": {
    "grob": 2,
    "mittel": 19,
-   "detail": 31
+   "detail": 32
   },
   "GBYIELD": {
    "grob": 3,
@@ -136,7 +136,7 @@
   "JPY": {
    "grob": 2,
    "mittel": 20,
-   "detail": 32
+   "detail": 33
   },
   "JPYIELD": {
    "grob": 2,
@@ -191,7 +191,7 @@
   "NZD": {
    "grob": 1,
    "mittel": 21,
-   "detail": 28
+   "detail": 29
   },
   "NZYIELD": {
    "grob": 2,
@@ -241,7 +241,7 @@
   "SOL": {
    "grob": 5,
    "mittel": 20,
-   "detail": 26
+   "detail": 27
   },
   "SP500": {
    "grob": 4,
@@ -266,7 +266,7 @@
   "USD": {
    "grob": 3,
    "mittel": 23,
-   "detail": 31
+   "detail": 32
   },
   "USYIELD": {
    "grob": 2,

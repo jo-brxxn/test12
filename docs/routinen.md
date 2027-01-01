@@ -34,6 +34,8 @@ Zeitfenster abends/nachts bzw. Wochenende (Nutzer: *„nachts oder abends, wo ic
 2. **Recherche:** Feeds (`news_data.json`, `news_archiv.json`, `ff_calendar.json`, `cal_hist/`, `price_data.json`,
    `bond_data.json`, `rate_probabilities.json`) + **WebSearch** (Statements, Pressekonferenzen wörtlich, Pricing in %
    mit Quelle, Markt-Wraps). Feed-Schlagzeilen gegen das Netz prüfen.
+   **Politische Entscheidungen (Zölle, Sanktionen, Angriffe) direkt vor dem Bau gegen die neuesten Schlagzeilen prüfen**
+   — Drohung ≠ Beschluss (31.12.2026: Bericht nannte 50 % Kanada-Autozoll, beschlossen wurden spät am Abend 35 %).
 3. **Bericht** nach `docs/navigation.md` → *Reports* (Qualitätsregeln, Zahlen nur als Platzhalter `{rel:…}` `{y:…}`
    `{mv:…}` `{h20}`…, Yields-Änderung in % wie TradingView, klassische Marktsprache, Quellen je Zeile).
    Vorlage: `reports/entwurf/2026-12-17-daily.json`. Entwurf nach `reports/entwurf/<id>.json`, bauen mit

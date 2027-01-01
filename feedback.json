@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
  "punkte": [
   {
@@ -345,6 +345,20 @@
     "`rate_probabilities.json` USD `pastMeeting` 9 Dec: **0 bp**, rate before and after **3.89%**",
     "Fed minutes (30 Dec): **all officials supported the December hike** (Bloomberg)",
     "Same feed lists **no upcoming meetings** — January pricing missing"
+   ]
+  },
+  {
+   "id": "kanada-35",
+   "datum": "2027-01-01",
+   "art": "weakness",
+   "bereich": "Reports",
+   "prio": "mid",
+   "titel": "31 Dec report named the wrong Canada tariff rate",
+   "punkte": [
+    "Report said **50%** on Canadian autos takes effect — the White House set **35%** late on 31 Dec",
+    "Cause: built from headlines before the final decision (22:00 GMT)",
+    "Report corrected on 1 Jan and marked as corrected",
+    "Routine now checks late headlines on policy decisions before the build"
    ]
   }
  ]

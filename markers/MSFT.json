@@ -789,8 +789,8 @@
    "st": "detail",
    "t": "US futures slump as surging copper and oil reignite inflation fears",
    "p": [
-    "MS -0.5% · GS -0.6% · BAC -0.6% · TSM -0.7% · TSLA -0.7% · GOOGL -0.9% · JPM -0.9% · AAPL -0.9% · AMZN -1.0% · SPCX -1.1% · SP500 -1.1% · META -1.1% · NVDA -1.2% · RUSSELL -1.3% · MSFT -1.3% · NAS -1.3% · INTC -1.5% · PLTR -1.5% · AVGO -1.6% · MU -2.1% · AMD -2.2% · ORCL -2.5% · PL -2.5% · ASTS -3.3% · RKLB -3.5% · LUNR -3.9% · CRWV -4.0%",
-    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · AAPL ▼ · MSFT ▼ · GOOGL ▼ · AMZN ▼ · NVDA ▼ · META ▼ · TSLA ▼ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ▼ · GS ▼ · MS ■ · SPCX ▼ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
+    "SPCX +0.9% · TSLA +0.6% · GOOGL -0.3% · META -0.3% · BAC -0.5% · MS -0.5% · AMZN -0.7% · TSM -0.7% · GS -0.8% · AAPL -0.8% · RUSSELL -0.9% · SP500 -0.9% · PL -0.9% · JPM -1.0% · MSFT -1.1% · NAS -1.1% · PLTR -1.1% · NVDA -1.3% · AMD -1.4% · ASTS -1.4% · AVGO -1.8% · INTC -1.9% · ORCL -2.1% · LUNR -2.5% · MU -2.6% · RKLB -2.9% · CRWV -4.3%",
+    "Same driver: SP500 ▼ · NAS ▼ · RUSSELL ▼ · AAPL ▼ · MSFT ▼ · GOOGL ■ · AMZN ▼ · NVDA ▼ · META ■ · TSLA ▲ · AVGO ▼ · ORCL ▼ · AMD ▼ · INTC ▼ · PLTR ▼ · CRWV ▼ · MU ▼ · TSM ▼ · JPM ▼ · BAC ■ · GS ▼ · MS ▼ · SPCX ▲ · RKLB ▼ · ASTS ▼ · LUNR ▼ · PL ▼"
    ],
    "src": "Bloomberg, Dec 31"
   }
