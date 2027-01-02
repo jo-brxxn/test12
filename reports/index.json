@@ -16,6 +16,20 @@
    }
   },
   {
+   "id": "2027-01-02-outlook",
+   "typ": "outlook",
+   "datum": "2027-01-02",
+   "von": "2027-01-03",
+   "bis": "2027-01-08",
+   "titel": "First full week of 2027: ISM, eurozone CPI and payrolls test the inflation trade — Canada retaliation pending",
+   "ton": "mixed",
+   "kernsatz": "**US payrolls** (Fri) and **ISM** decide the 2027 hike path · **EUR** flash CPI Wed · **AUD** CPI Wed · **CAD** tariff response",
+   "pdf": {
+    "seiten": 6,
+    "kb": 347
+   }
+  },
+  {
    "id": "2027-01-01-daily",
    "typ": "daily",
    "datum": "2027-01-01",
@@ -436,5 +450,5 @@
    }
   }
  ],
- "stand": "2027-01-02T07:43:51.268Z"
+ "stand": "2027-01-02T10:41:54.218Z"
 }

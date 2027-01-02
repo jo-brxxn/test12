@@ -1,0 +1,555 @@
+{
+ "id": "2027-01-02-outlook",
+ "typ": "outlook",
+ "datum": "2027-01-02",
+ "von": "2027-01-03",
+ "bis": "2027-01-08",
+ "basis": {
+  "von": "2026-12-24",
+  "bis": "2026-12-31"
+ },
+ "stand": "2027-01-02T11:00Z",
+ "titel": "First full week of 2027: ISM, eurozone CPI and payrolls test the inflation trade — Canada retaliation pending",
+ "ton": "mixed",
+ "kernsatz": "**US payrolls** (Fri) and **ISM** decide the 2027 hike path · **EUR** flash CPI Wed · **AUD** CPI Wed · **CAD** tariff response",
+ "punkte": [
+  "**US data week:** ISM manufacturing and JOLTS (Tue), ADP (Wed), ISM services (Thu), **payrolls** (Fri)",
+  "**Fed:** January hike **85%** at the last check (24 Dec) — *no updated pricing in the feed*; the minutes leaned to more hikes",
+  "**Eurozone flash CPI (Wed)** after Spain's nine-month low — German CPI on Tuesday",
+  "**Australia quarterly CPI (Wed)** — AUD led last week's copper move",
+  "**Canada:** retaliation against the **35%** auto tariff, Ivey PMI (Thu) and jobs (Fri)"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "COPPER",
+  "OIL",
+  "GOLD",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed",
+   "ccy": "USD",
+   "entscheid": "No meeting this week · next decision **27 Jan** · target range **4.00–4.25%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike: **85%** (Reuters, 24 Dec) — *feed shows no pricing since*",
+    "Morgan Stanley: hikes in **January, March and April**"
+   ],
+   "gesagt": [
+    "Minutes: progress on inflation *\"stalled\"*, some officials open to **bigger moves**"
+   ],
+   "markt": [
+    "2y {y:USD|2Y|2026-12-31} · 10y {y:USD|10Y|2026-12-31} at Thursday's close"
+   ],
+   "folge": [
+    "Strong payrolls or wages → bigger or more hikes priced, **USD higher**",
+    "Weak ISM and payrolls → the Thursday inflation impulse fades, **USD lower**"
+   ],
+   "q": [
+    {
+     "t": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "Morgan Stanley Sees Fed Raising Rates in January, March and April",
+     "s": "bloomingbit",
+     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE50aW5DUVdtc0FGdWlVUWhQWHBuSGd5OThCTk5ENlkyLU5iMFRzSVhVSFZRNkF3ZV9ieUtiVmdRc09uYllNNTZ1VzVjQjNaVTVDcXlwcw?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "bank": "ECB",
+   "ccy": "EUR",
+   "entscheid": "No meeting this week · flash CPI **Wed 6 Jan**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "A further hike flagged in December — *no percentage found in the feed*"
+   ],
+   "gesagt": [
+    "Lagarde enters 2027 with inflation **still far from 2%** (Bloomberg)"
+   ],
+   "markt": [
+    "EUR weakest major last week"
+   ],
+   "folge": [
+    "Hot flash CPI supports the hike case, but EUR fell last week on the **dollar leg**"
+   ],
+   "q": [
+    {
+     "t": "Lagarde Enters 2027 With Inflation Still Far From ECB’s 2% Goal",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2027-01-01/lagarde-2027-inflation-european-central-bank-ecb-goal",
+     "d": "2027-01-01"
+    },
+    {
+     "t": "Spanish Inflation Slows to Nine-Month Low in Final 2026 Take",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-30/spanish-inflation-slows-to-nine-month-low-in-final-take-of-2026",
+     "d": "2026-12-30"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "This week tests Thursday's inflation trade",
+   "b": "neutral",
+   "p": [
+    "Thursday: copper tariff + oil jump → **2-year up with the 10-year**",
+    "Friday: Iran threats walked back, Canada tariff lower than threatened → part of the impulse may fade",
+    "**Payrolls and wages** decide whether the 2027 path moves toward the *bigger moves* in the minutes",
+    "**Read:** data above forecast = USD and yields higher, gold and equities lower"
+   ],
+   "q": [
+    {
+     "t": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+     "s": "Bloomberg",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcjFuejE1dmFTSVJHSzBwTi1MS1hJVEMyc0VNZ2JEM2ZyZTlsTjhuR2lqblg2UUdlZEQzZ3JOay12eDQ5TGEwSDJXYjFRRk0zbjdVMFN2eW9ERXZaZDlQcDNnU2V6SC0tWnZxeHQ5SlRDSG9CcDVqbE1tR3hNWG4xNmI4em0tcTh3TW95RFlSRTdLd3N2VmlFMWNScFZ3a3VMZTE3Nk56NXVKQi15R2lKSmVMMTU?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran",
+     "s": "The Economist",
+     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkdhRUlaVHNqNjZYYTRsb08ta2FxelZWWnhUbUg2RC1EdHpiNndyR2xGUFZSRHlFSUNzaUcxRXVVVlBjMEFFaktUeDI5cFNITlgwYTloenNnT3F2LWxGZkh6ZkRNeDZLaTR1MTZaTWNaU1NKc3REQ2M5a1ctQk9iaXFmM2dVeC1LVC0zdUo2bnFBOFFPZWlz?oc=5",
+     "d": "2027-01-01"
+    },
+    {
+     "t": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+     "s": "CNBC Finance",
+     "u": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+     "d": "2026-12-30"
+    }
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "paar": "EUR/USD",
+   "richtung": "short",
+   "titel": "Weakest major into the eurozone flash CPI",
+   "these": [
+    "Close {last} = 60-day low; EUR weakest major last week",
+    "US yields above 5% keep the rate gap wide"
+   ],
+   "trigger": [
+    "Next daily close **below {l60}** — a new low"
+   ],
+   "bestaetigung": [
+    "Eurozone flash CPI at or below forecast (Wed)",
+    "US ISM and payrolls at or above forecast"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)"
+   ],
+   "termine": [
+    "EUR flash CPI — Wed 6 Jan 10:00 GMT",
+    "USD payrolls — Fri 8 Jan 13:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+     "s": "Bloomberg",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcjFuejE1dmFTSVJHSzBwTi1MS1hJVEMyc0VNZ2JEM2ZyZTlsTjhuR2lqblg2UUdlZEQzZ3JOay12eDQ5TGEwSDJXYjFRRk0zbjdVMFN2eW9ERXZaZDlQcDNnU2V6SC0tWnZxeHQ5SlRDSG9CcDVqbE1tR3hNWG4xNmI4em0tcTh3TW95RFlSRTdLd3N2VmlFMWNScFZ3a3VMZTE3Nk56NXVKQi15R2lKSmVMMTU?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Spanish Inflation Slows to Nine-Month Low in Final 2026 Take",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-30/spanish-inflation-slows-to-nine-month-low-in-final-take-of-2026",
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "paar": "USD/CAD",
+   "richtung": "long",
+   "titel": "Auto tariff at 35% and Canadian retaliation pending",
+   "these": [
+    "Close {last}; US raised the Canadian auto tariff to 35%",
+    "Carney vowed to retaliate — details still open"
+   ],
+   "trigger": [
+    "Daily close **above {h20}** (20-day high)"
+   ],
+   "bestaetigung": [
+    "Canada announces counter-tariffs",
+    "Canadian jobs below the US report (Fri)"
+   ],
+   "ungueltig": [
+    "Daily close **below {l10}** (10-day low)"
+   ],
+   "fortsetzung": [
+    "Two daily closes above {h60} (60-day high)"
+   ],
+   "termine": [
+    "CAD Ivey PMI — Thu 7 Jan 15:00 GMT",
+    "CAD and USD jobs — Fri 8 Jan 13:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "Trump hikes Canada auto tariffs to 35%",
+     "s": "CNBC",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1hRlh1QU1OWmF4VmRIaVI1V3dMckpXdTFsb1dVTVNhRk9fcEJpR3NqVHVhbzZBTFVrR0VfSXhUUjF6U1kxaW5JcjIzU0ZQUVh0VmhjaEMwcXJjMG5WdllOOXJUa1ZyWFAyMkJNTlFrd9IBdEFVX3lxTFAxSTQzdmNudFE4SklNOGFRb3dxT2NtYy01VDBXcXc2ZXQxSmEtMEpKdjZ1NnJvM2pDRVZZWXpNWnRHTTIzTUF1WTBpNEctaGdHY0J2MjNqUGR1emdyemJWQWctdmw2c0ZvNTBjYVBKV1l5X2dK?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Statement by Prime Minister Carney on proposed U.S. auto tariffs",
+     "s": "Prime Minister of Canada",
+     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUEgtLUNvU21qMloyamY5eTcyeHhBekVuaHlDUXJrU2pqaVU5azU4YURhSWZNLVFTYURydWxhaFZhaUZ1cktHY2FsWHY5alBOZWVKSU1PNjVZUDhCcWx6WUNtdWgwSlRMSi1uNV85VHdIUTROdFhJYlVPRWt5X3dnRzNRd2RETzVyclRHQnM2ZHBDMUVTTmlZYjNjQktfcXA4QVhrWXNzN2ktMVU?oc=5",
+     "d": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "paar": "AUD/USD",
+   "richtung": "long",
+   "titel": "Copper tariff and a hot CPI risk",
+   "these": [
+    "Close {last}; AUD rose with copper on Thursday",
+    "Quarterly CPI on Wednesday — RBA hiked in 2026"
+   ],
+   "trigger": [
+    "Daily close **above {h20}** (20-day high)"
+   ],
+   "bestaetigung": [
+    "Quarterly CPI above the previous quarter",
+    "Copper holds Thursday's jump"
+   ],
+   "ungueltig": [
+    "Daily close **below {l20}** (20-day low)"
+   ],
+   "termine": [
+    "AUD quarterly CPI — Wed 6 Jan 00:30 GMT",
+    "CNY trade data — Thu 7 Jan 03:00 GMT"
+   ],
+   "q": [
+    {
+     "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbVFKNUdkLV9Day14UEMwWDZ4cXFoYVhXRmdDaElkaFJqSnJDcjlod3B1cENWT3Z2S2ZKT2c3YlVFd015SkVGV0EwemNHV0dkMDdOblF4YlViT2NRd2EwY0pqX2Z6WlpqbUpLVTJJYkJ3UjlMdEZ3WWw4dG1OM2FXSlN6YWlqNVFLbUZDVk5vMEVxbzZEWU5kbXJfd2NTaktVZDdKdHFCLTlwMGJHcG1kQUdPd1pxN3NERnVQQXBEMklzVGRPdElmbWd6eGg?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "paar": "GOLD",
+   "richtung": "short",
+   "titel": "Rate-driven downtrend — bounce on Thursday",
+   "these": [
+    "Close {last}; worst year since 2013 on Fed hike fears",
+    "Thursday's bounce came with oil and Iran reports, later walked back"
+   ],
+   "trigger": [
+    "Daily close **below {l20}** (20-day low)"
+   ],
+   "bestaetigung": [
+    "Payrolls and average hourly earnings at or above forecast",
+    "US 2y holds above its December range"
+   ],
+   "ungueltig": [
+    "Daily close **above {h10}** (10-day high)"
+   ],
+   "termine": [
+    "USD ISM manufacturing — Tue 5 Jan 15:00 GMT",
+    "USD payrolls — Fri 8 Jan 13:30 GMT"
+   ],
+   "q": [
+    {
+     "t": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran",
+     "s": "The Economist",
+     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkdhRUlaVHNqNjZYYTRsb08ta2FxelZWWnhUbUg2RC1EdHpiNndyR2xGUFZSRHlFSUNzaUcxRXVVVlBjMEFFaktUeDI5cFNITlgwYTloenNnT3F2LWxGZkh6ZkRNeDZLaTR1MTZaTWNaU1NKc3REQ2M5a1ctQk9iaXFmM2dVeC1LVC0zdUo2bnFBOFFPZWlz?oc=5",
+     "d": "2027-01-01"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Dollar strongest into a heavy data week",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest major last week — payrolls decide the next leg",
+     "p": [
+      "ISM Tue/Thu, payrolls Fri"
+     ],
+     "q": [
+      {
+       "t": "Dollar reaches 22-month high as Fed minutes loom",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
+       "d": "2026-12-29"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weakest last week — flash CPI Wednesday",
+     "p": [
+      "German CPI Tuesday"
+     ],
+     "q": [
+      {
+       "t": "Spanish Inflation Slows to Nine-Month Low in Final 2026 Take",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-30/spanish-inflation-slows-to-nine-month-low-in-final-take-of-2026",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Copper support into Wednesday's quarterly CPI",
+     "p": [
+      "*CPI is the main AUD event*"
+     ],
+     "q": [
+      {
+       "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "CAD",
+     "b": "bear",
+     "t": "Tariff at 35% — retaliation and jobs data ahead",
+     "p": [
+      "Ivey PMI Thu, jobs Fri"
+     ],
+     "q": [
+      {
+       "t": "Trump hikes Canada auto tariffs to 35%",
+       "s": "CNBC",
+       "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1hRlh1QU1OWmF4VmRIaVI1V3dMckpXdTFsb1dVTVNhRk9fcEJpR3NqVHVhbzZBTFVrR0VfSXhUUjF6U1kxaW5JcjIzU0ZQUVh0VmhjaEMwcXJjMG5WdllOOXJUa1ZyWFAyMkJNTlFrd9IBdEFVX3lxTFAxSTQzdmNudFE4SklNOGFRb3dxT2NtYy01VDBXcXc2ZXQxSmEtMEpKdjZ1NnJvM2pDRVZZWXpNWnRHTTIzTUF1WTBpNEctaGdHY0J2MjNqUGR1emdyemJWQWctdmw2c0ZvNTBjYVBKV1l5X2dK?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "neutral",
+     "t": "Strong late last week despite the weak-yen warning",
+     "p": [
+      "Wages (Wed), household spending (Thu)"
+     ],
+     "q": [
+      {
+       "t": "BOJ Flagged Concerns Over Weak Yen During December Meeting",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-28/boj-flagged-concerns-over-weak-yen-during-december-meeting",
+       "d": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "bear",
+     "t": "Among the weakest — Swiss CPI Tuesday",
+     "p": [
+      "SNB did not intervene in Q3"
+     ],
+     "q": [
+      {
+       "t": "SNB Refrained From Currency Interventions in Third Quarter",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-31/snb-refrained-from-currency-interventions-in-third-quarter",
+       "d": "2026-12-31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Copper tariff in force, Iran premium in question",
+   "zeilen": [
+    {
+     "a": "COPPER",
+     "b": "bull",
+     "t": "15% tariff in force from 1 Jan",
+     "p": [
+      "Chile exemptions open"
+     ],
+     "q": [
+      {
+       "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+       "d": "2026-12-31"
+      },
+      {
+       "t": "Chile Vows to Raise Concerns With US Over Trump’s Copper Tariffs",
+       "s": "Bloomberg.com",
+       "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWmdNaFo5cVdTQUJBcFdfUGdFWXZwUE1ObFJNdGFDX0dXenhqT09rYkVoX2tScHpFYnBMaDR4bEhNUk52S2U0M2U3ZGF4VUR5Y1JZdW51SjliUnVpU2FfUUVpMFFENkFZdnRBNlUzTDdaRWNuUUNiMmprZV9aMG01VDR1WjBHdlp4b0s5Q0NPOFA2aVpkUlNDZDVnanNKbjBjclQ3LXEzTlhISGNHTVJLdXo3a3FsZw?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "neutral",
+     "t": "Iran threats walked back — inventories weigh",
+     "p": [
+      "API Tue, EIA Wed"
+     ],
+     "q": [
+      {
+       "t": "World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran",
+       "s": "The Economist",
+       "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkdhRUlaVHNqNjZYYTRsb08ta2FxelZWWnhUbUg2RC1EdHpiNndyR2xGUFZSRHlFSUNzaUcxRXVVVlBjMEFFaktUeDI5cFNITlgwYTloenNnT3F2LWxGZkh6ZkRNeDZLaTR1MTZaTWNaU1NKc3REQ2M5a1ctQk9iaXFmM2dVeC1LVC0zdUo2bnFBOFFPZWlz?oc=5",
+       "d": "2027-01-01"
+      },
+      {
+       "t": "Oil down 3% as US inventories rise, prices still up sharply for year",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "GOLD",
+     "b": "bear",
+     "t": "Rates drive the trend — payrolls are the test",
+     "p": [
+      "Worst year since 2013"
+     ],
+     "q": [
+      {
+       "t": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "US stocks after four losing days",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Four losing months — first January data decide",
+     "p": [
+      "Reuters: jobs data could jolt stocks"
+     ],
+     "q": [
+      {
+       "t": "S&P stock index ends year on four-month losing streak for first time since 1941",
+       "s": "NBC News",
+       "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYmVQWGI0aEIzYWJQbDZIUjFQcWN1QWlITkN5WEZyQVJOOEZDN0ppSHVYcURsZG40aDhta2Flcl90Y285U19GaWtGR2hmTFQ1bzVuVS13Q1I1TmxaMHo3NWJ0UWltam5VUlRNSVhGdGRndDdGTW9hdEVsOUNjSG9oeDVIYl83cWY2Xy1YdHc3VG5xakU?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "AI uncertainty into the new year",
+     "p": [
+      "Chip bill in force"
+     ],
+     "q": [
+      {
+       "t": "Stocks drop as AI uncertainty mounts",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+       "d": "2026-12-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "No crypto-specific catalyst",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "neutral",
+     "t": "Follows stocks and yields",
+     "p": [
+      "*No crypto event scheduled*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  }
+ ],
+ "termine": [],
+ "weiter": [
+  {
+   "ccy": "USD",
+   "t": "ISM manufacturing + JOLTS (Tue 5 Jan 15:00 GMT)",
+   "note": "ISM F 55 · P 55.4 · JOLTS F 7.74M"
+  },
+  {
+   "ccy": "EUR",
+   "t": "German CPI (Tue 5 Jan 13:00 GMT) · eurozone flash CPI (Wed 6 Jan 10:00 GMT)",
+   "note": "German F 2.85% · P 2.6% · EZ F 3.7% · P 3.7%"
+  },
+  {
+   "ccy": "AUD",
+   "t": "Quarterly CPI (Wed 6 Jan 00:30 GMT)",
+   "note": "Monthly F 4.5% · P 4.9%"
+  },
+  {
+   "ccy": "USD",
+   "t": "ADP (Wed 6 Jan 13:15 GMT) · ISM services (Thu 7 Jan 15:00 GMT)",
+   "note": "ADP F 43K · ISM services F 55"
+  },
+  {
+   "ccy": "CNY",
+   "t": "Trade balance (Thu 7 Jan 03:00 GMT)",
+   "note": "First read after the copper tariff"
+  },
+  {
+   "ccy": "USD",
+   "t": "Payrolls, unemployment, wages (Fri 8 Jan 13:30 GMT)",
+   "note": "NFP F 67K · P -6K · unemployment F 4.1% · AHE y/y F 3.2%"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Ivey PMI (Thu) · jobs (Fri 8 Jan 13:30 GMT)",
+   "note": "Unemployment P 6.4%"
+  }
+ ],
+ "beobachten": [
+  "**Payrolls and wages** — 2027 hike path",
+  "**Eurozone flash CPI** — EUR after the weakest week",
+  "**Canada retaliation** — CAD",
+  "**Copper exemptions** — Chile"
+ ]
+}
