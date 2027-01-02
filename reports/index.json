@@ -2,6 +2,20 @@
  "v": 1,
  "berichte": [
   {
+   "id": "2027-01-02-weekly",
+   "typ": "weekly",
+   "datum": "2027-01-02",
+   "von": "2026-12-24",
+   "bis": "2026-12-31",
+   "titel": "Cuba strikes, hawkish Fed minutes and a copper tariff — yields above 5%, stocks lower for four days",
+   "ton": "risk-off",
+   "kernsatz": "**USD** strongest on Cuba and yields · **yields** up on inflation fears · stocks lower four days · **copper** jumps on a tariff",
+   "pdf": {
+    "seiten": 7,
+    "kb": 377
+   }
+  },
+  {
    "id": "2027-01-01-daily",
    "typ": "daily",
    "datum": "2027-01-01",
@@ -422,5 +436,5 @@
    }
   }
  ],
- "stand": "2027-01-01T22:11:58.708Z"
+ "stand": "2027-01-02T07:43:51.268Z"
 }

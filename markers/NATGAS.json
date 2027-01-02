@@ -404,6 +404,22 @@
    "src": "Rigzone / Reuters, Dec 22"
   },
   {
+   "id": "bf_m_2026-12-23_en130_NATGAS",
+   "a": "NATGAS",
+   "b": "bear",
+   "grp": "bf_m_2026-12-23_en130",
+   "g": "Oil swings",
+   "d": "2026-12-23",
+   "st": "mittel",
+   "t": "Tanker attacks vs inventory builds → oil lower into Dec 29",
+   "p": [
+    "OIL -6.9% · NATGAS -23.5%",
+    "Same driver: OIL ▼ · NATGAS ▼"
+   ],
+   "src": "Reuters / OilPrice, Dec 23–29",
+   "bis": "2026-12-29"
+  },
+  {
    "id": "dt_2026-12-23_en4_NATGAS",
    "a": "NATGAS",
    "b": "neu",

@@ -699,6 +699,22 @@
    "src": "TradingView price data, Dec 22"
   },
   {
+   "id": "bf_m_2026-12-23_cry131_BTC",
+   "a": "BTC",
+   "b": "neu",
+   "grp": "bf_m_2026-12-23_cry131",
+   "g": "Crypto lower",
+   "d": "2026-12-23",
+   "st": "mittel",
+   "t": "Christmas test of $50,000 failed, lower with stocks",
+   "p": [
+    "BTC +0.1% · SOL -1.7%",
+    "Same driver: BTC ■ · SOL ■"
+   ],
+   "src": "CoinDesk Dec 25 / TradingView price data",
+   "bis": "2026-12-29"
+  },
+  {
    "id": "dt_2026-12-23_cry5_BTC",
    "a": "BTC",
    "b": "bear",

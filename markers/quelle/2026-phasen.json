@@ -2778,7 +2778,7 @@
 "st": "mittel",
 "t": "ECB hike, hawkish Fed talk, higher oil → US 10Y above 5%",
 "p": [
-"10Y: CHF +29.0% · JPY +5.4% · CAD +4.2% · EUR +4.1% · AUD +3.3% · USD +2.4% · NZD +2.4% · GBP +1.3%"
+"10Y: CHF +29.0% · JPY +5.4% · CAD +4.2% · EUR +4.1% · AUD +2.7% · USD +2.4% · NZD +2.4% · GBP +1.3%"
 ],
 "src": "CNBC, Dec 17–21",
 "bis": "2026-12-22"
@@ -2796,6 +2796,143 @@
 ],
 "src": "OilPrice Dec 16–21 / Rigzone Dec 22 / EnergyNow Dec 23",
 "bis": "2026-12-22"
+},
+{
+"id": "bf_m_2026-12-23_fx127",
+"g": "Dollar bid",
+"a": {
+"USD": "bull",
+"EUR": "neu",
+"GBP": "neu",
+"CHF": "neu",
+"JPY": "neu",
+"CAD": "neu",
+"AUD": "neu",
+"NZD": "neu"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Trade truce, then Cuba strikes and yields → USD higher, yen weak despite BoJ warning",
+"p": [
+"Vs basket: USD +0.4% · AUD +0.3% · CHF +0.1% · CAD -0.0% · GBP -0.1% · NZD -0.1% · JPY -0.3% · EUR -0.3%"
+],
+"src": "Reuters / Bloomberg, Dec 24–29",
+"bis": "2026-12-29"
+},
+{
+"id": "bf_m_2026-12-23_risk128",
+"g": "High, then chips",
+"a": {
+"SP500": "bull",
+"NAS": "neu",
+"RUSSELL": "neu",
+"DAX": "bull",
+"NIKKEI": "neu",
+"AAPL": "neu",
+"MSFT": "neu",
+"GOOGL": "bear",
+"AMZN": "neu",
+"NVDA": "bull",
+"META": "bear",
+"TSLA": "bear",
+"AVGO": "bull",
+"ORCL": "bear",
+"AMD": "neu",
+"INTC": "bull",
+"PLTR": "bull",
+"CRWV": "bull",
+"MU": "bear",
+"TSM": "bear",
+"JPM": "bull",
+"BAC": "bull",
+"GS": "neu",
+"MS": "neu",
+"SPCX": "bull",
+"RKLB": "bear",
+"ASTS": "bear",
+"LUNR": "bear",
+"PL": "bear"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Highest S&P close since Nov on the truce (Dec 24) · chip bill and Cuba strikes weigh from Dec 28",
+"p": [
+"CRWV +7.7% · NVDA +3.8% · SPCX +2.7% · AVGO +2.3% · DAX +2.1% · BAC +1.4% · PLTR +1.3% · JPM +1.2% · INTC +1.1% · SP500 +1.0% · NAS +0.8% · MSFT +0.6% · AAPL +0.5% · AMZN +0.4% · RUSSELL +0.4% · AMD +0.3% · GS +0.3% · MS -0.3% · NIKKEI -0.4% · TSM -1.3% · META -1.4% · GOOGL -1.5% · TSLA -2.0% · ORCL -2.4% · RKLB -4.7% · MU -8.3% · LUNR -8.9% · PL -9.1% · ASTS -12.9%"
+],
+"src": "Reuters, Dec 24–29",
+"bis": "2026-12-29"
+},
+{
+"id": "bf_m_2026-12-23_met129",
+"g": "Gold lower",
+"a": {
+"GOLD": "bear",
+"SILVER": "neu",
+"PLATINUM": "bull",
+"COPPER": "neu"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Strong dollar and Fed hike bets → gold lower despite Cuba strikes",
+"p": [
+"PLATINUM +5.2% · COPPER -0.9% · SILVER -0.9% · GOLD -1.6%"
+],
+"src": "Reuters, Dec 28–29",
+"bis": "2026-12-29"
+},
+{
+"id": "bf_m_2026-12-23_en130",
+"g": "Oil swings",
+"a": {
+"OIL": "bear",
+"NATGAS": "bear"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Tanker attacks vs inventory builds → oil lower into Dec 29",
+"p": [
+"OIL -6.9% · NATGAS -23.5%"
+],
+"src": "Reuters / OilPrice, Dec 23–29",
+"bis": "2026-12-29"
+},
+{
+"id": "bf_m_2026-12-23_cry131",
+"g": "Crypto lower",
+"a": {
+"BTC": "neu",
+"SOL": "neu"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Christmas test of $50,000 failed, lower with stocks",
+"p": [
+"BTC +0.1% · SOL -1.7%"
+],
+"src": "CoinDesk Dec 25 / TradingView price data",
+"bis": "2026-12-29"
+},
+{
+"id": "bf_m_2026-12-23_yld132",
+"g": "Yields higher",
+"a": {
+"USYIELD": "bull",
+"DEYIELD": "bull",
+"GBYIELD": "neu",
+"CHYIELD": "neu",
+"JPYIELD": "bull",
+"CAYIELD": "neu",
+"AUYIELD": "bull",
+"NZYIELD": "neu"
+},
+"d": "2026-12-23",
+"st": "mittel",
+"t": "Cuba attack fuels fiscal and inflation fears → US 10Y higher",
+"p": [
+"10Y: JPY +3.5% · CHF +3.4% · EUR +1.8% · AUD +1.3% · USD +1.0% · GBP +0.8% · CAD +0.3% · NZD +0.1%"
+],
+"src": "Bloomberg, Dec 29",
+"bis": "2026-12-29"
 }
 ]
 }

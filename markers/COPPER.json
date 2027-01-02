@@ -654,6 +654,22 @@
    "src": "CNBC, Dec 22"
   },
   {
+   "id": "bf_m_2026-12-23_met129_COPPER",
+   "a": "COPPER",
+   "b": "neu",
+   "grp": "bf_m_2026-12-23_met129",
+   "g": "Gold lower",
+   "d": "2026-12-23",
+   "st": "mittel",
+   "t": "Strong dollar and Fed hike bets → gold lower despite Cuba strikes",
+   "p": [
+    "PLATINUM +5.2% · COPPER -0.9% · SILVER -0.9% · GOLD -1.6%",
+    "Same driver: GOLD ▼ · SILVER ■ · PLATINUM ▲ · COPPER ■"
+   ],
+   "src": "Reuters, Dec 28–29",
+   "bis": "2026-12-29"
+  },
+  {
    "id": "dt_2026-12-23_met3_COPPER",
    "a": "COPPER",
    "b": "neu",

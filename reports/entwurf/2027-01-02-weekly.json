@@ -1,0 +1,848 @@
+{
+ "id": "2027-01-02-weekly",
+ "typ": "weekly",
+ "datum": "2027-01-02",
+ "von": "2026-12-24",
+ "bis": "2026-12-31",
+ "stand": "2027-01-02T08:00Z",
+ "titel": "Cuba strikes, hawkish Fed minutes and a copper tariff — yields above 5%, stocks lower for four days",
+ "ton": "risk-off",
+ "kernsatz": "**USD** strongest on Cuba and yields · **yields** up on inflation fears · stocks lower four days · **copper** jumps on a tariff",
+ "punkte": [
+  "**US strikes on Cuba (Mon)** → dollar bid, stocks lower; by Tuesday a **fiscal and inflation** trade in Treasuries",
+  "**Fed minutes (Wed):** inflation progress *\"stalled\"*, lean to more hikes, some open to bigger moves — priced, yields flat",
+  "**15% US tariff on refined copper (Thu)** and Iran strike reports → on Thursday copper {mv:COPPER}, oil {mv:OIL}",
+  "**US stocks** lower on the week (see Key moves) — four straight losing days, four losing months for the first time since 1941",
+  "**Canada:** auto tariff raised to **35%**, not the threatened 50% · **Iran** threats walked back on New Year's Day"
+ ],
+ "kennzahlen": [
+  "SP500",
+  "NAS",
+  "COPPER",
+  "OIL",
+  "GOLD",
+  "BTC"
+ ],
+ "zentralbanken": [
+  {
+   "bank": "Fed minutes",
+   "ccy": "USD",
+   "entscheid": "Minutes of the **8–9 Dec** hike · next decision **27 Jan**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "January hike **85%** at the last check (24 Dec) — *no updated pricing in the feed all week*"
+   ],
+   "gesagt": [
+    "Progress on inflation *\"stalled\"*",
+    "**Strong lean to more hikes**, some open to **bigger moves**",
+    "All officials backed the December hike"
+   ],
+   "markt": [
+    "2y {y:USD|2Y} · 10y {y:USD|10Y} on Thursday",
+    "USD strongest major on the week (FX strength)"
+   ],
+   "folge": [
+    "Minutes themselves were priced — the **copper and oil shock on Thursday** moved the 2-year",
+    "Base case: January hike, debate over size and number of 2027 hikes"
+   ],
+   "q": [
+    {
+     "t": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "Fed Officials Said Progress on Taming Inflation Had ‘Stalled’",
+     "s": "The New York Times",
+     "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdF9PSE56OWd3YWJFZzFWWUdrQXpKX3pvd1JzTFRqVnFfTGJ6c0RIZXhFYXJFeVdvMkVDWkU2bVhqNVk1eU9uMXFPSHF2QkV2dEkxaHFHaERYT0labV94bmMtbUUwUHg5TWRTdk8tWHBMTTRiOGlfX19pMTF3cFptU2VR?oc=5",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+     "s": "CNBC Finance",
+     "u": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "Fed Minutes Show All Officials Supported December Rate Hike",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike",
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "bank": "BoJ",
+   "ccy": "JPY",
+   "entscheid": "Summary of Opinions (28 Dec) from the 17–18 Dec hike to **1.50%**",
+   "lesart": "hawkish",
+   "erwartet": [
+    "Path after the hike was the question for USD/JPY"
+   ],
+   "gesagt": [
+    "Members flagged concerns over the **weak yen**",
+    "Arguments for further hikes remain"
+   ],
+   "markt": [
+    "JPY lower on Monday, strongest major on Wednesday",
+    "Yen on intervention watch (Reuters)"
+   ],
+   "folge": [
+    "Warning did not stop Monday's drop — the yen recovered later in the week"
+   ],
+   "q": [
+    {
+     "t": "BOJ Flagged Concerns Over Weak Yen During December Meeting",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-28/boj-flagged-concerns-over-weak-yen-during-december-meeting",
+     "d": "2026-12-28"
+    },
+    {
+     "t": "Dollar strengthens amid shaky sentiment, yen on intervention watch",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPa3FoMk1ZNWRtR3lsVUs4eXZ5YzhrTmFfc3poR3NvaEViWlh2R3RGdE9LTjk1cVI3aGhtYzFyd1pWTmZpeTF6QlUwN2d3dW5LU1poZ1VoT0QzMmpRVWR4Mnk0T3F0OTdWMEZWVk5WRlJuQ0hzdUlxWG5tWHhKdUo5SW01Wklzd1pYTlNLcU1VVVhBZkVqd2kwVEduSmRib1JFMTVMVDd2bw?oc=5",
+     "d": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "bank": "SNB",
+   "ccy": "CHF",
+   "entscheid": "Q3 FX data (31 Dec): small FX sales, no interventions",
+   "lesart": "in line",
+   "erwartet": [
+    "No intervention expected"
+   ],
+   "gesagt": [
+    "SNB refrained from currency interventions in Q3"
+   ],
+   "markt": [
+    "CHF among the weakest on the week (FX strength)"
+   ],
+   "folge": [
+    "No sign the SNB fights franc moves in either direction"
+   ],
+   "q": [
+    {
+     "t": "SNB Refrained From Currency Interventions in Third Quarter",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-31/snb-refrained-from-currency-interventions-in-third-quarter",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "SNB sells small amount of foreign currency in third quarter",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRUNyMzR2MDA4RzFOOHFYck9oZWJJeFQ3NmlORXVvY0JIa0NjOG83Q0M3aUtlMmowM1llMHpuLV9SaENoVmQyLTUxY2tzMU13b0psaHRBOHpzN292UldwWHYyNkZGZ2hRdzQzVWptaGEyUS1iUWJfakxTT1ZfWmZSdm9TN2VBeDF3NnVGcjlGeDY0SHNOMW9GYWRmei1UQzU0QVVHSGllMjN6SGtjalNiRg?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  }
+ ],
+ "analyse": [
+  {
+   "titel": "Haven trade turned into an inflation trade",
+   "b": "bear",
+   "p": [
+    "Mon: dollar bid, yields flat → **haven flow** after the Cuba strikes",
+    "Tue: 10y higher on **fiscal and inflation fears** (Bloomberg)",
+    "Thu: copper tariff + oil jump → **2-year up with the 10-year** — Fed risk priced in",
+    "**Read:** the week started geopolitical and ended as a rates story — the first January data decide the next leg"
+   ],
+   "q": [
+    {
+     "t": "US attack on Cuba pressures world stocks, lifts dollar",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+     "d": "2026-12-28"
+    },
+    {
+     "t": "Treasuries Fall as Attack on Cuba Fuels Fiscal, Inflation Fears",
+     "s": "Bloomberg.com",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0pBbkhqWC1rSmhUUDVyaDhjdlpuWjVnQkJ6TXZlVHZFYU1qN0o3MTEyb2RwemJnWjhaNlVCc3NsX2lrcFZuUTFna0xQZXFUOHRhNFdWR1M3ZFYxZVRWNEExd0pHMGx5S1hJWDRvalJOODZ1clB0WndMTm5JS2V3aXoyalhHeGJsaEJJWmd4MGJXc2NDRHpMZDdvYURCdmhuNURoeUg2MTJ0dnNRLV9QbjM0TQ?oc=5",
+     "d": "2026-12-29"
+    },
+    {
+     "t": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+     "s": "Bloomberg",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcjFuejE1dmFTSVJHSzBwTi1MS1hJVEMyc0VNZ2JEM2ZyZTlsTjhuR2lqblg2UUdlZEQzZ3JOay12eDQ5TGEwSDJXYjFRRk0zbjdVMFN2eW9ERXZaZDlQcDNnU2V6SC0tWnZxeHQ5SlRDSG9CcDVqbE1tR3hNWG4xNmI4em0tcTh3TW95RFlSRTdLd3N2VmlFMWNScFZ3a3VMZTE3Nk56NXVKQi15R2lKSmVMMTU?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "titel": "US stocks lagged the rest of the world",
+   "b": "bear",
+   "p": [
+    "US stocks lower on the week, Thursday S&P 500 {mv:SP500}, Nasdaq 100 {mv:NAS} — AI uncertainty and yields above 5%",
+    "STOXX 600: **longest winning streak in 19 months** (Tue) · Europe higher on Wednesday",
+    "Nikkei higher until Japan closed on 31 Dec — Asia shrugged off the Cuba strikes",
+    "**Read:** pressure was US-specific — AI valuations and the long end"
+   ],
+   "q": [
+    {
+     "t": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5",
+     "d": "2026-12-29"
+    },
+    {
+     "t": "STOXX 600 closes flat but marks longest winning streak in 19 months",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObVZ4dmdsblpiZ1V0enRxNWpJWHAwb2FzSk9LeUVnWWQwUGZ5SUtURmFkQ0VPdnM5OEdZOER5U3p6bTJ5R1l4ZUxxYlZycDVKRDRlSmxtMmlXTjdhVms5ejk5NFBDUVNtWkRQeFU2TzJ2ZGRPVzlnQjBJdE9OMEYxVGU0UWdxTTFRSVFhQmRJMUxQb2g2eHVyd2JPZmV5ZFNBV2hVTUQwUmZhelk?oc=5",
+     "d": "2026-12-29"
+    },
+    {
+     "t": "European stocks rise as US stocks slide",
+     "s": "ForexLive",
+     "u": "https://investinglive.com/news/european-stocks-rise-as-us-stocks-slide/",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes",
+     "s": "ForexLive",
+     "u": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
+     "d": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "titel": "Commodities split: copper and oil up, gold down for the year",
+   "b": "neutral",
+   "p": [
+    "On Thursday copper {mv:COPPER} on the **15% tariff**, oil {mv:OIL} on Iran reports — oil flat on the week after two inventory-driven declines",
+    "Gold lower on the week — worst year since 2013 on **Fed hike fears** (Reuters)",
+    "**Read:** tariffs and oil add goods inflation — the opposite of what gold needs"
+   ],
+   "q": [
+    {
+     "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Oil prices up over 5% after report that US is weighing new Iran strikes",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  }
+ ],
+ "tage": [
+  {
+   "d": "2026-12-28",
+   "t": "US strikes on Cuba — dollar bid, chips lower on the China chip bill",
+   "p": [
+    "Goods trade deficit at a record {rel:USD|Goods Trade Balance Adv|2026-12-28}",
+    "UK and Canada closed"
+   ],
+   "a": [
+    "USD",
+    "JPY",
+    "NVDA",
+    "GOLD",
+    "SP500"
+   ],
+   "q": [
+    {
+     "t": "US attack on Cuba pressures world stocks, lifts dollar",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+     "d": "2026-12-28"
+    },
+    {
+     "t": "Trump will not sign China AI chip bill but will let it become law",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
+     "d": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-29",
+   "t": "Treasuries lower on fiscal and inflation fears — dollar near a 22-month high",
+   "p": [
+    "API crude build {rel:USD|API Crude Oil Stock Change}"
+   ],
+   "a": [
+    "SP500",
+    "MU",
+    "GOLD",
+    "OIL"
+   ],
+   "q": [
+    {
+     "t": "Treasuries Fall as Attack on Cuba Fuels Fiscal, Inflation Fears",
+     "s": "Bloomberg.com",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0pBbkhqWC1rSmhUUDVyaDhjdlpuWjVnQkJ6TXZlVHZFYU1qN0o3MTEyb2RwemJnWjhaNlVCc3NsX2lrcFZuUTFna0xQZXFUOHRhNFdWR1M3ZFYxZVRWNEExd0pHMGx5S1hJWDRvalJOODZ1clB0WndMTm5JS2V3aXoyalhHeGJsaEJJWmd4MGJXc2NDRHpMZDdvYURCdmhuNURoeUg2MTJ0dnNRLV9QbjM0TQ?oc=5",
+     "d": "2026-12-29"
+    },
+    {
+     "t": "Dollar reaches 22-month high as Fed minutes loom",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
+     "d": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "t": "Fed minutes lean to more hikes — yields flat, stocks lower on AI",
+   "p": [
+    "EIA crude {rel:USD|EIA Crude Oil Stocks Change}",
+    "Chicago PMI {rel:USD|Chicago PMI}"
+   ],
+   "a": [
+    "USD",
+    "JPY",
+    "RUSSELL",
+    "CRWV",
+    "OIL"
+   ],
+   "q": [
+    {
+     "t": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+     "d": "2026-12-30"
+    },
+    {
+     "t": "Stocks drop as AI uncertainty mounts",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "t": "15% copper tariff and Iran reports — yields jump, stocks lower for a fourth day",
+   "p": [
+    "China NBS manufacturing PMI {rel:CNY|NBS Manufacturing PMI}",
+    "Jobless claims {rel:USD|Unemployment Claims}"
+   ],
+   "a": [
+    "COPPER",
+    "OIL",
+    "SP500",
+    "AUD",
+    "CHF"
+   ],
+   "q": [
+    {
+     "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+     "s": "Bloomberg",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "Oil prices up over 5% after report that US is weighing new Iran strikes",
+     "s": "Reuters",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+     "s": "Bloomberg",
+     "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcjFuejE1dmFTSVJHSzBwTi1MS1hJVEMyc0VNZ2JEM2ZyZTlsTjhuR2lqblg2UUdlZEQzZ3JOay12eDQ5TGEwSDJXYjFRRk0zbjdVMFN2eW9ERXZaZDlQcDNnU2V6SC0tWnZxeHQ5SlRDSG9CcDVqbE1tR3hNWG4xNmI4em0tcTh3TW95RFlSRTdLd3N2VmlFMWNScFZ3a3VMZTE3Nk56NXVKQi15R2lKSmVMMTU?oc=5",
+     "d": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "t": "Holiday — Canada auto tariff set at 35%, Iran threats walked back",
+   "p": [
+    "Only FX and crypto traded"
+   ],
+   "a": [
+    "CAD"
+   ],
+   "q": [
+    {
+     "t": "Trump hikes Canada auto tariffs to 35%",
+     "s": "CNBC",
+     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1hRlh1QU1OWmF4VmRIaVI1V3dMckpXdTFsb1dVTVNhRk9fcEJpR3NqVHVhbzZBTFVrR0VfSXhUUjF6U1kxaW5JcjIzU0ZQUVh0VmhjaEMwcXJjMG5WdllOOXJUa1ZyWFAyMkJNTlFrd9IBdEFVX3lxTFAxSTQzdmNudFE4SklNOGFRb3dxT2NtYy01VDBXcXc2ZXQxSmEtMEpKdjZ1NnJvM2pDRVZZWXpNWnRHTTIzTUF1WTBpNEctaGdHY0J2MjNqUGR1emdyemJWQWctdmw2c0ZvNTBjYVBKV1l5X2dK?oc=5",
+     "d": "2026-12-31"
+    },
+    {
+     "t": "World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran",
+     "s": "The Economist",
+     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkdhRUlaVHNqNjZYYTRsb08ta2FxelZWWnhUbUg2RC1EdHpiNndyR2xGUFZSRHlFSUNzaUcxRXVVVlBjMEFFaktUeDI5cFNITlgwYTloenNnT3F2LWxGZkh6ZkRNeDZLaTR1MTZaTWNaU1NKc3REQ2M5a1ctQk9iaXFmM2dVeC1LVC0zdUo2bnFBOFFPZWlz?oc=5",
+     "d": "2027-01-01"
+    }
+   ]
+  }
+ ],
+ "abschnitte": [
+  {
+   "kat": "fx",
+   "titel": "FX",
+   "kurz": "Dollar higher on the week, commodity FX mixed",
+   "zeilen": [
+    {
+     "a": "USD",
+     "b": "bull",
+     "t": "Strongest major on the week — Cuba strikes, then yields",
+     "p": [
+      "Near a 22-month high on Tuesday (Reuters)"
+     ],
+     "q": [
+      {
+       "t": "US attack on Cuba pressures world stocks, lifts dollar",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5",
+       "d": "2026-12-28"
+      },
+      {
+       "t": "Dollar reaches 22-month high as Fed minutes loom",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
+       "d": "2026-12-29"
+      }
+     ]
+    },
+    {
+     "a": "JPY",
+     "b": "bull",
+     "t": "Second strongest on the week despite the BoJ weak-yen warning on Monday",
+     "p": [
+      "Strongest major on Wednesday"
+     ],
+     "q": [
+      {
+       "t": "BOJ Flagged Concerns Over Weak Yen During December Meeting",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-28/boj-flagged-concerns-over-weak-yen-during-december-meeting",
+       "d": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "a": "AUD",
+     "b": "bull",
+     "t": "Copper tariff lifted AUD on Thursday",
+     "p": [
+      "*Moved with copper*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "CAD",
+     "b": "neutral",
+     "t": "Auto tariff raised to 35%, not 50%",
+     "p": [
+      "Carney vowed to retaliate"
+     ],
+     "q": [
+      {
+       "t": "Trump hikes Canada auto tariffs to 35%",
+       "s": "CNBC",
+       "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1hRlh1QU1OWmF4VmRIaVI1V3dMckpXdTFsb1dVTVNhRk9fcEJpR3NqVHVhbzZBTFVrR0VfSXhUUjF6U1kxaW5JcjIzU0ZQUVh0VmhjaEMwcXJjMG5WdllOOXJUa1ZyWFAyMkJNTlFrd9IBdEFVX3lxTFAxSTQzdmNudFE4SklNOGFRb3dxT2NtYy01VDBXcXc2ZXQxSmEtMEpKdjZ1NnJvM2pDRVZZWXpNWnRHTTIzTUF1WTBpNEctaGdHY0J2MjNqUGR1emdyemJWQWctdmw2c0ZvNTBjYVBKV1l5X2dK?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "CHF",
+     "b": "bear",
+     "t": "Weakest on Thursday — SNB did not intervene in Q3",
+     "p": [
+      "*No haven bid all week*"
+     ],
+     "q": [
+      {
+       "t": "SNB Refrained From Currency Interventions in Third Quarter",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-31/snb-refrained-from-currency-interventions-in-third-quarter",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "EUR",
+     "b": "bear",
+     "t": "Weakest major on the week",
+     "p": [
+      "Spanish inflation at a nine-month low (Wed)"
+     ],
+     "q": [
+      {
+       "t": "Spanish Inflation Slows to Nine-Month Low in Final 2026 Take",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-30/spanish-inflation-slows-to-nine-month-low-in-final-take-of-2026",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "GBP",
+     "b": "neutral",
+     "t": "UK house prices post first annual fall since 2024",
+     "p": [
+      "*Thin holiday trading*"
+     ],
+     "q": [
+      {
+       "t": "UK house prices post first annual decline since 2024, Nationwide reports",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWGM4RWVRQ0pYSlJXNmRvQ05STDNyVFlZaXhZLVF0enhablI5RGpINHVGc3ZxMUdCZjI1OWY3MUFRdldkdUYtTXVVZTN3OFczajctcVZfUGhieFBjS2ptVHNRemdQUmVkTUpnZnplbElLdXNmZGxaRXQ3RTRYRG10dERFQ0EtMkJtQjBSS1B3YjRfb0JVN1RweTVLZF9xdzFiR2tmM1J6NDlyUEVzRXcw?oc=5",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "NZD",
+     "b": "bear",
+     "t": "High-beta currency on a risk-off week",
+     "p": [
+      "*No NZ release*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "rohstoffe",
+   "titel": "Metals & Energy",
+   "kurz": "Copper jumps on tariff, gold down, oil flat after swings",
+   "zeilen": [
+    {
+     "a": "COPPER",
+     "b": "bull",
+     "t": "15% US tariff on refined copper from 1 Jan",
+     "p": [
+      "Chile to raise concerns"
+     ],
+     "q": [
+      {
+       "t": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+       "d": "2026-12-31"
+      },
+      {
+       "t": "Chile Vows to Raise Concerns With US Over Trump’s Copper Tariffs",
+       "s": "Bloomberg.com",
+       "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWmdNaFo5cVdTQUJBcFdfUGdFWXZwUE1ObFJNdGFDX0dXenhqT09rYkVoX2tScHpFYnBMaDR4bEhNUk52S2U0M2U3ZGF4VUR5Y1JZdW51SjliUnVpU2FfUUVpMFFENkFZdnRBNlUzTDdaRWNuUUNiMmprZV9aMG01VDR1WjBHdlp4b0s5Q0NPOFA2aVpkUlNDZDVnanNKbjBjclQ3LXEzTlhISGNHTVJLdXo3a3FsZw?oc=5",
+       "d": "2026-12-31"
+      }
+     ]
+    },
+    {
+     "a": "OIL",
+     "b": "neutral",
+     "t": "Flat on the week — inventory builds, then Iran strike reports",
+     "p": [
+      "Iran threats walked back on 1 Jan (The Economist)"
+     ],
+     "q": [
+      {
+       "t": "Oil down 3% as US inventories rise, prices still up sharply for year",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
+       "d": "2026-12-30"
+      },
+      {
+       "t": "Oil prices up over 5% after report that US is weighing new Iran strikes",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+       "d": "2026-12-31"
+      },
+      {
+       "t": "World in Brief: America’s new tariffs on Canadian cars; Trump walks back threats against Iran",
+       "s": "The Economist",
+       "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkdhRUlaVHNqNjZYYTRsb08ta2FxelZWWnhUbUg2RC1EdHpiNndyR2xGUFZSRHlFSUNzaUcxRXVVVlBjMEFFaktUeDI5cFNITlgwYTloenNnT3F2LWxGZkh6ZkRNeDZLaTR1MTZaTWNaU1NKc3REQ2M5a1ctQk9iaXFmM2dVeC1LVC0zdUo2bnFBOFFPZWlz?oc=5",
+       "d": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "a": "GOLD",
+     "b": "bear",
+     "t": "Worst year since 2013 on Fed hike fears",
+     "p": [
+      "No haven bid after the Cuba strikes"
+     ],
+     "q": [
+      {
+       "t": "Fed rate hike fears drag gold towards worst annual loss since 2013",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+       "d": "2026-12-31"
+      },
+      {
+       "t": "Gold slides over 1% as strong dollar, Fed hike bets weigh",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+       "d": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "a": "SILVER",
+     "b": "bull",
+     "t": "Rebounded with copper on Thursday",
+     "p": [
+      "*Industrial metals bid*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    },
+    {
+     "a": "NATGAS",
+     "b": "bear",
+     "t": "European gas at the lowest since August",
+     "p": [
+      "Stock draws slowing"
+     ],
+     "q": [
+      {
+       "t": "Europe's Gas Prices Sink to Their Lowest Level Since August",
+       "s": "OilPrice",
+       "u": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html",
+       "d": "2026-12-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "indizes",
+   "titel": "Indices",
+   "kurz": "US lower four days, Europe and Japan higher",
+   "zeilen": [
+    {
+     "a": "SP500",
+     "b": "bear",
+     "t": "Four straight losing days into year-end",
+     "p": [
+      "Four losing months for the first time since 1941 (NBC)"
+     ],
+     "q": [
+      {
+       "t": "S&P stock index ends year on four-month losing streak for first time since 1941",
+       "s": "NBC News",
+       "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYmVQWGI0aEIzYWJQbDZIUjFQcWN1QWlITkN5WEZyQVJOOEZDN0ppSHVYcURsZG40aDhta2Flcl90Y285U19GaWtGR2hmTFQ1bzVuVS13Q1I1TmxaMHo3NWJ0UWltam5VUlRNSVhGdGRndDdGTW9hdEVsOUNjSG9oeDVIYl83cWY2Xy1YdHc3VG5xakU?oc=5",
+       "d": "2026-12-31"
+      },
+      {
+       "t": "US stocks stumble to end 2026, down for fourth straight day",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
+       "d": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "a": "NAS",
+     "b": "bear",
+     "t": "AI uncertainty and yields above 5%",
+     "p": [
+      "Chip bill became law unsigned"
+     ],
+     "q": [
+      {
+       "t": "Stocks drop as AI uncertainty mounts",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+       "d": "2026-12-30"
+      },
+      {
+       "t": "Trump will not sign China AI chip bill but will let it become law",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
+       "d": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "a": "NIKKEI",
+     "b": "bull",
+     "t": "Higher — Asia shrugged off the Cuba strikes",
+     "p": [
+      "Takaichi touts stock gains"
+     ],
+     "q": [
+      {
+       "t": "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes",
+       "s": "ForexLive",
+       "u": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
+       "d": "2026-12-29"
+      },
+      {
+       "t": "Japan’s Takaichi Touts Stock Gain Benefits for Wider Economy",
+       "s": "Bloomberg",
+       "u": "https://www.bloomberg.com/news/articles/2026-12-30/japan-s-takaichi-touts-stock-gain-benefits-for-broader-economy",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "DAX",
+     "b": "bull",
+     "t": "Higher — STOXX 600 longest winning streak in 19 months",
+     "p": [
+      "German markets closed on 31 Dec"
+     ],
+     "q": [
+      {
+       "t": "STOXX 600 closes flat but marks longest winning streak in 19 months",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObVZ4dmdsblpiZ1V0enRxNWpJWHAwb2FzSk9LeUVnWWQwUGZ5SUtURmFkQ0VPdnM5OEdZOER5U3p6bTJ5R1l4ZUxxYlZycDVKRDRlSmxtMmlXTjdhVms5ejk5NFBDUVNtWkRQeFU2TzJ2ZGRPVzlnQjBJdE9OMEYxVGU0UWdxTTFRSVFhQmRJMUxQb2g2eHVyd2JPZmV5ZFNBV2hVTUQwUmZhelk?oc=5",
+       "d": "2026-12-29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kat": "aktien",
+   "titel": "Stocks",
+   "kurz": "AI names led losses",
+   "zeilen": [
+    {
+     "a": "CRWV",
+     "b": "bear",
+     "t": "Weakest AI name of the week",
+     "p": [
+      "Oracle {mv:ORCL} · Micron {mv:MU}"
+     ],
+     "q": [
+      {
+       "t": "Stocks drop as AI uncertainty mounts",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "NVDA",
+     "b": "bear",
+     "t": "China chip bill became law without a signature",
+     "p": [
+      "AMD {mv:AMD} · TSMC {mv:TSM}"
+     ],
+     "q": [
+      {
+       "t": "Trump will not sign China AI chip bill but will let it become law",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
+       "d": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "a": "META",
+     "b": "bear",
+     "t": "Megacaps lower with yields",
+     "p": [
+      "Alphabet {mv:GOOGL} · Apple {mv:AAPL}"
+     ],
+     "q": [
+      {
+       "t": "Stocks drop as AI uncertainty mounts",
+       "s": "Reuters",
+       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+       "d": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "a": "PLTR",
+     "b": "bull",
+     "t": "Held up against the AI group",
+     "p": [
+      "*No single headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  },
+  {
+   "kat": "krypto",
+   "titel": "Crypto",
+   "kurz": "Lower with risk assets",
+   "zeilen": [
+    {
+     "a": "BTC",
+     "b": "bear",
+     "t": "Lower with stocks over the week",
+     "p": [
+      "ETH {mv:ETH} · SOL {mv:SOL}",
+      "*No single crypto headline found*"
+     ],
+     "ohneQuelle": true,
+     "q": []
+    }
+   ]
+  }
+ ],
+ "termine": [
+  {
+   "ccy": "USD",
+   "name": "Goods Trade Balance Adv",
+   "b": "bear",
+   "tag": "2026-12-28"
+  },
+  {
+   "ccy": "USD",
+   "name": "Chicago PMI",
+   "b": "bear",
+   "tag": "2026-12-30"
+  },
+  {
+   "ccy": "CNY",
+   "name": "NBS Manufacturing PMI",
+   "b": "neutral",
+   "tag": "2026-12-31"
+  },
+  {
+   "ccy": "USD",
+   "name": "Unemployment Claims",
+   "b": "neutral",
+   "tag": "2026-12-31"
+  },
+  {
+   "ccy": "GBP",
+   "name": "Nationwide Housing Prices YoY",
+   "b": "bear",
+   "tag": "2026-12-30"
+  }
+ ],
+ "weiter": [
+  {
+   "ccy": "USD",
+   "t": "ISM manufacturing and the December jobs report",
+   "note": "First tests of the inflation trade"
+  },
+  {
+   "ccy": "CAD",
+   "t": "Canada's response to the 35% auto tariff",
+   "note": "Carney vowed to retaliate"
+  },
+  {
+   "ccy": "USD",
+   "t": "Copper tariff exemptions",
+   "note": "Chile raising concerns"
+  }
+ ],
+ "beobachten": [
+  "**US 2y** — did Thursday's inflation impulse last?",
+  "**Oil** — Iran premium after the walk-back",
+  "**AI names** — four-day losing streak",
+  "**Canada** — retaliation details"
+ ]
+}

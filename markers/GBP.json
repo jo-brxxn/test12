@@ -698,6 +698,22 @@
    "src": "Nasdaq / Reuters, Dec 22"
   },
   {
+   "id": "bf_m_2026-12-23_fx127_GBP",
+   "a": "GBP",
+   "b": "neu",
+   "grp": "bf_m_2026-12-23_fx127",
+   "g": "Dollar bid",
+   "d": "2026-12-23",
+   "st": "mittel",
+   "t": "Trade truce, then Cuba strikes and yields → USD higher, yen weak despite BoJ warning",
+   "p": [
+    "Vs basket: USD +0.4% · AUD +0.3% · CHF +0.1% · CAD -0.0% · GBP -0.1% · NZD -0.1% · JPY -0.3% · EUR -0.3%",
+    "Same driver: USD ▲ · EUR ■ · GBP ■ · CHF ■ · JPY ■ · CAD ■ · AUD ■ · NZD ■"
+   ],
+   "src": "Reuters / Bloomberg, Dec 24–29",
+   "bis": "2026-12-29"
+  },
+  {
    "id": "dt_2026-12-23_fx0_GBP",
    "a": "GBP",
    "b": "bear",

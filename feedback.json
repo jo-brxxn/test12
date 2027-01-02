@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01",
+ "stand": "2027-01-02",
  "regel": "Written by Claude (session + routines). Direct line from Claude to the user: open decisions, weaknesses found, data gaps. Short points, no prose. Answer in the chat; Claude marks items done here.",
  "punkte": [
   {
@@ -359,6 +359,19 @@
     "Cause: built from headlines before the final decision (22:00 GMT)",
     "Report corrected on 1 Jan and marked as corrected",
     "Routine now checks late headlines on policy decisions before the build"
+   ]
+  },
+  {
+   "id": "kal-rollend",
+   "datum": "2027-01-02",
+   "art": "data",
+   "bereich": "Calendar",
+   "prio": "low",
+   "titel": "Same release, two names in the calendars",
+   "punkte": [
+    "US goods trade balance: `ff_calendar.json` **Goods Trade Balance**, `cal_hist` **Goods Trade Balance Adv**",
+    "Once the week rolls out of `ff_calendar`, a recap must use the `cal_hist` name",
+    "Suggestion: map both names to one release in the calendar build"
    ]
   }
  ]

@@ -1315,5 +1315,69 @@
    "Dec 23: Trump sees no immediate new strikes on Iran → oil drops"
   ],
   "src": "OilPrice Dec 16–21 / Rigzone Dec 22 / EnergyNow Dec 23"
+ },
+ {
+  "k": "fx",
+  "n": "Dollar bid",
+  "t": "Trade truce, then Cuba strikes and yields → USD higher, yen weak despite BoJ warning",
+  "src": "Reuters / Bloomberg, Dec 24–29",
+  "th": 0.3,
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
+ },
+ {
+  "k": "risk",
+  "n": "High, then chips",
+  "t": "Highest S&P close since Nov on the truce (Dec 24) · chip bill and Cuba strikes weigh from Dec 28",
+  "src": "Reuters, Dec 24–29",
+  "th": 1.0,
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
+ },
+ {
+  "k": "met",
+  "n": "Gold lower",
+  "t": "Strong dollar and Fed hike bets → gold lower despite Cuba strikes",
+  "src": "Reuters, Dec 28–29",
+  "th": 1.0,
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
+ },
+ {
+  "k": "en",
+  "n": "Oil swings",
+  "t": "Tanker attacks vs inventory builds → oil lower into Dec 29",
+  "src": "Reuters / OilPrice, Dec 23–29",
+  "th": 1.5,
+  "ids": [
+   "OIL",
+   "NATGAS"
+  ],
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
+ },
+ {
+  "k": "cry",
+  "n": "Crypto lower",
+  "t": "Christmas test of $50,000 failed, lower with stocks",
+  "src": "CoinDesk Dec 25 / TradingView price data",
+  "th": 2.0,
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
+ },
+ {
+  "k": "yld",
+  "n": "Yields higher",
+  "t": "Cuba attack fuels fiscal and inflation fears → US 10Y higher",
+  "src": "Bloomberg, Dec 29",
+  "th": 5,
+  "st": "mittel",
+  "d": "2026-12-23",
+  "bis": "2026-12-29"
  }
 ]
